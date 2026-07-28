@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "run_ctrl",
+  "test_id": "laneA_run_ctrl",
+  "seed": null,
+  "backend": "verilator",
+  "tool_version": null,
+  "candidate_id": "VER-C-RTL-C-0020",
+  "command_digest": "015e5e505c58096b572454b0a76679d9df298dcf99d17fab433d6990c7ed0c9f",
+  "started_at": "2026-07-21T14:39:33.960865+00:00",
+  "ended_at": "2026-07-21T14:39:34.123423+00:00",
+  "timeout_s": 60,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

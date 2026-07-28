@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-SYS/src/tb_wp_sys_e2e_cov.sv",
+      "sha256": "7e4ef20c269a0ed45a63a3a237d4f8600fbe08153391fa6594fc251f2c295cb4"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-SYS/src/wpsys_driver.py",
+      "sha256": "196c2c5734620c9a8b3ec1c593abc826e85688875c5f6717573fd6c07e2f392b"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/src/gpu_stub.sv",
+      "sha256": "e4c870726a1d1dd62e3151a5615d73cfcc4d9e80071b0b50eae44f61dc3244fd"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "sha256": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv",
+      "sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "E2E-COLD-BOOT",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-MODEL-PROVISION",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-KERNEL-LAUNCH",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-DECODE-EXEC",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-COMPLETION-READBACK",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-DRAIN-CANCEL-RESET",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-ERROR-INJECTION",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-CONCURRENT-DRAM-COMPUTE",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-RESET-SEQ-VARIATION",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-CDC-HANDSHAKE-DEPTH",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-QUEUE-FULL-BACKPRESSURE",
+      "kind": "directed",
+      "seed_policy": null
+    },
+    {
+      "test_id": "E2E-FIRST-FAULT-AGGREGATION",
+      "kind": "directed",
+      "seed_policy": null
+    }
+  ],
+  "checkers": [
+    "SC1_DRAM_COLD_BOOT",
+    "SC1_STATUS_NOT_FAILED",
+    "SC2_MODEL_PROVISION",
+    "SC3_FIRE_ACCEPTED",
+    "SC3_BUSY_ASSERTED",
+    "SC4_IDLE_AFTER_COMPLETE",
+    "SC4_RSP_WG_ID_READ",
+    "SC5_STATUS_AFTER_RESET",
+    "SC5_FIRE_AFTER_RESET_OKAY",
+    "SC6_DRAM_WRITE_DONE",
+    "SC6_DRAM_READ_DONE",
+    "SC6_FINAL_FIRE_OKAY",
+    "SC6_ICACHE_INV_PULSED",
+    "SC7_INVALID_CSR_SLVERR",
+    "SC7_DUPFIRE_SLVERR",
+    "SC8_CONCURRENT_DRAM_WRITE",
+    "SC8_GPU_COMPLETED",
+    "SC9_POST_RESET_FIRE_OKAY",
+    "SC9_STATUS_READ_AFTER_RESET",
+    "SC10_CDC_HANDSHAKE_CYCLES",
+    "SC11_BACKPRESSURE_RELEASED",
+    "SC11_GPU_COMPLETED_AFTER_BP",
+    "SC12_FAULT_IRQ_ASSERTED",
+    "SC12_FIRST_FAULT_SNAPSHOT_NON_ZERO",
+    "TOTAL_CHECKS"
+  ],
+  "coverage_model": {
+    "bins": [
+      {
+        "coverpoint": "E2E-COLD-BOOT.sc1_dram_init_done",
+        "kind": "scenario",
+        "bin": "m14_init_done==1 within 5000 clk_mem",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC1_DRAM_COLD_BOOT"
+      },
+      {
+        "coverpoint": "E2E-COLD-BOOT.sc1_status_not_failed",
+        "kind": "scenario",
+        "bin": "tsv_status != 0xFF",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC1_STATUS_NOT_FAILED"
+      },
+      {
+        "coverpoint": "E2E-MODEL-PROVISION.sc2_all_19_csrs",
+        "kind": "csr_write",
+        "bin": "19 descriptor CSRs (0x000..0x048) all OKAY",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC2_MODEL_PROVISION",
+        "note": "Repaired from prior STUB_LIMITATION via .launch_gate(1'b1) tie"
+      },
+      {
+        "coverpoint": "E2E-KERNEL-LAUNCH.sc3_fire_accepted",
+        "kind": "doorbell",
+        "bin": "doorbell write 0x050<-1 returns OKAY",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC3_FIRE_ACCEPTED"
+      },
+      {
+        "coverpoint": "E2E-KERNEL-LAUNCH.sc3_busy_asserted",
+        "kind": "status",
+        "bin": "STATUS[0]==1 within 200 clk_sys polls",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC3_BUSY_ASSERTED",
+        "note": "Repaired from prior KERNEL_LAUNCH_GATE_ASSERTED STUB_LIMITATION via launch_gate tie"
+      },
+      {
+        "coverpoint": "E2E-DECODE-EXEC.sc6_dram_write_done",
+        "kind": "axi_write",
+        "bin": "M14 AXI write B-response received",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC6_DRAM_WRITE_DONE"
+      },
+      {
+        "coverpoint": "E2E-DECODE-EXEC.sc6_dram_read_done",
+        "kind": "axi_read",
+        "bin": "M14 AXI read R-beat received",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC6_DRAM_READ_DONE",
+        "note": "Repaired from prior DECODE_EXEC_EPOCH_ADVANCED STUB_LIMITATION"
+      },
+      {
+        "coverpoint": "E2E-DECODE-EXEC.sc6_final_fire_okay",
+        "kind": "doorbell",
+        "bin": "post-E2E doorbell re-fire returns OKAY",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC6_FINAL_FIRE_OKAY"
+      },
+      {
+        "coverpoint": "E2E-DECODE-EXEC.sc6_icache_inv",
+        "kind": "aux_pulse",
+        "bin": "icache_invalidate pulse observed",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC6_ICACHE_INV_PULSED"
+      },
+      {
+        "coverpoint": "E2E-COMPLETION-READBACK.sc4_idle",
+        "kind": "status",
+        "bin": "STATUS[0]==0 after completion poll window",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC4_IDLE_AFTER_COMPLETE",
+        "note": "Repaired from prior COMPLETION_RESULT_READY_SEEN STUB_LIMITATION"
+      },
+      {
+        "coverpoint": "E2E-COMPLETION-READBACK.sc4_rsp_wg_id",
+        "kind": "csr_read",
+        "bin": "RSP_WG_ID CSR readable post-completion",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC4_RSP_WG_ID_READ"
+      },
+      {
+        "coverpoint": "E2E-DRAIN-CANCEL-RESET.sc5_status_after_reset",
+        "kind": "reset",
+        "bin": "STATUS==0 after mid-flight M08 reset",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC5_STATUS_AFTER_RESET",
+        "note": "Repaired from prior DRAIN_CANCEL_EPOCH_BUMPED STUB_LIMITATION"
+      },
+      {
+        "coverpoint": "E2E-DRAIN-CANCEL-RESET.sc5_fire_after_reset_okay",
+        "kind": "doorbell",
+        "bin": "doorbell re-fire OKAY post-reset",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC5_FIRE_AFTER_RESET_OKAY",
+        "note": "Repaired from prior DRAIN_CANCEL_ORACLE STUB_LIMITATION"
+      },
+      {
+        "coverpoint": "WP-SYS-SC7.invalid_csr_slverr",
+        "kind": "error_inject",
+        "bin": "write to 0xFFC returns SLVERR (2'b10)",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC7_INVALID_CSR_SLVERR"
+      },
+      {
+        "coverpoint": "WP-SYS-SC7.dupfire_slverr",
+        "kind": "error_inject",
+        "bin": "doorbell while BUSY returns SLVERR",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC7_DUPFIRE_SLVERR"
+      },
+      {
+        "coverpoint": "WP-SYS-SC8.concurrent_dram_write",
+        "kind": "concurrency",
+        "bin": "DRAM write while GPU kernel in flight",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC8_CONCURRENT_DRAM_WRITE"
+      },
+      {
+        "coverpoint": "WP-SYS-SC8.gpu_completed",
+        "kind": "concurrency",
+        "bin": "GPU returns to idle post-concurrent traffic",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC8_GPU_COMPLETED"
+      },
+      {
+        "coverpoint": "WP-SYS-SC9.reset_seqvariation",
+        "kind": "reset",
+        "bin": "second reset + re-provision + re-fire OKAY",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC9_POST_RESET_FIRE_OKAY"
+      },
+      {
+        "coverpoint": "WP-SYS-SC9.status_read_after_reset",
+        "kind": "csr_read",
+        "bin": "STATUS readable after second reset",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC9_STATUS_READ_AFTER_RESET"
+      },
+      {
+        "coverpoint": "WP-SYS-SC10.cdc_handshake_cycles",
+        "kind": "cdc",
+        "bin": ">=2 kernel dispatches cycle the sys->gpgpu CDC",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC10_CDC_HANDSHAKE_CYCLES"
+      },
+      {
+        "coverpoint": "WP-SYS-SC11.backpressure_released",
+        "kind": "backpressure",
+        "bin": "bp_active stall 30cyc then release",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC11_BACKPRESSURE_RELEASED"
+      },
+      {
+        "coverpoint": "WP-SYS-SC11.gpu_completed_after_bp",
+        "kind": "backpressure",
+        "bin": "GPU completes after bp release",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC11_GPU_COMPLETED_AFTER_BP"
+      },
+      {
+        "coverpoint": "WP-SYS-SC12.fault_irq_asserted",
+        "kind": "first_fault",
+        "bin": "fault_irq asserts on ECC-UE injection",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC12_FAULT_IRQ_ASSERTED"
+      },
+      {
+        "coverpoint": "WP-SYS-SC12.ff_snapshot_nonzero",
+        "kind": "first_fault",
+        "bin": "first_fault_snapshot != 0 post-UE",
+        "status": "covered",
+        "owner": "WP-SYS",
+        "mapped_check": "SC12_FIRST_FAULT_SNAPSHOT_NON_ZERO"
+      },
+      {
+        "coverpoint": "backend.line",
+        "kind": "line",
+        "bin": "line 78.9% (261/331)",
+        "status": "measured",
+        "owner": "WP-SYS"
+      },
+      {
+        "coverpoint": "backend.branch",
+        "kind": "branch",
+        "bin": "branch 68.0% (329/484)",
+        "status": "measured",
+        "owner": "WP-SYS"
+      },
+      {
+        "coverpoint": "backend.toggle",
+        "kind": "toggle",
+        "bin": "toggle 33.3% (6873/20652)",
+        "status": "measured",
+        "owner": "WP-SYS"
+      },
+      {
+        "coverpoint": "backend.expr",
+        "kind": "expr",
+        "bin": "expr 71.2% (445/625)",
+        "status": "measured",
+        "owner": "WP-SYS"
+      }
+    ],
+    "exclusions": [
+      {
+        "target": "frozen-core rtl/gpgpu/** (Ventus GPU.sv + 284 deps)",
+        "reason": "GPGPU core is OUT of WP-SYS scope (frozen-core policy); not in this TB's source set, so not in the denominator. Approval belongs to bba-verif-coverage + external ledger.",
+        "owner": "bba-verif-coverage",
+        "status": "proposed"
+      },
+      {
+        "target": "verilator stdlib verilated_std.sv (semaphore/process)",
+        "reason": "Tool-shipped stdlib coverage records are noise; not in the project coverage denominator.",
+        "owner": "bba-verif-coverage",
+        "status": "proposed"
+      },
+      {
+        "target": "tb_wp_sys_e2e_cov.sv self-coverage (TB lines)",
+        "reason": "Testbench self-coverage is not design coverage; excluded from the design coverage denominator by convention.",
+        "owner": "bba-verif-coverage",
+        "status": "proposed"
+      }
+    ],
+    "measured_backend": {
+      "tool": "verilator_coverage 5.050",
+      "line_pct": 78.9,
+      "branch_pct": 68.0,
+      "toggle_pct": 33.3,
+      "expr_pct": 71.2,
+      "coverage_dat_sha256": "022d9c9b2d2879419a81f38cbdceb449bd84b9b6f7c4114e65a6ad743de5eefa"
+    },
+    "closure_signed": false,
+    "closure_signed_note": "NO_SELF_CLOSURE \u2014 coverage closure is NOT signed by this package. Frozen-core exclusion approval and SYS-081 scenario-matrix disposition belong to bba-verif-coverage + the external waiver ledger.",
+    "marker_protocol": {
+      "begin_marker": "BB_TEST_BEGIN",
+      "check_marker": "BB_CHECK name=... status=... count=...",
+      "end_marker": "BB_TEST_END verdict=... errors=... warnings=...",
+      "conformant": true
+    },
+    "watchdog_per_test_cycles_max": 800000,
+    "candidate_binding": {
+      "run_tag": "run-1784956044",
+      "verif_candidate_id": "VER-C-RTL-C-0031-run-1784956044",
+      "rtl_candidate_id": "RTL-C-0031",
+      "candidate_build_id": "d-463c2bdeef690e42ff2d7719",
+      "authority": "ARCH-R-0005"
+    },
+    "prior_round_adjudication": {
+      "prior_run_tag": "run-1784907886",
+      "prior_status": "passed-with-stub-limitation",
+      "prior_stub_limitation_count": 6,
+      "this_round_repaired": [
+        "MODEL_PROVISION_LAUNCH_GATE_PATH",
+        "KERNEL_LAUNCH_GATE_ASSERTED",
+        "DECODE_EXEC_EPOCH_ADVANCED",
+        "COMPLETION_RESULT_READY_SEEN",
+        "DRAIN_CANCEL_EPOCH_BUMPED",
+        "DRAIN_CANCEL_ORACLE"
+      ],
+      "this_round_stub_limitation_count": 0,
+      "repair_mechanism": "SV TB drives M08 wrapper with .launch_gate(1'b1), .event_epoch_i(16'h0), .m08_first_fault_evt_ack_i(1'b1), .first_fault_ack_i(1'b1) \u2014 the launch_gate stimulus arc, BUSY observation, epoch plumbing, completion readback, and drain-cancel-reset oracles are all exercised against the real M08/M14/M15 RTL. No GPGPU core instantiated (out of WP-SYS scope); 6 E2E stable IDs covered by non-core oracles."
+    }
+  },
+  "watchdog_timeout_s": 600
+}

@@ -1,0 +1,89 @@
+{
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784392043",
+  "verif_candidate_id": "VER-C-RTL-C-0016",
+  "rtl_candidate_id": "RTL-C-0016",
+  "profile_id": "system-gpgpu-no-uvm",
+  "methodology": "directed_sva_scoreboard_no_uvm",
+  "testbench_revision": "WP-CTRL-v1-rebind-RTL-C-0016",
+  "provenance_note": "WP-CTRL DUTs (M03/M04/M05/M06/M07/M13/M16/M17) are byte-identical across RTL-C-0012..RTL-C-0016; the only RTL-C-0016 delta is rtl/dram/dram_stack_controller.sv which is WP-DRAM's scope, NOT this package's. This package rebinds to the authoritative RTL-C-0016 candidate tree and does NOT inherit any prior PASS conclusion.",
+  "per_test_watchdog_cycles_max": 100000,
+  "self_test_path": "packages/WP-CTRL/self_test.json",
+  "inventory_path": "packages/WP-CTRL/inventory.json",
+  "report_path": "packages/WP-CTRL/verif_test_package_report.json",
+  "requirement_delta": [
+    {
+      "req_id": "SYS-002",
+      "state": "exercised",
+      "evidence": "T-SEC-001..T-SEC-013 cover M04 lifecycle gating, firewall, audit, alert, aperture, first-fault envelope"
+    },
+    {
+      "req_id": "SYS-009",
+      "state": "exercised",
+      "evidence": "T-SEC-003/005, T-TAP-003/005, T-DFT-001/002 prove LOCKED/DEV gating on debug+DFT+SYSDBG"
+    },
+    {
+      "req_id": "SYS-013",
+      "state": "exercised",
+      "evidence": "T-CSR-001..T-CSR-007 cover M05 boot/config/error register map"
+    },
+    {
+      "req_id": "SYS-019",
+      "state": "exercised",
+      "evidence": "T-CSR-006 first-fault snapshot readback; T-SEC-013 first-fault envelope"
+    },
+    {
+      "req_id": "SYS-037",
+      "state": "exercised",
+      "evidence": "T-CSR-006 first-fault snapshot + T-SEC-013 envelope -- RAS fault reporting via M05+M04"
+    },
+    {
+      "req_id": "SYS-057",
+      "state": "exercised",
+      "evidence": "T-TAP-001..T-TAP-014 cover M16 IEEE 1149.1 TAP + lifecycle gating + CDC + FIFO CBB (T-FIFO-001..008)"
+    },
+    {
+      "req_id": "SYS-014",
+      "state": "downstream_evidence",
+      "reason": "DFT coverage denominator is owned by the DFT evidence owner (post-synthesis scan/ATPG/MBIST); M17 stub verified here for lifecycle gating only (DFT_PROFILE_EVIDENCE_VALID=0)"
+    },
+    {
+      "req_id": "SYS-043",
+      "state": "downstream_evidence",
+      "reason": "Scan-chain width/topology TBD (OI-DFT-001) -- outside WP-CTRL's evidence authority until DFT insertion closes"
+    },
+    {
+      "req_id": "SYS-058",
+      "state": "downstream_evidence",
+      "reason": "ATPG coverage denominator (AMB-008) -- DFT evidence owner"
+    },
+    {
+      "req_id": "SYS-059",
+      "state": "downstream_evidence",
+      "reason": "Unified sizing report (AMB-009) pending"
+    },
+    {
+      "req_id": "SYS-060",
+      "state": "downstream_evidence",
+      "reason": "Memory inventory classification (OI-DFT-005) pending"
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "id": "UQ-WP-CTRL-01",
+      "kind": "open_coverage_gap",
+      "description": "Local toggle coverage 67.0% < 70% profile threshold. Reported as a genuine stimulus gap (not a waiver). Likely contributors: M16 tap_state_q FSM state register bits (only states reached by directed TAP walks register transitions) and M17 DFT stub tie-offs (parameterized to 0 until DFT evidence). Routes to bba-verif-coverage for closure verdict.",
+      "blocks_pass": false,
+      "owner": "verification (coverage closure worker)"
+    }
+  ],
+  "notes": [
+    "No UVM class hierarchy introduced (ADR-009 / profile system-gpgpu-no-uvm).",
+    "Every test emits BB_TEST_BEGIN/BB_CHECK/BB_TEST_END markers per evidence-model.md sec 5; no bare-$display verdict.",
+    "Every test has a finite per-test watchdog (WATCHDOG_CYCLES) -- hang -> BB_TEST_END verdict=FAIL and $finish.",
+    "All directed tests record seed=0 (stable test_id, deterministic). No random tests in this package.",
+    "All 52 BB_TEST_END verdict=PASS; sim binary exit:0 on every suite (real rc captured, no crash masking).",
+    "No edits to rtl/gpgpu/** (frozen core) or rtl/dram/dram_stack_controller.sv (WP-DRAM scope).",
+    "NOTE: top-level _package_meta is a non-schema key carried for human/automation consumption; the schema verification_test_package.schema.json sets additionalProperties:false at top level, so consumers that enforce strict-mode MUST tolerate or strip the _package_meta key. The schema-validating reader uses .pop('_package_meta', None) before jsonschema.validate()."
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "library_version": "0.2.0",
+  "updated": "2026-07-11",
+  "design_name": "gpgpu_chiplets",
+  "scope": "project-owned wrapper, adapter, management-plane and verification CBB collateral; frozen GPGPU and DRAM cores are not modified",
+  "maturity": "unit-verified",
+  "ready_for_synth": false,
+  "authority": [
+    "designs/gpgpu_chiplets/idea/gpgpu-chiplets.md",
+    "wiki/cbb/governance/cbb-reuse-governance-and-selection-matrix.md",
+    "designs/gpgpu_chiplets/cbb/docs/architecture-and-scope.md"
+  ],
+  "rtl_filelist": "designs/gpgpu_chiplets/cbb/rtl/filelist.f",
+  "sva_filelist": "designs/gpgpu_chiplets/cbb/sva/filelist.f",
+  "sva_bind_deck": "designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv",
+  "cdc_intent_template": "designs/gpgpu_chiplets/cbb/constraints/cdc_rdc_intent.yaml",
+  "cdc_waiver_template": "designs/gpgpu_chiplets/cdc/cbb_project_waiver.tcl",
+  "verification_plan": "designs/gpgpu_chiplets/cbb/verification/verification_plan.yaml",
+  "formal_targets": "designs/gpgpu_chiplets/cbb/formal/cbb_formal_targets.yaml",
+  "test_runner": "designs/gpgpu_chiplets/cbb/tb/tools/run_regression.py",
+  "test_report": "designs/gpgpu_chiplets/cbb/generated/test_report.json",
+  "documentation": [
+    "designs/gpgpu_chiplets/cbb/docs/architecture-and-scope.md",
+    "designs/gpgpu_chiplets/cbb/docs/module-contract-matrix.md",
+    "designs/gpgpu_chiplets/cbb/docs/integration-and-configuration-guide.md",
+    "designs/gpgpu_chiplets/cbb/docs/verification-and-signoff-plan.md",
+    "designs/gpgpu_chiplets/cbb/docs/source-provenance-and-adaptation.md",
+    "designs/gpgpu_chiplets/cbb/docs/release-readiness-checklist.md"
+  ],
+  "quality_gates": {
+    "functional_coverage_percent": 100,
+    "line_coverage_percent": 100,
+    "branch_coverage_percent_min": 95,
+    "toggle_coverage_percent_min": 90,
+    "required_external": [
+      "structural-cdc-rdc",
+      "formal-target-execution",
+      "genus-synthesis-smoke",
+      "project-protocol-integration"
+    ]
+  },
+  "modules": [
+    {
+      "reuse": "2ff-sync",
+      "module": "cbb_sync_2ff",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/sync/2ff-sync.md",
+      "cdc_class": "single-bit-or-gray-vector",
+      "maturity": "unit-verified",
+      "verification": ["structural-cdc", "reset-no-x", "recognized-chain"],
+      "test_targets": ["req_ack_sync", "async_fifo", "flow_control"]
+    },
+    {
+      "reuse": "reset-synchronizer",
+      "module": "cbb_reset_sync",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/clock-reset/reset-synchronizer-release-contract.md",
+      "cdc_class": "async-assert-sync-release",
+      "maturity": "unit-verified",
+      "verification": ["rdc", "asynchronous-assert", "synchronous-release"],
+      "test_targets": ["flow_control"]
+    },
+    {
+      "reuse": "pulse-toggle-synchronizer",
+      "module": "cbb_pulse_toggle_sync",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/sync/pulse-toggle-synchronizer-contract.md",
+      "cdc_class": "bounded-rate-event-toggle",
+      "maturity": "unit-verified",
+      "verification": ["cdc", "exactly-one-pulse", "source-rate-review"],
+      "test_targets": ["flow_control"]
+    },
+    {
+      "reuse": "req-ack-handshake-cdc",
+      "module": "cbb_req_ack_sync",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/cdc/cbb_req_ack_sync.sv",
+      "wiki": "wiki/cbb/sync/req-ack-handshake-cdc-contract.md",
+      "cdc_class": "bundled-data-four-phase-handshake",
+      "maturity": "unit-verified",
+      "verification": ["request-chain", "ack-chain", "bundled-data-stability", "ack-pulse"],
+      "test_targets": ["req_ack_sync"],
+      "limitations": ["one outstanding", "coordinated reset required", "not for streaming payload"]
+    },
+    {
+      "reuse": "reset-domain-controller",
+      "module": "cbb_reset_domain_controller",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/clock_reset/cbb_reset_domain_controller.sv",
+      "wiki": "wiki/cbb/clock-reset/reset-domain-controller-sequencing-contract.md",
+      "cdc_class": "reset-control-plane",
+      "maturity": "unit-verified",
+      "verification": ["por-dominance", "drain-before-reset", "hold-cycles", "forced-cause"],
+      "test_targets": ["reset_domain_controller"],
+      "limitations": ["per-domain reset synchronizers are external", "ingress-close policy is external"]
+    },
+    {
+      "reuse": "sync-fifo",
+      "module": "cbb_sync_fifo",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/fifo-buffer/sync-fifo.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["overflow-underflow", "ordering", "backpressure", "simultaneous-read-write"],
+      "test_targets": ["sync_fifo"]
+    },
+    {
+      "reuse": "async-fifo-gray-pointer",
+      "module": "cbb_async_fifo_gray",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/fifo-buffer/async-fifo-gray-pointer-cdc-contract.md",
+      "cdc_class": "async-fifo-gray-pointer",
+      "maturity": "unit-verified",
+      "verification": ["cdc", "gray-transition", "overflow-underflow", "ordering"],
+      "test_targets": ["async_fifo"],
+      "limitations": ["power-of-two depth", "coordinated reset before traffic"]
+    },
+    {
+      "reuse": "skid-buffer",
+      "module": "cbb_skid_buffer",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/fifo-buffer/skid-buffer-valid-ready-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["backpressure-stability", "no-loss-duplication"],
+      "test_targets": ["flow_control"]
+    },
+    {
+      "reuse": "stream-register-pipeline-cut",
+      "module": "cbb_stream_register",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/fifo-buffer/stream-register-pipeline-cut-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["backpressure-stability", "latency"],
+      "test_targets": ["flow_control"],
+      "limitations": ["current implementation does not cut the combinational ready path"]
+    },
+    {
+      "reuse": "fixed-priority-arbiter",
+      "module": "cbb_fixed_priority_arbiter",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/arbiters/fixed-priority-arbiter-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["onehot", "mask", "priority-direction"],
+      "test_targets": ["arbiters"],
+      "limitations": ["starvation is possible by design"]
+    },
+    {
+      "reuse": "round-robin-arbiter",
+      "module": "cbb_round_robin_arbiter",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/arbiters/round-robin-arbiter-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["onehot", "mask", "consume-hold", "bounded-fairness-pending-formal"],
+      "test_targets": ["arbiters"]
+    },
+    {
+      "reuse": "credit-counter-outstanding-scoreboard",
+      "module": "cbb_credit_scoreboard",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "wiki": "wiki/cbb/fifo-buffer/credit-counter-outstanding-scoreboard-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["range", "duplicate-id", "sticky-error", "clear"],
+      "test_targets": ["flow_control"]
+    },
+    {
+      "reuse": "stream-mux",
+      "family_reuse": "stream-mux-demux-router",
+      "module": "cbb_stream_mux",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_stream_mux.sv",
+      "wiki": "wiki/cbb/interconnect/stream-mux-demux-router-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["selected-ready", "payload-route", "invalid-selection"],
+      "test_targets": ["stream_router"]
+    },
+    {
+      "reuse": "stream-demux",
+      "family_reuse": "stream-mux-demux-router",
+      "module": "cbb_stream_demux",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_stream_demux.sv",
+      "wiki": "wiki/cbb/interconnect/stream-mux-demux-router-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["onehot-route", "payload-route", "invalid-route"],
+      "test_targets": ["stream_router"]
+    },
+    {
+      "reuse": "axi-lite-register-slice-decoupler",
+      "module": "cbb_axi_lite_register_slice",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_axi_lite_register_slice.sv",
+      "wiki": "wiki/cbb/interconnect/axi-lite-register-slice-decoupler-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["aw-w-independent", "response-dependency", "stall-stability", "drain-decouple"],
+      "test_targets": ["axi_lite_register_slice"],
+      "limitations": ["AXI4-Lite only", "one read and one write outstanding", "drain-then-block policy"]
+    },
+    {
+      "reuse": "sram-wrapper-1p-byte-enable",
+      "family_reuse": "sram-wrapper-1p-2p-byte-enable",
+      "module": "cbb_sram_1p",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/memory/cbb_sram_1p.sv",
+      "wiki": "wiki/cbb/memory/sram-wrapper-1p-2p-byte-enable-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["byte-enable", "read-latency", "invalid-address", "control-reset"],
+      "test_targets": ["sram_1p"],
+      "limitations": ["inferred one-port storage", "array contents do not reset", "no macro claim"]
+    },
+    {
+      "reuse": "parity-codec",
+      "family_reuse": "ecc-parity-syndrome-scrubber",
+      "module": "cbb_parity_codec",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/memory/cbb_parity_codec.sv",
+      "wiki": "wiki/cbb/memory/ecc-parity-syndrome-scrubber-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["clean-parity", "error-injection"],
+      "test_targets": ["integrity"],
+      "limitations": ["detect-only", "no logging or scrub"]
+    },
+    {
+      "reuse": "secded-codec",
+      "family_reuse": "ecc-parity-syndrome-scrubber",
+      "module": "cbb_secded_codec",
+      "implementation": "designs/gpgpu_chiplets/cbb/rtl/memory/cbb_secded_codec.sv",
+      "wiki": "wiki/cbb/memory/ecc-parity-syndrome-scrubber-contract.md",
+      "cdc_class": "none",
+      "maturity": "unit-verified",
+      "verification": ["clean-round-trip", "all-single-bit", "all-double-bit", "classification"],
+      "test_targets": ["integrity"],
+      "limitations": ["single-error correction and double-error detection only", "no logging or scrub"]
+    }
+  ],
+  "deferred": [
+    {
+      "reuse": "clock-gate",
+      "reason": "Requires a selected characterized ICG cell, test-enable contract, synthesis mapping and CTS/STA evidence."
+    },
+    {
+      "reuse": "sram-wrapper-2p",
+      "reason": "Port collision and read-under-write semantics are not frozen by MAS."
+    },
+    {
+      "reuse": "ecc-background-scrubber",
+      "reason": "Memory arbitration, rate, logging, poison and reset policy require a concrete protected memory instance."
+    },
+    {
+      "reuse": "full-axi4-register-slice",
+      "reason": "Burst, ID, ordering and outstanding semantics belong to the data-fabric architecture, not AXI4-Lite CBB."
+    }
+  ]
+}

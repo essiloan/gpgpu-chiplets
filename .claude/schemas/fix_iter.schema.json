@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/fix_iter.schema.json",
+  "title": "FixIter (cadence_harness)",
+  "description": "Iteration counter — per-agent and global caps that break deadlocks. Strict (additionalProperties:false). Identical contract to Babel; correlation_ids dedup identical failing artifacts so re-runs don't inflate the count.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["per_agent", "global", "correlation_ids"],
+  "properties": {
+    "per_agent": {
+      "type": "object",
+      "description": "Map of agent slug -> fix iteration count.",
+      "additionalProperties": {"type": "integer", "minimum": 0},
+      "properties": {
+        "bba-architect": {"type": "integer", "minimum": 0},
+        "bba-guru-rtl": {"type": "integer", "minimum": 0},
+        "bba-guru-verification": {"type": "integer", "minimum": 0},
+        "bba-guru-synthesis": {"type": "integer", "minimum": 0},
+        "bba-guru-pd": {"type": "integer", "minimum": 0}
+      }
+    },
+    "global": {"type": "integer", "minimum": 0, "maximum": 10, "description": "Hard cap on total fix iterations across the design — the deadlock-breaker."},
+    "correlation_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "description": "sha256 of each unique failing artifact; same correlation_id counted once."
+    },
+    "last_updated": {"type": "string", "format": "date-time"}
+  }
+}

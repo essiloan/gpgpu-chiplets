@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_unreachability_claims",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "policy": "NO 'mathematical ceiling' accepted without formal / elaboration-constant / controllability proof; else 'unproven-needs-obligation'.",
+  "existing_claim_downgraded": {
+    "source": "coverage/ceiling_analysis.json",
+    "original": "70% toggle mathematically unreachable",
+    "downgraded_to": "observed-with-current-stimulus 28.9% toggle",
+    "reason": "the ceiling_analysis math only subtracts an UNAUTHORIZED whole-M15 removal (->30.3%); it is an arithmetic bound on ONE hypothetical exclusion, NOT a controllability/formal proof that the remaining 45636-point toggle space cannot reach 70% under legal stimulus."
+  },
+  "per_class_h_points": 0,
+  "claims": [
+    {
+      "class": "d_m15_product_control",
+      "points": "store_q.data/.check",
+      "proof_basis": "formal",
+      "evidence": "formal/P-DRAM/coi/ + miter 72/0-CEX — proven outside both DRAM must-prove COI; but emits 0 toggle points so not a denominator mover",
+      "status": "proven-non-synth-scaffolding"
+    },
+    {
+      "class": "b_frozen_gpgpu_internals",
+      "points": "gpu_stub 1024-bit datapath low-toggle",
+      "proof_basis": "none",
+      "status": "unproven-needs-obligation",
+      "note": "observed 42.1% toggle; no controllability proof that the wide frozen datapath cannot reach both edges under legal traffic"
+    },
+    {
+      "class": "c_project_integration_wrappers",
+      "points": "1024-bit AXI wdata/rdata, HIPI flit/CRC9",
+      "proof_basis": "none",
+      "status": "unproven-needs-obligation"
+    },
+    {
+      "class": "f_m11_partial_failclosed",
+      "points": "HIPI endpoint wide buses",
+      "proof_basis": "partial-structural",
+      "status": "unproven-needs-obligation",
+      "note": "M11 datapath fail-closed until OI-HIPI-002/003/004 profile decided; low toggle is scope-gated not proven-unreachable"
+    },
+    {
+      "class": "g_m17_m18_evidence_pending",
+      "points": "M17 scan/mbist",
+      "proof_basis": "none",
+      "status": "unproven-needs-obligation",
+      "note": "DFT ports evidence-sized post-synthesis (UD-003); coverage pending"
+    }
+  ],
+  "conclusion": "Zero points qualify for class (h) genuinely-unreachable at merged-DB granularity. Any target relief must come from an AUTHORIZED tiered-signoff DECISION (user), not from an unreachability claim."
+}

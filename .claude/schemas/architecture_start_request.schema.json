@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_start_request.schema.json",
+  "title": "Architecture Start Request (cadence_harness)",
+  "description": "Strongly-typed entry point for one bba-architect run (plan §7.1). The coordinator freezes this at run creation from the design idea + the requested/resolved profile axes; it is the immutable statement of WHAT this run was asked to produce and under WHICH profile. Replaces free-text `/bba-architect <name>` intent so a run is reproducible and resumable without session memory. Written once to designs/<name>/architecture/architecture_start_request.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_name", "trigger", "profiles", "requested_at"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": ["string", "null"], "description": "ARCH-<design>-<timestamp>; assigned by the coordinator at RUN_CREATED."},
+    "trigger": {"type": "string", "enum": ["new-idea", "arch-needs-fix", "explicit-invoke", "resume"], "description": "Why this run started. arch-needs-fix carries a source_issue; resume rebinds an existing flow_id."},
+    "source_issue": {"type": ["string", "null"], "description": "The .handoff/ label or issue id that triggered an arch-needs-fix run."},
+    "idea_paths": {"type": "array", "description": "Resolved designs/<name>/idea/*.md inputs frozen at start.", "items": {"type": "string"}},
+    "idea_set_id": {"type": ["string", "null"], "description": "Content-addressed id over the idea input set (sha256-prefixed)."},
+    "profiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The frozen architecture_profile axes governing this run.",
+      "required": ["release_claim"],
+      "properties": {
+        "prd_depth": {"type": "string", "enum": ["seed", "standard", "full"], "default": "standard"},
+        "authority_strictness": {"type": "string", "enum": ["advisory", "strict"], "default": "strict"},
+        "acir_coverage": {"type": "string", "enum": ["none", "partial", "full"], "default": "partial", "description": "How much of the ACIR vertical-slice set (plan §8) this run must populate. H1 spine runs may be 'none'; H3+ raises it."},
+        "review_lanes": {"type": "array", "items": {"type": "string"}, "description": "Review lanes required (plan §10.3); the main reviewer must reproduce all HIGH+."},
+        "release_claim": {"type": "string", "enum": ["inventory-only", "structural", "cross-authority", "model-executed", "mutation-demonstrated", "independently-reviewed"], "description": "The evidence claim this release is allowed to assert. Maps to the minimum MIN evidence_grade floor enforced at fan-in."}
+      }
+    },
+    "design_iteration_limit": {"type": "integer", "minimum": 1, "default": 3},
+    "global_feedback_limit": {"type": "integer", "minimum": 1, "default": 10},
+    "requested_at": {"type": "string", "description": "ISO-8601 UTC."},
+    "requested_by": {"type": ["string", "null"], "description": "Invoking principal (user/agent), for the audit trail."}
+  }
+}

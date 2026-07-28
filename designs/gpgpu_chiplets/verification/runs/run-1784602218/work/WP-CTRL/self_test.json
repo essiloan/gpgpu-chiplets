@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784602218",
+  "package_id": "WP-CTRL",
+  "verif_candidate_id": "VER-C-CTRL-1784602218",
+  "rtl_candidate_id": "RTL-C-0018",
+  "backend": "verilator",
+  "backend_version": "5.050",
+  "overall_rc": 1,
+  "suites": [
+    {
+      "suite": "csr",
+      "top": "tb_system_csr",
+      "build_rc": 1,
+      "sim_rc": 0,
+      "markers": {
+        "begin_count": 3,
+        "check_pass": 5,
+        "check_fail": 1,
+        "final_verdict": "fail"
+      }
+    },
+    {
+      "suite": "sec",
+      "top": "tb_security_policy",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "begin_count": 9,
+        "check_pass": 34,
+        "check_fail": 2,
+        "final_verdict": "fail"
+      }
+    },
+    {
+      "suite": "tap",
+      "top": "tb_jtag_tap",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "begin_count": 8,
+        "check_pass": 13,
+        "check_fail": 0,
+        "final_verdict": "pass"
+      }
+    },
+    {
+      "suite": "dft",
+      "top": "tb_dft_lifecycle",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "begin_count": 9,
+        "check_pass": 22,
+        "check_fail": 2,
+        "final_verdict": "fail"
+      }
+    },
+    {
+      "suite": "lsc",
+      "top": "tb_local_system_controller",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "begin_count": 10,
+        "check_pass": 38,
+        "check_fail": 0,
+        "final_verdict": "pass"
+      }
+    },
+    {
+      "suite": "fab",
+      "top": "tb_axil_ctrl_fabric",
+      "build_rc": 1,
+      "sim_rc": null,
+      "markers": {
+        "final_verdict": "not_run",
+        "begin_count": 0,
+        "check_pass": 0,
+        "check_fail": 0
+      }
+    },
+    {
+      "suite": "wrp",
+      "top": "tb_multidie_wrapper",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "begin_count": 9,
+        "check_pass": 15,
+        "check_fail": 0,
+        "final_verdict": "pass"
+      }
+    },
+    {
+      "suite": "srcid",
+      "top": "tb_src_id_remap",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "begin_count": 4,
+        "check_pass": 4,
+        "check_fail": 0,
+        "final_verdict": "pass"
+      }
+    }
+  ],
+  "write_scope_honored": true,
+  "frozen_rtl_edit": false
+}

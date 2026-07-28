@@ -1,0 +1,13 @@
+{
+  "partition": "WCMR1",
+  "process_rc": 0,
+  "elapsed_s": 81.4,
+  "watchdog_s": 2400,
+  "watchdog_fired": false,
+  "jg_proj": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/WCMR1/fpv_proj_c31r4_wcmr1",
+  "log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/WCMR1/logs/WCMR1.jg.log",
+  "verif_candidate_id": "RTL-C-0031",
+  "run_tag": "run-1784968458",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "completion_source": "poll_detected"
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "module_id": "M16",
+  "module_name": "jtag_tap_debug_gateway",
+  "package_id": "wp-module-contracts-dft",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "domain": "TCK/clk_sys",
+  "parent_module": "M01",
+  "role": "IEEE 1149.1 TAP controller with BYPASS/IDCODE/USER_DR instructions, debug access port via AXI4-Lite gateway",
+  "requirement_refs": ["SYS-057", "SYS-078", "SYS-079"],
+  "user_decisions_applied": ["UD-003", "UD-005"],
+
+  "ports": {
+    "jtag_interface": [
+      {"name": "TCK", "direction": "input", "width": 1, "description": "Test clock, asynchronous to all functional roots; clocks TAP and test access logic only"},
+      {"name": "TMS", "direction": "input", "width": 1, "description": "TAP state control; supports TMS reset sequence independent of TRST_n"},
+      {"name": "TDI", "direction": "input", "width": 1, "description": "Serial test data input"},
+      {"name": "TDO", "direction": "output", "width": 1, "description": "Serial test data output; driven only in selected Shift-IR/Shift-DR states via tdo_oe"},
+      {"name": "tdo_oe", "direction": "output", "width": 1, "description": "TDO pad-level output enable; high-Z when not in shift state"},
+      {"name": "TRST_n", "direction": "input", "width": 1, "optional": true, "description": "Async TAP reset; presence determined by package profile (OI-DFT-004 blocker)"}
+    ],
+    "system_interface": [
+      {"name": "clk_sys", "direction": "input", "width": 1, "description": "Functional system clock for gateway CDC termination"},
+      {"name": "rst_sys_n", "direction": "input", "width": 1, "description": "Active-low system reset; changes gateway epoch, blocks new requests"},
+      {"name": "axi4l_m_awaddr", "direction": "output", "width": 64, "description": "AXI4-Lite master address (full 64-bit ADDRMAP_V1 decode)"},
+      {"name": "axi4l_m_awvalid", "direction": "output", "width": 1},
+      {"name": "axi4l_m_awready", "direction": "input", "width": 1},
+      {"name": "axi4l_m_wdata", "direction": "output", "width": 32},
+      {"name": "axi4l_m_wstrb", "direction": "output", "width": 4},
+      {"name": "axi4l_m_wvalid", "direction": "output", "width": 1},
+      {"name": "axi4l_m_wready", "direction": "input", "width": 1},
+      {"name": "axi4l_m_bresp", "direction": "input", "width": 2},
+      {"name": "axi4l_m_bvalid", "direction": "input", "width": 1},
+      {"name": "axi4l_m_bready", "direction": "output", "width": 1},
+      {"name": "axi4l_m_araddr", "direction": "output", "width": 64},
+      {"name": "axi4l_m_arvalid", "direction": "output", "width": 1},
+      {"name": "axi4l_m_arready", "direction": "input", "width": 1},
+      {"name": "axi4l_m_rdata", "direction": "input", "width": 32},
+      {"name": "axi4l_m_rresp", "direction": "input", "width": 2},
+      {"name": "axi4l_m_rvalid", "direction": "input", "width": 1},
+      {"name": "axi4l_m_rready", "direction": "output", "width": 1}
+    ],
+    "control_interface": [
+      {"name": "lifecycle_state", "direction": "input", "width": 2, "description": "TEST/DEV/LOCKED from M04 security_policy_agent"},
+      {"name": "auth_result", "direction": "input", "width": 1, "description": "Modeled authorization result (not real RoT)"},
+      {"name": "ingress_owner_jtag", "direction": "output", "width": 1, "description": "JTAG claims ctrl_ingress_mux ownership (to M06)"},
+      {"name": "por_n", "direction": "input", "width": 1, "description": "Power-on reset; forces TAP to TLR state"}
+    ],
+    "instrument_interface": [
+      {"name": "instrument_tdr_out", "direction": "output", "width": 1, "description": "Serial data to M17 instrument network (INSTRUMENT_ACCESS)"},
+      {"name": "instrument_tdr_in", "direction": "input", "width": 1, "description": "Serial data from M17 instrument network"},
+      {"name": "instrument_sel", "direction": "output", "width": 1, "description": "INSTRUMENT_ACCESS instruction active"}
+    ]
+  },
+
+  "fsm": {
+    "type": "IEEE 1149.1 16-state TAP controller",
+    "states": [
+      "Test-Logic-Reset", "Run-Test/Idle",
+      "Select-DR-Scan", "Capture-DR", "Shift-DR", "Exit1-DR", "Pause-DR", "Exit2-DR", "Update-DR",
+      "Select-IR-Scan", "Capture-IR", "Shift-IR", "Exit1-IR", "Pause-IR", "Exit2-IR", "Update-IR"
+    ],
+    "reset_state": "Test-Logic-Reset",
+    "reset_triggers": ["5x TMS=1 sequence (always available)", "TRST_n assertion (if present)"],
+    "tdo_drive_states": ["Shift-DR", "Shift-IR"],
+    "notes": "TAP reset clears instruction/shift/update staging only; does NOT release GPGPU, reset DRAM/HIPI, clear first-fault, or switch lifecycle"
+  },
+
+  "instructions": {
+    "BYPASS": {"opcode": "TBD (OI-DFT-001)", "ir_width": "TBD (OI-DFT-001)", "lifecycle": "all", "behavior": "1-bit bypass register; safe default for unknown opcodes"},
+    "IDCODE": {"opcode": "TBD (OI-DFT-001)", "ir_width": "TBD (OI-DFT-001)", "lifecycle": "all", "behavior": "32-bit IDCODE: version[31:28]/part_number[27:12]/manufacturer_id[11:1]/fixed_1[0]; values TBD (OI-DFT-001)"},
+    "SAMPLE_PRELOAD": {"opcode": "TBD (OI-DFT-001)", "lifecycle": "TEST only", "behavior": "Boundary scan sample/preload on BSDL-eligible static digital I/O"},
+    "EXTEST": {"opcode": "TBD (OI-DFT-001)", "lifecycle": "TEST only", "behavior": "External boundary test; only eligible static digital I/O per BSDL"},
+    "SYSDBG_ACCESS": {"opcode": "TBD (OI-DFT-001)", "lifecycle": "TEST or authorized-DEV; LOCKED denied", "behavior": "TCK->async FIFO->clk_sys policy/decode->async FIFO->TCK; max 1 outstanding AXI4-Lite op"},
+    "INSTRUMENT_ACCESS": {"opcode": "TBD (OI-DFT-001)", "lifecycle": "TEST only", "behavior": "Gateway to segmented project instrument network (scan/OCC/MBIST/stack/HIPI status)"},
+    "SAFE_STATUS": {"opcode": "TBD (OI-DFT-001)", "lifecycle": "all (if implemented)", "behavior": "Optional minimal non-sensitive RO snapshot; single-direction mailbox; no AXI request", "optional": true}
+  },
+
+  "lifecycle_matrix": {
+    "TEST": {"BYPASS": "allow", "IDCODE": "allow", "SAMPLE_PRELOAD": "allow", "EXTEST": "allow", "SYSDBG_ACCESS": "allow", "INSTRUMENT_ACCESS": "allow", "SAFE_STATUS": "allow if implemented"},
+    "DEV_no_auth": {"BYPASS": "allow", "IDCODE": "allow", "SAMPLE_PRELOAD": "deny", "EXTEST": "deny", "SYSDBG_ACCESS": "deny", "INSTRUMENT_ACCESS": "deny", "SAFE_STATUS": "allow if implemented"},
+    "DEV_authorized": {"BYPASS": "allow", "IDCODE": "allow", "SAMPLE_PRELOAD": "deny", "EXTEST": "deny", "SYSDBG_ACCESS": "fixed allowlist + state guards", "INSTRUMENT_ACCESS": "deny", "SAFE_STATUS": "allow if implemented"},
+    "LOCKED": {"BYPASS": "allow", "IDCODE": "allow", "SAMPLE_PRELOAD": "deny", "EXTEST": "deny", "SYSDBG_ACCESS": "deny", "INSTRUMENT_ACCESS": "deny", "SAFE_STATUS": "fixed minimal RO if implemented"}
+  },
+
+  "cdc_design": {
+    "request_path": "TCK -> async request FIFO -> clk_sys",
+    "response_path": "clk_sys -> async response FIFO -> TCK",
+    "fifo_payload": ["opcode", "64-bit PA", "32-bit data", "WSTRB[3:0]", "read/write", "request_sequence", "TAP_epoch", "policy_class"],
+    "max_outstanding": 1,
+    "ownership_handover": "Only when AW/W half, R/B, pending side-effect, and response queue ALL empty",
+    "locked_ownership": "LOCKED never becomes ingress owner"
+  },
+
+  "counters": [],
+
+  "modus_not_on_path_disclosure": {
+    "engine_status": "MODUS_NOT_ON_PATH",
+    "manufacturing_test_claim": "prohibited",
+    "netlist_transform": "none",
+    "impact": "No scan chain insertion, BSDL generation, or pattern generation possible until Modus or equivalent is available"
+  },
+
+  "blockers": [
+    {
+      "id": "OI-DFT-001",
+      "parameter": "IR_WIDTH, opcode map, IDCODE manufacturer/part/version, reset-selected instruction, BSDL attributes",
+      "owner": "architecture + licensed IEEE text + package identity",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Licensed IEEE 1149.1-2013 text review, private instruction count, package/manufacturer identity assignment",
+      "fail_closed_behavior": "All instruction opcodes remain TBD; TAP RTL cannot be finalized; boundary scan collateral cannot be generated"
+    },
+    {
+      "id": "OI-DFT-004",
+      "parameter": "TRST_n pin presence/absence",
+      "owner": "architecture (package/pad/TAP physical profile)",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Package profile selects 4-pin or 5-pin TAP; pull resistor and pad assignment",
+      "fail_closed_behavior": "Pin count unresolved; TMS-only reset path must be proven regardless; TRST_n remains optional input"
+    },
+    {
+      "id": "OI-DFT-006",
+      "parameter": "HIPI test/loopback profile for PHY-native test via INSTRUMENT_ACCESS",
+      "owner": "architecture (selected P5/PHY/package profile)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Security review + endpoint behavior + selected P5 physical profile",
+      "fail_closed_behavior": "No HIPI PHY test capability via instrument gateway; PRBS/loopback/lane-repair remain disabled/unadvertised"
+    }
+  ],
+
+  "design_rules": [
+    "TAP reset only clears TAP-local state; accepted clk_sys transactions complete per system protocol",
+    "TCK stopping must not block functional logic progress (reset release, clock enable, refresh, thermal)",
+    "Unknown/unimplemented opcode selects BYPASS safe behavior",
+    "TDO must have pad-level output enable; only active during Shift-IR/Shift-DR",
+    "SYSDBG_ACCESS re-checks lifecycle/auth/ADDRMAP_V1/register-access/side-effect in clk_sys domain",
+    "No RISC-V Debug DTM/DMI/DM claim; no halt/resume/single-step/abstract-command",
+    "JTAG timeout is debugger/reporting only; cannot generate AXI protocol response or system reset"
+  ]
+}

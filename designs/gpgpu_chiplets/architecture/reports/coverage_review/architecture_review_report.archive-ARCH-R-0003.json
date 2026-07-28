@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture_review_report",
+  "worker": "bba-arch-review",
+  "stage": "review",
+  "review_variant": "coverage_scope_semantic_review",
+  "design_name": "gpgpu_chiplets",
+  "independent_of_builder_conclusion": true,
+  "contract_version_reviewed": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "architecture_candidate_id": "ARCH-C-0005",
+  "candidate_binding": {"rtl_candidate_id": "RTL-C-0009","arch_release_id": "ARCH-R-0002","arch_candidate_id": "ARCH-C-0005","verif_candidate_id": "VER-C-DF47904FF3DC","coverage_run": "run-1784211569"},
+  "status": "pass",
+  "verdict_summary": {"critical": 0,"high": 0,"medium": 1,"low": 0,"blocking_findings": 0,"verdict": "0C/0H — coverage_gate stays BLOCKED (no closure claimed)"},
+  "lanes_reviewed": ["decision_fidelity","seven_binding_conditions_machine_encoded","denominator_integrity_and_checker_coverage","requirement_conservation","no_closure_honesty","no_rtl_semantic_impact","supersession_legitimacy"],
+  "findings": [{"finding_id": "FND-COVREV-001","severity": "medium","category": "gate_coverage_denominator","candidate_id": "ARCH-C-0005","object_ids": ["reports/coverage_static/coverage_static_gate.py","reports/coverage_static/architecture_static_report.json","contracts/coverage/per_point_partition.json"],"evidence": [{"path": "reports/coverage_static/coverage_static_gate.py","pointer": "COV-2-EXHAUST + COV-3 hardcoded CANON; MUT_EXPECT M-1..M-7 no ghost-object mutation"}],"invariant": "exhaustiveness must bind the partition global to the independently-measured instrumented universe (sha256-bound coverage DB), and the mutation suite must include a universe-omission (ghost-object) mutation (plan 3.1).","reproduction": "COV-2 compares sum(class.total) to author-written global_total; COV-3 compares to hardcoded (907,1148,45636); neither opens denominator_audit.json/system_merged.dat; a point in the DB omitted from both a class and global passes silently; no ghost-object mutation in M-1..M-7.","downgrade_reason": "NOT HIGH: an omitted point cannot be reproduced from the handed read-set (binary coverage DB out-of-set, no Bash); dual-basis numerator-invariance (706/789/13187) + sha256-bound denominator_audit anchor corroborate universe stability; residual risk low.","owner_package": "wp-coverage-static-gate","blocking": false,"status": "open"}],
+  "coverage_declaration": {"manifest_object_count": 16,"objects_read": 15,"objects_reviewed": 16,"unread_objects": ["reports/coverage_static/mutations/M-1..M-7/** (77 fixture files; spot-read + verified deterministic generator)","verification/runs/run-1784211569/coverage/{denominator_audit.json,system_merged.dat,ceiling_analysis.json,coverage_eligibility_manifest.json,system_coverage_summary.json,coverage_metric_ledger.json} (referenced-by-hash, out-of-read-set)"],"unchecked_objects": ["on-disk sha256 of RTL-C-0009/mas/PRD/formal-freshness/system_merged.dat (relied on static gate COV-8 recompute)","mutation-catch re-execution (verified via deterministic generator + on-disk M-6 fixture)"],"byte_coverage_complete": true,"byte_coverage_scope_note": "complete over the coverage-authority contract+report layer (the review scope); out-of-scope binary coverage DB + mutation-fixture bytes explicitly declared unread above","reverse_discovery_performed": true,"reverse_discovery_scope_note": "performed on the 8-class classification partition (independent re-summation + cross-class scan proving MECE/closure); NOT on the binary coverage DB (out-of-set) — basis of FND-COVREV-001"},
+  "notes": {"COV-DRIFT-001": "already MEDIUM by design and reconciled (gen-B canonical, gen-A SUPERSEDED w/ retained chain) — not re-raised."}
+}

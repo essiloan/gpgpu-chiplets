@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "error": "VERILATOR_NO_COMPLETION",
+  "backend": "verilator",
+  "test_verdict": "fail",
+  "process_return_code": 0,
+  "completed": false,
+  "verdict_markers": {
+    "positive_verdict": false,
+    "run_complete": false,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "WP-CTRL-DFT",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-CTRL-DFT"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-CTRL-DFT"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-CTRL-DFT"
+      }
+    }
+  },
+  "log_path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-ctrl-dft-sim/job-ctrl-dft-sim_20260716_150452_2382131_678520/stdout.log",
+  "summary_path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-ctrl-dft-sim/coverage_summary.txt"
+}

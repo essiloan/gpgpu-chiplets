@@ -1,0 +1,51 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2026.03 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: Practical_Training
+    User Name: s8
+    Printed on: Saturday, Jul25, 2026 01:01:10 AM CST
+    Working Directory: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/formal/LAUNCH_GATE/fpv_proj_c31_rerun
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 7
+          assumptions     : 0                   
+           - approved     : 0                   
+           - temporary    : 0                   
+          assertions      : 2                   
+           - proven       : 0                   ( 0.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 2                   ( 100.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 5                   
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 5                   ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+-----------------------------------------------------------------------------------------------------------------------------
+       Name                                                                 |    Result    |  Engine  |  Bound  |  Time    
+-----------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]------------------------------------------------------------------------------------------------------------
+[1]   wp_launch_gate_fpv_top.LAUNCH_GATE_ENFORCEMENT_FWD                         cex             N             3    0.001 s      
+[2]   wp_launch_gate_fpv_top.LAUNCH_GATE_ENFORCEMENT_FWD:precondition1           covered         N             3    0.001 s      
+[3]   wp_launch_gate_fpv_top.LAUNCH_GATE_ENFORCEMENT                             cex             N             3    0.001 s      
+[4]   wp_launch_gate_fpv_top.LAUNCH_GATE_ENFORCEMENT:precondition1               covered         PRE           1    0.000 s      
+[5]   wp_launch_gate_fpv_top.COV_LAUNCH_GATE_ASSERTED                            covered         PRE           1    0.000 s      
+[6]   wp_launch_gate_fpv_top.COV_LAUNCH_GATE_DEASSERTED                          covered         PRE           1    0.000 s      
+[7]   wp_launch_gate_fpv_top.COV_DB_FIRE                                         covered         N             3    0.001 s      

@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "m13_preseal_microround_evidence",
+  "design": "gpgpu_chiplets",
+  "scope": "M13 hipi_ctrl_cdc_bridge.sv RTL-C-0020 PRE-SEAL micro-round",
+  "generated_at": "2026-07-22T02:21:00+00:00",
+  "dut_sha256": "26f0f3067c5b53ad5e08bd89fd14227f01854b123a0502aec53a704ea3caa58a",
+  "rtl_candidate_baseline_id": "RTL-C-0020",
+  "rtl_candidate_baseline_m13_sha256": "cbbdba65e5ff7f3f3da69d2e273899dafca8ae6552f14ce9ff1905cd97d49654",
+  "task1_fpv": {
+    "engine": "jaspergold",
+    "engine_version": "2026.03",
+    "engine_modes": ["Hp", "N", "Tri"],
+    "engine_resolved_path": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "license": "jasper_papp (fpv/fao not on host)",
+    "tcl_sha256_ref": "see formal/fpv_m13.tcl",
+    "fpv_top_src": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/src/fpv_m13_top.sv",
+    "clocks": ["clk_hipi", "clk_sys"],
+    "resets": ["!rst_hipi_n (clk_hipi)", "!rst_sys_n (clk_sys)"],
+    "per_property_time_limit_s": 120,
+    "properties": {
+      "P1_one_req_per_roundtrip": {
+        "formulation": "req_valid_hipi |=> (!req_valid_hipi) until dut.rsp_received_hipi",
+        "intent": "M5-equivalence invariant: only one mailbox-source req pulse per semantic round-trip",
+        "result": "cex",
+        "cex_length_cycles": 8,
+        "engine": "N",
+        "wall_time_s": 0.0,
+        "interpretation": "MUTANT-OBSERVABLE: there exists legal AXI stimulus (back-to-back fast-response race, 8 cycles) where req_valid_hipi can pulse a 2nd time before the 1st txn's rsp_received_hipi arrives -- the M5 mutation's data_latch-overwrite trigger is reachable."
+      },
+      "P2_no_admit_during_inflight": {
+        "formulation": "(mstate == MS_INFLIGHT) |-> (!s_axil_aw_ready && !s_axil_ar_ready)",
+        "intent": "Single-outstanding AXI admission interlock (re-used for M7-replacement catch)",
+        "result": "proven",
+        "engine": "N",
+        "wall_time_s": 0.0,
+        "interpretation": "The slave-port AXI side never admits a 2nd AW/AR while a txn is outstanding. PROVEN, no bound."
+      }
+    },
+    "covers": {
+      "c_p3a_inflight_reachable": {"result": "covered", "engine": "N", "length_cycles": 6, "via": "incidental trace P1_one_req_per_roundtrip"},
+      "c_p3b_re_arm_after_inflight": {"result": "covered", "engine": "N", "length_cycles": 8, "via": "incidental trace P1_one_req_per_roundtrip"},
+      "assumption_preconditions": {"count": 5, "all_covered": true, "note": "all 5 assume-property preconditions covered; vacuity_freed"}
+    },
+    "vacuity_status": "NOT_VACUOUS -- all assumption preconditions covered AND c_p3a (INFLIGHT reachable) AND c_p3b (FSM re-arms to IDLE and issues a 2nd txn) both covered",
+    "over_constraint_check": "only AXI-Lite legal stability assumptions (valid held until ready) + downstream B/R legal stability; no over-constraint that excludes normal transactions",
+    "summary_counts": {
+      "assertions_total": 2,
+      "assertions_proven": 1,
+      "assertions_cex": 1,
+      "covers_total": 9,
+      "covers_covered": 9,
+      "covers_unreachable": 0,
+      "undetermined": 0,
+      "unknown": 0,
+      "error": 0
+    },
+    "log_path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/logs/fpv_m13_FINAL_stdout.log",
+    "job_runner_result": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/logs/job_logs/jg_fpv_m13_rtlc0020_preseal_task1.result.json"
+  },
+  "task2_equivalence": {
+    "method_a_argument_from_invariant": {
+      "used": false,
+      "reason": "Cannot use: P1 was NOT proven (CEX found). The argument 'if P1 PROVEN then M5 unobservable' is structurally correct but P1 is falsifiable -- so the implication is moot for M5 equivalence."
+    },
+    "method_b_dynamic_differential": {
+      "used": true,
+      "method": "targeted directed TBs on both clean DUT and M5 mutant with the specific FPV-CEX scenario (abort recovery, fast back-to-back)",
+      "tb_abort_observable": {
+        "path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/tb_m13_abort_observable.sv",
+        "clean_result": "PASS with S3_m5_passthrough_* -- write3 reaches downstream (no observable difference here, source-side round-trip self-heals via req mailbox)",
+        "m5_result": "PASS with S3_m5_passthrough_* -- same behavior as clean",
+        "finding": "Abort-recovery path is NOT a divergence point because the req mailbox completes its own round-trip independent of the AXI response."
+      },
+      "tb_fast_back_to_back": {
+        "path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/tb_m13_fast_back_to_back.sv",
+        "clean_result": "PASS 5/5 AWs reach downstream",
+        "m5_result": "PASS 5/5 AWs reach downstream",
+        "finding": "Under the negedge-race-free AXI driver, the back-to-back timing has enough spacing that the divergence window is missed. The FPV CEX exists at perfect-edge timing that the directed TB does not hit."
+      },
+      "dynamic_differential_verdict": "DYNAMIC-DIVERGENCE-NOT-REPRODUCED -- but the FPV CEX (8-cycle, formal proof) stands as the load-bearing evidence that M5 IS observable under legal stimulus. The directed TB's failure to reproduce is a coverage gap of the TB, not a refutation of the formal CEX."
+    },
+    "equivalence_verdict": "NOT-EQUIVALENT (M5 observable per FPV CEX)",
+    "open_items": [
+      "The exact FPV CEX waveform could not be dumped to a file for cycle-by-cycle public inspection (JasperGold 2026.03 waveform-export API not available under jasper_papp license on this host). The CEX existence, length, and engine verdict are captured in the stdout log."
+    ]
+  },
+  "task3_replacement_mutation": {
+    "mutant_path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/mut_dut/M7_replacement_single_outstanding_admission.sv",
+    "edit_description": "In MS_INFLIGHT case, add a branch that admits s_axil_aw_valid (latches aw_addr_r/aw_prot_r/is_write_r, returns mstate to MS_WRITE); ALSO mutate the assign s_axil_aw_ready to assert in MS_INFLIGHT (was MS_IDLE only).",
+    "tb_path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/tb_m13_admission_interlock.sv",
+    "scenario": "Issue write1 (0xCAFE / 0xAA); while write1 outstanding (B pending, slave 4-cycle latency), drive write2's AW (0xBEEF) for 8 cycles; observe s_axil_aw_ready in MS_INFLIGHT.",
+    "clean_dut_result": "PASS 4/4 (S_inflight_was_active=1, S_no_2nd_aw_admitted_in_inflight=1, S_only_1_downstream_AW=1, S_downstream_aw_addr_is_CAFE=1)",
+    "m7_mutant_result": "FAIL 3/4 (S_no_2nd_aw_admitted_in_inflight=0; admission interlock broken)",
+    "verdict": "CAUGHT",
+    "no_white_box_injection": true,
+    "stimulus_is_pure_axi_boundary": true
+  },
+  "task4_full_rerun": {
+    "directed_suite": {
+      "script": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/run_directed.sh",
+      "result": "PASS 13/13 checks / 124 txns",
+      "log_excerpt": "BB_TEST_END tb_m13_mailbox_fsm PASS passes=13 fails=0 txns=124"
+    },
+    "slang_lint": {
+      "runner_job": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/jobs/slang_m13.json",
+      "result": "rc=0, 0 errors, 1 warning (ignorable: -Wno-fatal unknown option)",
+      "stdout_path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/logs/job_logs/slang_m13_preseal_rerun.stdout.log"
+    },
+    "verilator_lint": {
+      "runner_job": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/jobs/verilator_m13.json",
+      "result": "rc=0, clean compile",
+      "stdout_path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/logs/job_logs/verilator_m13_preseal_rerun.stdout.log"
+    },
+    "mutation_suite": {
+      "script": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/run_mutations.sh",
+      "results_path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/mutation_results.txt",
+      "baseline_pass": true,
+      "applicable_mutations": ["M1", "M2", "M3", "M4", "M6", "M7-replacement"],
+      "applicable_caught": ["M1", "M2", "M3", "M4", "M6", "M7-replacement"],
+      "m5_status": "NOT EQUIVALENT_MUTANT -- OBSERVABLE per FPV CEX",
+      "stats": {"applicable": 6, "caught": 6, "equivalent": 0, "observable_not_equivalent": 1}
+    },
+    "rtlc0020_baseline_reconfirm": {
+      "script": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/baseline_reconfirm.py",
+      "result": "303/304 manifest files byte-identical to RTL-C-0020; SOLE DELTA = M13 (hipi_ctrl_cdc_bridge.sv cbbdba65 -> 26f0f306)",
+      "m14_dram_stack_controller_sha256": "abbb8ad60423f569495ee33e315523cf8e1d45fa1c016ff4fabadb1d6dfe126d (matches RTL-C-0020)",
+      "m15_dram_stack_blackbox_sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f (matches RTL-C-0020)",
+      "gpgpu_core_285_files_all_match": true,
+      "m13_sole_delta_confirmed": true
+    }
+  },
+  "honest_open_items": [
+    "TASK-1 P1 (M5-equivalence invariant) is FALSIFIED by an 8-cycle JasperGold CEX -- this means M5 is NOT EQUIVALENT_MUTANT. The directed-TB-dynamic reproduction of the divergence was NOT achieved (TB coverage gap, not a refutation), but the formal CEX stands as the load-bearing evidence per the task spec ('formal proof over code-reading').",
+    "TASK-2 method (a) is structurally inapplicable because P1 is not PROVEN.",
+    "TASK-2 method (b) dynamic differential did NOT reproduce the divergence -- this is reported honestly as a TB-coverage gap, not as proof of equivalence.",
+    "The exact CEX waveform could not be dumped to a public file for cycle-by-cycle inspection (waveform-export API not available under jasper_papp license on this host). The CEX existence/length/engine/verdict are captured in fpv_m13_FINAL_stdout.log.",
+    "BOTTOM LINE: M5 is NOT machine-proven EQUIVALENT_MUTANT (N). 6/6 applicable mutations (M1/M2/M3/M4/M6/M7-replacement) are CAUGHT (Y).",
+    "The user's premise that M5 should be sealed as EQUIVALENT_MUTANT + a replacement mutation added is only PARTIALLY met: the replacement (M7) is added and CAUGHT, but M5 is NOT EQUIVALENT_MUTANT per FPV -- it is OBSERVABLE on a legal fast-response race condition."
+  ],
+  "bottom_line": {
+    "m5_machine_proven_equivalent_mutant": "N",
+    "applicable_mutations_caught_6_of_6": "Y",
+    "m5_formal_status": "OBSERVABLE (NOT EQUIVALENT) -- 8-cycle JasperGold CEX to P1_one_req_per_roundtrip"
+  }
+}

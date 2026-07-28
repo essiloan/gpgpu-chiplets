@@ -1,0 +1,45 @@
+{
+  "valid": true,
+  "error": null,
+  "backend": "verilator",
+  "test_verdict": "pass",
+  "process_return_code": 0,
+  "completed": true,
+  "verdict_markers": {
+    "positive_verdict": true,
+    "run_complete": true,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "WP-LINK:tb_m11_failclosed",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": 0,
+        "denominator": 0,
+        "pct": 0.0,
+        "backend": "verilator",
+        "scope": "WP-LINK:tb_m11_failclosed"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": 0,
+        "denominator": 0,
+        "pct": 0.0,
+        "backend": "verilator",
+        "scope": "WP-LINK:tb_m11_failclosed"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": 93,
+        "denominator": 3862,
+        "pct": 2.4,
+        "backend": "verilator",
+        "scope": "WP-LINK:tb_m11_failclosed"
+      }
+    }
+  },
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/sim.log.normalized",
+  "summary_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/coverage_summary.txt"
+}

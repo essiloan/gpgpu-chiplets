@@ -1,0 +1,16 @@
+{
+  "job_id": "build_endpoint",
+  "test_id": "laneA_build_endpoint",
+  "backend": "verilator",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable 2>/dev/null; exec /home/s8/.local/bin/verilator --binary --timing -Wno-fatal -Wno-ENUMVALUE -Wno-WIDTHEXPAND -Wno-UNOPTFLAT -Wno-UNUSEDPARAM -Wno-UNUSED -Wno-DECLFILENAME -Wno-MULTIDRIVEN -Wno-INITIALDLY -Wno-PINMISSING -Wno-IMPLICIT -Wno-CASEINCOMPLETE -Wno-PINCONNECTEMPTY -Wno-ALWNEVER -CFLAGS -fcoroutines -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/_laneA_probe_1784644561/sim_endpoint/filelist.f --top-module tb_hipi_endpoint -Mdir /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/_laneA_probe_1784644561/sim_endpoint/obj --build-jobs 4 -o /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/_laneA_probe_1784644561/sim_endpoint/Vtb_hipi_endpoint"
+  ],
+  "command_digest": "28d6be83747b0a1045faf3f9eb62839793def499536c4b6ffb07865f52fe8254",
+  "timeout_s": 300,
+  "candidate_id": "VER-C-RTL-C-0020",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

@@ -1,0 +1,13 @@
+{
+  "job_id": "RTL-C-0027-LINT-304",
+  "command": [
+    "bash",
+    "-c",
+    "exec /home/s8/.local/bin/slang --lint-only -f /home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0027/src/lint_full_304.f"
+  ],
+  "shell": false,
+  "timeout_s": 600,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0027/job_logs",
+  "expect_rc": 0
+}

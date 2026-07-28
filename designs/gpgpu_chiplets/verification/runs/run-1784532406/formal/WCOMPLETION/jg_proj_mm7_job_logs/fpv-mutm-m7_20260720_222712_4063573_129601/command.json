@@ -1,0 +1,23 @@
+{
+  "job_id": "fpv-mutm-m7",
+  "test_id": "fpv-mutm-m7-RTL-C-0018",
+  "backend": "jaspergold",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_proj_mm7",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/mutm_M7.tcl"
+  ],
+  "command_digest": "3a79f454221c7985c1dd44bd34b1ec217431fad17825e00fefdf8c605e2e3c06",
+  "timeout_s": 900,
+  "candidate_id": "RTL-C-0018",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

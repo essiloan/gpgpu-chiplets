@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verif_dynamic_report.schema.json",
+  "title": "Verif Dynamic Report (cadence_harness)",
+  "description": "Dynamic-stage (simulation regression) report: the aggregate over the per-job verification_job_result set that survived dynamic fan-in. Carries job pass/fail/not-run counts, failure clusters (grouped by typed failure class), and coverage-db references consumed by the coverage stage. It never merges cross-backend coverage into a percentage. Inlines verif_stage_envelope via allOf. bba-guru-verification refactor plan §8.2/§14.2.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "verif_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "verif_dynamic_report"},
+    "stage": {"const": "dynamic"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["job_count", "jobs_passed", "jobs_failed", "jobs_not_run"],
+      "properties": {
+        "job_count": {"type": "integer", "minimum": 0, "description": "Total jobs the plan expected (== verification_dynamic_fanin.expected length)."},
+        "jobs_passed": {"type": "integer", "minimum": 0},
+        "jobs_failed": {"type": "integer", "minimum": 0},
+        "jobs_not_run": {"type": "integer", "minimum": 0, "description": "Expected jobs with no terminal result — the gate treats missing evidence as not-passed, never as pass."},
+        "failure_clusters": {"type": "array", "description": "Failures grouped by typed class (see envelope failure.class) for triage routing.", "items": {"type": "object", "properties": {"class": {"type": "string"}, "count": {"type": "integer", "minimum": 0}, "job_ids": {"type": "array", "items": {"type": "string"}}, "detail": {"type": "string"}}}},
+        "coverage_db_refs": {"type": "array", "description": "Per-backend coverage database pointers handed to the coverage stage (each names one backend + digest; NEVER merged).", "items": {"type": "object", "required": ["backend", "path"], "properties": {"backend": {"type": "string"}, "path": {"type": "string"}, "digest": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}}}}
+      }
+    }
+  }
+}

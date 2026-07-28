@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_test_package.schema.json",
+  "title": "Verification Test Package (cadence_harness)",
+  "description": "Input contract for one compiled test package: the source manifest (path+sha256), the enumerated tests with seed policy, the checkers, the coverage model (bins + exclusions), and the per-test watchdog. Consumed by the test_package stage and expanded into verification_job specs. bba-guru-verification refactor plan §8.1/§9.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["package_id", "sources", "tests"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "package_id": {"type": "string"},
+    "sources": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["test_id", "kind"],
+        "properties": {
+          "test_id": {"type": "string"},
+          "kind": {"type": "string", "enum": ["directed", "random"]},
+          "seed_policy": {"type": ["string", "null"], "description": "fixed | per-run | sweep:<n> — governs seed selection when jobs are expanded."}
+        }
+      }
+    },
+    "checkers": {"type": "array", "items": {"type": "string"}, "description": "Scoreboard/checker component ids present in the package."},
+    "coverage_model": {
+      "type": "object",
+      "properties": {
+        "bins": {"type": "array", "items": {"type": "object"}},
+        "exclusions": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "watchdog_timeout_s": {"type": "integer", "minimum": 1, "description": "Per-test wall-clock watchdog; a job exceeding it is TIMEOUT, not pass."}
+  }
+}

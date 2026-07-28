@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "sources": [
+    {"path": "src/wp_ctrl_pkg.svh",         "sha256": "602e0892408d7923dad3c4c05d33d8a53f0e65e99349ddd083035bf5ff4b2680"},
+    {"path": "src/wp_ctrl_markers.svh",     "sha256": "87f62b4279c70a7a30b0123444345cb23968562e90663c5aa04bad5686f73297"},
+    {"path": "src/wp_ctrl_axil_driver.svh", "sha256": "bf877d5ae2de342f02e89b7e7944f40af6873093e7be9e6e026cfffa28ce47b6"},
+    {"path": "src/wp_ctrl_sva.sv",          "sha256": "5e15333d59685e55640bdff2635f838828e7cb843bae26c69233f097cfc5ea99"},
+    {"path": "src/wp_ctrl_dut_shell.sv",    "sha256": "f49a92717736fa4e9a1f9fdaa5bfa861177ef7feef9ba27bb48a438de819ebcf"},
+    {"path": "src/wp_ctrl_tb_top.sv",       "sha256": "6e11ab5c012aa4a019f03e0b3593e615ce8cff2968e17ec8a8886d1239bb3786"},
+    {"path": "src/wp_ctrl_srcid_tb.sv",     "sha256": "15f4d419d3eee5c3ca593250b75ff394ff3804a1ba76bbbc4bfaa72c83f99337"}
+  ],
+  "tests": [
+    {"test_id": "WP-CTRL-AXIL-01",  "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-AXIL-02",  "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-AXIL-03",  "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-AXIL-04",  "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-AXIL-05",  "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FW-01",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FW-02",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-LC-01",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-LC-02",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FW-03",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-DEC-01",   "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-JTAG-01",  "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-JTAG-02",  "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-DFT-01",   "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-DFT-02",   "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FF-01",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FF-02",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FF-02B",   "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FF-03",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FF-04",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-FF-05",    "kind": "directed", "seed_policy": null},
+    {"test_id": "WP-CTRL-SRCID-01", "kind": "directed", "seed_policy": null}
+  ],
+  "checkers": [
+    "wp_ctrl_sva (P-LC-001, P-FW-*, P-FF-001 single-ack, P-FF-002 sticky, P-FF-* envelope)",
+    "wp_ctrl_tb_top inline scoreboard (BB_TEST_BEGIN/CHECK/END marker protocol)",
+    "wp_ctrl_srcid_tb AXI4 source-ID conservation scoreboard"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"name": "axil_csr_rw_page3_irq_mask",       "type": "functional", "target": "WP-CTRL-AXIL-01/02"},
+      {"name": "axil_decerr_unmapped",             "type": "functional", "target": "WP-CTRL-AXIL-03"},
+      {"name": "axil_slave1_route_rw",             "type": "functional", "target": "WP-CTRL-AXIL-05"},
+      {"name": "fw_aperture_open_post_boot_5pgs",  "type": "functional", "target": "WP-CTRL-FW-01"},
+      {"name": "fw_default_deny_sticky_locked",    "type": "functional", "target": "WP-CTRL-LC-01/FW-02"},
+      {"name": "launch_gate_asserted_operational", "type": "functional", "target": "WP-CTRL-FW-03"},
+      {"name": "decode_miss_decerr",               "type": "functional", "target": "WP-CTRL-DEC-01"},
+      {"name": "jtag_idcode_read_post_tlr",        "type": "functional", "target": "WP-CTRL-JTAG-01"},
+      {"name": "sysdbg_denied_locked",             "type": "functional", "target": "WP-CTRL-JTAG-02"},
+      {"name": "dft_test_mode_entry_exit",         "type": "functional", "target": "WP-CTRL-DFT-01/02"},
+      {"name": "ff_ctrl_leg_watchdog_winner",      "type": "functional", "target": "WP-CTRL-FF-01"},
+      {"name": "ff_aggregator_sticky_hold",        "type": "functional", "target": "WP-CTRL-FF-02"},
+      {"name": "ff_priority_arbitration",          "type": "functional", "target": "WP-CTRL-FF-03"},
+      {"name": "ff_envelope_field_conservation",   "type": "functional", "target": "WP-CTRL-FF-05"},
+      {"name": "axi4_srcid_bid_conservation",      "type": "functional", "target": "WP-CTRL-SRCID-01"},
+      {"name": "axi4_srcid_rid_conservation",      "type": "functional", "target": "WP-CTRL-SRCID-01"}
+    ],
+    "exclusions": [
+      {
+        "name": "frozen_gpgpu_core_internals",
+        "scope": "rtl/gpgpu/** (285 modules)",
+        "rationale": "FROZEN_CORE_READ_ONLY - frozen GPGPU core is outside this package's coverage denominator; not stimulated by WP-CTRL."
+      },
+      {
+        "name": "M10_firewall_enforcement_not_in_shell",
+        "scope": "firewall_default_deny / aperture_enable effect on AXI-Lite legal-page response",
+        "rationale": "STUB_LIMITATION: M07 (axil_ctrl_fabric_1m2s) does NOT consult firewall_default_deny/aperture_enable; that enforcement gate lives in M10 (axi_mem_fabric_2m1s, WP-LINK owned) which is not instantiated in this WP-CTRL shell. FW-02 mut_locked_aperture_not_open and DEC-01 mut_policy_deny_not_okay are converted to obs-based assertions on the M04 invariant (lifecycle+aperture_enable+default_deny). Approval belongs to bba-verif-coverage + the external ledger."
+      },
+      {
+        "name": "M07_0x67_fabric_watchdog_preempted_by_M06",
+        "scope": "CTRL_FABRIC_WATCHDOG (0x67) terminal via slave-side non-response",
+        "rationale": "STUB_LIMITATION on WP-CTRL-FF-01: M06 (ctrl_ingress_mux) sits upstream of M07 and has its own DRAIN_TIMEOUT=64 watchdog (ctrl_ingress_mux.sv:242/256-264) on the same upstream txn (aw_inflight). Because 64 < 256 (FABRIC_TIMEOUT), M06 0x66 DRAIN_STUCK always preempts M07 0x67 on any held write. FF-01 accepts either 0x66 (M06) or 0x67 (M07) as a valid CTRL-leg first-fault winner. Approval belongs to bba-verif-coverage + the external ledger."
+      }
+    ]
+  },
+  "watchdog_timeout_s": 200
+}

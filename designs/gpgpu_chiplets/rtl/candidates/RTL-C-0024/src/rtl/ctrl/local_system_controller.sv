@@ -1,0 +1,258 @@
+// local_system_controller.sv  --  M03
+// 6-state activity FSM + power coordination + boot sequencing + recovery.
+// Authority: architecture/contracts/modules/mgmt/m03_local_system_controller.json
+`default_nettype none
+`timescale 1ns/1ps
+
+module local_system_controller (
+  input  wire        clk_sys,
+  input  wire        rst_sys_n,
+  // Lifecycle from M04
+  input  wire [1:0]  lifecycle_state,        // 2'b00=TEST 2'b01=DEV 2'b10=LOCKED
+  // Clock qualified (4 domains) from M02
+  input  wire [3:0]  clk_qualified,
+  // Reset release handshake to/from M02
+  output wire [3:0]  reset_release_req,
+  input  wire [3:0]  reset_release_ack,
+  // HIPI sideband status
+  input  wire [3:0]  hipi_link_state,
+  input  wire        hipi_profile_match,
+  input  wire        hipi_u0_ready,
+  // Compatibility check
+  input  wire        compat_pass,
+  output wire        compat_mismatch_sticky,
+  // DRAM
+  input  wire        dram_init_valid,
+  input  wire        dram_ras_fault,
+  // GPGPU wrapper
+  input  wire        gpgpu_wrapper_ready,
+  input  wire        gpgpu_wg_done,
+  input  wire        gpgpu_fault,
+  // First-fault aggregator input
+  input  wire        first_fault_valid,
+  // Watchdog / security
+  input  wire        watchdog_expired,
+  input  wire        security_alert,
+  // Recovery request from CSR (M05)
+  input  wire        recovery_req,
+  input  wire [31:0] recovery_sequence,
+  // Outputs
+  output wire [2:0]  activity_state,
+  output wire [7:0]  boot_status,
+  output wire        launch_gate,
+  output wire        bulk_gate,
+  output wire        firewall_enable,
+  output wire        dram_init_req,
+  output wire        gpgpu_scoped_reset_req,
+  output wire        hipi_retrain_req,
+  output wire        fatal_latched,
+  // First-fault event to M01 aggregator
+  output wire [167:0] first_fault_evt_payload_o
+);
+
+  // -----------------------------------------------------------------------
+  // Activity FSM encodings (from contract)
+  // -----------------------------------------------------------------------
+  typedef enum logic [2:0] {
+    S_RESET        = 3'b000,
+    S_EARLY_MGMT   = 3'b001,
+    S_INITIALIZING = 3'b010,
+    S_OPERATIONAL  = 3'b011,
+    S_DEGRADED     = 3'b100,
+    S_RECOVERY     = 3'b101
+  } act_fsm_t;
+
+  act_fsm_t act_state;
+
+  // -----------------------------------------------------------------------
+  // Internal state
+  // -----------------------------------------------------------------------
+  reg [2:0]  rst_seq_step;     // which reset-release step we are on
+  reg [3:0]  reset_req_r;
+  reg        compat_mismatch_r;
+  reg        fatal_latched_r;
+  reg [7:0]  boot_status_r;
+  reg        dram_init_req_r;
+  reg        gpgpu_reset_req_r;
+  reg        hipi_retrain_req_r;
+  reg [31:0] last_recovery_seq;
+  reg        first_fault_sent;
+
+  // Fatal causes
+  wire fatal_cause = gpgpu_fault | watchdog_expired | security_alert |
+                     dram_ras_fault | first_fault_valid;
+
+  // -----------------------------------------------------------------------
+  // Reset release sequencer (step-by-step mirroring M02 order)
+  // -----------------------------------------------------------------------
+  always_ff @(posedge clk_sys or negedge rst_sys_n) begin
+    if (!rst_sys_n) begin
+      rst_seq_step <= 3'd0;
+      reset_req_r  <= 4'b0000;
+    end else begin
+      case (rst_seq_step)
+        3'd0: begin
+          // Request sys reset release
+          reset_req_r <= 4'b0001;
+          if (reset_release_ack[0]) rst_seq_step <= 3'd1;
+        end
+        3'd1: begin
+          // Request hipi release
+          reset_req_r <= 4'b0010;
+          if (reset_release_ack[1]) rst_seq_step <= 3'd2;
+        end
+        3'd2: begin
+          // Request mem release
+          reset_req_r <= 4'b0100;
+          if (reset_release_ack[2]) rst_seq_step <= 3'd3;
+        end
+        3'd3: begin
+          // Request gpgpu release
+          reset_req_r <= 4'b1000;
+          if (reset_release_ack[3]) begin
+            reset_req_r  <= 4'b0000;
+            rst_seq_step <= 3'd4;
+          end
+        end
+        default: reset_req_r <= 4'b0000;
+      endcase
+    end
+  end
+  assign reset_release_req = reset_req_r;
+
+  // -----------------------------------------------------------------------
+  // Main activity FSM
+  // -----------------------------------------------------------------------
+  always_ff @(posedge clk_sys or negedge rst_sys_n) begin
+    if (!rst_sys_n) begin
+      act_state          <= S_RESET;
+      compat_mismatch_r  <= 1'b0;
+      fatal_latched_r    <= 1'b0;
+      boot_status_r      <= 8'd0;
+      dram_init_req_r    <= 1'b0;
+      gpgpu_reset_req_r  <= 1'b0;
+      hipi_retrain_req_r <= 1'b0;
+      last_recovery_seq  <= 32'd0;
+      first_fault_sent   <= 1'b0;
+    end else begin
+      // Sticky compat mismatch
+      if (!compat_pass && (act_state == S_INITIALIZING))
+        compat_mismatch_r <= 1'b1;
+
+      // Defaults
+      dram_init_req_r    <= 1'b0;
+      gpgpu_reset_req_r  <= 1'b0;
+      hipi_retrain_req_r <= 1'b0;
+
+      case (act_state)
+        S_RESET: begin
+          if (clk_qualified[0]) begin   // clk_sys qualified
+            act_state     <= S_EARLY_MGMT;
+            boot_status_r <= 8'h01;
+          end
+        end
+
+        S_EARLY_MGMT: begin
+          if (fatal_cause && !fatal_latched_r) begin
+            fatal_latched_r <= 1'b1;
+            act_state       <= S_RECOVERY;
+            boot_status_r   <= 8'hE0;
+          end else if (hipi_profile_match && hipi_u0_ready) begin
+            act_state     <= S_INITIALIZING;
+            boot_status_r <= 8'h10;
+            dram_init_req_r <= 1'b1;
+          end
+        end
+
+        S_INITIALIZING: begin
+          if (fatal_cause && !fatal_latched_r) begin
+            fatal_latched_r <= 1'b1;
+            act_state       <= S_RECOVERY;
+            boot_status_r   <= 8'hE1;
+          end else if (compat_pass && dram_init_valid && gpgpu_wrapper_ready) begin
+            act_state     <= S_OPERATIONAL;
+            boot_status_r <= 8'hFF; // All milestones
+          end
+        end
+
+        S_OPERATIONAL: begin
+          if (fatal_cause) begin
+            fatal_latched_r <= 1'b1;
+            act_state       <= S_RECOVERY;
+            boot_status_r   <= 8'hE2;
+          end else if (gpgpu_wg_done) begin
+            // Remain operational; could transition to DEGRADED on soft throttle
+          end
+        end
+
+        S_DEGRADED: begin
+          if (fatal_cause) begin
+            fatal_latched_r <= 1'b1;
+            act_state       <= S_RECOVERY;
+            boot_status_r   <= 8'hE3;
+          end else begin
+            act_state <= S_OPERATIONAL;
+          end
+        end
+
+        S_RECOVERY: begin
+          // Only transition to INITIALIZING on authorized recovery with matching seq
+          if (recovery_req && (recovery_sequence != last_recovery_seq)) begin
+            last_recovery_seq  <= recovery_sequence;
+            fatal_latched_r    <= 1'b0;
+            compat_mismatch_r  <= 1'b0;
+            gpgpu_reset_req_r  <= 1'b1;
+            act_state          <= S_INITIALIZING;
+            boot_status_r      <= 8'h10;
+            dram_init_req_r    <= 1'b1;
+          end
+        end
+
+        default: act_state <= S_RESET;
+      endcase
+    end
+  end
+
+  // -----------------------------------------------------------------------
+  // Output assignments
+  // -----------------------------------------------------------------------
+  assign activity_state       = act_state;
+  assign boot_status          = boot_status_r;
+  assign fatal_latched        = fatal_latched_r;
+  assign compat_mismatch_sticky = compat_mismatch_r;
+  assign dram_init_req        = dram_init_req_r;
+  assign gpgpu_scoped_reset_req = gpgpu_reset_req_r;
+  assign hipi_retrain_req     = hipi_retrain_req_r;
+  // Gates: launch and bulk only in OPERATIONAL
+  assign launch_gate  = (act_state == S_OPERATIONAL);
+  assign bulk_gate    = (act_state == S_OPERATIONAL);
+  // Firewall enabled once past RESET
+  assign firewall_enable = (act_state != S_RESET);
+
+  // -----------------------------------------------------------------------
+  // First-fault event payload construction (168-bit envelope to M01)
+  // SEQ32 + CODE8 + REQID8 + ADDR64 + SYNDROME32 + RESET_CAUSE8 = 152b
+  // + event_epoch16 = 168b total
+  // -----------------------------------------------------------------------
+  localparam [7:0]  FF_CODE_FATAL   = 8'hF0;
+  localparam [7:0]  FF_REQID_M03    = 8'h03;
+  localparam [31:0] FF_SEQ_STATIC   = 32'hDEAD0003;
+  localparam [63:0] FF_ADDR_NONE    = 64'd0;
+  localparam [31:0] FF_SYNDROME_M03 = 32'hCAFE0300;
+  localparam [7:0]  FF_RESET_CAUSE  = 8'h00;
+  localparam [15:0] FF_EPOCH_NONE   = 16'd0;
+
+  // Payload: [167:152]=epoch [151:120]=seq32 [119:112]=code8
+  //          [111:104]=reqid8 [103:40]=addr64 [39:8]=syndrome32 [7:0]=reset_cause8
+  assign first_fault_evt_payload_o = {
+    FF_EPOCH_NONE,     // [167:152]
+    FF_SEQ_STATIC,     // [151:120]
+    FF_CODE_FATAL,     // [119:112]
+    FF_REQID_M03,      // [111:104]
+    FF_ADDR_NONE,      // [103:40]
+    FF_SYNDROME_M03,   // [39:8]
+    FF_RESET_CAUSE     // [7:0]
+  };
+
+endmodule
+`default_nettype wire

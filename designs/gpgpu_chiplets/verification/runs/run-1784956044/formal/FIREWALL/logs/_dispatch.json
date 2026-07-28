@@ -1,0 +1,9 @@
+{
+  "partition": "FIREWALL",
+  "process_rc": -15,
+  "elapsed_s": 51.5,
+  "watchdog_s": 1800,
+  "watchdog_fired": false,
+  "jg_proj": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/FIREWALL/fpv_proj_c31r3_firewall_cex",
+  "log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/FIREWALL/logs/FIREWALL.jg.log"
+}

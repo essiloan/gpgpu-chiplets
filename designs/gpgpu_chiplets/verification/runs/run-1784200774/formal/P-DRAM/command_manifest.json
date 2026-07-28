@@ -1,0 +1,17 @@
+{
+  "partition_id": "P-DRAM",
+  "verif_candidate_id": "run-1784200774",
+  "rtl_candidate_id": "RTL-C-0009",
+  "tool": "jaspergold",
+  "version": "2026.03",
+  "invocation": "jg -fpv -batch -no_wait -proj <proj_dir> -tcl fpv.tcl",
+  "tcl": "fpv.tcl",
+  "top": "wp_dram_fpv_top",
+  "clocks": ["clk_mem"],
+  "resets": ["!rst_mem_n"],
+  "must_prove": [
+    "P_DRAM_INIT_PROGRESS",
+    "P_READY_STABLE"
+  ],
+  "assumptions": []
+}

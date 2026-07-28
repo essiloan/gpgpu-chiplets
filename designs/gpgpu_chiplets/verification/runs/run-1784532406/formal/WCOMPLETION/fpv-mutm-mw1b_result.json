@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "fpv-mutm-mw1b",
+    "test_id": "fpv-mutm-mw1b-RTL-C-0018",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0018",
+    "command_digest": "9a78f3d60659239c39f4a39c5b319405c7a8dab58044711010c7dcf74d5e51da",
+    "started_at": "2026-07-20T14:34:40.680143+00:00",
+    "ended_at": "2026-07-20T14:48:00.721797+00:00",
+    "timeout_s": 800,
+    "process_return_code": 124,
+    "signal": null,
+    "compile_status": "pass",
+    "elaboration_status": "pass",
+    "simulation_status": "fail",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_proj_mmw1b_job_logs/fpv-mutm-mw1b_20260720_223440_4073782_796720",
+  "failure_class": "timeout",
+  "retry": {
+    "auto_retry": false,
+    "handling": "preserve wave/seed, classify"
+  },
+  "missing_outputs": []
+}

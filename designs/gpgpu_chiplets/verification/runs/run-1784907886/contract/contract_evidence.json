@@ -1,0 +1,111 @@
+{
+  "attempt": {
+    "stage_attempt": 1,
+    "verif_iteration": 1
+  },
+  "candidate": {
+    "candidate_build_id": "d-463c2bdeef690e42ff2d7719",
+    "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+    "rtl_candidate_id": "RTL-C-0031",
+    "source_manifest_sha256": "05c5d3303f145ed3d01a34d5c9d55884b0e1aca8acd26b00273dded8911ef836",
+    "verif_candidate_id": "VER-c31-run-1784907886"
+  },
+  "design_name": "gpgpu_chiplets",
+  "engine": {
+    "actual": "deterministic",
+    "requested": "deterministic",
+    "version": "compile_plan.py/1.0"
+  },
+  "evidence_grade": "checker-verified",
+  "flow_id": "VERIF-gpgpu_chiplets-1784907886",
+  "inputs": [
+    {
+      "path": "contract/inputs/profile.json",
+      "role": "profile",
+      "sha256": "959f074e9421c3db2e97718d8260c85f02b5e32be2c4d91be37e1c5c5a1c0944"
+    },
+    {
+      "path": "contract/inputs/plan_seed.json",
+      "role": "plan_seed",
+      "sha256": "70d7e488ab52d9a87aabcb4179443f7053d9ef270d46aa440cebb73d71f43148"
+    },
+    {
+      "path": "contract/inputs/traceability.json",
+      "role": "traceability",
+      "sha256": "fbae964d3c1a7e462b3617551ce01b350ed9d5fa98b13801677a7b7060ca57a7"
+    },
+    {
+      "path": "contract/inputs/mas.json",
+      "role": "mas",
+      "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c"
+    },
+    {
+      "path": "contract/inputs/rtl_manifest.json",
+      "role": "rtl_manifest",
+      "sha256": "05c5d3303f145ed3d01a34d5c9d55884b0e1aca8acd26b00273dded8911ef836"
+    }
+  ],
+  "metrics": {
+    "e2e_scenarios_retained": 6,
+    "external_owner_tagged_count": 6,
+    "formal_must_prove_sets_count": 6,
+    "profile_id": "system-gpgpu-no-uvm",
+    "required_six_e2e_present": true,
+    "requirement_map_complete": true,
+    "requirements_mapped": 81,
+    "requirements_total": 81,
+    "threshold_conflicts": [],
+    "unresolved_contradictions": [],
+    "work_package_count": 6,
+    "work_package_write_sets_disjoint": true
+  },
+  "observed_status": "passed",
+  "outputs": [
+    {
+      "path": "contract/verification_plan.json",
+      "role": "plan",
+      "sha256": "78bea7f516444197f25e3d5f995fe77130b9616255d7f0a2e3afec00942ef19b"
+    },
+    {
+      "path": "contract/verification_work_packages.json",
+      "role": "work_packages",
+      "sha256": "7146d73a5d576c55a7c8b51621c95f920cc639610c4d9c45f74c62429e779dbe"
+    },
+    {
+      "path": "contract/requirement_verification_map.json",
+      "role": "requirement_map",
+      "sha256": "98aa285f2cee2f4972a1ee959b76e02ea53040eb58ed7895907a577373b98619"
+    },
+    {
+      "path": "contract/contract_diagnostics.json",
+      "role": "diagnostics",
+      "sha256": "e4b4899dae753e8858ab570a403ea0b70112df6b720d4f022ff43ee79f7ffbf6"
+    },
+    {
+      "path": "contract/verification_plan.md",
+      "role": "plan_render",
+      "sha256": "8e7fa6500840b1aa015e10f3bef4989e1735cb65ccc27538d2ebc3707a0d38da"
+    }
+  ],
+  "provenance": {
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "plan_id": "22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063",
+    "profile_id": "system-gpgpu-no-uvm",
+    "rtl_set_id": "mas-fa77ab3aa8878954ccf5555c"
+  },
+  "qualifications": {
+    "all_input_digests_resolved": true,
+    "compiler_schema_valid": true,
+    "dft_ppa_pkg_kpi_external_owner_tagged": true,
+    "every_in_scope_requirement_mapped": true,
+    "frozen_gpgpu_core_excluded": true,
+    "no_threshold_conflict": true,
+    "no_uvm_adr_honored": true,
+    "six_e2e_scenarios_retained": true,
+    "work_package_coverage_complete": true,
+    "work_package_write_sets_disjoint": true
+  },
+  "run_tag": "run-1784907886",
+  "schema_version": "1.0",
+  "stage": "contract"
+}

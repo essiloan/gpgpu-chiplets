@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "tests": [
+    {"test_id": "TC-COMPUTE-001", "kind": "directed", "verdict": "pass"},
+    {"test_id": "TC-COMPUTE-002", "kind": "directed", "verdict": "fail", "finding_ref": "F-COMPUTE-STATUS-CDC"},
+    {"test_id": "TC-COMPUTE-003", "kind": "directed", "verdict": "fail", "finding_ref": "F-COMPUTE-DUP-FIRE-NO-REJECT"},
+    {"test_id": "TC-COMPUTE-004", "kind": "directed", "verdict": "pass"},
+    {"test_id": "TC-COMPUTE-005", "kind": "directed", "verdict": "pass"},
+    {"test_id": "TC-COMPUTE-006", "kind": "directed", "verdict": "pass"},
+    {"test_id": "TC-COMPUTE-007", "kind": "directed", "verdict": "pass"},
+    {"test_id": "TC-COMPUTE-008", "kind": "random",   "seed": 42, "verdict": "pass"},
+    {"test_id": "TC-COMPUTE-009", "kind": "directed", "verdict": "pass"}
+  ],
+  "checkers": [
+    {
+      "checker_id": "compute_ref_model",
+      "file": "src/compute_ref_model.sv",
+      "outputs": [
+        "sb_exactly_once_ok",
+        "sb_src_id_ok",
+        "sb_no_double_fire",
+        "sb_dispatch_count",
+        "sb_completion_count",
+        "sb_error_count"
+      ],
+      "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END",
+      "requirements": ["SYS-046", "SYS-048", "SYS-053"]
+    },
+    {
+      "checker_id": "wp_compute_sva",
+      "file": "src/wp_compute_sva.sv",
+      "properties": [
+        "P_AWVALID_STABLE",
+        "P_WVALID_STABLE",
+        "P_FIRE_RESP_OKAY",
+        "P_RVALID_DEASSERTS",
+        "P_BID_MATCHES_AWID",
+        "P_RID_MATCHES_ARID",
+        "P_BUSY_BOUNDED",
+        "P_STATUS_BUSY_READS",
+        "P_RSP_NONZERO_WHEN_ACTIVE"
+      ],
+      "cover_points": [
+        "COV_FIRE_ACCEPTED",
+        "COV_BUSY_DEASSERT",
+        "COV_STATUS_READ",
+        "COV_STATUS_NONZERO_READ",
+        "COV_AXI4_WRITE_ISSUED",
+        "COV_AXI4_WRITE_COMPLETED"
+      ],
+      "requirements": ["SYS-027", "SYS-028", "SYS-046"]
+    }
+  ],
+  "coverage_points": [
+    {"covergroup": "cg_csr_addr",    "bins": 22},
+    {"covergroup": "cg_bresp",       "bins": 2},
+    {"covergroup": "cg_gpu_busy",    "bins": 4},
+    {"covergroup": "cg_axi4_wr",     "bins": 4},
+    {"covergroup": "cg_first_fault", "bins": 2},
+    {"covergroup": "cg_status_rdata","bins": 2}
+  ],
+  "coverage_bins_total": 36,
+  "exclusion_candidates": 3,
+  "requirement_coverage": [
+    {"req_id": "SYS-027", "tests": ["TC-COMPUTE-002", "TC-COMPUTE-006", "TC-COMPUTE-009"], "status": "partial"},
+    {"req_id": "SYS-028", "tests": ["TC-COMPUTE-002", "TC-COMPUTE-009"], "status": "partial"},
+    {"req_id": "SYS-046", "tests": ["TC-COMPUTE-004", "TC-COMPUTE-008"], "status": "exercised"},
+    {"req_id": "SYS-048", "tests": ["TC-COMPUTE-001", "TC-COMPUTE-003", "TC-COMPUTE-005", "TC-COMPUTE-007", "TC-COMPUTE-008"], "status": "partial"},
+    {"req_id": "SYS-053", "tests": ["TC-COMPUTE-001", "TC-COMPUTE-007", "TC-COMPUTE-008"], "status": "exercised"}
+  ],
+  "findings": [
+    "F-COMPUTE-STATUS-CDC",
+    "F-COMPUTE-DUP-FIRE-NO-REJECT"
+  ],
+  "build": {
+    "engine": "verilator",
+    "version": "5.050",
+    "rc": 0,
+    "duration_s": 23.489,
+    "timed_out": false,
+    "flags": ["--binary", "--timing", "-CFLAGS", "-fcoroutines", "--coverage", "--assert"]
+  },
+  "sim": {
+    "engine": "verilator",
+    "rc": 0,
+    "duration_s": 0.149,
+    "timed_out": false,
+    "sim_time_fs": 1923000
+  }
+}

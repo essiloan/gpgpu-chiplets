@@ -1,0 +1,16 @@
+{
+  "job_id": "job-clk-T_RST_SEQ_NORMAL",
+  "test_id": "T_RST_SEQ_NORMAL",
+  "backend": "verilator",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/obj_dir/Vclk_tb_top",
+    "+TEST=T_RST_SEQ_NORMAL",
+    "+verilator+coverage+file+/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/coverage.dat"
+  ],
+  "command_digest": "cebae9a04d758d2d25286404dd099b9aa285f871508a3a291f8e5c9f21525363",
+  "timeout_s": 120,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL",
+  "covtest": null,
+  "xmlibdirname": null
+}

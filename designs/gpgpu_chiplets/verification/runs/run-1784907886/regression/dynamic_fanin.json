@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_dynamic_fanin",
+  "run_tag": "run-1784907886",
+  "rtl_candidate_id": "RTL-C-0031",
+  "rtl_candidate_build_id": "d-463c2bdeef690e42ff2d7719",
+  "jobs_total": 6,
+  "jobs_terminal": 3,
+  "jobs_pass": 5,
+  "jobs_fail": 1,
+  "candidate_match": true,
+  "valid": true,
+  "note": " WP-CLK coverage.dat is stale-C30 (functional source re-executed on C31; coverage witness inherited). WP-LINK DVM_COVERAGE=0 (no coverage)."
+}

@@ -1,0 +1,14 @@
+{
+  "job_id": "run_ctrl",
+  "test_id": "laneA_run_ctrl",
+  "backend": "verilator",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/_laneA_probe_1784644561/sim_ctrl/Vtb_hipi_ctrl_cdc_bridge"
+  ],
+  "command_digest": "015e5e505c58096b572454b0a76679d9df298dcf99d17fab433d6990c7ed0c9f",
+  "timeout_s": 60,
+  "candidate_id": "VER-C-RTL-C-0020",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

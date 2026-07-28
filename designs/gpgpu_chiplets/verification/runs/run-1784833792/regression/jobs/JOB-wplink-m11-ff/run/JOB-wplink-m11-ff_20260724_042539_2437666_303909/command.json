@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-wplink-m11-ff",
+  "test_id": "WPLINK-M11-FF-ENVELOPE",
+  "backend": "verilator",
+  "command": [
+    "/bin/bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/wrappers/JOB-wplink-m11-ff.sh"
+  ],
+  "command_digest": "1e226257dea392e6aa78d7ae7f6f5e9e39f03a78899e24bc82f602bb0ceb013f",
+  "timeout_s": 500,
+  "candidate_id": "RTL-C-0030",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

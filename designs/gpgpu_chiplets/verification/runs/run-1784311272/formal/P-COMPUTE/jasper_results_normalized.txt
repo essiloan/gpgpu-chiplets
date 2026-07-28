@@ -1,0 +1,26 @@
+wp_compute_fpv_top.A1_BID_AFTER_AW:precondition1                     covered         AM           11    0.038 s      
+wp_compute_fpv_top.A2_RID_AFTER_AR:precondition1                     covered         B            16    0.002 s      
+wp_compute_fpv_top.A3_BID_EQUALS_AWID:precondition1                  covered         AM           11    0.038 s      
+wp_compute_fpv_top.A4_RID_EQUALS_ARID:precondition1                  covered         B            16    0.002 s      
+wp_compute_fpv_top.P_DUP_FIRE_SLVERR                                 proven          N      Infinite    0.000 s      
+wp_compute_fpv_top.P_DUP_FIRE_SLVERR:precondition1                   covered         B             3    0.037 s      
+wp_compute_fpv_top.P_DUP_FIRE_NO_SIDE_EFFECT                         proven          Oh     Infinite    0.000 s      
+wp_compute_fpv_top.P_DUP_FIRE_NO_SIDE_EFFECT:precondition1           covered         Ht            6    0.002 s      
+wp_compute_fpv_top.P_BUSY_BOUNDED                                    proven          Hp     Infinite    35.649 s     
+wp_compute_fpv_top.P_BUSY_BOUNDED:precondition1                      covered         AM        4 - 9    0.038 s      
+wp_compute_fpv_top.P_STATUS_BUSY_READS                               proven          Mpcustom2  Infinite  0.023 s    
+wp_compute_fpv_top.P_STATUS_BUSY_READS:precondition1                 covered         Bm           10    0.001 s      
+wp_compute_fpv_top.P_RSP_NONZERO_WHEN_ACTIVE                         proven          Mpcustom2  Infinite  0.023 s    
+wp_compute_fpv_top.P_RSP_NONZERO_WHEN_ACTIVE:precondition1           covered         Bm           10    0.001 s      
+wp_compute_fpv_top.P_BID_MATCHES_AWID                                proven          PRE    Infinite    0.000 s      
+wp_compute_fpv_top.P_BID_MATCHES_AWID:precondition1                  covered         AM           11    0.038 s      
+wp_compute_fpv_top.P_RID_MATCHES_ARID                                proven          PRE    Infinite    0.000 s      
+wp_compute_fpv_top.P_RID_MATCHES_ARID:precondition1                  covered         B            16    0.002 s      
+wp_compute_fpv_top.COV_FIRST_FIRE_OKAY                               covered         B             3    0.037 s      
+wp_compute_fpv_top.COV_DUP_FIRE_SLVERR                               covered         Ht            6    0.008 s      
+wp_compute_fpv_top.COV_BUSY_DEASSERT                                 covered         L      99 - 142    0.250 s      
+wp_compute_fpv_top.COV_STATUS_READ                                   covered         Ht            3    0.000 s      
+wp_compute_fpv_top.COV_STATUS_NONZERO_READ                           covered         Bm           10    0.001 s      
+wp_compute_fpv_top.COV_AXI4_WRITE_ISSUED                             covered         AM       3 - 10    0.038 s      
+wp_compute_fpv_top.COV_AXI4_WRITE_COMPLETED                          covered         AM           11    0.038 s      
+wp_compute_fpv_top.COV_AXI4_READ_COMPLETED                           covered         B            16    0.002 s      

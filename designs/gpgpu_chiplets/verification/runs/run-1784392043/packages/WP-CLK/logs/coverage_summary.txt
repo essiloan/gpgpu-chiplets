@@ -1,0 +1,102 @@
+Coverage Summary:
+  line       : 74.6% (100/134)
+  toggle     : 69.4% (268/386)
+  branch     : 58.6% (143/244)
+  expr       : 69.5% (121/174)
+  fsm_state  : 0.0% (  0/  0)
+  fsm_arc    : 0.0% (  0/  0)
+  covergroup : 38.1% (  8/ 21)
+Hierarchy Coverage Summary:
+  cg_ack
+    covergroup : 100.0% (5/5)
+  cg_ack.reset_release_ack
+    covergroup : 100.0% (5/5)
+  cg_ack.reset_release_ack.gpgpu_ack
+    covergroup : 100.0% (1/1)
+  cg_ack.reset_release_ack.hipi_ack
+    covergroup : 100.0% (1/1)
+  cg_ack.reset_release_ack.mem_ack
+    covergroup : 100.0% (1/1)
+  cg_ack.reset_release_ack.none
+    covergroup : 100.0% (1/1)
+  cg_ack.reset_release_ack.sys_ack
+    covergroup : 100.0% (1/1)
+  cg_health_status
+    covergroup : 18.8% ( 3/16)
+  cg_health_status.clock_health_status
+    covergroup : 18.8% ( 3/16)
+  cg_health_status.clock_health_status.all_set
+    covergroup : 100.0% (1/1)
+  cg_health_status.clock_health_status.partial[0]
+    covergroup : 100.0% (1/1)
+  cg_health_status.clock_health_status.partial[10]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[11]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[12]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[13]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[1]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[2]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[3]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[4]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[5]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[6]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[7]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[8]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.partial[9]
+    covergroup : 0.0% (0/1)
+  cg_health_status.clock_health_status.zero
+    covergroup : 100.0% (1/1)
+  std
+    line      : 0.0% (0/1)
+  std::process__Vclpkg
+    line      : 0.0% ( 0/11)
+    expr      : 0.0% ( 0/ 3)
+  std::semaphore__Vclpkg
+    line      : 0.0% (0/7)
+    branch    : 0.0% (0/4)
+    expr      : 0.0% (0/3)
+  tb_clk_rst_mgr
+    line      : 87.0% (100/115)
+    toggle    : 69.4% (268/386)
+    branch    : 59.6% (143/240)
+    expr      : 72.0% (121/168)
+  tb_clk_rst_mgr.u_dut
+    line      : 96.8% ( 30/ 31)
+    toggle    : 73.2% (202/276)
+    branch    : 100.0% ( 28/ 28)
+    expr      : 94.0% ( 47/ 50)
+Design Unit Coverage Summary:
+  cg_ack
+    covergroup : 100.0% (5/5)
+  cg_health_status
+    covergroup : 18.8% ( 3/16)
+  clock_reset_manager
+    line      : 96.8% ( 30/ 31)
+    toggle    : 73.2% (202/276)
+    branch    : 100.0% ( 28/ 28)
+    expr      : 94.0% ( 47/ 50)
+  process
+    line      : 0.0% ( 0/11)
+    expr      : 0.0% ( 0/ 3)
+  semaphore
+    line      : 0.0% (0/7)
+    branch    : 0.0% (0/4)
+    expr      : 0.0% (0/3)
+  std
+    line      : 0.0% (0/1)
+  tb_clk_rst_mgr
+    line      : 83.3% ( 70/ 84)
+    toggle    : 60.0% ( 66/110)
+    branch    : 54.2% (115/212)
+    expr      : 62.7% ( 74/118)

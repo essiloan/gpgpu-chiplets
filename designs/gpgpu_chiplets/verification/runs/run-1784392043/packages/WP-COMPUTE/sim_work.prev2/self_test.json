@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "verif_candidate_id": "VER-C-WPC-RTL-C-0016",
+  "rtl_candidate_id": "RTL-C-0016",
+  "run_tag": "run-1784392043",
+  "started_at": "2026-07-18T17:08:18Z",
+  "ended_at": "2026-07-18T17:08:18Z",
+  "backend": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator"
+  },
+  "compile_status": "fail",
+  "build_rc": 1,
+  "sim_rc": 1,
+  "marker_protocol": {
+    "begin_count": 0,
+    "end_count": 0,
+    "check_pass_count": 0,
+    "check_fail_count": 0
+  },
+  "verdict": "build_failed",
+  "watchdog_triggered": false,
+  "self_test_note": "BOUNDED local package self-test: proves compile/lint/marker firing only. NOT the regression.",
+  "coverage_metrics": {},
+  "outputs": {
+    "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-COMPUTE/sim_work/sim.log",
+    "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-COMPUTE/sim_work/coverage.dat",
+    "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-COMPUTE/sim_work/coverage_summary.txt"
+  }
+}

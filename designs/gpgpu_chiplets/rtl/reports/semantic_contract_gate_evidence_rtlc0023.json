@@ -1,0 +1,655 @@
+{
+  "gate": "semantic_contract",
+  "design": "gpgpu_chiplets",
+  "round": "g3_round_c3m",
+  "deterministic": true,
+  "verdict": "PASS",
+  "summary": {
+    "ok": 23,
+    "fail": 0,
+    "error": 0,
+    "total": 23
+  },
+  "checks": [
+    {
+      "check_id": "C1",
+      "title": "all design YAML parses (yaml.safe_load)",
+      "status": "ok",
+      "detail": "all 44 YAML files parse",
+      "evidence": {
+        "checked": 44
+      }
+    },
+    {
+      "check_id": "C2",
+      "title": "M13 packet field-sums (request==120, response==51)",
+      "status": "ok",
+      "detail": "request sum=120 and response sum=51 (computed==declared==active)",
+      "evidence": {
+        "request_fields": {
+          "epoch": 16,
+          "is_write": 1,
+          "addr": 64,
+          "prot": 3,
+          "wdata": 32,
+          "wstrb": 4
+        },
+        "request_computed_sum": 120,
+        "request_declared_sum": 120,
+        "response_fields": {
+          "epoch": 16,
+          "is_read": 1,
+          "resp": 2,
+          "rdata": 32
+        },
+        "response_computed_sum": 51,
+        "response_declared_sum": 51,
+        "active_contract_widths": {
+          "request": 120,
+          "response": 51
+        }
+      }
+    },
+    {
+      "check_id": "C3",
+      "title": "M13 dual cbb_req_ack_sync (DataWidth 120 + 51)",
+      "status": "ok",
+      "detail": "both request(120) and response(51) mailboxes present in FSM",
+      "evidence": {
+        "datawidths_found": [
+          51,
+          120
+        ],
+        "cbb_req_ack_sync_mentions": 3
+      }
+    },
+    {
+      "check_id": "C4",
+      "title": "AXI field bidirectional conservation (WSTRB fwd, RDATA rev)",
+      "status": "ok",
+      "detail": "WSTRB[3:0] fwd + RDATA[31:0] rev + direction flags all conserved",
+      "evidence": {
+        "request_fields": {
+          "epoch": 16,
+          "is_write": 1,
+          "addr": 64,
+          "prot": 3,
+          "wdata": 32,
+          "wstrb": 4
+        },
+        "response_fields": {
+          "epoch": 16,
+          "is_read": 1,
+          "resp": 2,
+          "rdata": 32
+        }
+      }
+    },
+    {
+      "check_id": "C5",
+      "title": "64->32 PA narrowing guarded at M06 ingress before truncation",
+      "status": "ok",
+      "detail": "pa[63:32]==0 guarded at M06 ingress (DECERR + first-fault) before 32-bit narrowing",
+      "evidence": {
+        "pa_hi_guard_present": true,
+        "decerr_and_violation_port": true
+      }
+    },
+    {
+      "check_id": "C6",
+      "title": "epoch 16-bit in both mailboxes; legacy 2-bit reset_epoch_o purged",
+      "status": "ok",
+      "detail": "epoch is 16-bit in both mailboxes; no active legacy reset_epoch_o in M13",
+      "evidence": {
+        "request_epoch": 16,
+        "response_epoch": 16,
+        "active_legacy_reset_epoch_o_refs": []
+      }
+    },
+    {
+      "check_id": "C7",
+      "title": "system_registers.rdl elaborates zero-error",
+      "status": "ok",
+      "detail": "RDL elaborates zero-error (89 fields)",
+      "evidence": {
+        "field_count": 89
+      }
+    },
+    {
+      "check_id": "C8",
+      "title": "request addr[63:0]/prot[2:0] width-anchored (M-02)",
+      "status": "ok",
+      "detail": "request addr==64 and prot==3 anchored (a same-sum field swap is now caught)",
+      "evidence": {
+        "request_addr": 64,
+        "request_prot": 3
+      }
+    },
+    {
+      "check_id": "C9",
+      "title": "first_fault_event 152-bit payload conserved; every RDL FIRST_FAULT we-register sourced (H-01, non-vacuous)",
+      "status": "ok",
+      "detail": "first_fault payload=152 conserved; 14 producer legs, 112 real port rows verified; 8 RDL FIRST_FAULT we-registers (VALID allow-listed, 7 payload-sourced, 0 orphan, exact-8)",
+      "evidence": {
+        "payload_computed_sum": 152,
+        "payload_declared_sum": 152,
+        "producer_legs": [
+          "M04",
+          "M06",
+          "M07",
+          "M16",
+          "M08",
+          "M14",
+          "M10",
+          "M09",
+          "M12",
+          "M11",
+          "M13",
+          "M02",
+          "M17",
+          "M18"
+        ],
+        "producer_port_rows_checked": 112,
+        "rdl_first_fault_we_registers": [
+          "FIRST_FAULT_ADDR_HI",
+          "FIRST_FAULT_ADDR_LO",
+          "FIRST_FAULT_CODE",
+          "FIRST_FAULT_REQID",
+          "FIRST_FAULT_RESET_CAUSE",
+          "FIRST_FAULT_SEQ",
+          "FIRST_FAULT_SYNDROME",
+          "FIRST_FAULT_VALID"
+        ],
+        "rdl_we_register_count": 8,
+        "expected_we_count": 8,
+        "valid_bit_allow_listed": true,
+        "payload_we_registers": [
+          "FIRST_FAULT_ADDR_HI",
+          "FIRST_FAULT_ADDR_LO",
+          "FIRST_FAULT_CODE",
+          "FIRST_FAULT_REQID",
+          "FIRST_FAULT_RESET_CAUSE",
+          "FIRST_FAULT_SEQ",
+          "FIRST_FAULT_SYNDROME"
+        ],
+        "contract_sourced_fields": [
+          "FIRST_FAULT_ADDR_HI",
+          "FIRST_FAULT_ADDR_LO",
+          "FIRST_FAULT_CODE",
+          "FIRST_FAULT_REQID",
+          "FIRST_FAULT_RESET_CAUSE",
+          "FIRST_FAULT_SEQ",
+          "FIRST_FAULT_SYNDROME"
+        ],
+        "orphan_we_registers": []
+      }
+    },
+    {
+      "check_id": "C10",
+      "title": "cross-authority: error_code.yaml (expected) vs first_fault_event.yaml (impl)",
+      "status": "ok",
+      "detail": "expected/impl authorities agree: 33 capturable codes, 33 owned (both directions), 7 legs match, withdrawn ['0x34'] owned by nobody",
+      "evidence": {
+        "capturable_count": 33,
+        "capture_producers_count": 33,
+        "impl_owned_count": 33,
+        "withdrawn": [
+          "0x34"
+        ],
+        "leg_ids": [
+          "LEG_CLK",
+          "LEG_CTRL",
+          "LEG_DFT",
+          "LEG_GPGPU",
+          "LEG_HIPI",
+          "LEG_MEM",
+          "LEG_SEC"
+        ],
+        "only_impl_codes": [],
+        "only_auth_codes": []
+      }
+    },
+    {
+      "check_id": "C11",
+      "title": "168-bit envelope + m01_first_fault_aggregator home + retired 1-bit ports purged",
+      "status": "ok",
+      "detail": "envelope=168 (event_epoch_bits present), stale-drop=bounded_ack_and_drop, home=m01_first_fault_aggregator; no retired 1-bit port active in M05",
+      "evidence": {
+        "envelope_width_bits": 168,
+        "event_epoch_bits": "167:152",
+        "stale_epoch_on_mismatch": "bounded_ack_and_drop",
+        "helper_block": "m01_first_fault_aggregator",
+        "retired_active_port_rows": []
+      }
+    },
+    {
+      "check_id": "C12",
+      "title": "envelope field boundaries anchored (per-field [hi:lo]+width, not sum-only)",
+      "status": "ok",
+      "detail": "all 7 envelope fields at exact [hi:lo]+width; union tiles [167:0] with no overlap/gap",
+      "evidence": {
+        "parsed_fields": {
+          "event_epoch": [
+            167,
+            152
+          ],
+          "launch_sequence": [
+            151,
+            120
+          ],
+          "fault_code": [
+            119,
+            112
+          ],
+          "requester_id": [
+            111,
+            104
+          ],
+          "address": [
+            103,
+            40
+          ],
+          "syndrome": [
+            39,
+            8
+          ],
+          "reset_cause": [
+            7,
+            0
+          ]
+        },
+        "expected": {
+          "event_epoch": [
+            167,
+            152,
+            16
+          ],
+          "launch_sequence": [
+            151,
+            120,
+            32
+          ],
+          "fault_code": [
+            119,
+            112,
+            8
+          ],
+          "requester_id": [
+            111,
+            104,
+            8
+          ],
+          "address": [
+            103,
+            40,
+            64
+          ],
+          "syndrome": [
+            39,
+            8,
+            32
+          ],
+          "reset_cause": [
+            7,
+            0,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "check_id": "C13",
+      "title": "module_tree: m01_first_fault_aggregator under M01 + 5 named CDC fan-in @DataWidth=168",
+      "status": "ok",
+      "detail": "m01_first_fault_aggregator under M01; all 5 CDC fan-in instances @DataWidth=168",
+      "evidence": {
+        "helper_block": "m01_first_fault_aggregator",
+        "cdc_instances": {
+          "u_ff_cdc_gpgpu": {
+            "present": true,
+            "datawidth_168": true
+          },
+          "u_ff_cdc_mem": {
+            "present": true,
+            "datawidth_168": true
+          },
+          "u_ff_cdc_hipi": {
+            "present": true,
+            "datawidth_168": true
+          },
+          "u_ff_cdc_dft": {
+            "present": true,
+            "datawidth_168": true
+          },
+          "u_ff_sync_clk": {
+            "present": true,
+            "datawidth_168": true
+          }
+        }
+      }
+    },
+    {
+      "check_id": "C14",
+      "title": "producer->leg->CDC->M01->M05 graph: 0 dangling, 0 cross-domain scalar reuse, 0 undefined epoch",
+      "status": "ok",
+      "detail": "graph closed: 16 producer bundles, 5 CDC instances, 7 legs match capture_legs; 0 dangling / 0 cross-domain scalar / 0 undefined epoch",
+      "evidence": {
+        "producer_bundles": 16,
+        "cdc_instances": [
+          "u_ff_cdc_dft",
+          "u_ff_cdc_gpgpu",
+          "u_ff_cdc_hipi",
+          "u_ff_cdc_mem",
+          "u_ff_sync_clk"
+        ],
+        "legs": [
+          "LEG_CLK",
+          "LEG_CTRL",
+          "LEG_DFT",
+          "LEG_GPGPU",
+          "LEG_HIPI",
+          "LEG_MEM",
+          "LEG_SEC"
+        ]
+      }
+    },
+    {
+      "check_id": "C15",
+      "title": "per-producer event_epoch stamped from a real SYSTEM current_epoch input (F-01/F-03/F-06); M11 not link_epoch",
+      "status": "ok",
+      "detail": "all 14 producer event_epoch bundles stamp a real current_epoch*_i system source; M11 uses current_epoch_hipi_i (not link_epoch)",
+      "evidence": {
+        "producers_examined": 14,
+        "with_current_epoch_input": 14,
+        "producer_count": 14
+      }
+    },
+    {
+      "check_id": "C16",
+      "title": "M02 sole epoch owner + \u00a77 functional fan-out accurate (every named consumer has a real epoch input, F-03/F-06)",
+      "status": "ok",
+      "detail": "M02 is sole epoch owner; \u00a77 fan-out lists 14 consumers, all with a real epoch input port",
+      "evidence": {
+        "m02_declared_fanout": [
+          "M03",
+          "M04",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10",
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M16",
+          "M17",
+          "M18"
+        ],
+        "consumers_verified": 14
+      }
+    },
+    {
+      "check_id": "C17",
+      "title": "producer clock_domain==leg domain; cross-domain->168b cbb_req_ack_sync; M13 clk_sys same-domain LEG_CTRL (F-02)",
+      "status": "ok",
+      "detail": "16 leg/side pairs clock-consistent; cross-domain legs all 168b/2-stage; M13 is clk_sys same-domain LEG_CTRL",
+      "evidence": {
+        "leg_sides_examined": 16,
+        "cdc_instances": [
+          "u_ff_cdc_dft",
+          "u_ff_cdc_gpgpu",
+          "u_ff_cdc_hipi",
+          "u_ff_cdc_mem",
+          "u_ff_sync_clk"
+        ]
+      }
+    },
+    {
+      "check_id": "C18",
+      "title": "fill_ownership source_port resolves to real port; per-leg member_order complete & non-duplicated (F-05/F-10)",
+      "status": "ok",
+      "detail": "fill_ownership reset_cause+launch_sequence source ports resolve; member_order complete & non-duplicated for 7 legs",
+      "evidence": {
+        "fill_fields_checked": 2,
+        "legs_member_order_checked": 7
+      }
+    },
+    {
+      "check_id": "C19",
+      "title": "M01 \u00a78 producer sink rows: 16 physical bundles, each a distinct-ack active sink (F-04 sink-side)",
+      "status": "ok",
+      "detail": "all 16 physical producer bundles have a distinct-ack active \u00a78 sink row in M01 (16 unique acks, 0 shared)",
+      "evidence": {
+        "expected_bundle_count": 16,
+        "parsed_sink_rows": 16,
+        "distinct_acks": 16,
+        "missing_sinks": [],
+        "extra_sinks": []
+      }
+    },
+    {
+      "check_id": "C20",
+      "title": "envelope field-by-field across M01 \u00a77 / M05 \u00a711.3 / first_fault_event.yaml / RDL (not sum-only)",
+      "status": "ok",
+      "detail": "all 6 payload fields agree field-by-field across M01 \u00a77 (168) / M05 \u00a711.3 (152) / first_fault_event.yaml / RDL widths; no same-sum swap possible",
+      "evidence": {
+        "m01_layout": {
+          "address": [
+            103,
+            40
+          ],
+          "event_epoch": [
+            167,
+            152
+          ],
+          "fault_code": [
+            119,
+            112
+          ],
+          "launch_sequence": [
+            151,
+            120
+          ],
+          "requester_id": [
+            111,
+            104
+          ],
+          "reset_cause": [
+            7,
+            0
+          ],
+          "syndrome": [
+            39,
+            8
+          ]
+        },
+        "m05_payload_slices": {
+          "address": [
+            103,
+            40,
+            64
+          ],
+          "fault_code": [
+            119,
+            112,
+            8
+          ],
+          "launch_sequence": [
+            151,
+            120,
+            32
+          ],
+          "requester_id": [
+            111,
+            104,
+            8
+          ],
+          "reset_cause": [
+            7,
+            0,
+            8
+          ],
+          "syndrome": [
+            39,
+            8,
+            32
+          ]
+        },
+        "yaml_payload_slices": {
+          "address": [
+            103,
+            40,
+            64
+          ],
+          "fault_code": [
+            119,
+            112,
+            8
+          ],
+          "launch_sequence": [
+            151,
+            120,
+            32
+          ],
+          "requester_id": [
+            111,
+            104,
+            8
+          ],
+          "reset_cause": [
+            7,
+            0,
+            8
+          ],
+          "syndrome": [
+            39,
+            8,
+            32
+          ]
+        },
+        "rdl_first_fault_widths": {
+          "FIRST_FAULT_ADDR_HI": 32,
+          "FIRST_FAULT_ADDR_LO": 32,
+          "FIRST_FAULT_CLEAR": 1,
+          "FIRST_FAULT_CODE": 8,
+          "FIRST_FAULT_REQID": 8,
+          "FIRST_FAULT_RESET_CAUSE": 8,
+          "FIRST_FAULT_SEQ": 32,
+          "FIRST_FAULT_SYNDROME": 32,
+          "FIRST_FAULT_VALID": 1
+        }
+      }
+    },
+    {
+      "check_id": "C21",
+      "title": "M05 \u00a712/\u00a713 == error_code.yaml / requester_id_map.yaml (bidirectional set-equality, derived view)",
+      "status": "ok",
+      "detail": "M05 \u00a712.1 live (33) == error_code.yaml live; 0x34 withdrawn-only; \u00a713 reqids (12) == requester_id_map.yaml non-txn set; txn ID ranges present",
+      "evidence": {
+        "m05_live_count": 33,
+        "authority_live_count": 33,
+        "m05_withdrawn": [
+          "0x34"
+        ],
+        "m05_reqids": [
+          "0xF0",
+          "0xF1",
+          "0xF2",
+          "0xF3",
+          "0xF4",
+          "0xF5",
+          "0xF6",
+          "0xF7",
+          "0xF8",
+          "0xF9",
+          "0xFA",
+          "0xFB"
+        ],
+        "authority_reqids": [
+          "0xF0",
+          "0xF1",
+          "0xF2",
+          "0xF3",
+          "0xF4",
+          "0xF5",
+          "0xF6",
+          "0xF7",
+          "0xF8",
+          "0xF9",
+          "0xFA",
+          "0xFB"
+        ],
+        "only_m05_codes": [],
+        "only_auth_codes": []
+      }
+    },
+    {
+      "check_id": "C22",
+      "title": "current_epoch driver graph: every epoch input attributes to M02; M02 \u00a77 fan-out complete (forward+reverse)",
+      "status": "ok",
+      "detail": "all 19 current_epoch*_i inputs across 14 modules attribute to M02; M02 \u00a77 fan-out lists exactly those consumers (forward+reverse complete); M02 sole owner",
+      "evidence": {
+        "epoch_input_rows": 19,
+        "epoch_consumer_modules": [
+          "M03",
+          "M04",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10",
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M16",
+          "M17",
+          "M18"
+        ],
+        "m02_section7_consumers": [
+          "M03",
+          "M04",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10",
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M16",
+          "M17",
+          "M18"
+        ],
+        "rogue_epoch_owners": []
+      }
+    },
+    {
+      "check_id": "C23",
+      "title": "tree-wide counter representability + ALL-entry live-vs-manifest cross-verify (dead-counter class; C3M generalizes G1/G-C3L-1/G-C3L-4)",
+      "status": "ok",
+      "detail": "all 14 counter entries representable/reachable per manifest invariant; all 14 entries live-cross-verified (width+compare match, no up-counter dead-signature) against their module source_files (no drift)",
+      "evidence": {
+        "counter_entries": 14,
+        "counters_checked": 14,
+        "modules": [
+          "M02",
+          "M03",
+          "M06",
+          "M07",
+          "M09",
+          "M10",
+          "M11",
+          "M12",
+          "M13",
+          "M16"
+        ],
+        "live_cross_verified_count": 14,
+        "live_cross_verify_scope": "ALL entries (C3M G-C3L-4; was M03/M07-only)"
+      }
+    }
+  ],
+  "note": "This gate is deterministic and license-free. It is SEPARATE from and COMPLEMENTARY to verify_mas_outputs.py, which is a hash-only freshness gate (byte-equality vs recorded sha256) and does NOT parse content. ready-for-rtl requires BOTH: freshness PASS AND semantic-contract PASS."
+}

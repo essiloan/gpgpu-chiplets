@@ -1,0 +1,18 @@
+{
+  "backend": "jaspergold-fpv",
+  "candidate_id": "RTL-C-0030",
+  "job_id": "fpv-M13HIPI-r1784833792",
+  "test_id": "M13HIPI",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/M13HIPI/fpv_proj",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/M13HIPI/fpv.tcl"
+  ],
+  "timeout_s": 900
+}

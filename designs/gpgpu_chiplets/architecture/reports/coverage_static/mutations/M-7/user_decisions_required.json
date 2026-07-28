@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "user_decisions_required",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "items": [
+    {
+      "id": "UD-COV-001",
+      "priority": "BLOCKING",
+      "question": "Does this round INTERPRET, REVISE, or REPLACE existing PRD/ARCH coverage authority?",
+      "ground_truth": "There is NO existing sealed architecture-owned coverage-scope fact-class. Coverage targets (90/80/70) live ONLY in mas/verif_plan_seed.md + the verif profile (system-gpgpu-no-uvm), neither of which is a sealed arch authority. Establishing a coverage scope/eligibility contract therefore CREATES a new system-authority fact-class = a spec-meaning ADDITION.",
+      "options": {
+        "INTERPRET": {
+          "meaning": "Treat existing 90/80/70 as-is and only ADD the eligibility partition + denominator reconciliation as an interpretation layer; no target relief. Result: coverage stays BLOCKED (28.9% toggle).",
+          "impact": "no new normative meaning; verification remains blocked; must fix RTL or re-scope later."
+        },
+        "REVISE": {
+          "meaning": "Author tiered signoff targets (e.g. project-synth RTL 90/80/70; frozen-IP + behavioral-model + fail-closed scope a lower/ N/A toggle tier) as a NEW sealed arch fact-class.",
+          "impact": "changes signoff meaning; could unblock if project-synth tiers are met; REQUIRES explicit user authorization (spec-meaning addition); must be gate + review + mutation tested."
+        },
+        "REPLACE": {
+          "meaning": "Supersede the mas/profile targets entirely with a new arch-owned coverage contract as sole authority.",
+          "impact": "largest blast radius; retires the profile targets; requires user authorization + full fan-in."
+        }
+      },
+      "recommendation": "This worker fail-closes: it does NOT choose. It records that establishing the fact-class is an ADDITION requiring explicit user authorization. Default if unanswered = INTERPRET (no relief, stays blocked).",
+      "authority_effect": "creates new system-authority fact-class coverage_scope_contract (owner wp-coverage-scope / bba-arch-system)"
+    },
+    {
+      "id": "UD-COV-002",
+      "priority": "HIGH",
+      "question": "Which denominator basis is canonical: gen-A dedup-merge (888/1144) or gen-B per-WP-sum (907/1148)?",
+      "ground_truth": "Same numerators (706/789/13187) under both; only the counting basis differs. Two generations coexist in run-1784211569 (finding COV-DRIFT-001).",
+      "options": {
+        "GEN_A_merged": {
+          "impact": "79.5/69.0 pct; matches system_merged.dat dedup semantics"
+        },
+        "GEN_B_perWP_sum": {
+          "impact": "77.8/68.7 pct; matches FINAL audit + reverse-discovery friendly"
+        }
+      },
+      "recommendation": "GEN_B (per-WP-sum) — it is the latest author intent and reverse-discovery friendly; mark gen-A artifacts stale.",
+      "authority_effect": "sets coverage_scope_contract.denominator_basis"
+    },
+    {
+      "id": "UD-COV-003",
+      "priority": "MEDIUM",
+      "question": "Accept downgrade of the 'mathematical ceiling' claim to 'observed-with-current-stimulus'?",
+      "ground_truth": "ceiling_analysis.json asserts 70% toggle mathematically unreachable, but the math only reflects one unauthorized hypothetical exclusion (->30.3%), not a controllability/formal proof.",
+      "options": {
+        "ACCEPT_DOWNGRADE": {
+          "impact": "no unreachability relief; target relief only via authorized tiered signoff (UD-COV-001 REVISE)"
+        },
+        "COMMISSION_PROOF": {
+          "impact": "open an obligation to formally/elaboration-prove specific unreachable points before any class-(h) relief"
+        }
+      },
+      "recommendation": "ACCEPT_DOWNGRADE (this worker already downgraded it fail-closed).",
+      "authority_effect": "none (evidence-grade discipline)"
+    }
+  ]
+}

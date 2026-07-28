@@ -1,0 +1,240 @@
+# GPGPU Chiplets — Error Code Map (ID/error_code.yaml)
+# Authority for first_fault_record + fault_status CSR.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+
+# --------------------------------------------------------------------------
+# C3K G2 (2026-07-13): machine-checkable fault_code partition. This file is the
+# SOLE machine authority for fault codes; M05 MAS §12 is a DERIVED VIEW of it.
+# The three sets below are PRECISELY MUTUALLY EXCLUSIVE and their union COVERS
+# the entire 0x00-0xFF fault_code space:
+#   live      = every key in fault_code_numeric_map except 0x00 (capturable).
+#   withdrawn = tombstoned codes (fault_code_withdrawn); NEVER captured.
+#   reserved  = the complement over 0x00-0xFF (not live, not withdrawn),
+#               INCLUDING 0x00 = RESERVED_NO_FAULT.
+# Worker-C gate check C21 consumes this for a bidirectional set-equality check
+# against M05 §12. Keep it flat and in sync with fault_code_numeric_map /
+# fault_code_withdrawn (do not add a live code here without adding it there).
+fault_code_partition:
+  live: [0x10, 0x11, 0x20, 0x21, 0x22, 0x30, 0x31, 0x32, 0x33, 0x35, 0x36, 0x37,
+         0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x50, 0x51, 0x52, 0x60, 0x61, 0x62,
+         0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B]
+  withdrawn: [0x34]
+  # reserved = complement of (live ∪ withdrawn) over 0x00-0xFF. 0x00 is
+  # RESERVED_NO_FAULT (never captured). Expressed as compact inclusive ranges:
+  reserved_ranges:
+    - "0x00-0x0F"   # incl. 0x00 RESERVED_NO_FAULT
+    - "0x12-0x1F"
+    - "0x23-0x2F"
+    - "0x38-0x3F"   # 0x34 is withdrawn (not reserved); 0x30-0x33/0x35-0x37 live
+    - "0x46-0x4F"
+    - "0x53-0x5F"
+    - "0x6C-0x6F"
+    - "0x70-0xFF"
+# --------------------------------------------------------------------------
+
+error_categories:
+  correctable_data:
+    - ECC_SINGLE_BIT_CORRECTED  # counter increment; optional interrupt threshold
+    - HIP_CRC_RETRY_SUCCESS
+  uncorrectable_data:
+    - ECC_DOUBLE_BIT_POISON
+    - HIP_ARQ_REPLAY_EXHAUSTED
+    - PACKET_DECODE_ILLEGAL
+  protocol:
+    - AXI_BURST_ILLEGAL
+    - AXI_ID_REUSE_BEFORE_TERMINAL
+    - AXI_ORDERING_VIOLATION
+    - AXI_UNEXPECTED_RESPONSE
+    # AXI_ORPHAN_W_BEAT — WITHDRAWN C3G (M10 Decision-2 withdrew the orphan-W terminal
+    # path entirely; no producer sources it). Tombstoned in fault_code_numeric_map (0x34).
+    - EPOCH_HANDOFF_STALE            # C3G H-01.A: 0x35 (M09/M12/M13/M16 epoch-drain/mismatch fatal)
+    - CTRL_PA_HI_VIOLATION           # C3G H-01.A: 0x36 (M06 ingress pa[63:32]!=0)
+    - DRAM_ADDR_CANONICALITY         # C3G H-01.A: 0x37 (M14 addr[47:30]!=0; was mis-shared as 0x30)
+  security:
+    - FIREWALL_APERTURE_DENY
+    - LIFECYCLE_ILLEGAL_TRANSITION
+    - DEBUG_UNLOCK_FAILURE
+    - DESCRIPTOR_VERSION_MISMATCH
+    - PROFILE_MISMATCH
+    - DEBUG_ILLEGAL_IR            # C3G H-01.A: 0x45 (M16 illegal JTAG IR → BYPASS + first-fault)
+  thermal_power:
+    - THERMAL_WARN_THROTTLE
+    - THERMAL_CRITICAL_DRAIN
+    - POWER_EMERGENCY_SHUTDOWN
+  availability:
+    - HIP_LANE_TRAINING_FAIL
+    - HIP_RETRAIN_LIMIT
+    - WATCHDOG_TIMEOUT
+    - CONTROLLER_HANG
+    - CLOCK_LOSS          # C3F H-01: M02 common-mode clock / heartbeat loss
+    - PLL_NEVER_LOCK      # C3F H-01/M-03: M02 cold-boot PLL lock-by-deadline timeout
+    - CTRL_DRAIN_STUCK           # C3G H-01.A: 0x66 (M06 ctrl-ingress drain-timeout terminal)
+    - CTRL_FABRIC_WATCHDOG       # C3G H-01.A: 0x67 (M07 per-slave AXI-Lite watchdog timeout)
+    - DFT_MBIST_FAIL             # C3G H-01.A: 0x68 (M17 MBIST March-C mismatch terminal)
+    - DFT_FPP_FRAMING            # C3G H-01.A: 0x69 (M18 FPP framing-error terminal)
+    - FABRIC_SERVICE_TIMEOUT     # C3G H-01.A: 0x6A (M10 per-slot service-timeout / WLAST-stall)
+    - RESET_SEQ_ORDER_BLOCKED    # C3G H-01.A: 0x6B (M02 release-seq order-blocked/alive-unrecoverable/fault-during-drain)
+
+# --------------------------------------------------------------------------
+# C3F H-01 (2026-07-13): fault_code[7:0] numeric encoding — the machine map for
+# FIRST_FAULT_CODE. Authored in mas/M05_system_csr/MAS.md §12 (the record owner);
+# mirrored here because this file's header declares it the first_fault_record
+# authority. NON-ZERO, NO-DUPLICATE; 0x00 = reserved/no-fault (never captured).
+# High nibble = category; same-cycle capture priority (aggregator, high first):
+#   0x4x security > 0x2x uncorrectable > 0x3x protocol > 0x6x availability
+#   > 0x5x thermal > 0x1x correctable.
+# Machine contract: mas/interfaces/first_fault_event.yaml.
+# --------------------------------------------------------------------------
+fault_code_numeric_map:
+  0x00: RESERVED_NO_FAULT              # never a real captured code
+  0x10: ECC_SINGLE_BIT_CORRECTED
+  0x11: HIP_CRC_RETRY_SUCCESS
+  0x20: ECC_DOUBLE_BIT_POISON
+  0x21: HIP_ARQ_REPLAY_EXHAUSTED
+  0x22: PACKET_DECODE_ILLEGAL
+  0x30: AXI_BURST_ILLEGAL              # C3G: M08 ONLY (was mis-shared with M14; M14 canonicality → 0x37)
+  0x31: AXI_ID_REUSE_BEFORE_TERMINAL
+  0x32: AXI_ORDERING_VIOLATION
+  0x33: AXI_UNEXPECTED_RESPONSE
+  # 0x34: AXI_ORPHAN_W_BEAT — WITHDRAWN C3G (provenance_only; M10 Decision-2; no producer). Never captured.
+  0x35: EPOCH_HANDOFF_STALE            # C3G: M09/M12/M13/M16 (disambig via reqid 0xF5 + syndrome side/epochs/leg_id)
+  0x36: CTRL_PA_HI_VIOLATION           # C3G: M06
+  0x37: DRAM_ADDR_CANONICALITY         # C3G: M14 (addr[47:30]!=0; was 0x30)
+  0x40: FIREWALL_APERTURE_DENY
+  0x41: LIFECYCLE_ILLEGAL_TRANSITION
+  0x42: DEBUG_UNLOCK_FAILURE
+  0x43: DESCRIPTOR_VERSION_MISMATCH
+  0x44: PROFILE_MISMATCH
+  0x45: DEBUG_ILLEGAL_IR               # C3G: M16
+  0x50: THERMAL_WARN_THROTTLE
+  0x51: THERMAL_CRITICAL_DRAIN
+  0x52: POWER_EMERGENCY_SHUTDOWN
+  0x60: HIP_LANE_TRAINING_FAIL
+  0x61: HIP_RETRAIN_LIMIT
+  0x62: WATCHDOG_TIMEOUT
+  0x63: CONTROLLER_HANG
+  0x64: CLOCK_LOSS                     # C3F: M02 common-mode clock loss
+  0x65: PLL_NEVER_LOCK                 # C3F: M02 cold-boot PLL never-lock
+  0x66: CTRL_DRAIN_STUCK               # C3G: M06 ctrl-ingress drain-timeout terminal
+  0x67: CTRL_FABRIC_WATCHDOG           # C3G: M07 per-slave AXI-Lite watchdog
+  0x68: DFT_MBIST_FAIL                 # C3G: M17 MBIST fail terminal
+  0x69: DFT_FPP_FRAMING                # C3G: M18 FPP framing terminal
+  0x6A: FABRIC_SERVICE_TIMEOUT         # C3G: M10 service-timeout / WLAST-stall
+  0x6B: RESET_SEQ_ORDER_BLOCKED        # C3G: M02 release-seq order-blocked/alive-unrecoverable/fault-during-drain
+
+# C3G: withdrawn code tombstone (machine-decidable; NEVER captured, NEVER owned by a leg).
+fault_code_withdrawn:
+  0x34: { name: AXI_ORPHAN_W_BEAT, status: withdrawn, round: c3g, reason: "M10 Decision-2 withdrew orphan-W terminal path; no producer leg sources it", provenance_only: true }
+
+requester_id_fault_map:
+  # C3K G2: DERIVED VIEW. requester_id_map.yaml is the SOLE requester-ID machine
+  # authority for BOTH transaction AXI IDs (0x00-0x17) and the non-transaction
+  # log-only reqids (0xF0-0xFB, non_transaction_log_only_reqid). The blocks below
+  # MUST match requester_id_map.yaml; on any discrepancy requester_id_map.yaml wins.
+  # Transaction faults carry the REAL downstream AXI ID (requester_id_map.yaml).
+  # Non-transaction faults carry a reserved log-only code (NOT an AXI ID; never
+  # appears on the bus). The two blocks are disjoint.
+  transaction_axi_id:
+    gpgpu_memory_adapter: "0x00-0x0F"
+    hipi_bulk_adapter: "0x10-0x17"
+  non_transaction_log_only:            # 0xF0-0xFF reserved; never an AXI ID
+    0xF0: clock_loss
+    0xF1: thermal
+    0xF2: lifecycle_violation
+    0xF3: watchdog
+    0xF4: controller_hang
+    0xF5: epoch_handoff              # C3G: M09/M12/M13/M16 epoch-drain/mismatch fatal
+    0xF6: fabric                     # C3G: M10 non-transaction fabric fatal
+    0xF7: ctrl_drain                 # C3G: M06 ctrl-ingress drain-stuck / pa_hi non-txn
+    0xF8: dft                        # C3G: M17/M18 MBIST/FPP test faults
+    0xF9: debug_jtag                 # C3G: M16 illegal-IR
+    0xFA: reset_sequencer            # C3G: M02 release-seq order-blocked
+    0xFB: hipi_link                  # C3G: M11 non-txn lane-training/retrain (0x60/0x61)
+    # 0xFC-0xFF reserved for future non-transaction sources
+  reserved_illegal_gap: "0x18-0xEF"    # unused_axi_ids (illegal_in_baseline) per requester_id_map.yaml
+
+first_fault_record_fields:
+  - valid
+  - launch_sequence
+  - fault_code
+  - requester_id
+  - address
+  - syndrome
+  - reset_cause
+# C3F H-01: the 6 payload fields (all but `valid`) = 152 bits, sourced via the
+# per-leg producers → M05 aggregator. Machine datapath contract + bit-mapping:
+# mas/interfaces/first_fault_event.yaml. CSR home: system_registers.rdl
+# completion_fault_window (FIRST_FAULT_SEQ/CODE/REQID/ADDR_LO/ADDR_HI/SYNDROME/
+# RESET_CAUSE, each we=True). reset_cause snapshot reg added at 0x4000_2044.
+
+# --------------------------------------------------------------------------
+# C3G H-01.A: capture_producers — the INDEPENDENT capture authority.
+# This is the EXPECTED-side truth (which module(s) can set FIRST_FAULT with each
+# code, and via which aggregator leg). It is authored HERE (error_code.yaml, the
+# declared first_fault_record authority) and is DELIBERATELY SEPARATE from the
+# implementation-side leg list in mas/interfaces/first_fault_event.yaml.
+# The semantic_contract_gate cross-checks the two: (1) every capturable code in
+# fault_code_numeric_map appears here with >=1 owner_module; (2) every owner_module
+# here is a member of the named leg's producer set in first_fault_event.yaml;
+# (3) withdrawn codes (fault_code_withdrawn) appear in NEITHER. A code owned here
+# but with no implementation leg — or a leg with no authority entry — is a hard fail.
+# leg ids: LEG_SEC LEG_CTRL LEG_GPGPU LEG_MEM LEG_HIPI LEG_CLK LEG_DFT.
+capture_producers:
+  0x10: { owner_modules: [M14], leg: LEG_MEM,   category: correctable_data }
+  0x11: { owner_modules: [M11], leg: LEG_HIPI,  category: correctable_data }
+  0x20: { owner_modules: [M14], leg: LEG_MEM,   category: uncorrectable_data }
+  0x21: { owner_modules: [M11], leg: LEG_HIPI,  category: uncorrectable_data }
+  0x22: { owner_modules: [M08], leg: LEG_GPGPU, category: uncorrectable_data }
+  0x30: { owner_modules: [M08], leg: LEG_GPGPU, category: protocol }
+  0x31: { owner_modules: [M08], leg: LEG_GPGPU, category: protocol }
+  0x32: { owner_modules: [M10], leg: LEG_MEM,   category: protocol }
+  0x33: { owner_modules: [M08], leg: LEG_GPGPU, category: protocol }
+  0x35: { owner_modules: [M09, M12, M13, M16], leg: [LEG_GPGPU, LEG_MEM, LEG_HIPI, LEG_CTRL], category: protocol, disambiguator: "reqid 0xF5 + syndrome{side,old_epoch,new_epoch,stuck_epoch,leg_id}; C3H F-05: M09 epoch_handoff folds to LEG_GPGPU(gpgpu-side)+LEG_MEM(mem-side), M12 to LEG_HIPI(hipi-side)+LEG_MEM(mem-side), M16 to LEG_CTRL; C3I F-02: M13 moved LEG_HIPI→LEG_CTRL (clk_sys-native, same-domain no CDC). Leg union still spans all 4: LEG_HIPI retained via M12 hipi-side." }
+  0x36: { owner_modules: [M06], leg: LEG_CTRL,  category: protocol }
+  0x37: { owner_modules: [M14], leg: LEG_MEM,   category: protocol }
+  0x40: { owner_modules: [M04, M10], leg: [LEG_SEC, LEG_MEM], category: security, disambiguator: "reqid/leg (M04 policy vs M10 fabric reserved-encoding)" }
+  0x41: { owner_modules: [M04], leg: LEG_SEC,   category: security }
+  0x42: { owner_modules: [M04], leg: LEG_SEC,   category: security }
+  0x43: { owner_modules: [M04], leg: LEG_SEC,   category: security }
+  0x44: { owner_modules: [M04], leg: LEG_SEC,   category: security }
+  0x45: { owner_modules: [M16], leg: LEG_CTRL,  category: security }
+  0x50: { owner_modules: [M14], leg: LEG_MEM,   category: thermal_power }
+  0x51: { owner_modules: [M14], leg: LEG_MEM,   category: thermal_power }
+  0x52: { owner_modules: [M14], leg: LEG_MEM,   category: thermal_power }
+  0x60: { owner_modules: [M11], leg: LEG_HIPI,  category: availability }
+  0x61: { owner_modules: [M11], leg: LEG_HIPI,  category: availability }
+  0x62: { owner_modules: [M08], leg: LEG_GPGPU, category: availability }
+  0x63: { owner_modules: [M14], leg: LEG_MEM,   category: availability }
+  0x64: { owner_modules: [M02], leg: LEG_CLK,   category: availability }
+  0x65: { owner_modules: [M02], leg: LEG_CLK,   category: availability }
+  0x66: { owner_modules: [M06], leg: LEG_CTRL,  category: availability }
+  0x67: { owner_modules: [M07], leg: LEG_CTRL,  category: availability }
+  0x68: { owner_modules: [M17], leg: LEG_DFT,   category: availability }
+  0x69: { owner_modules: [M18], leg: LEG_DFT,   category: availability }
+  0x6A: { owner_modules: [M10], leg: LEG_MEM,   category: availability }
+  0x6B: { owner_modules: [M02], leg: LEG_CLK,   category: availability }
+
+# The 7 aggregator legs and their producer-module membership (expected side).
+# first_fault_event.yaml MUST declare the same leg→member mapping (impl side).
+# C3H F-05 dual-domain split: M09 -> LEG_GPGPU(gpgpu-side) + LEG_MEM(mem-side)
+# (M09 REMOVED from LEG_HIPI); M12 -> LEG_HIPI(hipi-side) + LEG_MEM(mem-side).
+# C3I F-02: M13 first-fault is a clk_sys-native event -> MOVED LEG_HIPI -> LEG_CTRL
+# (clk_sys same-domain, no CDC). LEG_HIPI is now {M11, M12 hipi-side}; LEG_CTRL is
+# now {M06, M07, M16, M13} (member order M06>M07>M16>M13).
+# C3H F-01/F-02/F-03: the aggregator that fans these legs in lives in M01 (top
+# integration), NOT M05. M05 remains the CSR sticky-record owner reached via the
+# single post-arbitration mailbox. This capture_legs table is the EXPECTED
+# authority; first_fault_event.yaml aggregator_legs is the IMPLEMENTATION authority.
+capture_legs:
+  LEG_SEC:   { clock_domain: clk_sys,             members: [M04] }
+  LEG_CTRL:  { clock_domain: clk_sys,             members: [M06, M07, M16, M13] }
+  LEG_GPGPU: { clock_domain: clk_gpgpu,           members: [M08, M09] }
+  LEG_MEM:   { clock_domain: clk_mem,             members: [M14, M10, M09, M12] }
+  LEG_HIPI:  { clock_domain: clk_hipi,            members: [M11, M12] }
+  LEG_CLK:   { clock_domain: ref_clk_i_clk_sys,   members: [M02] }
+  LEG_DFT:   { clock_domain: scan_clk_functional, members: [M17, M18] }
+
+policy: first_fault_sticky_until_authorized_clear; security_alert_closes_data_plane + scoped_reset
+secret_wipe_policy: defined_only_when_real_secret_storage_exists  # OI-SEC-001 deferred

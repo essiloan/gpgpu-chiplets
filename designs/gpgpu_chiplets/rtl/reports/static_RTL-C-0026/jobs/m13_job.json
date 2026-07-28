@@ -1,0 +1,9 @@
+{
+  "job_id": "RTL-C-0026-M13-REGRESSION",
+  "command": ["bash", "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0026/m13/run_m13_sealed.sh"],
+  "shell": false,
+  "timeout_s": 900,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0026/m13",
+  "expect_rc": 0
+}

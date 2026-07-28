@@ -1,0 +1,445 @@
+{
+  "candidate": {
+    "rtl_candidate_id": "RTL-C-0031",
+    "verif_candidate_id": "VER-c31-run-1784907886"
+  },
+  "coverage": {
+    "backend": "verilator",
+    "clean": false,
+    "critical_holes": 8,
+    "ledger": {
+      "metrics": [
+        {
+          "backend": "verilator",
+          "covered": 1139,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 1329,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "line",
+          "metric_id": "line.raw_global_C31_authority",
+          "scope": "global_raw_C31 (system_merged_C31_authority.dat, generation_B_perWP_sum, ALL classes a+b+c+d+e+f+g+h)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 1329,
+          "value_pct": 85.7035
+        },
+        {
+          "backend": "verilator",
+          "covered": 1152,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 1588,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "branch",
+          "metric_id": "branch.raw_global_C31_authority",
+          "scope": "global_raw_C31 (system_merged_C31_authority.dat, generation_B_perWP_sum, ALL classes a+b+c+d+e+f+g+h)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 1588,
+          "value_pct": 72.5441
+        },
+        {
+          "backend": "verilator",
+          "covered": 25670,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 58496,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "toggle",
+          "metric_id": "toggle.raw_global_C31_authority",
+          "scope": "global_raw_C31 (system_merged_C31_authority.dat, generation_B_perWP_sum, ALL classes a+b+c+d+e+f+g+h)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 58496,
+          "value_pct": 43.8833
+        },
+        {
+          "backend": "verilator",
+          "covered": 1139,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 1329,
+          "excluded": 0,
+          "exclusion_ids": [
+            "M15-store_q.data-check-proof-excluded-0pts"
+          ],
+          "kind": "line",
+          "metric_id": "line.eligible_global_C31_authority",
+          "scope": "global_eligible_C31 (raw MINUS proof-backed point exclusions; only M15 store_q.data/.check excluded which removes 0 pts) \u2014 eligible==raw",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 1329,
+          "value_pct": 85.7035
+        },
+        {
+          "backend": "verilator",
+          "covered": 1152,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 1588,
+          "excluded": 0,
+          "exclusion_ids": [
+            "M15-store_q.data-check-proof-excluded-0pts"
+          ],
+          "kind": "branch",
+          "metric_id": "branch.eligible_global_C31_authority",
+          "scope": "global_eligible_C31 (raw MINUS proof-backed point exclusions; eligible==raw)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 1588,
+          "value_pct": 72.5441
+        },
+        {
+          "backend": "verilator",
+          "covered": 25670,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 58496,
+          "excluded": 0,
+          "exclusion_ids": [
+            "M15-store_q.data-check-proof-excluded-0pts"
+          ],
+          "kind": "toggle",
+          "metric_id": "toggle.eligible_global_C31_authority",
+          "scope": "global_eligible_C31 (raw MINUS proof-backed point exclusions; eligible==raw)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 58496,
+          "value_pct": 43.8833
+        },
+        {
+          "backend": "verilator",
+          "covered": 742,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 847,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "line",
+          "metric_id": "line.TIER_P_product_synth_C31",
+          "scope": "TIER_P_PRODUCT_SYNTH_REACHABLE (classes a+c+d: project_owned_synth_rtl + integration_wrappers + m15_product_control) \u2014 SIGNOFF DENOMINATOR",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 847,
+          "value_pct": 87.6033
+        },
+        {
+          "backend": "verilator",
+          "covered": 814,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 1064,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "branch",
+          "metric_id": "branch.TIER_P_product_synth_C31",
+          "scope": "TIER_P_PRODUCT_SYNTH_REACHABLE (classes a+c+d) \u2014 SIGNOFF DENOMINATOR",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 1064,
+          "value_pct": 76.5038
+        },
+        {
+          "backend": "verilator",
+          "covered": 20588,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 44170,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "toggle",
+          "metric_id": "toggle.TIER_P_product_synth_C31",
+          "scope": "TIER_P_PRODUCT_SYNTH_REACHABLE (classes a+c+d) \u2014 SIGNOFF DENOMINATOR",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 44170,
+          "value_pct": 46.6108
+        },
+        {
+          "backend": "verilator",
+          "covered": 78,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 80,
+          "excluded": 0,
+          "exclusion_ids": [
+            "EXC-FROZEN-GPGPU-CORE-C31"
+          ],
+          "kind": "line",
+          "metric_id": "line.class_b_frozen_gpgpu_internals",
+          "scope": "TIER_F class b (gpu_stub.sv frozen 285-file GPGPU boundary surface) \u2014 REMOVED FROM INTEGRATION-signoff denominator ONLY by EXC-FROZEN-GPGPU-CORE-C31 (raw retains; TYPED_DEFERRED)",
+          "status": "met",
+          "tool_version": "5.050",
+          "total": 80,
+          "value_pct": 97.5
+        },
+        {
+          "backend": "verilator",
+          "covered": 28,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 28,
+          "excluded": 0,
+          "exclusion_ids": [
+            "EXC-FROZEN-GPGPU-CORE-C31"
+          ],
+          "kind": "branch",
+          "metric_id": "branch.class_b_frozen_gpgpu_internals",
+          "scope": "TIER_F class b (gpu_stub.sv) \u2014 REMOVED FROM INTEGRATION-signoff denominator ONLY (TYPED_DEFERRED)",
+          "status": "met",
+          "tool_version": "5.050",
+          "total": 28,
+          "value_pct": 100.0
+        },
+        {
+          "backend": "verilator",
+          "covered": 1337,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 3176,
+          "excluded": 0,
+          "exclusion_ids": [
+            "EXC-FROZEN-GPGPU-CORE-C31"
+          ],
+          "kind": "toggle",
+          "metric_id": "toggle.class_b_frozen_gpgpu_internals",
+          "scope": "TIER_F class b (gpu_stub.sv) \u2014 REMOVED FROM INTEGRATION-signoff denominator ONLY (TYPED_DEFERRED)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 3176,
+          "value_pct": 42.097
+        },
+        {
+          "backend": "verilator",
+          "covered": 102,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 122,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "line",
+          "metric_id": "line.TIER_G_scope_gated_leg_a",
+          "scope": "TIER_G leg(a) implemented+reachable (M11/M17/M18 observed-uncovered; FAIL_CLOSED; counted_verified=false)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 122,
+          "value_pct": 83.6066
+        },
+        {
+          "backend": "verilator",
+          "covered": 64,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 82,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "branch",
+          "metric_id": "branch.TIER_G_scope_gated_leg_a",
+          "scope": "TIER_G leg(a) implemented+reachable (M11/M17/M18 observed-uncovered; FAIL_CLOSED)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 82,
+          "value_pct": 78.0488
+        },
+        {
+          "backend": "verilator",
+          "covered": 1191,
+          "database_digest": "f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a",
+          "effective_total": 2572,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "toggle",
+          "metric_id": "toggle.TIER_G_scope_gated_leg_a",
+          "scope": "TIER_G leg(a) implemented+reachable (M11/M17/M18 observed-uncovered; FAIL_CLOSED)",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 2572,
+          "value_pct": 46.3064
+        },
+        {
+          "backend": "verilator",
+          "covered": 706,
+          "database_digest": "130738284e9df10102e715524483f6bdd44c8c4d93c9ee9f6061e66a763796a2",
+          "effective_total": 907,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "line",
+          "metric_id": "line.canonical_reference_C9",
+          "scope": "C9 historical baseline (RTL-C-0009 run-1784211569 generation_B_perWP_sum) \u2014 RETAINED FOR TRACEABILITY ONLY; STALE for C31",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 907,
+          "value_pct": 77.839
+        },
+        {
+          "backend": "verilator",
+          "covered": 789,
+          "database_digest": "130738284e9df10102e715524483f6bdd44c8c4d93c9ee9f6061e66a763796a2",
+          "effective_total": 1148,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "branch",
+          "metric_id": "branch.canonical_reference_C9",
+          "scope": "C9 historical baseline (RTL-C-0009 run-1784211569 generation_B_perWP_sum) \u2014 RETAINED FOR TRACEABILITY ONLY; STALE for C31",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 1148,
+          "value_pct": 68.7282
+        },
+        {
+          "backend": "verilator",
+          "covered": 13187,
+          "database_digest": "130738284e9df10102e715524483f6bdd44c8c4d93c9ee9f6061e66a763796a2",
+          "effective_total": 45636,
+          "excluded": 0,
+          "exclusion_ids": [],
+          "kind": "toggle",
+          "metric_id": "toggle.canonical_reference_C9",
+          "scope": "C9 historical baseline (RTL-C-0009 run-1784211569 generation_B_perWP_sum) \u2014 RETAINED FOR TRACEABILITY ONLY; STALE for C31",
+          "status": "below_target",
+          "tool_version": "5.050",
+          "total": 45636,
+          "value_pct": 28.896
+        }
+      ],
+      "schema_version": "1.0"
+    }
+  },
+  "design_name": "gpgpu_chiplets",
+  "evidence_grade": "smoke-only",
+  "flow_id": "verif-run-1784907886",
+  "formal_results": [],
+  "job_results": [],
+  "lessons": [
+    {
+      "kind": "tool-recipe",
+      "path": "wiki/lessons/verification/obj-dir-in-tmp-avoids-disk-write-errors-under-heavy-parallel-ver.md",
+      "stage": "verification",
+      "title": "obj_dir in /tmp avoids disk-write errors under heavy parallel Verilator builds"
+    },
+    {
+      "kind": "pitfall",
+      "path": "wiki/lessons/verification/formal-partition-sva-sampling-must-use-past-for-nba-driven-signa.md",
+      "stage": "verification",
+      "title": "Formal partition SVA sampling must use $past() for NBA-driven signals"
+    }
+  ],
+  "lessons_declined": null,
+  "plan": {
+    "expected_job_ids": [],
+    "expected_partitions": [],
+    "must_prove_ids": [],
+    "plan_id": "22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063",
+    "property_set_id": null
+  },
+  "profile": {
+    "coverage_scope": {
+      "denominator_exclusions": [
+        "EXC-FROZEN-GPGPU-CORE"
+      ]
+    },
+    "coverage_targets": {
+      "branch": 80,
+      "line": 90,
+      "toggle": 70
+    },
+    "formal_policy": {
+      "must_prove_property_sets": [
+        "R-AXI-CHANNEL",
+        "R-CTRL-INGRESS",
+        "R-CMD-ATOMIC",
+        "R-HIPI-REPLAY",
+        "R-SRC-ID-REMAP",
+        "R-EXACTLY-ONCE"
+      ],
+      "required": true
+    },
+    "methodology": "directed_sva_scoreboard_no_uvm",
+    "primary_dynamic_backend": "verilator",
+    "profile_id": "system-gpgpu-no-uvm",
+    "required_evidence": [
+      "coverage_db",
+      "formal_report",
+      "requirement_closure"
+    ],
+    "schema_version": "1.0",
+    "secondary_dynamic_backend": "xcelium",
+    "waiver_policy": {
+      "allow_external_ledger": true,
+      "self_authorization_forbidden": true
+    }
+  },
+  "requirement_closure": {
+    "closed": 0,
+    "not_closed": 0,
+    "total": 0,
+    "valid": false
+  },
+  "run_tag": "run-1784907886",
+  "schema_version": "1.0",
+  "stages": {
+    "contract": {
+      "candidate": {
+        "rtl_candidate_id": "RTL-C-0031",
+        "verif_candidate_id": "VER-c31-run-1784907886"
+      },
+      "provenance": {
+        "plan_id": "22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063",
+        "profile_id": "system-gpgpu-no-uvm"
+      },
+      "status": "passed"
+    },
+    "coverage": {
+      "candidate": {
+        "rtl_candidate_id": "RTL-C-0031",
+        "verif_candidate_id": "VER-c31r3-run-1784956044"
+      },
+      "provenance": {
+        "plan_id": null,
+        "profile_id": "system-gpgpu-no-uvm"
+      },
+      "status": "failed"
+    },
+    "dynamic": {
+      "candidate": {
+        "rtl_candidate_id": "RTL-C-0031",
+        "verif_candidate_id": null
+      },
+      "provenance": {
+        "plan_id": null,
+        "profile_id": null
+      },
+      "status": "failed"
+    },
+    "env": {
+      "candidate": {
+        "rtl_candidate_id": "RTL-C-0031",
+        "verif_candidate_id": "RTL-C-0031"
+      },
+      "provenance": {
+        "plan_id": null,
+        "profile_id": "system-gpgpu-no-uvm"
+      },
+      "status": "passed"
+    },
+    "formal": {
+      "candidate": {
+        "rtl_candidate_id": "RTL-C-0031",
+        "verif_candidate_id": null
+      },
+      "provenance": {
+        "plan_id": null,
+        "profile_id": null
+      },
+      "status": "failed"
+    },
+    "test_package": {
+      "candidate": {
+        "rtl_candidate_id": null,
+        "verif_candidate_id": null
+      },
+      "provenance": {
+        "plan_id": null,
+        "profile_id": null
+      },
+      "status": null
+    }
+  },
+  "test_report_inputs": [],
+  "verif_iteration": 1,
+  "waivers": {
+    "authorized_count": 0,
+    "external_only": true,
+    "valid": true
+  }
+}

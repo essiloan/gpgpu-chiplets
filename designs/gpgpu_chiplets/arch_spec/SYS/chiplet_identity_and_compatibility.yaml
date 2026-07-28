@@ -1,0 +1,134 @@
+# GPGPU Chiplets — Chiplet Identity & Compatibility (SYS-036, SYS-054)
+# Authority for generated identity/capability CSR + compatibility fail-closed gate.
+# Idea source: idea/02 §Chiplet identity/profile compatibility, parsed_idea.json §compatibility_contract.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+
+# Fields checked before data_plane_enable (SYS-036). Mismatch → fail closed.
+# IDENTITY ANNOTATION (FROZEN 2026-07-11 G3 closure):
+#   VENDOR_ID=0x0001, DEVICE_ID=0x0001, REVISION_ID=0x0100 are PROJECT-LOCAL
+#   assignments, NOT externally-allocated. There is NO interoperability claim
+#   with any external host stack or standards body. These values are
+#   self-consistent RO CSRs that drive the compatibility fail-closed gate;
+#   any claim of external-host interop requires a separate user-level
+#   arbitration + evidence path. See user_arbitration_table below.
+compatibility_fields:
+  - field: VENDOR_ID
+    value: 0x0001
+    basis: project_assigned_baseline
+    width_bits: 16
+    sw_access: RO
+    Notes: "PROJECT-LOCAL assignment (FROZEN 2026-07-11). NOT externally-allocated / NO interoperability claim. Project baseline; no external standards body assignment. See user-arbitration table for permanent assignment."
+  - field: DEVICE_ID
+    value: 0x0001
+    basis: project_assigned_baseline
+    width_bits: 16
+    sw_access: RO
+    Notes: "PROJECT-LOCAL assignment (FROZEN 2026-07-11). NOT externally-allocated / NO interoperability claim."
+  - field: INSTANCE_ID
+    value: 0
+    basis: single_logic_die_baseline
+    width_bits: 8
+    sw_access: RO
+  - field: REVISION_ID
+    value: 0x0100
+    basis: arch_v2_rev_a
+    width_bits: 16
+    sw_access: RO
+    Notes: "PROJECT-LOCAL assignment (FROZEN 2026-07-11). major=1, minor=0; BCD-encoded. NOT externally-allocated / NO interoperability claim."
+  - field: ARCH_VERSION
+    value: "GPGPU_CHIPLETS_V2"
+    basis: profile_v2
+    width_bits: 32
+    sw_access: RO
+  - field: HIPI_PROFILE_ID
+    value: "HIPI_AXI_ONLY_2P5D_8G"
+    basis: GB/T_46280.1_dot_5_2025_selection
+    width_bits: 32
+    sw_access: RO
+  - field: PACKAGE_PROFILE
+    value: "2P5D_STACKED_6DIE"
+    basis: vertical_stack_order_frozen
+    width_bits: 32
+    sw_access: RO
+  - field: PAIF_PROFILE
+    value: "PAIF_768BIT_3x256"
+    basis: GB/T_46280.3_2025_selection
+    width_bits: 16
+    sw_access: RO
+  - field: CPIF_PROFILE
+    value: "CPIF_UNFROZEN_OI_HIPI_001"
+    basis: OI-HIPI-001..003 unfrozen
+    width_bits: 16
+    sw_access: RO
+    Notes: "CPIF serialization/parallelization not frozen; capability CSR reports UNFROZEN until OI closed"
+  - field: ABI_MAJOR
+    value: 1
+    basis: minimal_host_command_abi_v1
+    width_bits: 8
+    sw_access: RO
+  - field: ABI_MINOR
+    value: 0
+    basis: initial_baseline
+    width_bits: 8
+    sw_access: RO
+  - field: REGMAP_VERSION
+    value: 1
+    basis: system_registers_rdl_v1
+    width_bits: 8
+    sw_access: RO
+  - field: DESCRIPTOR_VERSION
+    value: 1
+    basis: minimal_host_command_abi_v1
+    width_bits: 8
+    sw_access: RO
+  - field: CAPABILITY
+    value: 0x00000007
+    basis: "single_gpgpu=bit0 | non_coherent=bit1 | polling_or_single_irq=bit2; all other bits 0"
+    width_bits: 32
+    sw_access: RO
+    Notes: "bit0=SINGLE_GPGPU; bit1=NON_COHERENT; bit2=POLLING_OR_SINGLE_IRQ; bits3..31 reserved zero (no DVFS, no coherent, no multi-queue, no U1/U2)"
+  - field: BUILD_ID
+    value: build_manifest_digest_32bit
+    basis: reproducible_build_manifest
+    width_bits: 32
+    sw_access: RO
+    Notes: "populated at build time from frozen filelist digest + DRAM blackbox revision + parameter manifest"
+
+# Mismatch policy (SYS-036)
+mismatch_policy:
+  action: fail_closed
+  effect: keep_data_plane_disabled
+  reporting: expose mismatch_cause via management status CSR
+  dynamic_protocol_or_topology_negotiation: false
+
+# User-arbitration table (defect #11) — values lacking final standards-body assignment.
+# These are project-baseline values; permanent assignment requires user decision.
+user_arbitration_table:
+  - field: VENDOR_ID
+    project_baseline: 0x0001
+    question: "Is 0x0001 acceptable as the project-baseline VENDOR_ID, or should a different unassigned value be used (no external standards body assignment exists for this project)?"
+    impact_if_unresolved: "CSR generation uses project_baseline; not a gate blocker because value is RO and self-consistent. User confirmation required before claiming interop with any external host stack."
+  - field: DEVICE_ID
+    project_baseline: 0x0001
+    question: "Is 0x0001 acceptable as the project-baseline DEVICE_ID?"
+    impact_if_unresolved: "same as VENDOR_ID"
+  - field: ARCH_VERSION string
+    project_baseline: "GPGPU_CHIPLETS_V2"
+    question: "Confirm ARCH_VERSION string format — free-form 32-bit or structured encoding?"
+    impact_if_unresolved: "format is internal; RO and self-consistent. Confirmation needed only if external host expects a specific format."
+
+# Identity proof-of-no-rtl-impact
+proof_of_no_rtl_impact: >-
+  All identity fields are RO CSRs generated from this YAML; they drive compatibility
+  gate logic only. They do not change RTL datapath, port widths, or clocking.
+
+verification:
+  - "generated CSR / SystemRDL consistency check"
+  - "mismatch matrix exhaustive coverage"
+  - "elaborated build-ID evidence"
+  - "fail-closed negative regression"
+  - "capability-claim scan (no unimplemented feature advertised)"
+
+evidence_status: authoritative_project_baseline

@@ -1,0 +1,36 @@
+{
+  "preflight_id": "pf-14cdc6340b87a189",
+  "probed_at": "2026-07-23T14:23:39.209673+00:00",
+  "design": "gpgpu_chiplets",
+  "root": "/home/s8/Babel",
+  "status": "READY",
+  "blockers": [],
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "resolved_paths": {
+    "design_root": "designs/gpgpu_chiplets",
+    "mas_json": "designs/gpgpu_chiplets/mas/mas.json",
+    "rtl_dir": "designs/gpgpu_chiplets/rtl",
+    "ownership_manifest": "designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json",
+    "capability_manifest": "designs/gpgpu_chiplets/rtl/capability_manifest.json",
+    "state": "designs/gpgpu_chiplets/rtl/rtl_flow_state.json",
+    "events": "designs/gpgpu_chiplets/rtl/events.jsonl"
+  },
+  "inputs": {
+    "mas": {
+      "present": true,
+      "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+      "fresh": true,
+      "reason": null
+    },
+    "ownership_manifest": {
+      "present": true,
+      "sha256": "036537cb3164bbc32ef2d1a119809fffaea7cbaef3d767cbd81d65a8b49b5783",
+      "reason": null
+    },
+    "capability_manifest": {
+      "present": true,
+      "sha256": "89b7d334dab9ee1aa66d058e4833a6588210a5abfba69fc7b5a4ca96ac23103c",
+      "reason": null
+    }
+  }
+}

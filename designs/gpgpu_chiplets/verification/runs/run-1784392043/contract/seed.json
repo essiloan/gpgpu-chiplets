@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "verif_candidate_id": "VER-C-RTL-C-0016",
+  "rtl_candidate_id": "RTL-C-0016",
+  "run_tag": "run-1784392043",
+  "profile_id": "system-gpgpu-no-uvm",
+  "work_packages": [
+    {
+      "package_id": "WP-CLK",
+      "scope": "4x500MHz clocks (clk_sys/clk_gpgpu/clk_mem/clk_hipi), async-assert/sync-release resets, reset order sys->hipi->mem->gpgpu, reset_epoch bump, async FIFO CDC (M09/M12/M13), drain/stale-response tests, CDC-01..09; CDC formal proof obligations cdc01_*..cdc09_*",
+      "change_authority": "editable",
+      "interfaces": ["clk_sys", "clk_gpgpu", "clk_mem", "clk_hipi", "rst_sys_n", "rst_gpgpu_n", "rst_mem_n", "rst_hipi_n"],
+      "write_scope": ["designs/gpgpu_chiplets/verification/runs/run-1784392043/work/WP-CLK/**"]
+    },
+    {
+      "package_id": "WP-CTRL",
+      "scope": "Boot/config/error registers (M01/M04/M05), JTAG TAP + lifecycle matrix (M16), DFT test-mode + OCC (M16/M17/M18), security policy agent + firewall default-deny (M04/M01), first-fault RAS aggregator (M01), fault reporting; AXI source-ID remap AWID/ARID round-trip BID/RID",
+      "change_authority": "editable",
+      "interfaces": ["axi_lite", "jtag_tck", "test_mode", "scan_en"],
+      "write_scope": ["designs/gpgpu_chiplets/verification/runs/run-1784392043/work/WP-CTRL/**"]
+    },
+    {
+      "package_id": "WP-COMPUTE",
+      "scope": "Frozen GPGPU wrapper M08 (read-only core excluded from denominator), enqueue/dispatch/completion/exception, source/ID remap 16-entry scoreboard, doorbell exactly-once, busy CDC 2-FF sync, SYS-078 provisioning fence, SYS-079 aux-port contract (io_cycle_cnt/io_icache_invalidate/io_host_rsp)",
+      "change_authority": "editable",
+      "interfaces": ["axi4_1024_gpgpu", "doorbell_csr", "completion_csr"],
+      "write_scope": ["designs/gpgpu_chiplets/verification/runs/run-1784392043/work/WP-COMPUTE/**"]
+    },
+    {
+      "package_id": "WP-DRAM",
+      "scope": "MEM1G_4H 4x256MiB 3D-stack + TSV, bank/row/column/layer 30-bit DPA bijection, ECC/repair/refresh/scrub, sustained BW (>=38.4 GB/s); M14 dram_stack_controller + M15 behavioral blackbox integration. RTL-C-0016 CRITICAL closure: (1) WRITE-DISPATCH -- per-slot write ownership, 8-deep AW-order W-FIFO, dispatch INDEPENDENT of aw_pend_q (the RTL-C-0015 root cause), AW-before-W / W-before-AW / back-to-back AW/W / 8-deep full-empty / WLAST / WSTRB+data conservation / bounded write->TSV->M15-accept; (2) AUTONOMOUS RESPONSE ISOLATION -- refresh/scrub/thermal autonomous traffic MUST NOT produce host-visible B or R responses; every host B == one accepted write, every host R == one accepted read, response tag type must match tag-recorded txn type (contract §2 C-02); (3) TAG UNIQUENESS -- tag_q advances at dispatch, no reuse-before-retire, stale/reset-epoch responses cannot clear new slots; cover consecutive dispatch, read/write interleaving, tag-space fill, wrap-around, response backpressure, simultaneous allocate/dispatch/retire. Coverage exercises REAL M14+M15 integration; the synthetic tagged-completion model in rtl/dram/tb/tb_rtlc0016_write_conservation.cpp is legitimate ONLY at unit level.",
+      "change_authority": "editable",
+      "interfaces": ["axi4_1024_mem", "dram_tsv_1024b", "ecc_status"],
+      "write_scope": ["designs/gpgpu_chiplets/verification/runs/run-1784392043/work/WP-DRAM/**"]
+    },
+    {
+      "package_id": "WP-LINK",
+      "scope": "AXI4 1024-bit channel ownership/IDs/burst, AW/W owner lock until WLAST, BID/RID via live context, orphan W consumed + single DECERR, dual-master skew/backpressure; HIPI packet/flit/CRC9/ARQ, AXI-HIPI bridge, M11 9-state FSM fail-closed (ARCH-R-0002 partial: lifecycle/CRC9/replay/768b-PAIF/fail-closed; NOT Flit/ARQ/PHY; no OPERATIONAL traffic); SYS-076 M11/M01 provenance chain. NOTE: WP-LINK exercises AXI front-end + HIPI; DRAM-side write/dispatch/tag closure lives in WP-DRAM.",
+      "change_authority": "editable",
+      "interfaces": ["axi4_1024_hipi", "hipi_d2d_264b", "axi_lite_ctrl"],
+      "write_scope": ["designs/gpgpu_chiplets/verification/runs/run-1784392043/work/WP-LINK/**"]
+    },
+    {
+      "package_id": "WP-SYS",
+      "scope": "6 E2E: E2E-COLD-BOOT, E2E-MODEL-PROVISION, E2E-KERNEL-LAUNCH, E2E-DECODE-EXEC, E2E-COMPLETION-READBACK, E2E-DRAIN-CANCEL-RESET; SYS-081 scenario matrix coverage; SYS-080 downstream-evidence tag (synthesis/PD-owned). E2E packages MUST exercise REAL M14+M15 integration (no synthetic tagged-completion model at system level).",
+      "change_authority": "editable",
+      "interfaces": ["gpgpu_chiplet_top"],
+      "write_scope": ["designs/gpgpu_chiplets/verification/runs/run-1784392043/work/WP-SYS/**"]
+    }
+  ],
+  "e2e_scenarios": [
+    {"scenario_id": "E2E-COLD-BOOT", "description": "Cold boot: por_n, reset release sys->hipi->mem->gpgpu, reset_epoch, clock-alive; CDC-09 reset order", "req_ids": ["SYS-001", "SYS-015", "SYS-025", "SYS-037", "SYS-071", "SYS-073"]},
+    {"scenario_id": "E2E-MODEL-PROVISION", "description": "Model provisioning: HIPI load, fence, HOST->DEVICE ownership, capacity; SYS-078 provision fence; exercises REAL M14 write-dispatch + tag uniqueness (RTL-C-0016 CRITICAL)", "req_ids": ["SYS-007", "SYS-023", "SYS-034", "SYS-054", "SYS-064", "SYS-068", "SYS-078"]},
+    {"scenario_id": "E2E-KERNEL-LAUNCH", "description": "Kernel launch: doorbell exactly-once, descriptor atomicity, exactly-once, dispatch; aux-port contract (SYS-079)", "req_ids": ["SYS-027", "SYS-028", "SYS-046", "SYS-048", "SYS-051", "SYS-052", "SYS-053", "SYS-079"]},
+    {"scenario_id": "E2E-DECODE-EXEC", "description": "Decode execution: GPGPU mem R/W through REAL M14+M15, DRAM bank/layer interleave, scoreboard, perf counter; DRAM autonomous-response isolation + tag uniqueness (RTL-C-0016 CRITICAL)", "req_ids": ["SYS-024", "SYS-029", "SYS-030", "SYS-061", "SYS-062", "SYS-069"]},
+    {"scenario_id": "E2E-COMPLETION-READBACK", "description": "Completion: DEVICE->HOST_OWNED, RESULT_READY, CSR readback; autonomous refresh/scrub MUST NOT inject host-visible B/R; SYS-081 scenario matrix", "req_ids": ["SYS-007", "SYS-008", "SYS-018", "SYS-033", "SYS-036", "SYS-038", "SYS-081"]},
+    {"scenario_id": "E2E-DRAIN-CANCEL-RESET", "description": "Drain/cancel/reset recovery: epoch bump invalidates stale responses (tag_q cannot be cleared by stale/reset-epoch responses), drain-before-assert; SYS-076 provenance audit", "req_ids": ["SYS-015", "SYS-037", "SYS-041", "SYS-055", "SYS-073", "SYS-075", "SYS-076"]}
+  ],
+  "test_scenarios": [
+    {"scenario_id": "SMOKE-001", "description": "Reset sequence + clock-alive + reset_epoch", "req_ids": ["SYS-015", "SYS-071", "SYS-073"]},
+    {"scenario_id": "SMOKE-002", "description": "Host command path doorbell+completion (doorbell exactly-once; busy CDC 2-FF sync)", "req_ids": ["SYS-018", "SYS-027", "SYS-033", "SYS-079"]},
+    {"scenario_id": "SMOKE-003", "description": "GPGPU mem R/W adapter+scoreboard; AXI source-ID remap round-trip BID==AWID/RID==ARID", "req_ids": ["SYS-028", "SYS-046", "SYS-051"]},
+    {"scenario_id": "SMOKE-004", "description": "DRAM bank/layer interleave + REAL M14+M15 bring-up; RTL-C-0016 write-dispatch + tag-uniqueness baseline (aw_pend_q-independent dispatch)", "req_ids": ["SYS-024", "SYS-061", "SYS-062"]},
+    {"scenario_id": "SMOKE-005", "description": "HIPI CSR profile mismatch fail-closed; M11 9-state FSM lifecycle", "req_ids": ["SYS-034", "SYS-054", "SYS-076"]},
+    {"scenario_id": "SMOKE-006", "description": "Error injection+backpressure+capacity; SYS-078 provision fence partial/failure; autonomous refresh collision MUST NOT surface as host B/R", "req_ids": ["SYS-009", "SYS-010", "SYS-012", "SYS-078"]}
+  ],
+  "clock_reset_contract": {
+    "clocks": [
+      {"name": "clk_sys", "freq_mhz": 500},
+      {"name": "clk_gpgpu", "freq_mhz": 500},
+      {"name": "clk_mem", "freq_mhz": 500},
+      {"name": "clk_hipi", "freq_mhz": 500}
+    ],
+    "resets": [
+      {"name": "rst_sys_n", "domain": "clk_sys", "type": "async_assert_sync_release"},
+      {"name": "rst_gpgpu_n", "domain": "clk_gpgpu", "type": "async_assert_sync_release"},
+      {"name": "rst_mem_n", "domain": "clk_mem", "type": "async_assert_sync_release"},
+      {"name": "rst_hipi_n", "domain": "clk_hipi", "type": "async_assert_sync_release"}
+    ],
+    "cdc_crossings": ["CDC-01", "CDC-02", "CDC-03", "CDC-04", "CDC-05", "CDC-06", "CDC-07", "CDC-08", "CDC-09"]
+  },
+  "honest_boundary": {
+    "M11": {"status": "PARTIAL-FAIL-CLOSED", "verifiable": ["9-state-FSM", "CRC9", "replay>=512-sat", "768b-PAIF", "fail-closed"], "not_verifiable": ["OI-HIPI-002", "OI-HIPI-003", "OI-HIPI-004"], "exclusion_id": "ARCH-R-0002"},
+    "M17": {"status": "PARAMETERIZED-EVIDENCE-PENDING", "dft_profile_evidence_valid": 0},
+    "M18": {"status": "PARAMETERIZED-EVIDENCE-PENDING", "dft_profile_evidence_valid": 0},
+    "frozen_gpgpu": {"status": "EXCLUDED-FROM-DENOMINATOR", "exclusion_id": "EXC-FROZEN-GPGPU-CORE"}
+  },
+  "rtl_c0016_critical_closures": {
+    "WRITE_DISPATCH": {
+      "work_package": "WP-DRAM",
+      "system_e2e_packages": ["WP-SYS"],
+      "bound_reqs": ["SYS-030", "SYS-036", "SYS-061", "SYS-062", "SYS-068"],
+      "bound_tests": ["SMOKE-004", "E2E-MODEL-PROVISION", "E2E-DECODE-EXEC"],
+      "must_prove_formal": ["write_dispatch_independent_of_aw_pend_q", "aw_w_owner_lock_per_slot", "w_fifo_8deep_aw_order", "wstrb_data_conservation"],
+      "coverage_scenarios": ["AW-before-W", "W-before-AW", "back-to-back AW/W", "8-deep queue full/empty", "burst/WLAST", "WSTRB/data conservation", "bounded write->TSV command->M15 accept"],
+      "real_integration_required": "M14+M15 (no synthetic completion model at system/E2E level)"
+    },
+    "AUTONOMOUS_RESPONSE_ISOLATION": {
+      "work_package": "WP-DRAM",
+      "system_e2e_packages": ["WP-SYS"],
+      "bound_reqs": ["SYS-036", "SYS-038", "SYS-039", "SYS-062", "SYS-081"],
+      "bound_tests": ["SMOKE-006", "E2E-COMPLETION-READBACK", "E2E-DRAIN-CANCEL-RESET"],
+      "must_prove_formal": ["autonomous_traffic_no_host_B", "autonomous_traffic_no_host_R", "host_B_implies_one_accepted_write", "host_R_implies_one_accepted_read", "response_type_matches_tag_recorded_type"],
+      "contract_ref": "semantic contract §2 C-02 (M13 packet response sum 51 / request sum 120); refresh/scrub/thermal autonomous responses must not surface on host B/R channels",
+      "real_integration_required": "M14+M15 with autonomous refresh/scrub traffic enabled"
+    },
+    "TAG_UNIQUENESS": {
+      "work_package": "WP-DRAM",
+      "system_e2e_packages": ["WP-SYS"],
+      "bound_reqs": ["SYS-036", "SYS-041", "SYS-055", "SYS-062"],
+      "bound_tests": ["SMOKE-004", "E2E-DECODE-EXEC", "E2E-DRAIN-CANCEL-RESET"],
+      "must_prove_formal": ["tag_q_advances_at_dispatch", "no_tag_reuse_before_retire", "stale_or_reset_epoch_response_cannot_clear_new_slot"],
+      "coverage_scenarios": ["consecutive dispatch", "read/write interleaving", "tag space fill", "wrap-around", "response backpressure", "simultaneous allocate/dispatch/retire"],
+      "real_integration_required": "M14+M15 retire path (no synthetic retire-CLEAR surrogate of RTL-C-0013)"
+    }
+  }
+}

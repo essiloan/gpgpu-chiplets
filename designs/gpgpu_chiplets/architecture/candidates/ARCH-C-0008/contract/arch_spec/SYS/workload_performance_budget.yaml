@@ -1,0 +1,63 @@
+# GPGPU Chiplets — Workload Performance Budget (SYS-042, SYS-069)
+# Decomposes TTFT/decode into budget segments; every TBD traces to OI-PERF-*.
+# Idea source: idea/06 §Workload metric boundary 与 performance budget closure.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+active_clock_plan_id: CLKPLAN_F0_500
+
+# TTFT decomposition: t(first_output) - t(host_submit)
+ttft_decomposition:
+  segments:
+    - { name: T_host_submit, owner_role: performance_owner, value: target_not_demonstrated, open_item_ref: OI-PERF-001 }
+    - { name: T_HIPI_command, owner_role: d2d_architect, value: target_not_demonstrated, open_item_ref: OI-PERF-001 }
+    - { name: T_command_accept, owner_role: host_abi_owner, value: target_not_demonstrated, open_item_ref: OI-PERF-003 }
+    - { name: T_prefill, owner_role: performance_owner, value: target_not_demonstrated, open_item_ref: OI-PERF-001 }
+    - { name: T_first_decode, owner_role: gpgpu_integration_owner, value: target_not_demonstrated, open_item_ref: OI-PERF-002 }
+    - { name: T_completion_visibility, owner_role: host_abi_owner, value: target_not_demonstrated, open_item_ref: OI-PERF-003 }
+  sum_rule: "TTFT_e2e = sum of all segments"
+
+# Decode decomposition
+decode_decomposition:
+  segments:
+    - { name: operations_per_token, owner_role: performance_owner, value: 0.7236e9, unit: FLOP, source: parameter_annex §6.3 }
+    - { name: bytes_per_token, owner_role: performance_owner, value: 4.69e9, unit: Bytes/s_at_10tps, source: parameter_annex §6.4 }
+    - { name: memory_stall, owner_role: memory_architect, value: target_not_demonstrated, open_item_ref: OI-PERF-002 }
+    - { name: adapter_data_fabric_stall, owner_role: interconnect_owner, value: target_not_demonstrated, open_item_ref: OI-PERF-005 }
+    - { name: control_overhead, owner_role: host_abi_owner, value: target_not_demonstrated, open_item_ref: OI-PERF-006 }
+
+closure_targets:
+  p0:
+    warm_ttft_ms_max: 200
+    decode_tps_min: 100
+    cold_provisioning_ms_max: 100
+    prompt_tokens: 128
+    max_new_tokens: 128
+  p1:
+    warm_ttft_ms_max: 5000
+    decode_tps_min: 10
+    median_itl_ms_max: 100
+    p95_itl_ms_max: 150
+    cold_provisioning_ms_max: 1000
+    prompt_tokens: 256
+    max_new_tokens: 256
+    context_cap: 1024
+  mem_sustained:
+    sustained_gbs_min: 38.4
+    rule: "must NOT judge pass by 64 GB/s peak"
+
+measurement_protocol:
+  warmup_runs: 5
+  measured_runs: 30
+  percentile_method: nearest_rank
+  statistics: [min, median, p95, max]
+  report_metadata: [profile_id, model_revision, model_size, prompt_tokens, output_tokens, sampling, clock_mhz, dram_profile, hIPI_model, simulator_build_id]
+
+closure_rule: >-
+  All TBD values closed by trace counter, cycle-accurate simulation, or
+  post-synthesis timing/power evidence. Only when model footprint, KV/activation
+  peak, bytes/token, sustained DRAM bandwidth, and 2-SM utilization all close
+  may B-level optimizations (prefetch, deeper outstanding, IRQ, QoS) be promoted.
+
+evidence_status: target_not_demonstrated
+open_item_refs: [OI-PERF-001..006, OI-KPI-001..002]

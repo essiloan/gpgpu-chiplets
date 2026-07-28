@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cadence_harness wiki entry front matter",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["title", "type", "status", "confidence", "source_links", "topic_tags"],
+  "properties": {
+    "title": {"type": "string", "minLength": 1},
+    "type": {"type": "string", "enum": ["protocol-note", "cbb-note", "interface-note", "verification-pattern", "synthesis-note", "pd-pattern", "pdk-note", "tool-note", "design-pattern", "coding-style", "glossary", "source-digest", "index", "review", "design-note", "agent-knowledge-note", "lesson-note"]},
+    "status": {"type": "string", "enum": ["raw", "draft", "reviewed", "verified", "superseded", "deprecated", "planned"]},
+    "scope": {"type": "string"},
+    "source_links": {"type": "array", "items": {"type": "string"}},
+    "source_quality": {"type": "string"},
+    "last_verified": {"type": "string"},
+    "flow_stages": {"type": "array", "items": {"type": "string"}},
+    "topic_tags": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"type": "string", "enum": ["low", "medium", "high"]}
+  }
+}

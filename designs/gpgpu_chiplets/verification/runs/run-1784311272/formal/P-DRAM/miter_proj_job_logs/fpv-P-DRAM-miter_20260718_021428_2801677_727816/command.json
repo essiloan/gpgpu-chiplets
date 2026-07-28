@@ -1,0 +1,23 @@
+{
+  "job_id": "fpv-P-DRAM-miter",
+  "test_id": "fpv-P-DRAM-miter-RTL-C-0012",
+  "backend": "jaspergold",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/formal/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/formal/P-DRAM/miter_proj",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/formal/P-DRAM/miter/fpv_miter.tcl"
+  ],
+  "command_digest": "9e65a06ec2c07239dfd57b76fac24c10d344c30ea8a6abf04b550d8b8e5d8513",
+  "timeout_s": 2400,
+  "candidate_id": "RTL-C-0012",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

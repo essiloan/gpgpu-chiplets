@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.0.0",
+  "design_name": "gpgpu_chiplets",
+  "top_module": "gpgpu_chiplet_top",
+  "modules": [
+    {
+      "name": "gpgpu_chiplet_top",
+      "file": "gpgpu_chiplet_top.sv"
+    }
+  ],
+  "file_list": "designs/gpgpu_chiplets/rtl/file_list.f",
+  "lint_clean": true,
+  "rtl_candidate_id": "RTL-C-0022",
+  "mas_set_id": null,
+  "source_sets": [],
+  "clock_reset_domains": [],
+  "compile_profile_id": null,
+  "elaborated_top": "gpgpu_chiplet_top",
+  "static_status": {
+    "compile_elab": "pass",
+    "superlint": "pass",
+    "blocking_findings": 0
+  },
+  "review_status": {
+    "blocking_findings": 0,
+    "status": "pass"
+  },
+  "frozen_integrity": {
+    "match": false,
+    "expected_digest": null,
+    "actual_digest": null
+  },
+  "iteration_count": 0,
+  "downstream_claim_boundary": "evidence_grade=compile-elaborated; superlint gate mode is STRUCTURAL; no formal proof unless superlint-formal",
+  "outputs": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/source_manifest.json",
+      "sha256": "4a555fc227d15d1857bc7295ca20d8127fa9344ad8ffc158ea78881537859758"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/file_list.f",
+      "sha256": "6c3f6a7fbb0135df9b081ac899dd7d23d04d00c1d9167e8963665114c21f596a"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0022/manifest.json",
+      "sha256": "05485b6aeb2598a30b58abcfd92e6111f745bff0abeb2bbb0fd4cfb566f40da2"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/reports/rtl_integration_report.json",
+      "sha256": "37d6eb1352eb3995b3e96e3b7c7f4bf879638c7916852ab2a7be404d8686d589"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0021/manifest.json",
+      "sha256": "f319df0daf9ddf7ee765a84adc3e296dce099e4f3746c3fd156b56e6c6d4a0af"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json",
+      "sha256": "036537cb3164bbc32ef2d1a119809fffaea7cbaef3d767cbd81d65a8b49b5783"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/file_list.f",
+      "sha256": "6c3f6a7fbb0135df9b081ac899dd7d23d04d00c1d9167e8963665114c21f596a"
+    }
+  ],
+  "lessons": [
+    {
+      "path": "wiki/lessons/rtl/rtl-c-0022-first-fault-14-producer-envelope-defect-class-matrix.md",
+      "stage": "rtl",
+      "kind": "pitfall",
+      "title": "RTL-C-0022 first-fault 14-producer envelope defect-class: matrix-first closure + per-producer authority code resolution",
+      "correlation_id": "RTL-C-0022"
+    }
+  ]
+}

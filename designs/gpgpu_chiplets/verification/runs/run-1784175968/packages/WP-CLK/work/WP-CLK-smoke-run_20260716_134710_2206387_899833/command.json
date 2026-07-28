@@ -1,0 +1,16 @@
+{
+  "job_id": "WP-CLK-smoke-run",
+  "test_id": "T_RST_SEQ_NORMAL",
+  "backend": "verilator",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/obj_dir/Vclk_tb_top",
+    "+TEST=T_RST_SEQ_NORMAL",
+    "+verilator+coverage+file+/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/coverage.dat"
+  ],
+  "command_digest": "a77ce53610b9c4e3629543f3d166e5ea5b0e273c4399e7cc7702a1484b9c4515",
+  "timeout_s": 60,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

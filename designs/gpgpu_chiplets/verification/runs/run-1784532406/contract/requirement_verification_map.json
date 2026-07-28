@@ -1,0 +1,953 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "plan_id": "5ed4ffae3722cb0bbaaac269cc83ef4e467e4c82d921cf09fde892682411e595",
+  "rtl_candidate_id": "RTL-C-0017",
+  "run_tag": "run-1784532406",
+  "profile_id": "system-gpgpu-no-uvm",
+  "summary": {
+    "in_scope_total": 75,
+    "mapped": 75,
+    "unmapped_in_scope": 0,
+    "verified": 0,
+    "closed": 0,
+    "rtl_dynamic_closure_candidates": 59,
+    "external_evidence_owner_tagged": 16,
+    "note": "mapped != closed. DFT/PPA/PKG/KPI tagged external, NOT counted as RTL dynamic closure."
+  },
+  "external_evidence_owners": {
+    "OI-DFT": {
+      "note": "DFT insertion/coverage reports tagged in WP-CTRL/SYS, NOT RTL dynamic"
+    },
+    "OI-PPA": {
+      "note": "synthesis/Innovus timing/rail-analysis external owner"
+    },
+    "OI-PKG": {
+      "note": "IEEE 1838 wrapper / TSV continuity external owner"
+    },
+    "OI-PERF": {
+      "note": "benchmark harness external owner"
+    },
+    "OI-KPI": {
+      "note": "KPI qualification external owner"
+    }
+  },
+  "entries": [
+    {
+      "req_id": "REQ-SYS-001",
+      "domain": "SYS",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "topology inspection; boot sequence tests"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-001",
+      "domain": "SEC",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "security architecture review; lifecycle/auth-result transition tests; capability-claim scan"
+      ],
+      "external_evidence_owner": "OI-SEC-REVIEW (mixed)"
+    },
+    {
+      "req_id": "REQ-IO-002",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "formal deadlock check; saturation simulation; TC-to-CN naming/profile audit"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-003",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "link bring-up test; sideband-before-data-lane test"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-004",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "protocol adapter assertion; requester-ID/QoS/security-attr scoreboard"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-007",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "architecture-gate review; software ABI review; banned-coherency scan"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-008",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "driver/ownership/fence litmus tests; HOST/DEVICE ownership transition assertions"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-009",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "generated RTL/header/RAL/doc consistency; address-alias scan"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-002",
+      "domain": "SEC",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "negative aperture/boundary tests; security review; default-deny post-reset test"
+      ],
+      "external_evidence_owner": "OI-SEC-REVIEW (mixed)"
+    },
+    {
+      "req_id": "REQ-MEM-010",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "capability-to-implementation audit; ECC/scrub/poison/repair fault injection; status-log validation"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-007",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "link error injection; CSR readback tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-009",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "stress tests; queue/flow-control proof; management-under-saturation test"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-003",
+      "domain": "SEC",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "lifecycle/auth-result tests; LOCKED safe-status-only negative claim audit"
+      ],
+      "external_evidence_owner": "OI-SEC-REVIEW (mixed)"
+    },
+    {
+      "req_id": "REQ-DFT-002",
+      "domain": "DFT",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "DFT topology review; wrapper/bypass and test-mode simulation"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-007",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "reset injection tests; drain/poison/replay/cancel per-domain assertion"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-005",
+      "domain": "PERF",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "thermal/fault model simulation; management-status visibility test"
+      ],
+      "external_evidence_owner": "OI-PERF"
+    },
+    {
+      "req_id": "REQ-PERF-006",
+      "domain": "PERF",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "microbenchmark validation; per-requester-ID bandwidth/latency attribution"
+      ],
+      "external_evidence_owner": "OI-PERF"
+    },
+    {
+      "req_id": "REQ-IO-010",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "host smoke tests; ABI compatibility; banned queue/MSI feature scan"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-004",
+      "domain": "SEC",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "manifest/version/hash/auth-result fault injection; claim audit; no signature-verification claim"
+      ],
+      "external_evidence_owner": "OI-SEC-REVIEW (mixed)"
+    },
+    {
+      "req_id": "REQ-COMPUTE-001",
+      "domain": "COMPUTE",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-COMPUTE",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "topology inspection; MAS module-list review"
+      ]
+    },
+    {
+      "req_id": "REQ-COMPUTE-002",
+      "domain": "COMPUTE",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-COMPUTE",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "Chisel source/profile review; filelist/manifest comparison; forbidden-path scan"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-001",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "width/connectivity lint; AXI/AXI-Lite protocol assertions"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-005",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "top-level IO inspection; module-list review; banned-host-attach scan"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-001",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "stack/geometry contract review; address range/layer/bandwidth test; no JEDEC claim audit"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-008",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "clock-profile schema; flow/SDC/MMMC review; rejected-plan status check"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-001",
+      "domain": "PERF-MODEL",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "workload/profile schema; target-not-demonstrated audit"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-COMPUTE-003",
+      "domain": "COMPUTE",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-COMPUTE",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "CSR tests; host command smoke tests; field-packing assertions"
+      ]
+    },
+    {
+      "req_id": "REQ-COMPUTE-004",
+      "domain": "COMPUTE",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-COMPUTE",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "protocol adapter assertions; random traffic tests; 128-byte beat scoreboard"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-002",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "permission/path policy review; architecture revision check; model regression"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-003",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "elaboration/config check; full-range layer/bank-group/bank test"
+      ]
+    },
+    {
+      "req_id": "REQ-COMPUTE-006",
+      "domain": "COMPUTE",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-COMPUTE",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "GPGPU checksum/forbidden-path scan; DRAM schema and claim audit"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-011",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "address map review; negative aperture tests; no-IOMMU scan"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-011",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "CSR/ABI review; host command smoke tests; no-multi-queue scan"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-006",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "HIPI standard/profile review; class-to-CN mapping; saturation tests"
+      ]
+    },
+    {
+      "req_id": "REQ-SYS-002",
+      "domain": "SYS",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "phase gate review; evidence log; promotion audit"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-012",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "compatibility smoke test; mismatch negative tests; generated-CSR consistency"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-005",
+      "domain": "SEC",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "state encoding review; per-state access assertions; reset/degrade tests"
+      ],
+      "external_evidence_owner": "OI-SEC-REVIEW (mixed)"
+    },
+    {
+      "req_id": "REQ-SYS-003",
+      "domain": "SYS",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "scenario-to-test traceability; E2E directed regression (6 scenarios)"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-006",
+      "domain": "SEC",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "threat-model review; auth/version/hash fault injection; claim-to-implementation audit"
+      ],
+      "external_evidence_owner": "OI-SEC-REVIEW (mixed)"
+    },
+    {
+      "req_id": "REQ-PKG-001",
+      "domain": "PKG",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "schema validation; RTL/SVG/package-net consistency; no-signoff checks"
+      ],
+      "external_evidence_owner": "OI-PKG"
+    },
+    {
+      "req_id": "REQ-CLK-001",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "CDC/RDC static analysis; waiver audit; reset-sequence and data-coherency assertions; capability scan"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-002",
+      "domain": "PERF-MODEL",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "benchmark schema check; counter/trace reconciliation; reproducibility rerun"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-DFT-001",
+      "domain": "DFT",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "DFT architecture review; collateral/report presence check; test-mode simulation"
+      ]
+    },
+    {
+      "req_id": "REQ-SYS-004",
+      "domain": "SYS",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "traceability schema + orphan check; 75/75 mapping complete (this revision \u2014 mapped, NOT verified/closed)"
+      ]
+    },
+    {
+      "req_id": "REQ-PWR-001/002 + REQ-AREA-001/002",
+      "domain": "PPA",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "named-corner Genus + Innovus + rail-analysis reconciliation"
+      ],
+      "external_evidence_owner": "OI-PPA"
+    },
+    {
+      "req_id": "REQ-COMPUTE-005",
+      "domain": "COMPUTE",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-COMPUTE",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "scoreboard assertion; random source/backpressure; reset-with-outstanding"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-013",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "ID-range assertion; dual-master stress; control-progress-under-backpressure"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-014",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "SystemRDL/ABI consistency; ownership assertion; stale/duplicate/concurrent negative tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-015",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "interface-schema validation; MAS/RTL port diff; TBD-owner audit"
+      ]
+    },
+    {
+      "req_id": "REQ-AREA-003 + REQ-PWR-003",
+      "domain": "PPA",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "ppa_budget.yaml schema; hierarchical Genus/Innovus/power reconciliation; unknown-status audit"
+      ],
+      "external_evidence_owner": "OI-PPA"
+    },
+    {
+      "req_id": "REQ-IO-016",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "AW/W owner assertions; BID/RID scoreboard; dual-master skew/backpressure and stale-response tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-017",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "ingress ownership FSM review; half-transaction switch tests; lifecycle negative tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-018",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "replay/duplicate fault injection; atomic descriptor assertions; exactly-once side-effect scoreboard"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-019",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "standard/profile matrix review; HIPI_PROFILE_ID consistency; open-item gate and stale-profile tests"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-002",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "pipeline/CDC-budget schema; combinational-loop lint; async FIFO check; 500 MHz feasibility; CDC stability/latency budget (CDC-01..09)"
+      ]
+    },
+    {
+      "req_id": "REQ-SYS-005",
+      "domain": "SYS",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "open_item_ledger.yaml + kpi_qualification.yaml schema; owner/orphan/empty-value audit"
+      ]
+    },
+    {
+      "req_id": "REQ-DFT-003",
+      "domain": "DFT",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "TAP FSM/instruction assertion; lifecycle matrix; boundary-cell + reset test"
+      ]
+    },
+    {
+      "req_id": "REQ-DFT-004",
+      "domain": "DFT",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "DFT DRC; scan insertion/chain report; stuck-at and transition ATPG reports; explicit denominator (excluding frozen core internals)"
+      ]
+    },
+    {
+      "req_id": "REQ-DFT-005",
+      "domain": "DFT",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "MBIST algorithm tests; repair/remap regression; status and manifest checks"
+      ]
+    },
+    {
+      "req_id": "REQ-DFT-006",
+      "domain": "DFT",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-CTRL",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "stack topology/bypass tests; TSV continuity/short/loopback patterns; collateral audit"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-004",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "address bijection proof; boundary/full-layer/bank-group/bank/byte-mask tests"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-005",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "cycle-to-ns arithmetic assertion; refresh/row/turnaround stress; RAS/throttle fault injection"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-006",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "file-list/blackbox audit; Genus/Innovus hierarchy report; claim reconciliation (excluded \u2260 zero)"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-020",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "width-conversion scoreboard; Packet/CN assertions; PAIF polarity/backpressure tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-021",
+      "domain": "IO",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-LINK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "profile/frequency schema; CRC9/ARQ test; 4 GHz DDR relation; raw/effective bandwidth accounting"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-003",
+      "domain": "PERF-MODEL",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "parameter manifest checks; ABI/scheduler negative tests; banned-mode scan"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-005",
+      "domain": "PERF-MODEL",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "converter arithmetic; image-layout validation; parameter-object assertions; CPU reference comparison"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-MEM-012",
+      "domain": "MEM",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-DRAM",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "generated address-map equality; overlap/alignment/range assertions; boundary/capacity test"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-004",
+      "domain": "PERF-MODEL",
+      "evidence_owner": "review",
+      "mapped_work_package": "WP-SYS",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": false,
+      "testpoints": [
+        "KPI schema; reproducible benchmark harness; trace/counter reconciliation"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-COMPUTE-007",
+      "domain": "COMPUTE",
+      "evidence_owner": "dynamic",
+      "mapped_work_package": "WP-COMPUTE",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "Scala compile/object initialization; split-Verilog generation; top-module/module-count checks; filelist/manifest validation; warning ledger"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-003",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "cross-artifact domain/frequency diff; top-level port + module-clock lint"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-004",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "clock-profile schema; period/rate arithmetic; illegal-plan scan"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-005",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "RDC/static reset review; clock-alive/frequency-mismatch test; reset-with-outstanding assertion"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-006",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "register/strap absence review; runtime-switch negative test; clock-source/blackbox audit"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-009",
+      "domain": "CLK",
+      "evidence_owner": "formal",
+      "mapped_work_package": "WP-CLK",
+      "verification_status": "not-started",
+      "closure_status": "open",
+      "is_rtl_dynamic_closure": true,
+      "testpoints": [
+        "MMMC mode/corner schema; report reconciliation; CDC/RDC + setup/hold + power + thermal + 1024-bit pipeline depth + DRAM timing + P0/P1 KPI"
+      ]
+    }
+  ]
+}

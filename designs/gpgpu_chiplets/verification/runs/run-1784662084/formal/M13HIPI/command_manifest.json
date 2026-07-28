@@ -1,0 +1,35 @@
+{
+  "partition_id": "M13HIPI",
+  "rtl_candidate_id": "RTL-C-0021",
+  "run_tag": "run-1784662084",
+  "dut": {
+    "module": "hipi_ctrl_cdc_bridge",
+    "source_path": "src/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+    "sha256": "9a62db73956d3614ef67ca65fcbc82f42eec6f32ae14337f70ddc71332eb6ee7",
+    "delta_vs_rtl_c_0020": "admission gates now include u_req_mbox.src_idle (lines 311-320); load-bearing for P_gate proof"
+  },
+  "fpv_top_sha256": "(verbatim from rtl/ctrl/M13_repro_RTL-C-0021/formal/src/fpv_m13_top.sv)",
+  "engine": {
+    "name": "jaspergold",
+    "version": "2026.03",
+    "resolved_path": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "license": "jasper_papp",
+    "modes": ["Hp", "N", "Tri"]
+  },
+  "clocks": ["clk_hipi", "clk_sys"],
+  "resets": ["!rst_hipi_n (clk_hipi)", "!rst_sys_n (clk_sys)"],
+  "per_property_time_limit_s": 120,
+  "proxy_sanitized_in_subprocess": true,
+  "fresh_project_dir": "jgproject/",
+  "tcl_path": "fpv.tcl",
+  "actual_run": {
+    "runner_status": "pass",
+    "rc": 0,
+    "duration_s": 24.63,
+    "attempts": 4,
+    "notes": "First 3 attempts rc=1 due to (1) wave -save API unsupported in 2026.03, (2) report -file missing -force on existing files. Attempt 4 (clean): no wave, -force on reports, exit rc=0 in 24.6s with full proof summary written."
+  },
+  "proof_summary_path": "logs/fpv_summary.txt",
+  "proof_results_path": "logs/fpv_results.txt",
+  "jg_stdout_log": "logs/job_logs/M13HIPI-fpv-RTL-C-0021-run-1784662084.stdout.log"
+}

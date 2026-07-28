@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "rtl_candidate_id": "RTL-C-0008",
+  "run_tag": "run-1784175968",
+  "flow_id": "VERIF-gpgpu_chiplets-1784175968",
+  "design_name": "gpgpu_chiplets",
+  "generated_at": "2026-07-16T07:13:00.714205+00:00",
+  "jobs": [
+    {
+      "job_id": "job-clk-T_RST_SEQ_NORMAL",
+      "test_id": "T_RST_SEQ_NORMAL",
+      "backend": "verilator",
+      "package": "WP-CLK",
+      "authoritative_verdict": "pass",
+      "process_rc": 0,
+      "parser_raw_status": "unknown",
+      "parser_error": "VERILATOR_NO_COMPLETION",
+      "instrumentation_gap": "MISSING_VERILATOR_RUN_COMPLETE"
+    },
+    {
+      "job_id": "job-ctrl-sec-sim",
+      "test_id": "WP-CTRL-SEC-SIM",
+      "backend": "vvp",
+      "package": "WP-CTRL",
+      "authoritative_verdict": "fail",
+      "process_rc": 0,
+      "parser_raw_status": "unknown",
+      "parser_error": "VERILATOR_NO_COMPLETION",
+      "instrumentation_gap": "MISSING_VERILATOR_RUN_COMPLETE"
+    },
+    {
+      "job_id": "job-ctrl-dft-sim",
+      "test_id": "WP-CTRL-DFT-SIM",
+      "backend": "vvp",
+      "package": "WP-CTRL",
+      "authoritative_verdict": "pass",
+      "process_rc": 0,
+      "parser_raw_status": "unknown",
+      "parser_error": "VERILATOR_NO_COMPLETION",
+      "instrumentation_gap": "MISSING_VERILATOR_RUN_COMPLETE"
+    },
+    {
+      "job_id": "job-ctrl-csr-build",
+      "test_id": "WP-CTRL-CSR-BUILD",
+      "backend": "vvp",
+      "package": "WP-CTRL",
+      "authoritative_verdict": "fail",
+      "process_rc": 0,
+      "parser_raw_status": "unknown",
+      "parser_error": "VERILATOR_NO_COMPLETION",
+      "instrumentation_gap": "MISSING_VERILATOR_RUN_COMPLETE"
+    },
+    {
+      "job_id": "job-ctrl-tap-build",
+      "test_id": "WP-CTRL-TAP-SIM",
+      "backend": "vvp",
+      "package": "WP-CTRL",
+      "authoritative_verdict": "pass",
+      "process_rc": 0,
+      "parser_raw_status": "unknown",
+      "parser_error": "VERILATOR_NO_COMPLETION",
+      "instrumentation_gap": "MISSING_VERILATOR_RUN_COMPLETE"
+    },
+    {
+      "job_id": "job-compute-sim",
+      "test_id": "WP-COMPUTE-SIM",
+      "backend": "verilator",
+      "package": "WP-COMPUTE",
+      "authoritative_verdict": "fail",
+      "process_rc": 0,
+      "parser_raw_status": "fail",
+      "parser_error": "VERILATOR_NO_COMPLETION",
+      "instrumentation_gap": "MISSING_VERILATOR_RUN_COMPLETE"
+    },
+    {
+      "job_id": "job-dram-sim",
+      "test_id": "T-DRAM-001",
+      "backend": "verilator",
+      "package": "WP-DRAM",
+      "authoritative_verdict": "fail",
+      "process_rc": 1,
+      "parser_raw_status": "fail",
+      "parser_error": "VERILATOR_SIM_EXIT_1",
+      "instrumentation_gap": null
+    },
+    {
+      "job_id": "job-link-sim",
+      "test_id": "WP-LINK-T002-M11-LIFECYCLE",
+      "backend": "verilator",
+      "package": "WP-LINK",
+      "authoritative_verdict": "pass",
+      "process_rc": 0,
+      "parser_raw_status": "unknown",
+      "parser_error": "VERILATOR_NO_COMPLETION",
+      "instrumentation_gap": "MISSING_VERILATOR_RUN_COMPLETE"
+    },
+    {
+      "job_id": "job-sys-build",
+      "test_id": "WP-SYS-BUILD",
+      "backend": "verilator",
+      "package": "WP-SYS",
+      "authoritative_verdict": "fail",
+      "process_rc": 1,
+      "parser_raw_status": "fail",
+      "parser_error": "VERILATOR_BUILD_FAILED",
+      "instrumentation_gap": null
+    },
+    {
+      "job_id": "job-sys-sim",
+      "test_id": "WP-SYS-SIM",
+      "backend": "verilator",
+      "package": "WP-SYS",
+      "authoritative_verdict": "not_run",
+      "process_rc": null,
+      "parser_raw_status": "not_run",
+      "parser_error": "BLOCKED_BY_BUILD_FAILURE",
+      "instrumentation_gap": null
+    }
+  ],
+  "total_jobs": 10
+}

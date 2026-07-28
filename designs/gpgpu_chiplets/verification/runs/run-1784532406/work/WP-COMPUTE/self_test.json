@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "run_tag": "run-1784532406",
+  "backend": "verilator",
+  "build_rc": 0,
+  "sim_rc": 0,
+  "begin_marker_seen": true,
+  "end_marker_seen": true,
+  "verdict": "pass",
+  "n_pass": 1,
+  "n_fail": 0,
+  "markers_protocol_ok": true,
+  "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-COMPUTE/run/smoke.log",
+  "sim_log_sha256": "3222b8b3bbbbcab536029ab4a188d45c32eca1c4568ebab6c2ca237b8e1a8026",
+  "emitted_at": "2026-07-20T16:06:53Z"
+}

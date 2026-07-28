@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "M13HIPI",
+  "properties": [
+    {
+      "property_id": "P1_one_req_per_roundtrip",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified",
+      "engine": "N",
+      "bound": "8",
+      "counterexample_ref": "bound=8 engine=N (see log_path)"
+    },
+    {
+      "property_id": "P2_no_admit_during_inflight",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "P_gate_admission_req_mailbox_ready",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "c_p3a_inflight_reachable",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "N",
+      "bound": "2"
+    },
+    {
+      "property_id": "c_p3b_re_arm_after_inflight",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "N",
+      "bound": "2"
+    },
+    {
+      "property_id": "all",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

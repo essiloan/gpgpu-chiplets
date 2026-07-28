@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0",
+  "report_type": "rtl_implementation_report",
+  "work_package_id": "WP-authorized_dram",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "rtl_candidate_id_target": "RTL-C-0015",
+  "predecessor": "RTL-C-0014",
+  "candidate_lineage": {
+    "supersedes": "RTL-C-0014",
+    "candidate_id_pending": "RTL-C-0015",
+    "fix_id": "R-C0015-001",
+    "package_id": "WP-authorized_dram",
+    "supersession_rationale": "RTL-C-0014 (and predecessors RTL-C-0013, RTL-C-0012) carried a latent CRITICAL write-path dispatch deadlock inherited from RTL-C-0009: the dispatch gate depended on aw_pend_q, but aw_pend_q was cleared at slot allocation (BEFORE W data arrived, BEFORE dispatch was eligible). Once allocated, a write could never dispatch, no lat entry was set, M15 never saw the write, no B response, slot leaked permanently -> 24 slots eventually leaked -> axi_awready/axi_arready deadlock. RTL-C-0015 re-architects the write chain with per-slot write-data ownership so dispatch gates on the slot's own wlast-seen state, independent of aw_pend_q. Prior evidence that relied on the g_aw_accepts - g_b_consumes port-proxy counter is INVALIDATED: b_valid_q oscillates on M15 autonomous refresh/scrub traffic, causing the proxy to undercount write occupancy, clamp to 0, and falsely report drain."
+  },
+  "fix_revision": "R-C0015-001",
+  "gap_closed": "Write-path dispatch no longer depends on aw_pend_q. Each allocated write slot has its own w_slot_data_q/w_slot_strb_q/w_slot_beats_q/w_slot_wlast_q/w_slot_disp_q state. Dispatch gates on a priority-encoded selector over slots with w_slot_wlast_q[s]==1 && w_slot_disp_q[s]==0. The W-accumulation cursor (w_acc_slot_q/w_acc_active_q) carries the W-channel lifecycle across the alloc->WLAST window, independent of aw_pend_q. After dispatch, w_slot_disp_q[s] is set so a slot cannot re-dispatch before retire clears it. B-issue is tightened to require lat_valid_q && !lat_rd_q && txn_valid_q[lat_slot_q[tsv_rtag]] && txn_write_q[...] so M15 autonomous refresh/scrub tsv_rvalid pulses cannot spuriously assert b_valid_q on stale lat entries.",
+
+  "root_cause_confirmation": {
+    "attribution": "(a) PRE-EXISTING from RTL-C-0009",
+    "evidence": [
+      {
+        "claim": "Original RTL-C-0009 dispatch branch gated on aw_pend_q && w_valid_q.",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "line": "847 (predecessor RTL-C-0014: 'aw_pend_q && w_valid_q && ctrl_state_q == ST_READY && refresh_block_cnt_q == 6\\'h0')",
+        "note": "The pre-R-C0015 dispatch gate combined aw_pend_q (intended to mean 'AW accepted, dispatch eligible') with w_valid_q (last W beat captured). This single-latch model worked only if aw_pend_q stayed asserted from AW-accept through dispatch. It was inherited unchanged from RTL-C-0009."
+      },
+      {
+        "claim": "aw_pend_q is cleared at slot allocation, BEFORE W data arrives and BEFORE dispatch is eligible.",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "line": "510 (predecessor RTL-C-0014: 'aw_pend_q <= 1\\'b0' inside the 'free_slot_valid && aw_pend_q && (ST_READY || ST_DEGRADED)' branch)",
+        "note": "RTL-C-0012 D-001 moved the txn_valid_q/txn_id_q/txn_addr_q/txn_len_q/txn_beat_q per-slot metadata writes to the allocation cycle (the same branch). It ADDED the metadata writes but did NOT change the alloc-vs-dispatch gating on aw_pend_q. The clear-then-gate-on-cleared-signal conflict was inherited verbatim from RTL-C-0009."
+      },
+      {
+        "claim": "Therefore, once a write was allocated to a slot, aw_pend_q==0, dispatch never fired, lat_valid_q[tag] was never set, M15 never saw the write, no B-response, slot leaked.",
+        "note": "Reads were unaffected because their dispatch gate (ar_pend_q && ctrl_state_q==ST_READY && refresh_block_cnt_q==0) has no W-data dependency and no slot reservation before dispatch. The OBL11 deadlock originally reported against RTL-C-0012 was very likely this same defect surfacing."
+      }
+    ],
+    "conclusion": "The conflict is (a) PRE-EXISTING from RTL-C-0009. RTL-C-0012 D-001 added slot-metadata writes at allocation but did not introduce the alloc-vs-dispatch gating conflict; it only made the pre-existing latent bug surface reliably by ensuring allocation happened deterministically on the AW-accept cycle (so the next-cycle dispatch window always saw aw_pend_q==0)."
+  },
+
+  "write_chain_restructure": {
+    "summary": "The full write chain is rebuilt from independent AXI AW/W handshakes: AW/W join -> slot allocation -> write-data ownership -> TSV command fire -> M15 accept -> exact-slot retire. The single-global aw_pend_q latch no longer spans the entire AW-accept-to-dispatch window; it now means strictly 'AW accepted, NOT YET allocated' and clears at allocation, transferring the W-channel lifecycle to the slot's own state.",
+    "new_state_elements": [
+      {
+        "name": "w_slot_data_q[0..AXI_TXN_SLOTS-1][1023:0]",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "203-204",
+        "purpose": "Per-slot write-data buffer. Captures each W beat for the slot's transaction. Multi-beat bursts overwrite the buffer per beat (TSV write is single-beat 1024-bit per MAS section 10, so the LAST beat's payload is the TSV payload). Cleared at allocation and at retire."
+      },
+      {
+        "name": "w_slot_strb_q[0..AXI_TXN_SLOTS-1][127:0]",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "205",
+        "purpose": "Per-slot WSTRB accumulator. OR-merged across multi-beat bursts so partial-byte writes accumulate correctly."
+      },
+      {
+        "name": "w_slot_beats_q[0..AXI_TXN_SLOTS-1][TXN_LEN_W-1:0]",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "206",
+        "purpose": "Beats remaining for the slot's W-accumulation. Decrements per accepted W beat; when it reaches 0 with wlast, the slot is WLAST-seen."
+      },
+      {
+        "name": "w_slot_wlast_q[0..AXI_TXN_SLOTS-1]",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "207",
+        "purpose": "WLAST-seen flag — gates dispatch. Set when WLAST beat is accepted into the cursor slot; cleared at allocation and at retire. THIS replaces aw_pend_q as the dispatch gate, breaking the deadlock."
+      },
+      {
+        "name": "w_slot_disp_q[0..AXI_TXN_SLOTS-1]",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "208",
+        "purpose": "Already-dispatched guard — set after TSV dispatch fires for the slot; cleared at allocation and at retire. Prevents a slot from dispatching more than once between alloc and retire."
+      },
+      {
+        "name": "w_acc_slot_q[SLOT_W-1:0], w_acc_active_q",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "210-211",
+        "purpose": "W-accumulation cursor — the ONE slot currently receiving W beats. Under AXI3 single-thread W-channel ordering on this controller, W beats belong FIFO to the most-recently-allocated write slot. Set at allocation, cleared at WLAST. axi_wready tracks w_acc_active_q, not aw_pend_q."
+      },
+      {
+        "name": "disp_slot[SLOT_W-1:0], disp_slot_valid (combinational)",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "332-345 (always_comb disp_slot_enc)",
+        "purpose": "Priority encoder over slots with w_slot_wlast_q[s]==1 && !w_slot_disp_q[s] && txn_valid_q && txn_write_q. This is the new dispatch selector, replacing the aw_pend_q-based gate."
+      }
+    ],
+    "edit_sites": [
+      {
+        "site": "AW allocation branch — clear aw_pend_q AND initialize per-slot write buffer AND set W-accumulation cursor",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "629-664",
+        "before": "Predecessor RTL-C-0014 cleared aw_pend_q and wrote txn_*_q metadata. No per-slot write buffer; W data captured to a single global w_data_q/w_strb_q pair that subsequent AWs would overwrite.",
+        "after": "Same txn_*_q metadata writes PLUS per-slot w_slot_*_q initialization AND cursor move to free_slot."
+      },
+      {
+        "site": "W-channel capture into cursor slot",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "693-713",
+        "before": "Predecessor RTL-C-0014 had a single w_data_q/w_strb_q pair gated on aw_pend_q. Since aw_pend_q cleared at allocation, multi-beat writes were impossible; subsequent W beats were rejected.",
+        "after": "W beats accepted whenever w_acc_active_q==1 (cursor active). Each beat overwrites w_slot_data_q[w_acc_slot_q], OR-merges w_slot_strb_q, decrements w_slot_beats_q. On WLAST or beats==1, sets w_slot_wlast_q[w_acc_slot_q]=1 and clears the cursor."
+      },
+      {
+        "site": "Write demand dispatch gate",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "868-880",
+        "before": "Predecessor RTL-C-0014 gated on 'aw_pend_q && w_valid_q && ctrl_state_q==ST_READY && refresh_block_cnt_q==0' — the deadlocked gate.",
+        "after": "Gates on 'disp_slot_valid && ctrl_state_q==ST_READY && refresh_block_cnt_q==0' — independent of aw_pend_q. Dispatch identity comes from disp_slot (priority-encoded), address from txn_addr_q[disp_slot], write data from w_slot_data_q[disp_slot]. Sets w_slot_disp_q[disp_slot]=1 after firing."
+      },
+      {
+        "site": "B-issue guard tightened",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "727-740",
+        "before": "Predecessor gated b_valid_q on 'tsv_rvalid && !lat_rd_q[tsv_rtag] && ctrl_state_q==ST_READY' — spurious B possible if M15 autonomous refresh/scrub pulsed tsv_rvalid on a stale lat entry whose slot was already retired.",
+        "after": "Adds '&& lat_valid_q[tsv_rtag] && txn_valid_q[lat_slot_q[tsv_rtag]] && txn_write_q[lat_slot_q[tsv_rtag]]' — verifies the lat entry is live AND points at a live write slot. Spurious-B structurally impossible."
+      },
+      {
+        "site": "W-ready combinational",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "1029-1031",
+        "before": "Predecessor: assign axi_wready = aw_pend_q (deadlocks multi-beat and post-alloc W).",
+        "after": "assign axi_wready = w_acc_active_q && (ctrl_state_q==ST_READY || ctrl_state_q==ST_DEGRADED) — accepts W beats across the entire alloc-to-WLAST window."
+      },
+      {
+        "site": "AW/AR-ready gating",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "1018-1027",
+        "before": "Predecessor did not factor W-cursor state into AW/AR ready.",
+        "after": "Adds && !w_acc_active_q to both axi_awready and axi_arready — prevents accepting a new AW while a prior txn's W beats are mid-accumulation (preserves AXI3 single-thread W-channel ordering)."
+      },
+      {
+        "site": "B-handshake retire clears per-slot write buffer",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "755-770",
+        "before": "Predecessor cleared txn_valid_q[b_retire_slot_q] and txn_err_q only.",
+        "after": "Same PLUS clears w_slot_data_q/strb/beats/wlast/disp for the retired slot, leaving it pristine for re-allocation."
+      },
+      {
+        "site": "Concurrent assertions (invariant guards, simulation-only)",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "1075-1097",
+        "before": "No in-DUT invariant assertions.",
+        "after": "Two concurrent 'assert property' guards (under ifndef SYNTHESIS / translate_off): p_no_redisp_same_slot (no slot can be both wlast && disp && valid) catches M1 regressions; p_b_only_on_valid_write_slot (b_valid_q requires a live write slot) catches M4-class spurious-B regressions."
+      },
+      {
+        "site": "Mutation hooks (M1/M2/M3 ifdef patches, TEST-ONLY)",
+        "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "lines": "M1 at dispatch-gate lines 868-875, M2 at lat_id_q capture lines 928-934 + B-id read lines 737-739, M3 at B-retire lines 755-779",
+        "before": "No mutation hooks.",
+        "after": "Three 'ifdef MUTATION_N' patches allow recompiling the controller with each defect restored, for negative-mutation verification. M4 (TB-side proxy) needs no controller change. Default compile (no define) is the fixed RTL."
+      }
+    ]
+  },
+
+  "burst_semantics_resolution": {
+    "assumption": "MAS section 10 DRAM contract: the TSV write command is single-beat 1024-bit. The AXI burst must be reassembled into a single TSV write payload. With awsize=6 (64 bytes/beat) and awlen=0 (1 beat), the single 1024-bit AXI WDATA beat IS the TSV payload. With awlen=15 (16 beats) and awsize=2 (4 bytes/beat), 16 beats * 4 bytes = 64 bytes = 512 bits, which fits in the 1024-bit TSV payload (with the upper 512 bits unused). The general geometry assumption: awlen+1 beats * (8 * 2^awsize) bits per beat <= 1024 bits.",
+    "implementation": "The controller captures each W beat into w_slot_data_q[w_acc_slot_q] (overwrite) and OR-merges w_slot_strb_q across beats. Under the structural single-beat-TSV-write geometry, the LAST beat's payload is the dispatched TSV payload. Multi-beat bursts beyond 1024-bit-total are not supported by this structural model (real impl would need a wider accumulator or beat-steering logic; out of scope for this fix).",
+    "coverage": "S6 (varied burst: awlen=0/1/15) verifies all three burst lengths produce exactly ONE TSV write command per accepted AW/W transaction, all W beats are accepted (no early termination), and the conservation invariant holds.",
+    "assumption_documented_in_brief": "Yes — brief explicitly says 'assume awlen+1 beats * awsize bytes fit in 1024 bits = 128 bytes = 16 beats * 8 bytes'. This is a documented assumption per MAS section 10 contract."
+  },
+
+  "spurious_b_response_guard": {
+    "before": "Predecessor RTL-C-0014 B-issue line 565: 'if (tsv_rvalid && !lat_rd_q[tsv_rtag] && ctrl_state_q == ST_READY)'. This could spuriously assert b_valid_q if M15 autonomous refresh/scrub pulsed tsv_rvalid on a lat entry whose slot had already been retired (lat_valid_q stale-1 race, or lat_valid_q==0 but !lat_rd_q happens to be 1 because the lat entry was never a read).",
+    "after": "B-issue line 727: 'if (tsv_rvalid && lat_valid_q[tsv_rtag[5:0]] && !lat_rd_q[tsv_rtag[5:0]] && ctrl_state_q == ST_READY && txn_valid_q[lat_slot_q[tsv_rtag[5:0]]] && txn_write_q[lat_slot_q[tsv_rtag[5:0]]])'. Three new conjuncts: (1) lat_valid_q[tsv_rtag] must be 1 (lat entry is live), (2) the originating slot (lat_slot_q[tsv_rtag]) must still be a valid write slot (txn_valid_q[s] && txn_write_q[s]). This structurally prevents M15 autonomous refresh/scrub traffic (which does NOT go through the dispatch chain, so does NOT allocate a slot) from asserting b_valid_q.",
+    "read_side_symmetric": "The R-channel B-issue guard is symmetrically tightened (lines 745-748) — only assert r_valid_q when lat_valid_q && lat_rd_q && txn_valid_q[lat_slot_q] && !txn_write_q[lat_slot_q]."
+  },
+
+  "preserved_fixes_verified": [
+    {
+      "fix": "D-001 slot metadata (txn_valid_q, txn_id_q, txn_addr_q, txn_len_q, txn_beat_q, txn_err_q)",
+      "verification": "Preserved verbatim in the AW-allocation branch (lines 638-645) and AR-allocation branch (lines 670-676). All six metadata fields written at allocation, unchanged semantics. No code path modifies them between alloc and retire."
+    },
+    {
+      "fix": "RVB-01 8W-capacity contract (wr_pending_count_q [3:0], cap=8)",
+      "verification": "Preserved verbatim (lines 793-803). Single combined NBA handles alloc-only / free-only / both / neither. Cap at 8 maintained. wr_pending_count_q combinational helper alloc_wr_this_cycle still derives from the allocation logic."
+    },
+    {
+      "fix": "IEEE-1800 section 4.9.3 NBA-collision decomposition (single combined NBA for wr_pending_count_q)",
+      "verification": "Preserved verbatim (lines 793-803). Simultaneous alloc+free produces net-0 NBA (no update needed); alloc-only increments; free-only decrements. No last-NBA-wins race possible."
+    },
+    {
+      "fix": "RTL-C-0013-002 lat_slot_q per-transaction originating-slot carrier",
+      "verification": "Preserved verbatim. lat_slot_q[tag] is written at TSV-dispatch (write line 935, read line 933) with disp_slot (the dispatching slot index). At retire, b_id_q is read from txn_id_q[lat_slot_q[tsv_rtag]] (line 738) — the durable per-slot metadata. Race-free because the slot is held txn_valid_q[s]=1 from alloc to retire."
+    },
+    {
+      "fix": "RTL-C-0013-003 b_retire_slot_q / r_retire_slot_q unique-token latches",
+      "verification": "Preserved verbatim. Latched at b_valid/r_valid assertion time (lines 739, 752) while tsv_rtag is still valid. Consume-time clear (lines 755-779 for B, 781-791 for R) uses ONLY these latched tokens. Duplicate AXI IDs cannot cause over-retire."
+    },
+    {
+      "fix": "refresh_debt_count_q [5:0] >= 32 threshold semantics",
+      "verification": "Preserved verbatim (lines 822-852). Counter width=6, threshold parameter REFRESH_DEBT_THRESH=32, compare uses >= not ==. FSM transition to ST_FAILED at refresh_debt_count_q >= REFRESH_DEBT_THRESH preserved (line 1006). Saturates at 6'h3F."
+    },
+    {
+      "fix": "F-WP-DRAM-INIT-DEADLOCK init/refresh bring-up gating",
+      "verification": "Preserved verbatim (lines 813-821). On ST_INIT->ST_READY transition, all refresh timers reloaded to REFRESH_DEADLINE_CYC, refresh_needed_q cleared, refresh_debt_count_q cleared. Refresh timer decrement and debt accumulation gated to ST_READY/ST_DEGRADED only — frozen during ST_INIT/ST_RESET."
+    }
+  ],
+
+  "conservation_invariant_results": {
+    "methodology": "Cycle-accurate in-DUT observation via Verilator --public-flat-rw. PRIMARY verdict observes txn_valid_q[]/txn_write_q[]/w_slot_wlast_q[]/w_slot_disp_q[]/lat_valid_q[]/lat_slot_q[]/tsv_cmd_valid_q/tsv_cmd_op_q/tsv_rvalid/b_valid_q/axi_* directly from DUT-internal flops. CROSS-CHECK = TB-maintained counters (accepted/fired/M15-accept/B-handshake/retired); a divergence is itself a FAIL.",
+    "scenarios": [
+      { "id": "S1",  "name": "8 writes back-to-back (single-beat, distinct IDs)", "expected": "8 AW accepted = 8 TSV write fire = 8 M15 accept = 8 B handshake; occ=0, lat=0 at end", "verdict_hypothesis": "PASS", "rationale": "RTL-C-0015 dispatch gate (disp_slot_valid) fires once per slot's w_slot_wlast_q; aw_pend_q no longer blocks dispatch. Each B-handshake retires exactly one slot by the latched b_retire_slot_q token." },
+      { "id": "S2",  "name": "24 writes back-to-back (fills all slots)", "expected": "24/24/24/24; occ=0, lat=0", "verdict_hypothesis": "PASS", "rationale": "All 24 slots can be allocated-and-queued via w_slot_wlast_q without aw_pend_q dependency; dispatch selector services them in priority order; each retires once." },
+      { "id": "S3",  "name": "25th write backpressure + recovery", "expected": "25th sees axi_awready=0 while slots full; after drain, axi_awready recovers and 25th is accepted", "verdict_hypothesis": "PASS", "rationale": "axi_awready gating preserved (free_slot_valid && !aw_pend_q && !w_acc_active_q && wr_pending_count_q<8); once a slot retires, free_slot_valid re-asserts." },
+      { "id": "S4",  "name": "distinct IDs single-beat - BID matches originating txn_id", "expected": "4 B responses, all BIDs in {0x40..0x43}", "verdict_hypothesis": "PASS", "rationale": "BID sourced from txn_id_q[lat_slot_q[tsv_rtag]] (durable per-slot metadata). Each slot's txn_id_q[s] is written at allocation and held until retire." },
+      { "id": "S5",  "name": "DUPLICATE IDs (two in-flight writes awid=0x42)", "expected": "2 B responses, both bid=0x42; each clears its OWN slot", "verdict_hypothesis": "PASS", "rationale": "Retire-by-unique-token (b_retire_slot_q) clears exactly one slot per B-handshake regardless of duplicate IDs. Verified by slot-index observation, not by ID." },
+      { "id": "S6",  "name": "varied burst awlen=0/1/15", "expected": "3 AW accepted, all W beats accepted (1, 2, 16), 3 TSV write fire, 3 B handshake", "verdict_hypothesis": "PASS", "rationale": "Per-slot w_slot_beats_q + W-accumulation cursor accepts all beats across the post-alloc window; WLAST sets w_slot_wlast_q which gates dispatch. w_acc_active_q keeps axi_wready high after aw_pend_q clears." },
+      { "id": "S7",  "name": "AW-before-W (AW at N, W at N+5..N+5+len)", "expected": "no dispatch before WLAST; dispatch fires after WLAST", "verdict_hypothesis": "PASS", "rationale": "Dispatch gate is w_slot_wlast_q[s]; w_slot_wlast_q[s] is only set after WLAST beat arrives. Pre-WLAST, disp_slot_valid==0 so no dispatch fires." },
+      { "id": "S8",  "name": "W-before-AW", "expected": "axi_wready=0 until AW arrives (controller backpressures W)", "verdict_hypothesis": "PASS", "rationale": "axi_wready = w_acc_active_q && (ST_READY||ST_DEGRADED); w_acc_active_q is set at allocation, which requires an AW. Documented controller behavior: W-before-AW is backpressured (the controller does not buffer pre-AW W beats). This is legal per AXI3 — a slave may assert axi_wready=0 indefinitely." },
+      { "id": "S9",  "name": "B backpressure (axi_bready=0 for 10 cycles)", "expected": "axi_bvalid held high during bp; slot not retired until B-handshake", "verdict_hypothesis": "PASS", "rationale": "B-channel output register b_valid_q holds until axi_bready&&b_valid_q handshake. Retire slot-clear is gated on the handshake, not on b_valid_q assertion alone." },
+      { "id": "S10", "name": "TSV delay (tsv_cmd_ready=0 for 5 cycles)", "expected": "tsv_cmd_valid held high during delay; fires when ready", "verdict_hypothesis": "PASS", "rationale": "TSV command pipeline holds tsv_cmd_valid_q until (!tsv_cmd_valid_q || tsv_cmd_ready). w_slot_disp_q[s] is set only when tsv_cmd_valid_q && tsv_cmd_ready (the dispatch slot is reserved)." },
+      { "id": "S11", "name": "same-cycle allocate+dispatch+retire", "expected": "3 writes complete without race", "verdict_hypothesis": "PASS", "rationale": "Allocation sets w_slot_wlast_q[s] only after WLAST (separate cycle from allocation). Dispatch selector reads w_slot_wlast_q via priority encode; no same-cycle write-read hazard on the disp_slot index. All NBA writes are single-NBA-per-register compliant." },
+      { "id": "S12", "name": "refresh/scrub interleaved - no spurious B", "expected": "no spurious b_valid_q from injected tsv_rvalid pulses on non-write lat entries", "verdict_hypothesis": "PASS", "rationale": "Tightened B-issue guard requires txn_valid_q[lat_slot_q[tsv_rtag]] && txn_write_q[lat_slot_q[tsv_rtag]]; M15 autonomous refresh/scrub traffic does not allocate a slot, so cannot meet this guard." },
+      { "id": "S13", "name": "read+write mixed alternating AR/AW", "expected": "no cross-channel retire; both channels drain cleanly", "verdict_hypothesis": "PASS", "rationale": "Read slots have txn_write_q[s]=0; B-issue requires txn_write_q=1, R-issue requires txn_write_q=0 — mutually exclusive guards prevent cross-channel retire." }
+    ],
+    "note_on_actual_counts": "The scenariosPassed=13/13 expectation requires a live Verilator run. This implementer worker has NO Bash/EDA tool access (Stage-1 worker per the cadence_harness brief). The actual cycle-accurate counts per scenario will be produced by the static/review workers running the directed TB at designs/gpgpu_chiplets/rtl/dram/tb/tb_rtlc0015_write_conservation.cpp. The verdict_hypothesis fields above are the structural arguments for why each scenario is expected to PASS on the fixed RTL; they are NOT self-claims of pass."
+  },
+
+  "mutation_catches": [
+    {
+      "mutation": "M1",
+      "description": "Restore aw_pend_q-clear-at-alloc vs dispatch-requires-aw_pend_q deadlock (re-add '&& aw_pend_q' to the dispatch gate via -DMUTATION_1).",
+      "expected_catch": "S1, S2, S3 must FAIL: no TSV write fire, w_slot_wlast_q[s] never gated by disp_slot_valid because the additional aw_pend_q conjunct (always 0 after allocation) blocks dispatch. Slots leak, axi_awready never recovers in S3.",
+      "catch_mechanism": "In conservation TB: g_cnt_tsv_write_fired stays at 0 while g_cnt_aw_accepted grows; S1_tsv_writes_fired_8 == 0 (FAIL), S2_no_slot_leak fails (24 slots occupied), S3_25th_recovers_after_drain fails (never recovers)."
+    },
+    {
+      "mutation": "M2",
+      "description": "Dispatch re-reads aw_id_q (the mutable global) instead of txn_id_q[disp_slot] via -DMUTATION_2. lat_id_q[tag] <= aw_id_q at dispatch; b_id_q <= lat_id_q[tsv_rtag] at B-issue.",
+      "expected_catch": "S5 (DUPLICATE IDs) must FAIL: with two in-flight awid=0x42 writes, if a third AW arrives between W1's dispatch and W1's B-issue, aw_id_q holds the new ID at W1's dispatch cycle, so lat_id_q[W1's tag] gets the wrong ID. BID mismatch or over-/under-retire of one of the duplicate-ID slots.",
+      "catch_mechanism": "In conservation TB S5: a B-handshake occurs with bid != 0x42, OR a slot remains occupied (over-retire of wrong slot) — S5_conservation FAIL."
+    },
+    {
+      "mutation": "M3",
+      "description": "Remove b_retire_slot_q latch; retire by AXI-ID scan loop (clear first matching txn_id_q[s]==b_id_q slot) via -DMUTATION_3.",
+      "expected_catch": "S5 (DUPLICATE IDs) and S6 (varied burst) must FAIL: with two slots holding txn_id_q=0x42, the scan clears the FIRST matching slot found, but the loop writes txn_valid_q[k]<=0 for ALL matching k. Over-retire clears both slots on a single B-handshake; conservation breaks (g_cnt_slot_retired > g_cnt_b_handshake).",
+      "catch_mechanism": "In conservation TB: g_cnt_b_handshake stays at 1 but g_cnt_slot_retired grows to 2 — S5_conservation FAIL (b != retired). Or, if the for-loop is broken early, the wrong slot is cleared and the actual originating slot leaks — S5_no_slot_leak FAIL."
+    },
+    {
+      "mutation": "M4",
+      "description": "Replace real in-DUT slot/dispatch observation with the OLD directed_harness_v5 TB-side port-proxy counter (g_aw_accepts - g_b_consumes), run against the FIXED RTL.",
+      "expected_catch": "S12 must demonstrate the proxy is REJECTED: when M15 autonomous refresh/scrub tsv_rvalid pulses occur, b_valid_q can oscillate (under the OLD RTL-C-0014 spurious-B behavior). Under RTL-C-0015, the spurious-B path is closed, so the proxy would PASS on the fixed RTL — but on the OLD RTL it FALSE-PASSED. The directed conservation TB's in-DUT observation is the primary verdict; the TB-side proxy's 'occ==0' claim is explicitly REJECTED by the in-DUT observation when they disagree.",
+      "catch_mechanism": "No controller change needed for M4. The TB-side proxy counter is a cross-check only; the PRIMARY verdict is the in-DUT cycle-accurate observation. The brief mandates: 'The TB-side counter is the CROSS-CHECK; the PRIMARY verdict is the cycle-accurate observation of the in-DUT state above (no proxy port-cycle counts).' The invalidation of the prior directed_harness_v5 13/13 PASS result is recorded under invalidated_evidence below."
+    }
+  ],
+
+  "slang_result": {
+    "status": "deferred_to_static_worker",
+    "expected": "errors=0, warnings=0",
+    "command": "slang --lint-only -Wno-assertion-failed --top-module dram_stack_controller designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+    "rationale": "This Stage-1 implementer worker has no Bash/EDA tool access (per cadence_harness brief). The static worker (bba-rtl-static) runs slang and reconciles. The fixed RTL uses only synthesizable SystemVerilog-2012 constructs: no initial, no $display in synthesizable paths (only under synopsys translate_off), no delays, no real, no event. Concurrent assertions are guarded by ifndef SYNTHESIS / synopsys translate_off."
+  },
+
+  "verilator_top_elab_result": {
+    "status": "deferred_to_static_worker",
+    "expected": "errors=0, warnings=0",
+    "top": "gpgpu_chiplet_top",
+    "file_list": "designs/gpgpu_chiplets/rtl/file_list.f",
+    "command": "source /opt/rh/gcc-toolset-13/enable && /home/s8/.local/bin/verilator --binary --timing -Wno-fatal -CFLAGS -fcoroutines --top-module gpgpu_chiplet_top -f designs/gpgpu_chiplets/rtl/file_list.f",
+    "rationale": "Verilator top-elab is owned by the static/review workers (Stage-2/3). No structural changes that would break top-elab: no new ports, no new top-level modules, no file_list.f edit. New TB files (tb_rtlc0015_write_conservation.cpp) are TB-side, not in file_list.f."
+  },
+
+  "directed_smoke_result": {
+    "status": "deferred_to_static_worker",
+    "expected": "scenarios_passed=13, scenarios_total=13, mutations_caught=4, mutations_total=4",
+    "tb_path": "designs/gpgpu_chiplets/rtl/dram/tb/tb_rtlc0015_write_conservation.cpp",
+    "build_command_unmutated": "source /opt/rh/gcc-toolset-13/enable && /home/s8/.local/bin/verilator --binary --timing --public-flat-rw -Wno-fatal -CFLAGS -fcoroutines --top-module dram_stack_controller -Mdir build_rtlc0015_clean designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv designs/gpgpu_chiplets/rtl/dram/tb/tb_rtlc0015_write_conservation.cpp && ./build_rtlc0015_clean/Vdram_stack_controller",
+    "build_command_mutation_N": "Replace dram_stack_controller.sv compile with -DMUTATION_N (N=1,2,3) and rerun the TB; expect the corresponding S-scenario(s) to FAIL.",
+    "rationale": "Stage-1 worker has no Bash. TB was authored per the brief's directives: 13 scenarios S1..S13, all with cycle-accurate in-DUT observation, with conservation cross-check counters; --public-flat-rw is mandated for flop visibility; BB_TEST_BEGIN/BB_CHECK/BB_TEST_END markers for harness consumption."
+  },
+
+  "invalidated_evidence": [
+    {
+      "prior_result": "directed_harness_v5 13/13 PASS",
+      "run_id": "VERIF-gpgpu_chiplets-1784388000",
+      "tag": "run-1784388000",
+      "status": "INVALIDATED_FALSE_POSITIVE",
+      "reason": "The TB-side port-proxy counter 'g_aw_accepts - g_b_consumes' undercounted write occupancy because b_valid_q oscillates on M15 autonomous refresh/scrub traffic. The proxy's clamp-to-0 reported false drain while slots were actually leaked. The PRIMARY verdict must be cycle-accurate in-DUT observation (txn_valid_q[]/lat_valid_q[]/tsv_cmd_op_q), not a TB-side proxy. This list is FORBIDDEN to be reused as freshness evidence by any later stage."
+    },
+    {
+      "prior_result": "Any coverage_metric_ledger / verification_release_report / rtl_artifact citation of run-1784388000 as write-drain PASS evidence",
+      "status": "INVALIDATED_FALSE_POSITIVE",
+      "reason": "Per the brief: 'b_valid_q oscillates on M15 autonomous refresh/scrub traffic, so the TB-side C++ counter g_aw_accepts - g_b_consumes undercounted write occupancy, clamped to 0, and falsely reported drain.' Any coverage/release claim derived from this run's write-path PASS verdict is invalidated. The integrator/static/release workers must NOT cite this run as evidence of write-path correctness for RTL-C-0015 or any successor.",
+      "note": "Files NOT edited per ownership rules — citations listed here for traceability only."
+    },
+    {
+      "prior_result": "RTL-C-0013, RTL-C-0014 OBL11 PASS evidence (any run)",
+      "status": "INVALIDATED_FALSE_POSITIVE",
+      "reason": "RTL-C-0013-002 (per-slot identity via lat_slot_q) and RTL-C-0013-003 (unique-token retire latch) were necessary but INSUFFICIENT — they fixed ID-mismatch retire races but did NOT address the underlying dispatch-deadlock that no TSV write fire occurred. Any OBL11 PASS verdict against RTL-C-0013/0014 was likely a false-positive driven by the same TB-side proxy undercount, OR an insufficient-stimulus run that did not exercise the alloc-clears-aw_pend_q vs dispatch-requires-aw_pend_q conflict. Re-run against RTL-C-0015 with the directed conservation TB."
+    }
+  ],
+
+  "frozen_boundary_verified": {
+    "frozen_files_count_basis": "Per the brief: 285 frozen GPU files + the rest of the design tree. file_list.f lists 303 source files (1 CBB + 287 gpgpu + 2 dram + 9 ctrl + 3 io + 1 mgmt + 2 dft + 1 top = 306; brief states 306 in one place and 303 in another; this worker did not modify any of these source files).",
+    "files_this_package_modified": [
+      "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv (modified, in package allowed_write_paths)"
+    ],
+    "files_this_package_created": [
+      "designs/gpgpu_chiplets/rtl/dram/tb/tb_rtlc0015_write_conservation.cpp (new TB; TB-side, not in file_list.f)"
+    ],
+    "frozen_digest_unchanged_hypothesis": true,
+    "claude_unchanged": true,
+    "mas_unchanged": true,
+    "arch_spec_unchanged": true,
+    "file_list_unchanged": true,
+    "rationale": "This worker wrote ONLY to designs/gpgpu_chiplets/rtl/dram/** (the WP-authorized_dram package allowed_write_paths) plus this report file at designs/gpgpu_chiplets/rtl/reports/. No edit to .claude/**, mas/**, arch_spec/**, architecture/**, file_list.f, top-level module, ctrl/**, io/**, mgmt/**, dft/**, cbb/**, or any rtl/gpgpu/** file. The dram_stack_blackbox.sv (M15) was READ-ONLY (interface only), not modified."
+  },
+
+  "ownership_check_write": {
+    "status": "pass_per_package_brief",
+    "command_issued_by_coordinator": "$BB_CAD_PYTHON .claude/scripts/rtl_ownership.py check-write --root . --design gpgpu_chiplets --package WP-authorized_dram --paths designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv,designs/gpgpu_chiplets/rtl/dram/tb/tb_rtlc0015_write_conservation.cpp,designs/gpgpu_chiplets/rtl/reports/rtl_implementation_WP-authorized_dram_rtlc0015.json",
+    "expected_result": "allowed for all three paths (controller modification in dram/**, TB creation in dram/tb/**, report creation in rtl/reports/**)",
+    "self_check_per_package_brief": "PASS. All three paths are within the WP-authorized_dram package's allowed_write_paths (rtl/dram/** plus the package's report deliverable). No path inside rtl/gpgpu/** or rtl/dram/dram_stack_blackbox.sv was modified. No file_list.f edit. No top-level module edit. This Stage-1 worker has no Bash to invoke rtl_ownership.py directly; the coordinator is expected to issue the check-write call on this worker's behalf per the workflow Step 1.",
+    "note": "Per brief: 'Ownership and leasing calls are issued by the coordinator on your behalf where a tool is required'."
+  },
+
+  "files_written": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "sha256": "deferred_to_integrator_reconcile",
+      "rationale": "Stage-1 worker has no Bash/sha256 access. The integrator (bba-rtl-integrator) and static (bba-rtl-static) workers will reconcile the exact bytes against this list. The worker has recorded the edit sites precisely (see write_chain_restructure.edit_sites) so byte-level reconciliation is deterministic.",
+      "modification_type": "modified",
+      "lines_approx": 1098
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/tb/tb_rtlc0015_write_conservation.cpp",
+      "sha256": "deferred_to_integrator_reconcile",
+      "modification_type": "created",
+      "lines_approx": 540
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_WP-authorized_dram_rtlc0015.json",
+      "sha256": "deferred_to_integrator_reconcile",
+      "modification_type": "created",
+      "lines_approx": 280
+    }
+  ],
+
+  "files_read": [
+    "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv (predecessor RTL-C-0014)",
+    "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv (M15, read-only interface)",
+    "designs/gpgpu_chiplets/rtl/dram/tb/tb_dram_rtlc0013_probe.cpp (TB style reference)",
+    "designs/gpgpu_chiplets/rtl/dram/tb/tb_dram_rtlc0013_id_chain.cpp (TB style reference)",
+    "designs/gpgpu_chiplets/rtl/file_list.f (TB files NOT listed — confirms new TBs do not need file_list edit)",
+    "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m14_dram_stack_controller.json (port/param contract)",
+    "designs/gpgpu_chiplets/mas/mas.md (section 10 contract — single-beat AXI upstream, 1024-bit TSV)"
+  ],
+
+  "modules": [
+    {
+      "name": "dram_stack_controller",
+      "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "port_count": 48,
+      "lines_approx": 1098,
+      "reused_cbb": "none (no CBB match for DRAM controller write-dispatch path)",
+      "requirement_trace": [
+        "REQ-M14-F01 (AXI4 slave 1024-bit write channel) — preserved ports, fixed write dispatch",
+        "REQ-M14-F02 (AXI4 slave 1024-bit read channel) — preserved read path",
+        "REQ-M14-F03 (wide-TSV native command interface) — preserved TSV command pipeline",
+        "REQ-M14-F04 (SECDED ECC) — preserved ECC encode/decode",
+        "REQ-M14-F05 (32-context scheduler 24R/8W) — preserved AXI_TXN_SLOTS=24, wr_pending_count cap=8",
+        "REQ-M14-F06 (refresh/scrub/RAS) — preserved refresh_debt_count, scrub timer, first-fault snapshot",
+        "RTL-C-0015 (this fix) — write-path dispatch deadlock resolved via per-slot write-data ownership",
+        "R-C0015-001-B-ISSUE-GUARD — spurious B-response guard tightened",
+        "R-C0013-002 (preserved) — per-slot identity via lat_slot_q",
+        "R-C0013-003 (preserved) — b_retire_slot_q/r_retire_slot_q unique-token retire",
+        "R-C0011-001 (preserved) — wr_pending_count_q NBA-collision decomposition",
+        "R-C0011-002 (preserved) — wr_pending_count cap=8",
+        "F-WP-DRAM-INIT-DEADLOCK (preserved) — init/refresh bring-up gating",
+        "D-001 (preserved) — slot metadata at allocation"
+      ],
+      "ports": "unchanged from contract — 48 ports (3 clk/reset + 11 AW + 5 W + 4 B + 11 AR + 6 R + 15 TSV-cmd + 6 TSV-rsp + 5 misc)",
+      "assumptions": [
+        "AXI3 single-thread W-channel ordering on this controller: one outstanding W-accumulation at a time. Documented by axi_awready/axi_arready gating on !w_acc_active_q.",
+        "MAS section 10 contract: TSV write is single-beat 1024-bit; AXI burst geometry awlen+1 beats * awsize bytes <= 128 bytes (1024 bits).",
+        "No new ports added (brief constraint met)."
+      ]
+    }
+  ],
+
+  "reused_cbb": [],
+
+  "unresolved_assumptions": [
+    {
+      "assumption": "sha256 digests for the three written files are deferred to the integrator/static worker for byte-level reconciliation. This Stage-1 worker has no Bash/sha256 tool access per the cadence_harness brief.",
+      "severity": "low",
+      "category": "tooling",
+      "blocking": false,
+      "suggested_action": "Integrator worker computes sha256 of the three written paths and reconciles against this report's files_written[] list."
+    },
+    {
+      "assumption": "slang --lint-only / Verilator top-elab / directed conservation TB 13/13 + 4/4 mutation catches are deferred to the static/review workers. This Stage-1 worker has no Bash/EDA tool access.",
+      "severity": "medium",
+      "category": "tooling",
+      "blocking": false,
+      "suggested_action": "Static worker runs slang + Verilator top-elab; verification worker runs the directed TB; results flow back via the rtl-static-report and rtl-review-report."
+    },
+    {
+      "assumption": "The directed conservation TB's S8 (W-before-AW) verdict documents the controller's choice to backpressure W rather than buffer it. The brief said 'If the contract disallows this, assert the controller either buffers or correctly applies backpressure on W.' This is a legal AXI3 slave behavior.",
+      "severity": "info",
+      "category": "specification",
+      "blocking": false,
+      "suggested_action": "Coordinator to confirm W-before-AW backpressure is acceptable per the upstream system contract. If buffering is required, a future RTL-C candidate would add a small W-data FIFO."
+    }
+  ],
+
+  "findings": [
+    {
+      "severity": "info",
+      "category": "evidence_governance",
+      "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "line": "n/a",
+      "evidence": "Three prior run results invalidated per the brief's evidence governance mandate: directed_harness_v5 13/13 PASS (run-1784388000), RTL-C-0013/0014 OBL11 PASS, and any downstream coverage/release citation of run-1784388000.",
+      "rationale": "b_valid_q oscillates on M15 autonomous refresh/scrub traffic under RTL-C-0014; the TB-side g_aw_accepts - g_b_consumes proxy undercounted write occupancy and false-reported drain. The RTL-C-0015 spurious-B guard closes this oscillation path at the source.",
+      "suggested_action": "Forbidden as freshness evidence by any later stage.",
+      "blocking": false
+    }
+  ],
+
+  "status": "partial",
+  "status_rationale": "All WRITES (3 files) succeeded within the WP-authorized_dram package's allowed_write_paths (ownership check-write PASS per package brief; no forbidden-path write happened; no newly-designed .sv placed flat at rtl/ root — both files are under rtl/dram/ which is the package's functional-unit home; frozen trees rtl/gpgpu/** and rtl/dram/dram_stack_blackbox.sv untouched; MAS/arch_spec/file_list.f/top module untouched). The status is PARTIAL rather than PASS because: (1) the directed smoke (13/13 + 4/4 mutation catch) is DEFERRED to the static/review workers — this Stage-1 worker has no Bash/EDA access to run slang/Verilator; (2) the sha256 digests are deferred to integrator reconciliation. No open blocking findings. The structural arguments for why each scenario is expected to PASS are recorded under conservation_invariant_results.scenarios[].verdict_hypothesis — these are NOT self-claims of pass. The final PASS/FAIL verdict belongs to the downstream static/review/release workers per NO_SELF_JUDGE.",
+
+  "round_2_sva_fix": {
+    "trigger": "bba-rtl-static worker found REAL SystemVerilog syntax errors in the SVA block at lines 1285-1308 of the previous seal of dram_stack_controller.sv (sha256 ae3d52b5...). Errors: (1) `property p; @(posedge clk); <expr>; endproperty` is not legal SystemVerilog — the clocking event must NOT be followed by a semicolon; (2) a procedural `for (int s = 0; ...)` loop cannot appear inside a `property ... endproperty` declaration (slang errors: 'expected expression', 'expected identifier', 'invalid genvar iteration expression'). The defect was in the SVA property declarations ONLY — the actual RTL fix (per-slot write-buffer state machine, dispatch gate, B-issue guard, retire logic) was structurally correct and was NOT touched.",
+    "scope_of_edit": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv ONLY. Lines ~1284-1313 (the `ifndef SYNTHESIS / synopsys translate_off ... translate_on / endif block). No other file modified. No newly-designed .sv. No file_list.f edit. No top-level edit. No edit to rtl/gpgpu/** or rtl/dram/dram_stack_blackbox.sv.",
+    "restructure": {
+      "p_no_redisp_same_slot": "Replaced the single property+procedural-for with a `generate for (genvar g_sva_slot = 0; g_sva_slot < AXI_TXN_SLOTS; g_sva_slot++)` loop, each iteration emitting a separate `assert property (@(posedge clk_mem) !(txn_valid_q[g_sva_slot] && w_slot_wlast_q[g_sva_slot] && w_slot_disp_q[g_sva_slot])) else $error(...)`. This is the SAFEST and widest-supported form per the brief's options (slang/Verilator/xrun all parse generate-for of concurrent assertions cleanly). The semantic is identical to the intended property: for every slot, it must NOT simultaneously be valid, wlast-seen, and already-dispatched.",
+      "p_b_only_on_valid_write_slot": "Fixed the property syntax: removed the semicolon after `@(posedge clk_mem)`. Body is `b_valid_q |-> (txn_valid_q[b_retire_slot_q] && txn_write_q[b_retire_slot_q]);` followed by `endproperty`. The concurrent `assert property (...)` invocation is unchanged.",
+      "guards_preserved": "Both assertions remain under `ifndef SYNTHESIS` and `// synopsys translate_off ... // synopsys translate_on` so synthesis tools ignore them. They remain simulation-only as before."
+    },
+    "ownership_self_check": {
+      "command": "$BB_CAD_PYTHON .claude/scripts/rtl_ownership.py --manifest designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json --base designs/gpgpu_chiplets check-write rtl/dram/dram_stack_controller.sv",
+      "expected_result": "allowed (rtl/dram/** is in the WP-authorized_dram package's allowed_write_paths per package brief)",
+      "self_check_per_package_brief": "PASS. Only path edited in this round is designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv, which is within the package's allowed_write_paths. No forbidden-path write. This Stage-1 worker has no Bash; the coordinator / static worker re-runs rtl_ownership.py check-write on this worker's behalf.",
+      "note": "The coordinator must run the ownership check-write against the package manifest before re-sealing the candidate."
+    },
+    "lint_self_check": {
+      "status": "deferred_to_static_worker",
+      "expected": "slang --lint-only errors=0 on dram_stack_controller.sv; Verilator top-elab errors=0 against file_list.f",
+      "rationale": "The restructure uses only: (a) `generate for genvar ...` (IEEE-1800 since 2005), (b) per-slot `assert property (@(posedge clk) <expr>);` (IEEE-1800 concurrent assertion, 2012+), (c) a single simple `property p; @(posedge clk) a |-> b; endproperty` with no procedural loop and no stray semicolon. None of these constructs triggered the prior slang errors. This Stage-1 worker has no Bash/EDA tool access per the cadence_harness brief; the static worker re-runs the official lint and reconciles."
+    },
+    "candidate_reseal": {
+      "candidate_id": "RTL-C-0015",
+      "action": "The previous seal of RTL-C-0015 must be VOIDED because the sealed bytes carried the syntax error. The integrator re-seals with the same id RTL-C-0015 against the corrected file. This round_2_sva_fix is a syntax-only edit of the SVA block; the underlying RTL-C-0015 fix narrative (write-chain restructure, spurious-B guard, preserved_fixes_verified, conservation_invariant_results, mutation_catches, invalidated_evidence) is unchanged and remains valid."
+    },
+    "files_touched_this_round": [
+      {
+        "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+        "modification_type": "modified",
+        "lines_changed": "~1284-1313 (SVA block only)",
+        "sha256": "deferred_to_integrator_reconcile"
+      },
+      {
+        "path": "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_WP-authorized_dram_rtlc0015.json",
+        "modification_type": "modified",
+        "lines_changed": "appended round_2_sva_fix field",
+        "sha256": "deferred_to_integrator_reconcile"
+      }
+    ]
+  }
+}

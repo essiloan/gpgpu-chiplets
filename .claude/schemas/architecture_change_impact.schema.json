@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_change_impact.schema.json",
+  "title": "Architecture Change Impact (cadence_harness)",
+  "description": "The output of architecture_state.py's stale-dependency propagation (plan §11.2 change-propagate, the Phase-2 'stale dependency graph' spine item). When an upstream input class changes (idea, prd, authority, module_contract, connection_graph, acir), this records which stages AND which work packages are invalidated, conservatively (fail-safe: an unknown change class invalidates nothing rather than silently passing stale evidence). Emitted so a resumed coordinator learns what must re-run WITHOUT session memory. Mirrors the invalidation records rtl_state.py appends, promoted to a first-class typed artifact for architecture because architecture has many more cross-cutting fact-classes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_name", "changed_input", "invalidated_stages", "computed_at"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "changed_input": {"type": "string", "enum": ["idea_set", "prd_set", "arch_spec_set", "authority_registry", "requirement_set", "module_contract", "connection_graph", "acir", "retrieval_manifest", "profile", "work_package"], "description": "The input class that changed. Unknown classes are a no-op (conservative fail-safe)."},
+    "reason": {"type": ["string", "null"], "description": "Free-text trigger (e.g. 'authority address_map digest changed', 'user gate M12 resolved B')."},
+    "invalidated_stages": {"type": "array", "description": "Stages marked stale by this change (mapped conservatively).", "items": {"type": "string", "enum": ["contract", "prd", "system", "module", "integration", "static", "review", "release"]}},
+    "invalidated_packages": {"type": "array", "description": "work_package ids whose invalidation_deps include this changed_input.", "items": {"type": "string"}},
+    "prior_candidate_id": {"type": ["string", "null"], "description": "The architecture_candidate_id invalidated (if a candidate existed)."},
+    "computed_at": {"type": "string", "description": "ISO-8601 UTC."}
+  }
+}

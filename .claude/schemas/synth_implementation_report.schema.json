@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_implementation_report.schema.json",
+  "title": "Synth Implementation Report = Logic Candidate (cadence_harness)",
+  "description": "The immutable Genus logic candidate (SYN-LCxxxx) — the implementation worker is the GENERATOR (synthesis refactor plan §9.3). One invocation = one candidate; the candidate is sealed the instant Genus completes and DFT may NOT rewrite it in place. Native timing units are captured + normalized (ASAP7 NLDM time_unit=1ps → wns/tns in ns via ÷1000; unknown unit → timing_unit_unknown=true, fail-closed — synthesis refactor plan §4.22). Native power report is produced but the POWER VERDICT belongs to the power worker — this report carries only the native-report POINTER + manifest, never a parsed power verdict. Folds the prior synth_logic_candidate concept into the implementation stage report. The old parse_genus.py `partial:true` synth_report fragment is retired in favor of this candidate-shaped report.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "synth_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "synth_implementation_report"},
+    "stage": {"const": "implementation"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["strategy", "cell_count", "netlist_sha256", "timing_unit_normalized"],
+      "properties": {
+        "strategy": {"type": "object", "description": "Verifiable strategy schema — only fields the renderer actually supports and the parser can prove (refactor plan §9.3). Retiming defaults to disabled until equivalence capability is verified.", "required": ["effort", "retiming"], "properties": {"effort": {"type": "string", "enum": ["low", "medium", "high"]}, "retiming": {"type": "string", "enum": ["disabled", "approved"], "default": "disabled"}, "clock_gating": {"type": "string", "enum": ["preserve", "approved_insert"]}, "hierarchy_policy": {"type": "string", "enum": ["preserve", "selective_ungroup"]}, "boundary_optimization": {"type": "string", "enum": ["disabled", "approved"]}, "vt_policy": {"type": "object", "properties": {"allowed_sets": {"type": "array", "items": {"type": "string", "enum": ["SLVT", "LVT", "RVT"]}}, "dont_use": {"type": "array", "items": {"type": "string"}}}}, "physical_context": {"type": "object", "properties": {"ple_required": {"type": "boolean"}, "lef_set_hash": {"type": ["string", "null"]}}}}},
+        "cell_count": {"type": "integer", "minimum": 0, "description": "Must be >0 on a successful candidate; gate fails on 0."},
+        "area_um2": {"type": ["number", "null"], "minimum": 0, "description": "Synthesis-scope standard-cell area. raw value preserved in area_raw_unit."},
+        "area_raw_unit": {"type": ["string", "null"], "description": "Native unit string from the report/library header."},
+        "wns_raw": {"type": ["number", "null"], "description": "Native worst slack (ASAP7 ps)."},
+        "wns_ns": {"type": ["number", "null"], "description": "Normalized to ns (÷1000 when native unit=ps). None when timing_unit_unknown."},
+        "tns_ns": {"type": ["number", "null"]},
+        "timing_unit_normalized": {"type": "boolean", "description": "True = the native report/lib unit was positively identified and wns_ns/tns_ns are the converted values. False/unknown → fail-closed (no value promoted by filename guess)."},
+        "timing_unit_native": {"type": ["string", "null"], "description": "The native unit captured from the report/library header (e.g. '1ps'). null = not found."},
+        "ple": {"type": "object", "description": "PLE local-policy evidence (refactor plan §4.7). ple_requested=true + status=failed is a DEFECT (re-synth or escalate), not a silent-ship. status engaged means BB_PLE_STATUS 0 (the set_db succeeded) — it proves the attribute command didn't error, NOT that LEF/physical cells/RC context are complete.", "properties": {"requested": {"type": "boolean"}, "status": {"type": "string", "enum": ["engaged", "failed", "not_requested"]}, "evidence": {"type": ["string", "null"]}}},
+        "unmapped_cells": {"type": "integer", "minimum": 0, "description": "Unexplained unmapped cells/blackboxes/latches fail the gate (refactor plan §9.3)."},
+        "blackboxes": {"type": "array", "items": {"type": "string"}},
+        "latches": {"type": "integer", "minimum": 0},
+        "library_set_id": {"type": ["string", "null"]},
+        "vt_set": {"type": "array", "items": {"type": "string"}},
+        "netlist_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Exact bytes of candidates/logic/<LC>/genus/netlist.v. candidate.candidate_netlist_sha256 must equal this."},
+        "sdf_path": {"type": ["string", "null"]},
+        "power_native_report": {"type": ["object", "null"], "description": "POINTER ONLY — the power worker (consume-native-evidence mode) parses + verdicts this. Implementation never emits a power verdict.", "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "parse_status": {"type": "string", "enum": ["generated", "missing", "unparseable"]}}}
+      }
+    }
+  }
+}

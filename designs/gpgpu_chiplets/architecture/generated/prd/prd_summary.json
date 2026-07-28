@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "prd_summary",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "profile": "gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v3",
+  "total_requirements": 81,
+  "total_kpis": 25,
+  "total_artifacts": 73,
+  "blocked_count": 19,
+  "change_classes": {
+    "unchanged": 58,
+    "changed": 17,
+    "new": 6,
+    "withdrawn": 0,
+    "blocked": 0
+  },
+  "key_kpis": [
+    {"name": "System clock frequency", "target": "500 MHz (all 4 domains)", "status": "target-not-demonstrated"},
+    {"name": "Area implementation target", "target": "<= 72 mm2", "status": "target-not-demonstrated"},
+    {"name": "Power implementation target", "target": "<= 18 W", "status": "target-not-demonstrated"},
+    {"name": "P1 warm TTFT", "target": "<= 5000 ms", "status": "target-not-demonstrated"},
+    {"name": "P1 decode throughput", "target": ">= 10 token/s", "status": "target-not-demonstrated"},
+    {"name": "P1 median ITL", "target": "<= 100 ms", "status": "target-not-demonstrated"},
+    {"name": "P1 p95 ITL", "target": "<= 150 ms", "status": "target-not-demonstrated"},
+    {"name": "P0 provision-only", "target": "<= 100 ms", "status": "target-not-demonstrated"},
+    {"name": "P1 provision-only", "target": "<= 1000 ms", "status": "target-not-demonstrated"},
+    {"name": "DRAM MEM-SEQ-RD sustained", "target": ">= 38.4 GB/s", "status": "target-not-demonstrated"},
+    {"name": "P1 W8 perplexity degradation", "target": "<= 1.00% relative", "status": "target-not-demonstrated"},
+    {"name": "Cold E2E latency", "target": "TBD-blocking", "status": "blocked"}
+  ],
+  "user_gate_questions": [
+    {
+      "id": "UD-001",
+      "question": "Should HIPI physical parameters (768-bit PAIF, 48-byte Flit, 4 lanes, 8 Gbit/s/IO) be included as normative with clause-evidence-blocker annotation, or deferred to G2_ARCH?",
+      "recommendation": "include-as-normative-with-blocker-annotation"
+    },
+    {
+      "id": "UD-002",
+      "question": "Should all 81 requirements (including 6 new SYS-076..081) be included as normative, or flag the 6 new ones for separate user review?",
+      "recommendation": "include-all-81-normative"
+    },
+    {
+      "id": "UD-003",
+      "question": "Should DFT proceed with evidence-sized-only semantics (no frozen scan width/partition/coverage values), withdrawing legacy 8-bit/6-partition/99%/90% values?",
+      "recommendation": "evidence-sized-only-per-idea-v3"
+    },
+    {
+      "id": "UD-004",
+      "question": "Should architecture proceed with C3H-relocated M01 first-fault aggregator (168-bit envelope), or model both M01 and legacy M05 configurations?",
+      "recommendation": "proceed-with-m01-aggregator-per-c3h"
+    },
+    {
+      "id": "UD-005",
+      "question": "Should legacy v2 profile be treated as fully superseded (stale/non-authoritative) or partially reusable?",
+      "recommendation": "fully-superseded-regenerate-from-v3"
+    }
+  ],
+  "output_path": "designs/gpgpu_chiplets/architecture/generated/prd/PRD_candidate.md"
+}

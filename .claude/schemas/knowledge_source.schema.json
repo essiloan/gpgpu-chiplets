@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "cadence_harness knowledge source record",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "title", "source_type", "location", "status", "confidence", "source_quality"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "source_type": {"type": "string", "enum": ["local-note", "standard", "official-doc", "paper", "repository", "tool-report", "pdk-local-inventory", "community", "generated-cache", "internal-derived"]},
+    "location": {"type": "string", "minLength": 1},
+    "original_location": {"type": "string"},
+    "status": {"type": "string", "minLength": 1},
+    "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
+    "source_quality": {"type": "string", "enum": ["primary", "high-quality-secondary", "internal-derived", "community", "generated-cache", "unknown"]},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"}
+  }
+}

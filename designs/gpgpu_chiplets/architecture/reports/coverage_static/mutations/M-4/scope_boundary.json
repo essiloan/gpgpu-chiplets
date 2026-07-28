@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_scope_boundary",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "in_scope": [
+    "author coverage scope/eligibility contract (new system fact-class)",
+    "8-class per-point partition (line/branch/toggle)",
+    "denominator-basis reconciliation",
+    "tiered-signoff-target proposal pending user decision"
+  ],
+  "non_goals": [
+    "editing PRD/arch_spec/mas (frozen, read-only)",
+    "editing RTL (RTL-C-0009 frozen)",
+    "re-running verification or stimulus",
+    "re-proving formal (reused, fresh)",
+    "promoting any candidate",
+    "lowering a threshold without user authorization",
+    "stacking coverage exclusions beyond the single authorized M15 store_q.data/.check"
+  ],
+  "frozen_boundaries": {
+    "rtl": "RTL-C-0009 read-only",
+    "arch": "ARCH-R-0002 / ARCH-C-0005 read-only; arch_spec/ SUPERSEDED",
+    "mas": "mas/mas.json sealed authority",
+    "formal": "9/9 reused, not re-proven"
+  },
+  "stops_at": "ARCH user gate (INTERPRET/REVISE/REPLACE decision); NO promote",
+  "write_area": [
+    "architecture/contracts/coverage/",
+    "architecture/reports/coverage_static/",
+    "architecture/reports/coverage_review/"
+  ]
+}

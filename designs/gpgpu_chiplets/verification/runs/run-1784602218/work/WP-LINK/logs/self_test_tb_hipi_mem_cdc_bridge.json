@@ -1,0 +1,9 @@
+{
+  "test_id": "T-LINK-100-TO-105",
+  "top": "tb_hipi_mem_cdc_bridge",
+  "build_status": "FAIL",
+  "build_rc": 1,
+  "sim_status": "NOT_RUN",
+  "markers": null,
+  "build_log_tail": "\n---STDERR---\n%Error: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/src/tb_hipi_mem_cdc_bridge.sv:266:27: Too many digits for 35 bit number: '35'h5_5A5A5A5A5'\n  266 |       logic [34:0] b_in = 35'h5_5A5A5A5A5;\n      |                           ^~~~~~~~~~~~~~~\n        ... See the manual at https://verilator.org/verilator_doc.html?v=5.050 for more assistance.\n%Error-BADVLTPRAGMA: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/src/wp_link_sva.sv:4:1: Unknown verilator comment: '/*verilator 5.050 supports immediate/concurrent assertions; we mark them*/'\n    4 | /*verilator 5.050 supports immediate/concurrent assertions; we mark them*/\n      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n                     ... For error description see https://verilator.org/warn/BADVLTPRAGMA?v=5.050\n%Error: Exiting due to 2 error(s)\n\n[runner proc rc=0 result_rc=1]"
+}

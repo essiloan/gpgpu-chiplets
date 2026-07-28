@@ -1,0 +1,91 @@
+{
+  "per_scope_per_kind": {
+    "line": {
+      "cbb": [
+        55,
+        55
+      ],
+      "dut-eligible": [
+        353,
+        515
+      ],
+      "tb": [
+        310,
+        353
+      ],
+      "verilator-runtime": [
+        0,
+        19
+      ]
+    },
+    "branch": {
+      "cbb": [
+        86,
+        90
+      ],
+      "dut-eligible": [
+        567,
+        836
+      ],
+      "tb": [
+        162,
+        222
+      ],
+      "verilator-runtime": [
+        0,
+        4
+      ]
+    },
+    "toggle": {
+      "cbb": [
+        899,
+        3776
+      ],
+      "dut-eligible": [
+        6943,
+        42932
+      ],
+      "tb": [
+        4628,
+        25146
+      ]
+    },
+    "expr": {},
+    "fsm_state": {},
+    "fsm_arc": {},
+    "covergroup": {
+      "tb": [
+        15,
+        24
+      ]
+    },
+    "fsm": {}
+  },
+  "whole_db": {
+    "line": "718/942",
+    "branch": "815/1152",
+    "toggle": "12470/71854",
+    "expr": "0/0",
+    "fsm_state": "0/0",
+    "fsm_arc": "0/0",
+    "covergroup": "15/24",
+    "fsm": "0/0"
+  },
+  "db_digests": {
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/coverage.dat": "d695d98c65b5ee5a79a143f4d073525443e9299ccdeb0bcdea781e53acf76a23",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/coverage.dat": "d83cf83c6225e21e5ca81c73746b79d66cf8cc00da9d8307995c6d71a03959c2",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/coverage.dat": "279bf1268a8d72c132091f7d1dfa1c003744b36b414ad900d91edb6699c9948f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/coverage.dat": "d5f13e3e3b301f2b4ced46cb91d047d910bb364d4f3ca9b3a6f583ecb58b7992",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/coverage.dat": "e071375d3d90d5f58fa372bdbc9d3353bbde215ef8e1ada215f49502ef07f2bc",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/coverage.dat": "757c9460cb7c42ce8156771cdd0d06b9cdb054ac2d4d5cdc6e155f66271f6002"
+  },
+  "scope_legend": {
+    "dut-eligible": "rtl/{ctrl,io,dft,mgmt,top} \u2014 TIER_P denominator",
+    "frozen-gpgpu-core": "rtl/gpgpu/** \u2014 excluded by profile EXC-FROZEN-GPGPU-CORE",
+    "dram-storage": "rtl/dram/** \u2014 excluded (DRAM storage)",
+    "cbb": "cbb/** \u2014 excluded (CBB)",
+    "verilator-runtime": "verilator include \u2014 excluded (tool)",
+    "tb": "work/WP-*/src TB files \u2014 excluded (not RTL)"
+  },
+  "tier_p_eligible_scope": "dut-eligible"
+}

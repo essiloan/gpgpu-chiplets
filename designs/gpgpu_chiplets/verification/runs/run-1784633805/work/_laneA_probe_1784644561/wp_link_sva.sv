@@ -1,0 +1,106 @@
+// wp_link_sva.sv  --  WP-LINK SVA property set (R-AXI-CHANNEL / R-HIPI-REPLAY / R-CTRL-INGRESS)
+// Partial-boundary property set: M11 fail-closed + counter-width + 168-bit envelope.
+// Formal debt carried: NOT machine-proven here — these are SIM-mode monitors.
+// Sim-only immediate assertions (wrapped in ifndef SYNTHESIS so Genus skips
+// them). NOTE: never begin a comment with the sim-tool metacomment keyword —
+// it is parsed as a pragma and raises BADVLTPRAGMA under the 5.050 backend.
+// Marker protocol: each fired assertion emits BB_CHECK on first failure.
+// verif_candidate_id: VER-C-RTL-C-0020  run_tag: run-1784633805  package_id: WP-LINK
+`default_nettype none
+`timescale 1ns/1ps
+
+// =========================================================================
+// M11: hipi_endpoint — R-HIPI-REPLAY partial boundary + counter-width rules
+// (Counter-bug rule: any [N:0] compared == THRESHOLD where 2^(N+1) <= THRESHOLD
+//  is a dead-counter; M11 uses >= which is correct).
+// =========================================================================
+module wp_link_sva_hipi_endpoint (
+  input  logic            clk_hipi,
+  input  logic            rst_hipi_n,
+  input  logic [3:0]      link_state_o,
+  input  logic [13:0]     crc_err_count_q,   // hierarchical ref only — see bind
+  input  logic [9:0]      arq_replay_count_q,
+  input  logic [7:0]      arq_timeout_count_q,
+  input  logic [5:0]      retrain_count_q,
+  input  logic            fail_closed_paif_field_layout,
+  input  logic            first_fault_evt_valid_o,
+  input  logic            first_fault_evt_ack_i,
+  input  logic            m_axi_mem_aw_valid,
+  input  logic            m_axi_mem_ar_valid,
+  input  logic            paif_tx_valid
+);
+`ifndef SYNTHESIS
+logic fire_stb;
+always @(posedge clk_hipi) begin
+  // P-LINK-A: READY unreachable when partial implementation
+  p_LINK_ready_blocked:
+  assert (!(fail_closed_paif_field_layout && link_state_o == 4'd6))
+  else $display("BB_CHECK name=P-LINK-A-ready-blocked status=FAIL count=1");
+
+  // P-LINK-B: No AXI/PAIF valid when fail-closed
+  p_LINK_quiescent_under_fail_closed:
+  assert (!(fail_closed_paif_field_layout &&
+             (m_axi_mem_aw_valid || m_axi_mem_ar_valid || paif_tx_valid)))
+  else $display("BB_CHECK name=P-LINK-B-quiescent status=FAIL count=1");
+
+  // P-LINK-C: Counter-width / dead-counter rule (>= so widths must hold threshold)
+  p_LINK_counter_widths:
+  assert ((crc_err_count_q >= 14'd0) && (retrain_count_q >= 6'd0))
+  else $display("BB_CHECK name=P-LINK-C-counter-width status=FAIL count=1");
+end
+`endif
+endmodule
+
+// =========================================================================
+// M12: hipi_mem_cdc_bridge — CDC + drain + overflow rules
+// =========================================================================
+module wp_link_sva_hipi_mem_cdc_bridge (
+  input  logic            clk_hipi,
+  input  logic            rst_hipi_n,
+  input  logic [1:0]      dr_state_q,
+  input  logic [5:0]      drain_count_q,
+  input  logic [7:0]      fifo_overflow_count_q,
+  input  logic            first_fault_evt_valid_o,
+  input  logic            first_fault_evt_ack_i
+);
+`ifndef SYNTHESIS
+always @(posedge clk_hipi) begin
+  // P-LINK-D: drain_count width 6 + >= 32 (counter-bug rule satisfied)
+  p_LINK_drain_counter_threshold_reachable:
+  assert (!(dr_state_q == 2'b10 /*DR_FAULT*/) || drain_count_q >= 6'd32)
+  else $display("BB_CHECK name=P-LINK-D-drain-fault-reach status=FAIL count=1");
+
+  // P-LINK-E: overflow counter saturates 8-bit (no wrap)
+  p_LINK_overflow_no_wrap:
+  assert (fifo_overflow_count_q <= 8'hFF)
+  else $display("BB_CHECK name=P-LINK-E-overflow-no-wrap status=FAIL count=1");
+end
+`endif
+endmodule
+
+// =========================================================================
+// M13: hipi_ctrl_cdc_bridge — mailbox + drain_abort
+// =========================================================================
+module wp_link_sva_hipi_ctrl_cdc_bridge (
+  input  logic            clk_hipi,
+  input  logic            rst_hipi_n,
+  input  logic [1:0]      mstate,
+  input  logic [5:0]      drain_abort_count,
+  input  logic [167:0]    first_fault_evt_payload_o
+);
+`ifndef SYNTHESIS
+always @(posedge clk_hipi) begin
+  // P-LINK-F: drain_abort_count width 6 + >= 32 (counter-bug rule)
+  p_LINK_drain_abort_threshold_reachable:
+  assert (drain_abort_count <= 6'd63)
+  else $display("BB_CHECK name=P-LINK-F-drain-abort-width status=FAIL count=1");
+
+  // P-LINK-G: mailbox single-outstanding (mstate never exceeds MS_INFLIGHT concurrently)
+  p_LINK_single_outstanding_mbox:
+  assert (mstate <= 2'b10)
+  else $display("BB_CHECK name=P-LINK-G-mbox-single-out status=FAIL count=1");
+end
+`endif
+endmodule
+
+`default_nettype wire

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "mas_candidate_id": "MAS-C-0002",
+  "source_architecture_candidate_id": "ARCH-C-0002",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "scoreboard_reclassification": {
+    "action": "Moved source_id_scoreboard from top-level module (M08-sub-01) to M08.internal_cbbs",
+    "rationale": "source_id_scoreboard is an internal helper/CBB within M08 (gpgpu_subsystem_wrapper), NOT a canonical top-level module. MAS-C-0001 incorrectly listed it as a peer of M01-M18.",
+    "canonical_module_count": 18,
+    "internal_cbb_count": 1,
+    "previous_incorrect_count": 19,
+    "summary": "18 canonical modules (M01-M18) + 1 internal CBB (source_id_scoreboard within M08)"
+  },
+  "count_traceability": [
+    {
+      "metric": "ports",
+      "arch_c0002_value": "interface-level: ~200 unique interface bundles",
+      "mas_c0001_value": 674,
+      "mas_c0002_value": 678,
+      "delta": "+4 (M14 first_fault_evt ports)",
+      "justification": "MAS-stage refinement: ARCH defines interface-level contracts; MAS freezes signal-level AXI/TSV/CDC breakdown. 674->678 from M14 first-fault fix."
+    },
+    {
+      "metric": "connections",
+      "arch_c0002_value": "68 interface connections in connection_graph",
+      "mas_c0001_value": 68,
+      "mas_c0002_value": 69,
+      "delta": "+1 (CONN-069: M14->M01 first-fault)",
+      "justification": "MAS-stage refinement: first_fault_network already declared M14 as leg-3 producer but explicit CONN-069 was missing."
+    },
+    {
+      "metric": "cdc_crossings",
+      "arch_c0002_value": 19,
+      "mas_c0001_value": 19,
+      "mas_c0002_value": 19,
+      "delta": "0 (M14 first-fault uses existing CDC-08)",
+      "justification": "No change; M14 shares CDC-08 primitive with M10 on leg 3."
+    },
+    {
+      "metric": "first_fault_producers",
+      "arch_c0002_value": 14,
+      "mas_c0001_value": 14,
+      "mas_c0002_value": 14,
+      "delta": "0",
+      "justification": "M14 was already listed in first_fault_network.legs[3].producers; port was missing, not producer count."
+    },
+    {
+      "metric": "first_fault_legs",
+      "arch_c0002_value": 7,
+      "mas_c0001_value": 7,
+      "mas_c0002_value": 7,
+      "delta": "0",
+      "justification": "No change."
+    },
+    {
+      "metric": "envelope_width_bits",
+      "arch_c0002_value": 168,
+      "mas_c0001_value": 168,
+      "mas_c0002_value": 168,
+      "delta": "0",
+      "justification": "No change."
+    },
+    {
+      "metric": "counters",
+      "arch_c0002_value": 24,
+      "mas_c0001_value": 24,
+      "mas_c0002_value": 24,
+      "delta": "0",
+      "justification": "Scoreboard counter moved to internal_cbb but still counted in design total."
+    },
+    {
+      "metric": "requirements_traced",
+      "arch_c0002_value": 81,
+      "mas_c0001_value": "91/81",
+      "mas_c0002_value": "91/81",
+      "delta": "0 (91 trace entries covering 81 unique requirements)",
+      "justification": "No change; requirement coverage stable."
+    }
+  ],
+  "artifact_ledger": {
+    "total_artifacts_declared": 73,
+    "classification": {
+      "rtl_required_present_with_substance": 28,
+      "deferred_to_downstream_gate": 37,
+      "intent_only_structural_hooks": 8
+    },
+    "verification_notes": [
+      "28 RTL-required artifacts: all port/FSM/counter/connection/CDC/assertion definitions present with frozen substance",
+      "37 deferred: close-by-G4_SYNTH (DFT, PPA, PLL) or G5_PD (thermal, physical DRAM) — correct per architecture policy",
+      "8 intent-only: DFT structural hooks, multidie wrapper interface, credit/flow-control (disabled)"
+    ],
+    "digital_contracts_frozen": true,
+    "close_by_g3_rtl_all_frozen": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "job_id": "mut-M5_OLD_0xEF-sim",
+  "command": ["/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/m13_mut5/Vtb_m13_mailbox_fsm"],
+  "shell": false, "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/m13_mut5", "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/m13_mut5",
+  "expect_rc": 0
+}

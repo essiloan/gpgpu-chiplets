@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "point_classification_manifest",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "1.0-recommended-path-draft",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0009",
+  "denominator_basis": "generation_B_perWP_sum (907/1148/45636)",
+  "mece": true,
+  "exhaustive": true,
+  "binds_partition": "per_point_partition.json (verbatim sums)",
+  "classes": [
+    {
+      "class_id": "a_project_owned_synth_rtl",
+      "tier": "TIER_P_PRODUCT_SYNTH_REACHABLE",
+      "in_signoff_denominator": true,
+      "obligation_type": "TEST_OBLIGATION",
+      "evidence_proof_reference": "reachable project-synth RTL; directed stimulus per verification_rerun_test_obligations.json (VR-OBL-A)",
+      "line": {
+        "hits": 200,
+        "total": 253
+      },
+      "branch": {
+        "hits": 252,
+        "total": 336
+      },
+      "toggle": {
+        "hits": 4499,
+        "total": 15684
+      }
+    },
+    {
+      "class_id": "b_frozen_gpgpu_internals",
+      "tier": "TIER_F_FROZEN_IP",
+      "in_signoff_denominator": "conditionally_removable_from_INTEGRATION_denominator_only",
+      "obligation_type": "TYPED_DEFERRED",
+      "evidence_proof_reference": "frozen-ownership (RTL-C-0009 285 frozen files + rtl_ownership_manifest.json) + independent-IP (gpu_stub.sv boundary surface) + interface-boundary (class c wrapper). Removal requires UD-COV-001 REVISE. Never counted verified.",
+      "line": {
+        "hits": 78,
+        "total": 80
+      },
+      "branch": {
+        "hits": 28,
+        "total": 28
+      },
+      "toggle": {
+        "hits": 1337,
+        "total": 3176
+      }
+    },
+    {
+      "class_id": "c_project_integration_wrappers",
+      "tier": "TIER_P_PRODUCT_SYNTH_REACHABLE",
+      "in_signoff_denominator": false,
+      "obligation_type": "PROOF_BACKED_EXCLUSION",
+      "evidence_proof_reference": "reachable project integration wrappers; wide-datapath (1024b AXI, HIPI flit/CRC9) directed stimulus per VR-OBL-C",
+      "line": {
+        "hits": 88,
+        "total": 98
+      },
+      "branch": {
+        "hits": 145,
+        "total": 154
+      },
+      "toggle": {
+        "hits": 3792,
+        "total": 11024
+      }
+    },
+    {
+      "class_id": "d_m15_product_control",
+      "tier": "TIER_P_PRODUCT_SYNTH_REACHABLE",
+      "in_signoff_denominator": true,
+      "obligation_type": "TEST_OBLIGATION",
+      "evidence_proof_reference": "M15 control-plane (bb_state/refresh/lat/cmd/handshake/addr-bookkeeping) is reachable product control; directed stimulus per VR-OBL-D. store_q.data/.check scaffolding is class-e-concept and already proof-excluded (0 toggle pts).",
+      "line": {
+        "hits": 42,
+        "total": 74
+      },
+      "branch": {
+        "hits": 63,
+        "total": 116
+      },
+      "toggle": {
+        "hits": 741,
+        "total": 4564
+      }
+    },
+    {
+      "class_id": "e_nonsynth_behavioral_tb_vip",
+      "tier": "TIER_B_BEHAVIORAL_NONSYNTH",
+      "in_signoff_denominator": "excludable_point_level_only_after_proof",
+      "obligation_type": "PROOF_BACKED_EXCLUSION",
+      "evidence_proof_reference": "synthesis-boundary proof + COI proof per point. Only M15 store_q.data/.check authorized today (formal P-DRAM COI + miter 72/0-CEX; 0 toggle pts). TB/VIP files stay in raw until each proven.",
+      "line": {
+        "hits": 217,
+        "total": 280
+      },
+      "branch": {
+        "hits": 246,
+        "total": 414
+      },
+      "toggle": {
+        "hits": 2554,
+        "total": 8578
+      }
+    },
+    {
+      "class_id": "f_m11_partial_failclosed",
+      "tier": "TIER_G_SCOPE_GATED",
+      "in_signoff_denominator": true,
+      "obligation_type": "FAIL_CLOSED",
+      "evidence_proof_reference": "M11 HIPI datapath fail-closed until OI-HIPI-002/003/004 profile decided; assess only implemented capability; stays in denominator as observed-uncovered",
+      "line": {
+        "hits": 19,
+        "total": 32
+      },
+      "branch": {
+        "hits": 17,
+        "total": 28
+      },
+      "toggle": {
+        "hits": 168,
+        "total": 2310
+      }
+    },
+    {
+      "class_id": "g_m17_m18_evidence_pending",
+      "tier": "TIER_G_SCOPE_GATED",
+      "in_signoff_denominator": true,
+      "obligation_type": "FAIL_CLOSED",
+      "evidence_proof_reference": "M17 scan/mbist DFT evidence-sized post-synthesis (UD-003); assess only implemented capability; stays in denominator as observed-uncovered",
+      "line": {
+        "hits": 62,
+        "total": 90
+      },
+      "branch": {
+        "hits": 38,
+        "total": 72
+      },
+      "toggle": {
+        "hits": 96,
+        "total": 300
+      }
+    },
+    {
+      "class_id": "h_elab_const_paramtrim_unreachable",
+      "tier": "TIER_U_PROOF_UNREACHABLE",
+      "in_signoff_denominator": false,
+      "obligation_type": "PROOF_BACKED_EXCLUSION",
+      "evidence_proof_reference": "EMPTY \u2014 0 points proven unreachable at merged-DB granularity. Any entry needs formal/elab-const/controllability proof per point.",
+      "line": {
+        "hits": 0,
+        "total": 0
+      },
+      "branch": {
+        "hits": 0,
+        "total": 0
+      },
+      "toggle": {
+        "hits": 0,
+        "total": 0
+      }
+    }
+  ],
+  "per_tier_rollup": {
+    "TIER_P_PRODUCT_SYNTH_REACHABLE": {
+      "classes": [
+        "a",
+        "c",
+        "d"
+      ],
+      "in_signoff_denominator": true,
+      "line": {
+        "hits": 330,
+        "total": 425,
+        "pct": 77.6
+      },
+      "branch": {
+        "hits": 460,
+        "total": 606,
+        "pct": 75.9
+      },
+      "toggle": {
+        "hits": 9032,
+        "total": 31272,
+        "pct": 28.9
+      },
+      "target": {
+        "line": 90,
+        "branch": 80,
+        "toggle": 70
+      },
+      "met": false
+    },
+    "TIER_F_FROZEN_IP": {
+      "classes": [
+        "b"
+      ],
+      "line": {
+        "hits": 78,
+        "total": 80,
+        "pct": 97.5
+      },
+      "branch": {
+        "hits": 28,
+        "total": 28,
+        "pct": 100.0
+      },
+      "toggle": {
+        "hits": 1337,
+        "total": 3176,
+        "pct": 42.1
+      }
+    },
+    "TIER_B_BEHAVIORAL_NONSYNTH": {
+      "classes": [
+        "e"
+      ],
+      "line": {
+        "hits": 217,
+        "total": 280,
+        "pct": 77.5
+      },
+      "branch": {
+        "hits": 246,
+        "total": 414,
+        "pct": 59.4
+      },
+      "toggle": {
+        "hits": 2554,
+        "total": 8578,
+        "pct": 29.8
+      }
+    },
+    "TIER_G_SCOPE_GATED": {
+      "classes": [
+        "f",
+        "g"
+      ],
+      "per_module_split_authority": "coverage_scope_contract.json tiers[TIER_G].per_module_split (M11/M17/M18: leg(a) implemented+reachable STAYS in eligible denominator as observed-uncovered; leg(b) authority-blocked unimplemented = TYPED_DEFERRED, 0 instrumented points, never verified)",
+      "all_instrumented_points_are_leg_a": "the line/branch/toggle below are the implemented-reachable leg(a) totals; leg(b) contributes 0 points",
+      "line": {
+        "hits": 81,
+        "total": 122,
+        "pct": 66.4
+      },
+      "branch": {
+        "hits": 55,
+        "total": 100,
+        "pct": 55.0
+      },
+      "toggle": {
+        "hits": 264,
+        "total": 2610,
+        "pct": 10.1
+      }
+    },
+    "TIER_U_PROOF_UNREACHABLE": {
+      "classes": [
+        "h"
+      ],
+      "line": {
+        "hits": 0,
+        "total": 0
+      },
+      "branch": {
+        "hits": 0,
+        "total": 0
+      },
+      "toggle": {
+        "hits": 0,
+        "total": 0
+      }
+    }
+  },
+  "reconciliation": {
+    "raw_retained": {
+      "line": {
+        "hits": 706,
+        "total": 907
+      },
+      "branch": {
+        "hits": 789,
+        "total": 1148
+      },
+      "toggle": {
+        "hits": 13187,
+        "total": 45636
+      }
+    },
+    "eligible_under_recommended_policy": {
+      "note": "eligible == raw today: the only proof-backed point-level exclusion (M15 store_q.data/.check) removes 0 toggle points. eligible = raw minus proof-backed point exclusions only.",
+      "line": {
+        "hits": 706,
+        "total": 907
+      },
+      "branch": {
+        "hits": 789,
+        "total": 1148
+      },
+      "toggle": {
+        "hits": 13187,
+        "total": 45636
+      },
+      "points_excluded": 0
+    },
+    "sum_check": {
+      "line_hits_sum": 706,
+      "line_total_sum": 907,
+      "branch_hits_sum": 789,
+      "branch_total_sum": 1148,
+      "toggle_hits_sum": 13187,
+      "toggle_total_sum": 45636,
+      "exact": true
+    }
+  }
+}

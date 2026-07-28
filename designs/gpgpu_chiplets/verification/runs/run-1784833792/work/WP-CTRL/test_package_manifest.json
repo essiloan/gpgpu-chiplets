@@ -1,0 +1,269 @@
+{
+  "checkers": [
+    "wp_ctrl_tb_top.scoreboard (emit_check accums errors_total; per-test BB_CHECK markers)",
+    "wp_ctrl_srcid_tb.scoreboard (BID/RID conservation vs captured AWID/ARID)",
+    "wp_ctrl_sva (P-LC-001 LOCKED-deny, P-FF-001 env code nonzero, P-FF-002 single-ack, P-SRCID-001 BID match, P-SRCID-001 RID match)"
+  ],
+  "coverage_model": {
+    "bins": [
+      {
+        "bin": "WP-CTRL-AXIL-01 irqmask write+readback OKAY",
+        "coverpoint": "cp_axil_csr_write_readback",
+        "req_id": "SYS-047"
+      },
+      {
+        "bin": "WP-CTRL-AXIL-02 byte-enable partial-write",
+        "coverpoint": "cp_axil_wstrb",
+        "req_id": "SYS-047"
+      },
+      {
+        "bin": "WP-CTRL-AXIL-03 DECERR on unmapped 0x5000_0000",
+        "coverpoint": "cp_axil_decerr",
+        "req_id": "SYS-049"
+      },
+      {
+        "bin": "WP-CTRL-AXIL-04 page-0 RO identity read",
+        "coverpoint": "cp_axil_page0_identity",
+        "req_id": "SYS-048"
+      },
+      {
+        "bin": "WP-CTRL-AXIL-05 slave-1 (page1 0x4000_1000) route",
+        "coverpoint": "cp_axil_slave1_route",
+        "req_id": "SYS-047"
+      },
+      {
+        "bin": "WP-CTRL-LC-01 LOCKED strap default-deny",
+        "coverpoint": "cp_lc_locked_deny",
+        "req_id": "SYS-037"
+      },
+      {
+        "bin": "WP-CTRL-LC-02 TEST strap state",
+        "coverpoint": "cp_lc_test_strap",
+        "req_id": "SYS-013"
+      },
+      {
+        "bin": "WP-CTRL-JTAG-01 IDCODE read after TLR",
+        "coverpoint": "cp_jtag_idcode",
+        "req_id": "SYS-057"
+      },
+      {
+        "bin": "WP-CTRL-JTAG-02 SYSDBG denied in LOCKED",
+        "coverpoint": "cp_jtag_sysdbg_locked",
+        "req_id": "SYS-057"
+      },
+      {
+        "bin": "WP-CTRL-DFT-01 test_mode_active+functional_clamp",
+        "coverpoint": "cp_dft_entry",
+        "req_id": "SYS-014"
+      },
+      {
+        "bin": "WP-CTRL-DFT-02 exit restores mission mode",
+        "coverpoint": "cp_dft_exit",
+        "req_id": "SYS-014"
+      },
+      {
+        "bin": "WP-CTRL-FF-01 M07 watchdog code 0x67 priority",
+        "coverpoint": "cp_ff_m07_watchdog",
+        "req_id": "SYS-019"
+      },
+      {
+        "bin": "WP-CTRL-FF-02 exactly-once winner ACK",
+        "coverpoint": "cp_ff_single_ack",
+        "req_id": "SYS-019"
+      },
+      {
+        "bin": "WP-CTRL-FF-03 M04 SEC-leg wins over M07",
+        "coverpoint": "cp_ff_sec_priority",
+        "req_id": "SYS-039"
+      },
+      {
+        "bin": "WP-CTRL-FF-04 stale-epoch drop (tied-stable)",
+        "coverpoint": "cp_ff_stale_epoch",
+        "req_id": "SYS-035"
+      },
+      {
+        "bin": "WP-CTRL-FF-05 168-bit envelope field conservation",
+        "coverpoint": "cp_ff_envelope_conservation",
+        "req_id": "SYS-019"
+      },
+      {
+        "bin": "WP-CTRL-SRCID-01 AWID->BID conservation (M09 CDC)",
+        "coverpoint": "cp_srcid_bid_roundtrip",
+        "req_id": "SYS-008"
+      },
+      {
+        "bin": "WP-CTRL-SRCID-01 ARID->RID conservation (M09 CDC)",
+        "coverpoint": "cp_srcid_rid_roundtrip",
+        "req_id": "SYS-008"
+      },
+      {
+        "bin": "assertion a_locked_denies (concurrent SVA)",
+        "coverpoint": "cp_sva_p_lc_001",
+        "req_id": "SYS-037"
+      },
+      {
+        "bin": "assertion a_ff_code_nonzero (concurrent SVA)",
+        "coverpoint": "cp_sva_p_ff_001",
+        "req_id": "SYS-019"
+      },
+      {
+        "bin": "assertion a_ff_single_ack (concurrent SVA)",
+        "coverpoint": "cp_sva_p_ff_002",
+        "req_id": "SYS-019"
+      },
+      {
+        "bin": "assertion a_srcid_bid_match (concurrent SVA)",
+        "coverpoint": "cp_sva_p_srcid_bid",
+        "req_id": "SYS-008"
+      },
+      {
+        "bin": "assertion a_srcid_rid_match (concurrent SVA)",
+        "coverpoint": "cp_sva_p_srcid_rid",
+        "req_id": "SYS-008"
+      }
+    ],
+    "exclusions": [
+      {
+        "path_glob": "designs/gpgpu_chiplets/rtl/gpgpu/**",
+        "reason": "frozen Ventus GPGPU core (287 modules) \u2014 outside this package's coverage denominator per FROZEN_CORE_READ_ONLY / gpgpu-chiplets-verification-policy \u00a72"
+      },
+      {
+        "path_glob": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/cbb/**",
+        "reason": "shared CBB library \u2014 RTL-owned structural coverage, not exercised as a coverpoint by this control-plane package"
+      },
+      {
+        "path_glob": "designs/gpgpu_chiplets/rtl/dram/**",
+        "reason": "DRAM stack \u2014 WP-DRAM owns the datapath coverage denominator; WP-CTRL touches M09 CDC source-ID only"
+      },
+      {
+        "axis": "toggle",
+        "reason": "frozen-core internal toggle targets are WP-COMPUTE/WP-CLK's denominator, not WP-CTRL's control-plane scope (coverage-and-waiver-policy \u00a73.2)"
+      }
+    ]
+  },
+  "package_id": "WP-CTRL",
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/src/wp_ctrl_pkg.svh",
+      "sha256": "354454cb757350ea781435e20f570c58f78680de34b46f4903b1298e6c00385e"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/src/wp_ctrl_markers.svh",
+      "sha256": "87f62b4279c70a7a30b0123444345cb23968562e90663c5aa04bad5686f73297"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/src/wp_ctrl_axil_driver.svh",
+      "sha256": "bf877d5ae2de342f02e89b7e7944f40af6873093e7be9e6e026cfffa28ce47b6"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/src/wp_ctrl_dut_shell.sv",
+      "sha256": "b79d7e9489edc7b6642dc00aa9febc171da783157bbff3e695df6c46098962ab"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/src/wp_ctrl_sva.sv",
+      "sha256": "5e15333d59685e55640bdff2635f838828e7cb843bae26c69233f097cfc5ea99"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/src/wp_ctrl_tb_top.sv",
+      "sha256": "40660e9352f2a361f07ab2aca881d7ce2a67966baa55e43a3e51d517afb5812e"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/src/wp_ctrl_srcid_tb.sv",
+      "sha256": "011df61a20a07c5e950c1a7e7fc6cef055eb08d8fd3f1b66bed9b84626945354"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-AXIL-01"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-AXIL-02"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-AXIL-03"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-AXIL-04"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-AXIL-05"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-LC-01"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-LC-02"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-JTAG-01"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-JTAG-02"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-DFT-01"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-DFT-02"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-FF-01"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-FF-02"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-FF-03"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-FF-04"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-FF-05"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-SRCID-01"
+    },
+    {
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "test_id": "WP-CTRL-AGGREGATE"
+    }
+  ],
+  "watchdog_timeout_s": 60
+}

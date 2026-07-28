@@ -1,0 +1,11 @@
+{
+  "job_id": "verilator_top_elab_rtlc0021",
+  "command": ["/home/s8/.local/bin/verilator", "--lint-only", "-Wno-fatal", "-f", "designs/gpgpu_chiplets/rtl/file_list.f", "--top-module", "gpgpu_chiplet_top"],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 600,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "designs/gpgpu_chiplets/rtl/static/RTL-C-0021-pending/logs/job_logs",
+  "expect_rc": 0
+}

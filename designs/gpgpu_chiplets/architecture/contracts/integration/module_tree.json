@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "total_modules": 18,
+  "root": "M01",
+  "modules": [
+    {
+      "module_id": "M01",
+      "module_name": "gpgpu_chiplet_top",
+      "parent": null,
+      "children": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16",
+        "M17",
+        "M18"
+      ],
+      "domain": "clk_sys",
+      "role": "top integration + first-fault aggregator",
+      "package_id": "wp-module-contracts-mgmt"
+    },
+    {
+      "module_id": "M02",
+      "module_name": "clock_reset_manager",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_sys",
+      "role": "clock/reset distribution, 4 internal 500 MHz roots",
+      "package_id": "wp-module-contracts-mgmt"
+    },
+    {
+      "module_id": "M03",
+      "module_name": "local_system_controller",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_sys",
+      "role": "boot FSM, telemetry, reset cause",
+      "package_id": "wp-module-contracts-mgmt"
+    },
+    {
+      "module_id": "M04",
+      "module_name": "security_policy_agent",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_sys",
+      "role": "lifecycle/auth-result/firewall policy (modeled, not RoT)",
+      "package_id": "wp-module-contracts-mgmt"
+    },
+    {
+      "module_id": "M05",
+      "module_name": "system_csr",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_sys",
+      "role": "AXI4-Lite slave; identity/capability/status/fault CSR",
+      "package_id": "wp-module-contracts-mgmt"
+    },
+    {
+      "module_id": "M06",
+      "module_name": "ctrl_ingress_mux",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_sys",
+      "role": "AXI-Lite quiescent-switch (HIPI or JTAG owner)",
+      "package_id": "wp-module-contracts-mgmt"
+    },
+    {
+      "module_id": "M07",
+      "module_name": "axil_ctrl_fabric_1m2s",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_sys",
+      "role": "32-bit AXI4-Lite 1M x 2S control fabric",
+      "package_id": "wp-module-contracts-mgmt"
+    },
+    {
+      "module_id": "M08",
+      "module_name": "gpgpu_subsystem_wrapper",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_gpgpu",
+      "role": "frozen GPU + AXI4 master + AXI-Lite slave",
+      "package_id": "wp-module-contracts-core"
+    },
+    {
+      "module_id": "M09",
+      "module_name": "gpgpu_mem_cdc_bridge",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_gpgpu/clk_mem",
+      "role": "dual-clock AXI4 protocol FIFO (5 channels)",
+      "package_id": "wp-module-contracts-core"
+    },
+    {
+      "module_id": "M10",
+      "module_name": "axi_mem_fabric_2m1s",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_mem",
+      "role": "AXI4 2M x 1S data fabric, 1024-bit",
+      "package_id": "wp-module-contracts-memory"
+    },
+    {
+      "module_id": "M11",
+      "module_name": "hipi_endpoint",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_hipi",
+      "role": "HIPI D2D: width converter, Packet/CN, PAIF, Flit/CRC9/ARQ",
+      "package_id": "wp-module-contracts-io"
+    },
+    {
+      "module_id": "M12",
+      "module_name": "hipi_mem_cdc_bridge",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_hipi/clk_mem",
+      "role": "channel-complete AXI async bridge (HIPI to memory)",
+      "package_id": "wp-module-contracts-io"
+    },
+    {
+      "module_id": "M13",
+      "module_name": "hipi_ctrl_cdc_bridge",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_hipi/clk_sys",
+      "role": "full-duplex 1-outstanding AXI-Lite async",
+      "package_id": "wp-module-contracts-io"
+    },
+    {
+      "module_id": "M14",
+      "module_name": "dram_stack_controller",
+      "parent": "M01",
+      "children": [],
+      "domain": "clk_mem",
+      "role": "AXI4 slave, scheduling, refresh, ECC/RMW, thermal",
+      "package_id": "wp-module-contracts-memory"
+    },
+    {
+      "module_id": "M15",
+      "module_name": "dram_stack_blackbox",
+      "parent": "M01",
+      "children": [],
+      "domain": "model-only",
+      "role": "behavioral 3D DRAM storage (not synthesized)",
+      "package_id": "wp-module-contracts-memory"
+    },
+    {
+      "module_id": "M16",
+      "module_name": "jtag_tap_debug_gateway",
+      "parent": "M01",
+      "children": [],
+      "domain": "TCK/clk_sys",
+      "role": "IEEE 1149.1 TAP + AXI-Lite gateway",
+      "package_id": "wp-module-contracts-dft"
+    },
+    {
+      "module_id": "M17",
+      "module_name": "dft_scan_mbist_controller",
+      "parent": "M01",
+      "children": [],
+      "domain": "scan_clk/functional",
+      "role": "scan/ATPG/OCC/MBIST",
+      "package_id": "wp-module-contracts-dft"
+    },
+    {
+      "module_id": "M18",
+      "module_name": "multidie_stack_test_wrapper",
+      "parent": "M01",
+      "children": [],
+      "domain": "scan_clk/functional",
+      "role": "IEEE 1838-like DWR/SCM/FPP for 6-die chain",
+      "package_id": "wp-module-contracts-dft"
+    }
+  ]
+}

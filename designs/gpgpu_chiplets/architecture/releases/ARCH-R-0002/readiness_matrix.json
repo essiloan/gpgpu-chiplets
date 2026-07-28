@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "release_id": "ARCH-R-0002",
+  "candidate_id": "ARCH-C-0005",
+  "module_readiness": {
+    "fully_decidable": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ],
+    "partial_fail_closed": [
+      "M11"
+    ],
+    "parameterized_evidence_pending": [
+      "M17",
+      "M18"
+    ]
+  },
+  "m11_status": {
+    "decidable_scope": "lifecycle FSM (9 states), CRC9, replay counter (10-bit, >=512), 768-bit PAIF bus allocation",
+    "fail_closed_scope": "PAIF field layout, Flit field boundaries, CPIF serialization, ARQ TX_NUM/DET_NUM/buffer depth, PHY lane/macro/IO/rate/bump/sideband",
+    "blocking_escalations": [
+      "OI-HIPI-002",
+      "OI-HIPI-003",
+      "OI-HIPI-004"
+    ],
+    "rtl_policy": "implement frozen-only (~40%); stub interfaces for blocked fields"
+  },
+  "m17_m18_status": {
+    "decidable_scope": "DFT controller logic, JTAG TAP, boundary scan FSM, MBIST sequencer",
+    "evidence_pending": "12 TBD port widths (scan_in/out, mbist_*, fpp_*, wrapper_*)",
+    "rtl_policy": "parameterized with default width=1; actual widths set post-synthesis evidence"
+  },
+  "total_modules": 18,
+  "fully_ready_count": 15,
+  "partial_count": 1,
+  "parameterized_count": 2
+}

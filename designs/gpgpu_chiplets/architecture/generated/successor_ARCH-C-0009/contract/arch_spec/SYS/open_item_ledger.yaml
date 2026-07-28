@@ -1,0 +1,380 @@
+# GPGPU Chiplets -- Open Item Ledger (SYS-056)
+# Rule: every TBD/empty value must reference this ledger with owner/close-by/input/fail/evidence.
+# Bare TBD or empty YAML value = gate failure. No evidence_path:null past G2_ARCH.
+#
+# RE-AUDIT 2026-07-11 (MAS round): every OI group audited for RTL impact at M01..M18.
+# The blanket `proof_of_no_rtl_impact` claims were WITHDRAWN for OI-HIPI and OI-CLK
+# (they DO affect M11/M12/M02 RTL): those items now carry a per-OI impact_note and are
+# freeze-or-block@G4_READY_FOR_RTL for the RTL-affecting subset. Only truly downstream
+# items (package/SI-PI, real memory technology, PPA signoff, product-level security/DFT
+# evidence) remain downstream-non-blocking.
+# Every KPI/perf item that was `close_by_gate: G2_ARCH` and TBD-blocking has been
+# re-classified (either closed with evidence_path or promoted to G4 with an RTL-impact
+# note) -- no G2_ARCH item remains in pure TBD-blocking limbo.
+
+schema_version: 2
+design_name: gpgpu_chiplets
+reaudit_date: 2026-07-11
+round_b_reaudit_date: 2026-07-12
+
+groups:
+  - id_or_id_range: OI-HIPI-001
+    description: CPIF serialization / 8 Gbit/s/IO PHY forward+recovered clock / deskew implementation
+    owner_role: d2d_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: selected GB/T 46280.2/.3/.5 profile + CPIF serialization + PHY forward/recovered clock implementation
+    fail_criterion: any unresolved value changes M11 endpoint width-converter / PAIF / deskew ports before G4_READY_FOR_RTL
+    status: TBD-nonblocking-for-RILogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/d2d_transport_profile.md
+    rtl_impact_note: "PHY/package internal; the LOGICAL 1024<->128 PAIF boundary + the 1024-bit endpoint beat on the AXI side are frozen in d2d_transport_profile.md and are NOT affected by OI-HIPI-001. Affects only the PHY blackbox interior + CDC-07 elastic buffer (CDC-07 is a PHY-internal blackbox crossing, not an ASAP7 standard-cell crossing)."
+    downstream_kind: package_phy_blackbox
+
+  - id_or_id_range: OI-HIPI-002
+    description: HIPI replay-buffer depth + Packet/Flit credit + endpoint internal queue credit + bulk adapter admission
+    owner_role: d2d_architect
+    close_by_gate: G4_READY_FOR_RTL
+    required_input: replay RTT/bandwidth + project Packet/Flit credit + queue-credit window + endpoint-to-bridge admission policy
+    fail_criterion: unresolved depth/credit/timeout/replay changes M11 endpoint RTL ports, M12 CDC FIFO depth, or M12 admission-shaper RTL before G4_READY_FOR_RTL
+    status: FROZEN/CLOSED-2026-07-11-round-b-reaffirmed
+    evidence_path: designs/gpgpu_chiplets/mas/interfaces/hipi_external_paif_flit.yaml
+    frozen_profile_2026_07_11:
+      project_packet_flit_credit: disabled
+      arq_timeout_ns: 500
+      arq_timeout_cycles: 250
+      arq_max_negotiations: 3
+      replay_window_entries: 512
+      replay_window_derivation: "48 GB/s × 500 ns ÷ 48 B/Flit = 500 -> pow2 = 512"
+      project_sequence_width_bits: 16
+      tc_queues: "4 independent (TC_CTRL / TC_RAS / TC_WR / TC_RD), 8 entries each"
+      replay_side_effect_rule: "replay re-sends Flits ONLY; MUST NOT re-execute DRAM/CSR/doorbell/GPGPU-launch side effects"
+      bulk_adapter_to_m12_admission: "standard AXI VALID/READY backpressure ONLY (no credit shaper)"
+    rtl_impact_note: "FROZEN/CLOSED 2026-07-11 with the minimal fixed profile above. M11 ARQ + M12 CDC depth are no longer blocked by this OI. Physical-evidence sub-items (post-silicon validation of replay-window sizing under real RTT) may remain as downstream measurement items. G3 Round B 2026-07-12 reaffirmation: the seq-on-wire question (was an open sub-prong of H-04-adjacent C-11) is settled by the FROZEN 16-bit transport sequence in Flit payload[383:368] (mas.json::hipi_external_paif_flit.yaml + mas/interfaces/hipi_external_paif_flit.yaml:71,111); user payload = 46 B (368 bit) of the 48 B Flit payload field, the 2 B delta being the transport seq."
+    downstream_kind: rtl-affecting-profile-frozen
+    blocks_superseded: [M11, M12]
+
+  - id_or_id_range: OI-HIPI-003
+    description: 2.5D physical part + bump/clock map + SI/PI + thermal for the HIPI 2.5D bundle
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: stack/die outline/coordinate/bump/TSV keepout/parasitic/SI-PI/thermal evidence for the 2.5D HIPI bundle
+    fail_criterion: package/2.5D signoff claim without selected technology and analysis
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    rtl_impact_note: "2.5D physical part is package-level; the logical 264-bit bundle + 4-lane x (32+1) IO structure on the logic-die side is frozen. Affects only package/PAD placement, not M11 RTL."
+    downstream_kind: package_physical
+
+  - id_or_id_range: OI-CLK-001
+    description: 25 MHz reference / package pin contract for ref_clk
+    owner_role: clock_reset_owner with package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: ref_clk pad placement + package pin assignment + jitter budget
+    fail_criterion: pad/pin contract changes the M02 ref_clk_i port (it does not -- 25 MHz input pin is frozen at logic-die boundary)
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/clock_generation_and_test_clock_contract.md
+    rtl_impact_note: "The 25 MHz ref_clk_i pad is a frozen top-level input consumed by the gpgpu_pll_wrapper macro (M02). OI-CLK-001 affects pad placement + jitter budget only, NOT M02 RTL (the macro wrapper interface is frozen -- see clock_generation_and_test_clock_contract.md Section 2a)."
+    downstream_kind: package_physical
+
+  - id_or_id_range: OI-CLK-002
+    description: M02 clock-source PLL/VCO blackbox macro (gpgpu_pll_wrapper) + post-route CDC-02 depth confirmation
+    owner_role: clock_reset_owner with physical_design_owner
+    close_by_gate: G4_READY_FOR_RTL for the macro wrapper interface; post-route timing for CDC-02 depth
+    required_input: selected PLL/VCO IP OR a project-defined behavioral blackbox with the frozen gpgpu_pll_wrapper port interface (ref_clk_i/rst_n_i + 4 root outputs + locked_o/alive_o); post-route timing closure for CDC-02 depth=32
+    fail_criterion: selected macro lacks the frozen port interface, OR post-route timing fails at CDC-02 depth=32 under CLKPLAN_F0_500 MMMC
+    status: freeze-or-block@G4_READY_FOR_RTL
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/clock_generation_and_test_clock_contract.md
+    rtl_impact_note: "WITHDRAWN prior `proof_of_no_rtl_impact` (2026-07-11): the gpgpu_pll_wrapper port interface (ref_clk_i/rst_n_i/4 root outputs/locked_o/alive_o) is RTL-affecting and MUST be frozen by G4_READY_FOR_RTL (M02 instantiates the macro, not synthesizable logic). Per clock_generation_and_test_clock_contract.md Section 2a, M02 MUST NOT derive 500 MHz from 25 MHz via synthesizable logic. CDC-02 depth=32 (M09) closes at post-route timing only; the interface itself is frozen this round."
+    downstream_kind: rtl-affecting
+    blocks: [M02, M09]
+
+  - id_or_id_range: OI-CLK-003
+    description: Post-route CDC-03 depth confirmation (M12) + HIPI credit budget
+    owner_role: clock_reset_owner with d2d_architect
+    close_by_gate: G4_READY_FOR_RTL
+    required_input: user decision on Option A (per-channel 128 W/R + 16 AW/B/AR) vs Option B (depth 64 + frozen HIPI admission credit) for M12; post-route timing closure under CLKPLAN_F0_500 MMMC
+    fail_criterion: M12 CDC depth remains BLOCKED-EscalateUser at G4_READY_FOR_RTL
+    status: FROZEN-2026-07-11-OPTION-A-RTL-IMPACT-CLOSED-post-route-timing-remains
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/clock_reset_crossing_matrix.yaml
+    frozen_decision_2026_07_11: "Option A FROZEN. Per-channel cbb_async_fifo_gray DEPTH {AW/B/AR=16, W/R=128}, SyncStages=2. NO admission-credit shaper. Option B WITHDRAWN."
+    width_recompute_2026_07_12_round_a: "WIDTHS recomputed 2026-07-12 against the FROZEN 25-bit sideband (requester_tag[4:0]+aperture_id[2:0]+poison+epoch[15:0]) to {AW 126, W 1178, B 35, AR 126, R 1060}. The prior 2026-07-11 8-bit-sideband widths {109/1161/18/109/1043} are SUPERSEDED (they lacked epoch and used a 4-bit source_tag); they remain valid only as the supersession history of this OI."
+    rtl_impact_note: "RTL-impact sub-item FROZEN/CLOSED 2026-07-11 (Option A selected; M12 CDC depth no longer blocked) AND width-impact sub-item FROZEN/CLOSED 2026-07-12 Round A (25-bit sideband basis; the prior {109/1161/18/109/1043} literal that still appears in some read-only references is stale history — see Round B cross-artifact report). Post-route timing confirmation for the depth+width stays downstream under OI-CLK-003 physical-evidence tail (synthesis/Tempus/Innovus, not RTL)."
+    downstream_kind: rtl-affecting-profile-frozen-post-route-timing-remains
+    blocks: []   # RTL-impact cleared; post-route timing remains as downstream physical evidence
+
+  - id_or_id_range: OI-CLK-004
+    description: phase/latency/skew + CTS strategy + glitchless/test mux / OCC implementation
+    owner_role: physical_design_owner with dft_owner
+    close_by_gate: synthesis_entry (CTS/OCC); product physical gate (glitchless mux)
+    required_input: post-CTS skew report + OCC implementation + glitchless mux evidence
+    fail_criterion: clock-tree signoff claim without CTS run + OCC DRC clean
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/multiclock_mmmc_scenarios.yaml
+    rtl_impact_note: "CTS/OCC/mux are P&R + DFT insertion items; they do not change M02 RTL (the 4 roots + the OCC-isolated scan capture are frozen at the RTL boundary). Affects only physical implementation + DFT insertion."
+    downstream_kind: physical_implementation
+
+  - id_or_id_range: OI-CLK-005
+    description: HIPI 4 GHz forwarded/recovered clock + deskew implementation
+    owner_role: d2d_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: PHY forward/recovered clock + deskew implementation evidence (GB/T 46280.5)
+    fail_criterion: PHY/2.5D signoff claim without selected technology
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/d2d_transport_profile.md
+    rtl_impact_note: "4 GHz DDR PHY clock is inside the PHY/package blackbox (CDC-07). The logic-die clk_hipi 500 MHz root + 250 MHz sideband are frozen and NOT affected. Affects only the PHY blackbox interior."
+    downstream_kind: package_phy_blackbox
+
+  - id_or_id_range: OI-CLK-006
+    description: clock/power/thermal signoff evidence
+    owner_role: physical_design_owner
+    close_by_gate: synthesis_entry (PPA corner); production tapeout for full power/thermal
+    required_input: ASAP7 MMMC corner + voltage + activity source + rail-analysis evidence
+    fail_criterion: PPA/power/thermal closure claim without one named analysis context
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/ppa_budget.yaml
+    rtl_impact_note: "PPA corner/voltage/activity + rail-analysis affect only synthesis/P&R/power signoff context. They do NOT change RTL structure or MAS interface contracts. Closes under OI-PPA-001..003."
+    downstream_kind: ppa_signoff
+
+  - id_or_id_range: OI-MEM-001..004
+    description: 4-layer/64-bank DRAM stack geometry + address model + behavioral timing + RAS model (all frozen across projections)
+    owner_role: memory_architect
+    close_by_gate: G2_ARCH (frozen model); product_memory_gate (real technology)
+    required_input: blackbox bandwidth/geometry/RAS/test model (FROZEN in dram_blackbox_architecture.yaml); product memory collateral
+    fail_criterion: model differs across projections; product claim exceeds blackbox evidence
+    status: frozen-model
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/dram_blackbox_architecture.yaml
+    rtl_impact_note: "Geometry/address/behavioral-timing/RAS values are model-only and frozen across all projections. The 1024-bit wide-TSV interface + 32-context scheduler boundary on M14 are frozen. Real-technology resolution is a product memory gate item that affects only the dram_stack_blackbox (M15) interior, not the synthesizable M14 controller boundary."
+    downstream_kind: blackbox_model
+
+  - id_or_id_range: OI-MEM-005
+    description: refresh/scrub/repair policy + thermal throttle (M14 RTL constants)
+    owner_role: memory_architect
+    close_by_gate: G4_READY_FOR_RTL
+    required_input: refresh interval + scrub cadence + repair policy + thermal throttle threshold (all RTL constants inside M14)
+    fail_criterion: M14 scheduler RTL carries TBD refresh/scrub/repair/throttle constants past G4
+    status: freeze-or-block@G4_READY_FOR_RTL
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/dram_stack_controller_contract.md
+    rtl_impact_note: "WITHDRAWN blanket `proof_of_no_rtl_impact` for the refresh/scrub/repair/throttle subset (2026-07-11): these ARE RTL constants inside M14 and MUST be frozen by G4_READY_FOR_RTL. The values are documented in dram_stack_controller_contract.md + dram_timing_refresh_ras_model.yaml and are carried into M14 MAS.md / tasks.md with concrete defaults (refresh interval, scrub cadence, repair policy, throttle threshold) so the RTL is not left with a TBD."
+    downstream_kind: rtl-affecting
+    blocks: [M14]
+
+  - id_or_id_range: OI-MEM-006
+    description: real DRAM technology selection (product_memory_gate)
+    owner_role: memory_architect
+    close_by_gate: product_memory_gate
+    required_input: product memory technology collateral (replaces the frozen behavioral blackbox)
+    fail_criterion: product claim of silicon compliance using the behavioral blackbox
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/dram_blackbox_architecture.yaml
+    rtl_impact_note: "Real-technology selection affects only the dram_stack_blackbox (M15) storage/PHY interior; the M14 controller + wide-TSV boundary are frozen."
+    downstream_kind: product_memory
+
+  - id_or_id_range: OI-PKG-001..010
+    description: package / 2.5D / TSV / SI-PI / thermal / mechanical
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: stack/die outline/coordinate/bump/TSV/keepout/parasitic/SI-PI/thermal/mechanical collateral
+    fail_criterion: package/TSV signoff claim without selected technology and analysis
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_stack_budget.yaml
+    rtl_impact_note: "Package physical parameters are outside the no-tapeout logic-die synthesis boundary. They affect floorplan/P&R only after technology selection; current RTL/MAS ports remain the logical wide-TSV + HIPI 2.5D bundle (frozen)."
+    downstream_kind: package_physical
+
+  - id_or_id_range: OI-PERF-001..006
+    description: workload manifest + trace + bytes/token + bandwidth + timeout + utilization (measurement targets)
+    owner_role: performance_owner
+    close_by_gate: G2_ARCH for the budget definition (CLOSED); verification performance release for measured evidence
+    required_input: workload manifest + trace + bytes/token + bandwidth + timeout + utilization evidence
+    fail_criterion: blank traffic value or unqualified throughput/latency claim
+    status: budget-defined-evidence-pending
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/workload_performance_budget.yaml
+    rtl_impact_note: "Performance values are MEASUREMENT TARGETS, not RTL parameters. The budget (sustained 38.4 GB/s floor, P1 decode 10 token/s, timeouts) is frozen in workload_performance_budget.yaml + kpi_qualification.yaml and is checkable. Sustained-bandwidth/latency/timeout CLOSURE is produced by trace + sim + post-synth evidence -- it does not change RTL ports or buffer depth (those are frozen by wide_datapath_pipeline_budget.yaml + clock_reset_crossing_matrix.yaml)."
+    downstream_kind: measurement_only
+
+  - id_or_id_range: OI-PPA-001..003
+    description: ASAP7 MMMC corner + voltage + activity source
+    owner_role: physical_design_owner
+    close_by_gate: synthesis_entry
+    required_input: one named ASAP7 MMMC corner + voltage + activity source (replaces the tbd_OI-PPA-001..003 placeholders in ppa_budget.yaml.analysis_context)
+    fail_criterion: PPA closure claim without one named analysis context
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/ppa_budget.yaml
+    rtl_impact_note: "PPA corner/voltage/activity affect only the synthesis/P&R signoff context, not RTL structure or MAS interface contracts. The 72 mm^2 / 18 W implementation target + 80 mm^2 / 20 W hard envelope are frozen as the budget; the named MMMC corner is selected at synthesis_entry."
+    downstream_kind: ppa_signoff
+
+  - id_or_id_range: OI-KPI-001..002
+    description: cold-provision KPI target + numerical metric absolute/relative definition
+    owner_role: performance_and_ml_validation_owner
+    close_by_gate: G2_ARCH for target definition (CLOSED); verification release for measured evidence
+    required_input: KPI profile ID + baseline hash + measured metric
+    fail_criterion: KPI pass/fail claim without profile ID, baseline hash, or metric
+    status: target-defined-evidence-pending
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/kpi_qualification.yaml
+    rtl_impact_note: "KPI profiles are measurement contracts. Targets (P1 decode 10 token/s, MEM-SUSTAINED 38.4 GB/s floor) are frozen; absence of measured evidence does not change RTL/MAS structure."
+    downstream_kind: measurement_only
+
+  - id_or_id_range: OI-SEC-001
+    description: real RoT / key / crypto / credential implementation (product-level)
+    owner_role: security_owner
+    close_by_gate: product_security_gate
+    required_input: real RoT/key/crypto/credential implementation and evidence
+    fail_criterion: modeled auth-result advertised as cryptographic assurance
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/security_threat_model.md
+    rtl_impact_note: "Real crypto/RoT is a product-level addition; baseline uses policy stub + auth-result injection, which is already implemented in M04 security_policy_agent. Product upgrade adds new hardware outside the current MAS module set; does not change M04 RTL boundary in the baseline."
+    downstream_kind: product_security
+
+  - id_or_id_range: OI-DFT-001..004
+    description: JTAG TAP map + scan/OCC/ATPG + MBIST/repair + multidie wrapper/SCM/FPP + patterns + coverage
+    owner_role: dft_owner
+    close_by_gate: dft_insertion_gate (scan/OCC/MBIST inserted post-RTL); G4_READY_FOR_RTL for the dedicated DFT port + M16/M17/M18 RTL contracts
+    required_input: JTAG TAP/BSDL-like map + scan/OCC/ATPG insertion + MBIST/repair + multidie wrapper/SCM/FPP + patterns + coverage + collateral
+    fail_criterion: placeholder port advertised as JTAG/DFT/IEEE 1838 compliance or test coverage
+    status: TBD-nonblocking-for-RLoglogic
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/dft_scan_atpg_mbist_plan.yaml
+    rtl_impact_note: "DFT insertion (scan chains/OCC/MBIST) adds test logic to existing synthesizable logic post-RTL; it does not change the functional RTL, the top-level DFT port (frozen in top_level_interface_inventory.yaml), or M16/M17/M18 RTL contracts (all frozen this round in their MAS files). Coverage reports are evidence, not architectural changes."
+    downstream_kind: dft_insertion
+
+  - id_or_id_range: OI-M02-BOOTSTRAP
+    description: H-04 M02 clock/reset bootstrap path + release-sequencer fault arcs
+    owner_role: clock_reset_owner
+    close_by_gate: G4_READY_FOR_RTL (RTL/MAS contract); post-route timing (downstream)
+    required_input: (1) clock_generation_and_test_clock_contract.md §2a.3 + §4 establishes the bootstrap escape (por_n is the sole async top-level POR; gpgpu_pll_wrapper.rst_n_i = por_n_i sample, NOT one of the M02-generated rst_*_n; the PLL/VCO runs pre-lock and produces clk_sys which the sequencer samples; the 4 root outputs each follow per-domain reset sync driven from the same POR). (2) Round A 2026-07-12 added the three release-sequencer fault arcs (fault_during_drain / alive_recover / order_blocked → FATAL-bounded or M03 C-04 watchdog escalation) in M02 FSM.md §5 + MAS.md §8.
+    fail_criterion: bootstrap path left under-documented OR a release-sequencer arc left in undefined state at G4_READY_FOR_RTL
+    status: CLOSED-2026-07-12-Round-B
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/clock_generation_and_test_clock_contract.md
+    h04_adjudication_round_b_2026_07_12: |
+      H-04 had two prongs:
+        (a) Bootstrap path under-documented — PLL/sequencer must escape the very rst_*_n
+            they generate via por_n async + run pre-lock.
+        (b) Release-sequencer fault-during-drain / alive-recover / order-blocked
+            escalation undefined.
+      Prong (b) is CLOSED by Round A 2026-07-12 (M02 FSM.md §5 + MAS.md §8 add three
+      bounded arcs with explicit fault_cause_o encoding, AliveRecoverMaxRetries=3,
+      ReleaseOrderTimeoutCycles=64, first-fault to M05 tagged with current_epoch_o;
+      stuck states escalate to M03 LOCKED_FAIL_STOP via the C-04 watchdog).
+      Prong (a) is CLOSED by the existing clock_generation_and_test_clock_contract.md
+      §2a.3 (Reset behavior) + §4 (Reset sequence): rst_n_i is async-assert / sampled
+      on ref_clk_i; inside gpgpu_pll_wrapper the shared PLL/VCO is held in reset until
+      ref_clk_i is valid and runs pre-lock (locked_o asserts when the VCO has settled
+      and the 4 dividers are producing 500 MHz); the 4 root outputs each follow the
+      per-domain reset sync driven from the same POR. The PLL is therefore NOT gated
+      by the rst_*_n it generates — por_n_i is the only async top-level POR input
+      (SYS-073), and the macro receives rst_n_i = por_n_i sample, never one of the
+      generated rst_*_n. The bootstrap escape is structurally documented.
+      Net: H-04 is CLOSED at the spec altitude (no spec-defect residual remains).
+      The only downstream tail is physical evidence (post-route timing closure of the
+      per-domain reset-sync + CTS, which lives under OI-CLK-002 / OI-CLK-004 — not a
+      spec defect).
+    rtl_impact_note: "Prong (b) is RTL-affecting and was implemented by Round A in M02 FSM.md §5 + MAS.md §8 (fault_cause_o[2:0], recover_retry_count_q, order_wait_count_q registers; new assertions assert_m02_fault_during_drain_bounded_8 / assert_m02_alive_recover_bounded_9 / assert_m02_order_blocked_bounded_10). Prong (a) is NOT RTL-affecting at the M02 boundary — it is the existing structural contract on the gpgpu_pll_wrapper port interface (frozen 2026-07-11 under OI-CLK-002). No further RTL change required for H-04."
+    downstream_kind: spec-closed-physical-evidence-tail-only
+    blocks: []   # no M02 RTL change beyond Round A; post-route timing under OI-CLK-002/004
+
+  - id_or_id_range: OI-M10-FAIRNESS-PROOF
+    description: M10 fabric RR+FP arbiters starvation-freedom formal proof (HIGH finding 2d)
+    owner_role: fabric_owner
+    close_by_gate: G4_READY_FOR_RTL
+    required_input: "a JasperGold/SVA proof of the opportunity-bound safety property (`lost_opp[N]` <= HIGH_RIVAL_MAX=4 / SAME_CLASS_MAX=1; next-grant-at-bound) under the SINGLE `cbb_round_robin_arbiter` + Q_HIGH=4 quota + forced-grant wrapper (C1 composition; the prior `cbb_fixed_priority` + `cbb_aging_override` arbiters are WITHDRAWN). The canonical merged assertion is `assert_m10_opportunity_bound_safety` (RA-12 merged the Round-C1 duplicate IDs `_6`/`_23`, RA-10/11/12; inductive forbidden-state form, NO `eventually`). The property is `lost_opp[N] <= {HIGH_RIVAL_MAX=4, SAME_CLASS_MAX=1}` with next-grant-at-bound. The per-requester `lost_opp[N]` counter + `forced_grant_pending[N]` are the safety state variables; forced-waiter withdrawal escape (RA-05) is modeled; frozen priority order security/fatal -> forced-reservation -> aw_boost -> normal quota/RR (RA-09). A companion proof `assert_m10_forced_reservation_cancelled_on_withdrawal` (RA-05) is required. A two-requester executable reference model is spec-consistency evidence only, NOT an RTL formal proof."
+    fail_criterion: "starvation-freedom / opportunity-bound safety asserted only in prose with no JasperGold BMC + k-induction proof, OR a counter-example demonstrates lost_opp[N] > HIGH_RIVAL_MAX (4) or > SAME_CLASS_MAX (1)"
+    status: open-formal-proof-obligation   # Round C1 2026-07-12: 24583 cycle-bound WITHDRAWN; replaced by eligible-grant-opportunity bound (<=5 low-prio / <=2 same-class). Round C3B RA-01..12 2026-07-12: SVA rewritten as INDUCTIVE SAFETY (forbidden-state, no `eventually`); bounds renamed HIGH_RIVAL_MAX=4 / SAME_CLASS_MAX=1; canonical assertion merged into `assert_m10_opportunity_bound_safety`. JasperGold proof still pending.
+    evidence_path: designs/gpgpu_chiplets/mas/M10_axi_mem_fabric_2m1s/
+    rtl_impact_note: "G3 Round C3B RA-01..12 2026-07-12: the Round-B 24583-cycle bound + AGE_MAX aging + W_max_awar + the composed RR+FP arbiters (cbb_fixed_priority + cbb_aging_override) are WITHDRAWN (refill race, unjustified math, ambiguous re-arm; the weak `eventually[0:N]` SVA could not be k-induced). M10 fairness is now a SINGLE `cbb_round_robin_arbiter` + Q_HIGH=4 quota + forced-grant wrapper (forced_grant_pending[N] raises on lost_opp bound-reach; quota re-arms ONLY on the forced-grant handshake, RA-05), bounded in ELIGIBLE-GRANT-OPPORTUNITIES (HIGH_RIVAL_MAX=4 / SAME_CLASS_MAX=1) as an INDUCTIVE SAFETY property (`lost_opp[N] <= bound`). The RTL adds a quota counter + opportunity ghost-counter; the formal JasperGold proof of the opportunity-bound SVA is this OI (NOT yet proven). Verification-only OBLIGATION unless the proof finds a counter-example needing an RTL watchdog."
+    downstream_kind: rtl-affecting-or-verification-only
+    blocks: [M10]   # cleared when the JasperGold opportunity-bound proof closes (canonical assertion: assert_m10_opportunity_bound_safety)
+
+  - id_or_id_range: OI-M10-ORPHAN-W
+    description: M10 fabric orphan-W (W without AW) ownership + action (HIGH finding 2d)
+    owner_role: fabric_owner
+    close_by_gate: G4_READY_FOR_RTL
+    required_input: Agent A's Round B disposition of the orphan-W arc (silent-drop vs DECERR-on-timeout vs synthetic-AW). The action must be encoded in the M10 fabric RTL + scoreboard, not left to prose.
+    fail_criterion: orphan-W left without an encoded owner or action at G4_READY_FOR_RTL
+    status: closed-withdrawn-2026-07-12-round-c1   # Round C1: orphan-W path WITHDRAWN entirely. AW/W independent arrival is NOT an error; W-before-AW is a progress path (registered WREADY + AW priority-boost). Master abandonment handled by M09/M12 reset_epoch_handoff drain (RVC-01/02), not M10.
+    evidence_path: designs/gpgpu_chiplets/mas/M10_axi_mem_fabric_2m1s/
+    rtl_impact_note: "CLOSED G3 Round C1 2026-07-12: the orphan-W synthetic-B (fabricated BID colliding with real ID pools) and the 8-cycle orphan-W terminal were a CRITICAL defect (protocol-illegal B + deadlock under scoreboard saturation). M10 now NEVER generates a B without an accepted AW context, NEVER fabricates a BID. The orphan-W FSM/terminal/assertion are removed. RTL-affecting (the withdrawn logic is removed; the AW priority-boost reserve is added)."
+    downstream_kind: rtl-affecting
+    blocks: []   # cleared — withdrawn
+
+  - id_or_id_range: OI-M10-AW-W-GATE-01
+    description: M10 fabric W-before-AW owner-gate forward-progress formal proof (Round C3B RA-07/08 companion obligation)
+    owner_role: fabric_owner
+    close_by_gate: G4_READY_FOR_RTL
+    required_input: "JasperGold/SVA proof that the W-before-AW aw_boost + registered-WREADY path makes forward progress (the W-blocked master's AW is granted a slot) without synthesizing a B without an accepted AW context (C1 RVA-06/07 invariant). The registered W-gate (`WREADY_N` is a registered output that is a pure function of scoreboard state, RVA-08/09) + the aw_boost_req[N] AW-priority-boost/reserve (RVA-07) are the mechanism under proof; the canonical assertion is `assert_m10_aw_before_w_owner_gate_24`."
+    fail_criterion: "starvation-freedom for the W-blocked master asserted only in prose, OR a counter-example demonstrates a B emitted without an accepted AW context"
+    status: open-formal-proof-obligation   # C3B RD-04 2026-07-12: created in the ledger (previously referenced in M10 tasks/verification/mas.json but absent here). NOT yet proven -- no file says 'proven'. Verification-only OBLIGATION unless the proof finds a counter-example needing an RTL watchdog.
+    evidence_path: designs/gpgpu_chiplets/mas/M10_axi_mem_fabric_2m1s/
+    rtl_impact_note: "G3 Round C3B 2026-07-12: the Round-B L-02 W-gate FSM (GATE_CLOSED/GATE_OPEN/ORPHAN_FORCED) and the 8-cycle orphan-W synthetic terminal were WITHDRAWN in Round C1 (protocol-illegal B + deadlock under scoreboard saturation). The C1 replacement is a REGISTERED W-gate (WREADY_N = registered pure function of scoreboard state) + aw_boost_req[N] AW priority-boost/reserve (W-before-AW is a progress path, not a terminal). The JasperGold invariant proof of `assert_m10_aw_before_w_owner_gate_24` over the registered W-gate + scoreboard FSM is this OI. Verification-only OBLIGATION unless the proof finds a counter-example needing an RTL watchdog; the RTL itself is FROZEN under the C1 contract (no fabricated BID, no B without accepted AW)."
+    downstream_kind: rtl-affecting-or-verification-only
+    blocks: [M10]   # cleared when the JasperGold invariant proof closes; mirrors the OI-M10-FAIRNESS-PROOF shape
+
+  - id_or_id_range: OI-CSR-SRC-01
+    description: M05 status_window + ras_perf_window hardware-write sourcing (ECC_STATUS / ALERT_CAUSE / POISON_GENERATED_CNT + ~24 hw=w status/RAS registers have no M05 input port)
+    owner_role: ras_owner with memory_architect and security_owner
+    close_by_gate: G4_READY_FOR_RTL
+    required_input: "either (a) add producer ingress to M05 (M14 ECC/DRAM status path, poison-injection path, RAS alert aggregation) + the per-register write-enable plumbing so ECC_STATUS/ALERT_CAUSE/POISON_GENERATED_CNT and the ~24 hw=w status/RAS registers are actually driven; OR (b) narrow the M05 register set to only the registers that have a real hardware source in this revision"
+    fail_criterion: "any M05 status_window / ras_perf_window register declared hw=w (ECC_STATUS, ALERT_CAUSE, POISON_GENERATED_CNT, and the ~24-register set) reaches RTL with no input port sourcing it (RTL would tie it to 0 — dead telemetry), OR an unsourced register is used as an IRQ/first-fault contributor"
+    status: TBD-blocking
+    evidence_path: designs/gpgpu_chiplets/mas/M05_system_csr/MAS.md
+    rtl_impact_note: "RTL-affecting. Raised C3L G-C3L-2. M05 has NO input port for ECC_STATUS / ALERT_CAUSE / POISON_GENERATED_CNT (its only RAS-related ingress is the 1-bit m08_ras_alert_pending_i); in RTL those registers tie to 0. Per the user 'Defer + correct IRQ' decision, the §3 IRQ equation was corrected to reference the WIRED m08_ras_alert_pending_i input (+ FIRST_FAULT_VALID + completion_source) instead of the three unsourced registers, and those three OR-terms (provably dead) were REMOVED. The unsourced status/RAS registers are read-as-0 / not-IRQ-contributing until this OI is closed by either adding producer ingress + we-plumbing OR narrowing the register set. This is a DEFERRAL, not a closure — no closure evidence is claimed. See M05 MAS §3 (IRQ equation) + §11 (register-source table)."
+    downstream_kind: rtl-affecting
+
+# ----------------------------------------------------------------------
+# Reconciliation summary (MAS-round 2026-07-11 + G3 Round B 2026-07-12)
+# ----------------------------------------------------------------------
+reconciliation:
+  withdrawn_proof_of_no_rtl_impact: [OI-HIPI-002, OI-CLK-002, OI-CLK-003, OI-MEM-005]
+  reason: "These items DO affect M11/M12/M02/M14 RTL and MUST be frozen by G4_READY_FOR_RTL. The blanket `proof_of_no_rtl_impact` on the parent groups was a contract defect; each OI now carries its own rtl_impact_note."
+  frozen_this_round: [OI-CLK-002 macro wrapper interface (gpgpu_pll_wrapper), M14 refresh/scrub/repair/throttle constants via OI-MEM-005, watchdog/fabric-timeout RTL constants via M07/M10/M14 MAS files]
+  frozen_closed_g3_closure_2026_07_11: [OI-HIPI-002 (minimal fixed replay/credit/queue profile), OI-CLK-003 (Option A FROZEN for M12 CDC-03 depth; RTL-impact sub-item closed; post-route timing remains downstream)]
+  round_b_2026_07_12_updates:
+    oi_hipi_002_reaffirmed: "FROZEN/CLOSED 2026-07-11; Round B reaffirms the seq-on-wire sub-prong: 16-bit transport seq in Flit payload[383:368], user payload 46 B (368 b) of the 48 B Flit payload field."
+    oi_clk_003_width_subitem_closed: "Round A 2026-07-12 width-impact sub-item CLOSED (25b sideband; prior 8b-sideband widths {109/1161/18/109/1043} SUPERSEDED by {126/1178/35/126/1060}). Post-route timing remains."
+    oi_m02_bootstrap_closed: "H-04 spec-altitude CLOSED (OI-M02-BOOTSTRAP); both prongs resolved — bootstrap escape structurally documented in clock_generation_and_test_clock_contract §2a.3+§4; sequencer fault arcs bounded by Round A 2026-07-12 (FSM.md §5 + MAS.md §8). No spec residual; only physical-evidence tail (post-route timing under OI-CLK-002/004)."
+    oi_m10_fairness_proof_open: "Created OI-M10-FAIRNESS-PROOF pending Agent A's Round B adjudication of the RR+FP starvation-freedom HIGH finding 2d."
+    oi_m10_orphan_w_open: "Created OI-M10-ORPHAN-W pending Agent A's Round B disposition of the orphan-W HIGH finding 2d."
+  round_c1_2026_07_12_updates:
+    oi_m10_fairness_proof: "RESCOPED — the Round-B 24583-cycle bound + AGE_MAX + W_max_awar WITHDRAWN; M10 fairness is now Q_HIGH=4 forced-grant + RR, bounded in eligible-grant-opportunities (<=5 / <=2). JasperGold proof of the opportunity-bound SVA is the remaining OBLIGATION (NOT yet proven). SVA has non-vacuous antecedent + ghost counter."
+    oi_m10_orphan_w_closed: "WITHDRAWN — orphan-W path removed entirely (protocol-illegal B + deadlock); M10 never generates B without accepted AW, never fabricates BID. W-before-AW = registered WREADY + AW priority-boost; abandonment via M09/M12 drain (RVC-01/02)."
+    rvc_01_02_closed: "M09 DrainTimeoutCycles=1860, M12=7428 (derived per-bridge from FIFO depth x M10 service window + CDC margin); DRAIN finite -> timeout->poison+stale-drop->EPOCH_FATAL (cold-POR exit). SUPERSEDED by round_c3b_2026_07_12_updates (RA-07/08 re-derivation)."
+    rvb_01_closed: "M14 pending-tag depth=8 capacity contract frozen (awready=0 at 8W-full, no 9th AW, tag<->B one-to-one)."
+    rvg_02_closed: "Stale .handoff/spec_review_residual.md archived to closed/ (claimed a superseded hollow PASS); active .handoff now clean."
+  round_c3b_2026_07_12_updates:
+    rd_03_ppa_bookkeeping: "C1/C2/C3A/C3B structural deltas booked into the per-block `round_c1_c3b_structures_booked` NOTES on the affected blocks in arch_spec/SYS/ppa_budget.yaml (M11 dedup 528 1R1W + clk_hipi recovery; M08 349b launch snapshot + dupdb FSM + mailbox SENDER; M10 28-bit scoreboard + lost_opp + Q_HIGH quota + forced-slot + aw_boost; M09/M12 drain timeout 1032 cycles for BOTH; M14 3-bit thermal_state + l2_residency_accum_q[31:0] + thermal_fatal_o + refresh-collision -> SLVERR; M05 BUFFER_OWNERSHIP + mailbox CONSUMER + COMPLETION_ACK). All blocks REMAIN status: unknown -- NO closure fabricated; OI-PPA-001..003 still gates closure."
+    rd_04_oi_m10_aw_w_gate_01_created: "Created OI-M10-AW-W-GATE-01 in the ledger (previously referenced in M10 tasks/verification/mas.json but absent here). Status: open-formal-proof-obligation; close_by_gate: G4_READY_FOR_RTL; blocks: [M10]; mirrors the OI-M10-FAIRNESS-PROOF shape. Canonical assertion: assert_m10_aw_before_w_owner_gate_24 (registered W-gate + scoreboard invariant)."
+    rd_05_oi_m10_fairness_proof_required_input: "OI-M10-FAIRNESS-PROOF `required_input` updated to the C1/C3B composition: a JasperGold/SVA proof of the opportunity-bound safety property (`lost_opp[N]` <= HIGH_RIVAL_MAX=4 / SAME_CLASS_MAX=1; next-grant-at-bound) under the SINGLE `cbb_round_robin_arbiter` + Q_HIGH=4 quota + forced-grant wrapper. The prior RR+FP-composition `required_input` text and the cbb_fixed_priority + cbb_aging_override arbiters are WITHDRAWN. Canonical merged assertion: `assert_m10_opportunity_bound_safety` (RA-10/11/12)."
+    rd_07_oi_audit: |
+      C3B Domain D OI audit 2026-07-12: re-verified every OI group for the RTL-affecting
+      vs downstream-only classification. Results:
+      - RTL-affecting, correctly classified freeze-or-block@G4_READY_FOR_RTL: OI-HIPI-002
+        (FROZEN/CLOSED), OI-CLK-002 (macro wrapper interface), OI-CLK-003 (CDC-03 depth/
+        width FROZEN; post-route timing remains), OI-MEM-005 (M14 refresh/scrub/repair/
+        throttle constants), OI-M02-BOOTSTRAP (spec-closed Round B), OI-M10-FAIRNESS-PROOF
+        (open obligation), OI-M10-AW-W-GATE-01 (open obligation).
+      - Downstream-only (package/P&R/signoff), correctly classified TBD-nonblocking-for-
+        RLoglogic: OI-HIPI-001, OI-HIPI-003, OI-CLK-001, OI-CLK-004, OI-CLK-005, OI-CLK-006,
+        OI-MEM-006, OI-PKG-001..010, OI-PERF-001..006 (measurement), OI-KPI-001..002
+        (measurement), OI-PPA-001..003 (synthesis signoff), OI-SEC-001 (product-level),
+        OI-DFT-001..004 (post-RTL insertion).
+      - OI-HIPI-001 covers the C3B M11 port additions `phy_lanes_trained_i[L-1:0]` +
+        `phy_retrain_done_i` (RC-06): these are PHY-ABSTRACTION INPUTS on the M11 boundary
+        sourced from the PHY/package blackbox interior (see M11 tasks.md §2 RETRAIN_SUCCESS_
+        SOURCE + mas/interfaces/hipi_external_paif_flit.yaml:303,308). The rtl_impact_note
+        already says 'Affects only the PHY blackbox interior + CDC-07 elastic buffer'; the
+        two M11 input ports are the consumer side of that PHY abstraction and DO NOT widen
+        the OI-HIPI-001 RTL-impact classification (the logical PAIF boundary + the 1024-bit
+        endpoint beat on the AXI side remain frozen). NO MIS-CLASSIFICATION FOUND.
+      - All round_c1_2026_07_12_updates entries with literal '24583' / '1860' / '7428'
+        remain in this file as provenance history; the C3B re-derivations (opportunity-
+        bound safety SVA + drain timeout 1032 for both M09+M12) supersede them in the
+        live OI entries above and in the per-module MAS files.
+    rd_08_round_b_unknown_block_count_provenance_only: |
+      mas.json::closure_metadata_round_b_2026_07_12.ppa_unknown_block_count = 8 is
+      PROVENANCE-ONLY (it was the Round-B pre-M12-split count; C2's 9 supersedes it;
+      see arch_spec/SYS/ppa_budget.yaml block_count_audit_round_c2_2026_07_12 +
+      block_counts_round_c3b_2026_07_12). This file does NOT cite the stale 8 anywhere
+      live. The ledger flags this for the main agent to annotate in mas.json with a
+      `_superseded_by_round_c2` marker on the round_b closure_metadata block (main-agent-
+      owned; Domain D does not edit mas.json).
+  blocked_escalate_user: []   # CLEARED 2026-07-11: OI-CLK-003 / CDC-03 Option A FROZEN; M12 no longer blocked
+  closed_or_target_defined: [OI-MEM-001..004 frozen model, OI-PERF-001..006 budget-defined, OI-KPI-001..002 target-defined, OI-M02-BOOTSTRAP spec-closed Round B]
+  downstream_nonblocking_only: [OI-HIPI-001, OI-HIPI-003, OI-CLK-001, OI-CLK-004, OI-CLK-005, OI-CLK-006, OI-MEM-006, OI-PKG-001..010, OI-PPA-001..003, OI-SEC-001, OI-DFT-001..004]
+  open_pending_round_b_agents: [OI-M10-FAIRNESS-PROOF, OI-M10-ORPHAN-W]   # owned by Agent A; Round C1/C3B state: OI-M10-ORPHAN-W is closed-withdrawn; OI-M10-FAIRNESS-PROOF is the open obligation; OI-M10-AW-W-GATE-01 (created C3B RD-04) is the second open obligation.
+  open_obligations_c3b_2026_07_12: [OI-M10-FAIRNESS-PROOF, OI-M10-AW-W-GATE-01]   # both verification-only OBLIGATIONS pending JasperGold; close_by_gate: G4_READY_FOR_RTL; blocks: [M10]
+  rule_no_G2_TBD_blocking: "No OI group with close_by_gate: G2_ARCH remains in TBD-blocking status. OI-PERF and OI-KPI are budget-defined/target-defined (evidence closes at verification release); OI-MEM-001..004 is frozen-model."

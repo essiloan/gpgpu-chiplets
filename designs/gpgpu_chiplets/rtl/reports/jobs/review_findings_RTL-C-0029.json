@@ -1,0 +1,88 @@
+{
+  "status": "fail",
+  "evidence_grade": "compile-elaborated",
+  "dimensions_checked": [
+    "1_mas_architecture_alignment:reviewed",
+    "2_interface_protocol_semantics:reviewed",
+    "3_reset_clock_cdc_intent:reviewed",
+    "4_deadlock_backpressure_ordering:reviewed",
+    "5_parameter_width_signedness:reviewed",
+    "6_security_isolation_fault_response:reviewed",
+    "7_dft_jtag_observability:reviewed",
+    "8_frozen_boundary_dram_authorization:reviewed",
+    "9_cbb_provenance:insufficient-evidence",
+    "10_traceability_unsupported_assumptions:reviewed"
+  ],
+  "findings": [
+    {
+      "finding_id": "RTL-C-0029-REV-001",
+      "severity": "critical",
+      "category": "security_isolation_fault_response",
+      "owner_package": "integrator",
+      "file": "designs/gpgpu_chiplets/rtl/io/axi_mem_fabric_2m1s.sv",
+      "line": 281,
+      "requirement_id": "SYS-009/SYS-036 firewall policy + CONN-072 (M04.firewall_default_deny->M10) + address_map_contract",
+      "evidence": "M04 security_policy_agent.sv:133 `assign firewall_default_deny = 1'b1; // always 1 - hardwired` (comment: 'software CANNOT clear'). M10 axi_mem_fabric_2m1s.sv:281 `fw_allow = (!firewall_default_deny) && aperture_hit(addr)`. CDC-20 carries default_deny to firewall_default_deny_mem (top:1785,1797) which settles to 1. After full boot (lifecycle=TEST valid, compat_pass=1 -> aperture_r=6'b111111 at M04:147) fw_allow = (!1)&&hit = 0 for EVERY txn. m0/m1_aw_policy_deny (M10:379-380) and ar_policy_deny (M10:462-463) then assert on every legal in-S0 request -> SLVERR.",
+      "rationale": "Producer (M04) and consumer (M10) disagree on the master-gate polarity: M04 permanently asserts firewall_default_deny while M10 requires it de-asserted to allow ANY transaction. Net effect: all host + GPGPU memory traffic to DRAM is permanently policy-denied (SLVERR) even after successful compat and aperture-open. The memory datapath cannot serve a single access. This is new-this-round logic (firewall+CDC-20 implemented in RTL-C-0029, absent in RTL-C-0027) so it was not covered by any prior E2E. Compile/lint passed because it is a logic-value contradiction, not a syntactic error. M04 aperture LOCKED/POR-close priority (RTLDEF-M04-002/006) is itself correct; the defect is solely the default_deny master-gate reconciliation between M04 and M10.",
+      "suggested_action": "Reconcile the two-stage SYS-009 gate: either (a) M04 de-asserts firewall_default_deny after the SYS-036 two-stage compat latch (matching M10:277 comment 'M04 clears post-compat'), keeping LOCKED/POR forcing it back to 1; or (b) M10 fw_allow = aperture_hit(addr) with default_deny used only as the no-hit fallback. Coordinator route to the owner of the M04<->M10 firewall policy contract; add a negative test (booted+compat -> a legal DRAM access must be ACCEPTED, not SLVERR).",
+      "blocking": true,
+      "status": "open"
+    },
+    {
+      "finding_id": "RTL-C-0029-REV-002",
+      "severity": "high",
+      "category": "security_isolation_fault_response",
+      "owner_package": "architect",
+      "file": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+      "line": 112,
+      "requirement_id": "RTLDEF-M01-004 (lifecycle_strap POR source) + CONN-069",
+      "evidence": "top:112 `wire [1:0] lifecycle_strap = 2'b00;  // TEST mode by default`. Drives M04 (top:1384). M04 grants jtag_bus_grant/sysdbg_access_grant/dft_enable in TEST once lifecycle_valid (security_policy_agent.sv:117-127,155). CONN-069 requires a top POR-latched strap source; none exists (constant tie).",
+      "rationale": "M01-004 is an explicitly DEFERRED REVISE (needs normative successor for the strap generator/owner), so this is not claimed done. However the interim default value is fail-OPEN (TEST => full debug/DFT/JTAG access at boot), which contradicts this round's default-deny/fail-closed philosophy. Flagged for visibility; downgraded to non-blocking because the requirement is a known-deferred architectural gap and the real strap is an external pad in silicon.",
+      "suggested_action": "In the normative successor, add the M01 top POR-latched lifecycle_strap input (CONN-069) and default the model tie to LOCKED (or DEV) rather than TEST so the pre-strap window is fail-closed.",
+      "blocking": false,
+      "status": "open"
+    },
+    {
+      "finding_id": "RTL-C-0029-REV-003",
+      "severity": "low",
+      "category": "mas_architecture_alignment",
+      "owner_package": "integrator",
+      "file": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+      "line": 1693,
+      "requirement_id": "RTLDEF-M01-009 (launch_sequence generator/owner)",
+      "evidence": "top:1687-1693 documented tie `assign m08_launch_sequence_snapshot = 32'd0;` with note: ARCH-C-0009 defines no launch-sequence generator/owner, no connection-graph edge sources this wire. Fed to M08 (top:1674) and M01 fill_ownership (top:1265).",
+      "rationale": "Fail-closed deterministic tie of an unspecified architectural field. Documented finding, no dangling net. Non-blocking: the first-fault envelope launch_sequence[151:120] is best-effort per C3H F-09 and no requirement mandates a live value this round.",
+      "suggested_action": "Coordinator re-dispatch as an explicit package if a live launch_sequence is required; else keep the documented tie.",
+      "blocking": false,
+      "status": "open"
+    },
+    {
+      "finding_id": "RTL-C-0029-REV-004",
+      "severity": "low",
+      "category": "deadlock_backpressure_ordering",
+      "owner_package": "implementer",
+      "file": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+      "line": 977,
+      "requirement_id": "mas/interfaces/first_fault_event.yaml (M12 dual-domain producer split)",
+      "evidence": "top:977 `m12_src_valid_mem = m12_ff_valid` and top:1016 `m12_src_valid_hipi = m12_ff_valid` share ONE 168-bit m12 bundle across LEG_MEM (4-way, top:989) and LEG_HIPI (2-way, top:1019). m12_ff_ack driven only by LEG_MEM mux (top:989); LEG_HIPI leaves it to avoid multi-driver (top:1021-1024, F-RTL-C-0023-03).",
+      "rationale": "Conservation holds (the M12 payload reaches M01 through at least one leg; no slice/code corruption), and onehot0 ack integrity is preserved since only LEG_MEM acks m12. The residual is domain-attribution ambiguity of a dual-domain producer, not a lost/duplicated event. Non-blocking.",
+      "suggested_action": "Producer-side: split M12 into distinct mem-side and hipi-side 168-bit bundles so each leg has an independent source+ack (tracked F-RTL-C-0023-03).",
+      "blocking": false,
+      "status": "open"
+    },
+    {
+      "finding_id": "RTL-C-0029-REV-005",
+      "severity": "low",
+      "category": "traceability_unsupported_assumptions",
+      "owner_package": "integrator",
+      "file": "designs/gpgpu_chiplets/rtl/reports/rtl_static_report.json",
+      "line": null,
+      "requirement_id": "RTLDEF-M01-001 (PINMISSING triage) + connection_graph (72 edges)",
+      "evidence": "Sealed rtl_static_report.json tool_evidence records PINMISSING=92 UNDRIVEN=57 SYNCASYNCNET=5 (task brief cited 94/59/7). Triage against connection_graph.json (72 edges): all 72 edges present in top with matching src/dest port+width (verified CONN-019 launch_gate top:1676; CONN-071/072 firewall via CDC-20 top:1804,1924-1925; CONN-073/074/075/076 lifecycle->M05/M16/M17/M18 top:1469,2261,2306,2345; CONN-077 debug_auth->M16.auth_result top:2262; CONN-070 sysdbg->M06 top:1543; CONN-013/014 lifecycle->M03/M06; CONN-069 strap tied-constant, see REV-002). Remaining PINMISSING are all DEFERRED-BY-DESIGN: M17 scan_enable/scan_out/mbist_* stubs (OI-DFT-001, top:2281-2296), M18 fpp/tsv/wrapper stubs (top:2324-2337), documented tie-offs. ZERO contract-required-but-unconnected ports.",
+      "rationale": "RTLDEF-M01-001 (connect every contract-required child port per the graph) is SATISFIED for the contract-required set: 72/72 graph edges realized. The 92 PINMISSING are the DFT/audit-log/die-chain deferral surface (UD-003/OI-DFT), non-blocking under the compile-only RTL profile. Count delta vs brief (92 vs 94) is bound to the sealed static evidence.",
+      "suggested_action": "None for release; DFT stub ports stay UNIMPLEMENTED per UD-003/OI-DFT until post-insertion evidence. Bind PINMISSING baseline to sealed 92.",
+      "blocking": false,
+      "status": "open"
+    }
+  ]
+}

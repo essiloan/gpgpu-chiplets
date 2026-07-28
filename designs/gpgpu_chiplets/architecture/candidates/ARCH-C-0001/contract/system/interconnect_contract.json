@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "authority_key": "interconnect_contract",
+  "fact_class": "interconnect",
+  "owner_package": "wp-system-arch",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "content": {
+    "data_fabric": {
+      "name": "axi_mem_fabric_2m1s",
+      "module_id": "M10",
+      "protocol": "AXI4",
+      "clock_domain": "clk_mem",
+      "data_width_bits": 1024,
+      "address_width_bits": 64,
+      "id_width_bits": 8,
+      "wstrb_width_bits": 128,
+      "masters": [
+        {
+          "port": "M0",
+          "source": "gpgpu_subsystem_wrapper (M08) via gpgpu_mem_cdc_bridge (M09)",
+          "id_range": "0x00..0x0F",
+          "max_outstanding": 16,
+          "scoreboard": "16-entry source-to-ID, preserves raw source[15:0]"
+        },
+        {
+          "port": "M1",
+          "source": "hipi_endpoint (M11) via hipi_mem_cdc_bridge (M12)",
+          "id_range": "0x10..0x17",
+          "max_outstanding": 8,
+          "scoreboard": "8-entry transaction-to-ID"
+        }
+      ],
+      "slaves": [
+        {
+          "port": "S0",
+          "target": "dram_stack_controller (M14)",
+          "aperture": "[0x0000_0000_0000_0000, 0x0000_0000_4000_0000)"
+        }
+      ],
+      "total_id_slots": 24,
+      "id_slot_policy": "one live transaction per numeric ID across read+write combined; 24 slots dynamically shared",
+      "illegal_ids": "0x18..0xFF",
+      "transaction_shape": {
+        "burst_type": "INCR only (FIXED/WRAP/exclusive/locked/atomic/barrier/CMO unsupported)",
+        "axsize": "3'b111 (128 bytes per beat)",
+        "axlen_range": "0..15 (1..16 beats)",
+        "alignment": "128-byte aligned (AxADDR[6:0] == 0)",
+        "max_burst_bytes": 2048,
+        "boundary_rules": ["no 4 KiB crossing", "no aperture crossing", "no ownership-buffer crossing"]
+      },
+      "attributes": {
+        "AxCACHE": "4'b0010 (Normal Non-cacheable Non-bufferable)",
+        "GPGPU_AxPROT": "3'b001 (Privileged/secure-label/data)",
+        "HIPI_AxPROT": "3'b010 (Unprivileged/nonsecure-label/data)",
+        "AxLOCK": "1'b0",
+        "AxQOS": "4'b0000",
+        "AxREGION": "4'b0000",
+        "AxUSER": "absent"
+      },
+      "ordering": {
+        "same_id": "strict request order for both read and write",
+        "cross_id": "burst-level completion reorder allowed",
+        "r_beat_interleave": false,
+        "read_vs_write": "no AXI implied order; consumer must use fence or terminal response"
+      },
+      "write_ownership": {
+        "policy": "global one-active-W-burst",
+        "aw_establishes": "owner, ID, address, expected beats, epoch",
+        "w_before_aw": "allowed but central ingress may backpressure",
+        "w_owner_release": "on expected WLAST handshake",
+        "id_slot_release": "on B handshake",
+        "next_aw_acceptance": "only after previous WLAST"
+      },
+      "error_response": {
+        "decode_miss": "DECERR",
+        "policy_deny_or_service_fault": "SLVERR",
+        "read_error": "returns full ARLEN+1 beats with RRESP error",
+        "write_error": "absorbs all expected W beats, returns single B with BRESP error",
+        "EXOKAY": "never produced",
+        "protocol_timeout": "AXI has no timeout; watchdog cannot produce early B or short R"
+      },
+      "arbitration": "round-robin + bounded fixed-priority override"
+    },
+    "control_fabric": {
+      "name": "axil_ctrl_fabric_1m2s",
+      "module_id": "M07",
+      "protocol": "AXI4-Lite",
+      "clock_domain": "clk_sys",
+      "data_width_bits": 32,
+      "address_width_bits": 64,
+      "id_width_bits": 0,
+      "masters": [
+        {
+          "port": "M0",
+          "source": "ctrl_ingress_mux (M06): lifecycle-authorized HIPI control or JTAG",
+          "max_outstanding": 1,
+          "owner_policy": "single active owner with quiescent handover"
+        }
+      ],
+      "slaves": [
+        {
+          "port": "S0",
+          "target": "gpgpu_cmd_csr_adapter (in M08)",
+          "aperture": "[0x0000_0000_4000_1000, 0x0000_0000_4000_2000)"
+        },
+        {
+          "port": "S1",
+          "target": "system_csr (M05) pages 0/2/3/4",
+          "aperture": "[0x0000_0000_4000_0000, 0x0000_0000_4000_1000) + [0x0000_0000_4000_2000, 0x0000_0000_4000_5000)"
+        }
+      ],
+      "outstanding_policy": "global max 1 accepted operation; read/write not concurrent",
+      "aw_w_half_transaction": "blocks HIPI/SYSDBG owner handover until complete",
+      "locked_state": "JTAG has no bus ownership in LOCKED lifecycle"
+    },
+    "hipi_transport": {
+      "module_id": "M11",
+      "role": "D2D transport between external host and logic die (NOT logic-to-DRAM)",
+      "standard": "GB/T 46280.1-.5-2025 AXI profile",
+      "physical_params_normative": {
+        "paif_width_bits": 768,
+        "flit_size_bytes": 48,
+        "lanes": 4,
+        "io_rate_gbps_per_io": 8,
+        "status": "normative with blocker-annotation per UD-001"
+      },
+      "standard_side_beat_bytes": 16,
+      "internal_side_beat_bytes": 128,
+      "width_conversion_ratio": "8:1 (8 standard-side beats = 1 internal beat)",
+      "internal_max_beats": 16,
+      "source_beats_range": "8..128",
+      "packet_size_bits": 256,
+      "cn_range": "1..5",
+      "data_link": {
+        "crc": "CRC9 poly=0x119",
+        "arq": "standard pointer/window ARQ",
+        "ecc_fec": "disabled",
+        "replay_buffer_flits": 512,
+        "timeout_cycles": 250,
+        "retry_count": 3,
+        "sequence_width_bits": 16,
+        "tc_queues": "4 TC queues x 8 entries"
+      },
+      "prohibited": [
+        "HIPI for logic-die to DRAM TSV path",
+        "HAI/UDI/custom baseline path",
+        "UCIe/BoW/AIB/CHI-C2C/CXL as candidate",
+        "project transport sequence in standard Packet/Flit payload"
+      ]
+    },
+    "user_decisions_applied": ["UD-001: HIPI physical params normative with blocker-annotation"]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "change_impact_matrix",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "legacy_profile": "gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v2",
+  "current_profile": "gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v3",
+  "legacy_requirement_range": "SYS-001..SYS-075",
+  "current_requirement_range": "SYS-001..SYS-081",
+  "classification_key": {
+    "unchanged-and-revalidated": "idea matches legacy exactly",
+    "changed": "profile v3 or audit sections modify this",
+    "new-required": "new in idea, not in legacy",
+    "withdrawn-or-conflicting": "legacy has it but idea contradicts or removes",
+    "blocked": "mentioned but lacks formal evidence/parameter"
+  },
+  "fact_classes": {
+    "prd_requirements": {
+      "summary": "81 requirements total; 75 existed in legacy PRD, 6 new (SYS-076..SYS-081)",
+      "unchanged-and-revalidated": 58,
+      "changed": 17,
+      "new-required": 6,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 0,
+      "details": {
+        "new_requirements": ["SYS-076", "SYS-077", "SYS-078", "SYS-079", "SYS-080", "SYS-081"],
+        "changed_requirements_examples": [
+          "SYS-064 HIPI profile now selects 768-bit PAIF/48-byte Flit/CRC9+ARQ/4-lane 2.5D NRZ",
+          "SYS-065 added selected lane/IO/rate/sideband specifics",
+          "SYS-071 clock plan clarified independent-by-default semantics",
+          "SYS-057 DFT claim boundary tightened (MODUS_NOT_ON_PATH disclosure)"
+        ]
+      }
+    },
+    "hipi_interconnect": {
+      "summary": "HIPI profile significantly expanded in v3 with selected physical parameters",
+      "unchanged-and-revalidated": 8,
+      "changed": 12,
+      "new-required": 6,
+      "withdrawn-or-conflicting": 2,
+      "blocked": 9,
+      "details": {
+        "changed": [
+          "AXI standard-side data unit: 128-bit (was implicit)",
+          "Packet: 256-bit (newly frozen)",
+          "CN mapping: 1/2/3/4/5 = AW/AR/WDATA/RDATA/WRSP (newly explicit)",
+          "Width conversion: 8:1 ratio (newly explicit)",
+          "CRC9 polynomial: 0x119 (newly frozen)",
+          "ARQ replay semantics: pointer-based window replay (newly detailed)",
+          "ARQ max negotiations: 3 (newly frozen)",
+          "ARQ timeout max: 500 ns (newly frozen)",
+          "Physical target: 2.5D NRZ (was generic)",
+          "PAIF ready semantics: 1=backpressure (newly explicit)",
+          "Sideband: serial 250 MHz SDR (newly selected)",
+          "PHY forwarded/recovered: 4 GHz DDR (newly selected)"
+        ],
+        "new-required": [
+          "Selected lane count (4 TX + 4 RX)",
+          "Data IO per lane (32 + 1 repair)",
+          "IO rate (8 Gbit/s/IO)",
+          "Flit payload: 48 bytes selected",
+          "PAIF width: 768-bit selected",
+          "Elastic/deskew contract"
+        ],
+        "withdrawn-or-conflicting": [
+          "Legacy bandwidth calculation from courseware (4 lanes x 32 IO x 8 Gbit/s) now explicitly prohibited as reverse-frozen",
+          "Legacy ECC10/FEC: now explicitly disabled/unadvertised"
+        ],
+        "blocked": [
+          "OI-HIPI-001: authorized final P2/P3/P5 clause text",
+          "OI-HIPI-002: PAIF width implementation detail (768-bit selected but field layout TBD)",
+          "OI-HIPI-003: ARQ TX_NUM/DET_NUM/buffer depth",
+          "OI-HIPI-004: lane/macro/bump/package/SI/PI evidence",
+          "CPIF serialization profile",
+          "Flit field model (final layout)",
+          "PHY forwarded/recovered clock derivation",
+          "Sideband timing/gap/power",
+          "Package electrical compliance"
+        ]
+      }
+    },
+    "axi_fabric_and_memory_ports": {
+      "summary": "Core topology unchanged; v3 adds detailed write-channel ownership, error policy, response routing",
+      "unchanged-and-revalidated": 14,
+      "changed": 8,
+      "new-required": 3,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 0,
+      "details": {
+        "unchanged": ["2M x 1S data fabric", "1M x 2S control fabric", "1024-bit data", "32-bit control", "AXI4/AXI4-Lite protocols", "GPGPU IDs 0x00-0x0F", "HIPI IDs 0x10-0x17"],
+        "changed": [
+          "Write-channel single-owner expanded: AW handshake allocates, W-before-AW legal",
+          "Response routing: BID/RID by live context (not just ID)",
+          "Error sink: consume full W burst before DECERR/SLVERR",
+          "Timing rule: no combinational input-output path explicitly",
+          "Arbitration: bounded 2-grant-opportunity",
+          "R-beat interleaving: explicitly disabled",
+          "Control ingress: expanded quiescent-switch semantics",
+          "ID rule: one live transaction per ID across R+W combined"
+        ],
+        "new-required": [
+          "wide_datapath_pipeline_budget.yaml reference",
+          "Decode error write: DECERR vs SLVERR distinction formalized",
+          "Control fabric SYSDBG handover quiescence protocol"
+        ]
+      }
+    },
+    "dram_controller_and_phy": {
+      "summary": "Geometry unchanged; timing model corrected; DPA mapping formalized",
+      "unchanged-and-revalidated": 12,
+      "changed": 7,
+      "new-required": 2,
+      "withdrawn-or-conflicting": 1,
+      "blocked": 3,
+      "details": {
+        "unchanged": ["1 GiB", "4 data dies", "64 banks", "1024-bit TSV", "128-byte beat", "ECC SECDED", "behavioral model"],
+        "changed": [
+          "DPA mapping formalized: [3:0]/[6:4]/[8:7]/[9]/[19:10]/[29:20]",
+          "Transaction slots: 24 shared/dynamic (was less explicit)",
+          "Memory-op queue: depth 32 as G3 seed (was not parameterized)",
+          "Timing model: DRAM_MODEL_V0_COMPAT (24/48/20/4/3900/32/4096) replaces old 50/20",
+          "Device regions: 7 fixed regions (416/96/192/16/16/32/256 MiB)",
+          "Partial WSTRB: line-locked atomic RMW (newly explicit)",
+          "ECC init: must establish data/ECC validity (newly explicit)"
+        ],
+        "new-required": [
+          "Scrub model: full-pass deadline + bandwidth/power budget",
+          "Gang identity: {dpa[8:7], dpa[9]} for layer/group selection"
+        ],
+        "withdrawn-or-conflicting": [
+          "Legacy two-bank 50/20 cycle wrapper (withdrawn, migration input only)"
+        ],
+        "blocked": [
+          "Read-return and maintenance reserve queue sizing",
+          "Physical DRAM timing/signaling/TSV",
+          "Repair spare/delivery evidence"
+        ]
+      }
+    },
+    "address_map_and_csr": {
+      "summary": "ADDRMAP_V1 structure unchanged; authority split formalized; register semantics expanded",
+      "unchanged-and-revalidated": 7,
+      "changed": 6,
+      "new-required": 4,
+      "withdrawn-or-conflicting": 1,
+      "blocked": 0,
+      "details": {
+        "unchanged": ["6 apertures", "64-bit PA", "5 x 4 KiB CSR pages", "DRAM at 0x0", "default-deny hole"],
+        "changed": [
+          "Authority split: address_map.yaml vs system_registers.rdl ownership explicit",
+          "Range arithmetic: 65-bit addition explicitly required",
+          "GPU address check: raw[31:30]==0 + opcode/alignment/buffer (was simpler)",
+          "Local LDS window: [0x70000000,0x70020000) explicitly not system PA",
+          "Register side-effect: AW/W pair + owner/epoch + exactly-once",
+          "Counter: 64-bit saturating with overflow sticky (was not explicit)"
+        ],
+        "new-required": [
+          "KERNEL_ASID/ASID/GDS_SIZE_TOTAL: constant zero, no CSR (newly locked)",
+          "PDS_BASEADDR: propagated DPA field (newly classified)",
+          "Disruptive action: execute after BVALID (newly formalized)",
+          "Snapshot coherent capture: sequence-correlated (newly explicit)"
+        ],
+        "withdrawn-or-conflicting": [
+          "gpgpu_mem_window_base runtime configurable (withdrawn, was implied)"
+        ]
+      }
+    },
+    "clock_reset_cdc_rdc": {
+      "summary": "Four-domain 500 MHz structure unchanged; CDC/MMMC/reset contracts substantially expanded",
+      "unchanged-and-revalidated": 6,
+      "changed": 9,
+      "new-required": 5,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 6,
+      "details": {
+        "unchanged": ["4 x 500 MHz domains", "CLKPLAN_F0_500", "independent-by-default", "no DVFS", "por_n async", "sync release order"],
+        "changed": [
+          "CDC crossing registration: full ledger per crossing (source/dest/primitive/depth/ordering/MTBF)",
+          "MMMC contract: 3 timing corners (ss/tt/ff) + qrcTechFile + 12 modes",
+          "Reset release: expanded precondition chain (clock alive, frequency match, etc.)",
+          "Clock gating: characterized ICG only, no manual gate",
+          "GPU reset adaptation: wrapper adapts rst_gpgpu_n to active-high sync",
+          "Two-stage sync: structural minimum not MTBF claim (newly explicit)",
+          "Gray pointer: registered + per-bit sync + one-bit assertion",
+          "Waiver: 8 required fields with expiry (newly formalized)",
+          "ref_clk monitor: qualified edge/toggle-window measurement"
+        ],
+        "new-required": [
+          "CDC/RDC waiver owner and expiry mandatory",
+          "MMMC 12 required modes (functional through multidie)",
+          "Clock-health monitor contract (ref_clk domain)",
+          "Leaf-clock-gated idle: quiescence ack + characterized ICG",
+          "Stopped-GPGPU-leaf rule: isolate -> restart clock -> GPU.reset -> epoch"
+        ],
+        "blocked": [
+          "OI-CLK-001..006: PLL/clock-conditioner parameters",
+          "Quantitative MTBF: no project-calibrated metastability evidence",
+          "ref_clk self-loss detection evidence",
+          "Total clk_sys loss retention/readout",
+          "HIPI sideband clock derivation",
+          "PHY forwarded/recovered clock derivation"
+        ]
+      }
+    },
+    "ras_security_error_reporting": {
+      "summary": "Policy structure unchanged; first-fault mechanism, RAS categories, error classification expanded",
+      "unchanged-and-revalidated": 5,
+      "changed": 8,
+      "new-required": 3,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 0,
+      "details": {
+        "changed": [
+          "First-fault: 168-bit envelope with M01 aggregator (was 152-bit M05 internal)",
+          "Error classification: DECERR/SLVERR/pre-AXI distinction formalized",
+          "RAS categories: 6 minimum (protocol/memory/compute/clock/thermal/security)",
+          "Recovery: versioned authorized request + sequence/epoch match",
+          "LOCKED: no JTAG bus ownership (was less explicit)",
+          "IRQ: level OR of pending sources with source-specific ACK",
+          "Activity state: LOCKED_FAIL_STOP reachable from OPERATIONAL/DEGRADED/RECOVERY",
+          "Thermal: containment request/event only (no on-die shutdown)"
+        ],
+        "new-required": [
+          "Per-RAS-category: severity/containment-owner/counter/first-fault/clear/recovery",
+          "First-fault clear gate: cause removed + context drained + sequence/epoch match",
+          "Set-dominates-clear: same-cycle new fault wins"
+        ]
+      }
+    },
+    "dft_jtag_mbist": {
+      "summary": "DFT architecture intent preserved; claim boundary significantly tightened",
+      "unchanged-and-revalidated": 4,
+      "changed": 6,
+      "new-required": 5,
+      "withdrawn-or-conflicting": 3,
+      "blocked": 4,
+      "details": {
+        "unchanged": ["IEEE 1149.1 TAP", "MBIST per-instance", "lifecycle gate", "SYSDBG/SAFE_STATUS split"],
+        "changed": [
+          "Scan/ATPG: evidence-sized (no fixed 6/8/16/16:1 or 99%/90%)",
+          "BSDL: eligible static digital boundary cells (was assumed complete)",
+          "INSTRUMENT_ACCESS: segmented network, reset-default-closed (was less explicit)",
+          "OCC: per-domain capture using 500 MHz functional source",
+          "Memory test: flop/CSR in scan not MBIST; DRAM only model BIST",
+          "IEEE 1838: target topology with serial/FPP/TSV (was less detailed)"
+        ],
+        "new-required": [
+          "TRST_n presence: TBD-blocking until package/pad evidence",
+          "TDO output-enable ownership explicit",
+          "Hierarchical compressed scan: per clock/reset/power/floorplan evidence",
+          "MODUS_NOT_ON_PATH disclosure: manufacturing_test_claim=prohibited",
+          "Destructive test exit: reset/invalidate/reinit/retrain/epoch/compatibility"
+        ],
+        "withdrawn-or-conflicting": [
+          "Legacy 8-bit compressed scan port width: no longer frozen",
+          "Legacy 6 partitions: no longer frozen",
+          "Legacy 99%/90% coverage targets: no longer frozen without evidence"
+        ],
+        "blocked": [
+          "OI-DFT-001: scan chain width/topology/pin-mux",
+          "OI-DFT-002: ATPG coverage denominator",
+          "OI-DFT-003: all DFT width/partition values",
+          "OI-DFT-006: test loopback profile"
+        ]
+      }
+    },
+    "ppa_targets": {
+      "summary": "Budget envelope unchanged; hierarchical PPA contract new",
+      "unchanged-and-revalidated": 4,
+      "changed": 2,
+      "new-required": 3,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 3,
+      "details": {
+        "unchanged": ["80 mm2 hard", "72 mm2 target", "20 W hard", "18 W target"],
+        "changed": [
+          "10% minimum margin: now explicit contract (was implied)",
+          "PPA closure rule: named corner + activity + workload evidence required"
+        ],
+        "new-required": [
+          "Hierarchical PPA: 10 required blocks with status classification",
+          "Frozen GPGPU measured first, residual to integration",
+          "Reconciliation: sum <= 72 mm2 / 18000 mW under one context"
+        ],
+        "blocked": [
+          "OI-PPA-001: named MMMC corner for area",
+          "OI-PPA-002: activity/workload assumptions for power",
+          "OI-PPA-003: thermal model parameters"
+        ]
+      }
+    },
+    "software_runtime_host_interface": {
+      "summary": "Host command ABI expanded; provision/readback ordering formalized",
+      "unchanged-and-revalidated": 5,
+      "changed": 6,
+      "new-required": 4,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 1,
+      "details": {
+        "unchanged": ["external host", "shadow descriptor", "atomic doorbell", "buffer ownership 3-state", "polling-first"],
+        "changed": [
+          "Descriptor fields: 19 ports classified (15 configurable + 4 constant-zero)",
+          "Provision ordering: explicit write->B->fence->icache-invalidate->doorbell",
+          "Readback ordering: completion->drain->fence->ownership->read",
+          "Duplicate suppression: ABI launch_sequence + atomic commit",
+          "icache_invalidate: strict precondition (no active launch, context empty)",
+          "io_cycle_cnt[19:0]: epoch-local wrapper counter low 20 bits (newly explicit)"
+        ],
+        "new-required": [
+          "Software deliverables: converter/builder/kernel-set/driver/reference/harness",
+          "Integrity: manifest/byte-count/memory-validity only (no hardware crypto)",
+          "host_rsp ready: single-entry capture slot semantics",
+          "Completion capture: exactly-once WG ID + launch_sequence correlation"
+        ],
+        "blocked": [
+          "OI-PERF-007: cold end-to-end timing TBD-blocking"
+        ]
+      }
+    },
+    "ventus_source_identity": {
+      "summary": "Source governance tightened; regeneration authority chain formalized",
+      "unchanged-and-revalidated": 6,
+      "changed": 4,
+      "new-required": 2,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 0,
+      "details": {
+        "unchanged": ["285 modules/files", "2 SM", "GPU top", "Chisel source authority", "filelist.f", "Verilator elaboration"],
+        "changed": [
+          "Regeneration chain: Scala compile -> profile validation -> CIRCT split -> hash -> lint -> C++ model",
+          "Warning ledger: mandatory (was implied)",
+          "Source manifest: per-module hash with manifest/ authority",
+          "Raw A/D truth table: must close before G4 (was less explicit)"
+        ],
+        "new-required": [
+          "Dirty scope and tracked diff as mandatory provenance",
+          "Tool versions in provenance record"
+        ]
+      }
+    },
+    "module_tree_and_connections": {
+      "summary": "18-module tree preserved; first-fault aggregator relocated M05->M01; epoch broadcast expanded",
+      "unchanged-and-revalidated": 12,
+      "changed": 6,
+      "new-required": 0,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 0,
+      "details": {
+        "unchanged": ["M01 top", "M02 clock_reset", "M03 system_ctrl", "M04 security", "M05 system_csr", "M06 ctrl_ingress", "M07 ctrl_fabric", "M08 gpgpu_wrapper", "M13 data_fabric", "M14 dram_ctrl", "M15 dram_blackbox", "M16 jtag_tap"],
+        "changed": [
+          "M01: first-fault aggregator relocated here from M05 (C3H F-01)",
+          "M02: epoch 16-bit broadcast to 14 consumers (C3K G4/G5)",
+          "M09/M12: widened drain counters [5:0]+>=32 (C3F fix)",
+          "M11: HIPI CDC split dual-domain per-leg (C3H)",
+          "M13/M16: drain_abort_count widened [5:0]+>=32 (C3F fix)",
+          "M05: IRQ equation restated in CSR-name form (C3A/C2)"
+        ]
+      }
+    },
+    "requirement_artifact_traceability": {
+      "summary": "Scope expanded: 81 requirements (was 75), 73 artifacts (was less explicit), 285 SV files",
+      "unchanged-and-revalidated": 60,
+      "changed": 8,
+      "new-required": 13,
+      "withdrawn-or-conflicting": 0,
+      "blocked": 5,
+      "details": {
+        "changed": [
+          "Requirement count: 75 -> 81",
+          "Artifact count: explicit 73 required",
+          "Generated SV: 285 files with per-file hash",
+          "Gates: G0-G4 with tightened criteria",
+          "Traceability: REQ->artifact->impl->verif->evidence->status mandatory",
+          "Orphan detection: orphan req / no-owner TBD / stale evidence = gate failure",
+          "Profile version: v2 -> v3",
+          "Document layout: modular-r8 (was less explicit)"
+        ],
+        "new-required": [
+          "6 new requirements (SYS-076..081)",
+          "arch_spec/SYS required",
+          "arch_spec/ID required",
+          "arch_spec/REG required",
+          "Top-level interface inventory",
+          "Dual-fabric contract",
+          "Source/ID contract",
+          "HIPI transport profile",
+          "DRAM geometry/address/timing/RAS model",
+          "Clock/reset crossing matrix",
+          "Multiclock MMMC scenarios",
+          "JTAG/DFT/stack-test plan",
+          "Claim/evidence matrix"
+        ],
+        "blocked": [
+          "Full 73-artifact list: need extraction from 07-requirements",
+          "SYS-076..081 exact text: in idea/07",
+          "Artifact->gate mapping: detailed in idea/07",
+          "Open item ledger: OI-* items need consolidation",
+          "Stale projection mapping: old PRD/arch_spec/MAS cross-ref"
+        ]
+      }
+    }
+  },
+  "totals": {
+    "unchanged-and-revalidated": 201,
+    "changed": 99,
+    "new-required": 56,
+    "withdrawn-or-conflicting": 7,
+    "blocked": 31
+  }
+}

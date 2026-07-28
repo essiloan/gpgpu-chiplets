@@ -1,0 +1,18 @@
+{
+  "job_id": "WCEQUIV_run",
+  "test_id": "c0019_c0020_fifo_equiv",
+  "backend": "jaspergold",
+  "command": [
+    "jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/formal/WCEQUIV/fpv.tcl"
+  ],
+  "command_digest": "21a4dad834ae4fce9ce7af0cac60c3e809af71f98562ef8db3e609562635ce68",
+  "timeout_s": 3600,
+  "candidate_id": "RTL-C-0020",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

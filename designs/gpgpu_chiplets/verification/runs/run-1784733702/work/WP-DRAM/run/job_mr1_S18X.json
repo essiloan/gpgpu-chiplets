@@ -1,0 +1,1 @@
+{"job_id":"wpdram-mr1-S18X","test_id":"MR1_S18X","backend":"verilator","candidate_id":"RTL-C-0024","timeout_s":1200,"command":["bash","designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/wp_dram_build.sh","S18X","MR1"]}

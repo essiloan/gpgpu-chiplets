@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m12_m6_launch_seq_pollute/Vtb_M6_LAUNCH_SEQ_POLLUTE.vvp"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m12_m6_launch_seq_pollute",
+  "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "expect_rc": 0,
+  "job_id": "rtlc0022-M6_LAUNCH_SEQ_POLLUTE-sim",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m12_m6_launch_seq_pollute/M6_LAUNCH_SEQ_POLLUTE_log/sim"
+}

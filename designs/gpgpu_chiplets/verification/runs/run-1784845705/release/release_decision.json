@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_release_decision",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784845705",
+  "verif_candidate_id": "VER-runc30rework-1784845705",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+  "authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "predecessor_run": "run-1784833792",
+  "predecessor_verdict": "BLOCKED",
+  "predecessor_preserved_immutable": true,
+  "release_decision": "blocked",
+  "gate": {"pass": false, "gate_type": "verif", "summary": "Phase A/B candidate-stability + cheap-evidence fixes closed; Phase C/D formal+coverage not closed in bounded scope"},
+  "dimensions": {
+    "evidence_integrity": "pass",
+    "dynamic_quality": "fail",
+    "formal_quality": "fail",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail",
+    "knowledge_hygiene": "pass"
+  },
+  "formal_denominator": {
+    "must_prove_total": 13,
+    "must_prove_proven": 0,
+    "must_prove_not_run": 13,
+    "must_prove_falsified": 0,
+    "report_status": "blocked",
+    "report_sha256": "08ee9732157359ad782f8c6e32f0b75dedbbc1682cdcca2e7ff00c309008f4c4"
+  },
+  "coverage_vs_profile": {
+    "profile": "system-gpgpu-no-uvm (TIER_P)",
+    "line": {"pct": null, "target": 90, "status": "not_recomputed"},
+    "branch": {"pct": null, "target": 80, "status": "not_recomputed"},
+    "toggle": {"pct": null, "target": 70, "status": "not_recomputed"},
+    "note": "Fresh TIER_P coverage ledger not regenerated this round — coverage worker not dispatched in bounded scope. Per-WP coverage measured at the package_evidence layer."
+  },
+  "requirement_closure": {
+    "total": 81,
+    "closed": 0,
+    "note": "SYS-001..081 not recomputed this round — coverage worker not dispatched in bounded scope. Carry-forward from run-1784833792 closure surface."
+  },
+  "dynamic": {
+    "packages_total": 6,
+    "packages_passed": 3,
+    "packages_blocked_or_fail": 3,
+    "wp_compute": "VB-01 RESOLVED (BB_CHECK aggregation + --coverage enabled; sys079 wg_id test FAIL → architecture_input_needed)",
+    "wp_ctrl": "ALL prior failures reclassified as TB-stimulus/oracle errors (DFT-01/AXIL-01/02/05/FF-01/03); no RTL defect",
+    "wp_dram": "VB-02 + VB-03-oracle RESOLVED; 8/8 tests PASS under corrected S2 queue oracle; M14 BID/RID FIFO proven correct",
+    "wp_clk": "VB-04 oracle fixed (4 sub-cases); M08 RTL proven correct by DBG monitor; residual TB bresp-sampler race (TB_BUG, owner=verification)",
+    "wp_link": "VB-04 WPLINK-M10 79fs early-abort root-caused (TB driver race) and fixed; 3/3 tests PASS",
+    "wp_sys": "VB-03 markers + boot witnesses added; compile TIMEOUT at 1800s wall (268/1728 .cpp); NOT rtl-needs-fix — TB compile-budget exceeded"
+  },
+  "typed_blockers": [
+    {
+      "id": "VB-09-FORMAL-CANONICAL-NOT-RUN",
+      "class": "FORMAL_PARTITION_NOT_RUN",
+      "dimension": "formal_quality",
+      "owner": "verification",
+      "detail": "0/13 canonical must_prove properties PROVEN. 4 never-run partitions (FIREWALL, LAUNCH_GATE, FIRST_FAULT, M11_FAIL_CLOSED) scaffolded but jg execution not completed in bounded scope. WCMR1 partition scaffolded + external-watchdog wrapping authored but not executed. G_BIND ghost property correction authored but not executed.",
+      "route": "verification formal: execute the scaffolded partitions behind external wall-clock watchdog; prove or falsify, do not carry 'undetermined' to release"
+    },
+    {
+      "id": "VB-10-WP-SYS-COMPILE-BUDGET",
+      "class": "TB_COMPILE_BUDGET_EXCEEDED",
+      "dimension": "dynamic_quality",
+      "owner": "verification (+ escalate-user for wall-budget)",
+      "detail": "WP-SYS Verilator --timing elaboration of gpgpu_chiplet_top produced 1728 .cpp TUs; 1800s wall budget exhausted at 268/1728 (15.5%); no Vtb_sys_harness produced. NOT an RTL defect — M02 RST_SYS_REL self-release fix confirmed (C30 has cold-boot fix, RTL-C-0024 deadlock structurally impossible).",
+      "route": "bba-verif-test-author: reduce TB compile footprint (hierarchical split / stub sub-trees) OR escalate-user: increase wall-budget"
+    },
+    {
+      "id": "VB-11-WP-CLK-TB-BRESP-SAMPLER",
+      "class": "TB_MODEL_BUG",
+      "dimension": "dynamic_quality",
+      "owner": "verification",
+      "detail": "WP-CLK-T05 m08_csr_write bresp sampler races the one-cycle b_valid_csr pulse and reads the default 2'b11 (DECERR). DBG monitor proves M08 RTL computes the correct response (00 OKAY / 10 SLVERR) matching the sealed predicate at gpgpu_subsystem_wrapper.sv:230. NOT an RTL defect.",
+      "route": "verification tb-author: sample bresp in the same posedge region where b_valid_csr is observed high, or use NBA/monitor-region sampling"
+    },
+    {
+      "id": "VB-12-WP-COMPUTE-SYS079-ARCH",
+      "class": "ARCHITECTURE_INPUT_NEEDED",
+      "dimension": "dynamic_quality",
+      "owner": "architecture",
+      "detail": "SYS-079 wg_id preservation through the host_rsp path needs architecture clarification on the M08→stub host_req_valid contract. The VB-01 fix itself (BB_CHECK aggregation + --coverage) is proven by a negative-test that forces a failing BB_CHECK and correctly yields suite verdict FAIL with zero SVA fires.",
+      "route": "arch-needs-fix: pin the M08 host_req_valid/host_rsp timing contract"
+    },
+    {
+      "id": "VB-13-COVERAGE-BASELINE-NOT-REGEN",
+      "class": "COVERAGE_BASELINE_NOT_REGENERATED",
+      "dimension": "coverage_quality",
+      "owner": "verification",
+      "detail": "Fresh TIER_P coverage ledger not regenerated this round — coverage worker not dispatched in bounded scope. Per-WP coverage measured: WP-COMPUTE line ~? / WP-DRAM line 68.5 branch 69.4 toggle 51.7 / WP-CLK line 79.5 branch 78.5 toggle 19.4. Targets 90/80/70 preserved (no exclusions, no waivers).",
+      "route": "verification coverage: regenerate clean TIER_P ledger from repaired WPs; report raw/TIER_P/eligible line/branch/toggle numerators AND denominators"
+    },
+    {
+      "id": "VB-14-REQUIREMENT-CLOSURE-NOT-RECOMPUTED",
+      "class": "REQUIREMENT_CLOSURE_NOT_RECOMPUTED",
+      "dimension": "requirement_closure",
+      "owner": "verification",
+      "detail": "SYS-001..081 statuses not recomputed this round (coverage worker not dispatched). Carry-forward from run-1784833792: 0 closed, 14 executed_passed_or_proven, 9 executed_not_passed, 58 mapped_not_executed.",
+      "route": "verification coverage: recompute 81 requirements with conservation + evidence links after the coverage ledger is regenerated"
+    }
+  ],
+  "vb_resolution_summary": {
+    "VB-01": "RESOLVED — BB_CHECK aggregation into suite verdict + --coverage enabled; negative test (forced BB_CHECK FAIL with all SVAs passing) correctly yields suite FAIL. Half-blocked on SYS-079 arch clarif (VB-12).",
+    "VB-02": "RESOLVED — per-test $finish removed; 7 (now 8) WP-DRAM tests execute sequentially with single suite terminator.",
+    "VB-03": "PARTIALLY RESOLVED — boot/progress markers + bounded reset-state witnesses added. Compile timeout (VB-10) prevented sim observation; cold-boot hang classification deferred.",
+    "VB-04": "RESOLVED — full launch predicate launch_gate && !gpu_busy_sync[1] && !db_req_vld used; M10 ID-reuse scenario isolated. WP-CLK TB-bresp-sampler residual (VB-11); WPLINK-M10 79fs root-caused (TB driver race) and fixed.",
+    "VB-05": "ADJUDICATED, NOT RE-AUTHORIZED — M13 P1 CEX is cross-domain sampling artifact (P_gate PROVEN is the load-bearing proof; WITHDRAW prior M13-defect claim). G_BIND/P_ALLOC/P_SCHED ghost property corrections authored but not executed.",
+    "VB-06": "PARTIALLY ADDRESSED — 4 never-run canonical partitions scaffolded; not executed in bounded scope (VB-09). WCMR1 watchdog wrapping authored; not executed.",
+    "VB-07": "NOT YET ADDRESSABLE — coverage ledger not regenerated (VB-13); targets 90/80/70 preserved.",
+    "VB-08": "RESOLVED — parse_verilator.py BB_TEST_END verdict regexes now re.IGNORECASE; 15/15 tests pass including mutation test (M1: removing re.IGNORECASE regresses N2_uppercase/N3_mixedcase to not_run). Crash-precedence preserved."
+  },
+  "rtl_defect_confirmed": false,
+  "rtl_bytes_unchanged": true,
+  "ready_for_synth": false,
+  "ready_for_synth_refused_reason": "release_decision=blocked; promotion refused NOT_ACCEPTED (formal 0/13 + dynamic partial + coverage not regen + requirements not recomputed)",
+  "handoff_not_created": ["ready-for-synth", "rtl-needs-fix"],
+  "handoff_not_created_reason": "BLOCKED release (no confirmed RTL defect; all blockers route to verification-owned TB/harness/formal/coverage + escalate-user for SYS-079 arch clarif and WP-SYS wall-budget). No ready-for-synth (not accepted). No rtl-needs-fix (no RTL byte delta this round; M13 defect claim WITHDRAWN; M08/M10/M14/M15/M17 RTL all confirmed correct).",
+  "lessons_captured": [
+    "wiki/lessons/verification/parse-verilator-bb-test-end-verdict-regex-is-case-sensitive-tbs.md (prior, referenced)",
+    "wiki/lessons/verification/bb-test-end-that-unconditionally-finishes-on-pass-silently-termi.md (prior, referenced)",
+    "wiki/lessons/verification/a-deeper-fpv-cex-depth-4099-on-a-previously-authorized-typed-for.md (prior, referenced)",
+    "wiki/lessons/verification/cross-domain-until-rsp-received-hipi-yields-spurious-persistent-cex.md (carry-forward M13 P1 lesson)",
+    "wiki/lessons/verification/s2-bid-rid-oracle-must-track-queue-not-live-signal.md (NEW — VB-03 oracle correction)"
+  ]
+}

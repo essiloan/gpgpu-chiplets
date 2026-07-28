@@ -1,0 +1,49 @@
+{
+  "document_type": "rtlc0023_m01_fixup_summary",
+  "worker_id": "bba-rtl-integrator-rtlc0023-fixup",
+  "flow_id": "rtl-c0023",
+  "candidate": "RTL-C-0023",
+  "top_module": "gpgpu_chiplet_top",
+  "target_file": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+  "authorized_scope": ["designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv"],
+  "errors_found": 18,
+  "errors_fixed": 18,
+  "errors_remaining": 0,
+  "fixes": [
+    {
+      "category": "missing_declaration",
+      "root_cause": "Under `default_nettype none`, 7 per-leg ff ack wires were assigned in the Step-4 arbiter block (lines ~1210+) but consumed earlier in Step-2 per-leg sub-aggregators (lines 892-1068). Slang reports both 'undeclared identifier' (first pass) and 'used before declaration' (after first fix attempt that placed declarations at the assign site).",
+      "fix": "Added 7 forward wire declarations (ff_sec_ack, ff_mem_ack, ff_gpgpu_ack, ff_hipi_ack, ff_ctrl_ack, ff_clk_ack, ff_dft_ack) immediately BEFORE the first consumer (Step 2 / LEG_SEC block, before original line 892). The assigns in Step 4 remain unchanged.",
+      "wire_count": 7,
+      "edit_type": "declaration_only"
+    },
+    {
+      "category": "missing_signal_and_synchronizer",
+      "root_cause": "Original line 1269 referenced `m08_ff_valid_sys` (the RTL-C-0022 clk_gpgpu->clk_sys 2FF-synced first-fault valid). The RTL-C-0023 integrator's M01 inline block declared only the raw `m08_ff_valid` (clk_gpgpu domain) and dropped the `_sys` variant, but left the `gpgpu_fault = m08_ff_valid_sys` assign pointing at the removed wire.",
+      "fix": "Added a proper 2FF synchronizer (m08_ff_valid_sync0_q, m08_ff_valid_sync1_q) clocked by clk_sys with async-low rst_sys_n reset, plus the `wire m08_ff_valid_sys` declaration and `assign m08_ff_valid_sys = m08_ff_valid_sync1_q`. Synchronizer inserted in the M03 supplementary-input block immediately before the consumer assign. This matches the Leg-2 CDC contract documented in the m01_first_fault_aggregator comment block ('M08 (m08_ff_valid_sys, clk_gpgpu->clk_sys 2FF)').",
+      "wire_count": 1,
+      "reg_count": 2,
+      "edit_type": "declaration_plus_2ff_synchronizer"
+    }
+  ],
+  "no_op_changes": [],
+  "producer_files_touched": [],
+  "frozen_trees_touched": false,
+  "integration_logic_restructured": false,
+  "final_slang_rc": 0,
+  "final_slang_stderr_bytes": 0,
+  "final_slang_log": "designs/gpgpu_chiplets/rtl/static/rtlc0023_integ/slang_fixup/job_logs/slang-rtlc0023-fixup.stderr.log",
+  "final_verilator_rc": 0,
+  "final_verilator_stderr_bytes": 0,
+  "final_verilator_log": "designs/gpgpu_chiplets/rtl/static/rtlc0023_integ/verilator_fixup/job_logs/verilator-rtlc0023-integ.stderr.log",
+  "m01_line_count_before": 2261,
+  "m01_line_count_after": 2286,
+  "sha256_after": "92995f57d3d281c495bd5668e8f61f5f0e08390674dc13bad9ec81e9b867be53",
+  "status": "pass",
+  "notes": [
+    "Only gpgpu_chiplet_top.sv was edited. No producer file, frozen core, M15, or RTL-C-0022 candidate dir was touched.",
+    "No integration logic was restructured; fixes are (a) forward declarations and (b) one new 2FF synchronizer that the file's own comments already specified as required.",
+    "Candidate NOT sealed by this worker -- parent coordinator will seal after lint passes.",
+    "This document is a sub-task fixup summary, NOT a sealed rtl_integration_report; filename intentionally avoids the *rtl_*_report*.json stage-schema pattern."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_capability_manifest.schema.json",
+  "title": "RTL Capability Manifest (cadence_harness)",
+  "description": "Frozen-once-per-flow probe of RTL-relevant tools (slang/JasperGold/xrun/iverilog/verilator) + Claude Code capability. Written by rtl_preflight.py and consumed by profile/engine resolution. Skills never silently fallback after seeing this manifest — a requested-but-unavailable superlint engine must drop the evidence_grade ceiling, not fabricate a formal pass. Each tool records executable_realpath (defeats basename spoofing) plus typed license/headless probes and a status. Mirrors synthesis_capability_manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["probe_id", "probed_at", "claude_code", "eda", "pdk", "flow_mode"],
+  "properties": {
+    "probe_id": {"type": "string", "description": "cap-<sha16> over the eda+pdk body."},
+    "probed_at": {"type": "string", "description": "ISO-8601 UTC."},
+    "claude_code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "nested_agents", "agent_spawn_matcher_verified"],
+      "properties": {
+        "version": {"type": ["string", "null"]},
+        "nested_agents": {"type": "integer", "minimum": 0, "description": "Number of nested subagents this server supports/uses (>=2.1.172 supports nesting)."},
+        "agent_spawn_matcher_verified": {"type": "boolean", "description": "Whether the spawn-policy hook matcher was verified against this server version (guards the known over-block bug)."}
+      }
+    },
+    "eda": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-tool probe. Each value carries realpath/version/signature + typed license/headless probes and a status.",
+      "properties": {
+        "jaspergold": {"$ref": "#/definitions/tool_probe"},
+        "xrun": {"$ref": "#/definitions/tool_probe"},
+        "slang": {"$ref": "#/definitions/tool_probe"},
+        "iverilog": {"$ref": "#/definitions/tool_probe"},
+        "verilator": {"$ref": "#/definitions/tool_probe"}
+      }
+    },
+    "pdk": {"type": "object", "description": "PDK facts relevant to RTL elaboration (macro/blackbox libs, cell-lib presence for elaboration sanity)."},
+    "flow_mode": {"type": "string", "enum": ["legacy", "hardened-monolith", "split"], "description": "legacy = old monolithic bba-guru-rtl; hardened-monolith = single-agent hardened; split = the 1+N multi-worker refactor."}
+  },
+  "definitions": {
+    "tool_probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executable_realpath", "version_raw", "version_normalized", "status"],
+      "properties": {
+        "executable_realpath": {"type": ["string", "null"], "description": "Resolved realpath (defeats basename spoofing / vendor-signature collisions)."},
+        "version_raw": {"type": ["string", "null"]},
+        "version_normalized": {"type": ["string", "null"]},
+        "command_signature": {"type": ["string", "null"], "description": "Signature line the version probe returned (used to detect wrapper/vendor mismatch)."},
+        "app_probe": {"type": ["string", "null"], "description": "Result of an application-level smoke (e.g. slang --version / lint on a trivial file)."},
+        "license_probe": {"type": "string", "enum": ["pass", "fail", "unknown"]},
+        "headless_probe": {"type": "string", "enum": ["pass", "fail"]},
+        "probe_time": {"type": ["string", "null"]},
+        "probe_log_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "status": {"type": "string", "enum": ["pass", "fail", "partial", "unknown"]}
+      }
+    }
+  }
+}

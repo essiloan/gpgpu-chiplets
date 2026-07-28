@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-LINK",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "test_id": "WP-LINK-T002-M11-LIFECYCLE",
+  "smoke_test": {
+    "build_job_id": "wp-link-smoke-build",
+    "build_rc": 0,
+    "build_duration_s": 6.095,
+    "build_tool": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "build_tool_version": "5.050",
+    "build_flags": ["--binary", "--sv", "--timing", "-CFLAGS", "-fcoroutines", "--assert"],
+    "run_job_id": "wp-link-smoke-run",
+    "run_rc": 0,
+    "run_duration_s": 0.002,
+    "timed_out": false,
+    "markers_observed": [
+      "BB_TEST_BEGIN test_id=WP-LINK-T002-M11-LIFECYCLE seed=0 candidate=VER-C-7B25057F1306",
+      "BB_CHECK name=post_reset_SIDEBAND_ALIVE status=pass count=1",
+      "BB_CHECK name=fail_closed_flag status=pass count=1",
+      "BB_CHECK name=status_partial_bit status=pass count=1",
+      "BB_CHECK name=paif_tx_blocked status=pass count=1",
+      "BB_CHECK name=fail_closed_never_ready status=pass count=500",
+      "BB_CHECK name=no_axi_tx status=pass count=500",
+      "BB_CHECK name=no_paif_tx status=pass count=500",
+      "BB_CHECK name=axi_stubs_zero status=pass count=3",
+      "BB_CHECK name=m11_lifecycle_all status=pass count=1",
+      "BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=1010000"
+    ],
+    "verdict": "pass",
+    "errors": 0,
+    "sim_time_fs": 1010000,
+    "fail_closed_test_fired": true,
+    "frozen_rtl_edit": false,
+    "compiler_env": "GCC 13.2.1 via /opt/rh/gcc-toolset-13/enable"
+  },
+  "status": "pass"
+}

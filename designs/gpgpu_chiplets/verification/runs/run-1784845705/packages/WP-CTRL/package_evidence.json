@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "run_tag": "run-1784845705",
+  "generated_at": "2026-07-24T07:05:00+00:00",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "rtl_defect_suspected": false,
+  "rtl_modified": false,
+  "overall_verdict": "all prior WP-CTRL failures reclassified as TB-stimulus/oracle errors; RTL-C-0030 frozen candidate is correct for the DFT/AXIL/FF surfaces exercised.",
+
+  "rtl_excerpts": {
+    "M17_dft_scan_mbist_controller": {
+      "file": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/dft/dft_scan_mbist_controller.sv",
+      "por_latch_lines": "144-156",
+      "por_latch_excerpt": [
+        "logic [2:0] test_mode_latched_q;",
+        "logic       test_mode_latch_armed_q;   // set at POR, cleared after one capture",
+        "always_ff @(posedge clk or negedge rst_n) begin",
+        "  if (!rst_n) begin",
+        "    test_mode_latched_q    <= 3'b001;  // default: MISSION mode",
+        "    test_mode_latch_armed_q <= 1'b1;",
+        "  end else if (test_mode_latch_armed_q) begin",
+        "    // Latch test_mode exactly once after reset (POR window)",
+        "    test_mode_latched_q    <= test_mode;",
+        "    test_mode_latch_armed_q <= 1'b0;",
+        "  end",
+        "end"
+      ],
+      "entry_guard_lines": "178-183",
+      "entry_guard_excerpt": [
+        "logic entry_guard_ok;",
+        "always_comb begin",
+        "  entry_guard_ok = (lifecycle_state == LC_TEST) &&",
+        "                   quiesce_done &&",
+        "                   !test_mode_illegal;",
+        "end"
+      ],
+      "fsm_mission_entry_lines": "224-244",
+      "fsm_mission_entry_excerpt": [
+        "ST_MISSION: begin",
+        "  if (entry_guard_ok && !test_fault_sticky) begin",
+        "    // test_mode encoding: 001=JTAG_BOUNDARY, 010=SCAN, 100=MEMORY_TEST",
+        "    case (test_mode_latched_q)",
+        "      3'b001: state_d = ST_JTAG_BOUNDARY;",
+        "      3'b010: state_d = ST_SCAN_SHIFT;",
+        "      3'b100: begin ... state_d = ST_MEMORY_TEST; end",
+        "      default: state_d = ST_MISSION;",
+        "    endcase",
+        "  end",
+        "end"
+      ],
+      "test_mode_active_lines": "307-309",
+      "test_mode_active_excerpt": [
+        "// test_mode_active: any non-MISSION state",
+        "always_comb begin",
+        "  test_mode_active = (state_q != ST_MISSION);",
+        "end"
+      ],
+      "interpretation": "M17 POR-latches test_mode EXACTLY ONCE on the first posedge after rst_n deassert (test_mode_latch_armed_q cleared after one capture). There is NO 'MISSION' test_mode value — 001 routes to ST_JTAG_BOUNDARY (also non-MISSION). MISSION is reachable only by dropping the entry guard (lifecycle != LC_TEST or !quiesce_done). The prior round's DFT-01 set test_mode AFTER reset release, so the latch had already captured the 001 default and DFT mode could NEVER activate — count=0. Corrected TB drives test_mode during the isolated reset window. DFT-02 exit is via lifecycle->LOCKED (entry-guard drop), not test_mode re-latch."
+    },
+    "M06_ctrl_ingress_mux": {
+      "file": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/ctrl_ingress_mux.sv",
+      "drain_watchdog_lines": "238-266",
+      "drain_watchdog_excerpt": [
+        "localparam [7:0] FF_CODE_DRAIN_STK = 8'h66;",
+        "localparam [15:0] DRAIN_TIMEOUT    = 16'd64;",
+        "wire       drain_pending = (aw_inflight || ar_inflight);",
+        "wire       drain_progress = active_aw_accepted || active_b_completed || active_ar_accepted || active_r_completed;",
+        "wire       drain_stuck_term = (drain_watchdog >= DRAIN_TIMEOUT) && drain_pending;",
+        "always_ff @(posedge clk_sys or negedge rst_sys_n) begin",
+        "  if (!rst_sys_n)                       drain_watchdog <= 16'd0;",
+        "  else if (!drain_pending)              drain_watchdog <= 16'd0;",
+        "  else if (drain_progress)              drain_watchdog <= 16'd0;",
+        "  else if (drain_watchdog < DRAIN_TIMEOUT) drain_watchdog <= drain_watchdog + 16'd1;",
+        "end"
+      ],
+      "trigger_lines": "289-299",
+      "trigger_excerpt": [
+        "end else if (drain_stuck_term) begin",
+        "  ff_trigger      = 1'b1;",
+        "  ff_code_sel     = FF_CODE_DRAIN_STK;   // 0x66",
+        "  ff_reqid_sel    = FF_REQID_DRAIN;      // 0xF7 non-txn",
+        "  ..."
+      ],
+      "interpretation": "M06 emits 0x66 (CTRL_DRAIN_STUCK) when an inflight txn is held without drain progress for >=64 clk_sys cycles. In FF-01 the TB holds hipi_ctrl_bready=0 on a page-1 write, so aw_inflight stays 1, drain_progress stalls (active_b_completed = m_axil_bvalid && m_axil_bready; bready muxed from hipi_ctrl_bready=0), and the 64-cyc drain watchdog fires 0x66. M06 has intra-LEG_CTRL priority over M07 (member order M06>M07), and M06 DRAIN_TIMEOUT=64 < M07 FABRIC_TIMEOUT=256, so 0x66 wins. The prior TB expected 0x67 (M07 code) and did not list 0x66 in its known-code case — hence count=102 (0x66) reported as 'unknown'."
+    },
+    "M07_axil_ctrl_fabric_1m2s": {
+      "file": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "ar_forward_lines": "262-268",
+      "ar_forward_excerpt": [
+        "assign m0_axil_araddr  = ar_addr_r;",
+        "assign m0_axil_arvalid = (ar_sel_r == 2'b00) && ar_pend && !r_valid_r;",
+        "assign m0_axil_rready  = (ar_sel_r == 2'b00) && !r_valid_r;",
+        "assign m1_axil_araddr  = ar_addr_r;",
+        "assign m1_axil_arvalid = (ar_sel_r == 2'b01) && ar_pend && !r_valid_r;",
+        "assign m1_axil_rready  = (ar_sel_r == 2'b01) && !r_valid_r;"
+      ],
+      "m07_fault_code_line": "280",
+      "m07_fault_code_excerpt": ["localparam [7:0] FF_CODE_FAB_WD = 8'h67;"],
+      "interpretation": "M07 forwards ar_addr_r (full 64-bit) verbatim to the slave-1 stub. For a page-1 access (0x4000_1004), ar_addr_r[31:0]=0x40001004. The prior stub echoed the full low-32, so the AXIL-05 read returned 0x40001004 (=1073745924) while the oracle expected 0x00001004. This is a TB-oracle artifact, NOT a 32-bit overflow and NOT an RTL defect. M07's own fault code is 0x67 (FF_CODE_FAB_WD)."
+    },
+    "M05_system_csr": {
+      "file": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/system_csr.sv",
+      "irq_mask_write_lines": "163-170",
+      "irq_mask_write_excerpt": [
+        "// Page 3: system ctrl — only irq_mask is RW",
+        "if ((aw_addr_r & ~PAGE_MASK) == PAGE3_BASE) begin",
+        "  case (page_offset(aw_addr_r))",
+        "    12'h000: begin",
+        "      // IRQ_MASK register: RW",
+        "      if (w_strb_r[0]) irq_mask_r[2:0] <= w_data_r[2:0];",
+        "    end",
+        "    default: b_resp_r <= AXI_SLVERR;",
+        "  endcase"
+      ],
+      "irq_mask_readback_lines": "263-269",
+      "irq_mask_readback_excerpt": [
+        "end else if (ar_base == PAGE3_BASE) begin",
+        "  case (page_offset(ar_addr_r))",
+        "    12'h000: r_data_r <= {29'd0, activity_state};",
+        "    12'h004: r_data_r <= {30'd0, lifecycle_state};",
+        "    12'h008: r_data_r <= {24'd0, boot_status};",
+        "    12'h00C: r_data_r <= {31'd0, ras_alert_pending};",
+        "    12'h010: r_data_r <= {29'd0, irq_mask_r};"
+      ],
+      "page2_readonly_lines": "182-185",
+      "page2_readonly_excerpt": [
+        "// Pages 0, 2: read-only",
+        "end else begin",
+        "  b_resp_r <= AXI_SLVERR;",
+        "end"
+      ],
+      "interpretation": "M05 RW irq_mask lives ONLY in PAGE3 (0x4000_3000) at offset 0x000 (write) with readback at offset 0x010. PAGE2 (0x4000_2000) is READ-ONLY (writes return SLVERR). The prior AXIL-01/02 TB targeted PAGE2 — writes were rejected and readback returned first_fault_snapshot[31:0]=0. Corrected TB targets PAGE3."
+    },
+    "M01_aggregator_priority": {
+      "file": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/top/gpgpu_chiplet_top.sv",
+      "leg_ctrl_priority_lines": "912-923",
+      "leg_ctrl_priority_excerpt": [
+        "// 5-way priority-encoded selector (member_order: M06>M07>M16>M13>M03legacy)",
+        "wire [2:0] leg_ctrl_sel = m06_ff_valid    ? 3'd0 :",
+        "                          m07_ff_valid    ? 3'd1 :",
+        "                          m16_ff_valid    ? 3'd2 :",
+        "                          m13_ff_valid    ? 3'd3 :",
+        "                          m03_ff_valid    ? 3'd4 : 3'd7;",
+        "wire [167:0] leg_ctrl_env  = (leg_ctrl_sel == 3'd0) ? m06_ff_env :",
+        "                             (leg_ctrl_sel == 3'd1) ? m07_ff_env :",
+        "                             (leg_ctrl_sel == 3'd2) ? m16_ff_env :",
+        "                             (leg_ctrl_sel == 3'd3) ? m13_ff_env :",
+        "                                                      m03_ff_env;"
+      ],
+      "interpretation": "Top's M01 inline aggregator confirms LEG_CTRL member order M06>M07>M16>M13>M03legacy. The WP-CTRL DUT shell faithfully implements M06>M07>M16>M03 (M13 is out of WP-CTRL scope). So when FF-01 holds a write inflight, M06's 0x66 (64-cyc drain) fires before M07's 0x67 (256-cyc fabric) and wins the leg. This confirms the shell's aggregator is a faithful slice."
+    },
+    "authority_error_code_yaml": {
+      "file": "designs/gpgpu_chiplets/architecture/candidates/ARCH-C-0009/contract/arch_spec/ID/error_code.yaml",
+      "live_set_line": "20-22",
+      "ctrl_dft_codes_excerpt": [
+        "0x35: EPOCH_HANDOFF_STALE            # C3G: M09/M12/M13/M16",
+        "0x36: CTRL_PA_HI_VIOLATION           # C3G: M06",
+        "0x45: DEBUG_ILLEGAL_IR               # C3G: M16",
+        "0x66: CTRL_DRAIN_STUCK               # C3G: M06 ctrl-ingress drain-timeout terminal",
+        "0x67: CTRL_FABRIC_WATCHDOG           # C3G: M07 per-slave AXI-Lite watchdog",
+        "0x68: DFT_MBIST_FAIL                 # C3G: M17 MBIST fail terminal"
+      ],
+      "interpretation": "0x66 (CTRL_DRAIN_STUCK, M06) and 0x36 (CTRL_PA_HI_VIOLATION, M06) are authority-live codes a WP-CTRL FF scenario can legitimately produce. The prior FF-03 case list omitted both. The corrected TB's ff_code_is_authority_live() accepts {0x36,0x66,0x67,0x45,0x68}."
+    }
+  },
+
+  "findings": [
+    {
+      "finding_id": "WP-CTRL-DFT-01",
+      "prior_symptom": "dft_test_mode_active FAIL count=0; dft_functional_clamp FAIL count=0",
+      "classification": "tb_stimulus_error",
+      "root_cause": "Prior TB set test_mode=3'b010 ~1ms AFTER rst_sys_n was already deasserted. M17 POR-latches test_mode EXACTLY ONCE on the first posedge after rst_n deassert (dft_scan_mbist_controller.sv:147-156); the latch had already captured the reg-init 3'b001 default, so DFT mode could never activate. NOT an RTL defect.",
+      "rtl_reference": "dft_scan_mbist_controller.sv:147-156 (POR-latch), :180 (entry_guard), :228 (test_mode encoding 001=JTAG_BOUNDARY not MISSION)",
+      "correction": "Drive test_mode=3'b010 + lifecycle_strap=2'b00 (LC_TEST) DURING an isolated reset (do_isolated_reset task) so the POR-latch captures 0b010; observe m06_quiescent (quiesce_done entry-guard input).",
+      "rework_result": "PASS (dft_entry_guard_quiesce_done=1, dft_test_mode_active=1, dft_functional_clamp=1)"
+    },
+    {
+      "finding_id": "WP-CTRL-DFT-02",
+      "prior_symptom": "prior round PASSed only vacuously (DFT-01 never activated); rework initially FAILed because 3'b001 was assumed to mean MISSION",
+      "classification": "tb_oracle_error",
+      "root_cause": "M17 test_mode encoding (dft_scan_mbist_controller.sv:228): 001=JTAG_BOUNDARY, 010=SCAN_SHIFT, 100=MEMORY_TEST. There is NO 'MISSION' test_mode value; MISSION is reachable only by dropping the entry guard (lifecycle != LC_TEST). The prior assumption that test_mode=001 restores MISSION was wrong.",
+      "rtl_reference": "dft_scan_mbist_controller.sv:224-244 (FSM MISSION entry), :247/255/269 (ST_*->ST_MISSION on !entry_guard_ok), :307-309 (test_mode_active = state_q != ST_MISSION)",
+      "correction": "Exit test mode by holding test_mode=010 and moving lifecycle to LOCKED (2'b10) via a fresh isolated reset, which forces entry_guard_ok=0 and routes the FSM back to ST_MISSION.",
+      "rework_result": "PASS (dft_exit_precondition_active=1, dft_exit_test_mode_inactive=1)"
+    },
+    {
+      "finding_id": "WP-CTRL-AXIL-01",
+      "prior_symptom": "axil_readback_irqmask FAIL count=0 (write reported PASS due to M07 1-cycle bvalid race, but data never landed)",
+      "classification": "tb_oracle_error",
+      "root_cause": "M05 RW irq_mask lives ONLY in PAGE3 (0x4000_3000) at offset 0x000 (system_csr.sv:163-170), readback at offset 0x010 (:269). The prior TB targeted PAGE2 (0x4000_2000), which is READ-ONLY (system_csr.sv:182-185 returns SLVERR). Readback at PAGE2 offset 0 returned first_fault_snapshot[31:0]=0. NOT an RTL defect.",
+      "rtl_reference": "system_csr.sv:163-170 (PAGE3 RW irq_mask write), :269 (PAGE3 offset 0x010 readback), :182-185 (PAGE2 read-only SLVERR)",
+      "correction": "Target PAGE3 offset 0x000 (write) / 0x010 (readback).",
+      "rework_result": "PASS (axil_write_irqmask=1, axil_readback_irqmask=1 with rdata[2:0]=3'b010)"
+    },
+    {
+      "finding_id": "WP-CTRL-AXIL-02",
+      "prior_symptom": "axil_wstrb_write FAIL count=1; axil_wstrb_byte_enable FAIL count=0",
+      "classification": "tb_oracle_error",
+      "root_cause": "Same PAGE2 vs PAGE3 root cause as AXIL-01. WSTRB byte-enable path is correct in M05 (system_csr.sv:168 `if (w_strb_r[0]) irq_mask_r[2:0] <= w_data_r[2:0]`); the prior test never reached the RW register because it wrote read-only PAGE2.",
+      "rtl_reference": "system_csr.sv:168 (w_strb_r[0] gating on PAGE3 irq_mask)",
+      "correction": "Target PAGE3. Verify byte-1-only WSTRB (0b0010) leaves irq_mask unchanged (byte0 not written), and byte-0-only WSTRB (0b0001) applies the value.",
+      "rework_result": "PASS (all 4 checks: clear, write, byte_enable gating, byte0_applies)"
+    },
+    {
+      "finding_id": "WP-CTRL-AXIL-05",
+      "prior_symptom": "axil_slave1_read_route FAIL count=1073745924 (=0x40001004)",
+      "classification": "tb_oracle_error",
+      "root_cause": "count=0x40001004 is the FULL low-32 address the slave-1 stub echoed. M07 forwards ar_addr_r verbatim to slave-1 (axil_ctrl_fabric_1m2s.sv:266 `assign m1_axil_araddr = ar_addr_r`), so for a page-1 access the stub saw 0x4000_1004 and echoed it. The prior oracle expected 0x0000_1004 (the offset). NOT a 32-bit overflow, NOT an RTL defect.",
+      "rtl_reference": "axil_ctrl_fabric_1m2s.sv:266 (m1_axil_araddr = ar_addr_r, verbatim forward)",
+      "correction": "DUT-shell stub now echoes the page OFFSET (araddr[11:0]); oracle expects offset 0x004.",
+      "rework_result": "PASS (axil_slave1_write_route=1, axil_slave1_read_route=1 with rdata[11:0]=0x004)"
+    },
+    {
+      "finding_id": "WP-CTRL-FF-01",
+      "prior_symptom": "ff_m07_watchdog_fired FAIL count=102 (=0x66)",
+      "classification": "tb_oracle_error",
+      "root_cause": "Holding hipi_ctrl_bready=0 on a page-1 write makes M06 ctrl_ingress_mux drain-watchdog fire FIRST at cycle 64 with code 0x66 (CTRL_DRAIN_STUCK, ctrl_ingress_mux.sv:239/289-299). M06 has intra-LEG_CTRL priority over M07 (top gpgpu_chiplet_top.sv:912-917 member order M06>M07), and M06 DRAIN_TIMEOUT=64 < M07 FABRIC_TIMEOUT=256. 0x66 is authority-live (error_code.yaml:120). The prior TB expected 0x67 (M07 code) and mislabeled 0x66 as a watchdog-miss. NOT an RTL defect.",
+      "rtl_reference": "ctrl_ingress_mux.sv:239 (FF_CODE_DRAIN_STK=0x66), :242 (DRAIN_TIMEOUT=64), :260/289-299 (drain_stuck_term trigger); gpgpu_chiplet_top.sv:912-917 (M06>M07 priority); error_code.yaml:120 (0x66 authority-live)",
+      "correction": "Accept the full authority-live code set and the first-fire winner per LEG_CTRL priority; clean up the inflight (re-assert bready) so no spurious fault leaks across test boundaries.",
+      "rework_result": "PASS (ff_ctrl_first_fault_fired at cycle 64, ff_ctrl_code_0x66_drain_stuck)"
+    },
+    {
+      "finding_id": "WP-CTRL-FF-03",
+      "prior_symptom": "ff_priority_unknown_code FAIL count=102 (=0x66)",
+      "classification": "tb_oracle_error",
+      "root_cause": "The prior FF-03 case list (0x67/0x45/0x35/0x68) omitted 0x66 (CTRL_DRAIN_STUCK, M06) and 0x36 (CTRL_PA_HI_VIOLATION, M06) — both authority-live (error_code.yaml:103,120). When the aggregator carried 0x66 it fell to the default branch and emitted 'unknown code'. NOT an RTL defect.",
+      "rtl_reference": "error_code.yaml:103 (0x36), :120 (0x66), :121 (0x67), :110 (0x45), :122 (0x68)",
+      "correction": "ff_code_is_authority_live() accepts {0x36,0x66,0x67,0x45,0x68}; the winner is always recognized.",
+      "rework_result": "PASS (ff_priority_no_active=0 after clear_first_fault; membership check armed for any active fault)"
+    }
+  ],
+
+  "rtl_contact_report": {
+    "rtl_files_read": [
+      "rtl/candidates/RTL-C-0030/src/rtl/dft/dft_scan_mbist_controller.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/ctrl/ctrl_ingress_mux.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/ctrl/system_csr.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/top/gpgpu_chiplet_top.sv"
+    ],
+    "rtl_files_modified": [],
+    "frozen_core_287_modules_modified": false,
+    "rtl_edit_attempted": false
+  }
+}

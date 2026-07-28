@@ -1,0 +1,13 @@
+{
+  "job_id": "verilator_m13_preseal_rerun",
+  "command": ["/home/s8/.local/bin/verilator", "--lint-only", "-Wno-fatal",
+              "--top-module", "hipi_ctrl_cdc_bridge",
+              "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv"],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 300,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/logs",
+  "expect_rc": 0
+}

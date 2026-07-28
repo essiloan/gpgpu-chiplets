@@ -1,0 +1,15 @@
+{
+  "job_id": "covagg_tb_hipi_ctrl_cdc_bridge",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable 2>/dev/null; exec /home/s8/.local/bin/verilator_coverage --json --write-info /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/results/tb_hipi_ctrl_cdc_bridge_cov.info /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/sim_work/tb_hipi_ctrl_cdc_bridge/coverage.dat"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/sim_work/tb_hipi_ctrl_cdc_bridge",
+  "timeout_s": 120,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/logs",
+  "expect_rc": 0
+}

@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784175968",
+  "run_tag": "run-1784175968",
+  "verif_iteration": 1,
+  "evidence_grade": "coverage-closed",
+  "candidate": {
+    "verif_candidate_id": "VER-C-7B25057F1306",
+    "rtl_candidate_id": "RTL-C-0008"
+  },
+  "profile": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "formal_required": true,
+    "requires_tests": true,
+    "primary_dynamic_backend": "verilator",
+    "coverage_targets": {
+      "line": 90,
+      "branch": 80,
+      "toggle": 70
+    },
+    "formal_policy": {
+      "required": true,
+      "must_prove_property_sets": [
+        "R-AXI-CHANNEL",
+        "R-CTRL-INGRESS",
+        "R-CMD-ATOMIC",
+        "R-HIPI-REPLAY",
+        "R-SRC-ID-REMAP",
+        "R-EXACTLY-ONCE"
+      ]
+    }
+  },
+  "plan": {
+    "plan_id": "53a57dfb7d3bfb1fac58516a37ce2dcd3011970405761a423a5a6a11d888df14",
+    "expected_job_ids": [
+      "job-clk-T_RST_SEQ_NORMAL",
+      "job-ctrl-sec-sim",
+      "job-ctrl-dft-sim",
+      "job-ctrl-csr-build",
+      "job-ctrl-tap-build",
+      "job-compute-sim",
+      "job-dram-sim",
+      "job-link-sim",
+      "job-sys-build",
+      "job-sys-sim"
+    ],
+    "expected_partitions": [
+      "P-COMPUTE",
+      "P-CTRL",
+      "P-LINK"
+    ],
+    "must_prove_ids": [
+      "P_FIRE_RESP_OKAY",
+      "P_BID_MATCHES_AWID",
+      "P_RID_MATCHES_ARID",
+      "P_BUSY_BOUNDED"
+    ],
+    "property_set_id": null
+  },
+  "stages": {
+    "contract": {
+      "status": "passed",
+      "candidate": {
+        "verif_candidate_id": "VER-C-7B25057F1306",
+        "rtl_candidate_id": "RTL-C-0008"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "53a57dfb7d3bfb1fac58516a37ce2dcd3011970405761a423a5a6a11d888df14"
+      }
+    },
+    "env": {
+      "status": "passed",
+      "candidate": {
+        "verif_candidate_id": "VER-C-7B25057F1306",
+        "rtl_candidate_id": "RTL-C-0008"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "53a57dfb7d3bfb1fac58516a37ce2dcd3011970405761a423a5a6a11d888df14"
+      }
+    },
+    "test_package": {
+      "status": "partial",
+      "candidate": {
+        "verif_candidate_id": "VER-C-7B25057F1306",
+        "rtl_candidate_id": "RTL-C-0008"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "53a57dfb7d3bfb1fac58516a37ce2dcd3011970405761a423a5a6a11d888df14"
+      }
+    },
+    "dynamic": {
+      "status": "failed",
+      "candidate": {
+        "verif_candidate_id": "VER-C-7B25057F1306",
+        "rtl_candidate_id": "RTL-C-0008"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "53a57dfb7d3bfb1fac58516a37ce2dcd3011970405761a423a5a6a11d888df14"
+      }
+    },
+    "formal": {
+      "status": "failed",
+      "candidate": {
+        "verif_candidate_id": "VER-C-7B25057F1306",
+        "rtl_candidate_id": "RTL-C-0008"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "53a57dfb7d3bfb1fac58516a37ce2dcd3011970405761a423a5a6a11d888df14"
+      }
+    },
+    "coverage": {
+      "status": "failed",
+      "candidate": {
+        "verif_candidate_id": "VER-C-7B25057F1306",
+        "rtl_candidate_id": "RTL-C-0008"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "53a57dfb7d3bfb1fac58516a37ce2dcd3011970405761a423a5a6a11d888df14"
+      }
+    },
+    "release": {
+      "status": "not_run",
+      "candidate": {},
+      "provenance": {}
+    }
+  },
+  "job_results": [
+    {
+      "job_id": "job-clk-T_RST_SEQ_NORMAL",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-CLK"
+    },
+    {
+      "job_id": "job-ctrl-sec-sim",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-CTRL"
+    },
+    {
+      "job_id": "job-ctrl-dft-sim",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-CTRL"
+    },
+    {
+      "job_id": "job-ctrl-csr-build",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-CTRL"
+    },
+    {
+      "job_id": "job-ctrl-tap-build",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-CTRL"
+    },
+    {
+      "job_id": "job-compute-sim",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-COMPUTE"
+    },
+    {
+      "job_id": "job-dram-sim",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-DRAM"
+    },
+    {
+      "job_id": "job-link-sim",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-LINK"
+    },
+    {
+      "job_id": "job-sys-build",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-SYS"
+    },
+    {
+      "job_id": "job-sys-sim",
+      "test_verdict": "not_run",
+      "candidate_id": "VER-C-7B25057F1306",
+      "verif_candidate_id": "VER-C-7B25057F1306",
+      "package": "WP-SYS"
+    }
+  ],
+  "formal_results": [
+    {
+      "schema_version": "1.0",
+      "partition_id": "P-COMPUTE",
+      "properties": [
+        {
+          "property_id": "COV_AXI4_WRITE_COMPLETED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_AXI4_WRITE_ISSUED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_BUSY_DEASSERT",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_FIRE_ACCEPTED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_STATUS_NONZERO_READ",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_STATUS_READ",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "P_AWVALID_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_BID_MATCHES_AWID",
+          "kind": "assert",
+          "must_prove": true,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_BUSY_BOUNDED",
+          "kind": "assert",
+          "must_prove": true,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_FIRE_RESP_OKAY",
+          "kind": "assert",
+          "must_prove": true,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_RID_MATCHES_ARID",
+          "kind": "assert",
+          "must_prove": true,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_RSP_NONZERO_WHEN_ACTIVE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_RVALID_DEASSERTS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_STATUS_BUSY_READS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_WVALID_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        }
+      ],
+      "candidate_id": "VER-C-7B25057F1306",
+      "property_set_id": null
+    },
+    {
+      "schema_version": "1.0",
+      "partition_id": "P-LINK",
+      "properties": [
+        {
+          "property_id": "A1_fail_closed_flag_asserted",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A2_never_ready_when_partial",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A3_paif_tx_blocked_not_ready",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A4_axi_mem_blocked",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A5_paif_tx_data_zero",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "B1_crc_count_zero_at_reset",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "C1_status_snap_partial_bit",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "D1_ff_valid_holds_until_ack",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "D2_ff_payload_stable",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        }
+      ],
+      "_tool_error": "ELABORATION_FAILURE: wp_link_sva.sv uses input logic ports under default_nettype none (VERI-1906 x14) + VERI-1243 |-> in sequence context. SVA authored for Verilator dynamic sim; requires FPV-compatible port declarations to elaborate in JasperGold.",
+      "candidate_id": "VER-C-7B25057F1306",
+      "property_set_id": null
+    },
+    {
+      "schema_version": "1.0",
+      "partition_id": "P-CTRL",
+      "properties": [
+        {
+          "property_id": "A_AW_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_W_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_AR_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_IRQ_EQUATION",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_RESET_BVALID",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_DFT_ONLY_TEST",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_JTAG_NOT_LOCKED",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_SYSDBG_NOT_LOCKED",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_FW_DENY_CONSTANT",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_LC_STICKY",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        }
+      ],
+      "_tool_error": "ELABORATION_FAILURE: wp_ctrl_sva.sv uses input logic ports under default_nettype none (VERI-1906 x20) + VERI-1137 syntax error near ')' (line 68,74) + VERI-2344 keyword disable in incorrect context (line 73). SVA authored for Verilator dynamic sim; requires FPV-compatible port declarations to elaborate in JasperGold.",
+      "candidate_id": "VER-C-7B25057F1306",
+      "property_set_id": null
+    }
+  ],
+  "coverage": {
+    "clean": false,
+    "ledger": {
+      "schema_version": "1.0",
+      "metrics": [
+        {
+          "metric_id": "WP-CLK.line",
+          "kind": "line",
+          "backend": "verilator",
+          "tool_version": "5.050",
+          "scope": "WP-CLK",
+          "covered": 88,
+          "total": 126,
+          "excluded": 0,
+          "effective_total": 126,
+          "value_pct": 69.8413,
+          "database_digest": "f4c89235cdff8765ba3964ab7c70cf00eb35c7d49a090a30bbc36f5f11361470",
+          "exclusion_ids": [
+            "EXC-FROZEN-GPGPU-CORE"
+          ],
+          "status": "below_target"
+        },
+        {
+          "metric_id": "WP-CLK.branch",
+          "kind": "branch",
+          "backend": "verilator",
+          "tool_version": "5.050",
+          "scope": "WP-CLK",
+          "covered": 79,
+          "total": 126,
+          "excluded": 0,
+          "effective_total": 126,
+          "value_pct": 62.6984,
+          "database_digest": "f4c89235cdff8765ba3964ab7c70cf00eb35c7d49a090a30bbc36f5f11361470",
+          "exclusion_ids": [
+            "EXC-FROZEN-GPGPU-CORE"
+          ],
+          "status": "below_target"
+        },
+        {
+          "metric_id": "WP-CLK.toggle",
+          "kind": "toggle",
+          "backend": "verilator",
+          "tool_version": "5.050",
+          "scope": "WP-CLK",
+          "covered": 233,
+          "total": 510,
+          "excluded": 0,
+          "effective_total": 510,
+          "value_pct": 45.6863,
+          "database_digest": "f4c89235cdff8765ba3964ab7c70cf00eb35c7d49a090a30bbc36f5f11361470",
+          "exclusion_ids": [
+            "EXC-FROZEN-GPGPU-CORE"
+          ],
+          "status": "below_target"
+        },
+        {
+          "metric_id": "WP-CLK.expr",
+          "kind": "expr",
+          "backend": "verilator",
+          "tool_version": "5.050",
+          "scope": "WP-CLK",
+          "covered": 87,
+          "total": 103,
+          "excluded": 0,
+          "effective_total": 103,
+          "value_pct": 84.466,
+          "database_digest": "f4c89235cdff8765ba3964ab7c70cf00eb35c7d49a090a30bbc36f5f11361470",
+          "exclusion_ids": [
+            "EXC-FROZEN-GPGPU-CORE"
+          ],
+          "status": "met"
+        },
+        {
+          "metric_id": "WP-CLK.covergroup",
+          "kind": "functional",
+          "backend": "verilator",
+          "tool_version": "5.050",
+          "scope": "WP-CLK",
+          "covered": 22,
+          "total": 22,
+          "excluded": 0,
+          "effective_total": 22,
+          "value_pct": 100.0,
+          "database_digest": "f4c89235cdff8765ba3964ab7c70cf00eb35c7d49a090a30bbc36f5f11361470",
+          "exclusion_ids": [],
+          "status": "met"
+        }
+      ]
+    },
+    "critical_holes": 12,
+    "backend": "verilator"
+  },
+  "requirement_closure": {
+    "valid": false,
+    "total": 75,
+    "closed": 0,
+    "not_closed": 75
+  },
+  "waivers": {
+    "valid": true,
+    "external_only": true,
+    "authorized_count": 0
+  },
+  "test_report_inputs": [],
+  "lessons": [
+    {
+      "path": "wiki/lessons/verification/lint-clean-elaborate-clean-rtl-still-shipped-3-functional-bugs-d.md",
+      "title": "lint-clean+elaborate-clean RTL still shipped 3 functional bugs: DRAM deadlock, doorbell non-atomicity, STATUS CDC",
+      "kind": "pitfall",
+      "stage": "verification"
+    },
+    {
+      "path": "wiki/lessons/verification/verilator-timing-needs-gcc-toolset-13-cflags-fcoroutines-on-rhel.md",
+      "title": "Verilator --timing needs gcc-toolset-13 + -CFLAGS -fcoroutines on RHEL8",
+      "kind": "tool-recipe",
+      "stage": "verification"
+    },
+    {
+      "path": "wiki/lessons/verification/threshold-vs-reachability-counter-bug-class-deadline-param-must.md",
+      "title": "threshold-vs-reachability counter-bug class: deadline param must exceed bring-up latency",
+      "kind": "pattern",
+      "stage": "verification"
+    },
+    {
+      "path": "wiki/lessons/verification/sva-authored-for-verilator-assert-is-not-fpv-compatible-input-lo.md",
+      "title": "SVA authored for Verilator --assert is not FPV-compatible: input logic under default_nettype none breaks JasperGold analyze",
+      "kind": "pitfall",
+      "stage": "verification"
+    }
+  ],
+  "lessons_declined": null
+}

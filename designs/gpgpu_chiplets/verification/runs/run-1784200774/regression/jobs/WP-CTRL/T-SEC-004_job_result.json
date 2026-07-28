@@ -1,0 +1,15 @@
+{
+  "job_id": "WP-CTRL/T-SEC-004",
+  "package_id": "WP-CTRL",
+  "test_id": "T-SEC-004",
+  "backend": "verilator",
+  "sim_rc": null,
+  "test_verdict": "partial",
+  "watchdog_tripped": false,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "partial",
+  "candidate_id": null,
+  "carry_forward": true,
+  "carry_reason": "carry-forward from run-1784175968/WP-CTRL (RTL-C-0008): status=partial (TB bugs: T-CSR-002 IRQ_MASK address mismatch, T-SEC-005 audit_log_valid 1-cycle timing offset). DUT CSR/JTAG/DFT logic byte-identical under the 3-file RTL-C-0009 delta. Carried as partial; not promoted to pass."
+}

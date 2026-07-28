@@ -1,0 +1,2990 @@
+{
+  "schema_note": "Phase-0 closure register — candidate-scoped EVIDENCE, non-authoritative. Derived deterministically from the sealed audit tables; no verdict fabricated.",
+  "design": "gpgpu_chiplets",
+  "rtl_candidate_id": "RTL-C-0027",
+  "candidate_digest": "d-f83a3cec669e693a9784e74f",
+  "candidate_immutable": true,
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "architecture_binding": "ARCH-R-0004 (verification_seed_successor; no RTL semantic authority)",
+  "audit_source": "rtl/reports/audits/RTL-C-0027/architecture-defect-audit.md",
+  "audit_sha256": "bfe795b7d459877564ede62989987f8fea134a332a52bf0ce8dbddfdde27b77c",
+  "built_at": "2026-07-23T08:53:56.930215+00:00",
+  "tallies": {
+    "total_historical": 159,
+    "active": 157,
+    "closed": 2,
+    "by_severity_active": {
+      "P0": 84,
+      "P1": 70,
+      "P2": 3
+    },
+    "by_status_active": {
+      "Confirmed": 106,
+      "Contract gap": 24,
+      "Potential": 16,
+      "Evidence gap": 11
+    },
+    "by_work_package_active": {
+      "WP-RTL-AXI-MEM": 27,
+      "WP-RTL-AXIL": 26,
+      "WP-RTL-BOOT": 20,
+      "WP-RTL-DRAM-MODEL": 22,
+      "WP-RTL-EVIDENCE-FREEZE": 13,
+      "WP-RTL-HIPI-PARTIAL": 5,
+      "WP-RTL-M01-CONNECTIVITY": 13,
+      "WP-RTL-RAS-CDC": 11,
+      "WP-RTL-SEC-DFT": 20
+    }
+  },
+  "work_package_dependency_graph": {
+    "WP-RTL-EVIDENCE-FREEZE": [],
+    "WP-RTL-BOOT": [
+      "WP-RTL-EVIDENCE-FREEZE"
+    ],
+    "WP-RTL-M01-CONNECTIVITY": [
+      "WP-RTL-EVIDENCE-FREEZE"
+    ],
+    "WP-RTL-AXIL": [
+      "WP-RTL-BOOT",
+      "WP-RTL-M01-CONNECTIVITY"
+    ],
+    "WP-RTL-AXI-MEM": [
+      "WP-RTL-BOOT",
+      "WP-RTL-M01-CONNECTIVITY"
+    ],
+    "WP-RTL-DRAM-MODEL": [
+      "WP-RTL-AXI-MEM"
+    ],
+    "WP-RTL-RAS-CDC": [
+      "WP-RTL-M01-CONNECTIVITY",
+      "WP-RTL-AXIL",
+      "WP-RTL-AXI-MEM"
+    ],
+    "WP-RTL-HIPI-PARTIAL": [
+      "WP-RTL-BOOT"
+    ],
+    "WP-RTL-SEC-DFT": [
+      "WP-RTL-M01-CONNECTIVITY"
+    ],
+    "WP-RTL-SYSTEM-VERIF": [
+      "WP-RTL-AXIL",
+      "WP-RTL-DRAM-MODEL",
+      "WP-RTL-RAS-CDC",
+      "WP-RTL-HIPI-PARTIAL",
+      "WP-RTL-SEC-DFT"
+    ]
+  },
+  "findings": [
+    {
+      "id": "RTLDEF-M01-001",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L1321-L2250`；Verilator `PINMISSING=103`",
+      "closure_predicate": "11 个 child 共遗漏 103 个 named ports：M02 9、M04 4、M06 8、M07 8、M08 4、M09 16、M10 8、M14 11、M16 9、M17 13、M18 13。主要损失 epoch、first-fault、PLL/reset cause、thermal/power 和 DFT evidence。必须从 MAS 生成 machine-readable port map，并做到 0 个非授权 omission。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-002",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L43-L50`；无 `io_host_req_bits` consumer",
+      "closure_predicate": "352-bit host request 完全未消费；HIPI 外部边界又没有独立 PAIF valid/ready pins。当前 host 输入不是事务接口，`io_host_rsp` 不能代表其 completion。必须冻结外部 transaction envelope 或删除伪接口，禁止靠未解释 packed bus 暗示可用 host transport。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-003",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L143-L189,L1644-L1649,L1851-L1853,L1949`",
+      "closure_predicate": "watchdog、recovery、completion、counter snapshot、I-cache invalidate、M12 drain 被绑 0；PAIF ready/valid 被常量化。多个 architecture owner 因而永远无事件或持续伪事件。每个 tie-off 必须有 capability state、fail-closed rationale 和 verification test，否则连接真实 producer。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-004",
+      "module": "M01",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M04/M17/M18 instances；`src/rtl/top/gpgpu_chiplet_top.sv:L2177-L2249`",
+      "closure_predicate": "lifecycle strap 固定 TEST，manifest/profile compatibility 固定 true，DFT/MBIST/FPP evidence 固定 0。它绕过负向 compatibility/security path，同时让 DFT 只能是 compile stub。必须由 POR-latched strap/config owner 驱动，并覆盖 TEST/DEV/LOCKED 和 mismatch tests。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-005",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L730-L741,L993-L1083`",
+      "closure_predicate": "current epoch 只同步到 HIPI；gpgpu/mem/dft producer 所需 epoch 没有独立 coherent distribution。将多位 epoch 用裸 2FF 采样也可能 torn。必须为每个 source domain 建立 stable mailbox/handshake，并提供 reset-epoch assertion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-006",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L635,L1243-L1254`",
+      "closure_predicate": "`m08_launch_sequence_snapshot` 无驱动，M02 reset cause 为 live `~por_n` 而非事件 cause，聚合时又以 live fill 拼入 sticky payload。first-fault 的 sequence/cause 既不 producer-atomic，也可能恒 0/X。必须由真实 owner 在事件 capture 时提供稳定快照。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-007",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L896-L1051`",
+      "closure_predicate": "多个 producer wire 在 top 声明但 child port 未连接；M13/M03 valid 由 epoch 非零推导，二者又无 ACK；M03 legacy epoch 固定 0。系统不能区分 no-event、epoch 0 event 和 stale payload。所有 producer 必须使用统一 valid/payload/ack mailbox。C27 对 SEC leg 的 packed-payload 修复只关闭一个局部 undriven reconstruction，不关闭本项。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-008",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L961-L1033`",
+      "closure_predicate": "M12 单一 `clk_hipi` bundle 被复制到 MEM/HIPI 两腿，MEM leg 甚至以 `clk_mem` 作为 source clock。一个事件可能双重参与仲裁，且 MEM CDC 从错误时钟采样。必须把 M12 拆成真正的 HIPI-side 与 MEM-side endpoints。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-009",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L1158-L1222`",
+      "closure_predicate": "winner 由组合 valid/rank 实时计算，没有与 `ff_agg_payload_q` 一起锁存；软件 clear 时 winner 可能已经变化，ACK 将发给另一个 source。必须锁存 `{winner_leg,winner_member,event_epoch,payload}` 并以该 context 路由唯一 ACK。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-010",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L1215-L1222`",
+      "closure_predicate": "每个 ACK assignment 的非 winner 分支仍直接等于 `ff_event_stale`。当 winner stale 时，所有其他 legs 都可能收到 ACK，未被记录的 pending fault 被清除。非 winner ACK 必须恒 0，并以 formal 证明 onehot0。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-011",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L1225-L1269`",
+      "closure_predicate": "sticky register 只存 payload，不存 source context、后续事件计数或 guarded-clear 状态；`snapshot_request` 直接 clear。必须实现 source-inactive、drain complete、epoch/sequence match、authorized write 和 all-leg-idle 等 clear guards。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-012",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L1290-L1318`",
+      "closure_predicate": "`gpgpu_wrapper_ready` 采用 busy-or-gate 逻辑，导致 idle initialized GPU 被判 not-ready；`io_host_rsp` 只记录最近 read，无 valid/tag；`gpgpu_wg_done=!busy` 把 idle 当作 workgroup done。必须分别定义 `initialized_ready`、`active/busy`、`completion` 和 host response handshake。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M01-013",
+      "module": "M01",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/top/gpgpu_chiplet_top.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-M01-CONNECTIVITY",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/rtl/top/gpgpu_chiplet_top.sv:L576,L2018-L2021,L2075,L2094-L2096`；Verilator `WIDTHEXPAND`",
+      "closure_predicate": "M15 返回 72-bit `rcheck[71:0]`，top 却把 M14 leg 声明为 71 bit并在实例口与额外 assign 中两次截取 `[70:0]`，永久丢弃第 72 个 check bit。当前 M14 的伪 ECC 恰好掩盖了影响，但任何合规 8 x 9-bit SECDED 修复都会在边界被破坏；必须端到端保持 72 bit并增加逐 slice error injection。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M02-001",
+      "module": "M02",
+      "severity": "P0",
+      "status": "Closed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/clock_reset_manager.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "closed:retain-historical-regression-protection",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`clock_reset_manager.sv:L201-L284`；C27 WP-SYS `ALL_RESETS_RELEASED`",
+      "closure_predicate": "C27 已令 M02 在 `qual_sys_r` 后自主置 `rst_sys_released`，不再等待 M03 req[0]；ACK[0] 改为 released-state level。sealed diff 与 no-force smoke 均证明原 circular wait 已关闭。保持 regression assertion：M02 SYS release 不得依赖任何受 `rst_sys_n` 控制的 producer。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M02-002",
+      "module": "M02",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/clock_reset_manager.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`clock_reset_manager.sv:L72-L121`",
+      "closure_predicate": "注释称以 `ref_clk` 监测，实际只在每个被监测时钟本域计满 200 cycles；`ref_clk` 未参与任何 health measurement。缺钟时 counter 不前进，已停止的 `clk_sys` 也无法在自身 domain 报警。必须使用独立 must-run/ref domain heartbeat/window monitor。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M02-003",
+      "module": "M02",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/clock_reset_manager.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`clock_reset_manager.sv:L24-L26,L123-L170`；M01 omission",
+      "closure_predicate": "PLL deadline FSM 依赖 `pll_lock_i`，但 M01 未连接该端口。该信号可能为 X/Z，boot/fault 结果不可确定。必须连接真实 lock source；无 PLL profile 时以明确 parameter/bypass contract 替代浮空输入。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M02-004",
+      "module": "M02",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/clock_reset_manager.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`clock_reset_manager.sv:L398-L430`",
+      "closure_predicate": "`clock_loss_d=~clock_health_status[0]` 在 200-cycle qualification 前为 1，因此启动即触发 CLOCK_LOSS；qualification 后若 sys clock真停，逻辑也停止，无法触发。需要 qualification-valid gate、独立 observer 和 loss debounce。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M02-005",
+      "module": "M02",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/clock_reset_manager.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`clock_reset_manager.sv:L327-L357`；`mas.json:L500-L519`；M02 `MAS.md:§7` / `FSM.md:§6`；C27 WP-SYS line 20",
+      "closure_predicate": "C27 实现冷 POR 时 `0x0001→0x0002` 一次、valid 此后保持高，匹配 M02 detailed MAS/FSM 的 cold-POR-only policy；但 structured `mas.json` 与 module JSON 仍写“each domain reset release cycle”，本地验收规则此前也要求 warm/recovery advance。WP-SYS 更把 `before=after=0x0002` 命名为 `EPOCH_ADVANCED PASS`。同时 14-consumer coherent fan-out 仍因 M01 omissions 未闭合。必须统一 machine contract、detailed MAS、RTL、test name/predicate 与 bridge-local reset generation；在统一前不得声明 epoch contract closed。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M02-006",
+      "module": "M02",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/clock_reset_manager.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`clock_reset_manager.sv:L360-L363`",
+      "closure_predicate": "`reset_cause={7'b0,~por_n}` 不是 latched cause；POR 释放后读值立即归 0，first-fault 聚合时无法重建复位原因。必须在 always-on/ref domain sticky capture，并由授权 clear。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M02-007",
+      "module": "M02",
+      "severity": "P1",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/clock_reset_manager.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "reset synchronizer logic；Verilator `SYNCASYNCNET=5`",
+      "closure_predicate": "同一 reset 网络被同步和异步使用/重汇聚，静态工具已标出 5 个 mixed sync/async nets。必须按 async-assert/sync-deassert 模板重写，并以 RDC 检查 removal、reconvergence 和 partial-domain reset。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M03-001",
+      "module": "M03",
+      "severity": "P0",
+      "status": "Closed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/local_system_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "closed:retain-historical-regression-protection",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`local_system_controller.sv:L85-L129`；C27 WP-SYS `ALL_RESETS_RELEASED`",
+      "closure_predicate": "M03 仍运行在 `rst_sys_n` 下，但 step 0 已不再负责首根 reset；它等待 M02 level ACK[0] 后才请求 HIPI/MEM/GPGPU。该 ownership 切分与 M02 self-release 共同关闭原环依赖。关闭不代表 M03 functional milestone 已正确。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M03-002",
+      "module": "M03",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/local_system_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`local_system_controller.sv:L163-L181`；`hipi_endpoint.sv:L178-L201`",
+      "closure_predicate": "EARLY_MGMT 要求 `hipi_profile_match && hipi_u0_ready`，但 M11 永远停在 SIDEBAND_ALIVE。C27 WP-SYS 也只到 `boot_status=0x01/activity_state=0x1`。必须提供 truthful partial-profile milestone，或完成可达 U0；不可在 top 强行伪造 READY。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M03-003",
+      "module": "M03",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/local_system_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`local_system_controller.sv:L175-L183`；M01 `L1291-L1293`",
+      "closure_predicate": "INITIALIZING 要求 `gpgpu_wrapper_ready`，top 却以 busy/gate 组合生成，idle boot 永远为 0。readiness 应来自 M08 init/epoch-stable/adapter-idle 状态。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M03-004",
+      "module": "M03",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/local_system_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`local_system_controller.sv:L206-L217`；M01 recovery tie-off",
+      "closure_predicate": "RECOVERY 只接受新的 `recovery_req/sequence`，而 top 把 request 固定 0；状态无 watchdog/autonomous exit。必须定义 recovery owner、authorization、sequence、timeout、terminal fail state和可重入流程。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M03-005",
+      "module": "M03",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/local_system_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`local_system_controller.sv:L151-L153,L206-L233`",
+      "closure_predicate": "`dram_init_req`、`hipi_retrain_req` 和 `gpgpu_scoped_reset_req` 是短 pulse，但没有完整连接/ack；当前 scoped reset 实质只触及 M09 epoch-reset，不会重置 M08/GPU。必须改为 req/ack 或 level-until-accepted transaction。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M03-006",
+      "module": "M03",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/local_system_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`local_system_controller.sv:L196-L203,L255-L263`",
+      "closure_predicate": "DEGRADED 无任何 throttle/repair 条件便无条件下一周期回 OPERATIONAL；legacy first-fault payload 使用固定/不完整 epoch 且无 ACK。需要定义 degraded entry/exit hysteresis，并迁移到统一 first-fault producer interface。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M03-007",
+      "module": "M03",
+      "severity": "P0",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/local_system_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`local_system_controller.sv:L95-L129`；`clock_reset_contract.json:L128-L142`；C27 WP-SYS reset trace",
+      "closure_predicate": "reset sequencer 只按 level ACK 机械执行 SYS -> HIPI -> MEM -> GPGPU，没有以 HIPI sideband/training、software compatibility、`dram_init_valid` 和 wrapper initialized-ready 作为 release milestone。C27 smoke 已实际证明四域 reset 可在 activity FSM 仍为 EARLY_MGMT 时全部解除。必须把 release intent 与 milestone FSM 合并，或以 machine-checkable precondition 证明 GPGPU release 前 memory/control plane ready。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M03-008",
+      "module": "M03",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/local_system_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`local_system_controller.sv:L155-L161`；`m03_local_system_controller.json:L47-L57`",
+      "closure_predicate": "实现仅检查 `clk_qualified[0]` 即离开 RESET，完全不使用 `lifecycle_state`，也不证明 default-deny 已生效或 lifecycle encoding 已解码；这违反管理面 fail-closed 启动 guard。必须以显式 `policy_ready/lifecycle_valid` milestone 门控，并对非法 lifecycle 保持 RESET/安全故障态。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M04-001",
+      "module": "M04",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/security_policy_agent.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`security_policy_agent.sv:L43-L59`；M01 strap tie",
+      "closure_predicate": "top 固定 TEST，导致 debug/JTAG/DFT 默认放行，DEV/LOCKED 负向路径无法在系统级出现。必须来自 POR-latched lifecycle strap/config，并禁止软件在运行期任意改写。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M04-002",
+      "module": "M04",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/security_policy_agent.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`security_policy_agent.sv:L127-L136`",
+      "closure_predicate": "`compat_pass` 分支先把全部 aperture 置 1，LOCKED close 位于后续 `else if`；compat=true 时 LOCKED 分支不可达。必须令 lifecycle deny 具有最高优先级，并用 assertions 保证 LOCKED aperture=0。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M04-003",
+      "module": "M04",
+      "severity": "P1",
+      "status": "Evidence gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/security_policy_agent.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`security_policy_agent.sv:L2-L4,L62-L103`",
+      "closure_predicate": "auth 仅是 verification injection，不含 RoT/credential/anti-replay。研究型 non-goal 可以保留，但所有 capability/文档必须标为 modeled auth，且 product-like secure debug 声明必须 fail-closed。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M04-004",
+      "module": "M04",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/security_policy_agent.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`security_policy_agent.sv:L167-L225`",
+      "closure_predicate": "first-fault 在 ACK 之外还会在 4 cycles 后自清，违反 hold-until-ack；跨域/软件延迟可导致安全事件丢失。删除 timer auto-clear，仅允许 captured-source ACK 或 reset policy 清除。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M04-005",
+      "module": "M04",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/security_policy_agent.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 instance；M04 policy outputs",
+      "closure_predicate": "firewall aperture、DFT enable、audit/alert 等多项输出未接到实际 enforcement point，profile/match 又硬绑 true。必须建立 policy-to-consumer connectivity matrix 和 deny-path negative tests。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M04-006",
+      "module": "M04",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/security_policy_agent.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`security_policy_agent.sv:L43-L59,L94-L141`；`m04_security_policy_agent.json:L13-L21,L30-L40,L70-L77`",
+      "closure_predicate": "async reset 把 `lifecycle_r` 固定为 TEST，随后第一个 `clk_sys` 边沿才采 strap；因此 reset 期间及采样前窗口中 `jtag_bus_grant/sysdbg_access_grant/dft_enable` 均按 TEST 放行，而契约要求 POR 状态由 strap 决定且默认拒绝。必须使用 POR/AON 采样的合法 lifecycle latch，或在 `lifecycle_valid` 前强制所有授权输出为 0。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M04-007",
+      "module": "M04",
+      "severity": "P1",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/security_policy_agent.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-BOOT",
+      "wp_depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`security_policy_agent.sv:L46-L59,L127-L136`；`m04_security_policy_agent.json:L13-L20,L38-L40,L71-L77`",
+      "closure_predicate": "async strap 直接在首个 `clk_sys` 边沿采样，无同步、稳定窗口或 illegal-code sticky alert；`2'b11` 虽使 debug auth deny，却仍可能因 `compat_pass_w` 打开全部 firewall aperture。必须定义 strap 电气/采样时序，验证合法编码，并令 invalid/unknown lifecycle 全路径 fail-closed。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M05-001",
+      "module": "M05",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/system_csr.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 `completion_pending/counter_snapshot*=0`；`system_csr.sv:L34-L45`",
+      "closure_predicate": "completion、counter snapshot 和关联 IRQ 永远无真实 producer，CSR 可读但不反映系统活动。必须连接 M08/M10/M14/RAS 的明确 owner，并定义原子 snapshot sequence。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M05-002",
+      "module": "M05",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/system_csr.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`system_csr.sv:L162-L197,L295-L305`；M01 `L1215,L1239`",
+      "closure_predicate": "`snapshot_request` 同时触发 counter snapshot、M01 sticky clear 和 producer ACK，capture/read/clear 语义混叠。必须拆分 `SNAPSHOT_TRIGGER`、`FIRST_FAULT_ACK/CLEAR`，clear 还要带 sequence/epoch guard。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M05-003",
+      "module": "M05",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/system_csr.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`system_csr.sv:L237-L285`",
+      "closure_predicate": "映射 page 内的 reserved/unimplemented read 默认返回 `OKAY+0`，掩盖软件 offset/version 错误。若 contract 要 default-deny，应返回 DECERR/SLVERR；若保留 RAZ/WI，必须在 RDL/capability 中逐项声明。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M05-004",
+      "module": "M05",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/system_csr.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`system_csr.sv:L243-L283`",
+      "closure_predicate": "当前 handwritten CSR 与 sealed RDL 中更完整的 capability、first-fault write-enable/clear 语义没有 machine-generated equivalence 证明。应由 SystemRDL 生成或执行 field-by-field RTL equivalence/read-write test。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M05-005",
+      "module": "M05",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/system_csr.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`system_csr.sv:L157-L179`；M01 snapshot/clear wiring",
+      "closure_predicate": "`SNAPSHOT_REQUEST` 不检查任何 `WSTRB`，全零 strobe 或未覆盖目标 byte 的 write 仍产生 pulse并更新完整 sequence；在 top 中该 pulse还会清 first-fault sticky。必须按 byte enable 合并数据，并证明 zero-strobe write 无任何 side effect，尤其不能 clear/ACK fault。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M06-001",
+      "module": "M06",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/ctrl_ingress_mux.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`ctrl_ingress_mux.sv:L104-L116`",
+      "closure_predicate": "SYSDBG 只有 `awvalid` 能 claim owner，AR-only debug read 永远无法取得 ownership。owner request 必须由任一合法 channel/context 发起，且明确 read/write fairness。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M06-002",
+      "module": "M06",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/ctrl_ingress_mux.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`ctrl_ingress_mux.sv:L91-L140`",
+      "closure_predicate": "quiescence 只跟踪 AW->B 和 AR->R 两个 bit，不跟踪独立 W、buffered request、side effect、B/R backlog；owner 可能在 W-only 半事务或 response 期间切换。需使用完整五通道 context/transaction scoreboard。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M06-003",
+      "module": "M06",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/ctrl_ingress_mux.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`ctrl_ingress_mux.sv:L109-L116`",
+      "closure_predicate": "SYSDBG valid 暂时撤销即可回到 HIPI；policy grant 撤销还会无视 quiescence强制切 owner。未完成 response 可能送到错误 ingress。owner 只能在全部 context terminal handshake 后切换。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M06-004",
+      "module": "M06",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/ctrl_ingress_mux.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`ctrl_ingress_mux.sv:L145-L204,L207-L227`",
+      "closure_predicate": "downstream payload/valid 在 always_ff 注册，source ready 和 response 却按当前组合 owner 直接转接。source 可在 payload 尚未进入 downstream 的周期被告知 handshake，或 response 按新 owner 返回。统一使用 skid buffers，并锁存 response owner。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M06-005",
+      "module": "M06",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/ctrl_ingress_mux.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`ctrl_ingress_mux.sv:L96-L140`",
+      "closure_predicate": "单一 owner 同时覆盖 read/write，但 AXI-Lite AW/W 可独立，且没有 admission token、timeout、abort/error completion。必须证明 channel conservation 与 owner immutability，或把每个 ingress 封装成完整 single-outstanding transaction。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M06-006",
+      "module": "M06",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/ctrl_ingress_mux.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 omitted ports",
+      "closure_predicate": "M06 的 epoch/first-fault producer 未接，因非法 PA、ownership timeout 等事件无法进入系统 RAS。连接后还必须保证 payload hold-until-ack。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M07-001",
+      "module": "M07",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axil_ctrl_fabric_1m2s.sv:L163-L183`",
+      "closure_predicate": "AW/W 都 buffered 后立即置 BVALID，只在同周期采样 downstream BVALID，否则返回 OKAY；没有等待下游 terminal response。上游可在实际写失败或尚未执行时收到成功。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M07-002",
+      "module": "M07",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axil_ctrl_fabric_1m2s.sv:L170-L199`",
+      "closure_predicate": "产生 BVALID 后，downstream AWVALID/WVALID 又由 `!b_valid_r` 门控，可能在获得 AWREADY/WREADY 前就被抑制，造成“已回复但未下发”。必须让各 valid 保持到对应 handshake。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M07-003",
+      "module": "M07",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axil_ctrl_fabric_1m2s.sv:L206-L268`",
+      "closure_predicate": "`ar_pend && !r_valid_r` 期间 ARVALID 持续拉高，若 slave ready 常高，同一读地址可重复接受；没有 `ar_sent`。增加 request-sent state，并仅在 downstream R handshake 后返回/释放。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M07-004",
+      "module": "M07",
+      "severity": "P1",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axil_ctrl_fabric_1m2s.sv:L230-L268`",
+      "closure_predicate": "RDATA/RRESP 只在采样到下游 RVALID 时注册，没有协议 checker、timeout 或 response owner token；重复 AR 与 backpressure 组合可产生重复 side effect 或 response ambiguity。需 formal 证明 one request -> one terminal response。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M07-005",
+      "module": "M07",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 omitted ports；M07 first-fault logic",
+      "closure_predicate": "M07 first-fault/epoch 没有顶层连接；fabric hang/illegal access 不可形成系统可见、可 ACK 的 fault。连接前不得依赖其 RAS 声明。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-001",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L384-L450`",
+      "closure_predicate": "FSM 声明 IDLE/PENDING/ACTIVE/DRAIN/FAULT/RESET_RECOVERY，但 ACTIVE 只在 response 后回 IDLE，没有进入 DRAIN/FAULT 的路径，后三态及 recovery 行为不可达。必须连接 fault/drain/reset events并做 state reachability formal。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-002",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M08 ports/M01 wiring",
+      "closure_predicate": "M03 的 `launch_gate` 没有成为 M08 admission gate；doorbell 可与 system lifecycle/recovery 脱钩。M08 应拒绝非 OPERATIONAL、epoch 不稳或 quiesce 中的 launch，并返回明确 error completion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-003",
+      "module": "M08",
+      "severity": "P1",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L291-L355`",
+      "closure_predicate": "349-bit CSR/doorbell 采用本地 toggle/bundled-data mailbox，缺少统一 CBB contract、sequence/epoch correlation 和 reset skew proof。必须复用已验证 mailbox 并断言 source hold、single capture、ack 后 release。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-004",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L467-L574`",
+      "closure_predicate": "TL-like adapter 仅支持一个 read/一个 write，强制 AXI `LEN=0/SIZE=128B`，忽略 TL size/burst 语义。若系统只允许 single-beat，必须在 ingress capability 强制；否则实现完整 beat/response handling。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-005",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L530-L546`",
+      "closure_predicate": "16-bit TileLink `source` 被截为 8-bit AXI ID，且没有 source-ID scoreboard；高 8 位不同的并发 source 可 alias。必须保持完整 source context或建立 bijective allocation/free table。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-006",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L650-L710`",
+      "closure_predicate": "generated GPU 的 D-ready 连接到 `tl_d_ready`，wrapper 又 `assign tl_d_ready=1`，形成 duplicate driver；response backpressure 与消费语义不可信。该 net 必须只有 GPU consumer 驱动，adapter据此保持 D payload。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-007",
+      "module": "M08",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L585-L647`",
+      "closure_predicate": "fault 仅在不可达 `L_FAULT` 触发，而且在 ACK 外 4 cycles 自动清除，违反 hold-until-ack。修复状态可达性并删除 timer clear。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-008",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 `L1291-L1293`；M08 `L278-L281` 与 busy sync",
+      "closure_predicate": "`gpu_busy` 被顶层误用为 wrapper-ready、`!busy` 被误用为 workgroup done；completion 的 `RSP_WG_ID` 又固定返回 0。没有独立 initialized、accepted、active、done、fault 状态，也不能把 completion 关联到已接受的 workgroup。必须建立正交 status signals 和 sequence-tagged completion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-009",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L148-L233`；Verilator `w_strb_csr` unused",
+      "closure_predicate": "CSR path 虽锁存 `w_strb_csr`，所有 descriptor/doorbell case 却直接写完整字段；全零或 partial strobe 可修改 launch descriptor并触发 doorbell。必须逐 byte 合并 RW 字段，并保证 doorbell 只在其定义 byte lane 有效且 zero-strobe 无副作用。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-010",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L509-L583`；Verilator unused `m_axi_bresp/rresp/rlast`",
+      "closure_predicate": "TL adapter 看到任意 B/R valid 就清 pending并生成正常 `AccessAck/AccessAckData`，完全忽略 AXI error response、`RLAST` 和期望 `BID/RID`；decode/ECC/协议错误会被静默升级为成功，stray response也可完成错误事务。必须保存 expected context并把 AXI error 映射为 TL denied/corrupt 语义。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M08-011",
+      "module": "M08",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_subsystem_wrapper.sv:L529-L554,L576-L583`",
+      "closure_predicate": "request capture 以 `tl_a_valid` 而非 `tl_a_valid && tl_a_ready` 为准；当另一方向 pending 使 `tl_a_ready=0` 时，仍可内部接受新请求并令 read/write 同时 pending，随后 D response mux以 write pending优先，可能错分 opcode/source。所有状态改变必须只发生在 A-channel handshake，并用统一单项 context或经证明的双向 scoreboard。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M09-001",
+      "module": "M09",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_mem_cdc_bridge.sv:L148-L294`",
+      "closure_predicate": "五个 depth-32 CBB async FIFO 是合理骨架，但只保证 channel element crossing，不自动保证 AXI transaction/epoch conservation。需要跨 AW/W/B 与 AR/R 的 protocol properties。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M09-002",
+      "module": "M09",
+      "severity": "P0",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_mem_cdc_bridge.sv:L301-L329`",
+      "closure_predicate": "`epoch_reset` 是 gpgpu-domain level/pulse，若 sys 发出的 pulse 短于目标时钟采样窗即可漏采；不能作为 cross-domain flush command。改为 toggle/req-ack，且两侧确认 FIFO/context idle。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M09-003",
+      "module": "M09",
+      "severity": "P1",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_mem_cdc_bridge.sv:L331-L340`",
+      "closure_predicate": "8-bit epoch 直接逐位 2FF 到 mem，increment 时可 torn；消费者可能观察不存在的中间 epoch。应使用 Gray generation 或 bundled stable handshake。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M09-004",
+      "module": "M09",
+      "severity": "P0",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`gpgpu_mem_cdc_bridge.sv:L431-L500`",
+      "closure_predicate": "drain 使用固定 32-cycle window，不基于 FIFO empty、B/R completion 或 outstanding table；mem stall/drain 主要看 AW/AR，忽略 W/B/R。不能证明 epoch boundary 上无旧事务。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M09-005",
+      "module": "M09",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 omitted ports",
+      "closure_predicate": "gpgpu/mem 双域的 epoch 和 first-fault 共 16 个端口未接；overflow/stall/epoch fault 不能可靠上报。连接后必须分别使用对应 source clock。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-001",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L558-L595,L655-L688,L733-L745,L783-L793`",
+      "closure_predicate": "master ready/grant 没有受现有 `s0_aw/ar_pending_q` 门控；当 pending slot 忙但 owner 已空闲时，新 request 可在 master 侧 handshake，却因 capture guard为 false而丢失。ready 必须等于“本周期能持久接收”。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-002",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L405-L424,L764-L815`",
+      "closure_predicate": "只有单个 `s0_aw_src_q` 和 `s0_ar_src_q` 路由 response，不是 24-entry per-ID/per-transaction owner table。多个 outstanding 会覆盖 owner并错投 B/R。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-003",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L440-L482,L764-L778`",
+      "closure_predicate": "W owner 在 WLAST handshake 即释放，但 B 尚未返回；新 AW 可覆盖 `s0_aw_src_q`，旧 B 被路由给新 master。write context 必须保持到 B terminal handshake。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-004",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L298-L329,L365-L392`",
+      "closure_predicate": "双请求同时有效时的 round-robin 条件反向：last=M1 时 `!last_grant_m0` 继续选 M1，M0 可长期 starvation；AR 同类。使用经过证明的 CBB RR arbiter并做 bounded fairness assertion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-005",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L245-L251,L284-L300,L352-L367`",
+      "closure_predicate": "ID 只允许 0..23；非法 ID 因 `can_accept=0` 永久 backpressure，根本进不了 DECERR sink。所有不支持请求必须在有界时间被接受并返回 error，不能无限 stall。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-006",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L331-L405,L599-L730`",
+      "closure_predicate": "DECERR write/read sink 各为单 context，但 upstream ready 未完整受 sink busy 门控；连续非法请求可能 handshake 后丢失。需要 error context queue或严格 backpressure。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-007",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "legality logic `L210-L251`",
+      "closure_predicate": "shape/address 检查主要看起始地址、SIZE/BURST，不完整验证 burst end、aperture end、4 KiB boundary、wrap length/alignment。必须按每个 beat或安全端点算术验证，并处理 overflow。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-008",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L331-L344,L627-L638,L749-L761`",
+      "closure_predicate": "W sink/owner以 observed WLAST 结束，不证明与 AWLEN 一致；early/late/missing WLAST 均没有 beat conservation/error termination。需显式 expected-beat counter和 WLAST assertion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-009",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L257-L269,L468-L482,L893-L907`",
+      "closure_predicate": "`w_owner_epoch_count_q` 在每个历史 burst 完成后累加且不清零，却被当作当前 W stall timeout；累计 32 个 burst 后，只要有 live owner即可误报 timeout。应使用 per-current-transaction age counter，在 AW grant/W progress/terminal 时正确 reset。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-010",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L764-L817`",
+      "closure_predicate": "forwarded S0 response 与本地 DECERR response 对同一 master 直接 OR `VALID`，没有 arbitration/queue；两者同周期出现时 payload mux选择 DECERR，但 `s0_bready/s0_rready` 仍可消费 forwarded response，造成真实 B/R 静默丢失。必须用统一 response queue/arbitration并证明每个 terminal response只被消费一次。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M10-011",
+      "module": "M10",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXI-MEM",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`axi_mem_fabric_2m1s.sv:L245-L251,L284-L367,L517-L549`",
+      "closure_predicate": "AW 与 AR 独立基于同一个 `id_slot_used_q` 旧值仲裁；同一 ID 的 AW/AR 可在同周期同时获准，之后任一 B 或末拍 R 都会清共享 bit，即使另一事务仍 live，从而允许第三次提前复用。必须分别追踪 read/write context或在联合 allocator 中原子裁决同 ID 冲突，并按各事务 terminal 生命周期释放。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M11-001",
+      "module": "M11",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_endpoint.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-HIPI-PARTIAL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_endpoint.sv:L178-L201`",
+      "closure_predicate": "RESET 后进入 `SIDEBAND_ALIVE` 并自环；LINK_PROFILE/TRAINING/U0/COMPAT/READY 全不可达。作为 partial fail-closed 本身是诚实行为，但全系统又要求 U0 才 boot，形成集成 P0。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M11-002",
+      "module": "M11",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_endpoint.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-HIPI-PARTIAL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_endpoint.sv:L353-L379`",
+      "closure_predicate": "PAIF TX/RX、AXI memory master、AXI-Lite control master全部 tie-off；当前没有 flit packing、credit、replay、bulk/control transport。不能宣称 HIPI 数据或管理平面可用。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M11-003",
+      "module": "M11",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_endpoint.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-HIPI-PARTIAL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_endpoint.sv:L139-L170`",
+      "closure_predicate": "CRC9 输入固定 0、RX error 固定 0；CRC state 与真实 PAIF payload 无关。CRC counters/first-fault 无法验证链路完整性。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M11-004",
+      "module": "M11",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_endpoint.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-HIPI-PARTIAL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_endpoint.sv:L213-L237`",
+      "closure_predicate": "ARQ replay/timeout counters仅复位、不递增；replay window、sequence、credit、timeout recovery未实现。相关 threshold/fault code 是 dead capability。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M11-005",
+      "module": "M11",
+      "severity": "P1",
+      "status": "Evidence gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_endpoint.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-HIPI-PARTIAL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT"
+      ],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "file header/OI-HIPI blockers",
+      "closure_predicate": "物理 field layout、lane/rate、training/replay evidence 尚未冻结。必须保持 fail-closed并提供明确 digital partial profile；不可用 provisional 数值做 buffer、bandwidth、package 或 PHY 声明。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M12-001",
+      "module": "M12",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_mem_cdc_bridge.sv:L138-L168,L289-L396`",
+      "closure_predicate": "自定义 `async_gray_fifo` 替代项目 CBB，形成第二套 reset、pointer、constraint 和 formal ownership。应统一到 CBB，或给出独立 CDC signoff/parameter legality。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M12-002",
+      "module": "M12",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_mem_cdc_bridge.sv:L171-L180`",
+      "closure_predicate": "HIPI-domain `fifo_overflow_pulse` 组合了 HIPI push-side AW/W/AR full 与 MEM push-side B/R full，直接跨域重汇聚。可能亚稳、毛刺或错误计数，必须在每个 source domain 本地捕获后通过 mailbox 汇总。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M12-003",
+      "module": "M12",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_mem_cdc_bridge.sv:L102-L132,L175-L191`",
+      "closure_predicate": "`valid && full` 其实是合法 backpressure，不是数据溢出；同一 stalled beat 每周期都会增加计数，128 cycles 后制造假 overflow fault。只有 upstream 违反 ready/valid stability或内部丢数据才应计错。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M12-004",
+      "module": "M12",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_mem_cdc_bridge.sv:L193-L230`",
+      "closure_predicate": "`drain_complete` 在 HIPI domain 直接读取 MEM-domain `aw/w/ar_pop_empty`，没有同步；判断可亚稳或过早。应由 MEM 本地形成 drained 状态再 req/ack 返回。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M12-005",
+      "module": "M12",
+      "severity": "P0",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_mem_cdc_bridge.sv:L102-L132,L209-L230`",
+      "closure_predicate": "drain request 不阻止新 AW/W/AR ingress，且只看 request FIFO，不看 B/R、W association、downstream outstanding。即使三个 empty 同时为真也不代表 transaction drain。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M12-006",
+      "module": "M12",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 `drain_request_i=0`",
+      "closure_predicate": "系统永远不会请求 M12 drain；recovery/epoch transition 无法使用该 FSM。必须连接 M03/M11/M01 recovery coordinator 并加入 timeout/error completion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M12-007",
+      "module": "M12",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/io/hipi_mem_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 first-fault `L961-L1033`",
+      "closure_predicate": "一个 HIPI-domain first-fault bundle 被同时送入 HIPI/MEM legs，MEM leg使用错误 source clock且 ACK ownership冲突。必须拆分双域 producer，分别持有 valid/payload/ack。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-001",
+      "module": "M13",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L281-L299,L431-L445`",
+      "closure_predicate": "HIPI 等待固定 32 cycles即 abort，SYS 侧又有约 48-cycle backup timeout；合法慢速 AXI-Lite/backpressure 可被错误截断，且两侧 timeout 可能竞争。timeout 必须从 contract 派生并以 transaction abort handshake协调。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-002",
+      "module": "M13",
+      "severity": "P2",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L310-L320`",
+      "closure_predicate": "直接引用 `u_req_mbox.src_idle` 的层次内部信号，破坏模块封装、工具可移植性和综合重构。将 `src_idle/busy` 作为正式 output port。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-003",
+      "module": "M13",
+      "severity": "P0",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L387-L435`",
+      "closure_predicate": "one-cycle HIPI abort pulse仅经普通 2FF同步到 SYS；慢/相位不利时可完全漏采，`req_pending`永久残留。改用 toggle/req-ack或异步事件 FIFO。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-004",
+      "module": "M13",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L472-L505`",
+      "closure_predicate": "B/R 只要 valid 就被捕获，没有严格要求 `req_pending`、方向、sequence、epoch与当前 context一致；stray/late response 可被包装为当前 response。必须校验 type + sequence + epoch并对 mismatch error completion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-005",
+      "module": "M13",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L518-L526`",
+      "closure_predicate": "response 携带 epoch/type，但 HIPI 侧仅解包并直接驱动 B/R，未与发起 request correlation；stale response 可被接受。保留 expected context直到 terminal handshake。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-006",
+      "module": "M13",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L534-L569`",
+      "closure_predicate": "64-bit `link_status_snapshot_i` 从 HIPI 直接在 SYS 采样，没有 bundled-data handshake；`link_event_o` 是拉伸后的 level而非 one-cycle event，声明的 `evt_prev` 未使用。可能 torn、重复 snapshot 或漏事件。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-007",
+      "module": "M13",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L571-L599`；M01 `L901-L928`",
+      "closure_predicate": "first-fault 只有 payload，没有 valid/ack；top 以 epoch 非零猜 valid。首次 epoch=0或短 timeout event会丢失，且不能 hold-until-ack。迁移到 canonical producer interface。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-008",
+      "module": "M13",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L248-L279,L309-L320`",
+      "closure_predicate": "HIPI-side FSM 以 AW/AR/W `VALID` 单独推进，而 READY 还受对向 VALID、FSM state 和 mailbox `src_idle` 门控；双 valid 或 mailbox busy 时即使 `READY=0`，FSM仍会捕获/发出请求，违反 AXI handshake并可丢事务。状态与 payload只能在对应 `VALID && READY` 上改变。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-009",
+      "module": "M13",
+      "severity": "P0",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L477-L515`；Verilator `rsp_ack_sys` unused",
+      "closure_predicate": "SYS 侧 `rsp_valid_sys` 只脉冲一周期，送入 req/ack mailbox 后从不等待 `rsp_ack_sys`；若前一 response 的 toggle ACK尚未返回，下一脉冲可能在 source busy 时消失。必须 hold-until-ack或在 source 放置有深度、可溢出上报的 response queue，并形式化最小响应间隔。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M13-010",
+      "module": "M13",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-AXIL",
+      "wp_depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`hipi_ctrl_cdc_bridge.sv:L227-L230,L509-L526`",
+      "closure_predicate": "response mailbox `dst_ack` 和 `rsp_received_hipi` 均使用 `(BREADY \\|\\| RREADY)`，未按 `rsp_is_read` 选择实际 channel；例如 read response 遇到 `BREADY=1,RREADY=0` 会被 mailbox/FSM消费，但 `RVALID` 尚未握手。必须使用 `(is_read && RREADY) \\|\\| (!is_read && BREADY)` 并保持 typed response 到真正 terminal handshake。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-001",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L843-L901,L1859-L1878`",
+      "closure_predicate": "接受 AWLEN/ARLEN，但 W 只保留最后一拍，等 WLAST 后只执行一次 TSV write；read 永远只返回一个 beat并令 `RLAST=RVALID`。所有 `LEN>0` 都违反 beat conservation。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-002",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "ports `L44-L76`；dispatch `L1530-L1710`",
+      "closure_predicate": "AW/AR size、burst、cache、prot 基本未参与 legality/地址推进；没有逐 beat 地址、wrap、4 KiB 或 unsupported-shape error。必须在 admission 明确拒绝并终止，或完整实现。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-003",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L535-L556`",
+      "closure_predicate": "所谓 ECC 只检查每个 9-bit check slice中的 8 bits，再按 syndrome parity 猜 CE/UE；`ecc_corrected_data`未实际翻转纠错位。它不是 8 x (128+9) SECDED。需要选定 H-matrix、encode/decode/correct、poison和SVA。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-004",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L1414-L1484`",
+      "closure_predicate": "30-bit DPA canonicality只检查 `addr[47:30]`，忽略 `addr[63:48]`；并且 same-cycle capture使用旧 `aw_id_q/ar_id_q` 而非当前 AXI ID，fault requester可能错位。应检查全部 `[63:30]`并直接捕获当前 handshake ID。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-005",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L1436-L1449`",
+      "closure_predicate": "hang counter在 READY idle、无任何 transaction时仍持续计数，4096 cycles后触发 controller hang。progress watchdog必须仅在存在应完成的 outstanding context时运行，并在真实 forward progress上重置。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-006",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L1558-L1683,L1823-L1829,L1850-L1862`",
+      "closure_predicate": "DEGRADED仍接受 AW/AR/W，但 demand dispatch只允许 ST_READY，已接受事务会停留、age并最终误 fault。要么 DEGRADED backpressure所有新请求并drain旧请求，要么允许受限dispatch。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-007",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L108-L109,L433,L1388-L1403`",
+      "closure_predicate": "`tsv_status_valid/status` 从未消费，`uninit_read_q[]`只有 reset赋值、无 set path；M15 uninitialized read 的 FAILED status不会形成host-visible error，可能返回 OKAY+0。必须关联 tag/status到原 transaction并返回 SLVERR/poison。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-008",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "dispatch/latency allocation `L1530-L1710`；write self-completion `L677-L718`",
+      "closure_predicate": "write commit countdown在 command被排入/发出时启动，不以 M15 `cmd_valid&&cmd_ready` acceptance或真实commit ack为锚；backpressure下可能在TSV未接受前返回 B。增加 accepted token和明确 write completion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-009",
+      "module": "M14",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M14/M15 write path",
+      "closure_predicate": "partial write没有 controller-owned RMW+ECC流程；M15直接按 mask改 sparse line并覆盖整条 check。未写 bytes与新 check可能不一致。必须在 M14 做 read-modify-encode-write，或收窄 capability。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-010",
+      "module": "M14",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M14 ports `L114-L146`；M01 omission",
+      "closure_predicate": "legacy `temp_warn/temp_crit` 影响 FSM，但 canonical thermal/power first-fault inputs未接；thermal alert可能降级状态却没有统一 fault envelope，power emergency永远不可见。统一 sensor owner、CDC、policy和RAS上报。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-011",
+      "module": "M14",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L629-L651,L1529-L1709`；`m14_dram_stack_controller.json:L149-L165`",
+      "closure_predicate": "scheduler 固定为 refresh -> write -> read -> scrub；`QUEUE_AGE_THRESH`、`sched_dir_q`、`drain_ctr_q` 不参与选择。持续可调度 write 可使早已入队的 read 永久饥饿，违反 age-limit override 与 bounded read/write batching。必须实现 age/row-hit/direction policy并用 bounded-liveness assertion证明两类 demand均前进。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-012",
+      "module": "M14",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L1372-L1400,L1481-L1497`；Verilator `WIDTHTRUNC`",
+      "closure_predicate": "两个 legacy first-fault concat 实际为 129 bit写入128-bit snapshot；canonicality syndrome把18-bit violation mask与16-bit pad拼成34 bit写入32 bit，controller-state syndrome也为33->32。静默截断使文档位域、地址/综合症和诊断解析错位；必须用 typed struct/显式 width并做 pack/unpack round-trip test。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M14-013",
+      "module": "M14",
+      "severity": "P1",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_controller.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_controller.sv:L1462-L1491,L1673-L1706`",
+      "closure_predicate": "ECC first-fault 直接以 `lat_slot_q[tsv_rtag]` 索引 host `txn_addr_q/txn_id_q`，未检查对应 `lat_valid_q`、tag一致或 `lat_auto_q`；autonomous scrub response明确使用 `lat_auto_q=1` 和零 slot。scrub ECC 或 stale tag可被错误归因给任意 host事务。必须从 completion context携带 `{auto,slot,id,addr,epoch}` 并对 invalid/stale response fail-closed。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-001",
+      "module": "M15",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L39,L124-L137`",
+      "closure_predicate": "sparse depth 256 最多保存 256 x 128 B = 32 KiB payload，不代表 1 GiB capacity。作为仿真模型可以稀疏，但必须用 associative backing store/明确 eviction-error，不能将 depth 当真实容量。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-002",
+      "module": "M15",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L377-L415`",
+      "closure_predicate": "sparse store 满时找不到 free entry，写数据不发生，但仍无条件安排 write-commit latency；M14随后可返回成功 B，形成静默数据丢失。必须返回显式 resource/error status并阻止成功 completion。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-003",
+      "module": "M15",
+      "severity": "P0",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L392-L405`",
+      "closure_predicate": "对新 entry 的 partial write只更新 mask bytes，其他 data bits未初始化；check却整条覆盖为新 `wcheck`。后续 read可包含 X/旧未知并产生无意义ECC。新line必须先零化/读取旧值或拒绝partial。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-004",
+      "module": "M15",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L377-L415`",
+      "closure_predicate": "store在 command acceptance 当周期立即被修改，write commit只是延迟返回标记；reset/fault/abort期间不可回滚，时序语义与“commit latency”不一致。行为模型应在commit点原子更新或明确posted-write语义。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-005",
+      "module": "M15",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L558-L595`；M14不消费status",
+      "closure_predicate": "未初始化read返回全0和 `STATUS_FAILED`，但仍assert `rvalid`；M14忽略status并可能按成功数据向host返回。必须传播显式 SLVERR/poison且保持tag correlation。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-006",
+      "module": "M15",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L121,L166-L187,L264-L273,L484-L487,L580-L608`；`m15_dram_stack_blackbox.json:L75-L80`",
+      "closure_predicate": "`fault_inject` 仅reset为0且无任何 set path，`thermal_inject_ctr_q` 也只reset/递减而从未装载，故 contract 所列 single/double-bit、stuck-at 与 thermal injection 在当前模型全部不可达。必须提供显式、受控且可审计的 injection API，并验证 selector、持续时间、清除和计数语义。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-007",
+      "module": "M15",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L427-L430`；Verilator `WIDTHTRUNC`",
+      "closure_predicate": "`OP_ACTIVATE` 先把 10-bit `cmd_row` 写入 1-bit `row_open_q`，同一 always block下一句又覆盖为1，却从不更新 `open_row_q`；后续 row-hit比较仍使用旧 row identity。必须写 `open_row_q <= cmd_row` 与 `row_open_q <= 1`，并覆盖 ACTIVATE/PRECHARGE/row-hit/miss 序列。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-008",
+      "module": "M15",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L352-L355,L417-L425,L613-L618`；`m14_dram_stack_controller.json:L149-L165`",
+      "closure_predicate": "`cmd_ready` 以及 acceptance block对所有 opcode都要求 `lat_free_valid`，但 `OP_REFRESH` 根本不分配 latency slot；当 read/write/scrub占满 pipe 时，mandatory refresh无法被接受，demand可反向阻断 refresh并触发 overdue failure。应按 opcode计算资源条件，使 refresh独立于无关 completion slot。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M15-009",
+      "module": "M15",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dram/dram_stack_blackbox.sv",
+      "write_permission": "authorized-write",
+      "work_package": "WP-RTL-DRAM-MODEL",
+      "wp_depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dram_stack_blackbox.sv:L225-L248`；`m15_dram_stack_blackbox.json:L89-L102`",
+      "closure_predicate": "没有任何 transition 进入 `BS_QUIESCED`，即使外部强制进入，该状态也无条件下一周期回 READY而不等待 resume command；quiesce/drain lifecycle 因而不可建模。必须定义进入请求、完成条件、resume handshake和 command admission policy，并做 reachability/hold property。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M16-001",
+      "module": "M16",
+      "severity": "P1",
+      "status": "Evidence gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`jtag_tap_debug_gateway.sv:L26-L42`",
+      "closure_predicate": "IR width/opcode/IDCODE 为TBD/default zero；没有 BSDL、边界单元或生产ID证据。16-state TAP结构不等于 IEEE 1149.1 compliance。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M16-002",
+      "module": "M16",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`jtag_tap_debug_gateway.sv:L200-L282,L754-L779`",
+      "closure_predicate": "Update-IR时 `ir_update_q` 与permission在NBA前仍是旧指令，illegal-IR判定可能针对旧值，capture却记录新shift值；安全审计与effective opcode不同步。应以 `ir_shift_q` 作为 update candidate原子检查/提交。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M16-003",
+      "module": "M16",
+      "severity": "P0",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`jtag_tap_debug_gateway.sv:L481-L496`",
+      "closure_predicate": "request valid只在一个 Update-DR周期组合assert；若async FIFO `w_ready=0`，TCK离开UDR后valid消失且没有retry/error。必须锁存 pending request直到ready或产生可见busy/error。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M16-004",
+      "module": "M16",
+      "severity": "P0",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`jtag_tap_debug_gateway.sv:L628-L720`",
+      "closure_predicate": "SYS侧 response FIFO `w_valid`为one-cycle pulse，没有在`w_ready=0`时保持；FIFO满可丢response，TCK永久outstanding。采用standard ready/valid holding register。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M16-005",
+      "module": "M16",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`jtag_tap_debug_gateway.sv:L503-L512,L576-L720`",
+      "closure_predicate": "response带 seq/epoch，但TCK只取data/resp，不校验返回seq/epoch与outstanding context；reset后的stale response可能被误接收。必须比较并对mismatch产生fault。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M16-006",
+      "module": "M16",
+      "severity": "P1",
+      "status": "Potential",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "illegal-IR event sync `L754-L869`",
+      "closure_predicate": "toggle事件不能无损承载两个快于SYS采样的TCK事件；多位 offending IR/epoch依赖“长时间稳定”而非req/ack mailbox。改用event FIFO/mailbox并定义overflow。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M16-007",
+      "module": "M16",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M01 instance `L2133-L2171`",
+      "closure_predicate": "ingress owner informational output未接，epoch/epoch-stable/first-fault 9个canonical ports遗漏；TRST固定高。debug ownership、stale-epoch fault和reset evidence未闭合。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M17-001",
+      "module": "M17",
+      "severity": "P1",
+      "status": "Evidence gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/dft_scan_mbist_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dft_scan_mbist_controller.sv:L31-L43`",
+      "closure_predicate": "scan/MBIST/fail widths全为1且 `DFT_PROFILE_EVIDENCE_VALID=0`。它只保证compile，不是scan chain或MBIST instance inventory。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M17-002",
+      "module": "M17",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/dft_scan_mbist_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "top `gpgpu_chiplet_top.sv:L2199-L2201`；M17 `L225-L233`",
+      "closure_predicate": "top注释称 `3'b001` 是 MISSION，M17实际解释为 JTAG_BOUNDARY；POR后会尝试进入测试态并assert functional clamp。修正编码并以typedef/共享package消除注释漂移。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M17-003",
+      "module": "M17",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/dft_scan_mbist_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dft_scan_mbist_controller.sv:L197-L210`",
+      "closure_predicate": "注释称test entry/exit均递增epoch，RTL只检测active falling edge，在exit递增一次。必须冻结语义并为entry/exit分别产生generation或event。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M17-004",
+      "module": "M17",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/dft_scan_mbist_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dft_scan_mbist_controller.sv:L172-L193`",
+      "closure_predicate": "`test_fault_sticky`只在illegal encoding置位，注释所称guard breach并未置位；lifecycle/quiesce失效只退回MISSION，诊断丢失。应记录guard failure cause并进入安全恢复。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M17-005",
+      "module": "M17",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/dft_scan_mbist_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dft_scan_mbist_controller.sv:L332-L349`",
+      "closure_predicate": "四域OCC capture pulse由`clk_sys`同一always_ff生成，未经过各目标clock controller/OCC/CDC；不能作为at-speed capture。需要每域真实OCC、glitch-free gating和post-insertion时序证据。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M17-006",
+      "module": "M17",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/dft_scan_mbist_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`dft_scan_mbist_controller.sv:L353-L367`",
+      "closure_predicate": "`mbist_start`在MEMORY_TEST期间保持level直到all done，不是每实例accepted launch pulse/handshake；done/fail又来自不同scan/MBIST domain却无CDC。需要per-instance controller和result capture。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M17-007",
+      "module": "M17",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/dft_scan_mbist_controller.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "top `L2177-L2211`；M01 omissions",
+      "closure_predicate": "scan out、MBIST start/diagnosis、OCC outputs无consumer；done/fail绑0；13个canonical ports含first-fault未接。当前无法执行或判定任何真实scan/MBIST。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M18-001",
+      "module": "M18",
+      "severity": "P1",
+      "status": "Evidence gap",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/multidie_stack_test_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`multidie_stack_test_wrapper.sv:L27-L40`",
+      "closure_predicate": "FPP、wrapper bypass/select widths均为1，evidence sentinel=0；不能代表6-die wrapper/FPP topology。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M18-002",
+      "module": "M18",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/multidie_stack_test_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`multidie_stack_test_wrapper.sv:L145-L170`",
+      "closure_predicate": "topology只比较 `assembly_topology_id[2:0]` 与present bitmap popcount；不同die身份/顺序/repair拓扑只要数量相同就通过。必须使用assembly manifest/chain descriptor。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M18-003",
+      "module": "M18",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/multidie_stack_test_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`multidie_stack_test_wrapper.sv:L178-L240`",
+      "closure_predicate": "没有任何状态转入 `SS_FPP_ACCESS`，该能力不可达；SERIAL直接跳TSV loopback。需由selected instruction/profile明确选择serial/FPP path。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M18-004",
+      "module": "M18",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/multidie_stack_test_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`multidie_stack_test_wrapper.sv:L195-L239,L367-L373`",
+      "closure_predicate": "`tsv_loopback_result`、`tsv_stuck_at_detected`、`fpp_rx`只异或到unused diagnostic，不参与state/verdict；只要instrument bits推进就能进入DONE，可能伪PASS。所有test result必须控制DONE/ERROR并留下diagnosis。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M18-005",
+      "module": "M18",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/multidie_stack_test_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`multidie_stack_test_wrapper.sv:L338-L365`",
+      "closure_predicate": "evidence=0时FPP输出固定0；result TDR只是本地shift register，stack final TDO在top未接回TAP。不存在可观测的FPP/stack result transport。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-M18-006",
+      "module": "M18",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "bba-rtl-coder",
+      "write_set": "rtl/dft/multidie_stack_test_wrapper.sv",
+      "write_permission": "scoped-write",
+      "work_package": "WP-RTL-SEC-DFT",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "top `L2218-L2249`；M01 omissions",
+      "closure_predicate": "loopback enables、wrapper controls、FPP TX/clock和instrument terminus均未接；13个diagnostic/first-fault ports遗漏。当前M18仅是不可验收的control skeleton。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-CBB-001",
+      "module": "CBB",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "upstream-frozen/reuse",
+      "write_set": "cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "write_permission": "read-only-reuse",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`src/cbb/rtl/gpgpu_chiplets_cbb.sv:L343-L386`",
+      "closure_predicate": "`alloc_id_i < IdWidth'(MaxOutstanding)` 在 `MaxOutstanding`为2的幂且等于ID空间上界时截断为0，例如8转成3-bit `0`，所有ID均判非法。比较常量必须扩到`IdWidth+1`或使用integer-safe arithmetic。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-CBB-002",
+      "module": "CBB",
+      "severity": "P1",
+      "status": "Contract gap",
+      "owner_role": "upstream-frozen/reuse",
+      "write_set": "cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "write_permission": "read-only-reuse",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "architecture-user-gate:no-invented-semantics",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M09/M12/M13/M16/M01 usage",
+      "closure_predicate": "CBB虽有10个modules，实际crossing仍混用M12私有FIFO、M13私有mailbox、M01跨文件引用M13 helper。编译顺序、constraint pattern、waiver和formal ownership不统一。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-CBB-003",
+      "module": "CBB",
+      "severity": "P1",
+      "status": "Potential",
+      "owner_role": "upstream-frozen/reuse",
+      "write_set": "cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "write_permission": "read-only-reuse",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "potential:focused-dynamic-or-formal-before-classify",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`cbb_pulse_toggle_sync`、`cbb_async_fifo_gray`",
+      "closure_predicate": "pulse toggle无法承载两个快于destination采样的事件；async FIFO independent reset没有system-level epoch/flush handshake。primitive需要usage precondition、reset contract和SVA，不能只靠结构模板。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-CBB-004",
+      "module": "CBB",
+      "severity": "P2",
+      "status": "Evidence gap",
+      "owner_role": "upstream-frozen/reuse",
+      "write_set": "cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "write_permission": "read-only-reuse",
+      "work_package": "WP-RTL-RAS-CDC",
+      "wp_depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "CBB file and reports",
+      "closure_predicate": "除parameter `initial assert`外，缺少独立unit formal、CDC constraints、mutation tests和版本化API。CBB被用于first-fault/AXI关键路径前应建立复用级qualification。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VGPU-001",
+      "module": "VGPU",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "upstream-frozen/reuse",
+      "write_set": "rtl/gpgpu/** (frozen)",
+      "write_permission": "read-only-exact-digest (FROZEN)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "server `parameters.scala` git status/hash；candidate manifest",
+      "closure_predicate": "权威 `parameters.scala` 在server worktree为modified，SHA-256 `7e1f31...36379`，但未被candidate封存；candidate也未封存resolved `parameters.json`、generator tool/version/command。285个generated SV存在，但bit-exact regeneration不可证明。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VGPU-002",
+      "module": "VGPU",
+      "severity": "P2",
+      "status": "Evidence gap",
+      "owner_role": "upstream-frozen/reuse",
+      "write_set": "rtl/gpgpu/** (frozen)",
+      "write_permission": "read-only-exact-digest (FROZEN)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "Verilator warnings",
+      "closure_predicate": "generated tree贡献大量`PINCONNECTEMPTY/UNUSEDSIGNAL`，但没有generator-owned warning baseline、分类waiver和版本对比。不能简单清零，也不能全部忽略；需把generated/canonical warning ownership分开。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VGPU-003",
+      "module": "VGPU",
+      "severity": "P0",
+      "status": "Evidence gap",
+      "owner_role": "upstream-frozen/reuse",
+      "write_set": "rtl/gpgpu/** (frozen)",
+      "write_permission": "read-only-exact-digest (FROZEN)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "M08 boundary；verification state",
+      "closure_predicate": "285个modules全层级可达只能证明结构展开；没有candidate-bound Ventus kernel/workgroup、cache/memory、completion或numeric workload结果。必须以server parameters生成的RTL运行Verilator+C++ P0 functional workload。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-001",
+      "module": "VER",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`verification_flow_state.json` revision 10；C27 ready-for-verification",
+      "closure_predicate": "canonical full verification state 仍绑定 C24 / `FAILED_TECHNICAL`：formal/coverage/release 未运行。C27 只有 RTL-stage static/WP-SYS evidence 和新的 handoff，尚未发生“clean re-run, no freshness inheritance”。因此不存在可用于 C27 system functional acceptance 的 full-flow 通过结果。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-002",
+      "module": "VER",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "semantic gate C1-C23",
+      "closure_predicate": "23项检查主要解析YAML/RDL/文本source rows，却把“port在contract中存在”当成“sealed top已连接”，因而与103个PINMISSING冲突。gate必须直接解析candidate elaborated hierarchy/netlist。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-003",
+      "module": "VER",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "C27 `rtl_artifact.json`；official Slang job；independent Verilator lint",
+      "closure_predicate": "artifact 声明 `lint_clean=true`，但 official 304-file Slang raw job 有20个 waived errors，独立 Verilator 有3,881 warnings。现有 artifact 没有按 tool/class 区分 clean、waived-clean、warning-baseline 与 compile-only。需绑定命令、版本、filelist、native-log hash、threshold 和 waiver policy，禁止单一布尔值覆盖不同证据等级。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-004",
+      "module": "VER",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "本目录 `evidence/`；本轮 lint digests",
+      "closure_predicate": "本轮 C27 candidate-local 304-file lint 原始结果已随本审计归档到 `evidence/`，但它不是 RTL flow 生成的 immutable candidate artifact。正式关闭仍要求 flow 内封存 command/result/native logs/filelist digest，不能用审计归档替代 candidate evidence。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-005",
+      "module": "VER",
+      "severity": "P0",
+      "status": "Confirmed",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "C27 WP-SYS stdout lines 11-26；mutation report",
+      "closure_predicate": "多个名为 E2E 的 check 实际为 vacuous/shallow pass：kernel launch 仅看到 `gpu_stub_state=0`，completion 只看到常量 `io_host_rsp=0`，`EPOCH_ADVANCED` 在 `before==after==0x0002` 时通过，first-fault 在 `L3_live=0/L4_cap=0/multi_prod=0` 时通过，`m_ff1` 因无 SEC competing stimulus 逃逸。该 test package 不能证明 host control、真实 launch、AXI backpressure、DRAM persistence 或 live first-fault；必须为每个场景定义非空 antecedent、事务 conservation 和 positive-control mutation。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-006",
+      "module": "VER",
+      "severity": "P0",
+      "status": "Evidence gap",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "no formal results",
+      "closure_predicate": "无AXI4/AXI4-Lite protocol properties、request/response conservation、arbiter fairness、first-fault onehot ACK、mailbox stability、FSM reachability证明。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-007",
+      "module": "VER",
+      "severity": "P0",
+      "status": "Evidence gap",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "no CDC/RDC results",
+      "closure_predicate": "19条architecture crossing未形成candidate-bound CDC inventory/constraints/report；reset removal、epoch distribution、M12/M13 mixed-domain问题未signoff。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-008",
+      "module": "VER",
+      "severity": "P1",
+      "status": "Evidence gap",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "evidence-gap:retain-fail-closed-no-guess",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "C27 ready-for-synth absent；no full coverage/physical/DFT results",
+      "closure_predicate": "无 candidate-bound functional/code/assertion coverage、STA/PPA、DFT insertion/ATPG/MBIST、BSDL/IEEE1838、supplier DRAM/TSV证据；`ready-for-synth` 明确不存在。不得声明性能、时序、功耗、coverage或standard compliance。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-009",
+      "module": "VER",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "`RTL-C-0027-LINT-304.result.json`；stdout；`rtl_static_report.json`",
+      "closure_predicate": "raw job 同时记录 `runner_status=pass`、`rc=5`、`expect_rc=0`、`declared_typed_status=unknown`，stdout 为 `Build failed: 20 errors`；stage report 随后以 prose 将20项设为 waived/status=pass。当前无独立 waiver ID、owner、expiry、scope 或 approval artifact。必须把 runner execution、tool verdict、waiver decision 和 stage verdict拆成 typed fields，并让 `expect_rc` mismatch 不能自动呈现 pass。",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    },
+    {
+      "id": "RTLDEF-VER-010",
+      "module": "VER",
+      "severity": "P1",
+      "status": "Confirmed",
+      "owner_role": "verification/harness",
+      "write_set": "(verification/evidence-ledger; not product RTL)",
+      "write_permission": "n/a (evidence/harness)",
+      "work_package": "WP-RTL-EVIDENCE-FREEZE",
+      "wp_depends_on": [],
+      "route": "confirmed:reproduce-then-edit-in-owner-scope",
+      "authority": "MAS/module+system contracts (target) vs C27 sealed bytes (impl); ARCH-R-0004 is verification_seed_successor only (no RTL semantic authority)",
+      "source_evidence": "RTL journal seq 186-188；`rtl_flow_state.json`；C27 WP-SYS stdout line 1；C27 reports/handoff",
+      "closure_predicate": "Durable journal events and current integration/static/review/release reports, artifact and handoff consistently prove that C27 was promoted. The defect is narrower but still real: the mutable flow-state mirror retains active=C13-pending and stage bindings to C26/C12, while the C27 raw simulation header labels candidate/verif_candidate as C24. These stale labels break evidence self-description but do not invalidate the durable promotion. Promotion must atomically update all mirror candidate IDs/digests/run tags, and gates must reject inconsistent snapshots or raw headers.",
+      "reproduction": "audit-cell + candidate-local Verilator/WP-SYS evidence; Confirmed=static-provable, Potential=needs-dynamic/formal, Evidence gap=needs-external-input"
+    }
+  ]
+}

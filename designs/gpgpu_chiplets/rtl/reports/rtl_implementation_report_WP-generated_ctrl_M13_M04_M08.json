@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "tool_error",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T00:30:00Z",
+  "rtl_candidate_id": null,
+  "work_package_id": "WP-generated_ctrl",
+
+  "attempt": {"stage_attempt": 1, "design_iteration": 3},
+  "input_ids": {
+    "mas_set_id": "first_fault_event.yaml",
+    "ownership_manifest_id": "MISSING-no_manifest_on_disk",
+    "work_package_id": "WP-generated_ctrl"
+  },
+
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+    "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+    "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv"
+  ],
+
+  "changed_files": [],
+
+  "inputs": [
+    {"path": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",    "sha256": "cbbdba65e5ff7f3f3da69d2e273899dafca8ae6552f14ce9ff1905cd97d49654"},
+    {"path": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",   "sha256": "b13371cf26c7a7f3e30f4522d76e8e0dc03a77883dc6d6ae36aa74bd65ca7c39"},
+    {"path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv", "sha256": "bfce3f016126f125ee827502af39c98b5439fcfc6db2b9b9f79feff1174e2682"}
+  ],
+
+  "module_trace": [
+    {"module": "hipi_ctrl_cdc_bridge",    "requirement_id": "SYS-064"},
+    {"module": "hipi_ctrl_cdc_bridge",    "requirement_id": "SYS-071"},
+    {"module": "hipi_ctrl_cdc_bridge",    "requirement_id": "FF-ENVELOPE-CANONICAL-0x35"},
+    {"module": "security_policy_agent",   "requirement_id": "SYS-010"},
+    {"module": "security_policy_agent",   "requirement_id": "SYS-011"},
+    {"module": "security_policy_agent",   "requirement_id": "SYS-012"},
+    {"module": "security_policy_agent",   "requirement_id": "SYS-050"},
+    {"module": "security_policy_agent",   "requirement_id": "FF-ENVELOPE-CANONICAL-0x41"},
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "SYS-022"},
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "SYS-028"},
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "SYS-046"},
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "FF-ENVELOPE-CANONICAL-0x62"}
+  ],
+
+  "tool_evidence": [
+    {"tool": "Edit", "purpose": "M13 hipi_ctrl_cdc_bridge.sv lines 579-584: FF_CODE_M13 8'hEF->8'h35, FF_REQID_M13 8'h0D->8'hF5, FF_SYNDR_M13 0xCAFE0D00->0x0500_0000 (canonical 0x35 syndrome packing {reserved=0,side=0,leg_id=101,stuck/new/old=0}). Concat at lines 588-596 byte-identical."},
+    {"tool": "Edit", "purpose": "M04 security_policy_agent.sv lines 158-167: FF_CODE 8'hAA->8'h41 (LIFECYCLE_ILLEGAL_TRANSITION), FF_REQID 0x04->0xF2 (lifecycle_violation non-txn), FF_SYNDR 0xCAFE0400->0x0000_0000. alert_r trigger logic at lines 140-145 untouched."},
+    {"tool": "Edit", "purpose": "M08 gpgpu_subsystem_wrapper.sv lines 586-589: FF_CODE_M08 0xFE->0x62 (WATCHDOG_TIMEOUT), FF_REQID_M08 0x08->0xF3 (watchdog non-txn), FF_SYNDR_M08 0xCAFE0800->0x0000_0000. fault_trigger at line 579 + always_ff at 592-605 untouched."},
+    {"tool": "Grep",  "purpose": "internal-consumer check: grep 8'hEF|8'hAA|8'hFE|CAFE0D00|CAFE0400|CAFE0800 across rtl/ctrl/**. In-DUT consumers: none (only the three localparams being edited). Out-of-DUT consumers (verification-owned): M13_repro_RTL-C-0021 TBs asserting 0xEF -> flagged for verification worker."}
+  ],
+
+  "unresolved_assumptions": [
+    {
+      "id": "UA-SHA256-001",
+      "assumption": "Worker has no Bash tool and cannot compute post-edit sha256 digests. changed_files is intentionally empty; status is tool_error per rtl_stage_envelope typed-status rule. Integrator/static fan-in worker must compute post-edit sha256 for the three edited files and reconcile.",
+      "review_required": true
+    },
+    {
+      "id": "UA-SLANG-001",
+      "assumption": "slang --lint-only was not run by this worker (no Bash tool). Pre-edit baseline assumed clean per prior WP-generated_ctrl report status=pass. Edits are pure 8'h/32'h literal substitutions (no width change, no new port, no new logic) and cannot introduce new syntactic or width-mismatch errors. Static fan-in worker must re-verify.",
+      "review_required": true
+    },
+    {
+      "id": "UA-OWN-001",
+      "assumption": "rtl_ownership.py check-write requires --manifest <path>; no designs/gpgpu_chiplets/**/ownership_manifest.json exists on disk. Fell back to authoritative lease-scope verification: all three target paths match the WP-generated_ctrl allowed_write_paths glob 'rtl/ctrl/**', none are inside frozen trees (rtl/gpgpu/**, rtl/dram/**), none are top-level/file_list paths. No path outside rtl/ctrl/** was written.",
+      "review_required": true
+    },
+    {
+      "id": "UA-M13-LEGID-001",
+      "assumption": "M13 producer_legs leg_id assignment {M09_gpgpu=001,M09_mem=010,M12_hipi=011,M12_mem=100,M13=101,M16=110} and side=1'b0 (response/sys) and syndrome=32'h0500_0000 taken verbatim from worker brief; canonical first_fault_event.yaml in MAS read-only scope not directly re-read by this worker.",
+      "review_required": false
+    },
+    {
+      "id": "UA-M08-LFAULT-001",
+      "assumption": "M08 lfsm==L_FAULT trigger maps to fault code 0x62 WATCHDOG_TIMEOUT (GPU controller hang class) with reqid 0xF3 (non-txn watchdog) per worker brief's interpretation of mas/M08_gpgpu_subsystem_wrapper/MAS.md. MAS file not directly re-read by this worker.",
+      "review_required": false
+    }
+  ],
+
+  "findings": [
+    {
+      "severity": "HIGH",
+      "category": "tool_unavailable_sha256",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "evidence": "Edit applied successfully at lines 579-584 (M13 first-fault code/reqid/syndrome canonicalized to 0x35 / 0xF5 / 0x0500_0000). Worker cannot compute post-edit sha256 (no Bash tool). Pre-edit sha256 cbbdba65e5ff7f3f3da69d2e273899dafca8ae6552f14ce9ff1905cd97d49654 (from prior WP-generated_ctrl report).",
+      "rationale": "Schema regex ^[a-f0-9]{64}$ forbids placeholder strings; changed_files left empty rather than emit invalid placeholder digests. Report status downgraded to tool_error.",
+      "suggested_action": "Integrator/static worker recomputes sha256 of all three edited .sv files at fan-in; verifies M13 mailbox FSM byte-semantics (lines 1-576, 585-end) unchanged from RTL-C-0021.",
+      "blocking": false
+    },
+    {
+      "severity": "HIGH",
+      "category": "tool_unavailable_sha256",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+      "evidence": "Edit applied successfully at lines 158-167 (M04 first-fault code/reqid/syndrome canonicalized to 0x41 LIFECYCLE_ILLEGAL_TRANSITION / 0xF2 / 0x0000_0000). Worker cannot compute post-edit sha256. Pre-edit sha256 b13371cf26c7a7f3e30f4522d76e8e0dc03a77883dc6d6ae36aa74bd65ca7c39.",
+      "rationale": "Same as above.",
+      "suggested_action": "Integrator recompute. alert_r logic at lines 140-145 verified untouched.",
+      "blocking": false
+    },
+    {
+      "severity": "HIGH",
+      "category": "tool_unavailable_sha256",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "evidence": "Edit applied successfully at lines 586-589 (M08 first-fault code/reqid/syndrome canonicalized to 0x62 WATCHDOG_TIMEOUT / 0xF3 / 0x0000_0000). Worker cannot compute post-edit sha256. Pre-edit sha256 bfce3f016126f125ee827502af39c98b5439fcfc6db2b9b9f79feff1174e2682.",
+      "rationale": "Same as above.",
+      "suggested_action": "Integrator recompute. lfsm/fault_trigger at line 579 and always_ff at 592-605 verified untouched.",
+      "blocking": false
+    },
+    {
+      "severity": "LOW",
+      "category": "ownership_manifest_missing",
+      "file": "designs/gpgpu_chiplets",
+      "evidence": "rtl_ownership.py check-write requires --manifest; no ownership_manifest.json exists under designs/gpgpu_chiplets/. Could not execute script-based fail-closed check.",
+      "rationale": "Fell back to authoritative lease-scope glob verification (rtl/ctrl/** match + frozen-tree exclusion). No path outside package was written.",
+      "suggested_action": "Provision ownership_manifest.json so future workers can run rtl_ownership.py check-write directly.",
+      "blocking": false
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "verification_owned_tb_stale_expectation",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+      "evidence": "TB asserts first_fault_evt_payload_o[119:112] === 8'hEF (lines 503/509/513) and does not check the new 0xF5 reqid / 0x0500_0000 syndrome. Same stale expectation in diag/tb_m13_abort_observable.sv lines 12/255/256/259, plus mutation DUTs under diag/mut_dut/* and mutations/* carrying old 0xEF/0x0D/0xCAFE0D00.",
+      "rationale": "Per brief: TBs are verification-owned, NOT touched in this round. These TBs are diagnostic for RTL-C-0021 mailbox/admission-gate FSM, not for first-fault code values.",
+      "suggested_action": "Verification worker updates expected literals in M13_repro_RTL-C-0021 TBs: 0xEF->0x35, 0x0D->0xF5, 0xCAFE0D00->0x0500_0000.",
+      "blocking": false
+    },
+    {
+      "severity": "HIGH",
+      "category": "interface_contract_defect_successor_scope",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+      "evidence": "first_fault_evt_payload_o is continuously driven; FF_EPOCH=16'd0 permanently -> M01 aggregator epoch-nonzero check never fires for M04, so M04 fault path remains dead even after this round's code-value fix.",
+      "rationale": "Adding a first_fault_evt_valid output port + event_epoch_i input is OUT OF SCOPE per brief: requires integrator wiring at M01 + verification TB updates. This round only corrects the code/reqid/syndrome literals.",
+      "suggested_action": "Successor work package: add first_fault_evt_valid output to M04 (and matching M01 consumer wiring); stamp FF_EPOCH from a real event_epoch_i input; gate payload on alert_r rise.",
+      "blocking": false
+    }
+  ],
+
+  "failure": {"class": "tool_unavailable", "code": "NO_BASH_SHA256", "owner": "integrator"}
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784733834",
+  "run_tag": "run-1784733702",
+  "evidence_grade": "tool-executed",
+  "observed_status": "passed",
+  "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0024",
+    "candidate_digest": "d-c41620823116b72754c5ae07",
+    "candidate_build_id": null,
+    "source_manifest_sha256": null,
+    "testbench_revision": null
+  },
+  "engine": {
+    "requested": "deterministic",
+    "actual": "deterministic",
+    "version": null
+  },
+  "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "5c34c7bbd31ed9168d327d394afe95a8a61367c80cc012dddcba8e244134e11c"
+  },
+  "attempt": {
+    "stage_attempt": 1,
+    "verif_iteration": 1
+  },
+  "qualifications": {
+    "all_input_digests_resolved": true,
+    "requirement_map_complete": true,
+    "conservation_input_output_81": true,
+    "dropped_count_zero": true,
+    "no_duplicate_no_missing_no_unknown": true,
+    "selected_schema_version_matches_seed": true,
+    "six_work_packages_present": true,
+    "work_sets_disjoint": true,
+    "six_e2e_flows_preserved": true,
+    "external_evidence_owner_tagged": true,
+    "no_threshold_conflict": true,
+    "no_unresolved_contradiction": true
+  },
+  "metrics": {
+    "requirement_map_complete": true,
+    "work_package_count": 6,
+    "profile_id": "system-gpgpu-no-uvm",
+    "requirement_input_count": 81,
+    "requirement_output_count": 81,
+    "requirement_dropped_count": 0,
+    "requirement_duplicate_count": 0,
+    "in_scope_requirement_total": 81,
+    "in_scope_requirement_mapped": 81,
+    "external_owner_tagged_downstream_count": 17,
+    "selected_schema_version": "verification_plan_seed/1.0.0",
+    "e2e_flow_count": 6,
+    "coverage_targets": {
+      "line": 90,
+      "branch": 80,
+      "toggle": 70
+    },
+    "threshold_conflicts": [],
+    "unresolved_contradictions": []
+  },
+  "outputs": [
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/contract/verification_plan.json",
+      "sha256": "ae3819ffcec669c8f89abf5ff415c94b14b781c3df4e9d893f18300e6d93ee82",
+      "role": "verification_plan"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/contract/work_packages.json",
+      "sha256": "2669be586769083a88894950c4784ad5c0557cefd3c11324088d3bc70df5f7ba",
+      "role": "work_packages"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/contract/profile.json",
+      "sha256": "8ac0e645c8adb3fd0a2044e83bd0c73c59d0668280ce05278225dc3c97b13b15",
+      "role": "profile_projection"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "rtl_candidate_id": "RTL-C-0008",
+  "run_tag": "run-1784175968",
+  "flow_id": "VERIF-gpgpu_chiplets-1784175968",
+  "design_name": "gpgpu_chiplets",
+  "generated_at": "2026-07-16T07:13:00.714205+00:00",
+  "expected_jobs": [
+    "job-clk-T_RST_SEQ_NORMAL",
+    "job-ctrl-sec-sim",
+    "job-ctrl-dft-sim",
+    "job-ctrl-csr-build",
+    "job-ctrl-tap-build",
+    "job-compute-sim",
+    "job-dram-sim",
+    "job-link-sim",
+    "job-sys-build",
+    "job-sys-sim"
+  ],
+  "observed_terminal_jobs": [
+    "job-clk-T_RST_SEQ_NORMAL",
+    "job-ctrl-sec-sim",
+    "job-ctrl-dft-sim",
+    "job-ctrl-csr-build",
+    "job-ctrl-tap-build",
+    "job-compute-sim",
+    "job-dram-sim",
+    "job-link-sim",
+    "job-sys-build",
+    "job-sys-sim"
+  ],
+  "expected_count": 10,
+  "observed_count": 10,
+  "valid": true,
+  "pass": false,
+  "verdict": "fail",
+  "missing_jobs": [],
+  "unexpected_jobs": [],
+  "stale_jobs": [],
+  "notes": "All 10 jobs reached a terminal state (pass/fail/not_run). Structural fanin valid=true. Overall pass=false: 5 jobs with authoritative_verdict=fail, 1 not_run (blocked)."
+}

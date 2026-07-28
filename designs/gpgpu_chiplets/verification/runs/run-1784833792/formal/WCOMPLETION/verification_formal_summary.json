@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "WCOMPLETION",
+  "source": "WCOMPLETION/fpv_proj/jg.log SUMMARY block (machine-emitted by JasperGold)",
+  "properties_considered": 926,
+  "assertions": {
+    "total": 464,
+    "proven": 458,
+    "cex": 3,
+    "undetermined": 3
+  },
+  "covers": {
+    "total": 462,
+    "covered": 88,
+    "unreachable": 0,
+    "undetermined": 374
+  },
+  "engine_mode": "Hp N Tri",
+  "session_runtime_s": 3475.22,
+  "peak_rss_GiB": 12.169,
+  "process_exit_status": 0
+}

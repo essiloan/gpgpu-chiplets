@@ -1,0 +1,16 @@
+{
+  "job_id": "wp-ctrl-sec-smoke",
+  "command": [
+    "/home/s8/.local/bin/iverilog",
+    "-g2012",
+    "-Wall",
+    "-o", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/job_logs/sim_sec",
+    "-f", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/file_list_sec.f"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 120,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/job_logs",
+  "expect_rc": 0
+}

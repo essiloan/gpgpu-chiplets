@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0.0",
+  "generated_on": "2026-07-13",
+  "design": "gpgpu_chiplets",
+  "diagram_count": 19,
+  "canonical_module_count": 18,
+  "diagrams": [
+    {
+      "id": "SYS",
+      "title": "GPGPU Chiplets Full-System Architecture Flow",
+      "dot": "src/00_full_system_architecture_flow.dot",
+      "svg": "svg/00_full_system_architecture_flow.svg",
+      "markdown": "00_full_system_architecture_flow.md",
+      "module_dir": null,
+      "sources": [
+        "mas.md",
+        "module_tree.md",
+        "datapath/top_level_datapath.md",
+        "fsm/top_level_coordination_fsm.md"
+      ]
+    },
+    {
+      "id": "M01",
+      "title": "M01 gpgpu_chiplet_top Integration Flow",
+      "dot": "src/M01_gpgpu_chiplet_top_flow.dot",
+      "svg": "svg/M01_gpgpu_chiplet_top_flow.svg",
+      "markdown": "M01_gpgpu_chiplet_top_flow.md",
+      "module_dir": "M01_gpgpu_chiplet_top",
+      "sources": [
+        "M01_gpgpu_chiplet_top/MAS.md",
+        "M01_gpgpu_chiplet_top/datapath.md",
+        "M01_gpgpu_chiplet_top/FSM.md"
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "M02 Clock and Reset Management Flow",
+      "dot": "src/M02_clock_reset_manager_flow.dot",
+      "svg": "svg/M02_clock_reset_manager_flow.svg",
+      "markdown": "M02_clock_reset_manager_flow.md",
+      "module_dir": "M02_clock_reset_manager",
+      "sources": [
+        "M02_clock_reset_manager/MAS.md",
+        "M02_clock_reset_manager/datapath.md",
+        "M02_clock_reset_manager/FSM.md"
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "M03 Local System Controller Flow",
+      "dot": "src/M03_local_system_controller_flow.dot",
+      "svg": "svg/M03_local_system_controller_flow.svg",
+      "markdown": "M03_local_system_controller_flow.md",
+      "module_dir": "M03_local_system_controller",
+      "sources": [
+        "M03_local_system_controller/MAS.md",
+        "M03_local_system_controller/datapath.md",
+        "M03_local_system_controller/FSM.md"
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "M04 Security Policy Agent Flow",
+      "dot": "src/M04_security_policy_agent_flow.dot",
+      "svg": "svg/M04_security_policy_agent_flow.svg",
+      "markdown": "M04_security_policy_agent_flow.md",
+      "module_dir": "M04_security_policy_agent",
+      "sources": [
+        "M04_security_policy_agent/MAS.md",
+        "M04_security_policy_agent/datapath.md",
+        "M04_security_policy_agent/FSM.md"
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "M05 System CSR and Ownership Flow",
+      "dot": "src/M05_system_csr_flow.dot",
+      "svg": "svg/M05_system_csr_flow.svg",
+      "markdown": "M05_system_csr_flow.md",
+      "module_dir": "M05_system_csr",
+      "sources": [
+        "M05_system_csr/MAS.md",
+        "M05_system_csr/datapath.md",
+        "M05_system_csr/FSM.md"
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "M06 Control Ingress Ownership Flow",
+      "dot": "src/M06_ctrl_ingress_mux_flow.dot",
+      "svg": "svg/M06_ctrl_ingress_mux_flow.svg",
+      "markdown": "M06_ctrl_ingress_mux_flow.md",
+      "module_dir": "M06_ctrl_ingress_mux",
+      "sources": [
+        "M06_ctrl_ingress_mux/MAS.md",
+        "M06_ctrl_ingress_mux/datapath.md",
+        "M06_ctrl_ingress_mux/FSM.md"
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "M07 AXI-Lite Control Fabric Flow",
+      "dot": "src/M07_axil_ctrl_fabric_1m2s_flow.dot",
+      "svg": "svg/M07_axil_ctrl_fabric_1m2s_flow.svg",
+      "markdown": "M07_axil_ctrl_fabric_1m2s_flow.md",
+      "module_dir": "M07_axil_ctrl_fabric_1m2s",
+      "sources": [
+        "M07_axil_ctrl_fabric_1m2s/MAS.md",
+        "M07_axil_ctrl_fabric_1m2s/datapath.md",
+        "M07_axil_ctrl_fabric_1m2s/FSM.md"
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "M08 GPGPU Subsystem Wrapper Flow",
+      "dot": "src/M08_gpgpu_subsystem_wrapper_flow.dot",
+      "svg": "svg/M08_gpgpu_subsystem_wrapper_flow.svg",
+      "markdown": "M08_gpgpu_subsystem_wrapper_flow.md",
+      "module_dir": "M08_gpgpu_subsystem_wrapper",
+      "sources": [
+        "M08_gpgpu_subsystem_wrapper/MAS.md",
+        "M08_gpgpu_subsystem_wrapper/datapath.md",
+        "M08_gpgpu_subsystem_wrapper/FSM.md"
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "M09 GPGPU-to-Memory CDC Flow",
+      "dot": "src/M09_gpgpu_mem_cdc_bridge_flow.dot",
+      "svg": "svg/M09_gpgpu_mem_cdc_bridge_flow.svg",
+      "markdown": "M09_gpgpu_mem_cdc_bridge_flow.md",
+      "module_dir": "M09_gpgpu_mem_cdc_bridge",
+      "sources": [
+        "M09_gpgpu_mem_cdc_bridge/MAS.md",
+        "M09_gpgpu_mem_cdc_bridge/datapath.md",
+        "M09_gpgpu_mem_cdc_bridge/FSM.md"
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "M10 AXI Memory Fabric Flow",
+      "dot": "src/M10_axi_mem_fabric_2m1s_flow.dot",
+      "svg": "svg/M10_axi_mem_fabric_2m1s_flow.svg",
+      "markdown": "M10_axi_mem_fabric_2m1s_flow.md",
+      "module_dir": "M10_axi_mem_fabric_2m1s",
+      "sources": [
+        "M10_axi_mem_fabric_2m1s/MAS.md",
+        "M10_axi_mem_fabric_2m1s/datapath.md",
+        "M10_axi_mem_fabric_2m1s/FSM.md"
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "M11 HIPI Endpoint Flow",
+      "dot": "src/M11_hipi_endpoint_flow.dot",
+      "svg": "svg/M11_hipi_endpoint_flow.svg",
+      "markdown": "M11_hipi_endpoint_flow.md",
+      "module_dir": "M11_hipi_endpoint",
+      "sources": [
+        "M11_hipi_endpoint/MAS.md",
+        "M11_hipi_endpoint/datapath.md",
+        "M11_hipi_endpoint/FSM.md"
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "M12 HIPI-to-Memory CDC Flow",
+      "dot": "src/M12_hipi_mem_cdc_bridge_flow.dot",
+      "svg": "svg/M12_hipi_mem_cdc_bridge_flow.svg",
+      "markdown": "M12_hipi_mem_cdc_bridge_flow.md",
+      "module_dir": "M12_hipi_mem_cdc_bridge",
+      "sources": [
+        "M12_hipi_mem_cdc_bridge/MAS.md",
+        "M12_hipi_mem_cdc_bridge/datapath.md",
+        "M12_hipi_mem_cdc_bridge/FSM.md"
+      ]
+    },
+    {
+      "id": "M13",
+      "title": "M13 HIPI Control CDC Flow",
+      "dot": "src/M13_hipi_ctrl_cdc_bridge_flow.dot",
+      "svg": "svg/M13_hipi_ctrl_cdc_bridge_flow.svg",
+      "markdown": "M13_hipi_ctrl_cdc_bridge_flow.md",
+      "module_dir": "M13_hipi_ctrl_cdc_bridge",
+      "sources": [
+        "M13_hipi_ctrl_cdc_bridge/MAS.md",
+        "M13_hipi_ctrl_cdc_bridge/datapath.md",
+        "M13_hipi_ctrl_cdc_bridge/FSM.md"
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "M14 DRAM Stack Controller Flow",
+      "dot": "src/M14_dram_stack_controller_flow.dot",
+      "svg": "svg/M14_dram_stack_controller_flow.svg",
+      "markdown": "M14_dram_stack_controller_flow.md",
+      "module_dir": "M14_dram_stack_controller",
+      "sources": [
+        "M14_dram_stack_controller/MAS.md",
+        "M14_dram_stack_controller/datapath.md",
+        "M14_dram_stack_controller/FSM.md"
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "M15 MEM1G_4H DRAM Blackbox Flow",
+      "dot": "src/M15_dram_stack_blackbox_flow.dot",
+      "svg": "svg/M15_dram_stack_blackbox_flow.svg",
+      "markdown": "M15_dram_stack_blackbox_flow.md",
+      "module_dir": "M15_dram_stack_blackbox",
+      "sources": [
+        "M15_dram_stack_blackbox/MAS.md",
+        "M15_dram_stack_blackbox/datapath.md",
+        "M15_dram_stack_blackbox/FSM.md"
+      ]
+    },
+    {
+      "id": "M16",
+      "title": "M16 JTAG TAP and Debug Gateway Flow",
+      "dot": "src/M16_jtag_tap_debug_gateway_flow.dot",
+      "svg": "svg/M16_jtag_tap_debug_gateway_flow.svg",
+      "markdown": "M16_jtag_tap_debug_gateway_flow.md",
+      "module_dir": "M16_jtag_tap_debug_gateway",
+      "sources": [
+        "M16_jtag_tap_debug_gateway/MAS.md",
+        "M16_jtag_tap_debug_gateway/datapath.md",
+        "M16_jtag_tap_debug_gateway/FSM.md"
+      ]
+    },
+    {
+      "id": "M17",
+      "title": "M17 Scan, OCC and MBIST Controller Flow",
+      "dot": "src/M17_dft_scan_mbist_controller_flow.dot",
+      "svg": "svg/M17_dft_scan_mbist_controller_flow.svg",
+      "markdown": "M17_dft_scan_mbist_controller_flow.md",
+      "module_dir": "M17_dft_scan_mbist_controller",
+      "sources": [
+        "M17_dft_scan_mbist_controller/MAS.md",
+        "M17_dft_scan_mbist_controller/datapath.md",
+        "M17_dft_scan_mbist_controller/FSM.md"
+      ]
+    },
+    {
+      "id": "M18",
+      "title": "M18 Multidie Stack Test Wrapper Flow",
+      "dot": "src/M18_multidie_stack_test_wrapper_flow.dot",
+      "svg": "svg/M18_multidie_stack_test_wrapper_flow.svg",
+      "markdown": "M18_multidie_stack_test_wrapper_flow.md",
+      "module_dir": "M18_multidie_stack_test_wrapper",
+      "sources": [
+        "M18_multidie_stack_test_wrapper/MAS.md",
+        "M18_multidie_stack_test_wrapper/datapath.md",
+        "M18_multidie_stack_test_wrapper/FSM.md"
+      ]
+    }
+  ]
+}

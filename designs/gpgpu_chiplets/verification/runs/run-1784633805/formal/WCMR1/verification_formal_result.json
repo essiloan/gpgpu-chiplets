@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "WCMR1",
+  "properties": [
+    {
+      "property_id": "wp_wcmr1_fpv_top.P_ALLOC_NO_LIVE_REUSE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined"
+    }
+  ]
+}

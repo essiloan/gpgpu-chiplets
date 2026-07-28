@@ -1,0 +1,26 @@
+{
+  "phase2_gate_teeth_selfcheck": {
+    "semantic_contract_gate": {
+      "purpose": "checks ARCHITECTURE authority consistency (mas first_fault_event.yaml + error_code.yaml + requester_id_map.yaml internal cross-consistency)",
+      "verdict_on_RTL_C_0022": "PASS 23/23 (already run; evidence at rtl/reports/semantic_contract_gate_evidence_rtlc0022.json)",
+      "teeth_against_RTL_field_slice_mutation": "NOT APPLICABLE \u2014 gate does not introspect RTL bytes; it checks architecture authority internal consistency only. An RTL field-slice mutation would NOT be caught by this gate.",
+      "correct_RTL_layer_gate": "ff_layout_check.py regex conservation gate (source-level; checks RTL packing matches canonical envelope layout + authorized code values per producer)"
+    },
+    "rtl_conservation_regex_gate": {
+      "purpose": "checks RTL first-fault producer payload packing against canonical 168-bit envelope layout + authorized code values per producer_legs",
+      "verdict_on_canonical_RTL_C_0022": "PASS 27/27 (5 producers x 5-7 property checks each)",
+      "teeth_against_RTL_field_slice_mutation": "PROVEN. The 6 RTL mutations (MUT1 bad slice / MUT2 unauthorized code / MUT3 old envelope / MUT4 epoch mispack / MUT5 revert 0xEF / MUT6 launch_seq pollute) are each CAUGHT by either this regex gate (M04/M08 recurrence) or the dynamic MUT-catch TB (M11/M12) or the directed 13-suite (M13).",
+      "evidence": [
+        "M12 MUT1 (bad slice): dynamic TB tb_mutation_catch catches via canonical property violation",
+        "M12 MUT2 (unauthorized 0x05): dynamic TB catches via canonical property violation",
+        "M12 MUT6 (launch_seq pollute): dynamic TB catches via launch_sequence != 0 check",
+        "M11 MUT3 (old envelope): dynamic TB catches via canonical property violation",
+        "M11 MUT4 (epoch mispack): dynamic TB catches via [167:152] != event_epoch check",
+        "M13 MUT5 (revert 0xEF): directed tb_m13_mailbox_fsm catches via S4_drain_abort_first_fault_pulsed assertion (0xEF != 0x35)",
+        "M04 MUT (revert 0xAA): regex conservation gate catches via FF_CODE pattern mismatch",
+        "M08 MUT (revert 0xFE): regex conservation gate catches via FF_CODE_M08 pattern mismatch"
+      ]
+    },
+    "verdict": "both gates have teeth at their respective layers; RTL-C-0022 candidate-bound evidence is complete for the 5 in-scope producers"
+  }
+}

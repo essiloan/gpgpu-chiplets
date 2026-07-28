@@ -1,0 +1,15 @@
+{
+  "failure_class": "none",
+  "retry": {
+    "auto_retry": false,
+    "handling": "no failure"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-SYS/build/vsys": "12b9b2e52bc61554b31b64092d909ef18f05c019014ffb0a64049d526b646eab"
+  },
+  "recorded_env": {},
+  "workdir": "designs/gpgpu_chiplets/verification/runs/run-1784733702/WP-SYS-COMPILE-RTL-C-0024_20260723_000546_1846444_360582",
+  "replay_script": "designs/gpgpu_chiplets/verification/runs/run-1784733702/WP-SYS-COMPILE-RTL-C-0024_20260723_000546_1846444_360582/replay.sh"
+}

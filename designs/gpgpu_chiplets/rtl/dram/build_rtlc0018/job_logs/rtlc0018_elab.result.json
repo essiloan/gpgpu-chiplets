@@ -1,0 +1,18 @@
+{
+  "runner_status": "pass",
+  "job_id": "rtlc0018_elab",
+  "command": "source /opt/rh/gcc-toolset-13/enable && /home/s8/.local/bin/verilator --lint-only --timing -Wall -Wno-fatal -Wno-UNUSEDPARAM -Wno-UNUSED -Wno-DECLFILENAME -Wno-PINCONNECTEMPTY --top-module dram_stack_controller dram_stack_controller.sv 2>&1 | tail -30; echo \"elab_rc=${PIPESTATUS[0]}\"",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram",
+  "rc": 0,
+  "expect_rc": null,
+  "timed_out": false,
+  "timeout_s": 300,
+  "terminating_signal": null,
+  "duration_s": 0.174,
+  "declared_typed_status": "unknown",
+  "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/build_rtlc0018/job_logs/rtlc0018_elab.stdout.log",
+  "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/build_rtlc0018/job_logs/rtlc0018_elab.stderr.log",
+  "stdout_bytes": 2822,
+  "stderr_bytes": 0
+}

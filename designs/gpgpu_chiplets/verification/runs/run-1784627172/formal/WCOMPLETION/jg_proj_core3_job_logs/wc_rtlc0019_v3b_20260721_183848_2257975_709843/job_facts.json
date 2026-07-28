@@ -1,0 +1,13 @@
+{
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784627172/formal/WCOMPLETION/jg_proj_core3_job_logs/wc_rtlc0019_v3b_20260721_183848_2257975_709843",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784627172/formal/WCOMPLETION/jg_proj_core3_job_logs/wc_rtlc0019_v3b_20260721_183848_2257975_709843/replay.sh"
+}

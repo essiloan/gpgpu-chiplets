@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_module_contract.schema.json",
+  "title": "Architecture Module Contract (cadence_harness)",
+  "description": "The canonical per-module contract (plan §8.3), authored by a bba-arch-module worker for ONE work package into designs/<name>/architecture/contracts/modules/<M>.yaml (+ JSON projection). It is the authority for a module's ports, CBB instances, FSMs, counters, requirement links and downstream obligations; the derived port_tables.md / interface_skeleton / SVA templates are GENERATED from it (never hand-authored). module_ports is the canonical authority fact-class for this module (registry entry); connections are owned by the connection graph, not here (a port only declares its connection_id + semantic). Counters carry the full §8.5 field set so the H4 counter check can prove max_representable(width) >= threshold and reverse-discover every safety counter. One file = one module; module_id MUST be unique across the design.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_name", "module_id", "rtl_name", "clock_domains", "reset_domains", "ports"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "module_id": {"type": "string", "pattern": "^M[0-9A-Za-z_]+$", "description": "Stable module id (e.g. M11, M_D2D). Unique across the design; referenced by the connection graph endpoints and module_tree."},
+    "rtl_name": {"type": "string", "description": "The concrete RTL module name the RTL stage will implement (the interface skeleton is generated under this name)."},
+    "owner_package_id": {"type": ["string", "null"], "description": "The SOLE work package permitted to author this module contract."},
+    "clock_domains": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Clock domain ids this module lives in. MUST reference domains owned by the clock/reset authority (cross-checked at fan-in / AC-G08)."},
+    "reset_domains": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "ports": {
+      "type": "array",
+      "description": "Every port of the module. This array IS the canonical module_ports authority for this module — the port table + interface skeleton are derived from it. Reverse coverage (AC-G05) requires every input have a legal driver and every output a legal sink in the connection graph.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "direction", "width", "semantic"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "direction": {"type": "string", "enum": ["in", "out", "inout"]},
+          "width": {"type": ["integer", "string"], "description": "Bit width. Integer, or a parameter expression string (e.g. DATA_W). String widths are resolved against the module parameters at AC-G10 width arithmetic."},
+          "semantic": {"type": "string", "description": "The connection semantic this port carries (e.g. first_fault_event, axi_aw, csr_rdata). Endpoints with the same semantic are matched by the connection graph."},
+          "connection_id": {"type": ["string", "null"], "description": "The connection this port participates in (CONN-*). A port with no connection_id is an unconnected endpoint the graph check (H4) will flag unless declared optional."},
+          "clock_domain": {"type": ["string", "null"], "description": "Overrides the module clock domain for this port (CDC boundary ports)."},
+          "reset_domain": {"type": ["string", "null"]},
+          "optional": {"type": "boolean", "default": false, "description": "Explicitly optional/unconnected-legal port (excludes it from the reverse-coverage denominator with a declared reason)."}
+        }
+      }
+    },
+    "instances": {
+      "type": "array",
+      "description": "CBB (component building block) instantiations (plan §8.3). Architecture instantiates matched CBBs rather than re-authoring; provenance is recorded so the reviewer can reproduce the binding.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["instance", "cbb"],
+        "properties": {
+          "instance": {"type": "string", "description": "Instance name (e.g. u_replay_fifo)."},
+          "cbb": {"type": "string", "description": "CBB id being instantiated (e.g. cbb_async_fifo_gray). Must resolve in the CBB manifest (provenance)."},
+          "parameters": {"type": "object", "description": "Instance parameter overrides (e.g. DataWidth, Depth)."}
+        }
+      }
+    },
+    "fsms": {
+      "type": "array",
+      "description": "FSM contracts owned by this module (plan §8.5). Referenced by fsm_refs and consumed by the H4 FSM reachability/priority check.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fsm_id", "states", "reset_state"],
+        "properties": {
+          "fsm_id": {"type": "string", "pattern": "^FSM-[A-Za-z0-9_.-]+$"},
+          "states": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "reset_state": {"type": "string", "description": "Initial state after reset. MUST be a member of states."},
+          "transitions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": {"from": {"type": "string"}, "to": {"type": "string"}, "guard": {"type": ["string", "null"]}, "priority": {"type": ["integer", "null"]}}}},
+          "terminal_states": {"type": "array", "items": {"type": "string"}, "description": "States with no legal exit. A terminal state that is NOT an intended sink is a dead-terminal defect (H4 FSM mutation)."}
+        }
+      }
+    },
+    "counters": {
+      "type": "array",
+      "description": "Counter contracts (plan §8.5). MUST carry the full field set so the H4 counter check can prove the static invariant max_representable(width) >= threshold, exact-equality only if the threshold is reachable, and up/down direction agrees with the exit comparator. A count[N:0]==THRESHOLD guard is a bug unless 2^(N+1) > THRESHOLD.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["counter_id", "width", "direction", "threshold", "comparator"],
+        "properties": {
+          "counter_id": {"type": "string", "pattern": "^CTR-[A-Za-z0-9_.-]+$"},
+          "width": {"type": "integer", "minimum": 1, "description": "Register width in bits. max_representable = 2^width - 1."},
+          "direction": {"type": "string", "enum": ["up", "down", "up_down"]},
+          "init": {"type": ["integer", "string", "null"]},
+          "reload": {"type": ["integer", "string", "null"]},
+          "increment": {"type": ["integer", "string", "null"]},
+          "threshold": {"type": ["integer", "string"], "description": "The compared threshold. Integer thresholds are checked against max_representable(width) at AC-G07."},
+          "comparator": {"type": "string", "enum": ["==", ">=", "<=", ">", "<", "!="], "description": "Exit comparator. An '==' comparator on a threshold not exactly reachable by the counter's step from init is a dead-guard defect."},
+          "saturation": {"type": ["string", "null"], "enum": ["saturate", "wrap", "none", null]},
+          "priority": {"type": ["integer", "null"]},
+          "bound_unit": {"type": ["string", "null"], "description": "What the count bounds (cycles, transactions, retries, ...)."},
+          "consuming_transition": {"type": ["string", "null"], "description": "The FSM transition or action the terminal count drives (e.g. FSM-M11-LINK:LINK_DOWN)."},
+          "illegal_state": {"type": ["string", "null"]},
+          "terminal_behavior": {"type": ["string", "null"], "description": "Behavior at threshold (drain, abort, fatal escalate, ...)."},
+          "source_derivation": {"type": ["string", "null"], "description": "Where the threshold value comes from (requirement id, protocol clause)."},
+          "safety_relevant": {"type": "boolean", "default": false, "description": "Marks a timeout/retry/watchdog/drain/recovery/fatal/first-fault/bounded-progress counter — the AC-G07 reverse-discovery population."}
+        }
+      }
+    },
+    "fsm_refs": {"type": "array", "items": {"type": "string"}, "description": "FSM ids this module references (may be owned elsewhere)."},
+    "counter_refs": {"type": "array", "items": {"type": "string"}},
+    "requirements": {"type": "array", "items": {"type": "string"}, "description": "requirement_ids this module contributes to satisfying (traceability closure)."},
+    "obligations": {"type": "array", "items": {"type": "string"}, "description": "obligation_ids this module defers downstream (e.g. OBL-M11-FORMAL-01)."}
+  }
+}

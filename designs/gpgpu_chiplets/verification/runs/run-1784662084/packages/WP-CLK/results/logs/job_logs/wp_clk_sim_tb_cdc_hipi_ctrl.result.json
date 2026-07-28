@@ -1,0 +1,22 @@
+{
+  "runner_status": "pass",
+  "job_id": "wp_clk_sim_tb_cdc_hipi_ctrl",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work/obj_tb_cdc_hipi_ctrl/Vtb_cdc_hipi_ctrl",
+    "+verilator+coverage+file+/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work/cov_tb_cdc_hipi_ctrl/coverage.dat",
+    "+verilator+rand+reset+2"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work",
+  "rc": 0,
+  "expect_rc": 0,
+  "timed_out": false,
+  "timeout_s": 180,
+  "terminating_signal": null,
+  "duration_s": 0.033,
+  "declared_typed_status": "unknown",
+  "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/logs/job_logs/wp_clk_sim_tb_cdc_hipi_ctrl.stdout.log",
+  "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/logs/job_logs/wp_clk_sim_tb_cdc_hipi_ctrl.stderr.log",
+  "stdout_bytes": 1933,
+  "stderr_bytes": 0
+}

@@ -1,0 +1,25 @@
+{
+  "pass": false,
+  "gate_type": "verif",
+  "gate_name": "Verification Release Gate",
+  "timestamp": "2026-07-25T06:00:48.137818+00:00",
+  "checks": {
+    "signoff_dimensions_pass": {
+      "pass": false
+    },
+    "promotion_accepted": {
+      "pass": false
+    },
+    "candidate_identity_present": {
+      "pass": true
+    },
+    "formal_required_satisfied": {
+      "pass": true
+    },
+    "lesson_captured": {
+      "pass": true
+    }
+  },
+  "warnings": {},
+  "summary": "3/5 checks passed"
+}

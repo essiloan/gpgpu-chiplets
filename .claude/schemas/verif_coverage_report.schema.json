@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verif_coverage_report.schema.json",
+  "title": "Verif Coverage Report (cadence_harness)",
+  "description": "Coverage-stage report: rolls up the verification_metric_ledger (per-backend, never merged) into critical-hole accounting and requirement-closure state, and points at the proposed closure/exclusion changes. Inlines verif_stage_envelope via allOf. bba-guru-verification refactor plan §8.2/§9.6.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "verif_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "verif_coverage_report"},
+    "stage": {"const": "coverage"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["metric_ledger_ref", "critical_holes"],
+      "properties": {
+        "metric_ledger_ref": {"type": "string", "description": "Path/digest of the verification_metric_ledger.json this report rolls up."},
+        "critical_holes": {"type": "integer", "minimum": 0, "description": "Uncovered bins mapped to must-close requirements with no approved waiver. Non-zero blocks release."},
+        "requirement_closure_ref": {"type": ["string", "null"], "description": "Path to verification_requirement_closure.json (8-state model per requirement)."},
+        "closure_proposal_ref": {"type": ["string", "null"], "description": "Path to the proposed exclusion/waiver/testpoint changes needed to close remaining holes (proposal only — never self-authorized)."}
+      }
+    }
+  }
+}

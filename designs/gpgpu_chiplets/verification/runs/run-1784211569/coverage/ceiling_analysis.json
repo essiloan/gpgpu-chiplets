@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_ceiling_analysis",
+  "run_tag": "run-1784211569",
+  "rtl_candidate_id": "RTL-C-0009",
+  "authorized_exclusion": "M15 dram_stack_blackbox store_q[*].data / store_q[*].check (non-synthesizable behavioral storage data content) ONLY",
+  "decisive_finding": {
+    "store_q_data_check_toggle_points": 0,
+    "explanation": "Verilator does not emit per-bit TOGGLE coverage points for the large unpacked storage array store_q[0:SPARSE_DEPTH-1]. The store_q data/check bits appear ONLY in branch/expression coverage as .valid/address comparisons (e.g. (store_q[ridx])[1120]==0), which are CONTROL-relevant hit/uninit decisions and are NOT excludable. Therefore the authorized exclusion removes 0 toggle points: eligible toggle == raw toggle == 28.9%."
+  },
+  "raw_vs_eligible": {
+    "toggle": {"raw": {"cov": 13187, "tot": 45636, "pct": 28.9}, "eligible": {"cov": 13187, "tot": 45636, "pct": 28.9}, "excluded": 0},
+    "line":   {"raw": {"cov": 706, "tot": 907, "pct": 77.8},  "eligible": {"cov": 706, "tot": 907, "pct": 77.8},  "excluded": 0},
+    "branch": {"raw": {"cov": 789, "tot": 1148, "pct": 68.7}, "eligible": {"cov": 789, "tot": 1148, "pct": 68.7}, "excluded": 0}
+  },
+  "toggle_by_class": {
+    "frozen_GPGPU_stub":     {"cov": 4746, "tot": 12480, "pct": 38.0, "excludable": "no (frozen IP; not part of this round's authorization)"},
+    "M14_product_control":   {"cov": 1306, "tot": 9972,  "pct": 13.1, "excludable": "NO — product control FSM/timer/handshake/counters"},
+    "other_project_RTL":     {"cov": 3457, "tot": 8322,  "pct": 41.5, "excludable": "NO — synthesizable product RTL"},
+    "TB_only":               {"cov": 2554, "tot": 8578,  "pct": 29.8, "excludable": "not authorized this round"},
+    "M15_behavioral_model":  {"cov": 741,  "tot": 4564,  "pct": 16.2, "excludable": "only store_q.data/.check = 0 toggle points; the rest is M15 product control (bb_state/refresh/lat/cmd/ret/handshake) = PROTECTED"},
+    "DRAM_wrap":             {"cov": 383,  "tot": 1720,  "pct": 22.3, "excludable": "NO — product wrapper"}
+  },
+  "ceiling_math": {
+    "after_authorized_exclusion": "28.9% (0 points removed)",
+    "hypothetical_if_entire_M15_behavioral_removed_NOT_AUTHORIZED": "(13187-741)/(45636-4564) = 12446/41072 = 30.3%",
+    "conclusion": "70% system toggle is MATHEMATICALLY UNREACHABLE after the single authorized exclusion. Even removing the entire (unauthorized) M15 behavioral model reaches only 30.3%. The gap lives in product control logic (M14 13.1%) and wide synthesizable/frozen datapaths (other_project_RTL 41.5%, frozen_GPGPU 38.0%), which the user forbade excluding."
+  },
+  "policy": "Per user directive: DO NOT stack additional exclusions. Submit this ceiling analysis and remain verification-blocked on the toggle gate. No threshold lowering, no waivers.",
+  "raw_coverage_retained": true
+}

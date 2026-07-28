@@ -1,0 +1,87 @@
+# GPGPU Chiplets — Multiclock MMMC Scenarios (SYS-075)
+# Authority for bb-create-sdc scenario/corner/mode matrix.
+# Architect never writes SDC (SDC_OWNERSHIP); this artifact defines the required modes.
+# Idea source: idea/05 §Power intent、CDC/RDC 与 MMMC closure.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+active_clock_plan_id: CLKPLAN_F0_500
+
+selected_plan:
+  id: CLKPLAN_F0_500
+  clk_sys_mhz: 500
+  clk_gpgpu_mhz: 500
+  clk_mem_mhz: 500
+  clk_hipi_mhz: 500
+  status: authoritative
+  selection_state: selected
+  selectable_at_runtime: false
+
+ancillary_clocks:
+  ref_clk: { freq_mhz: 25, period_ns: 40.0, status: modeled_reference_input }
+  clk_hipi_sb: { freq_mhz: 250, period_ns: 4.0, mode: SDR, status: authoritative }
+  hipi_tx_rx_forwarded: { freq_mhz: 4000, period_ns: 0.25, mode: DDR, io_rate_gbps: 8, status: modeled_phy_blackbox }
+  jtag_tck: { nominal_mhz: 25, max_mhz: 50, status: authoritative_project_profile }
+  scan_shift_clk: { max_mhz: 50, status: authoritative_project_profile }
+
+evaluated_not_selected:
+  - id: CLKPLAN_F1_1000
+    clk_sys_mhz: 500
+    clk_gpgpu_mhz: 1000
+    clk_mem_mhz: 1000
+    clk_hipi_mhz: 1000
+    status: evaluated_not_selected
+  - id: CLKPLAN_F2_2000
+    clk_sys_mhz: 500
+    clk_gpgpu_mhz: 2000
+    clk_mem_mhz: 2000
+    clk_hipi_mhz: 2000
+    status: evaluated_not_selected
+
+required_mmmc_modes:
+  - functional_setup
+  - functional_hold
+  - reset_recovery
+  - clock_gated_idle
+  - hipi_sideband_250mhz
+  - phy_blackbox_boundary_4ghz_ddr
+  - scan_shift_50mhz
+  - occ_capture_per_500mhz_domain
+
+clock_relationship_default: asynchronous  # four roots independent-by-default
+clock_relationship_future_narrowing: >-
+  Only reproducible common-PLL/generated-clock + phase/latency/skew evidence
+  may narrow crossing scope. Never changes this revision's frequencies.
+
+required_evidence_bundle:
+  - sdc_lint
+  - cdc_static
+  - rdc_static
+  - pre_cts_sta
+  - post_cts_sta
+  - post_route_sta
+  - area_report
+  - power_report
+  - thermal_report
+  - kpi_reconciliation
+
+exception_discipline:
+  - every exception traceable to an architecture contract
+  - async clock groups via set_clock_groups -asynchronous for the four roots
+  - false_path / multicycle exceptions never overlap on the same async pair (SDC semantics)
+  - no functional CDC exception closed by "simulation passed" alone
+  - all waivers carry: structural evidence + functional assumption + owner + fixed clock profile + corner
+
+evaluated_not_selected_policy: >-
+  1/2 GHz characterization does NOT satisfy selected-profile MMMC requirements,
+  does NOT enter baseline SDC/MMMC/capability/regression matrix, and does NOT
+  change the selected profile.
+
+corner_and_activity_context:
+  pdk: asap7
+  corner: { ref: OI-PPA-001, status: TBD-blocking }
+  voltage: { ref: OI-PPA-002, status: TBD-blocking }
+  activity_source: { ref: OI-PPA-003, status: TBD-blocking }
+
+evidence_status: target_not_demonstrated
+open_item_refs: [OI-CLK-001..006, OI-PPA-001..003]

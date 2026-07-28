@@ -1,0 +1,1279 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "sources": [
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0016/src/rtl/ctrl/system_csr.sv",
+      "sha256": "11438afd7d319dcc3c982fbe91c19111927614c95a7ca28746ab8b4c9e1da2b8",
+      "role": "rtl_source",
+      "verif_candidate_id": "VER-C-RTL-C-0016",
+      "rtl_candidate_id": "RTL-C-0016"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0016/src/rtl/ctrl/security_policy_agent.sv",
+      "sha256": "b13371cf26c7a7f3e30f4522d76e8e0dc03a77883dc6d6ae36aa74bd65ca7c39",
+      "role": "rtl_source",
+      "verif_candidate_id": "VER-C-RTL-C-0016",
+      "rtl_candidate_id": "RTL-C-0016"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0016/src/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "sha256": "f00922611642b2d1eb74bd1e4a4fbacfe17973dc5b913c550bd69ab767bb93f3",
+      "role": "rtl_source",
+      "verif_candidate_id": "VER-C-RTL-C-0016",
+      "rtl_candidate_id": "RTL-C-0016"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0016/src/rtl/dft/dft_scan_mbist_controller.sv",
+      "sha256": "3063dc61481ebd416e3154c7873b0acab495650157e7d135deadea1795f60eb2",
+      "role": "rtl_source",
+      "verif_candidate_id": "VER-C-RTL-C-0016",
+      "rtl_candidate_id": "RTL-C-0016"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/cbb_async_fifo_gray.sv",
+      "sha256": "25b5ba5f7b9cb16315e64b96f84fdae3794e8ad9d30c14260a28d96b228b6195",
+      "role": "testbench_source"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/cbb_sync_2ff.sv",
+      "sha256": "544f25c64ac52ed11636fa4b831f52eb6256552a01eb5e5ccee5d6652ba9df90",
+      "role": "testbench_source"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/tb_system_csr.sv",
+      "sha256": "7e5eeaa3bb40ccc5cd00998002cffd48864c3ea910cc7cadc60a7eb3738c9cc1",
+      "role": "testbench_source"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/tb_security_policy.sv",
+      "sha256": "d3910e04aaae8a28d250102c7a4cacbcdad17fb0d29ddfc150fd13c449c2a6b9",
+      "role": "testbench_source"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/tb_jtag_tap.sv",
+      "sha256": "ddcd5ac99a8efabdb908675fcdc1e38b440046c36b38bfbe96150ff6098b7745",
+      "role": "testbench_source"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/tb_dft_lifecycle.sv",
+      "sha256": "e7531101df51b6fbbed7d6b217d04b7f6df48283473db7d580e17395cfdf9db4",
+      "role": "testbench_source"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/tb_cbb_fifo.sv",
+      "sha256": "5ece77147160251e1e4c5182f886732d71812e3734ce3a35a0e127f999c5e259",
+      "role": "testbench_source"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/file_list_csr.f",
+      "sha256": "4e5b8c3ab207a2c43cd800b19c031f15c73068a9c81da8a5da879e6ebd9b3ef5",
+      "role": "file_list"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/file_list_sec.f",
+      "sha256": "531ce8c656879ddf450a33d0511ed6591978cfbf6a4a44ac981516ad96b23e1d",
+      "role": "file_list"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/file_list_tap.f",
+      "sha256": "389e52bf642f1ae7e4e9bd10d894badf3c62d5a8c2d18b0882914971b571c233",
+      "role": "file_list"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/file_list_dft.f",
+      "sha256": "0839bdbbf47259e439bc2c52bde63f834562a8c9f60f43c70a5ee785cad50dcc",
+      "role": "file_list"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/src/file_list_fifo.f",
+      "sha256": "cfb6f67241493e4651b32fcb62ac16a1f9543e7b26fd70853de67cac0a08f85a",
+      "role": "file_list"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/run_build.py",
+      "sha256": "5000709aca89abe82d8fe61cb16ab64488d598f4d9e131b6bb94f1f9ecaeaf74",
+      "role": "build_driver"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "T-CSR-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "csr",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-013"
+      ],
+      "dut": "system_csr (M05)",
+      "description": "VENDOR_ID/REVISION readback (Page0)"
+    },
+    {
+      "test_id": "T-CSR-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "csr",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-013"
+      ],
+      "dut": "system_csr (M05)",
+      "description": "IRQ_MASK RW (Page3 w offset 0x000 / r offset 0x010) + IRQ output"
+    },
+    {
+      "test_id": "T-CSR-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "csr",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-013"
+      ],
+      "dut": "system_csr (M05)",
+      "description": "Unmapped address -> DECERR (R/W)"
+    },
+    {
+      "test_id": "T-CSR-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "csr",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-013"
+      ],
+      "dut": "system_csr (M05)",
+      "description": "Read-only page write -> SLVERR"
+    },
+    {
+      "test_id": "T-CSR-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "csr",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-013"
+      ],
+      "dut": "system_csr (M05)",
+      "description": "Snapshot pulse (Page4 write-pulse + readback)"
+    },
+    {
+      "test_id": "T-CSR-006",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "csr",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-019",
+        "SYS-037"
+      ],
+      "dut": "system_csr (M05)",
+      "description": "First-fault 168b snapshot readback (Page2)"
+    },
+    {
+      "test_id": "T-CSR-007-TOGGLE",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "csr",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-013"
+      ],
+      "dut": "system_csr (M05)",
+      "description": "Walking-1/0 input toggle sweep (genuine stimulus)"
+    },
+    {
+      "test_id": "T-SEC-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "LC_TEST: dft_enable=1, jtag/debug always granted"
+    },
+    {
+      "test_id": "T-SEC-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "LC_DEV: dft_enable=0, jtag requires auth"
+    },
+    {
+      "test_id": "T-SEC-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002",
+        "SYS-009"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "LC_LOCKED blocks DFT/JTAG/SysDBG (REV-F regression)"
+    },
+    {
+      "test_id": "T-SEC-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "Manifest compat pass opens firewall aperture"
+    },
+    {
+      "test_id": "T-SEC-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002",
+        "SYS-009"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "Audit log single-cycle pulse on rising-edge auth"
+    },
+    {
+      "test_id": "T-SEC-006",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "firewall_default_deny hardwired (all lifecycles)"
+    },
+    {
+      "test_id": "T-SEC-007-TOGGLE",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "Walking-1/0 input toggle sweep (genuine stimulus)"
+    },
+    {
+      "test_id": "T-SEC-008",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "Debug-attempt counter saturation (no dead == THRESHOLD)"
+    },
+    {
+      "test_id": "T-SEC-009",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "Aperture open then close path in LOCKED"
+    },
+    {
+      "test_id": "T-SEC-010",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "Alert escalation pulse (LOCKED + auth)"
+    },
+    {
+      "test_id": "T-SEC-011",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "All-lifecycle jtag_bus_grant/sysdbg sweep"
+    },
+    {
+      "test_id": "T-SEC-012",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-002"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "Strap-latched stickiness (post-POR strap change ignored)"
+    },
+    {
+      "test_id": "T-SEC-013",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "sec",
+      "seed": 0,
+      "watchdog_cycles": 5000,
+      "req_ids": [
+        "SYS-019",
+        "SYS-037"
+      ],
+      "dut": "security_policy_agent (M04)",
+      "description": "first_fault_evt_payload_o 168b envelope structural"
+    },
+    {
+      "test_id": "T-TAP-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "TLR reset -> IR=BYPASS"
+    },
+    {
+      "test_id": "T-TAP-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "IDCODE scan (opcode 4'h1)"
+    },
+    {
+      "test_id": "T-TAP-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-009",
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "LC_LOCKED blocks SYSDBG_ACCESS; ingress_owner_jtag=0"
+    },
+    {
+      "test_id": "T-TAP-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "LC_TEST SYSDBG_ACCESS write dispatch"
+    },
+    {
+      "test_id": "T-TAP-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-009",
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "LC_DEV without auth denies SYSDBG_ACCESS"
+    },
+    {
+      "test_id": "T-TAP-006",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "SAFE_STATUS accessible in all lifecycles"
+    },
+    {
+      "test_id": "T-TAP-007-TOGGLE",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "JTAG TCK-domain toggle sweep"
+    },
+    {
+      "test_id": "T-TAP-008",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "Pause-DR / Exit2-DR (PDR/E2DR) state coverage"
+    },
+    {
+      "test_id": "T-TAP-009",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "Pause-IR / Exit2-IR (PIR/E2IR) state coverage"
+    },
+    {
+      "test_id": "T-TAP-010",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "SAMPLE_PRELOAD + EXTEST in LC_TEST"
+    },
+    {
+      "test_id": "T-TAP-011",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "TAP epoch increment on TLR re-entry"
+    },
+    {
+      "test_id": "T-TAP-012",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "SYSDBG_ACCESS read transaction (LC_TEST + rdata capture)"
+    },
+    {
+      "test_id": "T-TAP-013",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "INSTRUMENT_ACCESS (opcode 4'h5) in LC_TEST"
+    },
+    {
+      "test_id": "T-TAP-014",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "tap",
+      "seed": 0,
+      "watchdog_cycles": 100000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "jtag_tap_debug_gateway (M16)",
+      "description": "TRST_n / por_n independent reset assertion"
+    },
+    {
+      "test_id": "T-DFT-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "LC_LOCKED blocks scan_enable/mbist_start (W1+W2)"
+    },
+    {
+      "test_id": "T-DFT-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "LC_DEV blocks scan_enable (only LC_TEST)"
+    },
+    {
+      "test_id": "T-DFT-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "LC_TEST + JTAG_BOUNDARY permitted"
+    },
+    {
+      "test_id": "T-DFT-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "Illegal multi-mode sets test_fault_sticky"
+    },
+    {
+      "test_id": "T-DFT-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "DFT_PROFILE_EVIDENCE_VALID=0 -> mbist_start always 0"
+    },
+    {
+      "test_id": "T-DFT-006-TOGGLE",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "Walking-1/0 sweep (W1+W2)"
+    },
+    {
+      "test_id": "T-DFT-007",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "SCAN_SHIFT -> SCAN_CAPTURE transition"
+    },
+    {
+      "test_id": "T-DFT-008",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "STACK_INTERCONNECT path (instrument_sel=1)"
+    },
+    {
+      "test_id": "T-DFT-009",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "MEMORY_TEST + mbist_done -> exit to MISSION"
+    },
+    {
+      "test_id": "T-DFT-010",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "dft",
+      "seed": 0,
+      "watchdog_cycles": 20000,
+      "req_ids": [
+        "SYS-009"
+      ],
+      "dut": "dft_scan_mbist_controller (M17)",
+      "description": "OCC bypass + scan_out toggle coverage"
+    },
+    {
+      "test_id": "T-FIFO-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "fifo",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "cbb_async_fifo_gray (M16 req/rsp FIFO)",
+      "description": "Fill 4 slots walking-1, drain, verify read-back"
+    },
+    {
+      "test_id": "T-FIFO-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "fifo",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "cbb_async_fifo_gray (M16 req/rsp FIFO)",
+      "description": "Walking-0 patterns fill/drain"
+    },
+    {
+      "test_id": "T-FIFO-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "fifo",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "cbb_async_fifo_gray (M16 req/rsp FIFO)",
+      "description": "Alternating 0x55/0xAA pattern"
+    },
+    {
+      "test_id": "T-FIFO-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "fifo",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "cbb_async_fifo_gray (M16 req/rsp FIFO)",
+      "description": "Back-to-back wrap-around cycles"
+    },
+    {
+      "test_id": "T-FIFO-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "fifo",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "cbb_async_fifo_gray (M16 req/rsp FIFO)",
+      "description": "Overflow attempt (write when full)"
+    },
+    {
+      "test_id": "T-FIFO-006",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "fifo",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "cbb_async_fifo_gray (M16 req/rsp FIFO)",
+      "description": "Underflow attempt (read when empty)"
+    },
+    {
+      "test_id": "T-FIFO-007",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "fifo",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "cbb_async_fifo_gray (M16 req/rsp FIFO)",
+      "description": "All-ones then all-zeros"
+    },
+    {
+      "test_id": "T-FIFO-008",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "suite": "fifo",
+      "seed": 0,
+      "watchdog_cycles": 10000,
+      "req_ids": [
+        "SYS-057"
+      ],
+      "dut": "cbb_async_fifo_gray (M16 req/rsp FIFO)",
+      "description": "Width=32 FIFO all-F/all-0/walking-1"
+    }
+  ],
+  "checkers": [
+    "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END marker protocol (evidence-model.md sec 5) emitted by every test",
+    "WP_CTRL_CSR_SUITE summary checker (tb_system_csr.sv) -- 21 BB_CHECKs",
+    "WP_CTRL_SEC_SUITE summary checker (tb_security_policy.sv) -- 56 BB_CHECKs",
+    "WP_CTRL_TAP summary checker (tb_jtag_tap.sv) -- 25 BB_CHECKs",
+    "WP_CTRL_DFT_SUITE summary checker (tb_dft_lifecycle.sv) -- 29 BB_CHECKs",
+    "WP_CTRL_FIFO_SUITE summary checker (tb_cbb_fifo.sv) -- 43 BB_CHECKs",
+    "Finite per-test watchdog (WATCHDOG_CYCLES) on every TB; hang -> BB_TEST_END verdict=FAIL and $finish",
+    "BB_CHECK count total across package: 174"
+  ],
+  "coverage_model": {
+    "tool": "verilator_coverage 5.050",
+    "instrumentation": "--coverage --coverage-line --coverage-toggle (verilator 5.050)",
+    "merged_coverage_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/sim_work/coverage.dat",
+    "measured": {
+      "line_pct": 89.1,
+      "toggle_pct": 67.0,
+      "branch_pct": 86.8,
+      "expr_pct": 72.8,
+      "note": "Per-package local measurement (5 suites merged). NOT coverage closure -- the coverage_gate closure verdict belongs to bba-verif-coverage + the external waiver ledger (NO_SELF_CLOSURE). Toggle 67.0% is below the 70% profile threshold and is reported as a genuine stimulus gap, not a coverage waiver."
+    },
+    "profile_targets": {
+      "line_pct": 90,
+      "branch_pct": 80,
+      "toggle_pct": 70
+    },
+    "closure_verdict_owner": "bba-verif-coverage + external waiver ledger (NO_SELF_CLOSURE)",
+    "bins": [
+      {
+        "name": "csr.page0_read",
+        "kind": "functional",
+        "hits_test_ids": [
+          "T-CSR-001"
+        ],
+        "description": "Page0 (identity) read offset 0x000/0x004"
+      },
+      {
+        "name": "csr.page2_read",
+        "kind": "functional",
+        "hits_test_ids": [
+          "T-CSR-006"
+        ],
+        "description": "Page2 (completion/fault) read offsets 0x000..0x01C"
+      },
+      {
+        "name": "csr.page3_irqmask_rw",
+        "kind": "functional",
+        "hits_test_ids": [
+          "T-CSR-002"
+        ],
+        "description": "Page3 IRQ_MASK RW (write offset 0x000, read offset 0x010)"
+      },
+      {
+        "name": "csr.page3_status_read",
+        "kind": "functional",
+        "hits_test_ids": [
+          "T-CSR-002"
+        ],
+        "description": "Page3 status offsets 0x000..0x014"
+      },
+      {
+        "name": "csr.page4_snapshot",
+        "kind": "functional",
+        "hits_test_ids": [
+          "T-CSR-005"
+        ],
+        "description": "Page4 snapshot request write-pulse + seq/data readback"
+      },
+      {
+        "name": "csr.resp_decerr",
+        "kind": "resp_code",
+        "hits_test_ids": [
+          "T-CSR-003"
+        ],
+        "description": "AXI DECERR on unmapped R/W"
+      },
+      {
+        "name": "csr.resp_slverr",
+        "kind": "resp_code",
+        "hits_test_ids": [
+          "T-CSR-004"
+        ],
+        "description": "AXI SLVERR on RO page write"
+      },
+      {
+        "name": "csr.resp_okay",
+        "kind": "resp_code",
+        "hits_test_ids": [
+          "T-CSR-001",
+          "T-CSR-002",
+          "T-CSR-005"
+        ],
+        "description": "AXI OKAY on mapped R/W"
+      },
+      {
+        "name": "csr.irq_assert_deassert",
+        "kind": "functional",
+        "hits_test_ids": [
+          "T-CSR-002"
+        ],
+        "description": "irq output assertion/deassertion via irq_mask + status inputs"
+      },
+      {
+        "name": "sec.lc_test",
+        "kind": "lifecycle",
+        "hits_test_ids": [
+          "T-SEC-001",
+          "T-SEC-004",
+          "T-SEC-011"
+        ],
+        "description": "LC_TEST: dft_enable=1, jtag/sysdbg always granted"
+      },
+      {
+        "name": "sec.lc_dev",
+        "kind": "lifecycle",
+        "hits_test_ids": [
+          "T-SEC-002",
+          "T-SEC-005",
+          "T-SEC-011"
+        ],
+        "description": "LC_DEV: dft_enable=0, jtag/sysdbg require auth"
+      },
+      {
+        "name": "sec.lc_locked",
+        "kind": "lifecycle",
+        "hits_test_ids": [
+          "T-SEC-003",
+          "T-SEC-009",
+          "T-SEC-010",
+          "T-SEC-011"
+        ],
+        "description": "LC_LOCKED: all debug blocked, alert fires on auth"
+      },
+      {
+        "name": "sec.firewall_default_deny",
+        "kind": "security",
+        "hits_test_ids": [
+          "T-SEC-006"
+        ],
+        "description": "firewall_default_deny=1 hardwired (all LC)"
+      },
+      {
+        "name": "sec.aperture_open_close",
+        "kind": "security",
+        "hits_test_ids": [
+          "T-SEC-004",
+          "T-SEC-009"
+        ],
+        "description": "Aperture open on compat_pass, close in LOCKED"
+      },
+      {
+        "name": "sec.audit_pulse",
+        "kind": "security",
+        "hits_test_ids": [
+          "T-SEC-005",
+          "T-SEC-008"
+        ],
+        "description": "Audit log single-cycle pulse + saturating counter"
+      },
+      {
+        "name": "sec.alert_escalation",
+        "kind": "security",
+        "hits_test_ids": [
+          "T-SEC-003",
+          "T-SEC-010"
+        ],
+        "description": "Alert escalation fires on LOCKED + auth inject"
+      },
+      {
+        "name": "sec.strap_latched",
+        "kind": "security",
+        "hits_test_ids": [
+          "T-SEC-012"
+        ],
+        "description": "POR strap latching sticky; post-POR strap change ignored"
+      },
+      {
+        "name": "sec.first_fault_envelope",
+        "kind": "ras",
+        "hits_test_ids": [
+          "T-SEC-013",
+          "T-CSR-006"
+        ],
+        "description": "first_fault_evt_payload_o 168-bit envelope (M04->M01)"
+      },
+      {
+        "name": "tap.tlr_reset",
+        "kind": "tap_fsm",
+        "hits_test_ids": [
+          "T-TAP-001",
+          "T-TAP-011",
+          "T-TAP-014"
+        ],
+        "description": "Test-Logic-Reset entry; epoch increment; TRST_n/por_n"
+      },
+      {
+        "name": "tap.rti",
+        "kind": "tap_fsm",
+        "hits_test_ids": [
+          "T-TAP-001"
+        ],
+        "description": "Run-Test/Idle"
+      },
+      {
+        "name": "tap.sir_cir_shir",
+        "kind": "tap_fsm",
+        "hits_test_ids": [
+          "T-TAP-002",
+          "T-TAP-009"
+        ],
+        "description": "Select/Capture/Shift-IR"
+      },
+      {
+        "name": "tap.e1ir_uir",
+        "kind": "tap_fsm",
+        "hits_test_ids": [
+          "T-TAP-009"
+        ],
+        "description": "Exit1-IR / Update-IR"
+      },
+      {
+        "name": "tap.pir_e2ir",
+        "kind": "tap_fsm",
+        "hits_test_ids": [
+          "T-TAP-009"
+        ],
+        "description": "Pause-IR / Exit2-IR"
+      },
+      {
+        "name": "tap.sdr_cdr_shdr",
+        "kind": "tap_fsm",
+        "hits_test_ids": [
+          "T-TAP-002",
+          "T-TAP-008"
+        ],
+        "description": "Select/Capture/Shift-DR"
+      },
+      {
+        "name": "tap.e1dr_udr",
+        "kind": "tap_fsm",
+        "hits_test_ids": [
+          "T-TAP-008"
+        ],
+        "description": "Exit1-DR / Update-DR"
+      },
+      {
+        "name": "tap.pdr_e2dr",
+        "kind": "tap_fsm",
+        "hits_test_ids": [
+          "T-TAP-008"
+        ],
+        "description": "Pause-DR / Exit2-DR"
+      },
+      {
+        "name": "tap.opcode_bypass",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-001"
+        ],
+        "description": "BYPASS (4'hF)"
+      },
+      {
+        "name": "tap.opcode_idcode",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-002",
+          "T-TAP-003"
+        ],
+        "description": "IDCODE (4'h1)"
+      },
+      {
+        "name": "tap.opcode_sample_preload",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-010"
+        ],
+        "description": "SAMPLE_PRELOAD (4'h2)"
+      },
+      {
+        "name": "tap.opcode_extest",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-010"
+        ],
+        "description": "EXTEST (4'h3)"
+      },
+      {
+        "name": "tap.opcode_sysdbg_deny",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-003",
+          "T-TAP-005"
+        ],
+        "description": "SYSDBG_ACCESS denied in LOCKED / DEV-no-auth"
+      },
+      {
+        "name": "tap.opcode_sysdbg_test",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-004",
+          "T-TAP-012"
+        ],
+        "description": "SYSDBG_ACCESS permitted in LC_TEST (write+read)"
+      },
+      {
+        "name": "tap.opcode_sysdbg_dev_auth",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-005"
+        ],
+        "description": "SYSDBG_ACCESS permitted in LC_DEV + auth"
+      },
+      {
+        "name": "tap.opcode_safe_status",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-006"
+        ],
+        "description": "SAFE_STATUS (4'h6) all lifecycles"
+      },
+      {
+        "name": "tap.opcode_instrument",
+        "kind": "tap_opcode",
+        "hits_test_ids": [
+          "T-TAP-013"
+        ],
+        "description": "INSTRUMENT_ACCESS (4'h5) in LC_TEST"
+      },
+      {
+        "name": "tap.ingress_owner",
+        "kind": "tap_out",
+        "hits_test_ids": [
+          "T-TAP-003",
+          "T-TAP-004",
+          "T-TAP-005"
+        ],
+        "description": "ingress_owner_jtag lifecycle gating"
+      },
+      {
+        "name": "dft.lc_test_permit",
+        "kind": "dft_fsm",
+        "hits_test_ids": [
+          "T-DFT-003",
+          "T-DFT-007",
+          "T-DFT-008",
+          "T-DFT-009",
+          "T-DFT-010"
+        ],
+        "description": "LC_TEST entry_guard_ok; JTAG_BOUNDARY/SCAN/MBIST paths"
+      },
+      {
+        "name": "dft.lc_dev_block",
+        "kind": "dft_fsm",
+        "hits_test_ids": [
+          "T-DFT-002"
+        ],
+        "description": "LC_DEV blocks scan entry"
+      },
+      {
+        "name": "dft.lc_locked_block",
+        "kind": "dft_fsm",
+        "hits_test_ids": [
+          "T-DFT-001"
+        ],
+        "description": "LC_LOCKED blocks scan/mbist/clamp"
+      },
+      {
+        "name": "dft.test_fault_sticky",
+        "kind": "dft_fault",
+        "hits_test_ids": [
+          "T-DFT-004"
+        ],
+        "description": "Illegal multi-mode sets sticky fault -> MISSION"
+      },
+      {
+        "name": "dft.mbist_gated_evidence0",
+        "kind": "dft_fsm",
+        "hits_test_ids": [
+          "T-DFT-005",
+          "T-DFT-009"
+        ],
+        "description": "DFT_PROFILE_EVIDENCE_VALID=0 -> mbist_start=0"
+      },
+      {
+        "name": "dft.scan_capture_arc",
+        "kind": "dft_fsm",
+        "hits_test_ids": [
+          "T-DFT-007"
+        ],
+        "description": "SCAN_SHIFT -> SCAN_CAPTURE transition"
+      },
+      {
+        "name": "dft.test_epoch_inc",
+        "kind": "dft_fsm",
+        "hits_test_ids": [
+          "T-DFT-007",
+          "T-DFT-009"
+        ],
+        "description": "test_epoch increment on test-exit falling edge"
+      },
+      {
+        "name": "dft.occ_bypass",
+        "kind": "dft_out",
+        "hits_test_ids": [
+          "T-DFT-010"
+        ],
+        "description": "occ_clk_*_bypass + occ_capture_pulse"
+      },
+      {
+        "name": "dft.scan_out_passthrough",
+        "kind": "dft_out",
+        "hits_test_ids": [
+          "T-DFT-010"
+        ],
+        "description": "scan_out under DFT_PROFILE_EVIDENCE_VALID=0 (constant 0)"
+      },
+      {
+        "name": "fifo.fill_drain_w8",
+        "kind": "fifo",
+        "hits_test_ids": [
+          "T-FIFO-001",
+          "T-FIFO-002",
+          "T-FIFO-003",
+          "T-FIFO-007"
+        ],
+        "description": "Width=8 fill+drain all 4 slots"
+      },
+      {
+        "name": "fifo.wraparound",
+        "kind": "fifo",
+        "hits_test_ids": [
+          "T-FIFO-004"
+        ],
+        "description": "wptr/rptr wrap-around (AWIDTH bit toggles)"
+      },
+      {
+        "name": "fifo.overflow",
+        "kind": "fifo_edge",
+        "hits_test_ids": [
+          "T-FIFO-005"
+        ],
+        "description": "Write when full is rejected (w_ready=0)"
+      },
+      {
+        "name": "fifo.underflow",
+        "kind": "fifo_edge",
+        "hits_test_ids": [
+          "T-FIFO-006"
+        ],
+        "description": "Read when empty: r_valid=0"
+      },
+      {
+        "name": "fifo.width32_patterns",
+        "kind": "fifo",
+        "hits_test_ids": [
+          "T-FIFO-008"
+        ],
+        "description": "Width=32 all-F/all-0/walking-1"
+      }
+    ],
+    "exclusions": [
+      {
+        "id": "EXC-DFT-PROFILE-EVIDENCE-PENDING",
+        "kind": "parameterized_evidence_pending",
+        "scope": "rtl/dft/dft_scan_mbist_controller.sv (M17) -- parameterized stubs; scan/MBIST post-insertion widths default to 1",
+        "rationale": "OI-DFT-001/002/003/005 declare scan-chain insertion, BSDL, ATPG, and memory inventory classification as post-synthesis evidence. DFT_PROFILE_EVIDENCE_VALID is hardwired 0 and scan_out is constant 0 until those blockers close. Coverage of the post-evidence scan_out passthrough is outside this package's denominator.",
+        "owner": "dft_evidence (DFT evidence owner per honest_boundary.M17/M18)",
+        "approval_state": "proposed_for_external_ledger (not self-approved; routes via bba-verif-coverage)"
+      },
+      {
+        "id": "EXC-FROZEN-GPGPU-CORE",
+        "kind": "frozen_core_outside_denominator",
+        "scope": "rtl/gpgpu/** (Ventus GPGPU core, frozen at 287 modules)",
+        "rationale": "Per profile system-gpgpu-no-uvm and the honest_boundary contract, the frozen GPGPU core is excluded from this package's coverage denominator. WP-CTRL exercises only the chiplet control-plane wrappers and never the core.",
+        "owner": "frozen_core (rtl/gpgpu owner)",
+        "approval_state": "already_in_external_ledger (carry-forward)"
+      },
+      {
+        "id": "EXC-M11-PARTIAL-FAIL-CLOSED",
+        "kind": "scope_outside_package",
+        "scope": "rtl/io/hipi_* -- M11 HIPI endpoint fail-closed subset (ARCH-R-0002)",
+        "rationale": "M11 9-state FSM lifecycle/CRC9/replay/768b-PAIF/fail-closed is in WP-LINK scope, not WP-CTRL. WP-CTRL references M11 only via M16.instrument_access and M04.audit (architectural interfaces, not exercised here).",
+        "owner": "wp_link_package",
+        "approval_state": "scope_assignment (not an exclusion this package owns)"
+      },
+      {
+        "id": "EXC-WP-CTRL-AXI-SOURCE-ID-REMAP",
+        "kind": "downstream_evidence",
+        "scope": "AXI source-ID remap AWID/ARID round-trip BID/RID on the full chiplet data plane (SYS-051/SYS-061/SYS-062 family)",
+        "rationale": "Source-ID remap on host-visible AXI4 1024-bit traffic is exercised end-to-end by WP-COMPUTE and WP-LINK packages, not by WP-CTRL's control-plane AXI4-Lite. SYS-051 is listed as downstream-evidence in the requirement map for this package.",
+        "owner": "wp_compute_and_wp_link_packages",
+        "approval_state": "scope_assignment (not an exclusion this package owns)"
+      }
+    ]
+  },
+  "watchdog_timeout_s": 300
+}

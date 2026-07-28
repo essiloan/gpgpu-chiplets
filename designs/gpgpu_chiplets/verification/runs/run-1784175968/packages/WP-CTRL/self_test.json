@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "engine": "icarus-verilog-13.0",
+  "overall_status": "partial",
+  "compile_jobs": [
+    {
+      "job_id": "wp-ctrl-csr-compile",
+      "config": "job_csr.json",
+      "rc": 0,
+      "status": "pass",
+      "notes": "iverilog -g2012 compile tb_system_csr + system_csr DUT"
+    },
+    {
+      "job_id": "wp-ctrl-sec-compile",
+      "config": "job_sec.json",
+      "rc": 0,
+      "status": "pass",
+      "notes": "iverilog -g2012 compile tb_security_policy + security_policy_agent DUT"
+    },
+    {
+      "job_id": "wp-ctrl-tap-compile",
+      "config": "job_tap.json",
+      "rc": 0,
+      "status": "pass",
+      "notes": "iverilog -g2012 compile tb_jtag_tap + jtag_tap_debug_gateway + CBB stubs"
+    },
+    {
+      "job_id": "wp-ctrl-dft-compile",
+      "config": "job_dft.json",
+      "rc": 0,
+      "status": "pass",
+      "notes": "iverilog -g2012 compile tb_dft_lifecycle + dft_scan_mbist_controller (WIDTH=1 and WIDTH=2)"
+    }
+  ],
+  "sim_runs": [
+    {
+      "tb": "tb_security_policy",
+      "binary": "job_logs/sim_sec",
+      "rc": 0,
+      "markers_fired": true,
+      "tests_passed": ["T-SEC-001","T-SEC-002","T-SEC-003","T-SEC-004","T-SEC-006"],
+      "tests_failed": ["T-SEC-005"],
+      "T_SEC_003_locked_blocks_scan": "PASS",
+      "notes": "T-SEC-005: audit_valid TB sampling 1 cycle off (TB_BUG, not RTL bug)"
+    },
+    {
+      "tb": "tb_dft_lifecycle",
+      "binary": "job_logs/sim_dft",
+      "rc": 0,
+      "markers_fired": true,
+      "tests_passed": ["T-DFT-001","T-DFT-002","T-DFT-003","T-DFT-004","T-DFT-005"],
+      "tests_failed": [],
+      "T_DFT_001_locked_blocks_scan": "PASS",
+      "notes": "All DFT lifecycle tests pass including critical LOCKED-blocks-scan for WIDTH=1 and WIDTH=2"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FIND-CTRL-001",
+      "classification": "tb_bug",
+      "severity": "medium",
+      "description": "T-CSR-002: TB writes IRQ_MASK at address 0x40002010 but system_csr defines PAGE3_BASE=0x40003000, so correct address is 0x40003010. The DUT returns SLVERR (write to read-only page2) instead of OKAY. Requirement SYS-009 IRQ_MASK functional coverage deferred.",
+      "owner": "verification",
+      "action": "Fix TB address in next iteration"
+    },
+    {
+      "id": "FIND-CTRL-002",
+      "classification": "tb_bug",
+      "severity": "low",
+      "description": "T-SEC-005: audit_log_valid checker samples one cycle after auth pulse falls but DUT produces the pulse one cycle earlier (on the posedge of auth_result_inject rising edge). Off-by-one cycle in TB sampling, not an RTL defect.",
+      "owner": "verification",
+      "action": "Fix TB sampling timing in next iteration"
+    },
+    {
+      "id": "FIND-CTRL-003",
+      "classification": "infrastructure",
+      "severity": "info",
+      "description": "Verilator --timing requires C++20 coroutines (GCC 11+). GCC 8.5 on this host does not support this. Switched to Icarus Verilog 13.0 (OSS, license-free) for all compile/sim jobs. Regression phase should use xrun (Xcelium) for full SV assertion + coverage per profile.",
+      "owner": "infrastructure"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "job_id": "rtl-c0031-m08-file-only",
+  "command": [
+    "/home/s8/.local/bin/slang",
+    "--lint-only",
+    "-Wno-timescale",
+    "-Wno-missingtimescale",
+    "-Wno-assign-in-reset",
+    "-Wno-broadzero",
+    "-Wno-unused",
+    "-Wno-width",
+    "-Wno-initial",
+    "-Wno-posedge",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 120,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/logs",
+  "expect_rc": 0
+}

@@ -1,0 +1,115 @@
+schema_version: 2
+updated: 2026-07-11
+design_name: gpgpu_chiplets
+scope: CBB-only formal target inventory; target presence is not proof execution
+execution_status: pending
+default_assumptions:
+  - reset_eventually_deasserts
+  - producers_hold_payload_while_valid_and_stalled
+  - consumers_eventually_accept_for_liveness_targets
+targets:
+  - name: cbb_sync_fifo_safety
+    top: cbb_sync_fifo
+    rtl: [designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv]
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - occupancy_never_exceeds_depth
+      - no_read_accept_when_empty
+      - no_write_accept_when_full_without_simultaneous_read
+      - output_stable_under_backpressure
+      - ordering_witness_preserved
+  - name: cbb_async_fifo_safety
+    top: cbb_async_fifo_gray
+    rtl: [designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv]
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - gray_pointer_one_bit_or_hold
+      - no_write_accept_when_full
+      - no_read_accept_when_empty
+      - bounded_ordering_for_small_depth
+    assumptions:
+      - independent_clocks_continue_toggling
+      - both_domains_reset_before_traffic
+    required_external_check: [structural-cdc-rdc, gray-bus-timing]
+  - name: cbb_elastic_buffer_safety
+    tops: [cbb_skid_buffer, cbb_stream_register]
+    rtl: [designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv]
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - output_stable_under_backpressure
+      - no_loss
+      - no_duplication
+  - name: cbb_arbiter_safety_and_fairness
+    tops: [cbb_fixed_priority_arbiter, cbb_round_robin_arbiter]
+    rtl: [designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv]
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - grant_onehot0
+      - grant_only_to_requested_unmasked_input
+      - round_robin_pointer_changes_only_on_consume
+      - persistent_request_eventually_granted_within_bound
+    assumptions:
+      - granted_request_is_eventually_consumed_for_fairness
+  - name: cbb_credit_scoreboard_safety
+    top: cbb_credit_scoreboard
+    rtl: [designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv]
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - count_matches_active_entries
+      - count_within_range
+      - duplicate_alloc_and_missing_free_raise_error
+      - idle_implies_no_active_entry
+  - name: cbb_req_ack_exactly_once
+    top: cbb_req_ack_sync
+    rtl:
+      - designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv
+      - designs/gpgpu_chiplets/cbb/rtl/cdc/cbb_req_ack_sync.sv
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - source_accept_creates_at_most_one_destination_request
+      - bundled_data_stable_until_destination_ack
+      - source_ack_is_single_cycle
+      - handshake_eventually_returns_idle
+    assumptions:
+      - source_and_destination_resets_are_coordinated
+      - destination_eventually_acknowledges
+    required_external_check: [structural-cdc-rdc, bundled-data-timing]
+  - name: cbb_reset_controller_safety
+    top: cbb_reset_domain_controller
+    rtl: [designs/gpgpu_chiplets/cbb/rtl/clock_reset/cbb_reset_domain_controller.sv]
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - drain_state_keeps_reset_released
+      - asserted_state_holds_reset_for_minimum_cycles
+      - reset_release_requires_clock_ready
+      - drain_timeout_sets_forced_cause
+      - sticky_cause_clears_only_on_clear_or_por
+  - name: cbb_axi_lite_slice_safety
+    top: cbb_axi_lite_register_slice
+    rtl: [designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_axi_lite_register_slice.sv]
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - no_b_without_accepted_aw_and_w
+      - no_r_without_accepted_ar
+      - each_output_channel_stable_under_stall
+      - partial_write_can_complete_after_decouple
+      - idle_decouple_blocks_new_requests
+  - name: cbb_memory_integrity
+    tops: [cbb_sram_1p, cbb_parity_codec, cbb_secded_codec]
+    rtl:
+      - designs/gpgpu_chiplets/cbb/rtl/memory/cbb_ecc_pkg.sv
+      - designs/gpgpu_chiplets/cbb/rtl/memory/cbb_sram_1p.sv
+      - designs/gpgpu_chiplets/cbb/rtl/memory/cbb_parity_codec.sv
+      - designs/gpgpu_chiplets/cbb/rtl/memory/cbb_secded_codec.sv
+    bind: [designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv]
+    prove:
+      - byte_enable_updates_selected_lanes_only
+      - invalid_address_never_returns_valid_read
+      - secded_clean_round_trip
+      - every_single_codeword_bit_corrects
+      - every_double_codeword_bit_pair_detects
+      - parity_mismatch_detects
+limitations:
+  - No formal engine result or proof database is checked in for this version.
+  - CDC metastability and physical timing cannot be proven by RTL formal targets alone.
+  - Bounded fairness requires explicit environment assumptions and selected parameter bounds.

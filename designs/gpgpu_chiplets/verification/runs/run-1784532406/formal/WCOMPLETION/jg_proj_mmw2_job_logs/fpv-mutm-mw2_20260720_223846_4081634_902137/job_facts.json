@@ -1,0 +1,13 @@
+{
+  "failure_class": "timeout",
+  "retry": {
+    "auto_retry": false,
+    "handling": "preserve wave/seed, classify"
+  },
+  "timed_out": true,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_proj_mmw2_job_logs/fpv-mutm-mw2_20260720_223846_4081634_902137",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_proj_mmw2_job_logs/fpv-mutm-mw2_20260720_223846_4081634_902137/replay.sh"
+}

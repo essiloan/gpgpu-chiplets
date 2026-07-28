@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "run_tag": "run-1784845705",
+  "verif_candidate_id": "VER-wpctrl-rk2",
+  "candidate_lineage": {
+    "rtl_candidate_id": "RTL-C-0030",
+    "rtl_candidate_digest": "d-8478cb3714cf2f8552f952ca",
+    "arch_candidate_id": "ARCH-C-0009",
+    "arch_candidate_digest": "d-f4b8275d8e6d468d752dc268",
+    "predecessor_run": "run-1784833792",
+    "predecessor_status": "BLOCKED",
+    "rework_scope": "WP-CTRL TB-stimulus/oracle corrections (DFT-01, AXIL-01/02/05, FF-01/03)"
+  },
+  "profile": "system-gpgpu-no-uvm",
+  "backend_primary": "verilator-5.050",
+  "no_uvm": true,
+  "tests": [
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-AXIL-01", "timeout_s": 60, "checks": ["axil_write_irqmask", "axil_readback_irqmask"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-AXIL-02", "timeout_s": 60, "checks": ["axil_wstrb_clear", "axil_wstrb_write", "axil_wstrb_byte_enable", "axil_wstrb_byte0_applies"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-AXIL-03", "timeout_s": 60, "checks": ["axil_decerr_write", "axil_decerr_read"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-AXIL-04", "timeout_s": 60, "checks": ["axil_page0_identity_read"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-AXIL-05", "timeout_s": 60, "checks": ["axil_slave1_write_route", "axil_slave1_read_route"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-LC-01", "timeout_s": 60, "checks": ["locked_strap_state", "locked_aperture_disabled"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-LC-02", "timeout_s": 60, "checks": ["test_strap_state"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-JTAG-01", "timeout_s": 60, "checks": ["jtag_idcode_lsb"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-JTAG-02", "timeout_s": 60, "checks": ["sysdbg_denied_locked"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-DFT-01", "timeout_s": 60, "checks": ["dft_entry_guard_quiesce_done", "dft_test_mode_active", "dft_functional_clamp"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-DFT-02", "timeout_s": 60, "checks": ["dft_exit_precondition_active", "dft_exit_test_mode_inactive"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-FF-01", "timeout_s": 60, "checks": ["ff_ctrl_first_fault_fired", "ff_ctrl_code_0x66_drain_stuck"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-FF-02", "timeout_s": 60, "checks": ["ff_sticky_held", "ff_single_ack_sva_enforced"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-FF-03", "timeout_s": 60, "checks": ["ff_priority_no_active"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-FF-04", "timeout_s": 60, "checks": ["ff_no_spurious_epoch_stale"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-FF-05", "timeout_s": 60, "checks": ["ff_env_epoch_nonzero", "ff_env_code_nonzero", "ff_env_reqid_nonzero"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-SRCID-01", "timeout_s": 60, "checks": ["srcid_bid_roundtrip", "srcid_rid_roundtrip"] },
+    { "kind": "directed", "seed_policy": "fixed", "seed": 0, "test_id": "WP-CTRL-AGGREGATE", "timeout_s": 60, "checks": ["aggregate"] }
+  ],
+  "test_count_summary": { "directed": 18, "random": 0, "total": 18 },
+  "checkers": [
+    "wp_ctrl_tb_top scoreboard (emit_check accums errors_total; per-test BB_CHECK markers)",
+    "wp_ctrl_srcid_tb scoreboard (BID/RID conservation vs captured AWID/ARID)",
+    "wp_ctrl_sva (P-LC-001 LOCKED-deny, P-FF-001 env code nonzero, P-FF-002 single-ack, P-SRCID-001 BID/RID match)"
+  ],
+  "coverage_model": {
+    "measured": {
+      "line": "70.8% (260/367)",
+      "toggle": "15.7% (3784/24100)",
+      "branch": "64.0% (302/472)"
+    },
+    "bins": [
+      { "bin": "WP-CTRL-AXIL-01 PAGE3 irq_mask write+readback OKAY", "coverpoint": "cp_axil_csr_write_readback", "req_id": "SYS-047" },
+      { "bin": "WP-CTRL-AXIL-02 WSTRB byte-enable gating (byte0 vs byte1)", "coverpoint": "cp_axil_wstrb", "req_id": "SYS-047" },
+      { "bin": "WP-CTRL-AXIL-03 DECERR on unmapped 0x5000_0000", "coverpoint": "cp_axil_decerr", "req_id": "SYS-049" },
+      { "bin": "WP-CTRL-AXIL-04 page-0 RO identity read", "coverpoint": "cp_axil_page0_identity", "req_id": "SYS-048" },
+      { "bin": "WP-CTRL-AXIL-05 slave-1 (page1 0x4000_1000) route echo offset", "coverpoint": "cp_axil_slave1_route", "req_id": "SYS-047" },
+      { "bin": "WP-CTRL-LC-01 LOCKED strap default-deny", "coverpoint": "cp_lc_locked_deny", "req_id": "SYS-037" },
+      { "bin": "WP-CTRL-LC-02 TEST strap state", "coverpoint": "cp_lc_test_strap", "req_id": "SYS-013" },
+      { "bin": "WP-CTRL-JTAG-01 IDCODE read after TLR", "coverpoint": "cp_jtag_idcode", "req_id": "SYS-057" },
+      { "bin": "WP-CTRL-JTAG-02 SYSDBG denied in LOCKED", "coverpoint": "cp_jtag_sysdbg_locked", "req_id": "SYS-057" },
+      { "bin": "WP-CTRL-DFT-01 POR-latch test_mode_active+functional_clamp (LC_TEST + quiesce_done)", "coverpoint": "cp_dft_entry", "req_id": "SYS-014" },
+      { "bin": "WP-CTRL-DFT-02 entry-guard-drop restores MISSION", "coverpoint": "cp_dft_exit", "req_id": "SYS-014" },
+      { "bin": "WP-CTRL-FF-01 first-fault fires authority-live 0x66 (CTRL_DRAIN_STUCK, M06)", "coverpoint": "cp_ff_ctrl_drain_stuck", "req_id": "SYS-019" },
+      { "bin": "WP-CTRL-FF-02 exactly-once winner ACK + sticky", "coverpoint": "cp_ff_single_ack", "req_id": "SYS-019" },
+      { "bin": "WP-CTRL-FF-03 aggregator code authority-live membership", "coverpoint": "cp_ff_authority_codeset", "req_id": "SYS-039" },
+      { "bin": "WP-CTRL-FF-04 stale-epoch drop (tied-stable)", "coverpoint": "cp_ff_stale_epoch", "req_id": "SYS-035" },
+      { "bin": "WP-CTRL-FF-05 168-bit envelope field conservation", "coverpoint": "cp_ff_envelope_conservation", "req_id": "SYS-019" },
+      { "bin": "WP-CTRL-SRCID-01 AWID->BID conservation", "coverpoint": "cp_srcid_bid_roundtrip", "req_id": "SYS-008" },
+      { "bin": "WP-CTRL-SRCID-01 ARID->RID conservation", "coverpoint": "cp_srcid_rid_roundtrip", "req_id": "SYS-008" },
+      { "bin": "SVA a_locked_denies (P-LC-001)", "coverpoint": "cp_sva_p_lc_001", "req_id": "SYS-037" },
+      { "bin": "SVA a_ff_code_nonzero (P-FF-001)", "coverpoint": "cp_sva_p_ff_001", "req_id": "SYS-019" },
+      { "bin": "SVA a_ff_single_ack (P-FF-002)", "coverpoint": "cp_sva_p_ff_002", "req_id": "SYS-019" },
+      { "bin": "SVA a_srcid_bid_match / a_srcid_rid_match (P-SRCID-001)", "coverpoint": "cp_sva_p_srcid", "req_id": "SYS-008" }
+    ],
+    "exclusions": [
+      { "path_glob": "designs/gpgpu_chiplets/rtl/gpgpu/**", "reason": "frozen Ventus GPGPU core (287 modules) — outside this package's coverage denominator per FROZEN_CORE_READ_ONLY / gpgpu-chiplets-verification-policy §2" },
+      { "path_glob": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/cbb/**", "reason": "shared CBB library — RTL-owned structural coverage, not exercised as a coverpoint by this control-plane package" },
+      { "path_glob": "designs/gpgpu_chiplets/rtl/dram/**", "reason": "DRAM stack — WP-DRAM owns the datapath coverage denominator; WP-CTRL touches M09 CDC source-ID only" },
+      { "axis": "toggle", "reason": "frozen-core internal toggle targets are WP-COMPUTE/WP-CLK's denominator, not WP-CTRL's control-plane scope (coverage-and-waiver-policy §3.2). Measured toggle 15.7% reflects the control-plane stimulus profile; closure is owned by bba-verif-coverage, not this package (NO_SELF_CLOSURE)." }
+    ]
+  },
+  "requirement_delta": [
+    { "req_id": "SYS-014", "requirement": "DFT test-mode entry/exit per M17 POR-latch + entry-guard contract", "implementation": "WP-CTRL-DFT-01/02 corrected: drive test_mode + LC_TEST + quiesce_done during isolated reset (POR-latch window); exit via entry-guard drop (lifecycle->LOCKED), not test_mode re-latch. Confirms M17 dft_scan_mbist_controller.sv:147-156,180,228 semantics.", "status": "implemented", "finding_class": "tb_stimulus_error" },
+    { "req_id": "SYS-047", "requirement": "AXI-Lite CSR write+readback + WSTRB byte-enable", "implementation": "WP-CTRL-AXIL-01/02 corrected to target PAGE3 (0x4000_3000) where M05 RW irq_mask lives (system_csr.sv:164-169,269). Prior round targeted read-only PAGE2.", "status": "implemented", "finding_class": "tb_oracle_error" },
+    { "req_id": "SYS-049", "requirement": "AXI-Lite DECERR on unmapped address", "implementation": "WP-CTRL-AXIL-03 unchanged; still PASS.", "status": "implemented" },
+    { "req_id": "SYS-048", "requirement": "page-0 RO identity read", "implementation": "WP-CTRL-AXIL-04 unchanged; still PASS.", "status": "implemented" },
+    { "req_id": "SYS-047", "requirement": "AXI-Lite slave-1 (page1) routing", "implementation": "WP-CTRL-AXIL-05 corrected: DUT-shell stub echoes page OFFSET (araddr[11:0]); oracle expects offset 0x004. Prior count=0x40001004 was the full low-32 echo (M07 forwards ar_addr_r verbatim, axil_ctrl_fabric_1m2s.sv:266).", "status": "implemented", "finding_class": "tb_oracle_error" },
+    { "req_id": "SYS-019", "requirement": "first-fault aggregator priority + sticky + authority code set", "implementation": "WP-CTRL-FF-01/03 corrected: accept full authority-live code set (0x36,0x66,0x67,0x45,0x68) and first-fire winner per LEG_CTRL priority M06>M07. FF-01 fires 0x66 (CTRL_DRAIN_STUCK) at cycle 64 (M06 DRAIN_TIMEOUT=64 < M07 FABRIC_TIMEOUT=256, M06>M07). error_code.yaml:120 confirms 0x66 authority-live.", "status": "implemented", "finding_class": "tb_oracle_error" },
+    { "req_id": "SYS-037", "requirement": "LOCKED lifecycle default-deny", "implementation": "WP-CTRL-LC-01 + SVA P-LC-001; PASS.", "status": "implemented" },
+    { "req_id": "SYS-013", "requirement": "TEST lifecycle strap", "implementation": "WP-CTRL-LC-02; PASS.", "status": "implemented" },
+    { "req_id": "SYS-057", "requirement": "JTAG TAP IDCODE + SYSDBG gating", "implementation": "WP-CTRL-JTAG-01/02; PASS.", "status": "implemented" },
+    { "req_id": "SYS-039", "requirement": "SEC-leg FF priority observation", "implementation": "WP-CTRL-FF-03 observes authority code-set membership (SEC-leg injection needs a security-alert path out of WP-CTRL scope; documented).", "status": "implemented" },
+    { "req_id": "SYS-035", "requirement": "stale-epoch drop observation", "implementation": "WP-CTRL-FF-04 (epoch tied stable in shell); PASS.", "status": "implemented" },
+    { "req_id": "SYS-008", "requirement": "M09 CDC source-ID conservation", "implementation": "WP-CTRL-SRCID-01 (separate srcid_tb) + SVA P-SRCID-001.", "status": "implemented" }
+  ],
+  "sources": [
+    { "path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CTRL/src/wp_ctrl_pkg.svh", "sha256": "354454cb757350ea781435e20f570c58f78680de34b46f4903b1298e6c00385e", "changed_from_predecessor": false },
+    { "path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CTRL/src/wp_ctrl_markers.svh", "sha256": "87f62b4279c70a7a30b0123444345cb23968562e90663c5aa04bad5686f73297", "changed_from_predecessor": false },
+    { "path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CTRL/src/wp_ctrl_axil_driver.svh", "sha256": "bf877d5ae2de342f02e89b7e7944f40af6873093e7be9e6e026cfffa28ce47b6", "changed_from_predecessor": false },
+    { "path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CTRL/src/wp_ctrl_dut_shell.sv", "sha256": "f6355c28543e24706152321523480382e4c291e82c26af80e18cefb88df38283", "changed_from_predecessor": true, "change_note": "slave-1 stub echoes page OFFSET (araddr[11:0]); expose m06_quiescent_obs tap" },
+    { "path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CTRL/src/wp_ctrl_sva.sv", "sha256": "5e15333d59685e55640bdff2635f838828e7cb843bae26c69233f097cfc5ea99", "changed_from_predecessor": false },
+    { "path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CTRL/src/wp_ctrl_tb_top.sv", "sha256": "a831d8acb000cbf1a2643b2fbd283d1c772e5474203940596b96f4bdf9e4a3c9", "changed_from_predecessor": true, "change_note": "DFT-01 POR-latch-window reset; AXIL-01/02 PAGE3; AXIL-05 offset oracle; FF-01/03 authority code set + cleanup; DFT-02 entry-guard-drop exit" },
+    { "path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CTRL/src/wp_ctrl_srcid_tb.sv", "sha256": "011df61a20a07c5e950c1a7e7fc6cef055eb08d8fd3f1b66bed9b84626945354", "changed_from_predecessor": false }
+  ],
+  "rtl_frozen_read_only": {
+    "candidate_id": "RTL-C-0030",
+    "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+    "rtl_files_instantiated_read_only": [
+      "rtl/candidates/RTL-C-0030/src/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/ctrl/security_policy_agent.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/ctrl/local_system_controller.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/ctrl/system_csr.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/ctrl/ctrl_ingress_mux.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "rtl/candidates/RTL-C-0030/src/rtl/dft/dft_scan_mbist_controller.sv"
+    ],
+    "rtl_modified": false,
+    "rtl_defect_suspected": false
+  },
+  "watchdog_timeout_s": 60,
+  "watchdog_sim_ceiling_ns": 400000,
+  "marker_protocol": "BB_TEST_BEGIN / BB_CHECK / BB_TEST_END (no bare-$display verdict)",
+  "allowed_write_paths_respected": true,
+  "unresolved_architecture_questions": []
+}

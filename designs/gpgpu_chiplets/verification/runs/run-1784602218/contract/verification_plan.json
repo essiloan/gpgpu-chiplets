@@ -1,0 +1,772 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "b42f4b5a8b1d2a9a47c5759fc4bb8c69fcd4a7fc11da1cab73377a3104738fba",
+  "requirements": [
+    {
+      "req_id": "SYS-001",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "topology inspection; boot sequence tests"
+      ]
+    },
+    {
+      "req_id": "SYS-002",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "security architecture review; lifecycle/auth-result transition tests; capability-claim scan"
+      ]
+    },
+    {
+      "req_id": "SYS-003",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "formal deadlock check; saturation simulation; TC-to-CN naming/profile audit"
+      ]
+    },
+    {
+      "req_id": "SYS-004",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "link bring-up test; sideband-before-data-lane test"
+      ]
+    },
+    {
+      "req_id": "SYS-005",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "protocol adapter assertion; requester-ID/QoS/security-attr scoreboard"
+      ]
+    },
+    {
+      "req_id": "SYS-006",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "architecture-gate review; software ABI review; banned-coherency scan"
+      ]
+    },
+    {
+      "req_id": "SYS-007",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "driver/ownership/fence litmus tests; HOST/DEVICE ownership transition assertions"
+      ]
+    },
+    {
+      "req_id": "SYS-008",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "generated RTL/header/RAL/doc consistency; address-alias scan"
+      ]
+    },
+    {
+      "req_id": "SYS-009",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "negative aperture/boundary tests; security review; default-deny post-reset test"
+      ]
+    },
+    {
+      "req_id": "SYS-010",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "capability-to-implementation audit; ECC/scrub/poison/repair fault injection; status-log validation"
+      ]
+    },
+    {
+      "req_id": "SYS-011",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "link error injection; CSR readback tests"
+      ]
+    },
+    {
+      "req_id": "SYS-012",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "stress tests; queue/flow-control proof; management-under-saturation test"
+      ]
+    },
+    {
+      "req_id": "SYS-013",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "lifecycle/auth-result tests; LOCKED safe-status-only negative claim audit"
+      ]
+    },
+    {
+      "req_id": "SYS-014",
+      "evidence_owner": "architecture",
+      "domain": "DFT",
+      "testpoints": [
+        "DFT topology review; wrapper/bypass and test-mode simulation"
+      ]
+    },
+    {
+      "req_id": "SYS-015",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "reset injection tests; drain/poison/replay/cancel per-domain assertion"
+      ]
+    },
+    {
+      "req_id": "SYS-016",
+      "evidence_owner": "architecture",
+      "domain": "PERF",
+      "testpoints": [
+        "thermal/fault model simulation; management-status visibility test"
+      ]
+    },
+    {
+      "req_id": "SYS-017",
+      "evidence_owner": "architecture",
+      "domain": "PERF",
+      "testpoints": [
+        "microbenchmark validation; per-requester-ID bandwidth/latency attribution"
+      ]
+    },
+    {
+      "req_id": "SYS-018",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "host smoke tests; ABI compatibility; banned queue/MSI feature scan"
+      ]
+    },
+    {
+      "req_id": "SYS-019",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "manifest/version/hash/auth-result fault injection; claim audit; no signature-verification claim"
+      ]
+    },
+    {
+      "req_id": "SYS-020",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "topology inspection; MAS module-list review"
+      ]
+    },
+    {
+      "req_id": "SYS-021",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "Chisel source/profile review; filelist/manifest comparison; forbidden-path scan"
+      ]
+    },
+    {
+      "req_id": "SYS-022",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "width/connectivity lint; AXI/AXI-Lite protocol assertions"
+      ]
+    },
+    {
+      "req_id": "SYS-023",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "top-level IO inspection; module-list review; banned-host-attach scan"
+      ]
+    },
+    {
+      "req_id": "SYS-024",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "stack/geometry contract review; address range/layer/bandwidth test; no JEDEC claim audit"
+      ]
+    },
+    {
+      "req_id": "SYS-025",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "clock-profile schema; flow/SDC/MMMC review; rejected-plan status check"
+      ]
+    },
+    {
+      "req_id": "SYS-026",
+      "evidence_owner": "architecture",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "workload/profile schema; target-not-demonstrated audit"
+      ]
+    },
+    {
+      "req_id": "SYS-027",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "CSR tests; host command smoke tests; field-packing assertions"
+      ]
+    },
+    {
+      "req_id": "SYS-028",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "protocol adapter assertions; random traffic tests; 128-byte beat scoreboard"
+      ]
+    },
+    {
+      "req_id": "SYS-029",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "permission/path policy review; architecture revision check; model regression"
+      ]
+    },
+    {
+      "req_id": "SYS-030",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "elaboration/config check; full-range layer/bank-group/bank test"
+      ]
+    },
+    {
+      "req_id": "SYS-031",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "GPGPU checksum/forbidden-path scan; DRAM schema and claim audit"
+      ]
+    },
+    {
+      "req_id": "SYS-032",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "address map review; negative aperture tests; no-IOMMU scan"
+      ]
+    },
+    {
+      "req_id": "SYS-033",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "CSR/ABI review; host command smoke tests; no-multi-queue scan"
+      ]
+    },
+    {
+      "req_id": "SYS-034",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "HIPI standard/profile review; class-to-CN mapping; saturation tests"
+      ]
+    },
+    {
+      "req_id": "SYS-035",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "phase gate review; evidence log; promotion audit"
+      ]
+    },
+    {
+      "req_id": "SYS-036",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "compatibility smoke test; mismatch negative tests; generated-CSR consistency"
+      ]
+    },
+    {
+      "req_id": "SYS-037",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "state encoding review; per-state access assertions; reset/degrade tests"
+      ]
+    },
+    {
+      "req_id": "SYS-038",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "scenario-to-test traceability; E2E directed regression (6 scenarios)"
+      ]
+    },
+    {
+      "req_id": "SYS-039",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "threat-model review; auth/version/hash fault injection; claim-to-implementation audit"
+      ]
+    },
+    {
+      "req_id": "SYS-040",
+      "evidence_owner": "architecture",
+      "domain": "PKG",
+      "testpoints": [
+        "schema validation; RTL/SVG/package-net consistency; no-signoff checks"
+      ]
+    },
+    {
+      "req_id": "SYS-041",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "CDC/RDC static analysis; waiver audit; reset-sequence and data-coherency assertions; capability scan"
+      ]
+    },
+    {
+      "req_id": "SYS-042",
+      "evidence_owner": "architecture",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "benchmark schema check; counter/trace reconciliation; reproducibility rerun"
+      ]
+    },
+    {
+      "req_id": "SYS-043",
+      "evidence_owner": "architecture",
+      "domain": "DFT",
+      "testpoints": [
+        "DFT architecture review; collateral/report presence check; test-mode simulation"
+      ]
+    },
+    {
+      "req_id": "SYS-044",
+      "evidence_owner": "coverage",
+      "domain": "SYS",
+      "testpoints": [
+        "traceability schema + orphan check; 81/81 mapping complete (this revision -- mapped, NOT verified/closed)"
+      ]
+    },
+    {
+      "req_id": "SYS-045",
+      "evidence_owner": "architecture",
+      "domain": "PPA",
+      "testpoints": [
+        "named-corner Genus + Innovus + rail-analysis reconciliation"
+      ]
+    },
+    {
+      "req_id": "SYS-046",
+      "evidence_owner": "formal",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "scoreboard assertion; random source/backpressure; reset-with-outstanding"
+      ]
+    },
+    {
+      "req_id": "SYS-047",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "ID-range assertion; dual-master stress; control-progress-under-backpressure"
+      ]
+    },
+    {
+      "req_id": "SYS-048",
+      "evidence_owner": "formal",
+      "domain": "IO",
+      "testpoints": [
+        "SystemRDL/ABI consistency; ownership assertion; stale/duplicate/concurrent negative tests"
+      ]
+    },
+    {
+      "req_id": "SYS-049",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "interface-schema validation; MAS/RTL port diff; TBD-owner audit"
+      ]
+    },
+    {
+      "req_id": "SYS-050",
+      "evidence_owner": "architecture",
+      "domain": "PPA",
+      "testpoints": [
+        "ppa_budget.yaml schema; hierarchical Genus/Innovus/power reconciliation; unknown-status audit"
+      ]
+    },
+    {
+      "req_id": "SYS-051",
+      "evidence_owner": "formal",
+      "domain": "IO",
+      "testpoints": [
+        "AW/W owner assertions; BID/RID scoreboard; dual-master skew/backpressure and stale-response tests"
+      ]
+    },
+    {
+      "req_id": "SYS-052",
+      "evidence_owner": "formal",
+      "domain": "IO",
+      "testpoints": [
+        "ingress ownership FSM review; half-transaction switch tests; lifecycle negative tests"
+      ]
+    },
+    {
+      "req_id": "SYS-053",
+      "evidence_owner": "formal",
+      "domain": "IO",
+      "testpoints": [
+        "replay/duplicate fault injection; atomic descriptor assertions; exactly-once side-effect scoreboard"
+      ]
+    },
+    {
+      "req_id": "SYS-054",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "standard/profile matrix review; HIPI_PROFILE_ID consistency; open-item gate and stale-profile tests"
+      ]
+    },
+    {
+      "req_id": "SYS-055",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "pipeline/CDC-budget schema; combinational-loop lint; async FIFO check; 500 MHz feasibility; CDC stability"
+      ]
+    },
+    {
+      "req_id": "SYS-056",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "open_item_ledger.yaml + kpi_qualification.yaml schema; owner/orphan/empty-value audit"
+      ]
+    },
+    {
+      "req_id": "SYS-057",
+      "evidence_owner": "architecture",
+      "domain": "DFT",
+      "testpoints": [
+        "TAP FSM/instruction assertion; lifecycle matrix; boundary-cell + reset test"
+      ]
+    },
+    {
+      "req_id": "SYS-058",
+      "evidence_owner": "architecture",
+      "domain": "DFT",
+      "testpoints": [
+        "DFT DRC; scan insertion/chain report; stuck-at and transition ATPG reports; explicit denominator (excl frozen GPGPU)"
+      ]
+    },
+    {
+      "req_id": "SYS-059",
+      "evidence_owner": "architecture",
+      "domain": "DFT",
+      "testpoints": [
+        "MBIST algorithm tests; repair/remap regression; status and manifest checks"
+      ]
+    },
+    {
+      "req_id": "SYS-060",
+      "evidence_owner": "architecture",
+      "domain": "DFT",
+      "testpoints": [
+        "stack topology/bypass tests; TSV continuity/short/loopback patterns; collateral audit"
+      ]
+    },
+    {
+      "req_id": "SYS-061",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "address bijection proof; boundary/full-layer/bank-group/bank/byte-mask tests"
+      ]
+    },
+    {
+      "req_id": "SYS-062",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "cycle-to-ns arithmetic assertion; refresh/row/turnaround stress; RAS/throttle fault injection"
+      ]
+    },
+    {
+      "req_id": "SYS-063",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "file-list/blackbox audit; Genus/Innovus hierarchy report; claim reconciliation (excluded != zero)"
+      ]
+    },
+    {
+      "req_id": "SYS-064",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "width-conversion scoreboard; Packet/CN assertions; PAIF polarity/backpressure tests"
+      ]
+    },
+    {
+      "req_id": "SYS-065",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "profile/frequency schema; CRC9/ARQ test; 4 GHz DDR relation; raw/effective bandwidth accounting"
+      ]
+    },
+    {
+      "req_id": "SYS-066",
+      "evidence_owner": "architecture",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "parameter manifest checks; ABI/scheduler negative tests; banned-mode scan"
+      ]
+    },
+    {
+      "req_id": "SYS-067",
+      "evidence_owner": "architecture",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "converter arithmetic; image-layout validation; parameter-object assertions; CPU reference comparison"
+      ]
+    },
+    {
+      "req_id": "SYS-068",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "generated address-map equality; overlap/alignment/range assertions; boundary/capacity test"
+      ]
+    },
+    {
+      "req_id": "SYS-069",
+      "evidence_owner": "architecture",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "KPI schema; reproducible benchmark harness; trace/counter reconciliation"
+      ]
+    },
+    {
+      "req_id": "SYS-070",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "Scala compile/object initialization; split-Verilog generation; top-module/module-count checks; filelist validation"
+      ]
+    },
+    {
+      "req_id": "SYS-071",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "cross-artifact domain/frequency diff; top-level port + module-clock lint"
+      ]
+    },
+    {
+      "req_id": "SYS-072",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "clock-profile schema; period/rate arithmetic; illegal-plan scan"
+      ]
+    },
+    {
+      "req_id": "SYS-073",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "RDC/static reset review; clock-alive/frequency-mismatch test; reset-with-outstanding assertion"
+      ]
+    },
+    {
+      "req_id": "SYS-074",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "register/strap absence review; runtime-switch negative test; clock-source/blackbox audit"
+      ]
+    },
+    {
+      "req_id": "SYS-075",
+      "evidence_owner": "dynamic",
+      "domain": "CLK",
+      "testpoints": [
+        "MMMC mode/corner schema; report reconciliation; CDC/RDC + setup/hold + power + thermal + 1024-bit pipeline"
+      ]
+    },
+    {
+      "req_id": "SYS-076",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "provenance chain audit: normative contracts in idea/address-map artifacts, parameters.json, exact source/tool/generator manifests, partitioned SV hash and verification manifest",
+        "dirty/untracked-source negative test; mirror-mismatch + stale-manifest negative tests; hash recomputation check"
+      ]
+    },
+    {
+      "req_id": "SYS-077",
+      "evidence_owner": "architecture",
+      "domain": "SW",
+      "testpoints": [
+        "DISPOSITION: blocked-by-authority (software_runtime_owner is external deliverable, not RTL-dynamic-closable this round)",
+        "evidence path: reproducible software build artifact; image/schema validation; CPU/device golden comparison; missing-artifact gate",
+        "evidence_gate: G5_VERIF (downstream when external SW deliverable is available)"
+      ]
+    },
+    {
+      "req_id": "SYS-078",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "provisioning fence: bulk-write B-response ordering litmus; partial/failure/reorder tests",
+        "provision commit: byte-count/model/profile/revision/region/ECC validity check before icache-invalidate or doorbell",
+        "cryptographic-capability negative scan: no on-chip hash engine claim; host-generated digest only",
+        "RTL-C-0009 fix-A coverage: M14/M15 init deadlock path via WP-DRAM"
+      ]
+    },
+    {
+      "req_id": "SYS-079",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "io_cycle_cnt[19:0] waveform assertion: epoch-local 64-bit wrapper counter drives lower 20 bits; wrap test",
+        "io_icache_invalidate exactly-one-cycle pulse: only after kernel-text write+fence+full quiescence; duplicate/premature negative tests",
+        "io_host_rsp handshake: exactly-once capture into slot-available mailbox; WG-ID/launch-seq/reset-epoch correlation",
+        "RTL-C-0009 fix-B (doorbell exactly-once) + fix-C (busy CDC 2-FF sync): assert BID==AWID/RID==ARID round-trip; stale/duplicate/reset-epoch CDC test"
+      ]
+    },
+    {
+      "req_id": "SYS-080",
+      "evidence_owner": "architecture",
+      "domain": "PWR",
+      "testpoints": [
+        "DISPOSITION: downstream-evidence (gate is G7_SYNTH; low_power_physical_owner is synthesis stage)",
+        "UPF/hierarchy/capability negative scan: no power-off/retention/isolation/PMIC/on-die-power-cut claim",
+        "IRQ clk_sys-originated/reset-low/level-high OR assertion; source ACK/clear negative test",
+        "thermal-containment latency and external-ack tests (Innovus rail-analysis, downstream)"
+      ]
+    },
+    {
+      "req_id": "SYS-081",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "scenario-matrix completeness: profile-mismatch, provisioning-fence-failure, normal-launch/compute/completion/readback, memory-UE, HIPI-retrain, clock/reset-loss, debug-lifecycle-auth, DFT-entry/exit, thermal-containment",
+        "scenario-schema completeness: precondition/ordered-actions/observable-event/timeout-owner/rollback/postcondition/test-ID/evidence-path per scenario",
+        "directed E2E regression (6 E2E scenarios from WP-SYS) + negative regression; orphan-scenario/test/evidence scan"
+      ]
+    }
+  ],
+  "work_packages": [
+    {
+      "package_id": "WP-CLK",
+      "scope": "4x500 MHz async clock domains (clk_sys/clk_gpgpu/clk_mem/clk_hipi), reset release order sys->hipi->mem->gpgpu, async FIFO CDC, drain/stale-response, reset_epoch invalidation, CDC-01..09 (M09/M12/M13 CDC bridges); post-route setup/hold routed to OI-CLK.",
+      "change_authority": "editable",
+      "interfaces": [
+        "clk_sys",
+        "clk_gpgpu",
+        "clk_mem",
+        "clk_hipi",
+        "rst_sys_n",
+        "rst_gpgpu_n",
+        "rst_mem_n",
+        "rst_hipi_n"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CLK/**"
+      ]
+    },
+    {
+      "package_id": "WP-CTRL",
+      "scope": "Boot/config/error registers (M03/M05/M07), JTAG TAP FSM + instruction decode + lifecycle (M16), DFT scan/OCC/MBIST (M17), IEEE 1838 wrapper/SCM (M18), M04 security policy/firewall, first-fault aggregator (M01) + 14-producer/7-leg/168-bit RAS reachability; AXI source-ID remap BID/RID consistency assertion (carried RTL-C-0009 fix-D).",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi_lite",
+        "jtag_tck",
+        "test_mode",
+        "scan_en"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CTRL/**"
+      ]
+    },
+    {
+      "package_id": "WP-COMPUTE",
+      "scope": "Frozen GPGPU wrapper M08 (frozen-core-excluded denominator), enqueue/dispatch/completion/exception, source/ID remap scoreboard; doorbell exactly-once + busy CDC 2-FF sync (RTL-C-0009 fix-B/C carried); SYS-078 provisioning fence; SYS-079 aux-port io_cycle_cnt/io_icache_invalidate/io_host_rsp.",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_gpgpu",
+        "doorbell_csr",
+        "completion_csr"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/**"
+      ]
+    },
+    {
+      "package_id": "WP-DRAM",
+      "scope": "MEM1G_4H 4x256MiB (DRAM editable per project authority; M15 dram_stack_blackbox FROZEN per SYS-021/031/058 + project policy; honors 3D-stack+TSV+frozen capacity/geometry); bank/row/column/layer bijection, TSV continuity, ECC/repair/refresh/scrub, sustained BW. RTL-C-0018 fix focus: M14 dram_stack_controller write self-completion via w_complete_c priority encoder + live saturating lat_cnt_q countdown (WRITE_FULL_COMMIT_LATENCY=20) -> BVALID @D0+21; tsv_rvalid clears ONLY read lat entries; due-write cleared only on B-FIFO enqueue (no due event lost); LAT_FIFO_DEPTH=64 self-checking N1 index-aliasing assertions. MUST re-prove P-DRAM + control-equivalent abstraction miter + (if pursued) G_BIND / P4/MW2/MW4 closure as NEW proof structure (not round-5 same property/engine). Carry-forward read-path T9 tag-wrap slot-leak (S18) adjudication: if confirmed real, route separate rtl-needs-fix (do NOT conflate with write-completion).",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_mem",
+        "dram_tsv_1024b",
+        "ecc_status"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-DRAM/**"
+      ]
+    },
+    {
+      "package_id": "WP-LINK",
+      "scope": "AXI4 channel ownership/IDs/burst (R-AXI-CHANNEL), HIPI packet/flit/CRC9/ARQ (R-HIPI-REPLAY), AXI-HIPI bridge M11 9-state FSM fail-closed (partial boundary: lifecycle/CRC9/replay/768b-PAIF/fail-closed; NOT Flit/ARQ/PHY; no OPERATIONAL traffic), R-CTRL-INGRESS quiescent handover, R-CMD-ATOMIC descriptor atomicity, R-SRC-ID-REMAP, R-EXACTLY-ONCE scoreboard side-effect monitor; SYS-076 M11/M01 provenance chain.",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_hipi",
+        "hipi_d2d_264b",
+        "axi_lite_ctrl"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/**"
+      ]
+    },
+    {
+      "package_id": "WP-SYS",
+      "scope": "6 E2E scenarios (stable IDs): E2E-COLD-BOOT, E2E-MODEL-PROVISION, E2E-KERNEL-LAUNCH, E2E-DECODE-EXEC, E2E-COMPLETION-READBACK, E2E-DRAIN-CANCEL-RESET; SYS-081 scenario matrix coverage; SYS-001..081 mutual-exclusion conservation; F-04 MEM-SUSTAINED<->P1-WARM-PERF budget check; SYS-080 downstream-evidence tag (SYNTH-owned G7_SYNTH).",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_chiplet_top"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-SYS/**"
+      ]
+    }
+  ],
+  "test_scenarios": [],
+  "coverage_goals": [
+    {
+      "metric": "line",
+      "target": 90,
+      "scope": "system"
+    },
+    {
+      "metric": "branch",
+      "target": 80,
+      "scope": "system"
+    },
+    {
+      "metric": "toggle",
+      "target": 70,
+      "scope": "system"
+    }
+  ],
+  "clock_reset_contract": null,
+  "e2e_scenarios": []
+}

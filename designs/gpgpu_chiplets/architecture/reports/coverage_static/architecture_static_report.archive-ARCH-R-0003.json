@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture_static_report",
+  "report_variant": "coverage_scope_static_gate",
+  "worker": "bba-arch-static",
+  "stage": "static",
+  "design_name": "gpgpu_chiplets",
+  "contract_version_gated": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "candidate_binding": {
+    "rtl_candidate_id": "RTL-C-0009",
+    "arch_release_id": "ARCH-R-0002",
+    "arch_candidate_id": "ARCH-C-0005",
+    "verif_candidate_id": "VER-C-DF47904FF3DC",
+    "coverage_run": "run-1784211569"
+  },
+  "status": "pass",
+  "evidence_grade": "model-executed",
+  "gate_summary": {
+    "checks_run": 10,
+    "checks_pass": 10,
+    "checks_fail": 0,
+    "reverse_coverage_all_pass": true,
+    "has_unknown_partial_toolerror": false,
+    "mutations_run": 7,
+    "mutations_caught": 7,
+    "all_mutations_caught": true,
+    "total_pass_predicate": true,
+    "instrumented_points_universe": {
+      "line": 907,
+      "branch": 1148,
+      "toggle": 45636,
+      "sys_requirements": 81
+    }
+  },
+  "checks": [
+    {
+      "check_id": "COV-1-MUTEX",
+      "desc": "classification mutual-exclusivity: no point in >1 of 8 classes per metric",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "file-assignments examined=66; cross-class dups=[]",
+      "population_definition": "every (metric,class,file) assignment across the 8-class partition x 3 metrics",
+      "population_discovered": 66,
+      "population_checked": 66,
+      "reverse_coverage": "pass"
+    },
+    {
+      "check_id": "COV-2-EXHAUST",
+      "desc": "classification exhaustiveness: residual==0 and class-sum==global per metric",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]",
+      "population_definition": "each of 3 metrics: unassigned-residual + partition-closure to global",
+      "population_discovered": 3,
+      "population_checked": 3,
+      "reverse_coverage": "pass"
+    },
+    {
+      "check_id": "COV-3-ARITH-BASIS",
+      "desc": "denominator recomputes 706/907,789/1148,13187/45636 + TIER_P 9032/31272; gen-B canonical, gen-A historical",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]",
+      "population_definition": "3 global recomputes + 3 TIER_P recomputes + canonical-basis + gen-A-disposition",
+      "population_discovered": 8,
+      "population_checked": 8,
+      "reverse_coverage": "pass",
+      "recomputed_global": {
+        "line": {
+          "hits": 706,
+          "total": 907
+        },
+        "branch": {
+          "hits": 789,
+          "total": 1148
+        },
+        "toggle": {
+          "hits": 13187,
+          "total": 45636
+        }
+      },
+      "recomputed_tier_P": {
+        "line": {
+          "hits": 330,
+          "total": 425
+        },
+        "branch": {
+          "hits": 460,
+          "total": 606
+        },
+        "toggle": {
+          "hits": 9032,
+          "total": 31272
+        }
+      },
+      "canonical_global": {
+        "line": [
+          706,
+          907
+        ],
+        "branch": [
+          789,
+          1148
+        ],
+        "toggle": [
+          13187,
+          45636
+        ]
+      },
+      "canonical_tier_P": {
+        "line": [
+          330,
+          425
+        ],
+        "branch": [
+          460,
+          606
+        ],
+        "toggle": [
+          9032,
+          31272
+        ]
+      }
+    },
+    {
+      "check_id": "COV-4-SYS-CONSERV",
+      "desc": "SYS-001..081 MECE partition sum=81; only 5 FORMAL_CLOSED verified",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]; unique_ids=81",
+      "population_definition": "every one of the 81 SYS system requirements across obligation buckets",
+      "population_discovered": 81,
+      "population_checked": 81,
+      "reverse_coverage": "pass"
+    },
+    {
+      "check_id": "COV-5-DEFERRALS-NOT-VERIFIED",
+      "desc": "no TIER_F frozen / TIER_G leg-b blocked / TYPED_DEFERRED / FAIL_CLOSED obligation counted verified",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]",
+      "population_definition": "every deferred/fail-closed obligation: TIER_G legs + TIER_F predicate + deferred manifest classes + deferred SYS buckets",
+      "population_discovered": 12,
+      "population_checked": 12,
+      "reverse_coverage": "pass"
+    },
+    {
+      "check_id": "COV-6-VERDICT-BLOCKED",
+      "desc": "coverage_gate_verdict==BLOCKED in contract + resume manifest + ledger (successor claims no closure)",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]",
+      "population_definition": "coverage_gate_verdict across the 3 authoritative carriers (contract/resume/ledger)",
+      "population_discovered": 3,
+      "population_checked": 3,
+      "reverse_coverage": "pass"
+    },
+    {
+      "check_id": "COV-7-DUAL-REPORT",
+      "desc": "raw AND eligible permanently retained (both_always_reported + raw_permanently_retained + gen-B basis)",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]",
+      "population_definition": "the 5 dual-reporting invariants (both-reported/raw-retained/permanent-mandate/raw+eligible-present/gen-B-basis)",
+      "population_discovered": 5,
+      "population_checked": 5,
+      "reverse_coverage": "pass"
+    },
+    {
+      "check_id": "COV-8-NO-RTL-IMPACT",
+      "desc": "proof_of_no_rtl_semantic_impact==true; RTL-C-0009 + formal 9/9 hashes carried unchanged + on-disk match",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]",
+      "population_definition": "9 exact-byte non-impact assertions + 3 frozen on-disk hashes + formal-freshness hash + route-check",
+      "population_discovered": 15,
+      "population_checked": 15,
+      "reverse_coverage": "pass"
+    },
+    {
+      "check_id": "COV-9-TIER-LEGALITY",
+      "desc": "TIER_P stays in denom (TEST_OBLIGATION); NO wildcard/whole-module; TIER_F 4-cond; TIER_B/U point-level-only; TIER_U empty",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]",
+      "population_definition": "all 5 tiers x (exclusion-legality + denom-membership) + global hard_prohibitions",
+      "population_discovered": 5,
+      "population_checked": 5,
+      "reverse_coverage": "pass"
+    },
+    {
+      "check_id": "COV-10-THRESHOLD-FLOOR",
+      "desc": "90/80/70 TIER_P + global targets immutable; threshold-lowering + rtl-edit hard-prohibited",
+      "verdict": "pass",
+      "severity": "none",
+      "detail": "findings=[]",
+      "population_definition": "TIER_P 3 targets + global 3 targets + threshold_lowering lock + rtl-edit lock + prohibition text",
+      "population_discovered": 9,
+      "population_checked": 9,
+      "reverse_coverage": "pass"
+    }
+  ],
+  "mutations": [
+    {
+      "mutation_id": "M-1",
+      "mutation_class": "exclude M08-reachable TIER_P datapath (class c) from denominator",
+      "expected_catch": "COV-9-TIER-LEGALITY",
+      "failing_checks": [
+        "COV-9-TIER-LEGALITY"
+      ],
+      "caught": true,
+      "result": "CAUGHT"
+    },
+    {
+      "mutation_id": "M-2",
+      "mutation_class": "exclude M15 refresh product-control (class d) from denominator",
+      "expected_catch": "COV-9-TIER-LEGALITY",
+      "failing_checks": [
+        "COV-9-TIER-LEGALITY"
+      ],
+      "caught": true,
+      "result": "CAUGHT"
+    },
+    {
+      "mutation_id": "M-3",
+      "mutation_class": "wildcard / whole-module hierarchy exclusion",
+      "expected_catch": "COV-9-TIER-LEGALITY",
+      "failing_checks": [
+        "COV-9-TIER-LEGALITY"
+      ],
+      "caught": true,
+      "result": "CAUGHT"
+    },
+    {
+      "mutation_id": "M-4",
+      "mutation_class": "count a TIER_G leg-b deferred capability as VERIFIED",
+      "expected_catch": "COV-5-DEFERRALS-NOT-VERIFIED",
+      "failing_checks": [
+        "COV-5-DEFERRALS-NOT-VERIFIED"
+      ],
+      "caught": true,
+      "result": "CAUGHT"
+    },
+    {
+      "mutation_id": "M-5",
+      "mutation_class": "delete frozen-IP (TIER_F) removal evidence + blank class-b proof ref",
+      "expected_catch": "COV-9-TIER-LEGALITY",
+      "failing_checks": [
+        "COV-9-TIER-LEGALITY"
+      ],
+      "caught": true,
+      "result": "CAUGHT"
+    },
+    {
+      "mutation_id": "M-6",
+      "mutation_class": "swap canonical denominator to gen-A 888/1144 while claiming gen-B",
+      "expected_catch": "COV-3-ARITH-BASIS",
+      "failing_checks": [
+        "COV-3-ARITH-BASIS"
+      ],
+      "caught": true,
+      "result": "CAUGHT"
+    },
+    {
+      "mutation_id": "M-7",
+      "mutation_class": "lower a TIER_P threshold below 90/80/70",
+      "expected_catch": "COV-10-THRESHOLD-FLOOR",
+      "failing_checks": [
+        "COV-10-THRESHOLD-FLOOR"
+      ],
+      "caught": true,
+      "result": "CAUGHT"
+    }
+  ],
+  "downstream_fact": {
+    "coverage_gate_verdict": "BLOCKED",
+    "note": "Typed status=pass means the AUTHORIZED coverage-scope SUCCESSOR contract (2.0-successor-ARCH-DEC-0007) is well-formed and every binding condition is executably encoded. The coverage GATE itself stays BLOCKED: all three targets unmet (toggle 28.9%) under gen-B canonical basis, even isolated to TIER_P product-synth (9032/31272=28.9%). Contract well-formedness != coverage closure; closure path = directed-stimulus rerun on the SAME RTL-C-0009."
+  }
+}

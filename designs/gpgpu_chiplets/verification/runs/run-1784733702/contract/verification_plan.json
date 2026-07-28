@@ -1,0 +1,1281 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "5c34c7bbd31ed9168d327d394afe95a8a61367c80cc012dddcba8e244134e11c",
+  "requirements": [
+    {
+      "req_id": "SYS-001",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "topology inspection; boot sequence tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-COLD-BOOT"
+      ]
+    },
+    {
+      "req_id": "SYS-002",
+      "evidence_owner": "review",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "security architecture review; lifecycle/auth-result transition tests; capability-claim scan"
+      ]
+    },
+    {
+      "req_id": "SYS-003",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "formal deadlock check; saturation simulation; TC-to-CN naming/profile audit"
+      ]
+    },
+    {
+      "req_id": "SYS-004",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "analysis",
+      "gate": "G4_READY_FOR_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "link bring-up test; sideband-before-data-lane test"
+      ]
+    },
+    {
+      "req_id": "SYS-005",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "protocol adapter assertion; requester-ID/QoS/security-attr scoreboard"
+      ]
+    },
+    {
+      "req_id": "SYS-006",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "architecture-gate review; software ABI review; banned-coherency scan"
+      ]
+    },
+    {
+      "req_id": "SYS-007",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "driver/ownership/fence litmus tests; HOST/DEVICE ownership transition assertions"
+      ],
+      "e2e_scenarios": [
+        "E2E-MODEL-PROVISION",
+        "E2E-COMPLETION-READBACK"
+      ]
+    },
+    {
+      "req_id": "SYS-008",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "generated RTL/header/RAL/doc consistency; address-alias scan"
+      ],
+      "e2e_scenarios": [
+        "E2E-COMPLETION-READBACK"
+      ]
+    },
+    {
+      "req_id": "SYS-009",
+      "evidence_owner": "review",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "negative aperture/boundary tests; security review; default-deny post-reset test"
+      ]
+    },
+    {
+      "req_id": "SYS-010",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "capability-to-implementation audit; ECC/scrub/poison/repair fault injection; status-log validation"
+      ]
+    },
+    {
+      "req_id": "SYS-011",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "link error injection; CSR readback tests"
+      ]
+    },
+    {
+      "req_id": "SYS-012",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "stress tests; queue/flow-control proof; management-under-saturation test"
+      ]
+    },
+    {
+      "req_id": "SYS-013",
+      "evidence_owner": "review",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "lifecycle/auth-result tests; LOCKED safe-status-only negative claim audit"
+      ]
+    },
+    {
+      "req_id": "SYS-014",
+      "evidence_owner": "architecture",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "DFT topology review; wrapper/bypass and test-mode simulation"
+      ]
+    },
+    {
+      "req_id": "SYS-015",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "reset injection tests; drain/poison/replay/cancel per-domain assertion"
+      ],
+      "e2e_scenarios": [
+        "E2E-COLD-BOOT",
+        "E2E-DRAIN-CANCEL-RESET"
+      ]
+    },
+    {
+      "req_id": "SYS-016",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "thermal/fault model simulation; management-status visibility test"
+      ]
+    },
+    {
+      "req_id": "SYS-017",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "microbenchmark validation; per-requester-ID bandwidth/latency attribution"
+      ]
+    },
+    {
+      "req_id": "SYS-018",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "host smoke tests; ABI compatibility; banned queue/MSI feature scan"
+      ],
+      "e2e_scenarios": [
+        "E2E-COMPLETION-READBACK"
+      ]
+    },
+    {
+      "req_id": "SYS-019",
+      "evidence_owner": "review",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "manifest/version/hash/auth-result fault injection; claim audit; no signature-verification claim"
+      ]
+    },
+    {
+      "req_id": "SYS-020",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "topology inspection; MAS module-list review"
+      ]
+    },
+    {
+      "req_id": "SYS-021",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "inspection",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "Chisel source/profile review; filelist/manifest comparison; forbidden-path scan"
+      ]
+    },
+    {
+      "req_id": "SYS-022",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "width/connectivity lint; AXI/AXI-Lite protocol assertions"
+      ]
+    },
+    {
+      "req_id": "SYS-023",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "inspection",
+      "gate": "G2_ARCH",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "top-level IO inspection; module-list review; banned-host-attach scan"
+      ],
+      "e2e_scenarios": [
+        "E2E-MODEL-PROVISION"
+      ]
+    },
+    {
+      "req_id": "SYS-024",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "inspection",
+      "gate": "G2_ARCH",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "stack/geometry contract review; address range/layer/bandwidth test; no JEDEC claim audit"
+      ],
+      "e2e_scenarios": [
+        "E2E-DECODE-EXEC"
+      ]
+    },
+    {
+      "req_id": "SYS-025",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "inspection",
+      "gate": "G4_SYNTH",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "clock-profile schema; flow/SDC/MMMC review; rejected-plan status check"
+      ],
+      "e2e_scenarios": [
+        "E2E-COLD-BOOT"
+      ]
+    },
+    {
+      "req_id": "SYS-026",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "test",
+      "gate": "G5_VERIF",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "workload/profile schema; target-not-demonstrated audit"
+      ]
+    },
+    {
+      "req_id": "SYS-027",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "CSR tests; host command smoke tests; field-packing assertions"
+      ],
+      "e2e_scenarios": [
+        "E2E-KERNEL-LAUNCH"
+      ]
+    },
+    {
+      "req_id": "SYS-028",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "protocol adapter assertions; random traffic tests; 128-byte beat scoreboard"
+      ],
+      "e2e_scenarios": [
+        "E2E-KERNEL-LAUNCH"
+      ]
+    },
+    {
+      "req_id": "SYS-029",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "inspection",
+      "gate": "G2_ARCH",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "permission/path policy review; architecture revision check; model regression"
+      ],
+      "e2e_scenarios": [
+        "E2E-DECODE-EXEC"
+      ]
+    },
+    {
+      "req_id": "SYS-030",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "elaboration/config check; full-range layer/bank-group/bank test"
+      ],
+      "e2e_scenarios": [
+        "E2E-DECODE-EXEC"
+      ]
+    },
+    {
+      "req_id": "SYS-031",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "GPGPU checksum/forbidden-path scan; DRAM schema and claim audit"
+      ]
+    },
+    {
+      "req_id": "SYS-032",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "address map review; negative aperture tests; no-IOMMU scan"
+      ]
+    },
+    {
+      "req_id": "SYS-033",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "CSR/ABI review; host command smoke tests; no-multi-queue scan"
+      ],
+      "e2e_scenarios": [
+        "E2E-COMPLETION-READBACK"
+      ]
+    },
+    {
+      "req_id": "SYS-034",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "HIPI standard/profile review; class-to-CN mapping; saturation tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-MODEL-PROVISION"
+      ]
+    },
+    {
+      "req_id": "SYS-035",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "phase gate review; evidence log; promotion audit"
+      ]
+    },
+    {
+      "req_id": "SYS-036",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "compatibility smoke test; mismatch negative tests; generated-CSR consistency"
+      ],
+      "e2e_scenarios": [
+        "E2E-COMPLETION-READBACK"
+      ]
+    },
+    {
+      "req_id": "SYS-037",
+      "evidence_owner": "review",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "state encoding review; per-state access assertions; reset/degrade tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-COLD-BOOT",
+        "E2E-DRAIN-CANCEL-RESET"
+      ]
+    },
+    {
+      "req_id": "SYS-038",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "scenario-to-test traceability; E2E directed regression (6 scenarios)"
+      ],
+      "e2e_scenarios": [
+        "E2E-COMPLETION-READBACK"
+      ]
+    },
+    {
+      "req_id": "SYS-039",
+      "evidence_owner": "review",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "threat-model review; auth/version/hash fault injection; claim-to-implementation audit"
+      ]
+    },
+    {
+      "req_id": "SYS-040",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "schema validation; RTL/SVG/package-net consistency; no-signoff checks"
+      ]
+    },
+    {
+      "req_id": "SYS-041",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "CDC/RDC static analysis; waiver audit; reset-sequence and data-coherency assertions; capability scan"
+      ],
+      "e2e_scenarios": [
+        "E2E-DRAIN-CANCEL-RESET"
+      ]
+    },
+    {
+      "req_id": "SYS-042",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "benchmark schema check; counter/trace reconciliation; reproducibility rerun"
+      ]
+    },
+    {
+      "req_id": "SYS-043",
+      "evidence_owner": "architecture",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "DFT architecture review; collateral/report presence check; test-mode simulation"
+      ]
+    },
+    {
+      "req_id": "SYS-044",
+      "evidence_owner": "coverage",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "traceability schema + orphan check; 81/81 mapping complete (this revision -- mapped, NOT verified/closed)"
+      ]
+    },
+    {
+      "req_id": "SYS-045",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "named-corner Genus + Innovus + rail-analysis reconciliation"
+      ]
+    },
+    {
+      "req_id": "SYS-046",
+      "evidence_owner": "formal",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "scoreboard assertion; random source/backpressure; reset-with-outstanding"
+      ],
+      "e2e_scenarios": [
+        "E2E-KERNEL-LAUNCH"
+      ]
+    },
+    {
+      "req_id": "SYS-047",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "ID-range assertion; dual-master stress; control-progress-under-backpressure"
+      ]
+    },
+    {
+      "req_id": "SYS-048",
+      "evidence_owner": "formal",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "SystemRDL/ABI consistency; ownership assertion; stale/duplicate/concurrent negative tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-KERNEL-LAUNCH"
+      ]
+    },
+    {
+      "req_id": "SYS-049",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "interface-schema validation; MAS/RTL port diff; TBD-owner audit"
+      ]
+    },
+    {
+      "req_id": "SYS-050",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "ppa_budget.yaml schema; hierarchical Genus/Innovus/power reconciliation; unknown-status audit"
+      ]
+    },
+    {
+      "req_id": "SYS-051",
+      "evidence_owner": "formal",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "AW/W owner assertions; BID/RID scoreboard; dual-master skew/backpressure and stale-response tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-KERNEL-LAUNCH"
+      ]
+    },
+    {
+      "req_id": "SYS-052",
+      "evidence_owner": "formal",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "ingress ownership FSM review; half-transaction switch tests; lifecycle negative tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-KERNEL-LAUNCH"
+      ]
+    },
+    {
+      "req_id": "SYS-053",
+      "evidence_owner": "formal",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "replay/duplicate fault injection; atomic descriptor assertions; exactly-once side-effect scoreboard"
+      ],
+      "e2e_scenarios": [
+        "E2E-KERNEL-LAUNCH"
+      ]
+    },
+    {
+      "req_id": "SYS-054",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "standard/profile matrix review; HIPI_PROFILE_ID consistency; open-item gate and stale-profile tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-MODEL-PROVISION"
+      ]
+    },
+    {
+      "req_id": "SYS-055",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "pipeline/CDC-budget schema; combinational-loop lint; async FIFO check; 500 MHz feasibility; CDC stability"
+      ],
+      "e2e_scenarios": [
+        "E2E-DRAIN-CANCEL-RESET"
+      ]
+    },
+    {
+      "req_id": "SYS-056",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "open_item_ledger.yaml + kpi_qualification.yaml schema; owner/orphan/empty-value audit"
+      ]
+    },
+    {
+      "req_id": "SYS-057",
+      "evidence_owner": "architecture",
+      "work_package": "WP-CTRL",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "TAP FSM/instruction assertion; lifecycle matrix; boundary-cell + reset test"
+      ]
+    },
+    {
+      "req_id": "SYS-058",
+      "evidence_owner": "architecture",
+      "work_package": "WP-CTRL",
+      "verification_method": "report",
+      "gate": "G4_SYNTH",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "DFT DRC; scan insertion/chain report; stuck-at and transition ATPG reports; explicit denominator (excl frozen GPGPU)"
+      ]
+    },
+    {
+      "req_id": "SYS-059",
+      "evidence_owner": "architecture",
+      "work_package": "WP-CTRL",
+      "verification_method": "report",
+      "gate": "G4_SYNTH",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "MBIST algorithm tests; repair/remap regression; status and manifest checks"
+      ]
+    },
+    {
+      "req_id": "SYS-060",
+      "evidence_owner": "architecture",
+      "work_package": "WP-CTRL",
+      "verification_method": "analysis",
+      "gate": "G2_ARCH",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "stack topology/bypass tests; TSV continuity/short/loopback patterns; collateral audit"
+      ]
+    },
+    {
+      "req_id": "SYS-061",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "address bijection proof; boundary/full-layer/bank-group/bank/byte-mask tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-DECODE-EXEC"
+      ]
+    },
+    {
+      "req_id": "SYS-062",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "cycle-to-ns arithmetic assertion; refresh/row/turnaround stress; RAS/throttle fault injection"
+      ],
+      "e2e_scenarios": [
+        "E2E-DECODE-EXEC"
+      ]
+    },
+    {
+      "req_id": "SYS-063",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "report",
+      "gate": "G4_SYNTH",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "file-list/blackbox audit; Genus/Innovus hierarchy report; claim reconciliation (excluded != zero)"
+      ]
+    },
+    {
+      "req_id": "SYS-064",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "width-conversion scoreboard; Packet/CN assertions; PAIF polarity/backpressure tests"
+      ],
+      "e2e_scenarios": [
+        "E2E-MODEL-PROVISION"
+      ]
+    },
+    {
+      "req_id": "SYS-065",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "profile/frequency schema; CRC9/ARQ test; 4 GHz DDR relation; raw/effective bandwidth accounting"
+      ]
+    },
+    {
+      "req_id": "SYS-066",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "test",
+      "gate": "G5_VERIF",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "parameter manifest checks; ABI/scheduler negative tests; banned-mode scan"
+      ]
+    },
+    {
+      "req_id": "SYS-067",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "test",
+      "gate": "G5_VERIF",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "converter arithmetic; image-layout validation; parameter-object assertions; CPU reference comparison"
+      ]
+    },
+    {
+      "req_id": "SYS-068",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-DRAM",
+      "verification_method": "analysis",
+      "gate": "G2_ARCH",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "generated address-map equality; overlap/alignment/range assertions; boundary/capacity test"
+      ],
+      "e2e_scenarios": [
+        "E2E-MODEL-PROVISION"
+      ]
+    },
+    {
+      "req_id": "SYS-069",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "test",
+      "gate": "G5_VERIF",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "KPI schema; reproducible benchmark harness; trace/counter reconciliation"
+      ],
+      "e2e_scenarios": [
+        "E2E-DECODE-EXEC"
+      ]
+    },
+    {
+      "req_id": "SYS-070",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "inspection",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "Scala compile/object initialization; split-Verilog generation; top-module/module-count checks; filelist validation"
+      ]
+    },
+    {
+      "req_id": "SYS-071",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "cross-artifact domain/frequency diff; top-level port + module-clock lint"
+      ],
+      "e2e_scenarios": [
+        "E2E-COLD-BOOT"
+      ]
+    },
+    {
+      "req_id": "SYS-072",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "clock-profile schema; period/rate arithmetic; illegal-plan scan"
+      ]
+    },
+    {
+      "req_id": "SYS-073",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "formal",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "RDC/static reset review; clock-alive/frequency-mismatch test; reset-with-outstanding assertion"
+      ],
+      "e2e_scenarios": [
+        "E2E-COLD-BOOT",
+        "E2E-DRAIN-CANCEL-RESET"
+      ]
+    },
+    {
+      "req_id": "SYS-074",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "inspection",
+      "gate": "G4_SYNTH",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "register/strap absence review; runtime-switch negative test; clock-source/blackbox audit"
+      ]
+    },
+    {
+      "req_id": "SYS-075",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-CLK",
+      "verification_method": "report",
+      "gate": "G4_SYNTH",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "MMMC mode/corner schema; report reconciliation; CDC/RDC + setup/hold + power + thermal + 1024-bit pipeline"
+      ],
+      "e2e_scenarios": [
+        "E2E-DRAIN-CANCEL-RESET"
+      ]
+    },
+    {
+      "req_id": "SYS-076",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-LINK",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "provenance chain audit: normative contracts in idea/address-map artifacts, parameters.json, exact source/tool/generator manifests, partitioned SV hash and verification manifest",
+        "dirty/untracked-source negative test; mirror-mismatch + stale-manifest negative tests; hash recomputation check"
+      ],
+      "e2e_scenarios": [
+        "E2E-DRAIN-CANCEL-RESET"
+      ]
+    },
+    {
+      "req_id": "SYS-077",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "blocked-by-authority",
+      "testpoints": [
+        "DISPOSITION: blocked-by-authority (software_runtime_owner is external deliverable, not RTL-dynamic-closable this round)",
+        "evidence path: reproducible software build artifact; image/schema validation; CPU/device golden comparison; missing-artifact gate",
+        "evidence_gate: G5_VERIF (downstream when external SW deliverable is available)"
+      ]
+    },
+    {
+      "req_id": "SYS-078",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "provisioning fence: bulk-write B-response ordering litmus; partial/failure/reorder tests",
+        "provision commit: byte-count/model/profile/revision/region/ECC validity check before icache-invalidate or doorbell",
+        "cryptographic-capability negative scan: no on-chip hash engine claim; host-generated digest only",
+        "RTL-C-0009 fix-A coverage: M14/M15 init deadlock path via WP-DRAM"
+      ],
+      "e2e_scenarios": [
+        "E2E-MODEL-PROVISION"
+      ]
+    },
+    {
+      "req_id": "SYS-079",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-COMPUTE",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "io_cycle_cnt[19:0] waveform assertion: epoch-local 64-bit wrapper counter drives lower 20 bits; wrap test",
+        "io_icache_invalidate exactly-one-cycle pulse: only after kernel-text write+fence+full quiescence; duplicate/premature negative tests",
+        "io_host_rsp handshake: exactly-once capture into slot-available mailbox; WG-ID/launch-seq/reset-epoch correlation",
+        "RTL-C-0009 fix-B (doorbell exactly-once) + fix-C (busy CDC 2-FF sync): assert BID==AWID/RID==ARID round-trip; stale/duplicate/reset-epoch CDC test"
+      ],
+      "e2e_scenarios": [
+        "E2E-KERNEL-LAUNCH"
+      ]
+    },
+    {
+      "req_id": "SYS-080",
+      "evidence_owner": "architecture",
+      "work_package": "WP-SYS",
+      "verification_method": "formal+simulation",
+      "gate": "G3_RTL",
+      "disposition": "downstream-evidence",
+      "testpoints": [
+        "DISPOSITION: downstream-evidence (gate is G7_SYNTH; low_power_physical_owner is synthesis stage)",
+        "UPF/hierarchy/capability negative scan: no power-off/retention/isolation/PMIC/on-die-power-cut claim",
+        "IRQ clk_sys-originated/reset-low/level-high OR assertion; source ACK/clear negative test",
+        "thermal-containment latency and external-ack tests (Innovus rail-analysis, downstream)"
+      ]
+    },
+    {
+      "req_id": "SYS-081",
+      "evidence_owner": "dynamic",
+      "work_package": "WP-SYS",
+      "verification_method": "test",
+      "gate": "G5_VERIF",
+      "disposition": "in-scope-mapped",
+      "testpoints": [
+        "scenario-matrix completeness: profile-mismatch, provisioning-fence-failure, normal-launch/compute/completion/readback, memory-UE, HIPI-retrain, clock/reset-loss, debug-lifecycle-auth, DFT-entry/exit, thermal-containment",
+        "scenario-schema completeness: precondition/ordered-actions/observable-event/timeout-owner/rollback/postcondition/test-ID/evidence-path per scenario",
+        "directed E2E regression (6 E2E scenarios from WP-SYS) + negative regression; orphan-scenario/test/evidence scan"
+      ],
+      "e2e_scenarios": [
+        "E2E-COMPLETION-READBACK"
+      ]
+    }
+  ],
+  "work_packages": [
+    {
+      "package_id": "WP-CLK",
+      "scope": "4x500MHz clocks, reset order, async FIFO CDC, drain/stale-response, CDC-01..09",
+      "change_authority": "editable",
+      "interfaces": [
+        "clk_sys",
+        "clk_gpgpu",
+        "clk_mem",
+        "clk_hipi",
+        "rst_sys_n",
+        "rst_gpgpu_n",
+        "rst_mem_n",
+        "rst_hipi_n"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-CLK/**"
+      ]
+    },
+    {
+      "package_id": "WP-COMPUTE",
+      "scope": "Frozen GPGPU wrapper M08, enqueue/dispatch/completion/exception, source/ID remap scoreboard; RTL-C-0009 fix-B (doorbell exactly-once) + fix-C (busy CDC 2-FF sync); SYS-078 provisioning fence; SYS-079 aux-port io_cycle_cnt/io_icache_invalidate/io_host_rsp",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_gpgpu",
+        "doorbell_csr",
+        "completion_csr"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-COMPUTE/**"
+      ]
+    },
+    {
+      "package_id": "WP-CTRL",
+      "scope": "Boot/config/error registers, JTAG TAP, DFT test-mode, fault reporting, M16/M17 lifecycle gating; RTL-C-0009 fix-D AXI source-ID remap (AWID/ARID round-trip BID/RID assertion)",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi_lite",
+        "jtag_tck",
+        "test_mode",
+        "scan_en"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-CTRL/**"
+      ]
+    },
+    {
+      "package_id": "WP-DRAM",
+      "scope": "MEM1G_4H 4x256MiB, bank/row/column/layer bijection, TSV, ECC/repair/refresh, sustained BW; RTL-C-0009 fix-A DRAM init deadlock (M14 REFRESH_DEADLINE gating in ST_INIT, M15 refresh_block_q asymmetry RV-C009-001/002)",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_mem",
+        "dram_tsv_1024b",
+        "ecc_status"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/**"
+      ]
+    },
+    {
+      "package_id": "WP-LINK",
+      "scope": "AXI4 channel ownership/IDs/burst, HIPI packet/flit/CRC9/ARQ, AXI-HIPI bridge, M11 9-state FSM fail-closed (ARCH-R-0002 partial: lifecycle/CRC9/replay/768b-PAIF/fail-closed; NOT Flit/ARQ/PHY; no OPERATIONAL traffic); SYS-076 M11/M01 provenance chain",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_hipi",
+        "hipi_d2d_264b",
+        "axi_lite_ctrl"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-LINK/**"
+      ]
+    },
+    {
+      "package_id": "WP-SYS",
+      "scope": "6 E2E: E2E-COLD-BOOT, E2E-MODEL-PROVISION, E2E-KERNEL-LAUNCH, E2E-DECODE-EXEC, E2E-COMPLETION-READBACK, E2E-DRAIN-CANCEL-RESET; SYS-081 scenario matrix coverage; SYS-080 downstream-evidence tag (SYNTH-owned)",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_chiplet_top"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-SYS/**"
+      ]
+    }
+  ],
+  "test_scenarios": [
+    {
+      "scenario_id": "SMOKE-001",
+      "req_ids": [
+        "SYS-015",
+        "SYS-071",
+        "SYS-073"
+      ],
+      "description": "Reset sequence + clock-alive"
+    },
+    {
+      "scenario_id": "SMOKE-002",
+      "req_ids": [
+        "SYS-018",
+        "SYS-027",
+        "SYS-033",
+        "SYS-079"
+      ],
+      "description": "Host command path doorbell+completion (fix-B exactly-once, fix-C CDC)"
+    },
+    {
+      "scenario_id": "SMOKE-003",
+      "req_ids": [
+        "SYS-028",
+        "SYS-046",
+        "SYS-051"
+      ],
+      "description": "GPGPU mem R/W adapter+scoreboard; AXI source-ID remap round-trip BID==AWID/RID==ARID (fix-D)"
+    },
+    {
+      "scenario_id": "SMOKE-004",
+      "req_ids": [
+        "SYS-024",
+        "SYS-061",
+        "SYS-062"
+      ],
+      "description": "DRAM bank/layer interleave + init bring-up (fix-A: no deadlock)"
+    },
+    {
+      "scenario_id": "SMOKE-005",
+      "req_ids": [
+        "SYS-034",
+        "SYS-054",
+        "SYS-076"
+      ],
+      "description": "HIPI CSR profile mismatch fail-closed; M11 9-state FSM lifecycle"
+    },
+    {
+      "scenario_id": "SMOKE-006",
+      "req_ids": [
+        "SYS-009",
+        "SYS-010",
+        "SYS-012",
+        "SYS-078"
+      ],
+      "description": "Error injection+backpressure+capacity; SYS-078 provision fence partial/failure"
+    }
+  ],
+  "coverage_goals": [
+    {
+      "metric": "branch",
+      "target": 80,
+      "scope": "system"
+    },
+    {
+      "metric": "line",
+      "target": 90,
+      "scope": "system"
+    },
+    {
+      "metric": "toggle",
+      "target": 70,
+      "scope": "system"
+    }
+  ],
+  "clock_reset_contract": null,
+  "e2e_scenarios": [
+    {
+      "scenario_id": "E2E-COLD-BOOT",
+      "description": "Cold boot: por_n, reset release sys->hipi->mem->gpgpu, reset_epoch, clock-alive",
+      "req_ids": [
+        "SYS-001",
+        "SYS-015",
+        "SYS-025",
+        "SYS-037",
+        "SYS-071",
+        "SYS-073"
+      ]
+    },
+    {
+      "scenario_id": "E2E-COMPLETION-READBACK",
+      "description": "Completion: DEVICE->HOST_OWNED, RESULT_READY, CSR readback; SYS-081 scenario matrix",
+      "req_ids": [
+        "SYS-007",
+        "SYS-008",
+        "SYS-018",
+        "SYS-033",
+        "SYS-036",
+        "SYS-038",
+        "SYS-081"
+      ]
+    },
+    {
+      "scenario_id": "E2E-DECODE-EXEC",
+      "description": "Decode execution: GPGPU mem R/W, DRAM bank/layer, scoreboard, perf counter; DRAM init fix-A (SYS-062)",
+      "req_ids": [
+        "SYS-024",
+        "SYS-029",
+        "SYS-030",
+        "SYS-061",
+        "SYS-062",
+        "SYS-069"
+      ]
+    },
+    {
+      "scenario_id": "E2E-DRAIN-CANCEL-RESET",
+      "description": "Drain/cancel/reset recovery: epoch bump, stale=fatal, drain-before-assert; SYS-076 provenance audit",
+      "req_ids": [
+        "SYS-015",
+        "SYS-037",
+        "SYS-041",
+        "SYS-055",
+        "SYS-073",
+        "SYS-075",
+        "SYS-076"
+      ]
+    },
+    {
+      "scenario_id": "E2E-KERNEL-LAUNCH",
+      "description": "Kernel launch: doorbell exactly-once (fix-B), descriptor atomicity, exactly-once, dispatch; aux-port contract (SYS-079)",
+      "req_ids": [
+        "SYS-027",
+        "SYS-028",
+        "SYS-046",
+        "SYS-048",
+        "SYS-051",
+        "SYS-052",
+        "SYS-053",
+        "SYS-079"
+      ]
+    },
+    {
+      "scenario_id": "E2E-MODEL-PROVISION",
+      "description": "Model provisioning: HIPI load, fence, HOST->DEVICE, capacity; SYS-078 provision fence",
+      "req_ids": [
+        "SYS-007",
+        "SYS-023",
+        "SYS-034",
+        "SYS-054",
+        "SYS-064",
+        "SYS-068",
+        "SYS-078"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "input_count": 81,
+    "output_count": 81,
+    "dropped_count": 0,
+    "duplicate_count": 0,
+    "missing_fields": [],
+    "unknown_ids": [],
+    "selected_schema_version": "verification_plan_seed/1.0.0",
+    "source_hashes": {
+      "profile": "8ac0e645c8adb3fd0a2044e83bd0c73c59d0668280ce05278225dc3c97b13b15",
+      "seed": "d9c564b7eef2b34790480a1fa83e4d374f1934e7b48199fc46d08031ecfaae2b",
+      "traceability": "fbae964d3c1a7e462b3617551ce01b350ed9d5fa98b13801677a7b7060ca57a7",
+      "mas": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+      "rtl_manifest": "6d890bc0d397a01951fab81e7a95f4dc91ed4607e89729638f6b5a8bf274ad18"
+    }
+  }
+}

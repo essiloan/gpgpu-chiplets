@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "asap7",
+  "status": "active",
+  "generatedAt": "2026-07-08T09:14:16Z",
+  "host": "Chiplet_Server",
+  "user": "s8",
+  "pdk": {
+    "root": "/home/s8/PDK/asap7",
+    "standardCellRoot": "/home/s8/PDK/asap7/asap7sc7p5t_28",
+    "standardCellLibrary": "asap7sc7p5t_28",
+    "pdkVersion": "ASAP7 PDK 1.7 / asap7_pdk_r1p7",
+    "localCommit": "d24f8b8",
+    "techLef": "/home/s8/PDK/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.lef",
+    "cellLefGlob": "/home/s8/PDK/asap7/asap7sc7p5t_28/LEF/*.lef",
+    "cellLefCount": 4,
+    "nldmLibGlob": "/home/s8/PDK/asap7/asap7sc7p5t_28/LIB/NLDM/*.lib",
+    "nldmLibCount": 60,
+    "ccsLibGlob": "/home/s8/PDK/asap7/asap7sc7p5t_28/LIB/CCS/*.lib",
+    "ccsLibCount": 180,
+    "qrcTechFile": "/home/s8/PDK/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+    "streamOutMap": "/home/s8/PDK/asap7/asap7_pdk_r1p7/cdslib/asap7_TechLib_10/asap7_fromAPR_08b.layermap",
+    "coreSite": "asap7sc7p5t"
+  },
+  "cadenceBindings": {
+    "envScript": ".claude/scripts/cadence_env.sh",
+    "synthesis": "Genus",
+    "simulation": "Xcelium xrun",
+    "formalCdc": "JasperGold",
+    "lec": "Conformal LEC (lec)",
+    "placeRoute": "Innovus",
+    "sta": "Innovus integrated timing; Tempus upgrade path",
+    "qrc": "Innovus extractRC / Quantus QRC integration",
+    "railAnalysis": "Innovus rail-analysis; Voltus upgrade path"
+  },
+  "cornerPolicy": {
+    "synthesisDefault": "tt_0p77v_25c",
+    "signoffSet": [
+      "ss_0p72v_100c",
+      "tt_0p77v_25c",
+      "ff_0p88v_m40c"
+    ],
+    "qrcPolicy": "typ03 scaled QRC reused across timing corners unless BB_ASAP7_QRC_SS/TT/FF overrides are provided"
+  },
+  "sourceReferences": [
+    ".claude/references/asap7_cadence_assets.md",
+    ".claude/references/asap7_cadence_corners.md",
+    ".claude/references/server_asap7_inventory.md",
+    "/home/s8/PDK/asap7/README.md"
+  ]
+}

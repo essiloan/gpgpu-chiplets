@@ -1,0 +1,33 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2026.03 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: Practical_Training
+    User Name: s8
+    Printed on: Wednesday, Jul22, 2026 04:30:24 AM CST
+    Working Directory: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/M13HIPI
+
+
+==============================================================
+RESULTS
+==============================================================
+
+-------------------------------------------------------------------------------------------------------------------------
+       Name                                                             |    Result    |  Engine  |  Bound  |  Time    
+-------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]--------------------------------------------------------------------------------------------------------
+  fpv_m13_top.a_aw_stable:precondition1                                  covered         PRE           1    0.000 s      
+  fpv_m13_top.a_w_stable:precondition1                                   covered         PRE           1    0.000 s      
+  fpv_m13_top.a_ar_stable:precondition1                                  covered         PRE           1    0.000 s      
+  fpv_m13_top.a_bvalid_stable:precondition1                              covered         N             2    0.001 s      
+  fpv_m13_top.a_rvalid_stable:precondition1                              covered         N             2    0.000 s      
+  fpv_m13_top.P1_one_req_per_roundtrip                                   cex             N             8    0.005 s      
+  fpv_m13_top.P1_one_req_per_roundtrip:precondition1                     covered         N         2 - 6    0.005 s      
+  fpv_m13_top.P2_no_admit_during_inflight                                proven          N      Infinite    0.000 s      
+  fpv_m13_top.P2_no_admit_during_inflight:precondition1                  covered         N         2 - 6    0.005 s      
+  fpv_m13_top.P_gate_admission_req_mailbox_ready                         proven          N      Infinite    0.000 s      
+  fpv_m13_top.P_gate_admission_req_mailbox_ready:precondition1           covered         N             1    0.001 s      
+  fpv_m13_top.c_p3a_inflight_reachable                                   covered         N         2 - 6    0.005 s      
+  fpv_m13_top.c_p3b_re_arm_after_inflight                                covered         N         2 - 8    0.005 s      

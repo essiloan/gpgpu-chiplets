@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "error": "MISSING_METRICS:['line', 'branch', 'toggle']",
+  "backend": "verilator",
+  "test_verdict": "unknown",
+  "process_return_code": 0,
+  "completed": true,
+  "verdict_markers": {
+    "positive_verdict": true,
+    "run_complete": true,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "M08_excl_frozen_core",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "M08_excl_frozen_core"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "M08_excl_frozen_core"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "M08_excl_frozen_core"
+      }
+    }
+  },
+  "log_path": "designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/directed_wd/WP-COMPUTE-directed-compile_20260721_212013_2605607_591601/stdout.log",
+  "summary_path": "/tmp/_nosum_x.txt"
+}

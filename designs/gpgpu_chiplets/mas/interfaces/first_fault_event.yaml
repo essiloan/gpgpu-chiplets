@@ -1,0 +1,359 @@
+# GPGPU Chiplets — first_fault_event interface contract (machine-readable)
+# C3F H-01 (2026-07-13): the SINGLE authoritative machine contract for the
+# first-fault datapath. Closes the H-01 defect (RDL generated 7 FIRST_FAULT_*
+# fields with we + 152 bits of next-value input, but M05 had no port to source
+# them → dead RAS telemetry). This file enumerates every real producer leg, its
+# clock domain, the CDC primitive, the field it sources, and the aggregation +
+# capture contract. It is consumed by the semantic_contract_gate and is the
+# arbiter of "every FIRST_FAULT we/next-value has a named source".
+#
+# Authority chain:
+#   arch_spec/REG/system_registers.rdl  (the 7 FIRST_FAULT_* CSR fields + we)
+#   arch_spec/ID/error_code.yaml        (fault_code named errors + numeric map)
+#   arch_spec/ID/requester_id_map.yaml  (AXI ID pools + reserved log block)
+#   mas/M05_system_csr/MAS.md §11.3/§12/§13 (payload bit-map + fault_code + reqid)
+#   arch_spec/SYS/ras_fault_containment.md #first_fault_event (prose home)
+
+schema_version: 1
+design_name: gpgpu_chiplets
+round: g3_round_c3i
+status: authoritative
+
+# --------------------------------------------------------------------------
+# MACHINE-AUTHORITY NOTE (C3H F-01/F-02/F-03):
+#   THIS FILE (first_fault_event.yaml) is the SINGLE IMPLEMENTATION authority for
+#   the first-fault datapath: producer legs, per-leg CDC primitives, the aggregator
+#   home + named CBB instances, the 168-bit envelope, and leg membership (impl side).
+#   arch_spec/ID/error_code.yaml capture_producers/capture_legs is the SINGLE
+#   EXPECTED authority (which module can set which code, via which leg).
+#   The two MUST stay consistent; the semantic_contract_gate (Lane C) cross-checks
+#   them in both directions. The aggregator now lives in M01 (top integration), NOT
+#   M05 — M05 is the CSR sticky-record owner reached via the single post-arbitration
+#   mailbox `first_fault_evt_req_i/ack_o/payload_i[151:0]`.
+
+# --------------------------------------------------------------------------
+# CSR sticky record (the consumer side): 7 fields, VALID independent of payload.
+# --------------------------------------------------------------------------
+csr_record:
+  rdl_regfile: completion_fault_window
+  valid_field: FIRST_FAULT_VALID          # 1-bit, set-by-capture, NOT in payload
+  clear_path: authorized_clear_C14         # M05 MAS §2 (SLVERR in LOCKED)
+  payload_width_bits: 152
+  envelope_width_bits: 168                 # payload(152) + reset_epoch(16) transport
+  fields:                                  # declared MSB->LSB; sum == 152
+    launch_sequence: { width: 32, rdl_field: FIRST_FAULT_SEQ,          payload_bits: "151:120" }
+    fault_code:      { width: 8,  rdl_field: FIRST_FAULT_CODE,         payload_bits: "119:112" }
+    requester_id:    { width: 8,  rdl_field: FIRST_FAULT_REQID,        payload_bits: "111:104" }
+    address:         { width: 64, rdl_field: [FIRST_FAULT_ADDR_LO, FIRST_FAULT_ADDR_HI], payload_bits: "103:40" }
+    syndrome:        { width: 32, rdl_field: FIRST_FAULT_SYNDROME,     payload_bits: "39:8" }
+    reset_cause:     { width: 8,  rdl_field: FIRST_FAULT_RESET_CAUSE,  payload_bits: "7:0" }
+  address_sub_map:
+    addr_lo_31_0:  "payload[71:40]"        # FIRST_FAULT_ADDR_LO @0x030
+    addr_hi_63_32: "payload[103:72]"       # FIRST_FAULT_ADDR_HI @0x034
+  reset_cause_note: >-
+    FIRST_FAULT_RESET_CAUSE @0x4000_2044 (C3F H-01) is latched into the sticky
+    FIRST_FAULT record at first-fault CAPTURE (when M05 accepts the post-arbitration
+    payload), and is thereafter held first-wins-sticky; it is DISTINCT from the LIVE
+    status_window.RESET_CAUSE @0x4000_3004 which reflects the current reset epoch
+    continuously. **C3H F-09 fault-atomicity scope:** reset_cause[7:0] and
+    launch_sequence[31:0] are NOT producer-fault-atomic — they are filled from the
+    M02/M08 owner values current at AGGREGATION time (best-effort live), NOT sampled
+    into the producer bundle at the instant the fault was detected in the producer's
+    own domain. Only the 4 producer-sourced fields {fault_code, requester_id, address,
+    syndrome} plus event_epoch[15:0] are frozen atomically in the producer domain at
+    fault detection and held until ack. For a cross-domain fault with CDC latency, the
+    recorded reset_cause/launch_sequence therefore reflect the epoch/launch state at
+    the moment M01 aggregated the event, which MAY differ from their values when the
+    fault occurred. This is an accepted best-effort semantic (the offending epoch is
+    still recoverable from syndrome/event_epoch); it is explicitly NOT the
+    fault-instant snapshot. Consumers needing the fault-instant epoch read event_epoch
+    (producer-atomic), not reset_cause.
+
+# --------------------------------------------------------------------------
+# Aggregation point (C3H F-01/F-02/F-03: aggregator RELOCATED to M01 top).
+# The aggregator is a NAMED helper block INSIDE M01 (top integration) — NOT M05.
+# M01 already instantiates every module, so it has REAL input ports for every
+# producer bundle and drives M05's single post-arbitration mailbox. This removes
+# the prior C3G ambiguity where the aggregator lived on M05's input side while
+# needing raw producer ports M05 never carried.
+# --------------------------------------------------------------------------
+aggregator:
+  owner_module: M01                        # top integration; NO new module (stays 18)
+  location: m01_first_fault_aggregator     # clk_sys combinational priority-select over the 7 per-leg synced sub-mailboxes
+  clock_domain: clk_sys
+  # F-02: the aggregator is an EXPLICIT M01 helper block (module_tree.md M01).
+  implementation_home:
+    helper_block: m01_first_fault_aggregator   # declared in mas/module_tree.md under M01
+    per_leg_inputs: 7                          # one 168b hold-until-ack sub-mailbox per leg
+    priority_select: combinational_clk_sys
+    sub_aggregators: per_source_domain_N_to_1_priority_merge   # per-domain N->1 priority-merge before the CDC crossing
+    named_cdc_cbb_instances: [u_ff_cdc_gpgpu, u_ff_cdc_mem, u_ff_cdc_hipi, u_ff_cdc_dft, u_ff_sync_clk]
+  # M-01/M-02: transport is the FULL 168-bit envelope, not a bare 152 payload.
+  transport_envelope:
+    width_bits: 168
+    layout: "{ event_epoch[167:152], launch_sequence[151:120], fault_code[119:112], requester_id[111:104], address[103:40], syndrome[39:8], reset_cause[7:0] }"
+    event_epoch_bits: "167:152"            # 16-bit; each producer stamps ITS domain current_epoch
+    payload_bits: "151:0"                  # the 152-bit record payload (below), = 32+8+8+64+32+8
+    per_leg_carries_full_envelope: true    # NO YAML-only epoch; NO free-running multi-bit 2FF
+  stale_epoch_drop:                        # M-01: aggregator ages/drops a cross-reset-boundary event
+    rule: >-
+      BEFORE the 168->152 strip and CSR write, the M01 aggregator compares the leg's
+      event_epoch[15:0] against the live clk_sys current_epoch. On mismatch the event is
+      bounded-acked and DROPPED — it does NOT populate a new-epoch FIRST_FAULT record
+      (no stale pollution). The 168->152 strip (drop event_epoch[167:152]) happens ONLY
+      after the epoch check passes.
+    compare: "event_epoch == current_epoch_clk_sys"
+    on_mismatch: bounded_ack_and_drop
+    strip_after_check: "168 -> 152 (drop event_epoch[167:152]); payload[151:0] is the 152-bit CSR record"
+  output_to_m05_mailbox:                   # M01 aggregator -> M05 single post-arbitration mailbox
+    req:     first_fault_evt_req_i         # M01 drives -> M05 input
+    ack:     first_fault_evt_ack_o         # M05 drives -> M01 input
+    payload: first_fault_evt_payload_i     # [151:0] (the 152-bit record; epoch consumed/checked in the M01 aggregator)
+    handshake: hold_until_ack              # req + payload held stable until ack; NO multi-bit free-running 2FF
+    ack_bound_cycles: 4                    # FIRST_FAULT_ACK_MAX_CYCLES (M05 §11.3.3)
+  arbitration:
+    # Same-cycle multi-leg conflict → FROZEN category priority (high nibble of fault_code).
+    category_priority: [security, uncorrectable_data, protocol, availability, thermal_power, correctable_data]
+    # Ties WITHIN a category broken by fixed leg order (all 7 legs).
+    leg_tiebreak: [LEG_SEC, LEG_MEM, LEG_GPGPU, LEG_HIPI, LEG_CTRL, LEG_CLK, LEG_DFT]
+    # C3I F-05: THIRD tier — ties WITHIN a single leg (multiple members fault the same
+    # cycle) broken by a FROZEN, complete, non-duplicated intra-leg member order.
+    # Full precedence: category_priority → leg_tiebreak (cross-leg) → member_order (intra-leg).
+    # Every multi-member leg has a total order; single-member legs are trivially ordered.
+    member_order:
+      LEG_SEC:   [M04]
+      LEG_MEM:   [M14, M10, M09_mem, M12_mem]     # M14 > M10 > M09(mem-side) > M12(mem-side)
+      LEG_GPGPU: [M08, M09_gpgpu]                  # M08 > M09(gpgpu-side)
+      LEG_HIPI:  [M11, M12_hipi]                   # M11 > M12(hipi-side); C3I F-02: M13 no longer here
+      LEG_CTRL:  [M06, M07, M16, M13]              # M06 > M07 > M16 > M13; C3I F-02: M13 joined (lowest)
+      LEG_CLK:   [M02]
+      LEG_DFT:   [M17, M18]                        # M17 > M18
+    first_wins_sticky: true                # first accepted event owns the record until authorized clear
+    set_dominates_clear: true              # RB-08 (M05 §10.2/§11.3.2)
+    bounded_progress: true                 # every leg req bounded-acked even when record full (drop-ack, no wedge)
+    selected_source_only_ack: true         # C3I F-05: only the winning member of a leg receives ack; losers hold-until-ack or bounded-drop
+
+# --------------------------------------------------------------------------
+# Named 168-bit CDC CBB instances (C3H F-14: instantiated in M01, DataWidth=168).
+# Every CROSS-DOMAIN leg instantiates a NAMED cbb_req_ack_sync #(DataWidth=168,
+# SyncStages=2). Same-domain legs (LEG_SEC, LEG_CTRL) need NO CBB. The M13 120/51
+# ctrl mailbox is NOT reused for the HIPI first-fault leg — LEG_HIPI gets its OWN
+# dedicated u_ff_cdc_hipi (F-07).
+# --------------------------------------------------------------------------
+aggregator_cdc_instances:
+  u_ff_cdc_gpgpu: { cbb: cbb_req_ack_sync, data_width: 168, sync_stages: 2, from: clk_gpgpu, to: clk_sys, leg: LEG_GPGPU }
+  u_ff_cdc_mem:   { cbb: cbb_req_ack_sync, data_width: 168, sync_stages: 2, from: clk_mem,   to: clk_sys, leg: LEG_MEM, note: "CDC-05" }
+  u_ff_cdc_hipi:  { cbb: cbb_req_ack_sync, data_width: 168, sync_stages: 2, from: clk_hipi,  to: clk_sys, leg: LEG_HIPI, note: "DEDICATED first-fault CDC for M11 + M12 hipi-side, NOT the M13 120/51 ctrl mailbox (F-07). C3I F-02: M13 first-fault left LEG_HIPI (now clk_sys-native LEG_CTRL) so this CDC no longer carries M13." }
+  u_ff_cdc_dft:   { cbb: cbb_req_ack_sync, data_width: 168, sync_stages: 2, from: scan_clk_functional, to: clk_sys, leg: LEG_DFT }
+  u_ff_sync_clk:  { cbb: cbb_req_ack_sync, data_width: 168, sync_stages: 2, from: ref_clk_i, to: clk_sys, leg: LEG_CLK, note: "M02 ref->sys; fatal path also clockless-OR to irq at M01 pad" }
+  # LEG_SEC (M04) and LEG_CTRL (M06/M07/M16) are clk_sys same-domain — no CDC CBB.
+
+# --------------------------------------------------------------------------
+# Aggregator legs (7) — each a same-domain priority-merge sub-aggregator in M01
+# that crosses to clk_sys via the named CDC primitive above (NO multi-bit 2FF).
+# Leg membership MUST match error_code.yaml capture_legs (the expected authority).
+# F-05 dual-domain split: M09 -> LEG_GPGPU (gpgpu side) + LEG_MEM (mem side);
+# M12 -> LEG_HIPI (hipi side) + LEG_MEM (mem side). M09 leaves LEG_HIPI entirely.
+# C3I F-02: M13 first-fault (clk_sys-native) moved LEG_HIPI -> LEG_CTRL; LEG_HIPI = {M11, M12 hipi-side}.
+# --------------------------------------------------------------------------
+aggregator_legs:
+  LEG_SEC:   { clock_domain: clk_sys,             cdc_primitive: none_same_domain,             members: [M04] }
+  LEG_CTRL:  { clock_domain: clk_sys,             cdc_primitive: none_same_domain,             members: [M06, M07, M16, M13] }   # C3I F-02: M13 joined (clk_sys-native first-fault, same-domain no CDC); member order M06>M07>M16>M13
+  LEG_GPGPU: { clock_domain: clk_gpgpu,           cdc_primitive: u_ff_cdc_gpgpu,               members: [M08, M09] }
+  LEG_MEM:   { clock_domain: clk_mem,             cdc_primitive: u_ff_cdc_mem,                 members: [M14, M10, M09, M12] }
+  LEG_HIPI:  { clock_domain: clk_hipi,            cdc_primitive: u_ff_cdc_hipi,                members: [M11, M12] }              # C3I F-02: M13 removed (moved to LEG_CTRL); LEG_HIPI = M11 + M12 hipi-side
+  LEG_CLK:   { clock_domain: ref_clk_i_and_clk_sys, cdc_primitive: u_ff_sync_clk,              members: [M02] }
+  LEG_DFT:   { clock_domain: scan_clk_functional, cdc_primitive: u_ff_cdc_dft,                 members: [M17, M18] }
+
+# --------------------------------------------------------------------------
+# Producer legs — every real source, its domain, its aggregator leg, its CDC
+# primitive, the fault_codes it owns, and its payload ports. C3G H-01.A expands
+# this from 4 representative legs to the COMPLETE producer set (every module that
+# can set FIRST_FAULT_VALID). A leg presents {valid,code,reqid,addr,syndrome} +
+# event_epoch toward its aggregator leg with hold-until-ack; reset_cause +
+# launch_sequence are filled per fill_ownership.
+# owns_fault_codes here MUST agree with error_code.yaml capture_producers (owner side).
+# --------------------------------------------------------------------------
+producer_legs:
+  - module: M04
+    role: security_policy_agent
+    aggregator_leg: LEG_SEC
+    clock_domain: clk_sys
+    cdc_primitive: none_same_domain
+    owns_fault_codes: ["0x40", "0x41", "0x42", "0x43", "0x44"]
+    reqid_rule: "0xF2 lifecycle_violation (non-txn); offending AXI ID 0x00-0x17 for firewall-deny on a txn"
+    ports: { valid: m04_first_fault_valid_o, code: m04_first_fault_code_o, reqid: m04_first_fault_reqid_o, addr: m04_first_fault_addr_o, syndrome: m04_first_fault_syndrome_o, event_epoch: m04_first_fault_event_epoch_o, ack: m04_first_fault_ack_i }
+  - module: M06
+    role: ctrl_ingress_mux
+    aggregator_leg: LEG_CTRL
+    clock_domain: clk_sys
+    cdc_primitive: none_same_domain
+    owns_fault_codes: ["0x36", "0x66"]
+    reqid_rule: "0xF7 ctrl_drain (non-txn); offending AXI ID for a txn pa_hi violation"
+    ports: { valid: m06_first_fault_valid_o, code: m06_first_fault_code_o, reqid: m06_first_fault_reqid_o, addr: m06_first_fault_addr_o, syndrome: m06_first_fault_syndrome_o, event_epoch: m06_first_fault_event_epoch_o, ack: m06_first_fault_ack_i }
+  - module: M07
+    role: axil_ctrl_fabric_1m2s
+    aggregator_leg: LEG_CTRL
+    clock_domain: clk_sys
+    cdc_primitive: none_same_domain
+    owns_fault_codes: ["0x67"]
+    reqid_rule: "0xF7 ctrl_drain (non-txn per-slave watchdog); syndrome carries slave_id"
+    ports: { valid: m07_first_fault_valid_o, code: m07_first_fault_code_o, reqid: m07_first_fault_reqid_o, addr: m07_first_fault_addr_o, syndrome: m07_first_fault_syndrome_o, event_epoch: m07_first_fault_event_epoch_o, ack: m07_first_fault_ack_i }
+  - module: M16
+    role: jtag_tap_debug_gateway
+    aggregator_leg: LEG_CTRL
+    clock_domain: clk_sys
+    cdc_primitive: none_same_domain
+    owns_fault_codes: ["0x45", "0x35"]
+    reqid_rule: "0xF9 debug_jtag for illegal-IR (0x45); 0xF5 epoch_handoff for epoch-stale (0x35)"
+    ports: { valid: m16_first_fault_valid_o, code: m16_first_fault_code_o, reqid: m16_first_fault_reqid_o, addr: m16_first_fault_addr_o, syndrome: m16_first_fault_syndrome_o, event_epoch: m16_first_fault_event_epoch_o, ack: m16_first_fault_ack_i }
+  - module: M08
+    role: gpgpu_subsystem_wrapper
+    aggregator_leg: LEG_GPGPU
+    clock_domain: clk_gpgpu
+    cdc_primitive: u_ff_cdc_gpgpu                   # clk_gpgpu -> clk_sys, no multi-bit 2FF (M01 named CBB)
+    owns_fault_codes: ["0x22", "0x30", "0x31", "0x33", "0x62"]
+    reqid_rule: "real downstream AXI ID (0x00-0x0F) for txn faults; 0xF3 watchdog for non-txn"
+    ports: { valid: first_fault_valid_o, code: first_fault_code_o, reqid: first_fault_reqid_o, addr: first_fault_addr_o, syndrome: first_fault_syndrome_o, event_epoch: first_fault_event_epoch_o, ack: first_fault_ack_i }
+  - module: M14
+    role: dram_stack_controller
+    aggregator_leg: LEG_MEM
+    clock_domain: clk_mem
+    cdc_primitive: u_ff_cdc_mem                    # clk_mem -> clk_sys, no multi-bit 2FF (M01 named CBB, CDC-05)
+    owns_fault_codes: ["0x10", "0x20", "0x37", "0x50", "0x51", "0x52", "0x63"]
+    reqid_rule: "offending downstream AXI ID (0x00-0x17) for txn faults; 0xF1 thermal / 0xF4 controller_hang for non-txn"
+    ports: { valid: first_fault_valid_o, code: first_fault_code_o, reqid: first_fault_reqid_o, addr: first_fault_addr_o, syndrome: first_fault_syndrome_o, event_epoch: first_fault_event_epoch_o, ack: first_fault_ack_i }
+  - module: M10
+    role: axi_mem_fabric_2m1s
+    aggregator_leg: LEG_MEM
+    clock_domain: clk_mem
+    cdc_primitive: u_ff_cdc_mem                    # clk_mem -> clk_sys (M01 named CBB, CDC-05)
+    owns_fault_codes: ["0x32", "0x40", "0x6A"]     # PROTOCOL->0x32, SECURITY(reserved-encoding)->0x40, TIMEOUT->0x6A
+    reqid_rule: "real AXI ID for txn faults; 0xF6 fabric for non-txn"
+    ports: { valid: m10_first_fault_valid_o, code: m10_first_fault_code_o, reqid: m10_first_fault_reqid_o, addr: m10_first_fault_addr_o, syndrome: m10_first_fault_syndrome_o, event_epoch: m10_first_fault_event_epoch_o, ack: m10_first_fault_ack_i }
+  - module: M09
+    role: gpgpu_mem_cdc_bridge
+    aggregator_leg: [LEG_GPGPU, LEG_MEM]             # F-05 DUAL-DOMAIN SPLIT: TWO independent bundles/acks
+    dual_domain_split: true
+    clock_domain: [clk_gpgpu, clk_mem]
+    cdc_primitive: [u_ff_cdc_gpgpu, u_ff_cdc_mem]    # gpgpu-side via u_ff_cdc_gpgpu; mem-side via u_ff_cdc_mem (CDC-05)
+    owns_fault_codes: ["0x35"]
+    reqid_rule: "0xF5 epoch_handoff; syndrome {side,old_epoch,new_epoch,stuck_epoch,leg_id}"
+    # F-05: M09 leaves LEG_HIPI entirely; gpgpu-side faults fold to LEG_GPGPU, mem-side to LEG_MEM.
+    ports_gpgpu:                                     # -> LEG_GPGPU (clk_gpgpu source)
+      valid: m09_first_fault_valid_gpgpu_o
+      code: m09_first_fault_code_gpgpu_o
+      reqid: m09_first_fault_reqid_gpgpu_o
+      addr: m09_first_fault_addr_gpgpu_o
+      syndrome: m09_first_fault_syndrome_gpgpu_o
+      event_epoch: m09_first_fault_event_epoch_gpgpu_o
+      ack: m09_first_fault_ack_gpgpu_i
+    ports_mem:                                       # -> LEG_MEM (clk_mem source)
+      valid: m09_first_fault_valid_mem_o
+      code: m09_first_fault_code_mem_o
+      reqid: m09_first_fault_reqid_mem_o
+      addr: m09_first_fault_addr_mem_o
+      syndrome: m09_first_fault_syndrome_mem_o
+      event_epoch: m09_first_fault_event_epoch_mem_o
+      ack: m09_first_fault_ack_mem_i
+  - module: M12
+    role: hipi_mem_cdc_bridge
+    aggregator_leg: [LEG_HIPI, LEG_MEM]              # F-05 DUAL-DOMAIN SPLIT: TWO independent bundles/acks
+    dual_domain_split: true
+    clock_domain: [clk_hipi, clk_mem]
+    cdc_primitive: [u_ff_cdc_hipi, u_ff_cdc_mem]     # hipi-side via u_ff_cdc_hipi; mem-side via u_ff_cdc_mem (CDC-05)
+    owns_fault_codes: ["0x35"]
+    reqid_rule: "0xF5 epoch_handoff; syndrome {side,old_epoch,new_epoch,stuck_epoch,leg_id}"
+    ports_hipi:                                      # -> LEG_HIPI (clk_hipi source)
+      valid: m12_first_fault_valid_hipi_o
+      code: m12_first_fault_code_hipi_o
+      reqid: m12_first_fault_reqid_hipi_o
+      addr: m12_first_fault_addr_hipi_o
+      syndrome: m12_first_fault_syndrome_hipi_o
+      event_epoch: m12_first_fault_event_epoch_hipi_o
+      ack: m12_first_fault_ack_hipi_i
+    ports_mem:                                       # -> LEG_MEM (clk_mem source)
+      valid: m12_first_fault_valid_mem_o
+      code: m12_first_fault_code_mem_o
+      reqid: m12_first_fault_reqid_mem_o
+      addr: m12_first_fault_addr_mem_o
+      syndrome: m12_first_fault_syndrome_mem_o
+      event_epoch: m12_first_fault_event_epoch_mem_o
+      ack: m12_first_fault_ack_mem_i
+  - module: M11
+    role: hipi_endpoint
+    aggregator_leg: LEG_HIPI
+    clock_domain: clk_hipi
+    cdc_primitive: u_ff_cdc_hipi                     # F-07: DEDICATED clk_hipi->clk_sys first-fault CDC (M01 named CBB), NOT the M13 120/51 ctrl mailbox
+    owns_fault_codes: ["0x11", "0x21", "0x60", "0x61"]
+    reqid_rule: "bulk AXI ID 0x10-0x17 for txn CRC/ARQ faults; 0xFB hipi_link for non-txn lane-training/retrain"
+    ports: { valid: m11_first_fault_valid_o, code: m11_first_fault_code_o, reqid: m11_first_fault_reqid_o, addr: m11_first_fault_addr_o, syndrome: m11_first_fault_syndrome_o, event_epoch: m11_first_fault_event_epoch_o, ack: m11_first_fault_ack_i }
+  - module: M13
+    role: hipi_ctrl_cdc_bridge
+    aggregator_leg: LEG_CTRL
+    clock_domain: clk_sys
+    cdc_primitive: none_same_domain                  # C3I F-02: M13 first-fault is clk_sys-NATIVE (sys-side reset_epoch_handoff FSM detects the mismatch/drain-timeout) -> LEG_CTRL same-domain register handshake, NO CDC. NOT u_ff_cdc_hipi, NOT the M13 120/51 ctrl data mailbox (F-07). The 120/51 ctrl DATA mailbox is unchanged.
+    owns_fault_codes: ["0x35"]
+    reqid_rule: "0xF5 epoch_handoff; syndrome {side,old_epoch,new_epoch,stuck_epoch,leg_id}"
+    ports: { valid: m13_first_fault_valid_o, code: m13_first_fault_code_o, reqid: m13_first_fault_reqid_o, addr: m13_first_fault_addr_o, syndrome: m13_first_fault_syndrome_o, event_epoch: m13_first_fault_event_epoch_o, ack: m13_first_fault_ack_i }
+  - module: M02
+    role: clock_reset_manager
+    aggregator_leg: LEG_CLK
+    clock_domain: ref_clk_i_and_clk_sys
+    cdc_primitive: u_ff_sync_clk                     # M02 ref->clk_sys 2ff-on-recovery (M01 named CBB); fatal is clockless-OR to irq
+    owns_fault_codes: ["0x64", "0x65", "0x6B"]      # clock_loss / pll_never_lock / reset_seq_order_blocked
+    reqid_rule: "0xF0 clock_loss (0x64/0x65); 0xFA reset_sequencer (0x6B)"
+    ports: { valid: m02_first_fault_valid_o, code: m02_first_fault_code_o, reqid: m02_first_fault_reqid_o, addr: m02_first_fault_addr_o, syndrome: m02_first_fault_syndrome_o, event_epoch: m02_first_fault_event_epoch_o, ack: m02_first_fault_ack_i }
+  - module: M17
+    role: dft_scan_mbist_controller
+    aggregator_leg: LEG_DFT
+    clock_domain: scan_clk_functional
+    cdc_primitive: u_ff_cdc_dft                      # scan/functional -> clk_sys (M01 named CBB)
+    owns_fault_codes: ["0x68"]
+    reqid_rule: "0xF8 dft; addr = mbist_fail_addr zero-extended"
+    ports: { valid: m17_first_fault_valid_o, code: m17_first_fault_code_o, reqid: m17_first_fault_reqid_o, addr: m17_first_fault_addr_o, syndrome: m17_first_fault_syndrome_o, event_epoch: m17_first_fault_event_epoch_o, ack: m17_first_fault_ack_i }
+  - module: M18
+    role: multidie_stack_test_wrapper
+    aggregator_leg: LEG_DFT
+    clock_domain: scan_clk_functional
+    cdc_primitive: u_ff_cdc_dft                      # scan/functional -> clk_sys (M01 named CBB)
+    owns_fault_codes: ["0x69"]
+    reqid_rule: "0xF8 dft; syndrome {fpp_fail_cause, fpp_fail_data}"
+    ports: { valid: m18_first_fault_valid_o, code: m18_first_fault_code_o, reqid: m18_first_fault_reqid_o, addr: m18_first_fault_addr_o, syndrome: m18_first_fault_syndrome_o, event_epoch: m18_first_fault_event_epoch_o, ack: m18_first_fault_ack_i }
+
+# reset_cause + launch_sequence fill: not every leg can source these; ownership frozen.
+# C3H F-09: these two are best-effort-live-at-AGGREGATION (NOT producer-fault-atomic).
+# See fields.reset_cause_note for the full fault-atomicity scope.
+fill_ownership:
+  reset_cause:      { owner: M02, source_port: m02_reset_cause_o, fault_atomic: false, note: "M02 owns the reset epoch/cause. The M01 aggregator stamps the M02 reset_cause[7:0] LIVE at aggregation time via the named clk_sys port m02_reset_cause_o (a real M02 output, same domain as the aggregator — no CDC), NOT sampled in the producer domain at fault instant — C3H F-09 / C3I F-10. For the fault-instant epoch read event_epoch (producer-atomic)." }
+  launch_sequence:  { owner: M08, source_port: m08_launch_sequence_snapshot_o, fault_atomic: false, note: "C3I F-10: the M01 aggregator taps the NAMED clk_sys-stable M08 output m08_launch_sequence_snapshot_o[31:0] (M08's active LAUNCH_SEQUENCE snapshot, an alias of the value M08 already sends M05; clk_sys-stable, NO raw multibit CDC) LIVE at aggregation time (best-effort, C3H F-09). Value is 0 when no launch is in flight. 0 for non-launch faults (M02/M04/M14 clock/security/mem faults with no launch context). NOT producer-fault-atomic." }
+  event_epoch:      { owner: per_producer, fault_atomic: true, note: "C3G M-01: each producer stamps ITS OWN domain current_epoch at event time into envelope[167:152]; the M01 aggregator compares it to the live clk_sys current_epoch and drops a stale (cross-reset-boundary) event before the 168->152 strip and CSR write. C3I F-01: M11 stamps the SYSTEM current_epoch (current_epoch_hipi_i), NOT link_epoch_q — link_epoch is a link diagnostic carried only in syndrome and does NOT enter the stale-event compare. C3I F-07: M02's clock/PLL-death faults (0x64/0x65) record a recovery-time best-effort event_epoch (clk_sys is stopped at fault instant); their event_epoch is NOT fault-atomic for those two codes, while FATAL observability stays immediate via the clockless ref-domain IRQ." }
+
+invariants:
+  - "sum(csr_record.fields.width) == 152"
+  - "csr_record.envelope_width_bits == 152 + 16"
+  - "aggregator.owner_module == M01 (aggregator lives in top integration, NOT M05)"
+  - "aggregator.transport_envelope.width_bits == 168"
+  - "aggregator.transport_envelope.event_epoch_bits present (16-bit) — epoch is a real transported field, not a comment"
+  - "aggregator.stale_epoch_drop.on_mismatch == bounded_ack_and_drop"
+  - "aggregator.implementation_home.helper_block == m01_first_fault_aggregator (declared in module_tree.md under M01)"
+  - "every cross-domain leg names a cbb_req_ack_sync #(DataWidth=168, SyncStages=2) instance in aggregator_cdc_instances (u_ff_cdc_gpgpu/u_ff_cdc_mem/u_ff_cdc_hipi/u_ff_cdc_dft/u_ff_sync_clk); LEG_HIPI CDC is DEDICATED (NOT the M13 120/51 ctrl mailbox)"
+  - "every aggregator_cdc_instances entry has data_width == 168"
+  - "every FIRST_FAULT_* rdl_field with we=True has exactly one payload slice source"
+  - "fault_code 0x00 is reserved (never captured); 0x34 is WITHDRAWN (never captured); all named codes non-zero and unique"
+  - "requester_id AXI block (0x00-0x17) and reserved log block (0xF0-0xFF) are disjoint"
+  - "each producer leg uses hold-until-ack; NO multi-bit free-running 2FF across CDC"
+  - "M01 aggregator presents a single 152-bit payload to M05; M05 latches first-wins-sticky, no overwrite until authorized clear"
+  # F-05 dual-domain split invariants:
+  - "M09 dual_domain_split=true: gpgpu-side -> LEG_GPGPU, mem-side -> LEG_MEM; M09 is NOT in LEG_HIPI"
+  - "M12 dual_domain_split=true: hipi-side -> LEG_HIPI, mem-side -> LEG_MEM"
+  # C3G H-01.A completeness cross-checks (gate C9 enforces against error_code.yaml):
+  - "every capturable fault_code in error_code.yaml.fault_code_numeric_map (minus fault_code_withdrawn) is owned by >=1 producer_leg (union of owns_fault_codes)"
+  - "every producer_leg.owns_fault_codes entry appears in error_code.yaml.capture_producers with this module as an owner"
+  - "aggregator_legs membership matches error_code.yaml.capture_legs membership exactly (both directions)"
+  - "producer_legs covers every module that sets FIRST_FAULT_VALID (M02,M04,M06,M07,M08,M09,M10,M11,M12,M13,M14,M16,M17,M18); M03=consumer, M15=via-M14, M05=owner (not legs)"
+  # C3G H-01.A completeness cross-checks (gate C9 enforces against error_code.yaml):
+  - "every capturable fault_code in error_code.yaml.fault_code_numeric_map (minus fault_code_withdrawn) is owned by >=1 producer_leg (union of owns_fault_codes)"
+  - "every producer_leg.owns_fault_codes entry appears in error_code.yaml.capture_producers with this module as an owner"
+  - "aggregator_legs membership matches error_code.yaml.capture_legs membership exactly (both directions)"
+  - "producer_legs covers every module that sets FIRST_FAULT_VALID (M02,M04,M06,M07,M08,M09,M10,M11,M12,M13,M14,M16,M17,M18); M03=consumer, M15=via-M14, M05=owner (not legs)"

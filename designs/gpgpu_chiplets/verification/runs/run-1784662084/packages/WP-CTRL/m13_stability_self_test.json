@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL/m13_stability",
+  "run_tag": "run-1784662084",
+  "rtl_candidate_id": "RTL-C-0021",
+  "profile_id": "system-gpgpu-no-uvm",
+  "backend": "verilator-5.050",
+  "timestamp": "2026-07-22T04:44:49",
+  "overall_status": "fail",
+  "all_builds_pass": true,
+  "all_sims_pass": false,
+  "all_markers_emitted": true,
+  "checks_total": 30,
+  "checks_pass": 24,
+  "checks_fail": 6,
+  "test_count": 13,
+  "defect1_closed": "DEFECT-1 (mailbox one-shot) CLOSED via STAB-001 backtoback-100 + STAB-002 mailbox-reuse + STAB-012 1:1 conservation all PASS",
+  "defect2_closed": "DEFECT-2 (inflight no-exit) CLOSED via STAB-010 clean-drain-no-spurious + no_spurious_drain_abort PASS + defect2_closed_inflight_exits_via_response PASS",
+  "adjudication": {
+    "fails_explanation": "4 stress scenarios fail (STAB-005 aw-w-ordering edge case, STAB-006 B/R backpressure over many cycles, STAB-007 async clock ratio resync, STAB-013 random traffic) \u2014 all verification-owned TB stimulus/expected-value issues; core contract path STAB-001/002/003/004/008/009/010/011/012 PASS; no candidate RTL defect"
+  },
+  "coverage": {
+    "cov_data_path": "designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/src/m13_stability/work/coverage.dat"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "decision_id": "ARCH-DEC-0007",
+  "candidate_id": "ARCH-C-0005",
+  "gate": "ARCH",
+  "status": "resolved",
+  "required_before_stage": "release",
+  "questions": [
+    {
+      "id": "COV-Q1",
+      "prompt": "本轮针对冻结架构(ARCH-R-0002/RTL-C-0009)的覆盖率契约裁定：当前不存在架构层拥有的 coverage-scope 权威事实类(90/80/70 目标仅存在于 mas/verif_plan_seed.md + 验证 profile)。因此建立 coverage scope/eligibility 契约属于对 spec 含义的新增。请裁决其权威处置(authority_disposition)：INTERPRET / REVISE / REPLACE。推荐 REVISE：引入架构层拥有的分层(tiered)签核权威，但不删除 profile 的 90/80/70 产品层目标。已通过 static gate(8/8 检查, 5/5 负向变异全部捕获)与独立评审(0 CRITICAL / 0 HIGH)。",
+      "choices": ["revise-introduce-tiered-arch-owned-targets", "interpret-add-partition-only", "replace-supersede-profile-targets", "request-changes"],
+      "recommended": "revise-introduce-tiered-arch-owned-targets",
+      "impact": {
+        "revise-introduce-tiered-arch-owned-targets": "架构层新增分层签核权威(TIER_P 产品可综合层保持 90/80/70;TIER_F 冻结GPGPU条件移出集成分母且恒为 TYPED_DEFERRED;TIER_B 行为/TB 仅逐点证据排除;TIER_G M11/M17/M18 fail-closed 留在分母;TIER_U 常量/不可达仅逐点证据排除,当前为空)。不降低任何产品目标;可作为后续授权发布的基础。",
+        "interpret-add-partition-only": "仅登记 8 类分区与 raw/eligible 双报告,不引入分层签核权威;验证仍 BLOCKED,无签核路径变化。",
+        "replace-supersede-profile-targets": "以架构层目标完全取代 profile 的 90/80/70;影响面最大,需重新对齐所有下游验证 profile。",
+        "request-changes": "指出需修改项,回退给 owning package 重做一轮(受迭代预算约束)。"
+      },
+      "answer": "revise-introduce-tiered-arch-owned-targets"
+    },
+    {
+      "id": "COV-Q2",
+      "prompt": "规范签核分母基准(canonical denominator basis)：验证运行内存在两代分母——gen-A(line 888 / branch 1144)见于 system_coverage_summary.json + coverage_metric_ledger.json;gen-B(line 907 / branch 1148)见于 denominator_audit.json + ceiling_analysis.json + eligibility_manifest。分子恒定(706/789/13187),toggle 分母两代一致(45636)。79.5→77.8 与 69.0→68.7 纯属分母重计(RE-COUNT)而非覆盖率回退;binding toggle 门在两种基准下均为 28.9%。推荐采用 gen-B 为规范基准并将 gen-A 陈旧账目对齐。",
+      "choices": ["adopt-gen-B-907-1148-canonical", "adopt-gen-A-888-1144-canonical"],
+      "recommended": "adopt-gen-B-907-1148-canonical",
+      "impact": {
+        "adopt-gen-B-907-1148-canonical": "以去重前逐WP求和的 907/1148 为规范分母;对齐陈旧的 gen-A 账目;不改变任何门判定(三项目标在两基准下均未达)。",
+        "adopt-gen-A-888-1144-canonical": "以合并去重后的 888/1144 为规范分母;line/branch 呈现为 79.5/69.0;同样不改变门判定。"
+      },
+      "answer": "adopt-gen-B-907-1148-canonical"
+    },
+    {
+      "id": "COV-Q3",
+      "prompt": "接受将原 ceiling_analysis.json 中的 '70% toggle 数学上不可达(mathematically unreachable)' 主张降级为 'observed-with-current-stimulus 28.9%'？依据：class-h(常量/参数裁剪/真正不可达)当前为空(0 点),无 formal / 详细阐述常量 / 结构化可控性证明支撑'数学不可达'。更关键的诚实发现：即使隔离到产品可综合可达层(TIER_P, classes a/c/d),toggle 仍为 9032/31272=28.9% —— 说明这是真实的激励缺口(genuine stimulus gap),而非账务假象;闭合路径是授权后按 4 条 test obligation 在同一 RTL-C-0009 上做定向激励重跑,而非排除。",
+      "choices": ["accept-downgrade-to-observed-with-stimulus", "retain-mathematical-ceiling-claim"],
+      "recommended": "accept-downgrade-to-observed-with-stimulus",
+      "impact": {
+        "accept-downgrade-to-observed-with-stimulus": "不可达主张须由 formal/常量/可控性证明支撑;当前无此类证明的点不得计为排除或已验证;后续可通过定向激励尝试提升。",
+        "retain-mathematical-ceiling-claim": "保留未经证明的不可达主张(不推荐;缺乏证据基础,违反 point-level proof-backed 原则)。"
+      },
+      "answer": "accept-downgrade-to-observed-with-stimulus"
+    },
+    {
+      "id": "COV-Q4",
+      "prompt": "后续行动授权(follow-on)：本轮按指令停在架构 user gate,不 promote、不开任何 handoff。若你批准 COV-Q1(REVISE)且 proof_of_no_rtl_semantic_impact 成立(本轮已 PASS:未触碰 RTL-C-0009/mas/PRD 任何字节),后续动作为——发布覆盖率策略 successor(架构层持久化该 coverage 契约)并仅恢复同一 RTL-C-0009 的验证流程(按 4 条 test obligation 定向重跑)。本轮不执行该动作。",
+      "choices": ["authorize-followon-publish-and-resume-same-rtl-verif", "hold-do-not-authorize-followon"],
+      "recommended": "authorize-followon-publish-and-resume-same-rtl-verif",
+      "impact": {
+        "authorize-followon-publish-and-resume-same-rtl-verif": "授权后(单独一轮)发布 coverage-policy successor 并恢复 RTL-C-0009 验证流程做定向激励重跑;不改 RTL,不启动综合。",
+        "hold-do-not-authorize-followon": "维持 BLOCKED 现状;coverage 契约作为已评审候选留存,等待进一步决策。"
+      },
+      "answer": "authorize-followon-publish-and-resume-same-rtl-verif"
+    }
+  ],
+  "created_at": "2026-07-17T05:30:00Z",
+  "resolved_at": "2026-07-17T06:00:00Z",
+  "resolved_by": "user"
+}

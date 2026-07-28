@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_ctrl_sec_t_sec_003",
+  "test_id": "T-SEC-003",
+  "package_id": "WP-CTRL",
+  "seed": "0",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "ec8d4107649816fc1d6cd430f2fc4795041552fc2f0ce0292a8555d22c78ca6b",
+  "started_at": "2026-07-21T03:54:00+00:00",
+  "ended_at": "2026-07-21T04:05:00+00:00",
+  "timeout_s": 600,
+  "process_return_code": 0,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "pass",
+  "coverage_db": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CTRL/sim_work_sec/coverage.dat",
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CTRL/logs/sim_sec.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": "pass",
+    "parser_completed": true,
+    "parser_verdict": "unknown",
+    "parser_error": "NO_POSITIVE_TEST_VERDICT"
+  }
+}

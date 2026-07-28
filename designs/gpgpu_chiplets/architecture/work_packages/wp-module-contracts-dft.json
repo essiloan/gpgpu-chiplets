@@ -1,0 +1,58 @@
+{
+  "package_id": "wp-module-contracts-dft",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Module contracts for DFT/test: M16 JTAG TAP, M17 DFT scan/OCC, M18 MBIST",
+  "fact_classes": [
+    "dft_module",
+    "jtag_module",
+    "mbist_module"
+  ],
+  "assigned_modules": [
+    "jtag_tap_complex",
+    "dft_scan_occ",
+    "mbist_controller"
+  ],
+  "canonical_authority_ownership": [
+    "m16_contract",
+    "m17_contract",
+    "m18_contract"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/modules/dft/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/idea/",
+    "architecture/contracts/system/"
+  ],
+  "retrieval_slice": [],
+  "acceptance_checks": [
+    {
+      "check": "TAP IEEE 1149.1 contract with BYPASS/IDCODE",
+      "type": "completeness"
+    },
+    {
+      "check": "evidence-sized-only semantics (no frozen scan width/partitions)",
+      "type": "consistency"
+    },
+    {
+      "check": "MODUS_NOT_ON_PATH disclosure present",
+      "type": "completeness"
+    },
+    {
+      "check": "all OI-DFT-001..006 blockers annotated",
+      "type": "blocker_tracking"
+    }
+  ],
+  "output_schemas": [
+    "module_contract"
+  ],
+  "concurrency_group": "module-parallel",
+  "depends_on": [
+    "wp-system-arch"
+  ],
+  "invalidation_deps": [
+    "system_architecture"
+  ],
+  "owner_worker": "bba-arch-module-dft",
+  "status": "completed"
+}

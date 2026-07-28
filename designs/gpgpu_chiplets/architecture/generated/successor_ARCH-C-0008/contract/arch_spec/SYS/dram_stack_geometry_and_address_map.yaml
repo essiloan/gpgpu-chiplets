@@ -1,0 +1,60 @@
+# GPGPU Chiplets — DRAM Address Map (MEM1G_4H 1 GiB aperture)
+# Authority for mas.json modules M14/M15 + ID/address_map.yaml DRAM region.
+# SYS-061: bijection must be provable: 1024 rows x 1024 cols x 16 bytes x 64 banks = 1 GiB.
+
+schema_version: 1
+profile_id: MEM1G_4H
+
+system_pa_base: 0x0000000000000000  # GPGPU DPA identity-map into 1 GiB aperture
+dram_aperture:
+  base_pa: 0x0000000000000000
+  end_exclusive_pa: 0x0000000040000000  # 1 GiB
+  dpa_bits: 30
+
+address_mapping:
+  dpa_bits: 30
+  byte_in_slice:          "dpa[3:0]"
+  slice_within_beat:      "dpa[6:4]; all eight 128-bit slices operate in lockstep for a full beat"
+  data_die_layer:         "dpa[8:7]; sequential 128-byte lines rotate across four layers"
+  bank_group:             "dpa[9]; selects one of two bank groups per data die"
+  column:                 "dpa[19:10]; 1024 columns"
+  row:                    "dpa[29:20]; 1024 rows"
+  bank_identity:          "{data_die_layer, bank_group, slice_within_beat}; 64 banks total"
+  per_bank_capacity:      "1024 rows x 1024 columns x 16 bytes = 16 MiB"
+  total_capacity:         "64 x 16 MiB = 1 GiB"
+
+bijection_proof:
+  formula: "4 layers x 2 bank_groups x 8 slices x 1024 rows x 1024 cols x 16 bytes = 1 GiB"
+  layers: 4
+  bank_groups: 2
+  slices: 8
+  rows: 1024
+  columns: 1024
+  bytes_per_column: 16
+  product_bytes: 1073741824  # 1 GiB
+
+axi_constraints:
+  data_width_bits: 1024
+  addr_width_bits: 64
+  beat_bytes: 128
+  gpgpu_transfer_policy: single_beat_per_raw_request; ARLEN=AWLEN=0; WLAST=1
+  hipi_bulk_transfer_policy: INCR only; max 16 beats / 2 KiB; never cross 4 KiB / DRAM aperture / ownership boundary
+  forbidden: WRAP, FIXED, narrow transfer
+
+regions:
+  weight_image:        { offset: "0x00000000", size_mib: 416,  end_exclusive: "0x1A000000", fits: "384618240-byte P1 W8 image + 49.20 MiB metadata/alignment margin" }
+  fp32_kv:             { offset: "0x1A000000", size_mib: 96,   end_exclusive: "0x20000000", fits: "83886080-byte FP32 KV + 16 MiB guard" }
+  activation_workspace: { offset: "0x20000000", size_mib: 192,  end_exclusive: "0x2C000000", fits: "dequant tiles, attention/logits scratch" }
+  token_io:            { offset: "0x2C000000", size_mib: 16,   end_exclusive: "0x2D000000" }
+  runtime_metadata:    { offset: "0x2D000000", size_mib: 16,   end_exclusive: "0x2E000000" }
+  trace_fault_test:    { offset: "0x2E000000", size_mib: 32,   end_exclusive: "0x30000000" }
+  reserved_guard:      { offset: "0x30000000", size_mib: 256,  end_exclusive: "0x40000000", rule: "must not silently become second model slot" }
+  total_mib: 1024
+
+p1_image_fit_assertions:
+  p1_packed_image_bytes: 384618240
+  weight_region_bytes: 436207616  # 416 MiB
+  p1_fp32_kv_bytes: 83886080
+  kv_region_bytes: 100663296  # 96 MiB
+  full_fp32_image_bytes: 1447284480  # exceeds 1 GiB aperture
+  full_fp32_mirror_in_device_dram: false  # mandatory contract

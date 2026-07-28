@@ -1,0 +1,6 @@
+# Reproducible Verilator build products. Keep the generated JSON summaries.
+generated/verilator/
+
+# Local Python bytecode is never design evidence.
+**/__pycache__/
+*.pyc

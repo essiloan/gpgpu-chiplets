@@ -1,0 +1,13 @@
+{
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/wpdram-mr1-S18X_20260723_001421_1888785_699613",
+  "replay_script": "designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/wpdram-mr1-S18X_20260723_001421_1888785_699613/replay.sh"
+}

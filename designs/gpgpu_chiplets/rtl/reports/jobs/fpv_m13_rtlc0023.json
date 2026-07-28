@@ -1,0 +1,30 @@
+{
+  "job_id": "jg_fpv_m13_rtlc0023_task1",
+  "command": [
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/jg_proj_m13_rtlc0023",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/fpv_m13.tcl"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 1800,
+  "env": {
+    "http_proxy": "",
+    "https_proxy": "",
+    "all_proxy": "",
+    "HTTP_PROXY": "",
+    "HTTPS_PROXY": "",
+    "ALL_PROXY": "",
+    "no_proxy": "*",
+    "CDS_LIC_FILE": "5280@Practical_Training",
+    "CDS_AUTO_64BIT": "ALL",
+    "JASPER_HOME": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03",
+    "JG_HOME": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03"
+  },
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/logs_rtlc0023",
+  "expect_rc": 0
+}

@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "wc_rtlc0019_v2",
+    "test_id": "wc_rtlc0019_v2-RTL-C-0019",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0019",
+    "command_digest": "e210f5cceb5af8bcdc2faa9f93bdc1c9499ff69594102f9e90c5ca4a4f8ebcaa",
+    "started_at": "2026-07-21T10:27:04.153243+00:00",
+    "ended_at": "2026-07-21T10:27:29.795715+00:00",
+    "timeout_s": 2400,
+    "process_return_code": 1,
+    "signal": null,
+    "compile_status": "pass",
+    "elaboration_status": "fail",
+    "simulation_status": "not_run",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784627172/formal/WCOMPLETION/jg_proj_core2_job_logs/wc_rtlc0019_v2_20260721_182704_2224743_901105",
+  "failure_class": "elaboration_error",
+  "retry": {
+    "auto_retry": false,
+    "handling": "return to test author / RTL owner"
+  },
+  "missing_outputs": []
+}

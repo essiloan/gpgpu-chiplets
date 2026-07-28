@@ -1,0 +1,28 @@
+schemaVersion: "1.0"
+platform: asap7
+pdk_root: /home/s8/PDK/asap7
+standard_cell_root: /home/s8/PDK/asap7/asap7sc7p5t_28
+default_synthesis_corner: tt_0p77v_25c
+signoff_corners:
+  - name: ss_0p72v_100c
+    role: setup_worst
+    process: ss
+    voltage: 0.72
+    temperature_c: 100
+    liberty_glob: /home/s8/PDK/asap7/asap7sc7p5t_28/LIB/NLDM/*SS*.lib
+    qrc_env: BB_ASAP7_QRC_SS
+  - name: tt_0p77v_25c
+    role: typical
+    process: tt
+    voltage: 0.77
+    temperature_c: 25
+    liberty_glob: /home/s8/PDK/asap7/asap7sc7p5t_28/LIB/NLDM/*TT*.lib
+    qrc_env: BB_ASAP7_QRC_TT
+  - name: ff_0p88v_m40c
+    role: hold_best
+    process: ff
+    voltage: 0.88
+    temperature_c: -40
+    liberty_glob: /home/s8/PDK/asap7/asap7sc7p5t_28/LIB/NLDM/*FF*.lib
+    qrc_env: BB_ASAP7_QRC_FF
+qrc_policy: typ03 scaled QRC reused across timing corners unless explicit per-corner files are supplied.

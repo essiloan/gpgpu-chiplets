@@ -1,0 +1,14 @@
+{
+  "job_id": "wp-clk-selftest-run-1784956044",
+  "command": ["bash", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CLK/run.sh"],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CLK",
+  "timeout_s": 900,
+  "env": {
+    "WPCLK_WORKDIR": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CLK/sim_work",
+    "WPCLK_TOP": "tb_clk_rst_mgr"
+  },
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CLK/job_logs",
+  "expect_rc": 0
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "VERIF-gpgpu_chiplets-1784833792",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784900000",
+  "verif_candidate_id": null,
+  "rtl_candidate_id": "RTL-C-0030",
+  "status": "FAILED_TECHNICAL",
+  "stages": {
+    "contract": {
+      "status": "passed",
+      "updated_at": "2026-07-23T19:14:09.551284+00:00"
+    },
+    "env": {
+      "status": "passed",
+      "updated_at": "2026-07-23T19:20:33.311216+00:00"
+    },
+    "test_package": {
+      "status": "partial",
+      "updated_at": "2026-07-23T20:05:09.407471+00:00"
+    },
+    "dynamic": {
+      "status": "partial",
+      "updated_at": "2026-07-23T21:51:13.227483+00:00"
+    },
+    "formal": {
+      "status": "blocked",
+      "updated_at": "2026-07-23T21:51:12.748368+00:00"
+    },
+    "coverage": {
+      "status": "blocked",
+      "updated_at": "2026-07-24T01:20:41.064917+00:00"
+    },
+    "release": {
+      "status": "blocked",
+      "updated_at": "2026-07-24T01:20:41.098546+00:00"
+    }
+  },
+  "revision": 28,
+  "event_journal": "designs/gpgpu_chiplets/verification/events.jsonl",
+  "last_updated": "2026-07-24T04:18:14.949970+00:00",
+  "lessons": [
+    {
+      "path": "wiki/lessons/verification/parse-verilator-bb-test-end-verdict-regex-is-case-sensitive-tbs.md",
+      "title": "parse_verilator BB_TEST_END verdict regex is case-sensitive",
+      "kind": "pitfall",
+      "stage": "verification"
+    },
+    {
+      "path": "wiki/lessons/verification/bb-test-end-that-unconditionally-finishes-on-pass-silently-termi.md",
+      "title": "bb_test_end that unconditionally finishes on PASS silently terminates the rest of the TB suite",
+      "kind": "pitfall",
+      "stage": "verification"
+    },
+    {
+      "path": "wiki/lessons/verification/a-deeper-fpv-cex-depth-4099-on-a-previously-authorized-typed-for.md",
+      "title": "A deeper FPV CEX (depth 4099) supersedes prior shallow-depth typed-formal-debt authorization",
+      "kind": "pitfall",
+      "stage": "verification"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_activity_set.schema.json",
+  "title": "Synth Activity Set (cadence_harness)",
+  "description": "Identity record for one switching-activity input used by the power worker (synthesis refactor plan §9.7). VCD/SAIF/TCF/SHM from a simulator, OR an explicit vectorless toggle/static-probability assumption set. Records producer simulator/path/version, the source RTL/netlist hash the activity was produced against (a stale source → the activity must not be applied to a different netlist), workload/test id, scope mapping, time window, and the activity file hash. Activity absence is represented by a null activity_set_id in the power report — never by a fabricated zero.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["activity_set_id", "format", "source_rtl_netlist_hash", "file_hash"],
+  "properties": {
+    "activity_set_id": {"type": "string", "pattern": "^act-[a-f0-9]{8,}$"},
+    "format": {"type": "string", "enum": ["VCD", "SAIF", "TCF", "SHM", "vectorless"]},
+    "producer": {"type": "object", "properties": {"simulator": {"type": ["string", "null"]}, "path": {"type": ["string", "null"]}, "version": {"type": ["string", "null"]}}},
+    "source_rtl_netlist_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "The RTL or netlist the activity was produced against. Must match the release candidate lineage or the activity is stale."},
+    "workload_id": {"type": ["string", "null"]},
+    "test_id": {"type": ["string", "null"]},
+    "scope": {"type": ["string", "null"], "description": "Hierarchy scope the activity covers (mapping to the synthesis scope is validated by the power worker)."},
+    "scope_mapping_ok": {"type": ["boolean", "null"]},
+    "coverage_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "window": {"type": ["string", "null"], "description": "Simulated time window used for averaging."},
+    "file_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "vectorless_assumptions": {"type": ["object", "null"], "description": "For format=vectorless: the explicit toggle rate / static probability / clock activity assumptions used.", "properties": {"default_toggle_rate": {"type": ["number", "null"]}, "static_probability": {"type": ["number", "null"]}, "clock_activity": {"type": ["string", "null"]}}}
+  }
+}

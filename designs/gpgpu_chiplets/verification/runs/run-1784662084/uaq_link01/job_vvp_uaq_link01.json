@@ -1,0 +1,14 @@
+{
+  "job_id": "uaq-link01-vvp-e2e",
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/uaq_link01/sim_work/tb_uaq_link01_e2e.vvp"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/uaq_link01",
+  "timeout_s": 120,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/uaq_link01/logs",
+  "expect_rc": 0
+}

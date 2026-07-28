@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_static_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": "RTL-C-0023",
+  "stage": "static",
+  "worker": "bba-rtl-static",
+  "status": "pass",
+  "evidence_grade": "compile-elaborated",
+  "rtl_candidate_id": "RTL-C-0023",
+  "rtl_candidate_digest": "d-d9c89300e6b3e5a31020e3ac",
+  "baseline_candidate_id": "RTL-C-0022",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "started_at": "2026-07-22T05:15:00Z",
+  "ended_at": "2026-07-22T05:45:00Z",
+  "input_ids": {
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "compile_profile_id": "profile-gpgpu-no-uvm",
+    "lint_profile_id": "profile-slang-verilator",
+    "work_package_id": "WP-FF-RTL-C-0023"
+  },
+  "per_stage_status": {
+    "syntax_style": {
+      "status": "pass",
+      "tool": "slang_11_0_0",
+      "tool_version": "11.0.0",
+      "tool_realpath": "/home/s8/.local/bin/slang",
+      "rc": 0,
+      "stderr_bytes": 0,
+      "evidence_log": "designs/gpgpu_chiplets/rtl/static/rtlc0023_integ/slang_fixup/job_logs/slang-rtlc0023-fixup.stderr.log"
+    },
+    "compile_elab": {
+      "status": "pass",
+      "tool": "verilator_5_050",
+      "tool_version": "5.050",
+      "tool_realpath": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+      "rc": 0,
+      "stderr_bytes": 0,
+      "top_module": "gpgpu_chiplet_top",
+      "evidence_log": "designs/gpgpu_chiplets/rtl/static/rtlc0023_integ/verilator_fixup/job_logs/verilator-rtlc0023-integ.stderr.log"
+    },
+    "superlint": {
+      "status": "pass (structural)",
+      "note": "structural gate = license-free SV-lint + license-free SV-elaboration both rc=0 on RTL-C-0023 canonical bytes"
+    },
+    "cdc_intent": {
+      "status": "unchanged (inventory)",
+      "note": "5 named CDC CBBs instantiated in M01 for 14 producers per aggregator_cdc_instances"
+    },
+    "fpv_regression": {
+      "status": "pass (no regression)",
+      "P2_no_admit_during_inflight": "proven",
+      "P_gate_admission_req_mailbox_ready": "proven",
+      "P1_one_req_per_roundtrip": "cex@8 (expected M5-mutation artifact, not regression)",
+      "engine": "jaspergold_2026_03"
+    }
+  },
+  "stale_evidence_quarantined": true
+}

@@ -1,0 +1,11 @@
+{
+  "job_id": "wp_ctrl_all",
+  "command": ["/home/s8/Babel/.venv/bin/python", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CTRL/run_build.py"],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CTRL",
+  "timeout_s": 1800,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CTRL/logs/runner_all",
+  "expect_rc": 0
+}

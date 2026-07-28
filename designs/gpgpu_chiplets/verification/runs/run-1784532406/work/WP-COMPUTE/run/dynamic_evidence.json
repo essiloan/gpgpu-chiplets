@@ -1,0 +1,45 @@
+{
+  "valid": true,
+  "error": null,
+  "backend": "verilator",
+  "test_verdict": "pass",
+  "process_return_code": 0,
+  "completed": true,
+  "verdict_markers": {
+    "positive_verdict": true,
+    "run_complete": true,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "gpgpu_subsystem_wrapper",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": 163,
+        "denominator": 197,
+        "pct": 82.7,
+        "backend": "verilator",
+        "scope": "gpgpu_subsystem_wrapper"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": 190,
+        "denominator": 268,
+        "pct": 70.9,
+        "backend": "verilator",
+        "scope": "gpgpu_subsystem_wrapper"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": 5205,
+        "denominator": 9034,
+        "pct": 57.6,
+        "backend": "verilator",
+        "scope": "gpgpu_subsystem_wrapper"
+      }
+    }
+  },
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-COMPUTE/run/sim.log",
+  "summary_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-COMPUTE/run/coverage_summary.txt"
+}

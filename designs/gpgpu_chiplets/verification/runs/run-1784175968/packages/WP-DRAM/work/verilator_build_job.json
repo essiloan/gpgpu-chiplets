@@ -1,0 +1,11 @@
+{
+  "job_id": "wp-dram-verilator-build",
+  "command": "source /opt/rh/gcc-toolset-13/enable && /home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator --cc --binary --timing -sv +systemverilogext+sv --top-module tb_dram_top -Wall -Wno-STMTDLY -Wno-INITIALDLY -Wno-MULTIDRIVEN -Wno-UNOPTFLAT -Wno-DECLFILENAME -Wno-TIMESCALEMOD -Wno-CASEINCOMPLETE -Wno-LATCH -Wno-WIDTH -Wno-UNUSED -Wno-PINMISSING -CFLAGS -fcoroutines -I/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src --Mdir obj_dir -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/file_list.f",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/work",
+  "timeout_s": 300,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/work",
+  "expect_rc": 0
+}

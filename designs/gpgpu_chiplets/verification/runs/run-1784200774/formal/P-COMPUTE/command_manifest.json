@@ -1,0 +1,28 @@
+{
+  "partition_id": "P-COMPUTE",
+  "verif_candidate_id": "run-1784200774",
+  "rtl_candidate_id": "RTL-C-0009",
+  "tool": "jaspergold",
+  "version": "2026.03",
+  "invocation": "jg -fpv -batch -no_wait -proj <proj_dir> -tcl fpv.tcl",
+  "tcl": "fpv.tcl",
+  "top": "wp_compute_fpv_top",
+  "clocks": ["clk_sys", "clk_gpgpu"],
+  "resets": ["!rst_sys_n", "!rst_gpgpu_n"],
+  "must_prove": [
+    "P_DUP_FIRE_SLVERR",
+    "P_DUP_FIRE_NO_SIDE_EFFECT",
+    "P_BUSY_BOUNDED",
+    "P_STATUS_BUSY_READS",
+    "P_RSP_NONZERO_WHEN_ACTIVE",
+    "P_BID_MATCHES_AWID",
+    "P_RID_MATCHES_ARID"
+  ],
+  "retired_properties": [
+    {
+      "id": "P_FIRE_RESP_OKAY",
+      "reason": "WRONG_CONTRACT: encoded 'DOORBELL_FIRE always returns OKAY' but correct contract is first-fire=OKAY, dup-while-busy=SLVERR. Retired and replaced by P_DUP_FIRE_SLVERR + P_DUP_FIRE_NO_SIDE_EFFECT."
+    }
+  ],
+  "assumptions": []
+}

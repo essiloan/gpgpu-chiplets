@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784833792",
+  "rtl_candidate_id": "RTL-C-0030",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "profile": "system-gpgpu-no-uvm",
+  "primary_backend": "verilator",
+  "generated_at": "2026-07-23T20:42:20.337797+00:00",
+  "jobs": [
+    {
+      "job_id": "JOB-wpclk-tb",
+      "test_id": "WP-CLK-PKG",
+      "package": null,
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "seed": 49181,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "process_return_code": 0,
+      "signal": null,
+      "timeout_s": 700,
+      "test_verdict": "fail",
+      "marker_verdict": "fail",
+      "checker_errors": 1,
+      "failed_check_names": [
+        "m08_fire_admitted_okay_when_gate_open"
+      ],
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/coverage.dat",
+        "digest": "d695d98c65b5ee5a79a143f4d073525443e9299ccdeb0bcdea781e53acf76a23",
+        "scope": "WP-CLK:tb_wp_clk",
+        "fresh": true
+      },
+      "run_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/sim.log",
+      "dynamic_evidence": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/dynamic_evidence.json",
+      "candidate_id": "RTL-C-0030"
+    },
+    {
+      "job_id": "JOB-wpctrl-srcid",
+      "test_id": "WP-CTRL-SRCID",
+      "package": null,
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "seed": 0,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "process_return_code": 0,
+      "signal": null,
+      "timeout_s": 400,
+      "test_verdict": "pass",
+      "marker_verdict": "pass",
+      "checker_errors": 0,
+      "failed_check_names": [],
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/coverage.dat",
+        "digest": "d83cf83c6225e21e5ca81c73746b79d66cf8cc00da9d8307995c6d71a03959c2",
+        "scope": "WP-CTRL:wp_ctrl_srcid_tb",
+        "fresh": true
+      },
+      "run_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/sim.log",
+      "dynamic_evidence": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/dynamic_evidence.json",
+      "candidate_id": "RTL-C-0030"
+    },
+    {
+      "job_id": "JOB-wpctrl-tb-top",
+      "test_id": "WP-CTRL-MAIN",
+      "package": null,
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "seed": 0,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "process_return_code": 0,
+      "signal": null,
+      "timeout_s": 700,
+      "test_verdict": "fail",
+      "marker_verdict": "fail",
+      "checker_errors": 9,
+      "failed_check_names": [
+        "axil_readback_irqmask",
+        "axil_wstrb_write",
+        "axil_wstrb_byte_enable",
+        "axil_slave1_read_route",
+        "dft_test_mode_active",
+        "dft_functional_clamp",
+        "ff_m07_watchdog_fired",
+        "ff_priority_unknown_code",
+        "aggregate"
+      ],
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/coverage.dat",
+        "digest": "279bf1268a8d72c132091f7d1dfa1c003744b36b414ad900d91edb6699c9948f",
+        "scope": "WP-CTRL:wp_ctrl_tb_top",
+        "fresh": true
+      },
+      "run_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/sim.log",
+      "dynamic_evidence": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/dynamic_evidence.json",
+      "candidate_id": "RTL-C-0030"
+    },
+    {
+      "job_id": "JOB-wplink-m10",
+      "test_id": "WPLINK-M10-AXI4-OWNER",
+      "package": null,
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "seed": 1,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "process_return_code": 0,
+      "signal": null,
+      "timeout_s": 500,
+      "test_verdict": "fail",
+      "marker_verdict": "fail",
+      "checker_errors": 1,
+      "failed_check_names": [
+        "M10_FF_IDLE_ON_LEGAL"
+      ],
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/coverage.dat",
+        "digest": "d5f13e3e3b301f2b4ced46cb91d047d910bb364d4f3ca9b3a6f583ecb58b7992",
+        "scope": "WP-LINK:tb_m10_axi4_owner",
+        "fresh": true
+      },
+      "run_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/sim.log",
+      "dynamic_evidence": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/dynamic_evidence.json",
+      "candidate_id": "RTL-C-0030"
+    },
+    {
+      "job_id": "JOB-wplink-m11-fc",
+      "test_id": "WPLINK-M11-FAILCLOSED",
+      "package": null,
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "seed": 1,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "process_return_code": 0,
+      "signal": null,
+      "timeout_s": 500,
+      "test_verdict": "pass",
+      "marker_verdict": "pass",
+      "checker_errors": 0,
+      "failed_check_names": [],
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/coverage.dat",
+        "digest": "e071375d3d90d5f58fa372bdbc9d3353bbde215ef8e1ada215f49502ef07f2bc",
+        "scope": "WP-LINK:tb_m11_failclosed",
+        "fresh": true
+      },
+      "run_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/sim.log",
+      "dynamic_evidence": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/dynamic_evidence.json",
+      "candidate_id": "RTL-C-0030"
+    },
+    {
+      "job_id": "JOB-wplink-m11-ff",
+      "test_id": "WPLINK-M11-FF-ENVELOPE",
+      "package": null,
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "seed": 1,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "process_return_code": 0,
+      "signal": null,
+      "timeout_s": 500,
+      "test_verdict": "pass",
+      "marker_verdict": "pass",
+      "checker_errors": 0,
+      "failed_check_names": [],
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/coverage.dat",
+        "digest": "757c9460cb7c42ce8156771cdd0d06b9cdb054ac2d4d5cdc6e155f66271f6002",
+        "scope": "WP-LINK:tb_m11_force",
+        "fresh": true
+      },
+      "run_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/sim.log",
+      "dynamic_evidence": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/dynamic_evidence.json",
+      "candidate_id": "RTL-C-0030"
+    }
+  ],
+  "tb_blocked_wps": [
+    {
+      "wp": "WP-COMPUTE",
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE",
+      "package_report_status": "blocked",
+      "detail": "WP-COMPUTE verif_test_package_report.json status=blocked."
+    },
+    {
+      "wp": "WP-DRAM",
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE",
+      "package_report_status": "blocked",
+      "detail": "WP-DRAM-F02: bb_test_end $finish-on-PASS terminates sim after T_COLD_BOOT (1/7). TB-orchestration defect in package write-scope."
+    },
+    {
+      "wp": "WP-SYS",
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE",
+      "package_report_status": "blocked",
+      "detail": "WP-SYS package report absent; full-system (Xcelium-authoritative); no executable TB this round."
+    }
+  ],
+  "summary": {
+    "total_jobs": 6,
+    "passed": 3,
+    "failed": 3,
+    "unknown": 0,
+    "not_run": 0,
+    "tb_blocked_wp_count": 3,
+    "coverage_db_count": 6
+  }
+}

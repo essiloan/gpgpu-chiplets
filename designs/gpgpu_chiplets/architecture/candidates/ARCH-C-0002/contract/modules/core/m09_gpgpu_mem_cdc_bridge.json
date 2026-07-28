@@ -1,0 +1,139 @@
+{
+  "module_id": "M09",
+  "module_name": "gpgpu_mem_cdc_bridge",
+  "package_id": "wp-module-contracts-core",
+  "description": "AXI4 CDC bridge from clk_gpgpu to clk_mem; 5-channel async Gray-pointer FIFO; depth 32 per channel",
+  "clock_domain": "dual (clk_gpgpu + clk_mem)",
+  "reset": {
+    "gpgpu_side": {"signal": "rst_gpgpu_n", "polarity": "active_low", "style": "async_assert_sync_release"},
+    "mem_side": {"signal": "rst_mem_n", "polarity": "active_low", "style": "async_assert_sync_release"}
+  },
+  "ports": [
+    {"name": "clk_gpgpu", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "clock"},
+    {"name": "rst_gpgpu_n", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "reset"},
+    {"name": "clk_mem", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "clock"},
+    {"name": "rst_mem_n", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "reset"},
+    {"name": "s_axi_awid", "direction": "input", "width": 8, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_awaddr", "direction": "input", "width": 64, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_awlen", "direction": "input", "width": 8, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_awsize", "direction": "input", "width": 3, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_awburst", "direction": "input", "width": 2, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_awvalid", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_awready", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_wdata", "direction": "input", "width": 1024, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_wstrb", "direction": "input", "width": 128, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_wlast", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_wvalid", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_wready", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_bid", "direction": "output", "width": 8, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_bresp", "direction": "output", "width": 2, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_bvalid", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_bready", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_arid", "direction": "input", "width": 8, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_araddr", "direction": "input", "width": 64, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_arlen", "direction": "input", "width": 8, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_arsize", "direction": "input", "width": 3, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_arburst", "direction": "input", "width": 2, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_arvalid", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_arready", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_rid", "direction": "output", "width": 8, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_rdata", "direction": "output", "width": 1024, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_rresp", "direction": "output", "width": 2, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_rlast", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_rvalid", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "s_axi_rready", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "AXI4"},
+    {"name": "m_axi_awid", "direction": "output", "width": 8, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_awaddr", "direction": "output", "width": 64, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_awlen", "direction": "output", "width": 8, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_awsize", "direction": "output", "width": 3, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_awburst", "direction": "output", "width": 2, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_awvalid", "direction": "output", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_awready", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_wdata", "direction": "output", "width": 1024, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_wstrb", "direction": "output", "width": 128, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_wlast", "direction": "output", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_wvalid", "direction": "output", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_wready", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_bid", "direction": "input", "width": 8, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_bresp", "direction": "input", "width": 2, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_bvalid", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_bready", "direction": "output", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_arid", "direction": "output", "width": 8, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_araddr", "direction": "output", "width": 64, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_arlen", "direction": "output", "width": 8, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_arsize", "direction": "output", "width": 3, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_arburst", "direction": "output", "width": 2, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_arvalid", "direction": "output", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_arready", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_rid", "direction": "input", "width": 8, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_rdata", "direction": "input", "width": 1024, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_rresp", "direction": "input", "width": 2, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_rlast", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_rvalid", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "m_axi_rready", "direction": "output", "width": 1, "domain": "clk_mem", "protocol": "AXI4"},
+    {"name": "first_fault_evt_valid_i", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "valid-only"},
+    {"name": "first_fault_evt_payload_i", "direction": "input", "width": 168, "domain": "clk_gpgpu", "protocol": "valid-only"},
+    {"name": "epoch_reset", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "control"},
+    {"name": "epoch_id", "direction": "output", "width": 8, "domain": "clk_mem", "protocol": "status"}
+  ],
+  "instances": [
+    {"instance_name": "u_aw_fifo", "module": "cbb_async_fifo_gray", "params": {"WIDTH": 126, "DEPTH": 32, "SYNC_STAGES": 2}},
+    {"instance_name": "u_w_fifo", "module": "cbb_async_fifo_gray", "params": {"WIDTH": 1178, "DEPTH": 32, "SYNC_STAGES": 2}},
+    {"instance_name": "u_b_fifo", "module": "cbb_async_fifo_gray", "params": {"WIDTH": 35, "DEPTH": 32, "SYNC_STAGES": 2}},
+    {"instance_name": "u_ar_fifo", "module": "cbb_async_fifo_gray", "params": {"WIDTH": 126, "DEPTH": 32, "SYNC_STAGES": 2}},
+    {"instance_name": "u_r_fifo", "module": "cbb_async_fifo_gray", "params": {"WIDTH": 1060, "DEPTH": 32, "SYNC_STAGES": 2}}
+  ],
+  "fsm": null,
+  "counters": [
+    {"name": "epoch_drain_count", "width": 6, "threshold": 32, "compare_op": ">=", "note": "Drain watchdog per epoch; width 6 > log2(32)=5; C3F fix applied (was [4:0]==32, dead)"}
+  ],
+  "cdc_interfaces": [
+    {
+      "crossing_id": "CDC-02",
+      "source_domain": "clk_gpgpu",
+      "dest_domain": "clk_mem",
+      "primitive": "cbb_async_fifo_gray",
+      "depth": 32,
+      "sync_stages": 2,
+      "direction": "bidirectional",
+      "channels": [
+        {"name": "AW", "width": 126, "direction": "gpgpu_to_mem"},
+        {"name": "W", "width": 1178, "direction": "gpgpu_to_mem"},
+        {"name": "B", "width": 35, "direction": "mem_to_gpgpu"},
+        {"name": "AR", "width": 126, "direction": "gpgpu_to_mem"},
+        {"name": "R", "width": 1060, "direction": "mem_to_gpgpu"}
+      ],
+      "preserves": ["source_id", "ordering", "request_backpressure", "fail_stop_state", "reset_epoch"]
+    }
+  ],
+  "transactions": [
+    {
+      "name": "axi_write",
+      "type": "request_response",
+      "request_path": "M08 m_axi AW+W (clk_gpgpu) -> u_aw_fifo + u_w_fifo -> m_axi AW+W (clk_mem) -> M10",
+      "response_path": "M10 -> m_axi B (clk_mem) -> u_b_fifo -> s_axi B (clk_gpgpu) -> M08"
+    },
+    {
+      "name": "axi_read",
+      "type": "request_response",
+      "request_path": "M08 m_axi AR (clk_gpgpu) -> u_ar_fifo -> m_axi AR (clk_mem) -> M10",
+      "response_path": "M10 -> m_axi R (clk_mem) -> u_r_fifo -> s_axi R (clk_gpgpu) -> M08"
+    }
+  ],
+  "dft_hooks": {
+    "scan": true,
+    "scan_note": "Bypass mux for async FIFOs during scan (single-clock scan mode)",
+    "bist": false
+  },
+  "verification_obligations": [
+    "CDC formal: Gray pointer single-bit transition (no glitch)",
+    "CDC formal: no data loss under simultaneous reset (async assert/sync release)",
+    "CDC formal: FIFO full backpressure never drops accepted data",
+    "Formal: epoch_drain_count[5:0] >= 32 comparison (counter-bug rule)",
+    "Functional: AXI ordering preserved across crossing (ID ordering, no reorder within same ID)",
+    "Functional: AXI error on mem-side propagates to gpgpu-side as fail-stop",
+    "Functional: reset on one side drains + epoch bumps, no stale data leaks"
+  ],
+  "blockers": [],
+  "requirement_refs": ["SYS-022", "SYS-028", "SYS-046", "SYS-047", "SYS-062"]
+}

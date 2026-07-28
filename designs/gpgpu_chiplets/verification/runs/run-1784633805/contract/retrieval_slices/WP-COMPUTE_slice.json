@@ -1,0 +1,153 @@
+{
+  "valid": true,
+  "query": "gpgpu wrapper first-fault source ID remap scoreboard doorbell exactly-once coverage",
+  "expanded_terms": [
+    "exactly-once",
+    "first-fault",
+    "scoreboard",
+    "doorbell",
+    "coverage",
+    "wrapper",
+    "opencl",
+    "ventus",
+    "source",
+    "gpgpu",
+    "remap",
+    "simt",
+    "gpu",
+    "rvv",
+    "id"
+  ],
+  "count": 336,
+  "matches": [
+    {
+      "path": "wiki/design-patterns/gpgpu/ventus-gpgpu.md",
+      "title": "Ventus GPGPU Agent AI 知识参考手册",
+      "type": "design-note",
+      "score": 583,
+      "matched_terms": [
+        "scoreboard",
+        "coverage",
+        "wrapper",
+        "opencl",
+        "ventus",
+        "source",
+        "gpgpu",
+        "simt",
+        "gpu",
+        "rvv",
+        "id"
+      ],
+      "snippet": "---\ntitle: Ventus GPGPU Agent AI 知识参考手册\ntype: design-note"
+    },
+    {
+      "path": "wiki/source-digests/local/category-source-map-rollup-2026-07-09.md",
+      "title": "Category Source Map Rollup 2026-07-09",
+      "type": "source-digest",
+      "score": 91,
+      "matched_terms": [
+        "coverage",
+        "source",
+        "gpgpu",
+        "gpu",
+        "id"
+      ],
+      "snippet": "---\ntitle: Category Source Map Rollup 2026-07-09\ntype: source-digest"
+    },
+    {
+      "path": "wiki/interfaces/chiplet-boundary/gpgpu-wrapper-tl-to-axi-adapter-contract.md",
+      "title": "GPGPU Wrapper TL-like to AXI Adapter Contract",
+      "type": "interface-note",
+      "score": 90,
+      "matched_terms": [
+        "scoreboard",
+        "wrapper",
+        "source",
+        "gpgpu",
+        "gpu",
+        "id"
+      ],
+      "snippet": "---\ntitle: GPGPU Wrapper TL-like to AXI Adapter Contract\ntype: interface-note"
+    },
+    {
+      "path": "wiki/glossary/source-digests/glossary-authoritative-source-map-2026-07-09.md",
+      "title": "Glossary Authoritative Source Map 2026-07-09",
+      "type": "glossary",
+      "score": 82,
+      "matched_terms": [
+        "scoreboard",
+        "coverage",
+        "wrapper",
+        "ventus",
+        "source",
+        "gpgpu",
+        "simt",
+        "gpu",
+        "id"
+      ],
+      "snippet": "---\ntitle: Glossary Authoritative Source Map 2026-07-09\ntype: glossary"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-logic-phy-datapath-training-and-calibration-contract.md",
+      "title": "HIPI Logic PHY Datapath Training and Calibration Contract",
+      "type": "protocol-note",
+      "score": 80,
+      "matched_terms": [
+        "scoreboard",
+        "coverage",
+        "wrapper",
+        "source",
+        "gpgpu",
+        "remap",
+        "gpu",
+        "id"
+      ],
+      "snippet": "status: reviewed\nscope: \"Babel/cadence_harness gpgpu_chiplets HIPI Logic PHY\"\nsource_links:"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-protocol.md",
+      "title": "HIPI Protocol Agent Reference",
+      "type": "agent-knowledge-note",
+      "score": 79,
+      "matched_terms": [
+        "wrapper",
+        "source",
+        "id"
+      ],
+      "snippet": "scope: Babel/cadence_harness\nsource_links:\n  - \"local:wiki/protocols/chiplet/hipi-protocol.md\""
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-controller-packet-flit-credit-implementation-contract.md",
+      "title": "HIPI Controller Packet Flit and Credit Implementation Contract",
+      "type": "protocol-note",
+      "score": 77,
+      "matched_terms": [
+        "scoreboard",
+        "coverage",
+        "wrapper",
+        "source",
+        "gpgpu",
+        "gpu",
+        "id"
+      ],
+      "snippet": "status: reviewed\nscope: \"Babel/cadence_harness gpgpu_chiplets HIPI controller\"\nsource_links:"
+    },
+    {
+      "path": "wiki/glossary/gpgpu/gpgpu-execution-and-programming-model-terms.md",
+      "title": "GPGPU Execution and Programming Model Terms",
+      "type": "glossary",
+      "score": 76,
+      "matched_terms": [
+        "scoreboard",
+        "wrapper",
+        "ventus",
+        "source",
+        "gpgpu",
+        "simt",
+        "gpu",
+        "id"
+      ],
+      "snippet": "---\ntitle: GPGPU Execution and Programming Model Terms\ntype: glossary"
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784602218",
+  "run_tag": "run-1784633805",
+  "verif_iteration": 1,
+  "evidence_grade": "blocked",
+  "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0020"
+  },
+  "profile": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "formal_required": true,
+    "requires_tests": true,
+    "primary_dynamic_backend": "verilator",
+    "coverage_targets": {
+      "line": 90,
+      "branch": 80,
+      "toggle": 70
+    },
+    "formal_policy": {
+      "required": true
+    }
+  },
+  "plan": {
+    "plan_id": "0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27",
+    "expected_job_ids": [
+      "E2E-COLD-BOOT",
+      "E2E-COMPLETION-READBACK",
+      "E2E-DECODE-EXEC",
+      "E2E-DRAIN-CANCEL-RESET",
+      "E2E-KERNEL-LAUNCH",
+      "E2E-MODEL-PROVISION",
+      "WP-COMPUTE-directed-001",
+      "WP-COMPUTE-directed-coverage",
+      "WP-COMPUTE-random-002",
+      "WP-COMPUTE-smoke-selftest",
+      "WP-CTRL-csr",
+      "WP-CTRL-dft",
+      "WP-CTRL-fab",
+      "WP-CTRL-lsc",
+      "WP-CTRL-sec",
+      "WP-CTRL-srcid",
+      "WP-CTRL-tap",
+      "WP-CTRL-wrp",
+      "WP-DRAM-RAND1",
+      "WP-DRAM-RAND2",
+      "WP-DRAM-RAND3",
+      "WP-DRAM-RAND4",
+      "WP-DRAM-S19",
+      "WP-DRAM-S20",
+      "WP-DRAM-smoke",
+      "WP-LINK-hipi_ctrl_cdc_bridge",
+      "WP-LINK-hipi_endpoint",
+      "WP-LINK-hipi_mem_cdc_bridge"
+    ],
+    "expected_partitions": [
+      "WCEQUIV",
+      "WCMR1",
+      "WCOMPLETION"
+    ],
+    "must_prove_ids": [
+      "wp_wcompletion_fpv_top.A_NO_MW2_COLLISION",
+      "wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL",
+      "wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION",
+      "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+      "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+      "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0"
+    ],
+    "property_set_id": null
+  },
+  "stages": {
+    "contract": {
+      "status": "blocked",
+      "candidate": {
+        "verif_candidate_id": null,
+        "rtl_candidate_id": "RTL-C-0020"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27"
+      }
+    },
+    "env": {
+      "status": "passed",
+      "candidate": {
+        "verif_candidate_id": null,
+        "rtl_candidate_id": "RTL-C-0020"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27"
+      }
+    },
+    "test_package": {
+      "status": "partial",
+      "candidate": {
+        "verif_candidate_id": null,
+        "rtl_candidate_id": "RTL-C-0020"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27"
+      }
+    },
+    "dynamic": {
+      "status": "failed",
+      "candidate": {
+        "verif_candidate_id": null,
+        "rtl_candidate_id": "RTL-C-0020"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27"
+      }
+    },
+    "formal": {
+      "status": "partial",
+      "candidate": {
+        "verif_candidate_id": null,
+        "rtl_candidate_id": "RTL-C-0020"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27"
+      }
+    },
+    "coverage": {
+      "status": "blocked",
+      "candidate": {
+        "verif_candidate_id": null,
+        "rtl_candidate_id": "RTL-C-0020"
+      },
+      "provenance": {
+        "profile_id": "system-gpgpu-no-uvm",
+        "plan_id": "0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27"
+      }
+    }
+  },
+  "job_results": [
+    {
+      "job_id": "WP-COMPUTE-smoke-selftest",
+      "test_id": "WP-COMPUTE-smoke-selftest",
+      "test_verdict": "unknown",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-COMPUTE-random-002",
+      "test_id": "WP-COMPUTE-random-002",
+      "test_verdict": "unknown",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-COMPUTE-directed-001",
+      "test_id": "WP-COMPUTE-directed-001",
+      "test_verdict": "unknown",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-COMPUTE-directed-coverage",
+      "test_id": "WP-COMPUTE-directed-coverage",
+      "test_verdict": "unknown",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-CTRL-csr",
+      "test_id": "WP-CTRL-csr",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-CTRL-sec",
+      "test_id": "WP-CTRL-sec",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-CTRL-tap",
+      "test_id": "WP-CTRL-tap",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-CTRL-dft",
+      "test_id": "WP-CTRL-dft",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-CTRL-lsc",
+      "test_id": "WP-CTRL-lsc",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-CTRL-fab",
+      "test_id": "WP-CTRL-fab",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-CTRL-wrp",
+      "test_id": "WP-CTRL-wrp",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-CTRL-srcid",
+      "test_id": "WP-CTRL-srcid",
+      "test_verdict": "pass",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-DRAM-smoke",
+      "test_id": "WP-DRAM-smoke",
+      "test_verdict": "pass",
+      "candidate_id": "RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-DRAM-S19",
+      "test_id": "WP-DRAM-S19",
+      "test_verdict": "pass",
+      "candidate_id": "RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-DRAM-S20",
+      "test_id": "WP-DRAM-S20",
+      "test_verdict": "pass",
+      "candidate_id": "RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-DRAM-RAND1",
+      "test_id": "WP-DRAM-RAND1",
+      "test_verdict": "pass",
+      "candidate_id": "RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-DRAM-RAND2",
+      "test_id": "WP-DRAM-RAND2",
+      "test_verdict": "pass",
+      "candidate_id": "RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-DRAM-RAND3",
+      "test_id": "WP-DRAM-RAND3",
+      "test_verdict": "pass",
+      "candidate_id": "RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-DRAM-RAND4",
+      "test_id": "WP-DRAM-RAND4",
+      "test_verdict": "pass",
+      "candidate_id": "RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-LINK-hipi_endpoint",
+      "test_id": "WP-LINK-hipi_endpoint",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-LINK-hipi_mem_cdc_bridge",
+      "test_id": "WP-LINK-hipi_mem_cdc_bridge",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    },
+    {
+      "job_id": "WP-LINK-hipi_ctrl_cdc_bridge",
+      "test_id": "WP-LINK-hipi_ctrl_cdc_bridge",
+      "test_verdict": "fail",
+      "candidate_id": "VER-C-RTL-C-0020",
+      "verif_candidate_id": null
+    }
+  ],
+  "formal_results": [
+    {
+      "partition_id": "WCEQUIV",
+      "candidate_id": null,
+      "properties": []
+    },
+    {
+      "partition_id": "WCMR1",
+      "candidate_id": null,
+      "properties": []
+    },
+    {
+      "partition_id": "WCOMPLETION",
+      "candidate_id": null,
+      "properties": [
+        {
+          "property_id": "wp_wcompletion_fpv_top.A_NO_MW2_COLLISION",
+          "status": "undetermined",
+          "kind": "assert"
+        },
+        {
+          "property_id": "wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL",
+          "status": "undetermined",
+          "kind": "assert"
+        },
+        {
+          "property_id": "wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION",
+          "status": "undetermined",
+          "kind": "assert"
+        },
+        {
+          "property_id": "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+          "status": "falsified",
+          "kind": "assert"
+        },
+        {
+          "property_id": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+          "status": "undetermined",
+          "kind": "assert"
+        },
+        {
+          "property_id": "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0",
+          "status": "falsified",
+          "kind": "assert"
+        }
+      ]
+    }
+  ],
+  "formal_fanin": {
+    "must_prove_unproven": [
+      "wp_wcompletion_fpv_top.A_NO_MW2_COLLISION",
+      "wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL",
+      "wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION",
+      "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+      "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+      "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0"
+    ]
+  },
+  "coverage": {
+    "clean": false,
+    "backend": "verilator",
+    "critical_holes": 14,
+    "ledger": {
+      "schema_version": "1.0",
+      "artifact_type": "coverage_metric_ledger",
+      "run_tag": "run-1784633805",
+      "rtl_candidate_id": "RTL-C-0020",
+      "engine": "verilator 5.050 + verilator_coverage",
+      "targets": {
+        "line": 90,
+        "branch": 80,
+        "toggle": 70
+      },
+      "metrics": [
+        {
+          "kind": "line",
+          "backend": "verilator",
+          "value_pct": 77.8656
+        },
+        {
+          "kind": "branch",
+          "backend": "verilator",
+          "value_pct": 77.377
+        },
+        {
+          "kind": "toggle",
+          "backend": "verilator",
+          "value_pct": 30.2975
+        }
+      ],
+      "all_targets_met": false,
+      "waivers": []
+    }
+  },
+  "requirement_closure": {
+    "valid": false,
+    "total": 81,
+    "mapped": 75,
+    "closed": 0,
+    "not_closed": 75,
+    "traceability_debt_ids": [
+      "SYS-076",
+      "SYS-077",
+      "SYS-078",
+      "SYS-079",
+      "SYS-080",
+      "SYS-081"
+    ]
+  },
+  "waivers": {
+    "valid": true,
+    "external_only": true,
+    "authorized_count": 0
+  },
+  "test_report_inputs": [],
+  "lessons": [
+    {
+      "path": "wiki/lessons/verification/formal-depth-wall-cex-with-a-proven-sibling-is-a-harness-propert.md",
+      "kind": "pitfall"
+    },
+    {
+      "path": "wiki/lessons/verification/do-not-waive-a-2x-toggle-deficit-or-an-unevaluable-build-failed.md",
+      "kind": "pitfall"
+    },
+    {
+      "path": "wiki/lessons/verification/untraced-authoritative-requirements-are-a-fail-closed-blocked-in.md",
+      "kind": "pattern"
+    }
+  ],
+  "lessons_declined": null
+}

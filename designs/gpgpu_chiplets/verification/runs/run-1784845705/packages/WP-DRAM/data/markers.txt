@@ -1,0 +1,45 @@
+BB_PROGRESS stage=pre_reset t=0
+BB_PROGRESS stage=rst_deassert t=12
+BB_PROGRESS stage=wait_init_done_enter t=12
+BB_TEST_BEGIN test_id=T_COLD_BOOT seed=directed candidate=VER-8fee41319e6f15591622
+BB_PROGRESS stage=wait_init_done_exit t=8205
+BB_CHECK name=init_done_asserts status=PASS count=0 detail=init_done asserted post-init
+BB_CHECK name=S1_conservation_cold_boot status=PASS count=0 detail=aw=0 b=0 ar=0 r=0 inf=0
+BB_CHECK name=S3_write_dispatch_landed_cold_boot status=PASS count=0 detail=tsv_wr=0 b_retire=0 phantom=0
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=8205
+BB_TEST_BEGIN test_id=T_WRITE_DISPATCH seed=directed candidate=VER-8fee41319e6f15591622
+BB_CHECK name=S3_write_dispatch_landed_write_dispatch status=PASS count=0 detail=tsv_wr=1 b_retire=1 phantom=0
+BB_CHECK name=S2_axi_id_write_dispatch status=PASS count=0 detail=bid_mm=0 rid_mm=0 (legacy_live: bid_mm=0 rid_mm=0) (underflow: bid=0 rid=0) (fifo_depth: aw=0 ar=0)
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=8257
+BB_TEST_BEGIN test_id=T_READ_BACK seed=directed candidate=VER-8fee41319e6f15591622
+BB_CHECK name=S4_layer_bijection_read_back status=PASS count=0 detail=layer_mm=0 payload_mm=0 uninit=0
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=8392
+BB_TEST_BEGIN test_id=T_BID_RID_CONSERVE seed=directed candidate=VER-8fee41319e6f15591622
+BB_CHECK name=S2_axi_id_bid_rid_conserve status=PASS count=0 detail=bid_mm=0 rid_mm=0 (legacy_live: bid_mm=3 rid_mm=0) (underflow: bid=0 rid=0) (fifo_depth: aw=1 ar=4)
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=8398
+BB_TEST_BEGIN test_id=T_REFRESH_NO_STARVE seed=directed candidate=VER-8fee41319e6f15591622
+BB_CHECK name=refresh_no_starve status=PASS count=0 detail=issued=100 retired=100
+BB_CHECK name=S1_conservation_refresh_no_starve status=PASS count=0 detail=aw=106 b=105 ar=5 r=5 inf=1
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=9057
+BB_TEST_BEGIN test_id=T_LAT_NO_ALIAS seed=directed candidate=VER-8fee41319e6f15591622
+BB_CHECK name=S2_axi_id_lat_no_alias status=PASS count=0 detail=bid_mm=0 rid_mm=0 (legacy_live: bid_mm=4 rid_mm=26) (underflow: bid=0 rid=0) (fifo_depth: aw=0 ar=0)
+BB_CHECK name=S1_conservation_lat_no_alias status=PASS count=0 detail=aw=106 b=106 ar=29 r=29 inf=0
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=9215
+BB_TEST_BEGIN test_id=T_RANDOM_TRAFFIC seed=seed=3221344478 candidate=VER-8fee41319e6f15591622
+BB_CHECK name=S1_conservation_random status=PASS count=0 detail=aw=126 b=126 ar=49 r=49 inf=0
+BB_CHECK name=S2_axi_id_random status=PASS count=0 detail=bid_mm=0 rid_mm=0 (legacy_live: bid_mm=4 rid_mm=26) (underflow: bid=0 rid=0) (fifo_depth: aw=0 ar=0)
+BB_CHECK name=S3_write_dispatch_landed_random status=PASS count=0 detail=tsv_wr=126 b_retire=126 phantom=0
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=12495
+BB_TEST_BEGIN test_id=T_BID_RID_INORDER_FIFO seed=directed candidate=VER-8fee41319e6f15591622
+BB_CHECK name=S2_axi_id_inorder_fifo status=PASS count=0 detail=bid_mm=0 rid_mm=0 (legacy_live: bid_mm=6 rid_mm=28) (underflow: bid=0 rid=0) (fifo_depth: aw=0 ar=0)
+BB_CHECK name=inorder_fifo_b_retired status=PASS count=0 detail=before=126 after=129
+BB_CHECK name=inorder_fifo_r_retired status=PASS count=0 detail=before=49 after=52
+BB_CHECK name=inorder_fifo_legacy_diff status=WARN count=0 detail=legacy_bid_mm_delta=2 (old oracle; not verdict-driving)
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=12671
+BB_PROGRESS stage=suite_end_enter t=13071
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=13071
+BB_SUITE_SUMMARY verdict=PASS tests_passed=8 tests_failed=0
+- /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-DRAM/src/tb_wp_dram_pkg.sv:110: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 13us; walltime 0.129 s; speed 101.421 us/s
+- Verilator: cpu 0.128 s on 1 threads; allocated 32 MB

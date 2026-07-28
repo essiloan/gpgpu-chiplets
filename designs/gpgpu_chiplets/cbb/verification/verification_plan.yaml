@@ -1,0 +1,153 @@
+schema_version: 2
+updated: 2026-07-11
+design_name: gpgpu_chiplets
+scope: project-local CBB unit verification; not system protocol or physical signoff
+engine_policy:
+  unit_simulation: verilator-5.050-plus-cpp
+  bound_sva_execution: xcelium-or-jasper-pending
+  forbidden_new_engine: cocotb
+coverage_gates:
+  functional_percent: 100
+  line_percent: 100
+  branch_percent_min: 95
+  toggle_percent_min: 90
+checks:
+  - id: CBB-CHK-LINT-RTL
+    target: lint
+    requirement: all synthesizable CBB files elaborate with no unwaived Verilator warnings
+  - id: CBB-CHK-LINT-SVA
+    target: lint-sva
+    requirement: complete bind deck elaborates; runtime coverage bind limitation is recorded separately
+  - id: CBB-CHK-LINT-EXAMPLE
+    target: lint-examples
+    requirement: management-plane example elaborates against the public CBB file list
+tests:
+  - name: sync_fifo
+    make_target: test-sync-fifo
+    top: cbb_sync_fifo
+    planned_points: 6
+    requirements:
+      - CBB-FIFO-RESET-EMPTY
+      - CBB-FIFO-FILL-FULL
+      - CBB-FIFO-BLOCK-WHEN-FULL
+      - CBB-FIFO-FULL-READ-WRITE
+      - CBB-FIFO-ORDERING
+      - CBB-FIFO-CLEAR
+  - name: async_fifo
+    make_target: test-async-fifo
+    top: cbb_async_fifo_gray
+    planned_points: 4
+    requirements:
+      - CBB-AFIFO-RESET-FLAGS
+      - CBB-AFIFO-FULL-BLOCK
+      - CBB-AFIFO-POINTER-SYNC-ORDER
+      - CBB-AFIFO-CREDIT-RETURN
+  - name: arbiters
+    make_target: test-arbiters
+    top: cbb_arbiters_tb_top
+    planned_points: 6
+    requirements:
+      - CBB-ARB-LOW-PRIORITY
+      - CBB-ARB-HIGH-PRIORITY
+      - CBB-ARB-MASK
+      - CBB-ARB-RR-ROTATION
+      - CBB-ARB-CONSUME-HOLD
+      - CBB-ARB-RR-MASK-SKIP
+  - name: req_ack_sync
+    make_target: test-req-ack
+    top: cbb_req_ack_sync
+    planned_points: 6
+    requirements:
+      - CBB-CDC-REQACK-RESET-IDLE
+      - CBB-CDC-REQACK-BUSY
+      - CBB-CDC-REQACK-BUNDLED-DATA
+      - CBB-CDC-REQACK-DEST-HOLD
+      - CBB-CDC-REQACK-ACK-PULSE
+      - CBB-CDC-REQACK-REUSE
+  - name: reset_domain_controller
+    make_target: test-reset-controller
+    top: cbb_reset_domain_controller
+    planned_points: 6
+    requirements:
+      - CBB-RESET-POR-DOMINANCE
+      - CBB-RESET-HOLD-CLOCK-READY
+      - CBB-RESET-SOFTWARE-CAUSE
+      - CBB-RESET-DRAIN
+      - CBB-RESET-TIMEOUT-FORCED
+      - CBB-RESET-CLOCK-LOSS
+  - name: stream_router
+    make_target: test-stream-router
+    top: cbb_stream_router_tb_top
+    planned_points: 6
+    requirements:
+      - CBB-ROUTE-MUX-PAYLOAD
+      - CBB-ROUTE-MUX-BACKPRESSURE
+      - CBB-ROUTE-MUX-INVALID
+      - CBB-ROUTE-DEMUX-PAYLOAD
+      - CBB-ROUTE-DEMUX-BACKPRESSURE
+      - CBB-ROUTE-DEMUX-INVALID
+  - name: axi_lite_register_slice
+    make_target: test-axi-lite
+    top: cbb_axi_lite_register_slice
+    planned_points: 7
+    requirements:
+      - CBB-AXIL-RESET-IDLE
+      - CBB-AXIL-AW-BEFORE-W
+      - CBB-AXIL-INDEPENDENT-DOWNSTREAM
+      - CBB-AXIL-B-STABILITY
+      - CBB-AXIL-W-BEFORE-AW-DRAIN
+      - CBB-AXIL-DECOUPLE-BLOCK
+      - CBB-AXIL-READ-STABILITY
+  - name: sram_1p
+    make_target: test-sram
+    top: cbb_sram_1p
+    planned_points: 5
+    requirements:
+      - CBB-SRAM-CONTROL-RESET
+      - CBB-SRAM-FULL-WRITE-READ
+      - CBB-SRAM-BYTE-ENABLE
+      - CBB-SRAM-ZERO-BE-NOOP
+      - CBB-SRAM-INVALID-ADDRESS
+  - name: integrity
+    make_target: test-integrity
+    top: cbb_integrity_tb_top
+    planned_points: 5
+    requirements:
+      - CBB-ECC-CLEAN-ROUNDTRIP
+      - CBB-ECC-ALL-SINGLE-BIT
+      - CBB-ECC-ALL-DOUBLE-BIT
+      - CBB-ECC-OVERALL-PARITY
+      - CBB-PARITY-INJECTION
+  - name: flow_control
+    make_target: test-flow-control
+    top: cbb_flow_control_tb_top
+    planned_points: 8
+    requirements:
+      - CBB-SKID-PASSTHROUGH
+      - CBB-SKID-STALL-RETAIN
+      - CBB-REG-STALL-RETAIN
+      - CBB-CREDIT-ALLOC
+      - CBB-CREDIT-DUPLICATE
+      - CBB-CREDIT-CLEAR
+      - CBB-PULSE-EXACTLY-ONE
+      - CBB-RESET-SYNC-RELEASE
+required_outputs:
+  - designs/gpgpu_chiplets/cbb/generated/verilator/logs
+  - designs/gpgpu_chiplets/cbb/generated/verilator/coverage_merged.dat
+  - designs/gpgpu_chiplets/cbb/generated/test_report.json
+fail_closed:
+  - missing_test_result
+  - missing_coverage_dat
+  - missing_line_branch_toggle_summary
+  - functional_coverage_below_100
+  - any_test_or_lint_failure
+known_tool_limitations:
+  - id: VERILATOR-5.050-BOUND-SVA-COVERAGE-LOCALIZE
+    effect: coverage-enabled generation with bound concurrent SVA can terminate with an internal localization error
+    treatment: lint bind deck separately; use independent C++ checkers; execute bound SVA with Xcelium/Jasper or fixed Verilator before integration qualification
+open_gates:
+  - structural CDC/RDC with exact hierarchy
+  - formal target execution
+  - code coverage threshold closure
+  - Genus synthesis smoke and constraint review
+  - project-level AXI/HIPI/reset integration

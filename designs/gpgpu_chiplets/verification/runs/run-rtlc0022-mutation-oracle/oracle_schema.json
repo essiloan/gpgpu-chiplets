@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtlc0022_mutation_oracle_schema",
+  "design": "gpgpu_chiplets",
+  "rtl_candidate_id": "RTL-C-0022",
+  "rtl_candidate_digest": "d-ca50f23a6d466242c2add562",
+  "verdict_convention": {
+    "canonical_run": "test_verdict=PASS with dut_error_count=0 means the canonical DUT passes all property checks (no defect).",
+    "mutation_run": "test_verdict=FAIL or property_mismatch_count>=1 means the mutation is FUNCTIONALLY DETECTED (caught). mutation_caught = (mutation_run.test_verdict == FAIL) OR (mutation_run.property_mismatch_count >= 1).",
+    "invalid_run": "build_fail OR timeout OR empty_log OR missing BB_CHECK markers => INVALID, does NOT count as caught.",
+    "polarity_self_check": "swapping canonical<->mutant inputs must invert the verdict (canonical PASS, mutant caught); if the oracle returns same verdict both ways, the oracle is broken (meta-gate rejects)."
+  },
+  "required_fields_per_run": [
+    "run_id",
+    "run_kind (canonical|mutant)",
+    "rtl_candidate_id",
+    "rtl_candidate_digest",
+    "dut_path",
+    "dut_sha256",
+    "tb_path",
+    "tb_sha256",
+    "mutation_patch_sha256 (null for canonical)",
+    "tool",
+    "tool_version",
+    "tool_realpath",
+    "process_rc",
+    "compile_status (pass|fail|timeout|n/a)",
+    "sim_status (pass|fail|timeout|n/a)",
+    "test_verdict (PASS|FAIL|INVALID)",
+    "bb_check_count",
+    "bb_check_pass_count",
+    "bb_check_fail_count",
+    "dut_error_count",
+    "property_mismatch_count",
+    "first_failure_reason",
+    "canonical_test_pass (bool)",
+    "mutation_test_failed_as_expected (bool)",
+    "mutation_caught (bool)",
+    "log_stdout_path",
+    "log_stderr_path",
+    "result_json_path"
+  ],
+  "teeth_self_check": {
+    "rule": "semantic_contract_gate must catch at least one field-slice mutation (proof of teeth). If gate is insensitive to a confirmed-bad mutation, gate is broken.",
+    "field_slice_mutation_to_test": "M12-revert-bad-slice ([119:112]->[151:144])",
+    "expected_gate_verdict": "FAIL (mutation must be caught by semantic_contract_gate)"
+  },
+  "binding_requirements": [
+    "Each result binds: RTL-C-0022 digest + DUT sha + TB sha + patch sha + tool version",
+    "Each run uses a fresh, unique obj_dir; no Verilator/iverilog/Jasper cache reuse",
+    "Polarity self-check runs on every oracle emission"
+  ]
+}

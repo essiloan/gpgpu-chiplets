@@ -1,0 +1,22 @@
+{
+  "pass": false,
+  "gate_type": "rtl",
+  "gate_name": "RTL Quality Gate",
+  "timestamp": "2026-07-18T05:00:36.654336+00:00",
+  "checks": {
+    "lint_clean": {
+      "pass": true
+    },
+    "modules_nonempty": {
+      "pass": true
+    },
+    "file_list_valid": {
+      "pass": true
+    },
+    "lesson_captured": {
+      "pass": false
+    }
+  },
+  "warnings": {},
+  "summary": "3/4 checks passed"
+}

@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-wpctrl-tb-top",
+  "test_id": "WP-CTRL-MAIN",
+  "backend": "verilator",
+  "command": [
+    "/bin/bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/wrappers/JOB-wpctrl-tb-top.sh"
+  ],
+  "command_digest": "c5d6634d30028e4014c9e59f0252d9f973bf4368ffc8ac18c34c122b72fc946f",
+  "timeout_s": 700,
+  "candidate_id": "RTL-C-0030",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

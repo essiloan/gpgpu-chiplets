@@ -1,0 +1,16 @@
+{
+  "job_id": "WP-COMPUTE-smoke-selftest",
+  "test_id": "WP-COMPUTE-SMOKE-000",
+  "backend": "verilator",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable 2>/dev/null; /home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator --binary --timing -CFLAGS -fcoroutines -CFLAGS -std=c++20 -Wall -Wno-fatal -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/src/file_list.f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/src/tb_wp_compute_smoke.sv --top-module tb_wp_compute_smoke -Mdir /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/obj_smoke --build-jobs 4 && /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/obj_smoke/Vtb_wp_compute_smoke"
+  ],
+  "command_digest": "e2ff8a7df1d1704eb340794fa1d0f5e5552a8316c7950d691459fb381f575b2b",
+  "timeout_s": 600,
+  "candidate_id": "VER-C-RTL-C-0020",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

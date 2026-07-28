@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "consumer_input_manifest",
+  "release_id": "ARCH-R-0003",
+  "release_kind": "coverage_policy_successor",
+  "design_name": "gpgpu_chiplets",
+  "contract_version": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "candidate_binding": {"rtl_candidate_id": "RTL-C-0009", "arch_release_id": "ARCH-R-0002", "arch_candidate_id": "ARCH-C-0005", "verif_candidate_id": "VER-C-DF47904FF3DC", "coverage_run": "run-1784211569"},
+  "note": "Coverage-authority layer published by ARCH-R-0003. All paths relative to designs/gpgpu_chiplets/architecture/. sha256 computed on-disk at assembly time.",
+  "machine_executable_artifacts": [
+    {"role": "coverage_scope_contract", "path": "contracts/coverage/coverage_scope_contract.json", "sha256": "6bd9ee61e26747eed9021abc9cc7e621de6aea76a5e88600589f4fd5354354aa", "contract_version": "2.0-successor-ARCH-DEC-0007"},
+    {"role": "point_classification_manifest", "path": "contracts/coverage/point_classification_manifest.json", "sha256": "b2111fb5ab23c26a1d19c1f9a10f7aaae19cb2960bd981f486c00611ba8db76f", "contract_version": "2.0-successor-ARCH-DEC-0007"},
+    {"role": "requirement_coverage_obligation_matrix", "path": "contracts/coverage/requirement_coverage_obligation_matrix.json", "sha256": "470314e0edc0290a1395a6f83a8a2e0eff052a1583109b63409fd9b2298b8100", "contract_version": "2.0-successor-ARCH-DEC-0007"},
+    {"role": "verification_rerun_test_obligations", "path": "contracts/coverage/verification_rerun_test_obligations.json", "sha256": "a7663ce68208ff4fa71ecf5ee7aada4bf3d8cc257860303bd149530aa5876ac2", "contract_version": "2.0-successor-ARCH-DEC-0007"}
+  ],
+  "supersession_ledger": {"role": "coverage_supersession_ledger", "path": "contracts/coverage/coverage_supersession_ledger.json", "sha256": "1596153f274f99cf5667a3117f76225e68209478ef6822d0321cc8327da9db90"},
+  "supporting_artifacts": [
+    {"role": "proof_of_no_rtl_semantic_impact", "path": "contracts/coverage/proof_of_no_rtl_semantic_impact.json", "sha256": "e5648d8edc9e63c25752180fa644db1f1a19763816c7a23666d25b9c016b0563"},
+    {"role": "raw_vs_eligible_dual_reporting_rule", "path": "contracts/coverage/raw_vs_eligible_dual_reporting_rule.json", "sha256": "316ea07f260aeabfdc6481ef8e3be261231b38fedbf50702bc824f8780c14eb3"},
+    {"role": "per_point_partition", "path": "contracts/coverage/per_point_partition.json", "sha256": "7d1a879a8b27f287683d2bf604ea505028c3e7a9d7ec583a1a50a87a384d48ad"}
+  ],
+  "gating_reports": [
+    {"role": "coverage_static_report", "path": "reports/coverage_static/architecture_static_report.json", "sha256": "f003d289dc2d0f10630ef5b7cddd0459ec197fae318547a92f9623c2a2fe5b6a", "status": "pass", "checks": "10/10", "mutations": "7/7"},
+    {"role": "coverage_static_gate_script", "path": "reports/coverage_static/coverage_static_gate.py", "sha256": "0e691f690ad1ce91fbcdb3503a2b689573ce26b7e6df3b9e286549172ba166f0"},
+    {"role": "coverage_review_report", "path": "reports/coverage_review/architecture_review_report.json", "sha256": "990ec69f8b1e5c4c4b1b5c97360cbae24f675a677197453fa3cae775101d85fc", "status": "pass", "verdict": "0C/0H/1M-nonblocking"}
+  ],
+  "frozen_unchanged_anchors": [
+    {"role": "mas", "path": "designs/gpgpu_chiplets/mas/mas.json", "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c", "promoted_this_release": false},
+    {"role": "prd", "path": "designs/gpgpu_chiplets/PRD.md", "sha256": "4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392", "promoted_this_release": false},
+    {"role": "rtl_candidate", "path": "designs/gpgpu_chiplets/rtl_artifact.json", "sha256": "65ecaf2ce7bfdcf7fbcf700e2895ca0de02de59c1f4805191cceb908185e339d", "promoted_this_release": false},
+    {"role": "formal_freshness_9of9", "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/freshness_check.json", "sha256": "a5132af02044855994939223e7b299d9bfb536938b5056a2e41b693f735d1365", "promoted_this_release": false},
+    {"role": "coverage_db_merged", "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/system_merged.dat", "sha256": "130738284e9df10102e715524483f6bdd44c8c4d93c9ee9f6061e66a763796a2", "promoted_this_release": false}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_work_package.schema.json",
+  "title": "Architecture Work Package (cadence_harness)",
+  "description": "One leasable unit of architecture work, produced by the contract stage and consumed by a bba-arch-prd/system/module worker (plan §7.3). Bounds a worker's write scope (allowed_write_paths, resolved against the authority registry), its read-only dependencies, the fact-classes or modules it owns, the canonical authority it is sole owner of, its retrieval slice, and the acceptance checks that close it. depends_on + concurrency_group let the coordinator parallelize non-conflicting packages while serializing dependent ones. Mirrors rtl_work_package with architecture fact-class ownership added.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["package_id", "design_name", "scope", "allowed_write_paths", "read_only_deps", "acceptance_checks", "output_schemas"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "package_id": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "scope": {"type": "string", "description": "Human-readable scope of this package."},
+    "fact_classes": {"type": "array", "description": "The authority fact-classes this package is responsible for authoring (e.g. ras_event, control_csr, memory_axi, clock_reset, dft, security).", "items": {"type": "string"}},
+    "assigned_modules": {"type": "array", "description": "Modules this package is responsible for specifying.", "items": {"type": "string"}},
+    "canonical_authority_ownership": {"type": "array", "description": "The authority_registry entries this package is the SOLE owner of. Fan-in enforces one owner per authority key (plan §4.2).", "items": {"type": "string"}},
+    "allowed_write_paths": {"type": "array", "description": "Concrete write scope, resolved against the authority registry (must fall inside an authorized-write partition; never a compat/derived path).", "items": {"type": "string"}},
+    "read_only_deps": {"type": "array", "description": "Files/partitions the worker may read but not modify (idea, PRD, upstream authority, retrieval slice).", "items": {"type": "string"}},
+    "retrieval_slice": {"type": ["array", "null"], "description": "The local-only knowledge/CBB/protocol slice this package is permitted to retrieve (plan §12.2). Recorded so the reviewer can reproduce provenance.", "items": {"type": "string"}},
+    "acceptance_checks": {"type": "array", "description": "Checks that must pass to close the package (schema-validity, authority-ownership, cross-reference resolvability).", "items": {"type": "object"}},
+    "output_schemas": {"type": "array", "description": "The schema names each output of this package must validate against.", "items": {"type": "string"}},
+    "concurrency_group": {"type": ["string", "null"], "description": "Packages sharing a group may not run concurrently (write-scope conflict); different groups may parallelize."},
+    "depends_on": {"type": "array", "description": "package_ids that must complete before this one is leasable.", "items": {"type": "string"}},
+    "invalidation_deps": {"type": "array", "description": "Input classes whose change invalidates this package's outputs (drives architecture_change_impact).", "items": {"type": "string"}},
+    "owner_worker": {"type": ["string", "null"], "description": "The worker instance currently holding the lease."},
+    "retrieval_manifest_refs": {"type": "array", "description": "Pointers into the retrieval manifest for the sources this package consumed.", "items": {"type": "string"}},
+    "status": {"type": ["string", "null"], "enum": ["pending", "leased", "in_progress", "completed", "blocked", "invalidated", null]}
+  }
+}

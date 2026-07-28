@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_package_inventory",
+  "package_id": "WP-SYS",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784845705",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+  "tests": [
+    { "test_id": "E2E-COLD-BOOT-001",          "kind": "directed", "seed": 0, "watchdog_cycles": 6000, "backend": "verilator", "status": "not_run", "markers_fired": false },
+    { "test_id": "E2E-MODEL-PROVISION-001",    "kind": "directed", "seed": 0, "watchdog_cycles": 3000, "backend": "verilator", "status": "not_run", "markers_fired": false },
+    { "test_id": "E2E-KERNEL-LAUNCH-001",      "kind": "directed", "seed": 0, "watchdog_cycles": 200,  "backend": "verilator", "status": "not_run", "markers_fired": false },
+    { "test_id": "E2E-DECODE-EXEC-001",        "kind": "directed", "seed": 0, "watchdog_cycles": 3000, "backend": "verilator", "status": "not_run", "markers_fired": false },
+    { "test_id": "E2E-COMPLETION-READBACK-001","kind": "directed", "seed": 0, "watchdog_cycles": 3000, "backend": "verilator", "status": "not_run", "markers_fired": false },
+    { "test_id": "E2E-DRAIN-CANCEL-RESET-001", "kind": "directed", "seed": 0, "watchdog_cycles": 6000, "backend": "verilator", "status": "not_run", "markers_fired": false }
+  ],
+  "checkers": [
+    "COLD_BOOT_RST_SYS_DEASSERT",
+    "COLD_BOOT_ACTIVITY_NONZERO",
+    "COLD_BOOT_NO_SPURIOUS_IRQ",
+    "COLD_BOOT_ORACLE",
+    "MODEL_PROVISION_PRECOND_ACTIVITY_NONZERO",
+    "MODEL_PROVISION_LAUNCH_GATE_PATH",
+    "MODEL_PROVISION_NO_FAULT",
+    "MODEL_PROVISION_HOST_RSP_OKAY",
+    "KERNEL_LAUNCH_GATE_ASSERTED",
+    "KERNEL_LAUNCH_EXACTLY_ONCE",
+    "KERNEL_LAUNCH_ACTIVITY_RUNNING",
+    "KERNEL_LAUNCH_NO_FAULT",
+    "DECODE_EXEC_EPOCH_ADVANCED",
+    "DECODE_EXEC_PERF_CTR_PATH",
+    "DECODE_EXEC_DRAM_PATH_COHERENT",
+    "DECODE_EXEC_NO_FAULT",
+    "COMPLETION_RESULT_READY_SEEN",
+    "COMPLETION_HOST_RSP_OKAY",
+    "COMPLETION_IRQ_PATH_REACHABLE",
+    "COMPLETION_NO_FAULT",
+    "DRAIN_CANCEL_REBOOT_OK",
+    "DRAIN_CANCEL_EPOCH_BUMPED",
+    "DRAIN_CANCEL_FF_CLEARED_OR_NEVER_LATCHED",
+    "DRAIN_CANCEL_STALE_DROP",
+    "DRAIN_CANCEL_ORACLE",
+    "SVA_A_RST_SYS_DEASSERT_BOUNDED",
+    "WATCHDOG_NOT_EXPIRED"
+  ],
+  "properties": [
+    { "property_id": "p_rst_sys_deassert_bounded", "kind": "assert" },
+    { "property_id": "c_qual_sys_reached",          "kind": "cover" },
+    { "property_id": "c_rst_sys_deasserted",        "kind": "cover" },
+    { "property_id": "c_activity_left_reset",       "kind": "cover" },
+    { "property_id": "c_activity_operational",      "kind": "cover" }
+  ],
+  "coverage_coverpoints": [
+    "cg_e2e_scenario:cold_boot_done",
+    "cg_e2e_scenario:model_provision_done",
+    "cg_e2e_scenario:kernel_launch_done",
+    "cg_e2e_scenario:decode_exec_done",
+    "cg_e2e_scenario:completion_done",
+    "cg_e2e_scenario:drain_cancel_done",
+    "cg_first_fault:ff_valid_latched",
+    "cg_first_fault:ff_valid_inactive",
+    "cg_first_fault:ff_clear_cleared",
+    "cg_first_fault:ff_clear_not_cleared",
+    "cg_first_fault:ff_leg_m03",
+    "cg_first_fault:ff_leg_m04",
+    "cg_first_fault:ff_leg_m08",
+    "cg_first_fault:ff_leg_m12",
+    "cg_first_fault:ff_leg_m11",
+    "cg_first_fault:ff_leg_m13",
+    "cg_first_fault:ff_leg_m14",
+    "cg_first_fault:epoch_nonzero",
+    "cg_first_fault:epoch_zero",
+    "cg_irq:irq_asserted",
+    "cg_irq:irq_deasserted",
+    "cg_irq:host_rsp_okay",
+    "cg_irq:host_rsp_slverr",
+    "cg_irq:host_rsp_decerr"
+  ],
+  "exclusion_candidates": [
+    "EXC-FROZEN-GPGPU-CORE"
+  ],
+  "source_files": [
+    { "path": "packages/WP-SYS/src/tb_sys_harness.sv",     "sha256": "781a8a179498d587dc544faf4a795659d584ce806ede7a92c92d5f4c24e5fbe9" },
+    { "path": "packages/WP-SYS/src/tb_sys_main.cpp",        "sha256": "aa08b687dbc783216ea2f9d8baf24a5a9866b9d181d11c75c23bfa71256b0ea3" },
+    { "path": "packages/WP-SYS/src/e2e_tests.cpp",          "sha256": "60fb6286e7d87217aa47478764b1a671ca3e61660e543d89ec793405960769a3" },
+    { "path": "packages/WP-SYS/run.sh",                     "sha256": "fb4c8f8a5f7726ef37e32f26d09c1f0199d6adc30119863514cb199951e56c43" },
+    { "path": "packages/WP-SYS/test_package_manifest.json", "sha256": "510cc041e13e983737e9e962da7de6b047aa97119f45ce1f803bbbb0837c66e3" },
+    { "path": "packages/WP-SYS/package_evidence.json",      "sha256": "d0eac4dd2ffaa28e5a6229abe960dda20336b1228c141084eff388f2e0484f07" },
+    { "path": "packages/WP-SYS/verif_test_package_report.json", "sha256": "b3a45035d11df1b53f52e64805f510729f38e46a1e31c42a269e61b6902e85d4" }
+  ],
+  "blocked_by": [
+    {
+      "blocking_id": "WPSYS-COMPILE-TIMEOUT-01",
+      "code": "TB_COMPILE_TIMEOUT_BUDGET_EXCEEDED",
+      "owner": "verification",
+      "blocks_all_tests": true
+    }
+  ],
+  "rtl_defect_suspected": false,
+  "write_scope_respected": true
+}

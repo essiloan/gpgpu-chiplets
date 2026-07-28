@@ -1,0 +1,36 @@
+{
+  "schema_note": "Predecessor (RTL-C-0026) reproduction evidence: re-ran the byte-identical WP-SYS E2E TB against the SEALED RTL-C-0026 candidate bytes to confirm the pre-fix failure signature that RTL-C-0027 (sole delta gpgpu_chiplet_top.sv) closes. Not a schema-bound stage report; a run-local evidence pointer consumed by the static worker fan-in.",
+  "candidate_id": "RTL-C-0026",
+  "candidate_digest": "d-e2188f595beedab7e52292ea",
+  "source_binding": "sealed candidate-local bytes",
+  "tb_binding": "run-1784733702 WP-SYS E2E TB",
+  "tool": {
+    "name": "verilator",
+    "realpath": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "version": "Verilator 5.050"
+  },
+  "compile": {
+    "rc": 0,
+    "command_inner_sha256": "8eb2853c628bb7179c704398e644ef9c701f3dad08a4722c368b3def9eb219f8",
+    "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0026/job_logs/job_logs/RTL-C-0026-WPSYS-COMPILE.stdout.log",
+    "runner_status": "pass"
+  },
+  "sim": {
+    "rc": 0,
+    "runner_status": "pass",
+    "command_inner_sha256": "e23ebcc7272c72bc100e822d07df21908db1619d2d86f62c6ebf527acdf6806a",
+    "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0026/job_logs/job_logs/RTL-C-0026-WPSYS-SIM.stdout.log",
+    "stdout_sha256": "06581298a0ca4d700be888189f15d54da8e479126d175a8378b28946a5fc480a",
+    "preserved_trace": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0026/job_logs/job_logs/RTL-C-0026-WPSYS-SIM.stdout.log",
+    "timed_out": false,
+    "terminating_signal": null
+  },
+  "reproduced_markers": {
+    "FF_ARB_SEC_PRIORITY": "FAIL count=924",
+    "total_errors": 8,
+    "verdict": "fail"
+  },
+  "note": "runner rc==0/runner_status==pass means the sim BINARY ran to completion; the DESIGN verdict is fail (BB_TEST_END verdict=fail errors=8, FF_ARB_SEC_PRIORITY fired 924x, win_leg=2). This is the M01 first-fault-arbiter security-priority defect carried in gpgpu_chiplet_top.sv that RTL-C-0027 fixes.",
+  "orphan_count": 0,
+  "typed_status": "fail"
+}

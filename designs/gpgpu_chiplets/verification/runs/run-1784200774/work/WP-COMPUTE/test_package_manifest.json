@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "verif_candidate_id": "VER-C-0009-WP-COMPUTE",
+  "rtl_candidate_id": "RTL-C-0009",
+  "run_tag": "run-1784200774",
+  "flow_id": "VERIF-gpgpu_chiplets-1784200774",
+  "design_name": "gpgpu_chiplets",
+  "authored_by": "bba-verif-test-author",
+  "scope": "M08 gpgpu_subsystem_wrapper: doorbell exactly-once FSM (fix B), gpu_busy 2-FF CDC (fix C), AXI source-ID remap (fix D)",
+  "tests": [
+    {
+      "test_id": "WP-COMPUTE-B-C-D",
+      "kind": "directed",
+      "seed": 0,
+      "description": "Directed test: fix-B doorbell exactly-once, fix-C gpu_busy 2-FF CDC bounded poll, fix-D AXI AWID->BID/ARID->RID. GPU stub EXEC_CYCLES=128 clk_gpgpu. Busy confirmed at poll-cycle 0.",
+      "timeout_cycles": 50000,
+      "timeout_s": 120,
+      "watchdog": "50000 clk_sys cycles hard $finish",
+      "stub_note": "GPU.sv replaced by gpu_stub.sv (EXEC_CYCLES=128). Logic-under-test (doorbell FSM, 2-FF CDC, TL->AXI id path) is REAL RTL RTL-C-0009."
+    }
+  ],
+  "checkers": [
+    {"name": "C_RESET_STATUS_ZERO",   "fix": "C", "result": "PASS"},
+    {"name": "C_FIRST_FIRE_OKAY",     "fix": "C", "result": "PASS"},
+    {"name": "C_BUSY_NONZERO",        "fix": "C", "result": "PASS", "evidence": "STATUS bit0=1 at poll-cycle 0 of 80-cycle window"},
+    {"name": "C_IDLE_AFTER_COMPLETE", "fix": "C", "result": "PASS"},
+    {"name": "B_FIRE1_OKAY",          "fix": "B", "result": "PASS"},
+    {"name": "B_BUSY_BEFORE_DUP",     "fix": "B", "result": "PASS", "evidence": "STATUS bit0=1 at poll 0 before dup"},
+    {"name": "B_DUP_FIRE_SLVERR",     "fix": "B", "result": "PASS", "evidence": "BRESP=2'b10 while gpu_busy_sync[1]=1"},
+    {"name": "B_DUP2_FIRE_SLVERR",    "fix": "B", "result": "PASS"},
+    {"name": "B_NEXT_FIRE_OKAY",      "fix": "B", "result": "PASS", "evidence": "BRESP=OKAY post-completion"},
+    {"name": "D_BID_MATCHES_AWID",    "fix": "D", "result": "PASS", "evidence": "2 write round-trips BID==AWID"},
+    {"name": "D_RID_MATCHES_ARID",    "fix": "D", "result": "PASS", "evidence": "3 read round-trips RID==ARID"}
+  ],
+  "coverage_model": {
+    "enumerated": true,
+    "measured": {
+      "line_pct": 50.0, "line_num": 55, "line_den": 110,
+      "branch_pct": 80.5, "branch_num": 124, "branch_den": 154,
+      "toggle_pct": 18.2, "toggle_num": 1435, "toggle_den": 7866,
+      "backend": "verilator", "version": "5.050", "scope": "gpgpu_subsystem_wrapper"
+    },
+    "bins": [
+      {"bin_id": "COV-B-FIRE-OKAY",   "description": "DOORBELL_FIRE accepted path (!gpu_busy_sync[1] && !db_req_vld)"},
+      {"bin_id": "COV-B-FIRE-SLVERR", "description": "DOORBELL_FIRE dup-fire guard active (SLVERR)"},
+      {"bin_id": "COV-C-BUSY-HIGH",   "description": "STATUS bit0=1 via 2-FF CDC"},
+      {"bin_id": "COV-C-BUSY-LOW",    "description": "STATUS bit0=0 (idle)"},
+      {"bin_id": "COV-D-BID-WR-PASS", "description": "BID==AWID round-trip"},
+      {"bin_id": "COV-D-RID-RD-PASS", "description": "RID==ARID round-trip"},
+      {"bin_id": "COV-LFSM-IDLE",     "description": "M08 LFSM L_IDLE"},
+      {"bin_id": "COV-LFSM-LAUNCH",   "description": "M08 LFSM L_LAUNCH_PENDING"},
+      {"bin_id": "COV-LFSM-ACTIVE",   "description": "M08 LFSM L_ACTIVE"},
+      {"bin_id": "COV-CSR-WR-WG-ID",  "description": "CSR write 0x000"},
+      {"bin_id": "COV-STATUS-READ",   "description": "STATUS read 0x100"}
+    ],
+    "exclusion_candidates": [
+      {"excl_id": "EXCL-GPU-CORE-INTERNALS", "rationale": "Frozen GPU.sv internals outside fix-B/C/D denominator", "approval_required": "bba-verif-coverage"},
+      {"excl_id": "EXCL-LFSM-DRAIN-FAULT",  "rationale": "L_DRAIN/L_FAULT not exercised in focused harness", "approval_required": "bba-verif-coverage"},
+      {"excl_id": "EXCL-TOGGLE-STUB-PORTS",  "rationale": "Toggle on gpu_stub internals not part of fix logic-under-test", "approval_required": "bba-verif-coverage"}
+    ]
+  },
+  "compile_scope": {
+    "files": [
+      {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784200774/work/WP-COMPUTE/src/gpu_stub.sv",
+        "role": "GPU-behavioral-stub",
+        "sha256": "978eed3651ea296a0c1ff4219e721679b6ff6dd2394bb217f8b3ef10cc9e2f01"
+      },
+      {
+        "path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+        "role": "DUT-REAL-RTL-RTL-C-0009",
+        "sha256": "6df9a42354b59c1b00b449267eabc6930ea72f79fc0a8ec5ade2fb40927f3aff"
+      },
+      {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784200774/work/WP-COMPUTE/src/tb_wp_compute.sv",
+        "role": "testbench",
+        "sha256": "9233b22ae8739fac003c4506fc62ee3758d129f14598a59feaae171e269b8b9c"
+      }
+    ],
+    "top_module": "tb_wp_compute",
+    "backend": "verilator",
+    "backend_version": "5.050",
+    "build_rc": 0,
+    "sim_rc": 0
+  },
+  "requirement_delta": [
+    {"req_id": "R-EXACTLY-ONCE", "status": "VERIFIED"},
+    {"req_id": "R-CDC-SYNC",     "status": "VERIFIED"},
+    {"req_id": "R-ID-REMAP",     "status": "VERIFIED"}
+  ],
+  "unresolved_architecture_questions": []
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-ctrl-dft-sim",
+  "test_id": "WP-CTRL-DFT-SIM",
+  "seed": 0,
+  "backend": "icarus-verilog",
+  "tool_version": "13.0",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "58d11f3bb9e6d79f8fa3b39e67e8c63aff6cdbd68dcd310b91b9154cbe9e7d98",
+  "started_at": "2026-07-16T07:04:52.109035+00:00",
+  "ended_at": "2026-07-16T07:04:52.127718+00:00",
+  "timeout_s": 120,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

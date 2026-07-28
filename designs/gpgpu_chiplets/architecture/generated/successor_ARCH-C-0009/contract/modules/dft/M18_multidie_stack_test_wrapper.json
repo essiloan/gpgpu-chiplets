@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "module_id": "M18",
+  "module_name": "multidie_stack_test_wrapper",
+  "package_id": "wp-module-contracts-dft",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "domain": "scan_clk/functional",
+  "parent_module": "M01",
+  "role": "Multi-die/TSV test access wrapper; inter-die loopback and continuity test; stack BIST for 6-die chain (1 logic + 1 base/interface + 4 data)",
+  "requirement_refs": ["SYS-057", "SYS-078", "SYS-080"],
+  "user_decisions_applied": ["UD-003", "UD-005"],
+
+  "ports": {
+    "serial_access": [
+      {"name": "stack_tdi", "direction": "input", "width": 1, "description": "Serial test data input for die-chain access"},
+      {"name": "stack_tdo", "direction": "output", "width": 1, "description": "Serial test data output from die-chain"},
+      {"name": "stack_tdo_oe", "direction": "output", "width": 1, "description": "Output enable for stack serial path"}
+    ],
+    "fpp_interface": [
+      {"name": "fpp_tx", "direction": "output", "width": "TBD (evidence-sized)", "description": "Functional/Parallel Port TX; width by supplier/topology/test-time/microbump evidence"},
+      {"name": "fpp_rx", "direction": "input", "width": "TBD (evidence-sized)", "description": "FPP RX; width matches fpp_tx"},
+      {"name": "fpp_clk", "direction": "output", "width": 1, "description": "FPP clock; rate by supplier collateral"}
+    ],
+    "tsv_test_interface": [
+      {"name": "tsv_payload_loopback_en", "direction": "output", "width": 1, "description": "Enable loopback pattern on 1024-bit payload TSVs"},
+      {"name": "tsv_mask_loopback_en", "direction": "output", "width": 1, "description": "Enable loopback on 128-bit byte-mask TSVs"},
+      {"name": "tsv_check_loopback_en", "direction": "output", "width": 1, "description": "Enable loopback on 72-bit check TSVs"},
+      {"name": "tsv_ctrl_loopback_en", "direction": "output", "width": 1, "description": "Enable loopback on command/control/status/clock/reset TSVs"},
+      {"name": "tsv_loopback_result", "direction": "input", "width": 1, "description": "Loopback comparison pass/fail"},
+      {"name": "tsv_stuck_at_detected", "direction": "input", "width": 1, "description": "Stuck-at fault detected on TSV net"}
+    ],
+    "wrapper_control": [
+      {"name": "wrapper_bypass", "direction": "output", "width": "TBD (per-present-die)", "description": "Per-die wrapper bypass; only for PRESENT AND REACHABLE dies"},
+      {"name": "wrapper_sel", "direction": "output", "width": "TBD (per-die)", "description": "Select which die wrapper is active for test access"},
+      {"name": "wrapper_shift_en", "direction": "output", "width": 1, "description": "Wrapper shift enable for serial access"},
+      {"name": "assembly_topology_id", "direction": "input", "width": 8, "description": "Assembly-stage topology identifier (which dies present)"},
+      {"name": "present_die_bitmap", "direction": "input", "width": 6, "description": "Bitmap of physically present dies [logic, base, data0..data3]"}
+    ],
+    "instrument_access": [
+      {"name": "instrument_tdr_in", "direction": "input", "width": 1, "description": "Serial control from M17 instrument network segment"},
+      {"name": "instrument_tdr_out", "direction": "output", "width": 1, "description": "Serial status back to instrument network"},
+      {"name": "instrument_sel", "direction": "input", "width": 1, "description": "Stack test instrument segment selected"}
+    ],
+    "system_control": [
+      {"name": "lifecycle_state", "direction": "input", "width": 2, "description": "TEST/DEV/LOCKED; stack test requires TEST only"},
+      {"name": "stack_test_active", "direction": "output", "width": 1, "description": "Stack interconnect test in progress (to system quiesce logic)"},
+      {"name": "stack_test_epoch", "direction": "output", "width": 4, "description": "Incremented on each stack test cycle"}
+    ]
+  },
+
+  "fsm": {
+    "type": "Stack test controller",
+    "states": ["IDLE", "TOPOLOGY_CHECK", "SERIAL_ACCESS", "FPP_ACCESS", "TSV_LOOPBACK", "TSV_STUCK_AT", "COUPLING_TEST", "RESULT_COLLECT", "DONE", "ERROR"],
+    "reset_state": "IDLE",
+    "entry_condition": "lifecycle_state==TEST AND quiesce_done AND present_die_bitmap validated against assembly_topology_id",
+    "error_handling": "Topology mismatch or missing-die bypass attempt -> ERROR state (fail-closed)"
+  },
+
+  "stack_topology": {
+    "physical_stack": ["logic_die", "base_interface_die", "dram_data_die0", "dram_data_die1", "dram_data_die2", "dram_data_die3"],
+    "die_count": 6,
+    "tsv_categories": [
+      {"name": "payload", "width": 1024, "description": "Main data payload TSVs"},
+      {"name": "byte_mask", "width": 128, "description": "Write byte-mask TSVs"},
+      {"name": "check", "width": 72, "description": "ECC/parity check sideband TSVs"},
+      {"name": "command_control", "width": "TBD", "description": "Command/control/status/clock/reset TSVs"}
+    ],
+    "test_patterns": {
+      "static_continuity": "Per-net open/short detection",
+      "neighbor_coupling": "Adjacent TSV crosstalk detection",
+      "lane_permutation": "Verify no lane swap/cross",
+      "loopback": "Pattern TX->far-end reflect->RX compare",
+      "clock_reset_control": "Separate coverage for non-data TSVs"
+    },
+    "important_constraints": [
+      "Bypass ONLY applies to PRESENT AND REACHABLE die wrappers",
+      "Missing/unbonded die CANNOT execute its own bypass (physical impossibility)",
+      "Partial-stack needs explicit through-route from interposer/base/other-present-die",
+      "No fixed serial chain order derived from physical stack order",
+      "No one-spare-per-slice or runtime lane repair (no physical spare/remap collateral)"
+    ]
+  },
+
+  "assembly_stage_testing": {
+    "stages": ["pre-stack_die", "partial-stack", "full-stack_pre-package", "post-package", "board-level"],
+    "per_stage_outputs": ["topology_id", "present_die_bitmap", "reachable_port_graph", "wrapper_instrument_inventory", "pattern_compatibility_digest"],
+    "kgd_claim": "NOT available — requires real die test/yield evidence from supplier"
+  },
+
+  "ieee_1838_status": {
+    "target": "architecture-only",
+    "compliance_claim": "NONE — no per-die wrapper, access descriptions, procedures, or patterns implemented",
+    "required_for_compliance": [
+      "Each relevant die implements wrapper (DWR/WBR/WBY)",
+      "Serial and/or FPP access verified",
+      "Test descriptions and procedures generated",
+      "Stack integration and pattern evidence",
+      "Provider collateral for base/data dies"
+    ],
+    "current_blockers": "Base/data dies are blackbox; supplier collateral absent; FPP width/protocol undetermined"
+  },
+
+  "counters": [],
+
+  "modus_not_on_path_disclosure": {
+    "engine_status": "MODUS_NOT_ON_PATH",
+    "manufacturing_test_claim": "prohibited",
+    "netlist_transform": "none",
+    "impact": "No die wrapper insertion, stack test pattern generation, or IEEE 1838 collateral production possible"
+  },
+
+  "blockers": [
+    {
+      "id": "OI-DFT-003",
+      "parameter": "FPP width/direction/lane/clock/framing (AMB-009)",
+      "owner": "architecture + supplier + package",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Test-time budget, microbump routing, power budget, tester capability, and memory supplier FPP interface spec",
+      "fail_closed_behavior": "FPP TX/RX widths remain TBD; no FPP test patterns; serial-only access if any"
+    },
+    {
+      "id": "OI-DFT-005",
+      "parameter": "Memory supplier per-die wrapper/access collateral",
+      "owner": "external (memory supplier)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Supplier-provided die wrapper description, serial/FPP interface, test procedures, coverage data for base and data dies",
+      "fail_closed_behavior": "Base/data die test remains model-only behavioral; no production memory-die test/repair claim; no KGD"
+    },
+    {
+      "id": "OI-DFT-006",
+      "parameter": "HIPI test/loopback profile (AMB-010) for link-level test through stack",
+      "owner": "architecture (selected P5/PHY/package profile)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "P5 profile-defined PRBS/loopback/lane capability + security review",
+      "fail_closed_behavior": "No HIPI PHY test via stack wrapper; protocol/remote loopback disabled/unadvertised"
+    },
+    {
+      "id": "OI-DFT-004",
+      "parameter": "TSV spare/repair capability",
+      "owner": "architecture + package + supplier",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Physical spare architecture, remap logic, delivery storage, apply timing, exhaustion policy",
+      "fail_closed_behavior": "No TSV lane repair; no spare-per-slice; stuck-at detected but not repaired; test is detect-only"
+    },
+    {
+      "id": "AMB-025",
+      "parameter": "IEEE 1838 die wrapper bypass when die missing",
+      "owner": "architecture + package topology",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Provider collateral + package topology defining through-routes for partial assembly",
+      "fail_closed_behavior": "Cannot bypass missing die; partial-stack test requires alternate access topology evidence"
+    }
+  ],
+
+  "design_rules": [
+    "Bypass ONLY applies to present and reachable die wrappers; missing die cannot execute its own bypass",
+    "Test access topology must NOT be derived from physical stack order alone",
+    "Each assembly stage generates independent topology_id + present_die_bitmap + reachable graph",
+    "TSV test must separately cover: static continuity, neighbor coupling, lane permutation, loopback, clock/reset/control",
+    "No fixed 16-bit FPP, custom framing, or predetermined serial chain order",
+    "Stack test is TEST-lifecycle only; requires full system quiesce before entry",
+    "Post-stack-test: all DRAM content/ownership invalidated; must reinitialize",
+    "IEEE 1838 compliance requires ALL dies to have real wrappers+procedures; port-only architecture is NOT compliance"
+  ]
+}

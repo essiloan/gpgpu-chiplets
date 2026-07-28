@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_flow_state.schema.json",
+  "title": "PD Flow State (cadence_harness)",
+  "description": "Atomic machine-readable flow state for one PD run. Written ONLY by pd_flow_state.py (lock + temp + fsync + atomic rename); never hand-edited by an agent or hook. Rebuildable from pd_flow_events.jsonl. Refactor plan §9.3.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["flow_id", "design_name", "status", "active_floorplan_revision", "active_physical_revision", "physical_iteration_count", "stages"],
+  "properties": {
+    "flow_id": {"type": "string", "minLength": 1},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "status": {"type": "string", "enum": ["running", "passed", "failed", "blocked"]},
+    "active_floorplan_revision": {"type": "integer", "minimum": 0},
+    "active_physical_revision": {"type": "integer", "minimum": 0},
+    "physical_iteration_count": {"type": "integer", "minimum": 0, "description": "Counts design-state changes only (floorplan/PDN/place/CTS/route/netlist/SDC). NOT tool/license/parser retries."},
+    "stages": {
+      "type": "object",
+      "description": "One entry per PD stage. status from the stage report; physical_revision it was accepted at.",
+      "properties": {
+        "floorplan": {"type": "object", "properties": {"status": {"type": "string"}, "revision": {"type": "integer"}, "report": {"type": "string"}}},
+        "implementation": {"type": "object", "properties": {"status": {"type": "string"}, "physical_revision": {"type": "integer"}, "report": {"type": "string"}}},
+        "extraction": {"type": "object", "properties": {"status": {"type": "string"}, "physical_revision": {"type": "integer"}, "parasitic_set_id": {"type": "string"}, "report": {"type": "string"}}},
+        "timing": {"type": "object", "properties": {"status": {"type": "string"}, "physical_revision": {"type": "integer"}, "report": {"type": "string"}}},
+        "power": {"type": "object", "properties": {"status": {"type": "string"}, "physical_revision": {"type": "integer"}, "report": {"type": "string"}}},
+        "physverify": {"type": "object", "properties": {"status": {"type": "string"}, "physical_revision": {"type": "integer"}, "report": {"type": "string"}}},
+        "lec": {"type": "object", "properties": {"status": {"type": "string"}, "physical_revision": {"type": "integer"}, "report": {"type": "string"}}},
+        "release": {"type": "object", "properties": {"status": {"type": "string"}, "physical_revision": {"type": "integer"}, "report": {"type": "string"}}}
+      }
+    },
+    "invalidated": {
+      "type": "array",
+      "description": "Stale-evidence record: which stages were invalidated by which revision change.",
+      "items": {"type": "object", "required": ["stage", "physical_revision", "reason"], "properties": {"stage": {"type": "string"}, "physical_revision": {"type": "integer"}, "reason": {"type": "string"}}}
+    },
+    "open_change_requests": {"type": "array", "items": {"type": "object"}}
+  }
+}

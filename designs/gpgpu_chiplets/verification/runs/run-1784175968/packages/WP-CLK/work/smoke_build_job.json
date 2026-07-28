@@ -1,0 +1,38 @@
+{
+  "job_id": "WP-CLK-smoke-build",
+  "test_id": "T_RST_SEQ_NORMAL",
+  "backend": "verilator",
+  "env": {
+    "PATH": "/opt/rh/gcc-toolset-13/root/usr/bin:/home/s8/.local/eda-tools/install/verilator/5.050/bin:/usr/local/bin:/usr/bin:/bin",
+    "LD_LIBRARY_PATH": "/opt/rh/gcc-toolset-13/root/usr/lib64:/opt/rh/gcc-toolset-13/root/usr/lib"
+  },
+  "command": [
+    "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "--cc",
+    "--binary",
+    "--timing",
+    "--assert",
+    "--coverage",
+    "-CFLAGS", "-fcoroutines",
+    "--Mdir", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/obj_dir",
+    "-Wall",
+    "--Wno-UNUSED",
+    "--Wno-UNDRIVEN",
+    "--Wno-WIDTHEXPAND",
+    "--Wno-WIDTHTRUNC",
+    "--Wno-SYNCASYNCNET",
+    "--Wno-MULTIDRIVEN",
+    "--Wno-IMPORTSTAR",
+    "--Wno-TIMESCALEMOD",
+    "--Wno-INITIALDLY",
+    "--sv",
+    "-f", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/file_list.f",
+    "--top-module", "clk_tb_top"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work",
+  "timeout_s": 300,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/logs",
+  "candidate_id": "VER-C-7B25057F1306"
+}

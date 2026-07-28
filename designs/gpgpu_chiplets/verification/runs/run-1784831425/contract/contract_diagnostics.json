@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_contract_diagnostics",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784831425",
+  "run_tag": "run-1784831425",
+  "stage": "contract",
+  "status": "blocked",
+  "compiler": {
+    "script": ".claude/scripts/verification/compile_plan.py",
+    "valid": false,
+    "plan_emitted": false,
+    "errors": [
+      "SEED_AUTHORITY_MISSING:coverage_policy:/tmp/seed_profile.json"
+    ]
+  },
+  "input_diagnostics": {
+    "selected_schema_version": null,
+    "source": null,
+    "input_count": null,
+    "output_count": 0,
+    "dropped_count": 0,
+    "duplicate_count": 0,
+    "missing_fields": [],
+    "unknown_ids": [],
+    "note": "compile_plan.py short-circuited at _verify_seed_binding before requirement compilation; the 81-requirement conservation check never ran."
+  },
+  "source_hashes": {
+    "profile": "74f4c40ee1674b1c130df752de699f11ef0d519dcf80173cbe3d506d823092f3",
+    "plan_seed": "d9c564b7eef2b34790480a1fa83e4d374f1934e7b48199fc46d08031ecfaae2b",
+    "traceability": "bfaa7e5ca90e8c3b439c21b6fac6ec138e11c97d1b7a212c01299e1d32da1378"
+  },
+  "binding_diagnostics": {
+    "seed_schema_version": "1.0.0",
+    "seed_counts": {
+      "e2e_scenarios": 6,
+      "first_fault_producers": 14,
+      "requirements": 81,
+      "supplementary_oi_mem": 6,
+      "work_packages": 6
+    },
+    "seed_architecture_release": {
+      "mas_candidate_id": "ARCH-C-0006",
+      "predecessor_id": "ARCH-R-0003",
+      "release_digest": null,
+      "release_id": "ARCH-R-0004"
+    },
+    "seed_source_authorities": [
+      {
+        "role": "requirement_traceability",
+        "path": "designs/gpgpu_chiplets/mas/requirement_traceability_mas.json",
+        "sha256_prefix": "fbae964d3c1a7e46",
+        "on_disk": true
+      },
+      {
+        "role": "wp_assignment_table",
+        "path": "designs/gpgpu_chiplets/mas/verification_plan_assignment_table.json",
+        "sha256_prefix": "1fec697d9542c7cb",
+        "on_disk": true
+      },
+      {
+        "role": "first_fault_event",
+        "path": "designs/gpgpu_chiplets/mas/interfaces/first_fault_event.yaml",
+        "sha256_prefix": "81a2c1d13ec4e4c6",
+        "on_disk": true
+      },
+      {
+        "role": "coverage_policy",
+        "path": "/tmp/seed_profile.json",
+        "sha256_prefix": "959f074e9421c3db",
+        "on_disk": false
+      }
+    ],
+    "handed_identity": {
+      "mas_candidate_id": "MAS-C-0004",
+      "source_architecture_candidate_id": "ARCH-C-0009",
+      "predecessor_id": "MAS-C-0003"
+    },
+    "handed_traceability": {
+      "total_sys_requirements": 75,
+      "entries_count": 75,
+      "shape": "entries[] {sys,req,domain,owning_artifact,implementation_object,test_assertion_report,maturity,evidence_gap} -- NO requirement_id/evidence_owner/work_package classification"
+    },
+    "task_target": {
+      "requirements": 81,
+      "sys_range": "SYS-001..SYS-081"
+    }
+  },
+  "blockers": [
+    {
+      "id": "BLOCKED_INPUT::SEED_AUTHORITY_MISSING::coverage_policy",
+      "class": "INPUT",
+      "severity": "CRITICAL",
+      "compiler_error": "SEED_AUTHORITY_MISSING:coverage_policy:/tmp/seed_profile.json",
+      "detail": "Canonical verification_plan_seed.json declares source_authority role=coverage_policy at /tmp/seed_profile.json (sha256=959f074e9421c3db...) which no longer exists on disk. compile_plan.py _verify_seed_binding re-hashes every declared source_authority against disk and fail-closes (refactor plan 5.1). Worker did not fabricate the file, did not delete the entry, did not pick a fallback.",
+      "conflicting_claims": [
+        {
+          "source": "verification_plan_seed.json#source_authorities[role=coverage_policy]",
+          "claim": "path=/tmp/seed_profile.json sha256=959f074e9421c3db..."
+        },
+        {
+          "source": "filesystem",
+          "claim": "ENOENT /tmp/seed_profile.json"
+        }
+      ],
+      "owner": "architecture",
+      "co_owner": "harness",
+      "route": "arch-needs-fix / escalate-user",
+      "fix": "Regenerate a candidate-local verification_plan_seed.json for ARCH-C-0009 with source_authorities pointing at durable on-disk files (active profile YAML at .claude/references/verification/profiles/system-gpgpu-no-uvm.yaml, NOT /tmp snapshots)."
+    },
+    {
+      "id": "BLOCKED_INPUT::SEED_MAS_CANDIDATE_MISMATCH",
+      "class": "INPUT",
+      "severity": "HIGH",
+      "compiler_error": null,
+      "detail": "Only available seed is byte-bound to mas_candidate_id=ARCH-C-0006 / release_id=ARCH-R-0004 (seed.architecture_release). Handed identity is mas_candidate_id=MAS-C-0004 from source_architecture_candidate_id=ARCH-C-0009 (a DIFFERENT, later architecture candidate). No candidate-local seed exists for ARCH-C-0009.",
+      "conflicting_claims": [
+        {
+          "source": "verification_plan_seed.json#architecture_release",
+          "claim": "mas_candidate_id=ARCH-C-0006 release_id=ARCH-R-0004"
+        },
+        {
+          "source": "coordinator task + handed MAS",
+          "claim": "mas_candidate_id=MAS-C-0004 source_architecture_candidate_id=ARCH-C-0009"
+        }
+      ],
+      "owner": "architecture",
+      "route": "arch-needs-fix",
+      "fix": "Project a successor verification_plan_seed.json for ARCH-C-0009 (run the seed generator against the candidate-local MAS + candidate-local traceability + active profile YAML) and re-hand the worker the candidate-local seed path."
+    },
+    {
+      "id": "BLOCKED_INPUT::TRACEABILITY_COUNT_MISMATCH",
+      "class": "INPUT",
+      "severity": "HIGH",
+      "compiler_error": null,
+      "detail": "Handed candidate-local traceability declares total_sys_requirements=75 with 75 entries[] (SYS-001..SYS-075); canonical seed carries counts.requirements=81 (SYS-001..SYS-081) and coordinator task target is 81. 6 requirements (SYS-076..SYS-081) absent. entries[]/sys shape also lacks requirement_id/evidence_owner/work_package classification; compile_plan.py _select_requirements_schema would fall through to REQ_SCHEMA_UNKNOWN and refuse a 0-requirement plan (the 81-to-0 collapse fail-closed).",
+      "conflicting_claims": [
+        {
+          "source": "architecture/candidates/ARCH-C-0009/.../requirement_traceability.yaml",
+          "claim": "total_sys_requirements=75 entries=75 (SYS-001..SYS-075)"
+        },
+        {
+          "source": "verification_plan_seed.json#counts",
+          "claim": "requirements=81 (SYS-001..SYS-081)"
+        },
+        {
+          "source": "coordinator task",
+          "claim": "target SYS-001..SYS-081 = 81 requirements"
+        }
+      ],
+      "owner": "architecture",
+      "route": "arch-needs-fix",
+      "fix": "Re-project the SYS requirement set for ARCH-C-0009 so the candidate-local traceability carries SYS-001..SYS-081 (or the architecture authority final count) with {requirement_id, evidence_owner, work_package, verification_method} classification, then regenerate the seed to match."
+    }
+  ],
+  "must_prove_property_sets": [
+    "R-AXI-CHANNEL",
+    "R-CTRL-INGRESS",
+    "R-CMD-ATOMIC",
+    "R-HIPI-REPLAY",
+    "R-SRC-ID-REMAP",
+    "R-EXACTLY-ONCE"
+  ],
+  "coverage_targets": {
+    "line": 90,
+    "branch": 80,
+    "toggle": 70
+  },
+  "threshold_conflicts": [],
+  "dft_ppa_pkg_kpi_external_owners": 0,
+  "rtl_dynamic_closures_claimed": 0,
+  "e2e_flows_in_seed": [
+    "E2E-COLD-BOOT",
+    "E2E-COMPLETION-READBACK",
+    "E2E-DECODE-EXEC",
+    "E2E-DRAIN-CANCEL-RESET",
+    "E2E-KERNEL-LAUNCH",
+    "E2E-MODEL-PROVISION"
+  ],
+  "wp_ids_in_seed": [
+    "WP-CLK",
+    "WP-COMPUTE",
+    "WP-CTRL",
+    "WP-DRAM",
+    "WP-LINK",
+    "WP-SYS"
+  ],
+  "note": "Zero threshold conflicts. Profile (system-gpgpu-no-uvm) is the sole threshold/method authority and nothing contradicts its 90/80/70 line/branch/toggle targets. Six E2E flows and six work packages survive in the seed but were NOT emitted by compile_plan.py because seed byte-binding failed closed first."
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_package_evidence",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784845705",
+  "run_tag": "run-1784845705",
+  "package_id": "WP-COMPUTE",
+  "observed_status": "fail",
+  "evidence_grade": "tool-executed",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "rtl_candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+    "arch_authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+    "source_manifest_sha256": null,
+    "testbench_revision": "wp-compute-tb-vb01-94522fce"
+  },
+  "vb_defect_id": "VB-01",
+  "vb_fix_summary": {
+    "defect": "WP-COMPUTE BB_TEST_END verdict aggregated only sb_errors (SVA failures) and ignored BB_CHECK FAIL lines; AND the Verilator compile omitted --coverage so coverage.dat was never produced.",
+    "fix_1_bb_check_aggregation": "bb_check(name, status) now increments suite_bb_check_fail on status=='FAIL' AND folds it into sb_errors; the canonical suite_end() emits verdict=(sb_errors==0 && suite_bb_check_fail==0)?pass:fail. Any BB_CHECK FAIL forces verdict=fail even when all SVAs pass.",
+    "fix_2_coverage": "run.sh adds --cc --coverage to the V compile; the sim runs from build/coverage_work so coverage.dat lands in-package. coverage.dat is produced (2.2MB, sha c5a1c96f...) and parseable by the coverage tool (rc=0, 10254 branch entries).",
+    "negative_test_result": "PASS (i.e. the fix works): the sys079_rsp_wgid_preserved BB_CHECK FAILed (wg_id mismatch — the open SYS-079 M08->stub contract), 0 SVA assertion fires, yet suite_verdict=fail. The prior TB would have reported pass here (the false green)."
+  },
+  "engine": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050 2026-07-01",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "coverage_tool": "/home/s8/.local/bin/verilator_coverage",
+    "coverage_tool_rc": 0,
+    "capability_probe_id": "verilator-5.050-native"
+  },
+  "provenance": {
+    "rtl_set_id": "RTL-C-0030",
+    "profile_id": "system-gpgpu-no-uvm",
+    "testbench_set_id": "wp-compute-tb-vb01-94522fce",
+    "coverage_model_set_id": "wp-compute-covmodel-17bins",
+    "predecessor_run_tag": "run-1784833792"
+  },
+  "inputs": [
+    {"path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv", "sha256": "dd52838f7d6e293ab021223268e1bbcbdc2d4dee11881aa1bf224da38338c85b", "role": "dut"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-COMPUTE/src/gpgpu_stub.sv", "sha256": "9fdec15d81d2649f8766e021b33d797d2023514a2cf3603a6d44af9cc1d46621", "role": "frozen_core_stub"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-COMPUTE/src/tb_wp_compute.sv", "sha256": "94522fce3755cfef6683c46af61bda4a9e9137025ad8e3328deeb9b2733858a5", "role": "tb"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-COMPUTE/src/file_list.f", "sha256": "1f4da35e11d0bd0228a683b2002ea84040ac2f48e5c861b21c0a955f417b8d50", "role": "file_list"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-COMPUTE/run.sh", "sha256": "8286c2dcc048171d7165006eb59212f58b4417dafabd5fcff5a09f0240bce751", "role": "runner"}
+  ],
+  "outputs": [
+    {"path": "packages/WP-COMPUTE/build/sim_stdout.log", "sha256": "see build/", "role": "sim_markers"},
+    {"path": "packages/WP-COMPUTE/build/coverage_work/coverage.dat", "sha256": "c5a1c96f315f8f23baf9d158a70590c81fbf4ec34da04d41e61764faa9d02ab2", "role": "coverage_db"},
+    {"path": "packages/WP-COMPUTE/build/coverage_summary.info", "sha256": "see build/", "role": "coverage_info"},
+    {"path": "packages/WP-COMPUTE/build/parsed_verdict.json", "sha256": "see build/", "role": "parsed_verdict"}
+  ],
+  "qualifications": {
+    "sources_enumerated_with_sha256": true,
+    "tests_enumerated_with_stable_ids": true,
+    "every_test_has_finite_watchdog": true,
+    "random_tests_record_seed": true,
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "markers_protocol_emitted": true,
+    "no_bare_display_verdict": true,
+    "no_frozen_rtl_edit": true,
+    "local_compile_pass": true,
+    "local_smoke_markers_fired": true,
+    "local_smoke_no_BB_CHECK_FAIL": false,
+    "coverage_dat_produced": true,
+    "local_smoke_verdict_consistent": true,
+    "vb01_negative_test_bb_check_fail_forces_verdict_fail": true,
+    "vb01_negative_test_sva_assertion_fires": 0
+  },
+  "metrics": {
+    "package_id": "WP-COMPUTE",
+    "tests": [
+      {"test_id": "WP_COMPUTE_SYS078_FENCE_CLOSED", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SYS078_FENCE_OPEN", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_RTL_C0009_FIXB_EXACTLY_ONCE", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_RTL_C0009_FIXC_BUSY_CDC_2FF", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SYS079_HOST_RSP_WGID", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SRC_ID_REMAP_AXI4", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SYS079_ICACHE_CYCLECNT", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_FINAL_DRAIN", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SUITE_SUMMARY", "kind": "directed"}
+    ],
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "coverage_bins_count": 17,
+    "coverage_exclusions_count": 2,
+    "compile_status": "pass",
+    "compile_rc": 0,
+    "lint_status": "not_run",
+    "smoke_status": "fail",
+    "smoke_BB_CHECK_FAIL_count": 2,
+    "smoke_BB_CHECK_FAIL_names": ["sys079_rsp_wgid_preserved", "total_sva_errors"],
+    "smoke_contradictory_verdict": false,
+    "smoke_suite_verdict": "fail",
+    "smoke_sva_assertion_fires": 0,
+    "coverage_dat_produced": true,
+    "coverage_dat_sha256": "c5a1c96f315f8f23baf9d158a70590c81fbf4ec34da04d41e61764faa9d02ab2",
+    "coverage_branch_entries": 10254,
+    "coverage_parse_rc": 0
+  },
+  "negative_test_evidence": {
+    "description": "VB-01 negative test: a deliberately-failing BB_CHECK must force the suite verdict to FAIL even when all SVAs pass.",
+    "setup": "The sys079_rsp_wgid_preserved BB_CHECK compares the wg_id echoed on host_rsp against the doorbell wg_id (0xA005). The M08->stub host_req_valid contract is an open SYS-079 architecture question (architecture_input_needed flag), so the stub's completion path does not return the expected wg_id, causing seen_wg=0xFFFFFFFF and the check to FAIL.",
+    "sva_assertion_fires": 0,
+    "bb_check_fail_count": 2,
+    "bb_check_fail_names": ["sys079_rsp_wgid_preserved", "total_sva_errors"],
+    "suite_verdict": "fail",
+    "prior_tb_would_have_reported": "pass (false green — the VB-01 defect)",
+    "conclusion": "VB-01 fix PROVEN: BB_CHECK FAIL aggregation correctly forces verdict=fail with 0 SVA fires."
+  },
+  "architecture_input_needed": [
+    {
+      "flag_id": "SYS-079-M08-HOST-REQ-VALID-CONTRACT",
+      "requirement": "SYS-079 wg_id preservation through the host_rsp path",
+      "question": "The M08 -> stub host_req_valid contract (when the wrapper asserts host_req_valid to the frozen GPU, and what drives host_req_ready relative to the accepted_wg_id echo on host_rsp) is not pinned by the architecture. The sys079_rsp_wgid_preserved BB_CHECK FAILs until the contract is clarified so the stub and the check oracle agree. Per the VB-01 fix this FAIL now correctly forces the suite verdict to FAIL (no false green).",
+      "route": "arch-needs-fix",
+      "does_not_block": "VB-01 self-test (negative-test path) — the BB_CHECK aggregator correctness is proven independent of this contract."
+    }
+  ],
+  "open_findings": [
+    {
+      "id": "WP-COMPUTE-VB01-NT-01",
+      "classification": "architecture_input_needed",
+      "severity": "medium",
+      "detail": "sys079_rsp_wgid_preserved BB_CHECK FAILs due to the unresolved M08->stub host_req_valid contract (SYS-079). Not a TB bug and not an RTL bug; the check oracle and stub disagree on the wg_id return timing. Routed arch-needs-fix.",
+      "evidence": "BB_CHECK result=FAIL name=sys079_rsp_wgid_preserved count=4294967295"
+    }
+  ]
+}

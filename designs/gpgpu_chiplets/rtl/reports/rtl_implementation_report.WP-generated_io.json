@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T00:00:00Z",
+  "rtl_candidate_id": null,
+  "input_ids": {
+    "work_package_id": "WP-generated_io",
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c"
+  },
+  "work_package_id": "WP-generated_io",
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/io/axi_mem_fabric_2m1s.sv",
+    "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+    "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv"
+  ],
+  "changed_files": [
+    { "path": "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" }
+  ],
+  "module_trace": [
+    {"module": "hipi_mem_cdc_bridge", "requirement_id": "RTLDEF-M12-001"},
+    {"module": "hipi_mem_cdc_bridge", "requirement_id": "RTLDEF-M12-005"},
+    {"module": "hipi_mem_cdc_bridge", "requirement_id": "SYS-064"},
+    {"module": "hipi_mem_cdc_bridge", "requirement_id": "SYS-071"},
+    {"module": "axi_mem_fabric_2m1s", "requirement_id": "SYS-008"},
+    {"module": "axi_mem_fabric_2m1s", "requirement_id": "SYS-009"},
+    {"module": "axi_mem_fabric_2m1s", "requirement_id": "SYS-030"}
+  ],
+  "outputs": [],
+  "inputs": [],
+  "tool_evidence": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "verify-M10-axi_mem_fabric_2m1s",
+      "file": "designs/gpgpu_chiplets/rtl/io/axi_mem_fabric_2m1s.sv",
+      "line": null,
+      "evidence": "PART-1 verification (file left byte-unchanged; no defect found). AW gate: m{0,1}_aw_fwd_ok = in_s0 && legal_shape && fw_allow (L375-376); a granted AW that is !fwd_ok arms the write error sink (L727-741) -> W beats drained (L744-756) -> B terminal returned (L759-763,L893-901); it never hangs and never silently drops. AR gate is INDEPENDENT and symmetric: m{0,1}_ar_fwd_ok (L460-461), granted !fwd_ok arms the read error generator (L826-840) returning ARLEN+1 error R beats with RLAST (L841-849,L926-940). fw_allow=(!firewall_default_deny)&&aperture_hit (L280-282): at reset (default_deny=1, aperture_enable=0) BOTH AW and AR deny ALL host txns (fw_allow=0 for every addr). Terminal codes: decode/aperture-miss (in_s0 false OR illegal shape) -> b_err_resp/r_err_resp = DECERR (L733,739,832,838); policy-deny (in_s0 && legal && !fw_allow) -> SLVERR (m*_aw_policy_deny/m*_ar_policy_deny L379-380,462-463). firewall_decision output covers AW>AR,M0>M1 with fail-closed default deny (L468-474). NO synchronizer inside M10 — firewall_aperture_enable/firewall_default_deny consumed combinationally (pre-synced by top CDC-20), per header L182-183.",
+      "rationale": "ARCH-C-0009 C2/C10, SYS-008/SYS-009: independent AW+AR firewall gates, reset/POR default-deny, aperture-miss->DECERR, policy-deny->SLVERR, no M10-internal synchronizer.",
+      "suggested_action": "None (no defect). Confirm via directed sim: reset-deny-all, per-channel policy-deny SLVERR, decode-miss DECERR, no hang/drop.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "impl-M12-hipi_mem_cdc_bridge",
+      "file": "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+      "line": null,
+      "evidence": "RTLDEF-M12-001 (RTL_FIX): private inline `async_gray_fifo` DELETED; the 5 channel FIFOs now instantiate the NAMED CBB `cbb_async_fifo_gray` (u_fifo_aw/w/b/ar/r) from designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv (instantiate-only, single CDC constraint/formal owner). Ports mapped clk_w_i/rst_w_ni/w_valid_i/w_ready_o/w_data_i / clk_r_i/rst_r_ni/r_valid_o/r_ready_i/r_data_o; params Width/Depth/SyncStages = {126,16,2}/{1178,128,2}/{35,16,2}/{126,16,2}/{1060,128,2} (all Depth power-of-two, CBB-legal). RTLDEF-M12-005 (RTL_FIX): (a) ingress_block = drain_request_i || dr_state_q!=DR_IDLE now forces s_axi_{aw,w,ar}_ready=0 and gates the FIFO push valids -> NO new AW/W/AR admitted during DRAIN or FAULT (was: drain never blocked ingress). (b) drain_complete widened from request-FIFO-only to ALL channels + downstream: aw/w/ar empty (mem-side !r_valid CDC-2ff synced to clk_hipi via u_sync_*_empty, ResetValue=1) && !b_r_valid && !r_r_valid && wr_outstanding_q==0. wr_outstanding_q[8:0] = accepted-AW(slave hs) minus returned-B(to M11) saturating scoreboard (clk_hipi only) captures writes still in flight in M10. Watchdog drain_count[5:0] >= 6'd32 -> DR_FAULT + first-fault (0x35/reqid 0xF5), bounds the wait (counter-family rule: width6>log2(32), compare >=). fifo_overflow_count[7:0] >= 8'd128 preserved; overflow pulse now tests raw CBB w_ready (not drain-gated ready). First-fault 168-bit envelope + hold-until-ack preserved byte-for-byte.",
+      "rationale": "phase1_adjudication.json: M12-001 crossing_primitive=5x cbb_async_fifo_gray named CBB (contract right); M12-005 drain=drain-before-reset + backpressure-until-empty + epoch flush, preserving AW/W association + channel order (contract right). m12 contract fifo_params + cdc_inventory CDC-03.",
+      "suggested_action": "static: slang + Verilator integrated-top elaboration (0 PORTSHORT/MULTIDRIVEN). verif: (1) drain blocks new AW/W/AR; (2) all 5 channels + wr_outstanding drained before drain_complete; (3) watchdog >=32 -> DR_FAULT+first-fault; (4) CBB single-constraint CDC formal (Gray-pointer 2ff). formal: drain_complete => no accepted-but-unretired write.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "reused-cbb",
+      "file": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "line": null,
+      "evidence": "cbb_async_fifo_gray (params Width/Depth/SyncStages; ports clk_w_i/rst_w_ni/w_valid_i/w_ready_o/w_data_i/clk_r_i/rst_r_ni/r_valid_o/r_ready_i/r_data_o) x5 for M12 AW/W/B/AR/R. cbb_sync_2ff (Width/Stages/ResetValue; clk_dst_i/rst_dst_ni/d_async_i/q_sync_o) x3 for the mem->hipi request-FIFO empty-flag CDC. Both instantiate-only, library file byte-unchanged and OUT of write scope (cbb/ not rtl/io/).",
+      "rationale": "CBB_REUSE_FIRST + RTLDEF-M12-001: matched CBB instantiated, not re-authored; closes the private-FIFO duplication (CBB-002 governance remains an architecture REVISE, not editable here).",
+      "suggested_action": "None.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "preserved-out-of-scope",
+      "file": "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv",
+      "line": null,
+      "evidence": "M11 hipi_endpoint NOT edited (brief: no C9 change required; no canonical-contract fix in this slice requires it). M10 axi_mem_fabric_2m1s left byte-unchanged (PART-1 verify found no defect). Frozen rtl/gpgpu/** + rtl/dram/** untouched; MAS/idea/arch_spec untouched; top/file_list untouched. Only rtl/io/hipi_mem_cdc_bridge.sv written.",
+      "rationale": "PACKAGE_SCOPE + FROZEN_READ_ONLY + MAS_READ_ONLY + brief PRESERVE list.",
+      "suggested_action": "None.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "ownership-precheck",
+      "file": "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+      "line": null,
+      "evidence": "Write-scope self-check (fail-closed): the sole written path is under rtl/io/ (WP-generated_io allowlist), is NOT in a frozen tree (rtl/gpgpu/**, rtl/dram/**), NOT a top/file_list path, NOT owned by another package -> ALLOWED. No forbidden-path write was attempted. Coordinator issues rtl_ownership.py check-write on fan-in.",
+      "rationale": "OWNERSHIP_FAIL_CLOSED + PACKAGE_SCOPE.",
+      "suggested_action": "Coordinator: confirm rtl_ownership.py check-write designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv == allowed for WP-generated_io.",
+      "blocking": false
+    },
+    {
+      "severity": "medium",
+      "category": "report-digest-tooling-limit",
+      "file": "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_report.WP-generated_io.json",
+      "line": "changed_files[].sha256",
+      "evidence": "Implementer runtime has only Read/Grep/Glob/Write/Edit — no Bash/hashing tool; a real sha256 cannot be computed in-process. changed_files uses the 64-zero sentinel (project convention, schema-valid ^[a-f0-9]{64}$).",
+      "rationale": "Honest fail-closed: a fabricated hex could be mis-reconciled as byte-tamper. Bash-capable integrator/static recomputes before fan-in.",
+      "suggested_action": "Recompute sha256 for designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv; static worker reconciles bytes against canonical sha.",
+      "blocking": false
+    },
+    {
+      "severity": "medium",
+      "category": "verification-needed-cdc-datapath",
+      "file": "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+      "line": "drain FSM + CBB instances",
+      "evidence": "M12 was substantially reworked (private FIFO->named CBB; drain ingress-block + all-channel drain_complete + wr_outstanding scoreboard + 3 empty-flag CDC syncs). No slang/xrun lint or Verilator integrated-top elaboration was run in-worker (no Bash).",
+      "rationale": "Two-clock CDC bridge on the HIPI memory path; needs integrated-top elaboration + lint + CDC formal before trust.",
+      "suggested_action": "bba-rtl-static elaboration + slang lint; bba-verif exercise drain-block/all-channel-drain/watchdog-fault + CBB Gray-pointer CDC formal.",
+      "blocking": false
+    }
+  ],
+  "unresolved_assumptions": [
+    {
+      "item": "RTLDEF-M12-005 minor-REVISE (deferred): the ingress-block SCOPE across AW/W/AR + B/R + downstream is not ENUMERATED in the canonical m12/cdc contract (adjudication: 'contract implies but doesn't enumerate').",
+      "assumption": "Implemented the RTL_FIX per the closure_test literal: block new AW/W/AR (all three), drain all 5 channels + write-outstanding before drain_complete; B/R responses never blocked. This is the primary RTL_FIX; the enumeration tail is a normative architecture successor item, not invented here.",
+      "impact": "If the successor enumerates a different scope (e.g. AR-only block, or explicit W-mid-burst policy), the ingress_block set must be revised. No normative bytes changed.",
+      "blocking": false
+    },
+    {
+      "item": "W-channel mid-burst during drain: blocking W (per the closure_test AW/W/AR block) can strand an already-accepted AW whose W tail is stopped by ingress_block, so M10 waits for W that never arrives.",
+      "assumption": "Drain presumes source quiescence before drain_request_i (contract 'drain-before-reset'). A stranded half-write is an abnormal condition the watchdog (drain_count>=32 -> DR_FAULT + first-fault 0x35) is designed to bound and escalate — fail-safe, never a silent hang. wr_outstanding_q holds !=0 so drain_complete correctly does NOT assert.",
+      "impact": "Normal (quiesced) drains complete cleanly; a non-quiesced source drain deterministically escalates to first-fault instead of hanging. If the successor requires draining in-flight partial writes, an AW/W admission token would be added (contract note in M06-005 style).",
+      "blocking": false
+    },
+    {
+      "item": "Read-path 'downstream outstanding' has no scoreboard (unlike the write path).",
+      "assumption": "R burst completion needs rlast, but the R payload field layout (bit position of rlast in s_axi_r[1059:0]) is NOT specified in the m12 contract (blocked by OI-HIPI-002 PAIF/Flit/CPIF packing). A read-outstanding counter would require decoding an unspecified bit -> would be invented. Conservatively require AR-FIFO empty (synced) && R-FIFO empty (!r_r_valid, native clk_hipi) for the read leg; no invented rlast decode.",
+      "impact": "Read leg drain relies on FIFO-empty rather than an issued-vs-retired counter. A read still in flight in M10 (AR popped, R not yet returned) is covered only if it lands in the R FIFO before drain_complete samples; the watchdog bounds the residual window. Tighten once OI-HIPI-002 fixes the R field layout.",
+      "blocking": false
+    },
+    {
+      "item": "flow_id / rtl_candidate_id / source-set lineage were not literal values in the brief.",
+      "assumption": "Coordinator echoes leased flow_id + candidate IDs at fan-in; ARCH-C-0009 is the contract authority; baseline RTL-C-0027. rtl_candidate_id left null (coordinator assigns).",
+      "impact": "Envelope identity only; no effect on the RTL delta.",
+      "blocking": false
+    }
+  ]
+}

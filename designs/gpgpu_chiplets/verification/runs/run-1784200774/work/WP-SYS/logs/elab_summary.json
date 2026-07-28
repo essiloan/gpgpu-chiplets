@@ -1,0 +1,16 @@
+{
+  "rc": 0,
+  "verilator_version": "Verilator 5.050 2026-07-01 rev v5.050",
+  "file_count": 304,
+  "static_module_count": 315,
+  "issues": {
+    "portshort": 0,
+    "multidriven": 0,
+    "implicit": 0,
+    "unresolved": 0,
+    "error_lines": 0,
+    "warning_lines": 0,
+    "module_count": 0
+  },
+  "log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/work/WP-SYS/logs/elab_lint.log"
+}

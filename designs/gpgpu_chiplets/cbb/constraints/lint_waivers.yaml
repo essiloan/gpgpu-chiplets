@@ -1,0 +1,45 @@
+schema_version: 1
+updated: 2026-07-11
+design_name: gpgpu_chiplets
+policy: Every disabled Verilator warning is narrow, reviewed and listed here.
+waivers:
+  - id: CBB-LINT-DECLFILENAME-V1-MONOLITH
+    warning: DECLFILENAME
+    scope: designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv
+    reason: Compatibility file intentionally contains the ten v1 CBB modules.
+    owner: cbb-library-owner
+    expiration: 2026-10-11
+  - id: CBB-LINT-MULTITOP-LIBRARY
+    warning: MULTITOP
+    scope: CBB library lint only
+    reason: The file list is a reusable module library, not one integrated top.
+    owner: cbb-library-owner
+    expiration: 2026-10-11
+  - id: CBB-LINT-UNUSEDSIGNAL-PARAMETRIC-INDEX
+    warning: UNUSEDSIGNAL
+    scope: parameter-derived loop/index high bits in library elaboration
+    reason: Verilator reports unused upper bits of int loop/index temporaries; selected RTL bits are used.
+    owner: cbb-library-owner
+    expiration: 2026-10-11
+  - id: CBB-LINT-UNUSEDPARAM-LIBRARY
+    warning: UNUSEDPARAM
+    scope: non-selected parameter branches during per-top unit elaboration
+    reason: Individual unit builds elaborate one specialization of a multi-module library.
+    owner: cbb-library-owner
+    expiration: 2026-10-11
+  - id: CBB-LINT-PINCONNECTEMPTY-OBSERVABILITY
+    warning: PINCONNECTEMPTY
+    scope: verification wrappers with intentionally unobserved helper outputs
+    reason: Wrapper output is irrelevant to the selected checker and is intentionally left open.
+    owner: cbb-verification-owner
+    expiration: 2026-10-11
+  - id: CBB-LINT-SYNCASYNCNET-SVA
+    warning: SYNCASYNCNET
+    scope: SVA disable-iff sampling of asynchronous-reset signals
+    reason: RTL uses the reset asynchronously while the assertion samples reset state at a clock event.
+    owner: cbb-verification-owner
+    expiration: 2026-10-11
+prohibited:
+  - blanket warning disable outside the CBB makefile
+  - warning suppression without owner and expiration
+  - using a lint waiver as CDC, synthesis or signoff evidence

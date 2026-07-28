@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784833792",
+  "run_tag": "run-1784833792",
+  "stage": "formal",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+    "source_manifest_sha256": null,
+    "testbench_revision": "formal-M13HIPI+WCOMPLETION+WCMR1@run-1784833792"
+  },
+  "observed_status": "blocked",
+  "evidence_grade": "tool-executed",
+  "engine": {
+    "requested": "jaspergold-fpv-batch",
+    "actual": "JasperGold 2026.03 FCS (jg -fpv -batch)",
+    "engine_mode_wcompletion": "Hp N Tri",
+    "engine_mode_m13hipi": "Hp (default)"
+  },
+  "provenance": {
+    "produced_by": "bba-verif-formal (read-only evaluator, no jg re-run)",
+    "log_parse_method": "parse_jasper.py + deterministic IPF055/057/047 normalizer (no hand-written verdicts)",
+    "rtl_binding_wcompletion": "dram_stack_controller.sv sha 27c5fe93 + dram_stack_blackbox.sv b6e64603 + AUTHORIZED control-equivalent M15 storage-data abstraction",
+    "rtl_binding_m13hipi": "hipi_ctrl_cdc_bridge.sv sha dc4284d2",
+    "rtl_bytes_changed_vs_prior_round": false,
+    "note": "All partition outcomes parsed from existing jg logs at fpv_proj/jg.log. No jg re-run."
+  },
+  "inputs": [
+    {
+      "path": "formal/M13HIPI/verification_formal_result.json",
+      "sha256": "6498fe3f65d64ec499471987453e46d21f0fe7bcf4741abcdaf4dff7c4181a54"
+    },
+    {
+      "path": "formal/WCOMPLETION/verification_formal_result.json",
+      "sha256": "3e506126353f3fd41896307db3f9db1831f2a3ee36ab803163baf346693e801a"
+    },
+    {
+      "path": "formal/WCOMPLETION/verification_formal_summary.json",
+      "sha256": "af5a2e18e0825a1c56c9f730cd4fbc42adab10ab0a1d2af1c8799edd7b3d8458"
+    },
+    {
+      "path": "formal/WCMR1/verification_formal_result.json",
+      "sha256": "6606d08d9c4bf1eda35112f0342d528a169a61b9e0f724fe5ecc7a6e30365808"
+    },
+    {
+      "path": "formal/formal_evidence.json",
+      "sha256": "6fe69f7be5b76bcfc2f00df292a651b03fb98c6e00e5d6e6ac17e5acea37f59d"
+    },
+    {
+      "path": "formal/formal_fanin.json",
+      "sha256": "00080b8e22bdf57ef73a4468d7bdeaf3580e34f4312136e5118ce1cc9b76152d"
+    },
+    {
+      "path": "formal/M13HIPI/logs/fpv_summary.txt",
+      "sha256": "e2f03fd423c9231a15757730baecbe59772149fce6d45e1cc51fe714632a8dfc"
+    },
+    {
+      "path": "formal/M13HIPI/logs/fpv_results.normalized.txt",
+      "sha256": "5c8c5d9df697a90e381f3943a22b945523a0ec87aa199da35547f506d800ccf7"
+    },
+    {
+      "path": "formal/WCOMPLETION/logs/fpv_results.normalized.txt",
+      "sha256": "376718e1eafd566682acb4b827b4f942bd91812d220aa2be3144f14a5822f2be"
+    },
+    {
+      "path": "formal/M13HIPI/fpv_proj/jg.log",
+      "sha256": "f280f7311ba94e51998cdb8d0ad591ed073f70efbf0804a2b3eca4210cfbef89"
+    },
+    {
+      "path": "formal/WCOMPLETION/fpv_proj/jg.log",
+      "sha256": "e5e43b4132fbac8f60cfdab25638149beef1f41e6a2399d4140e130adebbaefb"
+    },
+    {
+      "path": "formal/WCMR1/elab_smoke_proj/jg.log",
+      "sha256": "a4ac9616e9cf9ea1fb88a4198b705241d23138514198a32236f4051da0553f44"
+    }
+  ],
+  "outputs": [],
+  "metrics": {
+    "must_prove_total": 13,
+    "must_prove_proven": 0,
+    "must_prove_falsified": 0,
+    "must_prove_not_run": 13,
+    "cover_total": 98,
+    "cover_covered": 98,
+    "undetermined": 13,
+    "vacuous": 0,
+    "falsified": 0,
+    "counterexample_refs": []
+  },
+  "worker_subaspect_metrics": {
+    "wcompletion_assertions_total": 464,
+    "wcompletion_assertions_proven": 458,
+    "wcompletion_assertions_cex": 3,
+    "wcompletion_assertions_undetermined": 3,
+    "wcompletion_covers_total": 462,
+    "wcompletion_covers_covered": 88,
+    "wcompletion_covers_undetermined": 374,
+    "m13hipi_assertions_total": 3,
+    "m13hipi_assertions_proven": 2,
+    "m13hipi_assertions_cex": 1,
+    "m13hipi_covers_total": 10,
+    "m13hipi_covers_covered": 10,
+    "wcmr1_partition_status": "not_run"
+  },
+  "worker_subaspect_cex": [
+    {
+      "name": "fpv_m13_top.P1_one_req_per_roundtrip",
+      "partition": "M13HIPI",
+      "bound": 8,
+      "engine": "Hp",
+      "classification": "verification-owned worker sub-aspect (NOT canonical must_prove); depth-8 cex prior-known from RTL-C-0021; RTL bytes unchanged",
+      "rtl_defect_confirmed": false,
+      "route": "no route \u2014 sub-aspect, prior-documented"
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+      "partition": "WCOMPLETION",
+      "bound": 4098,
+      "engine": "Tri",
+      "found_by_incidental_trace": "wp_wcompletion_fpv_top.g_wprop[22].P7_SAT:precondition1",
+      "classification": "verification-owned FPV ghost-harness property (allocator single-arm lemma on ghost_valid == !lat_valid_q); CEX at induction depth-boundary; NOT canonical must_prove; RTL bytes unchanged",
+      "rtl_defect_confirmed": false,
+      "route": "verification re-author the ghost allocator lemma OR escalate-user for typed-debt authorization"
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+      "partition": "WCOMPLETION",
+      "bound": 4129,
+      "engine": "Tri",
+      "found_by_incidental_trace": "wp_wcompletion_fpv_top.g_wprop[22].P7_SAT:precondition1",
+      "classification": "verification-owned FPV ghost-harness property (scheduler single-emit lemma); CEX at depth-boundary via shared induction premise; NOT canonical must_prove; RTL bytes unchanged",
+      "rtl_defect_confirmed": false,
+      "route": "verification re-author the ghost scheduler lemma OR escalate-user for typed-debt authorization"
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0",
+      "partition": "WCOMPLETION",
+      "bound": 4099,
+      "engine": "Tri",
+      "found_by_incidental_trace": "wp_wcompletion_fpv_top.g_wprop[22].P7_SAT:precondition1",
+      "classification": "verification-owned FPV ghost-harness property (per-index bit-ghost membership lemma GBIND_LEMMA_0); prior 'open, 0 CEX to depth ~85' SUPERSEDED by new depth-4099 CEX; NOT canonical must_prove; RTL bytes unchanged",
+      "rtl_defect_confirmed": false,
+      "route": "verification re-author the GBIND ghost OR escalate-user for typed-debt re-authorization"
+    }
+  ],
+  "prior_debt_readjudication": [
+    {
+      "id": "G_BIND",
+      "prior_status": "open, 0 CEX to depth ~85",
+      "c30_status": "SUPERSEDED \u2014 new CEX at depth 4099 on GBIND_LEMMA_0 (WCOMPLETION)",
+      "route": "verification re-author GBIND ghost OR escalate-user"
+    },
+    {
+      "id": "P4_CREDIT_CONSERVATION",
+      "prior_status": "ACCEPTED typed-formal-debt (true-but-0-CEX-to-depth~85)",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "A_NO_MW2_COLLISION",
+      "prior_status": "ACCEPTED typed-formal-debt",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "A_NO_MW4_DUEFULL",
+      "prior_status": "ACCEPTED typed-formal-debt",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "MR1/P_ALLOC_NO_LIVE_REUSE",
+      "prior_status": "mutation-resistance",
+      "c30_status": "OPEN \u2014 related P_ALLOC_SINGLE_ARM CEX @ 4098; WCMR1 partition not_run",
+      "route": "WCMR1 must run in successor round with external watchdog"
+    },
+    {
+      "id": "WCOMPLETION_PARTITION_INTERRUPTED",
+      "prior_status": "interrupted",
+      "c30_status": "RESOLVED_PARTIAL \u2014 ran to wall-clock budget this round",
+      "route": "closed as interruption debt; deeper proof open via P4/A_NO_MW2/A_NO_MW4"
+    },
+    {
+      "id": "WCMR1_PARTITION_INTERRUPTED",
+      "prior_status": "interrupted",
+      "c30_status": "STILL_INTERRUPTED \u2014 only elab_smoke ran",
+      "route": "WCMR1 must run in successor round with external watchdog"
+    }
+  ],
+  "assumption_discipline": {
+    "assumptions_applied_total": 5,
+    "assumptions_approved_in_contract": 0,
+    "assumptions_temporary": 5,
+    "ASSUMPTION_UNREVIEWED_flag": true,
+    "note": "All 5 M13HIPI assumptions tagged 'temporary' by JasperGold; none in accepted contract. BLOCKED_INPUT candidate per ASSUMPTION_DISCIPLINE, but does not gate canonical must_prove (M13HIPI ran sub-aspect worker properties only)."
+  },
+  "change_request": {
+    "rtl_needs_fix": false,
+    "verification_reauthor_ghost_harness": true,
+    "escalate_user_for_typed_debt_reauthorization": [
+      "G_BIND",
+      "P_ALLOC_SINGLE_ARM",
+      "P_SCHED_SINGLE_EMIT"
+    ],
+    "run_missing_canonical_partitions": [
+      "FIREWALL",
+      "LAUNCH_GATE",
+      "FIRST_FAULT",
+      "M11_FAIL_CLOSED"
+    ],
+    "rerun_wcmr1_with_external_watchdog": true,
+    "note": "No confirmed RTL defects (bytes unchanged). Lane blocked on (a) missing canonical partitions, (b) verification-owned ghost-harness CEX re-adjudication, (c) WCMR1 not_run."
+  }
+}

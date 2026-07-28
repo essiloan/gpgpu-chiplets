@@ -1,0 +1,96 @@
+{
+  "attempt": {
+    "stage_attempt": 1,
+    "verif_iteration": 1
+  },
+  "candidate": {
+    "candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+    "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+    "rtl_candidate_id": "RTL-C-0030",
+    "source_manifest_sha256": "bff7a45a12aca6d77e5743d79f7049458c586f6376361a3b410c99496f1426b0",
+    "verif_candidate_id": "VER-8fee41319e6f15591622"
+  },
+  "design_name": "gpgpu_chiplets",
+  "engine": {
+    "actual": "deterministic",
+    "requested": "deterministic",
+    "version": "compile_plan.py/1.0"
+  },
+  "evidence_grade": "checker-verified",
+  "flow_id": "cadence_harness.verification.contract",
+  "inputs": [
+    {
+      "path": "contract/inputs/profile.json",
+      "role": "profile",
+      "sha256": "959f074e9421c3db2e97718d8260c85f02b5e32be2c4d91be37e1c5c5a1c0944"
+    },
+    {
+      "path": "contract/inputs/plan_seed.json",
+      "role": "plan_seed",
+      "sha256": "70d7e488ab52d9a87aabcb4179443f7053d9ef270d46aa440cebb73d71f43148"
+    },
+    {
+      "path": "contract/inputs/traceability.json",
+      "role": "traceability",
+      "sha256": "fbae964d3c1a7e462b3617551ce01b350ed9d5fa98b13801677a7b7060ca57a7"
+    },
+    {
+      "path": "contract/inputs/mas.json",
+      "role": "mas",
+      "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c"
+    },
+    {
+      "path": "contract/inputs/rtl_manifest.json",
+      "role": "rtl_manifest",
+      "sha256": "bff7a45a12aca6d77e5743d79f7049458c586f6376361a3b410c99496f1426b0"
+    }
+  ],
+  "metrics": {
+    "e2e_scenarios_retained": 6,
+    "profile_id": "system-gpgpu-no-uvm",
+    "requirement_map_complete": true,
+    "requirements_mapped": 81,
+    "requirements_total": 81,
+    "threshold_conflicts": [],
+    "unresolved_contradictions": [],
+    "work_package_count": 6
+  },
+  "observed_status": "passed",
+  "outputs": [
+    {
+      "path": "contract/verification_plan.json",
+      "role": "plan",
+      "sha256": "b2e2e1163808c9e44c73bf7c6600dbf08ccbfe204263910d27a98b6ac01796eb"
+    },
+    {
+      "path": "contract/verification_work_packages.json",
+      "role": "work_packages",
+      "sha256": "309fd1bd238ae2c38f15300166bb866e1b16bec055dc6633cdf1c16ee0b57fe4"
+    }
+  ],
+  "provenance": {
+    "capability_manifest_id": null,
+    "coverage_model_set_id": null,
+    "plan_id": "4961cc4fb55ef54b93579dbe4632be406c1d002f38425682bf83f8572374b3a2",
+    "profile_id": "system-gpgpu-no-uvm",
+    "property_set_id": null,
+    "rtl_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "testbench_set_id": null,
+    "waiver_ledger_id": null
+  },
+  "qualifications": {
+    "all_input_digests_resolved": true,
+    "compiler_schema_valid": true,
+    "dft_ppa_pkg_kpi_external_owner_tagged": true,
+    "every_in_scope_requirement_mapped": true,
+    "frozen_gpgpu_core_excluded": true,
+    "no_threshold_conflict": true,
+    "no_uvm_adr_honored": true,
+    "six_e2e_scenarios_retained": true,
+    "work_package_coverage_complete": true,
+    "work_package_write_sets_disjoint": true
+  },
+  "run_tag": "run-1784833792",
+  "schema_version": "1.0",
+  "stage": "contract"
+}

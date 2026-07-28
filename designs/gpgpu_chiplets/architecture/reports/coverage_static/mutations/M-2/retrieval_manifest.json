@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "retrieval_manifest",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "policy": "LOCAL_ONLY, grep-based, JOB_SCOPED, evidence-only (authority_effect=none, §12.2)",
+  "slices_by_package": {
+    "wp-coverage-scope": [
+      {
+        "path": "wiki/lessons/verification/toggle-coverage-structural-ceiling-on-wide-datapath-behavioral-m.md",
+        "class": "lesson",
+        "last_verified": "2026-07-17T00:00:00+00:00",
+        "authority_effect": "none",
+        "exists": true,
+        "note": "toggle structural-ceiling on wide-datapath + behavioral-model precedent — the closest prior pattern"
+      },
+      {
+        "path": "wiki/lessons/verification/threshold-vs-reachability-counter-bug-class-deadline-param-must.md",
+        "class": "lesson",
+        "last_verified": "2026-07-17T00:00:00+00:00",
+        "authority_effect": "none",
+        "exists": true,
+        "note": "threshold vs reachability distinction (ceiling downgrade discipline)"
+      },
+      {
+        "path": "wiki/lessons/verification/lesson_body_pattern_threshold_reachability.md",
+        "class": "lesson",
+        "last_verified": "2026-07-17T00:00:00+00:00",
+        "authority_effect": "none",
+        "exists": true,
+        "note": "reachability-vs-threshold pattern body"
+      },
+      {
+        "path": "wiki/verification/flow/verification-evidence-directory-and-report-contract.md",
+        "class": "pattern",
+        "last_verified": "2026-07-17T00:00:00+00:00",
+        "authority_effect": "none",
+        "exists": true,
+        "note": "coverage-signoff evidence/report contract patterns"
+      },
+      {
+        "path": "wiki/verification/lint/lint-synthesizable-subset-and-verilator-readiness-gate.md",
+        "class": "pattern",
+        "last_verified": "2026-07-17T00:00:00+00:00",
+        "authority_effect": "none",
+        "exists": true,
+        "note": "synthesizable-subset / synthesis-boundary criteria"
+      },
+      {
+        "path": "wiki/lessons/verification/dram-formal-via-control-equivalent-storage-abstraction-induction.md",
+        "class": "lesson",
+        "last_verified": "2026-07-17T00:00:00+00:00",
+        "authority_effect": "none",
+        "exists": true,
+        "note": "M15 COI / control-equivalent storage abstraction (store_q exclusion basis)"
+      },
+      {
+        "path": ".claude/references/knowledge_source_policy.md",
+        "class": "reference",
+        "last_verified": "2026-07-17T00:00:00+00:00",
+        "authority_effect": "none",
+        "exists": true,
+        "note": "source governance — evidence not authority"
+      }
+    ],
+    "wp-coverage-static-gate": [
+      {
+        "path": "wiki/physical-design/signoff-checklists/architecture-to-physical-handoff-checklist.md",
+        "class": "pattern",
+        "last_verified": "2026-07-17T00:00:00+00:00",
+        "authority_effect": "none",
+        "exists": true,
+        "note": "tiered-signoff / handoff precedent"
+      }
+    ],
+    "wp-coverage-review": []
+  },
+  "note": "empty slice for wp-coverage-review recorded intentionally (fan-in review reads contract+static evidence, no external knowledge)"
+}

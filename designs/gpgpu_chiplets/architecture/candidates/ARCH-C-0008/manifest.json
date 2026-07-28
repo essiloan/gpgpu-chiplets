@@ -1,0 +1,605 @@
+{
+  "architecture_candidate_id": "ARCH-C-0008",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-4ab1ae13a5dbf8eb725b9c11",
+  "authority_set_id": null,
+  "design_iteration": 5,
+  "work_package_ids": [
+    "wp-normative-successor-mas"
+  ],
+  "files": [
+    {
+      "path": "contract/PRD.md",
+      "sha256": "4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/PRD.md"
+    },
+    {
+      "path": "contract/ambiguity_ledger.json",
+      "sha256": "40ee857d558360f375ea51950a5aeb258aa6f997faea787ee98280ccafda394d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/ambiguity_ledger.json"
+    },
+    {
+      "path": "contract/arch_spec/ID/address_map.yaml",
+      "sha256": "85db2ba44ef7be2a8761a663d967038bd4ff5e40bf41a5cbaa22a0c63859a5fa",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/ID/address_map.yaml"
+    },
+    {
+      "path": "contract/arch_spec/ID/chiplet_id_map.yaml",
+      "sha256": "4d49a0d05f4b397c36d6c92fd1aadd93ddc79b1c567cffc8de251522402b40b2",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/ID/chiplet_id_map.yaml"
+    },
+    {
+      "path": "contract/arch_spec/ID/error_code.yaml",
+      "sha256": "b2b46882f7470fc137b52a9c150256ea20e737e13260c94995a7d5909e23a7b1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/ID/error_code.yaml"
+    },
+    {
+      "path": "contract/arch_spec/ID/interrupt_map.yaml",
+      "sha256": "512210d86be22433c060ab376a657437f85bda1a19566e26119efc6d0b087652",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/ID/interrupt_map.yaml"
+    },
+    {
+      "path": "contract/arch_spec/ID/requester_id_map.yaml",
+      "sha256": "7076a13a77f6cde7f2693242d76a41e34ce9c776c823b8022e95f8f37ac018d5",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/ID/requester_id_map.yaml"
+    },
+    {
+      "path": "contract/arch_spec/REG/system_registers.rdl",
+      "sha256": "4494e899bbc3221f867332ddd49650161c1a78058bbd071a73e17cebe22894f7",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/REG/system_registers.rdl"
+    },
+    {
+      "path": "contract/arch_spec/SUPERSEDED_NOTICE.md",
+      "sha256": "e5bd77355d5af97d138551626a9406b8074cf058d9d873624ccc28899cd62011",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SUPERSEDED_NOTICE.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/axi_channel_ownership_and_burst_contract.md",
+      "sha256": "8d08f6025230240f0ef354d149bc874820ca034c6289331bb0e736279b5c3eb0",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/axi_channel_ownership_and_burst_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/boot_lifecycle_security.md",
+      "sha256": "8bd136e36f1e77b5f0871fc0a67b1e6945775fbf7205e62c248c667fab662b01",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/boot_lifecycle_security.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/chiplet_identity_and_compatibility.yaml",
+      "sha256": "3fe90a56d1379e64ae20d06a46f3f9ecc4d9bb36414a678c26c7c51de57cf39e",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/chiplet_identity_and_compatibility.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/clock_domain_frequency_plan.yaml",
+      "sha256": "65bc90a0162eca186c203249c6260bd5345c506f20849119e9c4b9069ad3325b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/clock_domain_frequency_plan.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/clock_generation_and_test_clock_contract.md",
+      "sha256": "98015b4713851bf90deeefe6eab365517b7a73cd15ba78f8bd30c9b512b45bfd",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/clock_generation_and_test_clock_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/clock_reset_crossing_matrix.yaml",
+      "sha256": "f7bdb380771eafaab9fa53e301b0d5ed59fd40d229e69c152fd0db4723481276",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/clock_reset_crossing_matrix.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/complexity_budget_and_phase_gates.md",
+      "sha256": "ac73be6ece7dfe58dea580197e7d6debc2602ab95e75c4fbdcd6edb7f1ad78fa",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/complexity_budget_and_phase_gates.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/control_plane_timeout_constants.md",
+      "sha256": "26ca3b62cf56b997cb5fc306f7ad014998ec917ddd3642d8cf73f4e31be755d9",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/control_plane_timeout_constants.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/counter_validation_manifest.yaml",
+      "sha256": "07552ed7f934ac8695953797896c19a3dcc31fcb4e038f525f173c962329fe35",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/counter_validation_manifest.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/d2d_traffic_class_and_cn_mapping.md",
+      "sha256": "b1e4a34c6e4b975e756234cce83009080976e48a7be6ad14a5332b1707a32961",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/d2d_traffic_class_and_cn_mapping.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/d2d_transport_profile.md",
+      "sha256": "7a929edc34f6f18937d47c1b13fc6aa1fabc9c47d15a727bb58ff900d8419340",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/d2d_transport_profile.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dft_scan_atpg_mbist_plan.yaml",
+      "sha256": "6de18dc6515503611327ae19360036a6ae517e6a6ae55cbf90c70e50a8cd93c2",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dft_scan_atpg_mbist_plan.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dfx_test_access.md",
+      "sha256": "20c958395fbb68663bc1b2f84cd79ad0cf0ab3f3ecb1596a7143a35d0a937ef7",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dfx_test_access.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dram_blackbox_architecture.yaml",
+      "sha256": "c4671e93abb25ec9626145b3231b4c4200b982bacf4d55e3d8ed89a1f20147b1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dram_blackbox_architecture.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dram_blackbox_model.md",
+      "sha256": "bd1c3fe78631ce740929a5c4a668741aac7db0cc74155c64d3c9902d665681cc",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dram_blackbox_model.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dram_stack_controller_contract.md",
+      "sha256": "22a152df3283b17bb4fb2da49e97c9eae279744ad115d557a68e17452e631a31",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dram_stack_controller_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dram_stack_geometry_and_address_map.yaml",
+      "sha256": "ee266a18a874051ad4b7f9af7e49eede3b57c524272db9cd5219952bbe95ded0",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dram_stack_geometry_and_address_map.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dram_stack_tsv_contract.md",
+      "sha256": "807ec9d51fdd6ace508837acc808d59d7214d602dc6f5825f35c9c77bdd53793",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dram_stack_tsv_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dram_timing_refresh_ras_model.yaml",
+      "sha256": "43c3f478c225c6457c7a581fc563abc68470b976bf499059cfb878bc53308680",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dram_timing_refresh_ras_model.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/dual_axi_fabric_contract.md",
+      "sha256": "7c43436b2452b3c81ae110bde59dab6cd9d22c7e3b10aa39d413ee4f8429d16a",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/dual_axi_fabric_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/firmware_resilience_contract.md",
+      "sha256": "61e0e928e15ef0273d71f94768bfc189e7144630e6059c7052b57324404f1ef0",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/firmware_resilience_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/gpgpu_subsystem_wrapper_contract.md",
+      "sha256": "211dccf0c11297eafb1c45f5d1f3e759c884cbb9dc7df02d2596e87cb20ce66f",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/gpgpu_subsystem_wrapper_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/gpgpu_tl_to_axi_adapter_contract.md",
+      "sha256": "59fd2427c3b6e8e680fc1dcae6e4bfdc78dbc10397e6c2889532bb575dc84ee3",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/gpgpu_tl_to_axi_adapter_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/hipi_crc9_reference_generator.md",
+      "sha256": "ae3149e4f75d852e8fd846d3c004fea7a2034fe2d276c88e7ac81d7208591c20",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/hipi_crc9_reference_generator.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/hipi_standard_profile_matrix.yaml",
+      "sha256": "ebd3d5cb4155a18e35d0c5f9527ad27cb3755aca0b6b2edbac31aad6dc5d56da",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/hipi_standard_profile_matrix.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/host_runtime_abi.md",
+      "sha256": "e06893146f52dd85f0e003fe0e0423823bd7f26149555a6ec89e9399e00a64af",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/host_runtime_abi.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/jtag_tap_and_debug_access.md",
+      "sha256": "52239b252eab15f613f568eca5d2a22615f9a8ca49813162fefda0a0e1ca72c3",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/jtag_tap_and_debug_access.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/kpi_qualification.yaml",
+      "sha256": "42957623f5813cd71561511d9c62a6812aaace420910c5bbd8fa9870220c3933",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/kpi_qualification.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/llm_acceptance_matrix.yaml",
+      "sha256": "86c13a96863b5ad4947daa86e86e0a214decca383e8fdaa9831404c6e8aff5e0",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/llm_acceptance_matrix.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/llm_operator_and_execution_schedule.md",
+      "sha256": "4141215b9799ce3adaff7a2d5548f7f802d433d13840eb7bc4016a1bec4accbd",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/llm_operator_and_execution_schedule.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/logic_die_partitioning.md",
+      "sha256": "5d7a7670d68d8cee627a156cd2bc6b3225d6656ac2cf583377cd94e96a33cee3",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/logic_die_partitioning.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/memory_ownership_and_firewall_contract.md",
+      "sha256": "1984abc89b3593a76a050a6d9eefb7f6ce3d31916f6c64fa5453b0067a9642d5",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/memory_ownership_and_firewall_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/memory_subsystem_contract.md",
+      "sha256": "89abbdaf7dce6379e84c7ff77f66560ea06ada1cfd7e62ede24714d4e8c414fb",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/memory_subsystem_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/minimal_address_firewall_contract.md",
+      "sha256": "f63ca5c5591a8f6ca4f76e542cd09a80cc48640ce68b4361265a83f2d2c9bdc7",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/minimal_address_firewall_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/minimal_host_command_abi.md",
+      "sha256": "09432bc58da1ba4959ed4cb30880133593773dc84d79a92bb5b402523dd8ec69",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/minimal_host_command_abi.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/model_memory_region_map.yaml",
+      "sha256": "c05128f8b2f9f9aee3acf0081d95a8dc38262340a20491716ea0a97d2cd6a88c",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/model_memory_region_map.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/model_quantization_and_image_contract.yaml",
+      "sha256": "188bc36fc74517c8ab31c206062db92a640faa9b0480720d6e99ebc310cd3f1d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/model_quantization_and_image_contract.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/multiclock_mmmc_scenarios.yaml",
+      "sha256": "92a75ca2bb3bd0d2deabc07208661c14a64e412d604d4c929966178c476a0d23",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/multiclock_mmmc_scenarios.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/multidie_test_access_and_tsv_bist.md",
+      "sha256": "cb7f613ab9a9ba492ad39a7d26c0b6cd5f0b04bef8c098828100aee6c59f360b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/multidie_test_access_and_tsv_bist.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/open_item_ledger.yaml",
+      "sha256": "321a7005bdb3ff057599cf6e889a7006a470ea241b486b8d683e920c40856006",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/open_item_ledger.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/package_phy_thermal_contract.md",
+      "sha256": "88feee2462dff9ee4e7310f335278716e78ca8ec3aeb509b1d4e222c0bc7cdc2",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/package_phy_thermal_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/package_stack_budget.yaml",
+      "sha256": "43fd9044708aac81e08b044ce389222517b41f4bbaf3e77ee2ed9bbfc7c5bbcd",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/package_stack_budget.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/performance_model.md",
+      "sha256": "dad34062990e88b2c48712a827e641780877e7104e424983d5037c8ae43b6298",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/performance_model.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/physical_flow_contract.md",
+      "sha256": "724a93e3f7fa370594d6d249839a024fa615c7e39a6f810b28b7848a81849503",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/physical_flow_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/power_state_table.yaml",
+      "sha256": "5868589a75822adfa27b3e88424b1d87f0dc3a32add658847a273568d0b8039e",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/power_state_table.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/ppa_budget.yaml",
+      "sha256": "e7fea916479b50108ac53755e665ba11085078a9809472730f8028211137c24f",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/ppa_budget.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/ras_fault_containment.md",
+      "sha256": "9b12b1427a0c7b5b1aae5febffd9a6cf2244ce5e0a34b31e293e8e5b697868d5",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/ras_fault_containment.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/requirement_traceability.yaml",
+      "sha256": "bfaa7e5ca90e8c3b439c21b6fac6ec138e11c97d1b7a212c01299e1d32da1378",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/requirement_traceability.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/security_threat_model.md",
+      "sha256": "f03bcf5dac3951c049fea4cf79de54ce771d7c9e981a972eba9302bd620ef579",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/security_threat_model.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/source_id_remap_contract.md",
+      "sha256": "7bf16349fd6d4508dadaa93a2b66a267853a439d4afc66152809c73fe69f1ef4",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/source_id_remap_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/system_activity_interface_matrix.yaml",
+      "sha256": "6a8a836301b661fa102f2d9fd58ec2f20a2fd0cdd1416a72b2aabf5cae173644",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/system_activity_interface_matrix.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/system_architecture.md",
+      "sha256": "b527d48fb02080077c1de240fc103c4083a554c751e2b02b9531a1f70b0f1f13",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/system_architecture.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/system_operational_scenarios.md",
+      "sha256": "49ce208a15cbac86c335d9c61760206a9bec15291c01be0039472b8225c16d07",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/system_operational_scenarios.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/test_access_port_inventory.yaml",
+      "sha256": "32fa1f6081a5834d5abac46f17e980459a534647b4fb5f693b4ea6532c9e76a1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/test_access_port_inventory.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/top_level_interface_inventory.yaml",
+      "sha256": "05f00ba9c4b75c235d755d1ca90de8c806c278bb40eef48a742fda5977a78179",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/top_level_interface_inventory.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/traffic_matrix.yaml",
+      "sha256": "930e782d1ebc245dc022ed3ae8a2dc9d2655fd48b7b3ddd600e8f0bdb7dec53e",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/traffic_matrix.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/ventus_reuse_contract.md",
+      "sha256": "98ffa5d9abb9c69f09734c7ea48052efb3ebdc49e31ff5cfb4518c728452033c",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/ventus_reuse_contract.md"
+    },
+    {
+      "path": "contract/arch_spec/SYS/wide_datapath_pipeline_budget.yaml",
+      "sha256": "5c560a40d9164bbd4b67e564f8b3e08f830b0fea98a82fa6a68fdce6ea0d6aa6",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/wide_datapath_pipeline_budget.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/workload_performance_budget.yaml",
+      "sha256": "6d7059e1c23feea4d9e4d2698981eff6bdce14b32f5447e3e7ed464e33c08834",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/workload_performance_budget.yaml"
+    },
+    {
+      "path": "contract/arch_spec/SYS/workload_target_open_llm_profiles.md",
+      "sha256": "f81a1c45f34cf0153aef1540acd94d451330ea53cb481e81a4c2cd68873e1df2",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/SYS/workload_target_open_llm_profiles.md"
+    },
+    {
+      "path": "contract/arch_spec/arch_doc.md",
+      "sha256": "7ee17f8795fad7649600facc4f24fb2a1fa2d230f73b9aa6511c0fc426a25519",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/arch_doc.md"
+    },
+    {
+      "path": "contract/arch_spec/data_flow.md",
+      "sha256": "38df1eeed82e3fb39a4f7425063f0d2381368b2844a2740ab5902d136a2246be",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/data_flow.md"
+    },
+    {
+      "path": "contract/arch_spec/design_notes.md",
+      "sha256": "c7aa8df63ae5e7f2df90f5ebc645f4afb8db41710f75589b623a4b29035cf927",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/design_notes.md"
+    },
+    {
+      "path": "contract/arch_spec/rtl_authority_pointer.json",
+      "sha256": "6f04fe7029679ed523686e599bfd1e74f48cf0cae65ce8c19a57d2413345cf47",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/rtl_authority_pointer.json"
+    },
+    {
+      "path": "contract/arch_spec/workflow.md",
+      "sha256": "42e645f953a431aadca2ae7dd01ec9e41214a5e46d9cc399bd8d560de0e913f9",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/arch_spec/workflow.md"
+    },
+    {
+      "path": "contract/change_impact_matrix.json",
+      "sha256": "e6f10bbd6608ba0dba92b08a6db66b9d9ed10f905a860f14b0782f7fad3735af",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/change_impact_matrix.json"
+    },
+    {
+      "path": "contract/integration/authority_registry.json",
+      "sha256": "b5022caf8cd7600b8932d7f9dd06345f2850bfaf15488330f25fc9bdb1cdefd1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/integration/authority_registry.json"
+    },
+    {
+      "path": "contract/integration/blocker_completions.json",
+      "sha256": "7b36439da8a2c6d1fa6192db0a379743494ffd544e899a39f8f244b476b3da8f",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/integration/blocker_completions.json"
+    },
+    {
+      "path": "contract/integration/cdc_inventory.json",
+      "sha256": "e80871376164419d0ceda6ed64549a88eb624d79e8802b35b182bc62ae2099d1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/integration/cdc_inventory.json"
+    },
+    {
+      "path": "contract/integration/connection_graph.json",
+      "sha256": "aa3a7d4444ff5ed36eefb5f54cd2c027197a1aec488a00627111372c5ef9db6f",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/integration/connection_graph.json"
+    },
+    {
+      "path": "contract/integration/module_tree.json",
+      "sha256": "0dad1d9b445612b00b8bde1a35a5b3c84b648354a766ce57a0eda534894cabf6",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/integration/module_tree.json"
+    },
+    {
+      "path": "contract/integration/system_level_requirement_allocations.json",
+      "sha256": "28f1d84bb7a514c758eeb44ecef0df669f7c5abfc062fd6af3f23ab7871c6a84",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/integration/system_level_requirement_allocations.json"
+    },
+    {
+      "path": "contract/mas/mas.json",
+      "sha256": "c6b54f7f4768a2a5f9a60becabf07b5c26bce777f6e29a251991148feca90d84",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/mas/mas.json"
+    },
+    {
+      "path": "contract/modules/core/m08_gpgpu_subsystem_wrapper.json",
+      "sha256": "ad91c3fbd8b97ec71dee013b6c6f0970c299094b0dcbe49dd39a91dc76dc96ac",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/core/m08_gpgpu_subsystem_wrapper.json"
+    },
+    {
+      "path": "contract/modules/core/m09_gpgpu_mem_cdc_bridge.json",
+      "sha256": "b2ee1fb822a9f1386692f8ff038884d18c87162a3947450ec361905e7108095b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/core/m09_gpgpu_mem_cdc_bridge.json"
+    },
+    {
+      "path": "contract/modules/core/package_summary.json",
+      "sha256": "da9fc111f59e69208087fe8a7abc175c8f38e68318b8493f63456f64a6489f32",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/core/package_summary.json"
+    },
+    {
+      "path": "contract/modules/core/source_id_scoreboard.json",
+      "sha256": "55545c226064f23a2c2a34aa9922be34d6fb2016cf3035dc8ff2d1e2fa610da6",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/core/source_id_scoreboard.json"
+    },
+    {
+      "path": "contract/modules/dft/M16_jtag_tap_debug_gateway.json",
+      "sha256": "c00fdf53e5a1d9ea073f52813f1bf73c449479e43e2b247ed40d875fd1b186a0",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/dft/M16_jtag_tap_debug_gateway.json"
+    },
+    {
+      "path": "contract/modules/dft/M17_dft_scan_mbist_controller.json",
+      "sha256": "10eea1f7f310103d82c2615652c188bb37aaeb2cb55595a7dc2e214fce9ba8fe",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/dft/M17_dft_scan_mbist_controller.json"
+    },
+    {
+      "path": "contract/modules/dft/M18_multidie_stack_test_wrapper.json",
+      "sha256": "1ebb44b9b35e4aee3f97afef25950d8e6c6e55d490ec005308ca051cf0b0ce03",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/dft/M18_multidie_stack_test_wrapper.json"
+    },
+    {
+      "path": "contract/modules/dft/wp_module_contracts_dft_summary.json",
+      "sha256": "ac075e060c8b684772a2a511afd3ca491fb18ab16f57476818b9dc7f18c99556",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/dft/wp_module_contracts_dft_summary.json"
+    },
+    {
+      "path": "contract/modules/io/m11_hipi_endpoint_contract.json",
+      "sha256": "0c9616b1b25b7d1d2d7fc9adf5e5adeb56ed84e8030c0464477be2a3677e6e3c",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/io/m11_hipi_endpoint_contract.json"
+    },
+    {
+      "path": "contract/modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+      "sha256": "467c573ca54d45d6af9bb31f9d49aea75942ae1a15a986a3baa158205128ba16",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/io/m12_hipi_mem_cdc_bridge_contract.json"
+    },
+    {
+      "path": "contract/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+      "sha256": "f194a82f1fffad57430fdcfdc4ca49b284a6a11b9d097087c5a50cca3e96c100",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json"
+    },
+    {
+      "path": "contract/modules/io/package_summary.json",
+      "sha256": "d24f4054b47162efe9ea0f0effec65ad996336de6183b568cefc00fb0dac66c1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/io/package_summary.json"
+    },
+    {
+      "path": "contract/modules/memory/m10_axi_mem_fabric_2m1s.json",
+      "sha256": "177f96e2bccbb46c2cee0d86093df319a9a99fb47fd601394b21339e1615417b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/memory/m10_axi_mem_fabric_2m1s.json"
+    },
+    {
+      "path": "contract/modules/memory/m14_dram_stack_controller.json",
+      "sha256": "0e37c6b25f56fd8da95339a43697d4552c3e37691cfe12be72ae913f66562953",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/memory/m14_dram_stack_controller.json"
+    },
+    {
+      "path": "contract/modules/memory/m15_dram_stack_blackbox.json",
+      "sha256": "d5216f106c0e45ea10b5b1604506d0db780e07213a1f3fbd3346130ad8ac07d8",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/memory/m15_dram_stack_blackbox.json"
+    },
+    {
+      "path": "contract/modules/memory/summary.json",
+      "sha256": "e664af410b35410a726271510365f3f72e65fe642dc45796fef2471da926bd5d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/memory/summary.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m01_gpgpu_chiplet_top.json",
+      "sha256": "5b3efa8233197ddd968b25d7742e340371ff7d7a5e40fd303e24c2e142f5b96d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/mgmt/m01_gpgpu_chiplet_top.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m02_clock_reset_manager.json",
+      "sha256": "af403580011258afc084be8f95a9689c8e5635813c267ad732919250cd33758b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/mgmt/m02_clock_reset_manager.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m03_local_system_controller.json",
+      "sha256": "17a2f3f936ac321ad84bad76da3752f75676c72ab21dd8702361a09c09156c0c",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/mgmt/m03_local_system_controller.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m04_security_policy_agent.json",
+      "sha256": "1885b5d75c03ecbc15d283120422d70d08eb27970a7f4506aa1eb24ce435847d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/mgmt/m04_security_policy_agent.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m05_system_csr.json",
+      "sha256": "042697cfdf535d17b2b00009c81f6f1cec5d329e72937c537dea1f29a6f6bddd",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/mgmt/m05_system_csr.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m06_ctrl_ingress_mux.json",
+      "sha256": "cc55b145ce57fa6b11317ff5c6848ee368de30b385a3564b3dcada1064ad44ee",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/mgmt/m06_ctrl_ingress_mux.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m07_axil_ctrl_fabric_1m2s.json",
+      "sha256": "adf2ef29e841f9ad7889d5053035a416a67045fe76ca22c567a3cd041e5de526",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/mgmt/m07_axil_ctrl_fabric_1m2s.json"
+    },
+    {
+      "path": "contract/modules/mgmt/summary.json",
+      "sha256": "8f57a3ade0f20ce5133840a09bd680eec6335eda6824d2f68489ad0ccd0ccf8b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/modules/mgmt/summary.json"
+    },
+    {
+      "path": "contract/parsed_idea_candidate.json",
+      "sha256": "e9ab469d95adb69340409f3262e3982690591466646cb64dd7653a34bd73f254",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/parsed_idea_candidate.json"
+    },
+    {
+      "path": "contract/retrieval_manifest.json",
+      "sha256": "21ca597a1dbe8bb9a54ab6e4c554052df53a63055a3f7eaa3a3c14f8f63892b4",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/retrieval_manifest.json"
+    },
+    {
+      "path": "contract/scope_boundary.json",
+      "sha256": "1f6ffb5f79f2732066a5baf97621b8d4bf50d0f771bd529f89c935b52dfab3c7",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/scope_boundary.json"
+    },
+    {
+      "path": "contract/system/address_map_contract.json",
+      "sha256": "a8bb8cee9cd815b91dc77da3ab34983518cb5362cdd60172fe80651fc2fa482b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/system/address_map_contract.json"
+    },
+    {
+      "path": "contract/system/cdc_rdc_matrix.json",
+      "sha256": "bd8340f827e3d301790bc3b81b51a982fd5fff4b88988935bab312813eee048f",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/system/cdc_rdc_matrix.json"
+    },
+    {
+      "path": "contract/system/clock_reset_contract.json",
+      "sha256": "2953c26805abd8d3f8c0698c9e75ef2dd987976e27a157952d3f303816b3e3e2",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/system/clock_reset_contract.json"
+    },
+    {
+      "path": "contract/system/interconnect_contract.json",
+      "sha256": "b3bbc83018899b5f036619b77b6986ca15c7a0900cd39981d6283be3e73cbcef",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/system/interconnect_contract.json"
+    },
+    {
+      "path": "contract/system/mmmc_scenarios.json",
+      "sha256": "585234f5c1c3deb6707dfffecbb3b2d87e22df52e726d45e5e9d72e3341e784e",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/system/mmmc_scenarios.json"
+    },
+    {
+      "path": "contract/system/system_arch_summary.json",
+      "sha256": "eaf62168d4a7892772b66554e53bbf681039a1be4bf9ec638f733f66f3c2f7ea",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/system/system_arch_summary.json"
+    },
+    {
+      "path": "contract/system/topology_contract.json",
+      "sha256": "1304a53b63b44fecd6205b6cad0c6f00c77b98b1440df5ca2f4ce454675eba28",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/system/topology_contract.json"
+    },
+    {
+      "path": "contract/user_decisions_required.json",
+      "sha256": "8263b98c54cf8c42506973a5b2fdcde396435e8bbcddd99aef89ca266021bfe3",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/user_decisions_required.json"
+    },
+    {
+      "path": "contract/work_package_dag.json",
+      "sha256": "ba93b407c7e01594c5baf7c820fd46a5dc7373dd0bb5d0633f85e27b6959e9a3",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_ARCH-C-0008/contract/work_package_dag.json"
+    }
+  ],
+  "file_count": 118,
+  "immutable": true,
+  "sealed_at": "2026-07-23T12:02:53.652272+00:00"
+}

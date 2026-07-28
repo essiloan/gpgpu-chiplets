@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_fanin.schema.json",
+  "title": "Synth Fan-in Result (cadence_harness)",
+  "description": "Output shape of synth_fanin.py — the dependency-aware release gate engine (synthesis refactor plan §11.5). A single matching release_candidate_id or netlist sha is NOT sufficient: LEC/STA/power can each consume different bytes while the path is identical. This validator joins the candidate identity + provenance vector across the 8 stage reports. The release worker calls it before promotion; bb-hook-synthesis-fanin-check calls it on ready-for-pd handoff writes.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["valid", "checks", "reasons", "summary"],
+  "properties": {
+    "valid": {"type": "boolean"},
+    "checks": {"type": "object", "description": "name -> {pass, detail}. Includes: all_stages_present, all_stages_passed_no_partial, release_candidate_id_agreement, candidate_netlist_sha_agreement, constraint_set_agreement, library_set_agreement, timing_views_setup_hold_complete, power_release_candidate_and_sets, power_unknown_not_zero, dft_profile_satisfied, lec_revised_matches_candidate, lec_golden_matches_rtl_set, exact_byte_promotion.", "additionalProperties": {"type": "object", "properties": {"pass": {"type": "boolean"}, "detail": {"type": "string"}}}},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "string"}
+  }
+}

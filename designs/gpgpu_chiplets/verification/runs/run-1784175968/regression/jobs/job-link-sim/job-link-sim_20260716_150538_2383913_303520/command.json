@@ -1,0 +1,14 @@
+{
+  "job_id": "job-link-sim",
+  "test_id": "WP-LINK-T002-M11-LIFECYCLE",
+  "backend": "verilator",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/obj_dir/tb_m11_lifecycle_fsm_sim"
+  ],
+  "command_digest": "8befdf20274addd536fd29814c0676c445ee78d06314229271da1ea62c23955e",
+  "timeout_s": 120,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-link-sim",
+  "covtest": null,
+  "xmlibdirname": null
+}

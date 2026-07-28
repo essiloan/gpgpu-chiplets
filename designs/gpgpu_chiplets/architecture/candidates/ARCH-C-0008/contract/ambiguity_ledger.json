@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "ambiguity_ledger",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "total_ambiguities": 34,
+  "by_severity": {"blocking": 19, "non-blocking": 15},
+  "items": [
+    {
+      "id": "AMB-001", "severity": "blocking", "owner": "OI-HIPI-001",
+      "domain": "hipi", "parameter": "authorized final P2/P3/P5 clause and table text",
+      "impact": "cannot validate selected HIPI profile against formal standard text",
+      "close_condition": "obtain official GB/T 46280.1-.5-2025 final text"
+    },
+    {
+      "id": "AMB-002", "severity": "blocking", "owner": "OI-HIPI-002",
+      "domain": "hipi", "parameter": "PAIF width implementation, Flit field layout, CPIF serialization",
+      "impact": "cannot implement HIPI datapath RTL",
+      "close_condition": "final-clause PAIF/Flit/CPIF spec derivation"
+    },
+    {
+      "id": "AMB-003", "severity": "blocking", "owner": "OI-HIPI-003",
+      "domain": "hipi", "parameter": "ARQ TX_NUM, DET_NUM, replay buffer depth",
+      "impact": "cannot size HIPI replay buffer or implement ARQ FSM",
+      "close_condition": "final P3 clause + implementation budget"
+    },
+    {
+      "id": "AMB-004", "severity": "blocking", "owner": "OI-HIPI-004",
+      "domain": "hipi", "parameter": "lane/macro/IO/rate/bump/package/SI/PI",
+      "impact": "cannot implement PHY or validate bandwidth",
+      "close_condition": "selected P5 physical profile with package evidence"
+    },
+    {
+      "id": "AMB-005", "severity": "blocking", "owner": "OI-CLK-001..006",
+      "domain": "clock", "parameter": "PLL/clock-conditioner macro parameters",
+      "impact": "clock source remains behavioral blackbox",
+      "close_condition": "PLL/macro specification and Liberty stub"
+    },
+    {
+      "id": "AMB-006", "severity": "blocking", "owner": "OI-CLK-related",
+      "domain": "clock", "parameter": "ref_clk measurement/startup qualification windows",
+      "impact": "clock health monitor parameters undefined",
+      "close_condition": "reference tolerance and measurement window evidence"
+    },
+    {
+      "id": "AMB-007", "severity": "blocking", "owner": "OI-DFT-001",
+      "domain": "dft", "parameter": "scan chain width/topology/pin-mux",
+      "impact": "cannot implement scan insertion",
+      "close_condition": "post-insertion evidence from Modus or equivalent"
+    },
+    {
+      "id": "AMB-008", "severity": "blocking", "owner": "OI-DFT-002",
+      "domain": "dft", "parameter": "ATPG coverage denominator and exclusion list",
+      "impact": "cannot set coverage targets",
+      "close_condition": "blackbox/X/exclusion enumeration"
+    },
+    {
+      "id": "AMB-009", "severity": "blocking", "owner": "OI-DFT-003",
+      "domain": "dft", "parameter": "all DFT width/partition/compression values",
+      "impact": "DFT architecture is intent-only",
+      "close_condition": "evidence-sized post-insertion report"
+    },
+    {
+      "id": "AMB-010", "severity": "blocking", "owner": "OI-DFT-006",
+      "domain": "dft", "parameter": "HIPI test/loopback profile",
+      "impact": "no PHY test capability",
+      "close_condition": "security review + endpoint behavior evidence"
+    },
+    {
+      "id": "AMB-011", "severity": "blocking", "owner": "OI-PPA-001",
+      "domain": "ppa", "parameter": "named MMMC corner for area/timing closure",
+      "impact": "cannot claim timing/area closure",
+      "close_condition": "named corner SDC/MMMC evidence"
+    },
+    {
+      "id": "AMB-012", "severity": "blocking", "owner": "OI-PPA-002",
+      "domain": "ppa", "parameter": "activity/workload assumptions for power",
+      "impact": "cannot validate power budget",
+      "close_condition": "activity factor + workload trace"
+    },
+    {
+      "id": "AMB-013", "severity": "blocking", "owner": "OI-PPA-003",
+      "domain": "ppa", "parameter": "thermal model parameters",
+      "impact": "thermal containment undefined",
+      "close_condition": "package thermal model"
+    },
+    {
+      "id": "AMB-014", "severity": "blocking", "owner": "OI-PERF-007",
+      "domain": "performance", "parameter": "cold end-to-end timing target",
+      "impact": "P0/P1 cold E2E KPI undefined",
+      "close_condition": "provision + warm TTFT + overhead measurement"
+    },
+    {
+      "id": "AMB-015", "severity": "blocking", "owner": "architecture",
+      "domain": "dram", "parameter": "read-return and maintenance reserve queue sizing",
+      "impact": "DRAM controller queue partitioning undefined",
+      "close_condition": "traffic analysis + worst-case buffering"
+    },
+    {
+      "id": "AMB-016", "severity": "blocking", "owner": "architecture",
+      "domain": "clock", "parameter": "HIPI sideband clock derivation from P5",
+      "impact": "sideband timing undefined beyond 250 MHz",
+      "close_condition": "P5 profile closure"
+    },
+    {
+      "id": "AMB-017", "severity": "blocking", "owner": "architecture",
+      "domain": "clock", "parameter": "total clk_sys loss retention/readout",
+      "impact": "reset cause may be lost",
+      "close_condition": "independent AON/ref-domain storage evidence"
+    },
+    {
+      "id": "AMB-018", "severity": "blocking", "owner": "architecture",
+      "domain": "dft", "parameter": "TRST_n pin presence",
+      "impact": "TAP reset mechanism undefined",
+      "close_condition": "package/pad/TAP physical profile"
+    },
+    {
+      "id": "AMB-019", "severity": "blocking", "owner": "architecture",
+      "domain": "clock", "parameter": "quantitative ASAP7 MTBF (no calibrated tau/T0)",
+      "impact": "CDC sync depth cannot be MTBF-justified",
+      "close_condition": "library metastability characterization"
+    },
+    {
+      "id": "AMB-020", "severity": "non-blocking", "owner": "architecture",
+      "domain": "compute", "parameter": "opcode-specific source/A-D truth table",
+      "impact": "deferred to G4 closure",
+      "close_condition": "directed RTL truth-table tests"
+    },
+    {
+      "id": "AMB-021", "severity": "non-blocking", "owner": "architecture",
+      "domain": "compute", "parameter": "TensorCore issue rate/utilization",
+      "impact": "structural only, not throughput",
+      "close_condition": "benchmark evidence"
+    },
+    {
+      "id": "AMB-022", "severity": "non-blocking", "owner": "architecture",
+      "domain": "dram", "parameter": "physical DRAM timing/signaling/TSV electrical",
+      "impact": "blackbox model only",
+      "close_condition": "technology profile (out of ASAP7 scope)"
+    },
+    {
+      "id": "AMB-023", "severity": "non-blocking", "owner": "architecture",
+      "domain": "dram", "parameter": "repair spare/delivery evidence",
+      "impact": "BIRA/BISR deferred",
+      "close_condition": "spare row/column availability + delivery mechanism"
+    },
+    {
+      "id": "AMB-024", "severity": "non-blocking", "owner": "architecture",
+      "domain": "security", "parameter": "modeled authentication result source",
+      "impact": "auth gate is behavioral",
+      "close_condition": "design intent documentation (no real RoT)"
+    },
+    {
+      "id": "AMB-025", "severity": "non-blocking", "owner": "architecture",
+      "domain": "dft", "parameter": "IEEE 1838 die wrapper bypass when die missing",
+      "impact": "multidie test deferred",
+      "close_condition": "provider collateral + package topology"
+    },
+    {
+      "id": "AMB-026", "severity": "non-blocking", "owner": "implementation",
+      "domain": "hipi", "parameter": "credit/flow-control implementation detail",
+      "impact": "disabled in baseline, no impact",
+      "close_condition": "only if enabled in future revision"
+    },
+    {
+      "id": "AMB-027", "severity": "non-blocking", "owner": "implementation",
+      "domain": "performance", "parameter": "prefetch/QoS optimization",
+      "impact": "deferred per optimization order",
+      "close_condition": "baseline evidence shows insufficiency"
+    },
+    {
+      "id": "AMB-028", "severity": "non-blocking", "owner": "implementation",
+      "domain": "interconnect", "parameter": "wide_datapath_pipeline_budget.yaml detail",
+      "impact": "pipeline depth references undefined",
+      "close_condition": "implementation-stage budget allocation"
+    },
+    {
+      "id": "AMB-029", "severity": "non-blocking", "owner": "implementation",
+      "domain": "compute", "parameter": "aux port/completion mailbox exact timing",
+      "impact": "wrapper implementation detail",
+      "close_condition": "RTL implementation + assertion"
+    },
+    {
+      "id": "AMB-030", "severity": "non-blocking", "owner": "implementation",
+      "domain": "system", "parameter": "system controller FSM exact state encoding width",
+      "impact": "implementation choice",
+      "close_condition": "RTL implementation"
+    },
+    {
+      "id": "AMB-031", "severity": "non-blocking", "owner": "verification",
+      "domain": "performance", "parameter": "Spike-based software model",
+      "impact": "optional reference, not required",
+      "close_condition": "if used, document as informative"
+    },
+    {
+      "id": "AMB-032", "severity": "non-blocking", "owner": "architecture",
+      "domain": "hipi", "parameter": "U1/U2 link power states",
+      "impact": "disabled, no impact",
+      "close_condition": "only if enabled in future revision"
+    },
+    {
+      "id": "AMB-033", "severity": "non-blocking", "owner": "architecture",
+      "domain": "system", "parameter": "exact IRQ/alert output count and routing",
+      "impact": "single optional IRQ baseline sufficient",
+      "close_condition": "implementation closes"
+    },
+    {
+      "id": "AMB-034", "severity": "non-blocking", "owner": "architecture",
+      "domain": "dft", "parameter": "scan/OCC capture exact test points",
+      "impact": "deferred to post-insertion",
+      "close_condition": "DFT insertion tool evidence"
+    }
+  ]
+}

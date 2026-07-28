@@ -1,0 +1,15 @@
+{
+  "job_id": "WP-LINK/WP-LINK-T007-FIRST-FAULT",
+  "package_id": "WP-LINK",
+  "test_id": "WP-LINK-T007-FIRST-FAULT",
+  "backend": "verilator",
+  "sim_rc": null,
+  "test_verdict": "pass",
+  "watchdog_tripped": false,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "candidate_id": null,
+  "carry_forward": true,
+  "carry_reason": "carry-forward from run-1784175968/WP-LINK (RTL-C-0008): DUT hipi_endpoint (M11) is byte-identical under the 3-file RTL-C-0009 delta. Per ARCH-R-0002: M11 Flit/ARQ/PHY remains out-of-scope (PARTIAL FAIL-CLOSED). 7 lifecycle/CRC9/replay/fail-closed tests carried."
+}

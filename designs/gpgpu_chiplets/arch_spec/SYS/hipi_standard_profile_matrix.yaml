@@ -1,0 +1,176 @@
+# GPGPU Chiplets — HIPI Standard Profile Matrix
+# Authority for mas.json M11 (hipi_endpoint) + d2d_transport_profile.md.
+# SYS-023/034/054/064/065 + REQ-IO-001..008.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+
+standard_series:
+  - id: GB/T 46280.1-2025
+    scope: general
+    project_role: reference
+    status: authoritative
+  - id: GB/T 46280.2-2025
+    scope: protocol layer
+    project_role: selected (AXI profile)
+    status: authoritative
+  - id: GB/T 46280.3-2025
+    scope: data link layer
+    project_role: selected
+    status: authoritative
+  - id: GB/T 46280.4-2025
+    scope: 2D physical layer
+    project_role: not-selected
+    status: not-selected
+  - id: GB/T 46280.5-2025
+    scope: 2.5D physical layer
+    project_role: selected
+    status: authoritative
+
+selected_profile:
+  protocol_mode: AXI only  # HAI and product custom disabled
+  standard_side_axi_data_bits: 128
+  packet_bits: 256
+  cn_mapping:
+    0: padding
+    1: AW
+    2: AR
+    3: WDATA
+    4: RDATA
+    5: WRSP
+  paif_bits: 768
+  paif_ready_semantics: "1=backpressure/pause; 0=no backpressure"
+  flit_payload_field_bytes: 48                # on-wire 384-bit Flit payload field
+  flit_user_payload_bytes: 46                 # = 46 byte (368 bit) effective user payload (C-11 FROZEN 2026-07-11)
+  flit_transport_sequence_bits: 16            # occupies payload[383:368] on-wire (C-11 FROZEN 2026-07-11)
+  flit_total_bits: 400                        # header(5) + payload(384) + tail(11)
+  reliability: CRC9 (project-defined HIPI profile — RVB-05 FROZEN 2026-07-12; see crc9_profile block) + bounded ARQ (per-Flit); CRC9 covers header+sequence+user_payload = 389 non-CRC bits
+  reliability_mechanism_frozen_2026_07_11: "per-Flit CRC9 (each Flit independently CRC'd) is the SOLE HIPI link reliability mechanism; ECC10/FEC DISABLED (no forward error correction on HIPI; not a fallback). CRC failure (RX NACK) OR ARQ ack-timeout (250 clk_hipi) triggers per-Flit ARQ retransmit from the 512-entry replay buffer (<=3 retransmit attempts per Flit, 4 total transmissions max). DRAM-TSV SECDED ECC is a separate domain, unaffected."
+  crc9_profile_rvb05_frozen_2026_07_12_rc08_2026_07_12: &crc9_profile
+    project_defined: true
+    external_standard_reference: "none (the project's HIPI_AXI_ONLY_2P5D profile does not adopt an external standard's CRC9; GB/T 46280.3-2025 does not specify these params)"
+    profile_name: "HIPI_AXI_ONLY_2P5D_CRC9"
+    width_bits: 9
+    polynomial: 0x119                    # 9-bit register XOR mask; implicit x^9 feedback tap
+    polynomial_generator: "G(x) = x^9 + x^8 + x^4 + x^3 + 1"
+    init: 0x000
+    ref_in: false                        # no input reflection
+    ref_out: false                       # no output reflection
+    xor_out: 0x000
+    rx_check_rule_rc08_2026_07_12: direct_recompute   # RX recomputes CRC9 over the 389-bit field and COMPARES to received tail[8:0]; DIRECT comparison (no residue-after-append / no clean-check). The prior "residue_trick: none / clean-check 0x000" claim was mathematically FALSE for the direct-CRC convention and is WITHDRAWN — an RX checker written as crc9(field+crc)==0 would reject ALL valid Flits.
+    input_bit_order: "MSB-first over the 389-bit field = header[4:0] (5b) ++ sequence[15:0] (16b) ++ user_payload[367:0] (368b)"
+    residue_location: "tail[8:0]"
+    covers: "header[4:0] + sequence[15:0] + user_payload[367:0] = 389 non-CRC bits"
+    tx_rx_must_match: true
+    tx_rx_mismatch_behavior: "100% CRC fail => infinite ARQ replay => FATAL"
+    golden_vectors_v1_to_v5: "ACTIVE CANONICAL SET (C3C-regenerated from the reference generator, C3F H-04): V1=0x000, V2=0x18C, V3=0x1B1, V4=0x00D, V5=0x07F — the FIELD-CRC9 values the RX compares against (direct recompute, NOT residue-after-append). Machine-authoritative structured form: golden_vectors_active below. The prior set V2=0x03B/V3=0x1D3/V4=0x107/V5=0x167 was WITHDRAWN Round C3C (NOT reproducible from the frozen generator over the 389-bit field) — see golden_vectors_withdrawn_provenance_only."
+    golden_vectors_active:                     # C3F H-04: structured, machine-authoritative; consumers read THIS.
+      status: active_canonical
+      regenerated_round: g3_round_c3c_2026_07_12
+      reference_generator: "designs/gpgpu_chiplets/scripts CRC9 reference; poly 0x119, init 0, RefIn/RefOut false, XorOut 0, MSB-first over 389-bit field"
+      V1: 0x000    # all-zero field
+      V2: 0x18C    # seq=1, payload[0]=1
+      V3: 0x1B1    # header=0b11111, seq=0xABCD, payload all-ones
+      V4: 0x00D    # header=0b10101, seq=0xFFFF, payload all-zero
+      V5: 0x07F    # seq=1, payload[367:304]=64 ones
+    golden_vectors_withdrawn_provenance_only:  # C3F H-04: NEVER an active contract; audit trail ONLY.
+      status: withdrawn
+      withdrawn_round: g3_round_c3c_2026_07_12
+      reason: "not reproducible from the frozen CRC9 reference generator over the 389-bit field"
+      V2: 0x03B
+      V3: 0x1D3
+      V4: 0x107
+      V5: 0x167
+      consumer_rule: "a generator, reviewer, or RTL agent MUST NOT treat these as golden; use golden_vectors_active."
+  arq_timeout_max_ns: 500
+  arq_max_negotiations: 3                     # A.4 FROZEN 2026-07-11: 3 RETRANSMIT ATTEMPTS per Flit (not total transmissions); on exhaustion -> DRAIN (watchdog-bounded) -> LINK_DOWN -> FATAL
+  arq_retry_semantics_2026_07_11: "arq_max_negotiations=3 means 3 retransmit attempts after the first TX; DRAIN is bounded by a drain-complete watchdog and is NOT a sink state."
+  replay_buffer_entries_frozen_2026_07_11: 512    # A.2 FROZEN: indexed by sequence[15:0]; TX inserts, RX-ACK evicts; wraparound safe (512 << 32768 half-space)
+  rx_dedup_completion_cache_entries_2026_07_12: 528   # RVB-02/03 FROZEN 2026-07-12 (DERIVED; supersedes the underived rx_dedup_completion_cache_entries_min=512 from C-12). Derivation: replay_window (512) + ack_lag_guard (16) = 528. RC-01 FROZEN 2026-07-12: ack_lag_guard decomposed per-component (width_converter 8 + ack_process_pipeline 4 + eviction_writeback 2 + safety_margin 2 = 16) ⇒ depth stays 528.
+  rx_dedup_ack_lag_guard_decomposition_rc01_2026_07_12: "width_converter (8 clk_hipi, FIXED 8-cycle pipeline 8×128→1024) + ack_process_pipeline (4 clk_hipi, issue→route→eligibility-register) + eviction_writeback (2 clk_hipi, write-enable decode + RAM write) + safety_margin (2 clk_hipi) = 16"
+  rx_dedup_same_cycle_priority_2026_07_12: query_hit_before_evict   # RVB-02 FROZEN 2026-07-12
+  rx_dedup_storage_primitive_rc02_2026_07_12: "1R1W dual-port (register-file default, or dual-port SRAM drop-in) with read-before-write same-cycle semantics. Single-port-SRAM-with-same-cycle-claim is PROHIBITED. If single-port SRAM is later substituted, an explicit 2-cycle pipeline (query cycle 1, evict cycle 2) is used; a duplicate arriving in the 1-cycle window is held by the ARQ hold-until-ack contract."
+  rx_dedup_cache_key_2026_07_11: "link_epoch[15:0] + sequence[15:0] (32-bit composite)"
+  tc_scheduler_policy_frozen_2026_07_11_rc16_2026_07_12: "A.5 + RC-16 FROZEN 2026-07-12: strict-priority for TC_RAS, round-robin over (TC_CTRL/TC_WR/TC_RD); TC_RAS provably never blocked by TC_WR/TC_RD. RC-16: order frozen — TC_CTRL is round-robin BELOW TC_RAS (NOT strict-highest itself); competes equally with TC_WR/TC_RD."
+  link_down_recovery_timeout_cycles_hipi_rc04_2026_07_12: 8192   # RC-04 FROZEN 2026-07-12: counter moved to clk_hipi (was clk_sb). 8192 clk_hipi @ 500 MHz = 16.384 us (was 4096 clk_sb @ 250 MHz ≈ 16.384 us — same wall time, FSM's own domain). The entire LINK_DOWN recovery arc runs in clk_hipi. clk_sb->clk_hipi sideband signals (sideband_alive, retrain triggers — single-bit level/toggle) cross via an EXPLICIT 2FF synchronizer (CDC-11); no multi-bit crossing.
+  link_down_recovery_timeout_cycles_sb_2026_07_12_withdrawn_rc04: "WITHDRAWN by RC-04 FROZEN 2026-07-12 (the prior 4096 clk_sb value is superseded; the counter is now in clk_hipi at 8192 cycles, same wall time). Retained here ONLY as a historical lineage pointer."
+  arq_drain_complete_2026_07_12_rc05_2026_07_12: "RVC-04 + RC-05 FROZEN 2026-07-12: M11-INTERNAL one-cycle pulse from arq_engine on DRAIN-exit; consumed by link FSM (READY->LINK_DOWN, priority over crc_error_threshold/ack_timeout->RETRAIN). NOT a chip top-level port. RC-05: FATAL escalation (arq_drain_complete -> FATAL branch via LINK_DOWN timeout) has GLOBAL priority over RETRAIN/recovery in ALL DRAIN-exit cases (not just the READY-sideband_lost branch)."
+  retrain_success_source_rc06_2026_07_12: "RC-06 FROZEN 2026-07-12: retrain_success is a PHY-abstraction signal sourced from the PHY/package blackbox (OI-HIPI-001) — retrain_success = (&phy_lanes_trained_i) && phy_retrain_done_i; clock = clk_hipi; signal kind = level (held HIGH while trained); synchronization = none (already in clk_hipi); timeout = LINK_DOWN_RECOVERY_TIMEOUT (8192 clk_hipi) — if not asserted within timeout from LINK_DOWN or RETRAIN entry -> FATAL."
+  sequence_wrap_invariant_2026_07_12: "RVB-04 FROZEN: seq 0x0000 reserved; first live = 0x0001; at 0xFFFF -> DRAIN -> drain-buffer-empty AND dedup-cache-empty-for-link_epoch -> bump link_epoch -> reset seq. UNIQUE flow."
+  link_epoch_invariant_2026_07_12_rc03_2026_07_12: "RVB-06 + RC-03 FROZEN 2026-07-12: monotonic; never 0x0000 as live (starts 0x0001 after cold-POR — M11 link-local epoch first live value, NOT sourced from M02); FATAL->RESET +1; epoch-space wrap-to-0 => FATAL (defined, not silent). RC-03: link_epoch_q is OWNED BY M11 (the link FSM is the writer); NOT sourced from M02 current_epoch. M02 current_epoch (system reset epoch, cold-POR first boot 0x0002) and M11 link_epoch_q (link-local epoch, starts 0x0001, bumps on RETRAIN/FATAL-recovery) are DIFFERENT registers with different reset/increment rules."
+  physical_part: GB/T 46280.5-2025 2.5D
+  signaling: NRZ source-synchronous
+  tx_lanes: 4
+  rx_lanes: 4
+  data_io_per_lane: 32
+  repair_io_per_lane: 1
+  io_rate_gbps: 8
+  raw_bandwidth_each_direction_gbyte_per_s: 128
+  link_digital_clock_mhz: 500
+  paif_ideal_payload_gbyte_per_s: 48          # ideal over the full 48 B Flit payload field
+  paif_effective_user_payload_gbyte_per_s: 46  # C-11 PPA delta (2026-07-11): 48 GB/s × 46/48
+  sideband: serial SDR at 250 MHz  # standard maximum 500 MHz
+  phy_forwarded_recovered_clock_mhz: 4000
+  phy_forwarded_recovered_clock_mode: DDR behavioral blackbox
+
+project_traffic_classes:
+  - id: TC_CTRL
+    maps_to_cn: 1/2/3/4/5 by operation
+    purpose: identity/profile/descriptor/doorbell/completion/CSR/authorized debug
+    progress_rule: strictly ordered per control sequence; independent small queue
+    scheduler_priority: "round-robin (below TC_RAS; RC-16 FROZEN 2026-07-12: NOT strict-highest itself)"
+  - id: TC_WR
+    maps_to_cn: 1/3/5
+    purpose: host model/weight/input load to lifecycle-allowed DRAM aperture
+    progress_rule: ordered per HIPI transaction sequence; request/data association fixed
+    scheduler_priority: round-robin (below TC_RAS)
+  - id: TC_RD
+    maps_to_cn: 2/4
+    purpose: result readback/status snapshot/authorized trace readout
+    progress_rule: ordered per HIPI transaction sequence; completion/poison preserved
+    scheduler_priority: round-robin (below TC_RAS)
+  - id: TC_RAS
+    maps_to_cn: sideband_events + privileged CSR read; no default custom Packet
+    purpose: first-fault/link degrade/thermal/watchdog/reset-recovery/security alert
+    progress_rule: independent event queue
+    scheduler_priority: "strict-highest (A.5 FROZEN 2026-07-11; RC-16 FROZEN 2026-07-12: order frozen across all artifacts — TC_RAS > TC_CTRL=TC_WR=TC_RD in RR) — provably never blocked by TC_WR/TC_RD saturation"
+
+non_paths:
+  - GPGPU-to-DRAM traffic never traverses HIPI
+  - Stacked-memory TSV traffic is outside HIPI scope
+  - No UCIe / BoW / AIB / CHI C2C / CXL / PCIe as D2D candidate / fallback / future
+
+replay_side_effect_rule: every side-effecting request carries a 16-bit transport sequence placed on-wire in payload[383:368] (C-11 FROZEN 2026-07-11); duplicate in-flight seq is suppressed, completed dup returns the cached completion keyed link_epoch+sequence (C-12 FROZEN 2026-07-11; dedup depth DERIVED to 528 entries RVB-02/03 FROZEN 2026-07-12 = 512 replay window + 16 ack-lag guard); ARQ engine only re-emits Flits, never reissues DRAM/CSR/doorbell/GPGPU-launch side effects (SYS-053).
+
+# OI-HIPI-002 FROZEN/CLOSED 2026-07-11 — the following items are NO LONGER
+# unresolved and MUST NOT be re-opened. Forward text declaring them TBD/blocking
+# is SUPERSEDED:
+#   - ARQ replay-buffer depth = 512 entries (was TBD-blocking@G4)
+#   - project Packet/Flit credit depth = DISABLED (was "if enabled")
+#   - ARQ retry semantics = 3 retransmit attempts per Flit
+#   - sequence width = 16 bit
+#   - TC scheduler policy = strict-priority TC_RAS + RR (TC_CTRL/TC_WR/TC_RD)
+# G3 Round C2 2026-07-12 additionally FROZEN (RVB/RVC semantic edits):
+#   - CRC9 profile = project-defined HIPI (width=9/poly=0x119/init=0x000/RefIn=False/RefOut=False/XorOut=0x000/MSB-first; see crc9_profile_rvb05_frozen_2026_07_12_rc08_2026_07_12) — RVB-05
+#   - RX dedup cache depth = 528 entries DERIVED (= 512 + 16 ack_lag_guard); supersedes the underived >=512 minimum — RVB-02/03
+#   - RX dedup same-cycle priority = query_hit_before_evict — RVB-02
+#   - sequence-wrap invariant = seq 0x0000 reserved; UNIQUE wrap flow DRAIN->empty->bump epoch->reset — RVB-04
+#   - link_epoch invariant = monotonic, never 0x0000 live, starts 0x0001, wrap-to-0 => FATAL — RVB-06
+#   - LINK_DOWN recovery bounded = 4096 clk_sb -> TRAINING-or-FATAL (NOT FATAL-only) — RVC-03/06
+#   - arq_drain_complete = M11-INTERNAL pulse, arq_engine -> link FSM, NOT a top-level port — RVC-04
+# G3 Round C3B 2026-07-12 additionally FROZEN (RC semantic edits; this matrix):
+#   - CRC9 RX check = DIRECT recompute over 389b vs tail[8:0]; clean-check 0x000 claim WITHDRAWN (FALSE for direct convention) — RC-08
+#   - RX dedup ack_lag_guard decomposed per-component (width_conv 8 + ack_process 4 + evict_writeback 2 + safety 2 = 16); depth stays 528 — RC-01
+#   - RX dedup storage primitive = 1R1W dual-port read-before-write (single-port-SRAM-with-same-cycle-claim PROHIBITED) — RC-02
+#   - link_epoch_q OWNED BY M11 (NOT sourced from M02 current_epoch; different registers, different reset/increment rules) — RC-03
+#   - LINK_DOWN counter moved to clk_hipi @ 8192 cycles = 16.384us (was clk_sb @ 4096; same wall time, FSM's own domain); clk_sb->clk_hipi sideband CDC explicit via 2FF (CDC-11) — RC-04
+#   - FATAL escalation (arq_drain_complete) has GLOBAL priority over RETRAIN/recovery in ALL DRAIN-exit cases — RC-05
+#   - retrain_success = (&phy_lanes_trained_i) && phy_retrain_done_i; clk_hipi; level; no synchronizer; timeout 8192 clk_hipi — RC-06
+#   - "~16us" -> "~16.4us" (16.384us exact) — RC-07
+#   - TC scheduler order frozen: TC_RAS strict-highest; TC_CTRL round-robin BELOW TC_RAS (NOT strict-highest itself) — RC-16
+remaining_implementation_parameters_oihipi001_003_only:
+  - CPIF parallelization and serialization (OI-HIPI-001; package/PHY blackbox)
+  - macro/bump/clock/power-ground map (OI-HIPI-003; package-level)
+  - package SI/PI + post-silicon effective payload bandwidth evidence (OI-HIPI-003; downstream measurement only)
+
+open_item_ledger_ref: OI-HIPI-001 / OI-HIPI-003  # OI-HIPI-002 removed (CLOSED 2026-07-11)

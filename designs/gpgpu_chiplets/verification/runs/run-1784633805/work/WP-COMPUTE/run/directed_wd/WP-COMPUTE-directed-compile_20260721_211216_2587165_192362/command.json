@@ -1,0 +1,16 @@
+{
+  "job_id": "WP-COMPUTE-directed-compile",
+  "test_id": "WP-COMPUTE-DIRECTED-001",
+  "backend": "verilator",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable 2>/dev/null; /home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator --binary --timing -CFLAGS -fcoroutines -CFLAGS -std=c++20 -Wall -Wno-fatal -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/src/file_list.f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/src/tb_wp_compute_directed.sv --top-module tb_wp_compute_directed -Mdir /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/obj_directed --build-jobs 4 && /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/obj_directed/Vtb_wp_compute_directed"
+  ],
+  "command_digest": "d259608f38930e49132ae4efeec96d17448f60880211ba54e48189a661f46a92",
+  "timeout_s": 900,
+  "candidate_id": "VER-C-RTL-C-0020",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

@@ -1,0 +1,15 @@
+{
+  "failure_class": "assertion_failure",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [
+    "MISSING_OR_EMPTY:stdout.log"
+  ],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/run/wp-dram-smoke-seed0_20260720_160708_3383292_746775",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/run/wp-dram-smoke-seed0_20260720_160708_3383292_746775/replay.sh"
+}

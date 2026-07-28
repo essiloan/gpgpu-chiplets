@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "M13HIPI",
+  "properties": [
+    {
+      "property_id": "fpv_m13_top.a_aw_stable:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "runtime_s": 0.0,
+      "depth_or_bound": "1"
+    },
+    {
+      "property_id": "fpv_m13_top.a_w_stable:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "runtime_s": 0.0,
+      "depth_or_bound": "1"
+    },
+    {
+      "property_id": "fpv_m13_top.a_ar_stable:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "runtime_s": 0.0,
+      "depth_or_bound": "1"
+    },
+    {
+      "property_id": "fpv_m13_top.a_bvalid_stable:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "runtime_s": 0.023,
+      "depth_or_bound": "2"
+    },
+    {
+      "property_id": "fpv_m13_top.a_rvalid_stable:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "runtime_s": 0.023,
+      "depth_or_bound": "2"
+    },
+    {
+      "property_id": "fpv_m13_top.P1_one_req_per_roundtrip",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified",
+      "counterexample_ref": {
+        "bound_cycles": 8,
+        "engine": "Hp",
+        "source": "M13HIPI/logs/fpv_summary.txt RESULTS table [fpv_m13_top.P1_one_req_per_roundtrip]"
+      },
+      "engine": "Hp",
+      "runtime_s": 0.035,
+      "depth_or_bound": "8"
+    },
+    {
+      "property_id": "fpv_m13_top.P1_one_req_per_roundtrip:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "runtime_s": 0.028,
+      "depth_or_bound": "2"
+    },
+    {
+      "property_id": "fpv_m13_top.P2_no_admit_during_inflight",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "Hp",
+      "runtime_s": 0.008,
+      "depth_or_bound": "Infinite"
+    },
+    {
+      "property_id": "fpv_m13_top.P2_no_admit_during_inflight:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "runtime_s": 0.028,
+      "depth_or_bound": "2"
+    },
+    {
+      "property_id": "fpv_m13_top.P_gate_admission_req_mailbox_ready",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "Hp",
+      "runtime_s": 0.011,
+      "depth_or_bound": "Infinite"
+    },
+    {
+      "property_id": "fpv_m13_top.P_gate_admission_req_mailbox_ready:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "runtime_s": 0.016,
+      "depth_or_bound": "1"
+    },
+    {
+      "property_id": "fpv_m13_top.c_p3a_inflight_reachable",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "runtime_s": 0.028,
+      "depth_or_bound": "2"
+    },
+    {
+      "property_id": "fpv_m13_top.c_p3b_re_arm_after_inflight",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "runtime_s": 0.036,
+      "depth_or_bound": "8"
+    }
+  ]
+}

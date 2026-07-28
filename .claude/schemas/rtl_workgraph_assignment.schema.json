@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_workgraph_assignment.schema.json",
+  "title": "RTL Workgraph Assignment (cadence_harness)",
+  "description": "The bba-rtl-contract worker's judged module→unit assignment (Gap-B seam for rtl_workgraph.py build). Real MAS modules[] carry only name/interface/reuse — no path, no depends_on — so without this judgment every module collapses into ONE work package and the disjoint-implementer fan-out has nothing to partition on. The functional-unit CLUSTERING is a judgment only the contract worker can make; this file is the machine-checkable form of that judgment. It is NOT hand-waved: rtl_workgraph.py validate-assignment schema-checks it AND cross-checks every set_id against the writable sets in the ownership manifest and every depends_on against the module set (fail-closed).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assignments"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "design_name": {"type": ["string", "null"], "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "assignments": {
+      "type": "object",
+      "description": "Keyed by MAS module name. Each entry maps the module to the writable set_id its functional unit owns (+ optional intra-design depends_on edges).",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "set_id": {"type": "string", "description": "A writable source_set set_id from the ownership manifest (authorized-write/scoped-write). Takes precedence over path."},
+          "path": {"type": "string", "description": "Alternative to set_id: a target path classified through the ownership manifest to select the writable set."},
+          "depends_on": {"type": "array", "items": {"type": "string"}, "description": "Other MAS module names this module depends on (drives the topological work-DAG edges)."}
+        }
+      }
+    }
+  }
+}

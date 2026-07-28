@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_floorplan_report.schema.json",
+  "title": "PD Floorplan Report (cadence_harness)",
+  "description": "Floorplan owner output: init + floorplan + pin/IO plan + initial PDN. Checkpoint must be restorable read-only by implementation. Any floorplan revision invalidates all downstream evidence. Refactor plan §8.1.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "pd_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "pd_floorplan_report"},
+    "stage": {"const": "floorplan"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "die_area_um2": {"type": ["number", "null"], "minimum": 0},
+        "core_area_um2": {"type": ["number", "null"], "minimum": 0},
+        "utilization": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "aspect_ratio": {"type": ["number", "null"], "minimum": 0},
+        "pin_coverage_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "pdn_connectivity_clean": {"type": ["boolean", "null"]},
+        "early_congestion": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

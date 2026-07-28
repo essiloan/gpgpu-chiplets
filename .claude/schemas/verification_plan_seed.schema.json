@@ -1,0 +1,224 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_plan_seed.schema.json",
+  "title": "Verification Plan Seed (cadence_harness)",
+  "description": "Released, machine-readable canonical projection of the verification plan seed for a design. It is a PROJECTION of authoritative PRD/MAS data (requirement_traceability_mas.json = requirement VALUES; a versioned WP/disposition assignment table = verification-planning classification), NOT a second independent source of requirement values. Consumed by compile_plan.py. The markdown verif_plan_seed.md is a generated VIEW of this JSON. Produced deterministically by generate_verification_plan_seed.py; hand-editing is prohibited (generated_by marker + fixed-point content hash). Round: arch/MAS successor after HV-EMIT-01.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "design_name", "generated_by", "source_authorities",
+    "architecture_release", "mas_set_id", "requirements", "work_packages",
+    "e2e_scenarios", "test_scenarios", "first_fault", "honest_boundary",
+    "coverage_policy", "formal_policy", "counts", "content_hash"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "generated_by": {
+      "type": "object",
+      "description": "Deterministic generation metadata. Presence + matching content_hash proves the file was script-produced, not hand-authored.",
+      "required": ["producer", "producer_version", "deterministic"],
+      "properties": {
+        "producer": {"type": "string", "const": "generate_verification_plan_seed.py"},
+        "producer_version": {"type": "string"},
+        "deterministic": {"type": "boolean", "const": true}
+      }
+    },
+    "source_authorities": {
+      "type": "array",
+      "description": "Every upstream authority the seed projects, with its recomputed sha256. compile_plan re-verifies these before accepting a run-local seed (byte-binding).",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["role", "path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "role": {"type": "string", "enum": ["requirement_traceability", "first_fault_event", "wp_assignment_table", "prd_traceability", "coverage_policy"]},
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    },
+    "architecture_release": {
+      "type": "object",
+      "required": ["release_id", "predecessor_id", "mas_candidate_id"],
+      "additionalProperties": false,
+      "properties": {
+        "release_id": {"type": "string", "pattern": "^ARCH-R-[0-9]{4}$"},
+        "predecessor_id": {"type": ["string", "null"], "pattern": "^ARCH-R-[0-9]{4}$"},
+        "mas_candidate_id": {"type": ["string", "null"]},
+        "release_digest": {"type": ["string", "null"]}
+      }
+    },
+    "mas_set_id": {"type": "string"},
+    "requirements": {
+      "type": "array",
+      "description": "Exactly the 81 distinct SYS requirements. Requirement VALUES (id/method/gate/authority) are projected from requirement_traceability_mas.json; classification (evidence_owner/work_package/disposition/e2e) from the WP assignment table. Duplicate traceability rows (multi-authority) are MERGED here, never double-counted.",
+      "minItems": 81,
+      "maxItems": 81,
+      "items": {
+        "type": "object",
+        "required": ["requirement_id", "verification_method", "evidence_owner", "work_package", "gate", "disposition", "authority_keys"],
+        "additionalProperties": false,
+        "properties": {
+          "requirement_id": {"type": "string", "pattern": "^SYS-[0-9]{3}$"},
+          "verification_method": {"type": "string", "description": "Projected verbatim from traceability (e.g. 'formal+simulation'); multi-value strings are preserved, never lossily folded."},
+          "evidence_owner": {"type": "string", "enum": ["dynamic", "formal", "coverage", "review", "architecture"]},
+          "work_package": {"type": "string", "enum": ["WP-SYS", "WP-LINK", "WP-COMPUTE", "WP-CTRL", "WP-DRAM", "WP-CLK"]},
+          "gate": {"type": "string"},
+          "disposition": {"type": "string", "enum": ["in-scope-mapped", "downstream-evidence", "blocked-by-authority", "typed-deferred"]},
+          "authority_keys": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Merged authority_key set (>1 when the requirement was traced to multiple module contracts)."},
+          "implementation_owners": {"type": "array", "items": {"type": "string"}},
+          "e2e_scenarios": {"type": "array", "items": {"type": "string"}},
+          "testpoints": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "work_packages": {
+      "type": "array",
+      "description": "Exactly 6 work packages.",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["package_id", "scope"],
+        "additionalProperties": false,
+        "properties": {
+          "package_id": {"type": "string", "enum": ["WP-SYS", "WP-LINK", "WP-COMPUTE", "WP-CTRL", "WP-DRAM", "WP-CLK"]},
+          "scope": {"type": "string"},
+          "change_authority": {"type": "string"},
+          "interfaces": {"type": "array", "items": {"type": "string"}},
+          "write_scope_template": {"type": "string", "description": "Run-relative write-scope glob template with {package_id} placeholder; compile_plan expands it against the active run root. The seed is run-tag-agnostic (released before any run exists)."},
+          "requirement_count": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "e2e_scenarios": {
+      "type": "array",
+      "description": "Required end-to-end scenarios with their bound requirement ids.",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "req_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "scenario_id": {"type": "string"},
+          "description": {"type": "string"},
+          "req_ids": {"type": "array", "items": {"type": "string", "pattern": "^SYS-[0-9]{3}$"}, "minItems": 1}
+        }
+      }
+    },
+    "test_scenarios": {
+      "type": "array",
+      "description": "Smoke/directed scenario seeds.",
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "req_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "scenario_id": {"type": "string"},
+          "description": {"type": "string"},
+          "req_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "first_fault": {
+      "type": "object",
+      "description": "The 14-producer / 7-leg / 168-bit first-fault matrix, projected from mas/interfaces/first_fault_event.yaml (the single implementation authority).",
+      "required": ["producer_count", "leg_count", "envelope_width_bits", "producers", "legs", "envelope_layout", "cdc_cbbs"],
+      "additionalProperties": false,
+      "properties": {
+        "producer_count": {"type": "integer", "const": 14},
+        "leg_count": {"type": "integer", "const": 7},
+        "envelope_width_bits": {"type": "integer", "const": 168},
+        "producers": {
+          "type": "array", "minItems": 14, "maxItems": 14,
+          "items": {
+            "type": "object",
+            "required": ["module", "aggregator_leg"],
+            "additionalProperties": false,
+            "properties": {
+              "module": {"type": "string", "pattern": "^M[0-9]{2}$"},
+              "role": {"type": "string"},
+              "aggregator_leg": {"description": "leg name or list (dual-domain split)", "type": ["string", "array"], "items": {"type": "string"}},
+              "clock_domain": {"type": ["string", "array"], "items": {"type": "string"}},
+              "trigger_source_disposition": {"type": ["string", "null"], "enum": ["realized", "fail-closed", "typed-deferred", null]}
+            }
+          }
+        },
+        "legs": {
+          "type": "array", "minItems": 7, "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": ["leg", "members"],
+            "additionalProperties": false,
+            "properties": {
+              "leg": {"type": "string"},
+              "clock_domain": {"type": "string"},
+              "cdc_primitive": {"type": "string"},
+              "members": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+            }
+          }
+        },
+        "envelope_layout": {"type": "object", "description": "field -> bit range, sum of widths == 152 payload + 16 epoch."},
+        "cdc_cbbs": {"type": "array", "items": {"type": "string"}, "minItems": 5, "maxItems": 5, "description": "The 5 named CDC CBB instances."},
+        "leg_tiebreak": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "honest_boundary": {
+      "type": "object",
+      "description": "Typed disposition for partial/parameterized/excluded modules. Trigger-source fail-closed obligations for M14/M17/M18.",
+      "required": ["M11", "M17", "M18", "frozen_gpgpu"],
+      "additionalProperties": true,
+      "properties": {
+        "M11": {"type": "object"},
+        "M17": {"type": "object"},
+        "M18": {"type": "object"},
+        "frozen_gpgpu": {"type": "object"}
+      }
+    },
+    "coverage_policy": {
+      "type": "object",
+      "required": ["profile_id", "coverage_targets", "denominator_exclusions"],
+      "additionalProperties": true,
+      "properties": {
+        "profile_id": {"type": "string"},
+        "coverage_targets": {
+          "type": "object",
+          "required": ["line", "branch", "toggle"],
+          "properties": {
+            "line": {"type": "number"}, "branch": {"type": "number"}, "toggle": {"type": "number"}
+          }
+        },
+        "denominator_exclusions": {"type": "array", "items": {"type": "string"}},
+        "policy_ref": {"type": ["string", "null"]}
+      }
+    },
+    "formal_policy": {
+      "type": "object",
+      "required": ["required", "must_prove_property_sets"],
+      "additionalProperties": true,
+      "properties": {
+        "required": {"type": "boolean"},
+        "must_prove_property_sets": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    },
+    "counts": {
+      "type": "object",
+      "description": "Self-declared conservation counts, re-checked by the producer's own gate and by compile_plan.",
+      "required": ["requirements", "work_packages", "e2e_scenarios", "first_fault_producers"],
+      "additionalProperties": false,
+      "properties": {
+        "requirements": {"type": "integer", "const": 81},
+        "work_packages": {"type": "integer", "const": 6},
+        "e2e_scenarios": {"type": "integer", "minimum": 6},
+        "first_fault_producers": {"type": "integer", "const": 14},
+        "supplementary_oi_mem": {"type": "integer", "minimum": 0}
+      }
+    },
+    "content_hash": {
+      "type": "string", "pattern": "^[a-f0-9]{64}$",
+      "description": "sha256 over the canonical JSON of every field EXCEPT content_hash itself. Fixed-point: identical authorities reproduce it exactly. Hand-editing any field without recomputing this is detectable."
+    }
+  }
+}

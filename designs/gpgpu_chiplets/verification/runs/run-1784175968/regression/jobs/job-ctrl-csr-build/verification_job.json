@@ -1,0 +1,13 @@
+{
+  "job_id": "job-ctrl-csr-build",
+  "test_id": "WP-CTRL-CSR-BUILD",
+  "backend": "icarus-verilog",
+  "tool_version": "13.0",
+  "candidate_id": "VER-C-7B25057F1306",
+  "seed": 0,
+  "timeout_s": 120,
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/job_logs/sim_csr"
+  ]
+}

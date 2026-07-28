@@ -1,0 +1,17 @@
+{
+  "package_id": "WP-DRAM",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "compile_rc": 0,
+  "sim_rc": 1,
+  "markers_fired": true,
+  "marker_summary": [
+    {"marker": "BB_TEST_BEGIN", "test_id": "T-DRAM-001", "count": 1},
+    {"marker": "BB_CHECK", "name": "RESET_DEASSERTED", "status": "PASS", "count": 1},
+    {"marker": "BB_CHECK", "name": "M15_NOT_FAILED", "status": "FAIL", "count": 1, "note": "bb_state=0xff (BS_FAILED) at sim_time=8247000 fs"},
+    {"marker": "BB_TEST_END", "verdict": "FAIL", "sim_time_fs": 8247000, "count": 1}
+  ],
+  "blocking_finding": "F-WP-DRAM-INIT-DEADLOCK",
+  "status": "partial",
+  "note": "Verilator compile succeeded (rc=0). Simulation terminates with rc=1 due to critical RTL bug F-WP-DRAM-INIT-DEADLOCK. Package source is authored and compiled; functional coverage cannot be driven until the RTL defect is resolved."
+}

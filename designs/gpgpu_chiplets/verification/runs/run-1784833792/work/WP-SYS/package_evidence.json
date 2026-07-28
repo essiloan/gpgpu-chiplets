@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "verification-run-1784833792",
+  "run_tag": "run-1784833792",
+  "stage": "test_package",
+  "observed_status": "partial",
+  "evidence_grade": "tool-executed",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "candidate_build_id": "wpsys-testpkg-rtlC0030-v1",
+    "source_manifest_sha256": null,
+    "testbench_revision": "wpsys-e2e-v1"
+  },
+  "engine": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "capability_probe_id": null
+  },
+  "provenance": {
+    "rtl_set_id": "RTL-C-0030",
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": null,
+    "testbench_set_id": "wpsys-e2e-v1",
+    "property_set_id": "wpsys-sva-v1",
+    "coverage_model_set_id": "wpsys-cov-v1",
+    "capability_manifest_id": null,
+    "waiver_ledger_id": null
+  },
+  "qualifications": {
+    "package_sources_manifest_valid": true,
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "compile_status_pass": true,
+    "lint_status_clean": false,
+    "watchdog_finite_all_tests": true,
+    "seed_recorded_all_directed": true,
+    "marker_protocol_all_checkers": true,
+    "no_frozen_rtl_edit": true,
+    "simulation_markers_observed": false,
+    "all_tests_marker_verified": false
+  },
+  "qualification_notes": {
+    "compile_status_pass": "cold-boot TB reached Verilator compile_status=pass + elaboration_status=pass (self_test/result_vlt_lint_coldboot2.json); simulation_status=fail rc=124 (300s wall TIMEOUT). The other 5 E2E TBs compile_status=not_run this session (source lint-clean in isolation).",
+    "lint_status_clean": "Authored package sys_e2e_pkg.sv (rc=0) and bind SVA sys_e2e_sva.sv (rc=0) are clean in isolation. Full-DUT lint-only re-confirm of the 285-file RTL-C-0030 did not complete within the bounded 290s wall on this host (reconfirm_coldboot_lint.stderr), so lint_status is NOT clean for the integrated package.",
+    "simulation_markers_observed": "NO E2E TB has yet produced a complete BB_TEST_BEGIN..BB_TEST_END marker trace. This is the load-bearing gap — it blocks promotion to passed.",
+    "coverage_model_enumerated": "11 coverpoints / 26 enumerable bins + 4 SVA cover properties + 4 exclusion candidates declared in cov/coverage_model.json (source file declares total_bins=33 including SVA covers; enumerable per-coverpoint sum is 26 — discrepancy flagged for bba-verif-coverage)."
+  },
+  "inputs": [
+    {"path": "work/WP-SYS/src/sys_e2e_pkg.sv",                "sha256": "3a1d85256e74c2d4f8e96ce43c06300c5a13abcf16c2957759beb026d911f968", "role": "marker+identity package"},
+    {"path": "work/WP-SYS/bind/sys_e2e_sva.sv",               "sha256": "c8e5a11a17a46eb4309670a3ecbc36bec05ba950b464ab3f55e27b2c110a9e14", "role": "bind SVA"},
+    {"path": "work/WP-SYS/cov/coverage_model.json",           "sha256": "321943d2bd83f4af3817bb637ee25b6bfa8ab3d15142a6ca637f3577200d2ccd", "role": "coverage model"},
+    {"path": "work/WP-SYS/e2e/tb_e2e_cold_boot.sv",           "sha256": "5f732aeb38c0d3abbbf2a53c1b226963eda73c9b6dbdbc00756ea288ae1ceca8", "role": "E2E TB"},
+    {"path": "work/WP-SYS/e2e/tb_e2e_model_provision.sv",     "sha256": "6f2f968c10ca3588a0332ca19d8ee56daf41025dcba4144d58e7853c8f7e5eac", "role": "E2E TB"},
+    {"path": "work/WP-SYS/e2e/tb_e2e_kernel_launch.sv",       "sha256": "c6fa6262a6bf8784f7fe1d7680d074f4319a4e571d7836ada41e91bd3ec3db6d", "role": "E2E TB"},
+    {"path": "work/WP-SYS/e2e/tb_e2e_decode_exec.sv",         "sha256": "ecd8a12481e265daa582dd32aceec3c1e15350ba12a6a4d5d0756ea7161a6720", "role": "E2E TB"},
+    {"path": "work/WP-SYS/e2e/tb_e2e_completion_readback.sv", "sha256": "c1c7efd1f24069d3333310afb571ba92ff74a5e35a269134472a56c9cf8c5f7f", "role": "E2E TB"},
+    {"path": "work/WP-SYS/e2e/tb_e2e_drain_cancel_reset.sv", "sha256": "0efe4d940c5da57c44838a9621b08b0c44bf28af1e3458454dd6f591323d8206", "role": "E2E TB"},
+    {"path": "work/WP-SYS/src/rtl_candidate_file_list.f",     "sha256": "9593861a1d8bf5e4ccb63b404eeb06ad9725f7a168ecd6b710748b72d777fbc3", "role": "RTL file list (read-only input)"},
+    {"path": "work/WP-SYS/self_test/result_vlt_lint.json",            "sha256": "af699b25b2ec14ea4a90fb4335be6e1eece1985c156f1d28b58a5a6bb7ce59c1", "role": "self-test result (smoke attempt)"},
+    {"path": "work/WP-SYS/self_test/result_vlt_lint_coldboot.json",   "sha256": "af2005cf90d3528da5d7b10fcf1a2b8a55964aafdcf5e53a1d68afc8921c7fee", "role": "self-test result (cold-boot attempt 1)"},
+    {"path": "work/WP-SYS/self_test/result_vlt_lint_coldboot2.json",  "sha256": "8054b4e98703355e12612dd6f30e62df336dd70f19a476bab62a777864a6a268", "role": "self-test result (cold-boot attempt 2, authoritative)"},
+    {"path": "work/WP-SYS/test_package_manifest.json",       "sha256": "0ea193d4a6305ed97458af4fbbb225a7340c77b802e6011eb08fdba0ab09731f", "role": "test package manifest"}
+  ],
+  "outputs": [
+    {"path": "work/WP-SYS/test_package_manifest.json", "sha256": "0ea193d4a6305ed97458af4fbbb225a7340c77b802e6011eb08fdba0ab09731f", "role": "manifest"}
+  ],
+  "metrics": {
+    "package_id": "WP-SYS",
+    "tests": [
+      {"test_id": "SYS-E2E-COLD-BOOT-001",         "kind": "directed"},
+      {"test_id": "SYS-E2E-MODEL-PROVISION-001",   "kind": "directed"},
+      {"test_id": "SYS-E2E-KERNEL-LAUNCH-001",     "kind": "directed"},
+      {"test_id": "SYS-E2E-DECODE-EXEC-001",       "kind": "directed"},
+      {"test_id": "SYS-E2E-COMPLETION-READBACK-001","kind": "directed"},
+      {"test_id": "SYS-E2E-DRAIN-CANCEL-RESET-001","kind": "directed"}
+    ],
+    "test_count": 6,
+    "directed_count": 6,
+    "random_count": 0,
+    "deferred_count": 0,
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "coverpoint_count": 11,
+    "total_bins": 26,
+    "exclusion_candidate_count": 4,
+    "compile_status": "pass",
+    "lint_status": "not_run",
+    "simulation_markers_observed": false,
+    "requirement_delta": [
+      {"req_id": "SYS-001", "reason": "E2E-COLD-BOOT TB authored + compile/elab PASS recorded, simulation TIMEOUT rc=124; no marker trace yet."},
+      {"req_id": "SYS-002", "reason": "E2E-MODEL-PROVISION TB authored; not run this session."},
+      {"req_id": "SYS-009", "reason": "No TB targets SYS-009 in this package; deferred."},
+      {"req_id": "SYS-016", "reason": "First-fault envelope observed via SVA coverpoint + CP-SYS-FIRST-FAULT-ENVELOPE only; no directed fault-injection TB."},
+      {"req_id": "SYS-017", "reason": "First-fault envelope format observed via coverage bins only; no directed TB."},
+      {"req_id": "SYS-018", "reason": "E2E-MODEL-PROVISION TB authored (provisioning fence); not run."},
+      {"req_id": "SYS-028", "reason": "E2E-KERNEL-LAUNCH TB authored; not run."},
+      {"req_id": "SYS-033", "reason": "No TB targets SYS-033; deferred."},
+      {"req_id": "SYS-035", "reason": "No TB targets SYS-035; deferred."},
+      {"req_id": "SYS-038", "reason": "E2E-COMPLETION-READBACK TB authored; not run."},
+      {"req_id": "SYS-040", "reason": "No TB targets SYS-040; deferred."},
+      {"req_id": "SYS-043", "reason": "No TB targets SYS-043; deferred."},
+      {"req_id": "SYS-047", "reason": "No TB targets SYS-047; deferred."},
+      {"req_id": "SYS-051", "reason": "No TB targets SYS-051; deferred."},
+      {"req_id": "SYS-052", "reason": "No TB targets SYS-052; deferred."},
+      {"req_id": "SYS-054", "reason": "No TB targets SYS-054; deferred."},
+      {"req_id": "SYS-059", "reason": "Addressed via E2E-DECODE-EXEC + E2E-DRAIN-CANCEL-RESET checkers; both authored, neither run."},
+      {"req_id": "SYS-060", "reason": "E2E-DRAIN-CANCEL-RESET TB authored (drain path); not run."},
+      {"req_id": "SYS-081", "reason": "E2E-KERNEL-LAUNCH carries sys081_launch_leg INFO marker; full 16x7 matrix owned by WP-COMPUTE. Not run."}
+    ],
+    "deferred_scenarios": [],
+    "all_six_e2e_scenarios_implemented": true,
+    "all_six_e2e_scenarios_marker_verified": false
+  },
+  "attempt": {"stage_attempt": 1, "verif_iteration": 1},
+  "failure": {"class": "TIMEOUT", "code": "WPSYS-SIM-NO-MARKERS", "owner": "verification"},
+  "change_request": {"kind": "regression-marker-verification", "target_owner": "verification", "rationale": "Regression stage must produce a BB_TEST_BEGIN..BB_TEST_END marker-verified run for each of the 6 E2E TBs (or block on a genuine RTL-C-0030 boot hang). None of the 6 has a marker trace yet; cold-boot sim timed out at 300s wall."},
+  "unresolved_questions": [
+    {"id": "UQ-WPSYS-SIM-WALL", "question": "Is the cold-boot sim genuinely hung (RTL-C-0030 boot path defect) or is 300s insufficient wall for Verilator to reach marker emission on this host?", "route": "regression"},
+    {"id": "UQ-WPSYS-COV-TOTALBINS", "question": "cov/coverage_model.json declares total_bins=33 but the enumerable per-coverpoint bin sum is 26 (delta=7 includes 4 SVA cover properties). Which total is the coverage denominator?", "route": "bba-verif-coverage"}
+  ]
+}

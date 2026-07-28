@@ -1,0 +1,15 @@
+{
+  "failure_class": "none",
+  "retry": {
+    "auto_retry": false,
+    "handling": "no failure"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {
+    "stdout.log": "670e4493076e5103c0b51d87d9679d5c132c3d4214797022ed3af60faf144291"
+  },
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/run/wp-dram-S16-seed0_20260720_173441_3534794_828528",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/run/wp-dram-S16-seed0_20260720_173441_3534794_828528/replay.sh"
+}

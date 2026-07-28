@@ -1,0 +1,15 @@
+{
+  "job_id": "WP-CLK/T_POR_REASSERT",
+  "package_id": "WP-CLK",
+  "test_id": "T_POR_REASSERT",
+  "backend": "verilator",
+  "sim_rc": null,
+  "test_verdict": "pass",
+  "watchdog_tripped": false,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "candidate_id": "VER-C-7B25057F1306",
+  "carry_forward": true,
+  "carry_reason": "carry-forward from run-1784175968/WP-CLK (RTL-C-0008): DUT clock_reset_manager.sv is byte-identical under the 3-file RTL-C-0009 delta (dram_stack_controller.sv + dram_stack_blackbox.sv + gpgpu_subsystem_wrapper.sv). Not re-run; prior-run verdict=passed carries without a new sim."
+}

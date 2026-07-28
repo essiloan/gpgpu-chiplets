@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "requirement_coverage_obligation_matrix",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "1.0-recommended-path-draft",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0009",
+  "requirement_authority": "SYS-001..081 (MECE, sum=81)",
+  "source_of_truth": "verification/runs/run-1784211569/coverage/requirement_closure.json (read-only)",
+  "mutually_exclusive": true,
+  "sum": 81,
+  "buckets": [
+    {
+      "bucket_id": "FORMAL_CLOSED",
+      "count": 5,
+      "coverage_obligation": "CLOSED — verified by formal proof (9/9, fresh-bound to RTL-C-0009); no coverage obligation outstanding",
+      "obligation_type": "VERIFIED",
+      "req_ids": ["SYS-046", "SYS-048", "SYS-051", "SYS-052", "SYS-053"]
+    },
+    {
+      "bucket_id": "EXECUTED_PENDING_COVERAGE",
+      "count": 52,
+      "coverage_obligation": "executed+passed dynamically but coverage_observed=false → coverage TEST_OBLIGATION open; NOT verified. Closure = directed stimulus + coverage lift on in-denominator reachable points.",
+      "obligation_type": "TEST_OBLIGATION",
+      "req_ids": ["SYS-001","SYS-003","SYS-004","SYS-005","SYS-006","SYS-007","SYS-008","SYS-010","SYS-011","SYS-012","SYS-015","SYS-018","SYS-020","SYS-021","SYS-022","SYS-023","SYS-024","SYS-025","SYS-027","SYS-028","SYS-029","SYS-030","SYS-031","SYS-032","SYS-033","SYS-034","SYS-035","SYS-036","SYS-038","SYS-041","SYS-044","SYS-047","SYS-049","SYS-054","SYS-055","SYS-056","SYS-061","SYS-062","SYS-063","SYS-064","SYS-065","SYS-068","SYS-070","SYS-071","SYS-072","SYS-073","SYS-074","SYS-075","SYS-076","SYS-078","SYS-079","SYS-081"]
+    },
+    {
+      "bucket_id": "DEFERRED_REVIEW",
+      "count": 6,
+      "coverage_obligation": "owner=review; verification asset not implemented; TYPED DEFERRED to review stage; never counted verified by this contract",
+      "obligation_type": "TYPED_DEFERRED",
+      "req_ids": ["SYS-002", "SYS-009", "SYS-013", "SYS-019", "SYS-037", "SYS-039"]
+    },
+    {
+      "bucket_id": "DEFERRED_ARCHITECTURE",
+      "count": 18,
+      "coverage_obligation": "owner=architecture; TYPED DEFERRED to architecture stage; never counted verified by this contract",
+      "obligation_type": "TYPED_DEFERRED",
+      "req_ids": ["SYS-014","SYS-016","SYS-017","SYS-026","SYS-040","SYS-042","SYS-043","SYS-045","SYS-050","SYS-057","SYS-058","SYS-059","SYS-060","SYS-066","SYS-067","SYS-069","SYS-077","SYS-080"]
+    }
+  ],
+  "frozen_ip_deferred_note": "Frozen-IP (class b) and all deferred obligations are TYPED DEFERRED, never verified. No requirement is marked verified that verification did not close: only the 5 FORMAL_CLOSED are VERIFIED; the remaining 76 carry open TEST_OBLIGATION or TYPED_DEFERRED status.",
+  "sum_check": {
+    "formal_closed": 5,
+    "executed_pending_coverage": 52,
+    "deferred_review": 6,
+    "deferred_architecture": 18,
+    "total": 81,
+    "exact": true
+  }
+}

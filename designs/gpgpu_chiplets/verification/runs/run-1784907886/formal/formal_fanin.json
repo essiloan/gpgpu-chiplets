@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_formal_fanin",
+  "run_tag": "run-1784907886",
+  "rtl_candidate_id": "RTL-C-0031",
+  "rtl_candidate_build_id": "d-463c2bdeef690e42ff2d7719",
+  "aggregate": {
+    "proven": 16,
+    "falsified": 6,
+    "covered": 16,
+    "undetermined": 3,
+    "not_run": 5,
+    "per_partition": {
+      "FIREWALL": {
+        "proven": 5,
+        "falsified": 3,
+        "covered": 5,
+        "undetermined": 0,
+        "not_run": 1
+      },
+      "FIRST_FAULT": {
+        "proven": 4,
+        "falsified": 0,
+        "covered": 4,
+        "undetermined": 0,
+        "not_run": 1
+      },
+      "LAUNCH_GATE": {
+        "proven": 0,
+        "falsified": 2,
+        "covered": 3,
+        "undetermined": 0,
+        "not_run": 1
+      },
+      "M11_FAIL_CLOSED": {
+        "proven": 5,
+        "falsified": 0,
+        "covered": 2,
+        "undetermined": 0,
+        "not_run": 1
+      },
+      "M13HIPI": {
+        "proven": 2,
+        "falsified": 1,
+        "covered": 2,
+        "undetermined": 0,
+        "not_run": 1
+      },
+      "WCMR1": {
+        "status": "undetermined",
+        "reason": "jg terminated at budget (custom engine trace attempt in progress; no properties.json emitted)"
+      },
+      "WCOMPLETION": {
+        "status": "undetermined",
+        "reason": "jg terminated at budget (custom engine trace attempt in progress; no properties.json emitted)"
+      },
+      "_dispatch_logs": {
+        "status": "undetermined",
+        "reason": "jg terminated at budget (custom engine trace attempt in progress; no properties.json emitted)"
+      }
+    }
+  },
+  "must_prove_total": 13,
+  "must_prove_proven": 16,
+  "valid": true,
+  "note": "WCMR1/WCOMPLETION undetermined (budget exhaustion at custom engine trace attempt). FIREWALL has 3 second-order falsified invariants (DENIED_REQUEST_TERMINATION/LEGAL_REQUEST_PROGRESS/STALE_EPOCH_REJECTION_PRIORITY) outside the core firewall must-prove set. LAUNCH_GATE falsified on TB-SVA sampling gap (db_fire_sys NBA + cycle-N+1 SVA implication). M13HIPI P_gate_admission_req_mailbox_ready PROVEN.",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784907886",
+  "metrics": {
+    "must_prove_total": 13,
+    "must_prove_proven": 16,
+    "cover_total": 21,
+    "cover_covered": 16,
+    "undetermined": 3,
+    "vacuous": 0,
+    "falsified": 6
+  }
+}

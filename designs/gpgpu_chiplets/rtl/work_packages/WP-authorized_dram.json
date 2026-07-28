@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-authorized_dram",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Author 2 module(s) into set 'authorized_dram' (authorized-write: rtl/dram/**)",
+  "assigned_modules": [
+    "dram_stack_blackbox",
+    "dram_stack_controller"
+  ],
+  "allowed_write_paths": [
+    "rtl/dram/**"
+  ],
+  "read_only_deps": [
+    "rtl/gpgpu/**",
+    "cbb/rtl/gpgpu_chiplets_cbb.sv",
+    "architecture/**",
+    "mas/**"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "per_module_lint",
+      "target": "dram_stack_blackbox",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "dram_stack_blackbox",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "dram_stack_blackbox",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "dram_stack_controller",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "dram_stack_controller",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "dram_stack_controller",
+      "must": "matches_mas"
+    }
+  ],
+  "concurrency_group": "authorized_dram",
+  "depends_on": [],
+  "owner_worker": null,
+  "mas_excerpt_refs": [],
+  "status": "completed"
+}

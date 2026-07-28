@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-wplink-m10",
+  "test_id": "WPLINK-M10-AXI4-OWNER",
+  "backend": "verilator",
+  "command": [
+    "/bin/bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/wrappers/JOB-wplink-m10.sh"
+  ],
+  "command_digest": "2c7949520dfd515d46366cb98f712c086db8424aeba9255f98df84e297d04e8c",
+  "timeout_s": 500,
+  "candidate_id": "RTL-C-0030",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

@@ -1,0 +1,208 @@
+# GPGPU Chiplets — Address Map (ID/address_map.yaml, SYS-008)
+# Single source for RTL decode + software header + RAL + doc. Baseline no IOVA/translation.
+# Offsets FROZEN to match REG/system_registers.rdl (arch-v2-g2-strict-rebuild). No tentative.
+
+schema_version: 2
+design_name: gpgpu_chiplets
+revision: "arch-v2-g2-strict-rebuild-frozen-offsets-g3-round-c3a-2026-07-12"
+
+system_physical_address_width_bits: 64
+gpgpu_device_physical_address_width_bits: 32  # GPU DPA[31:0]
+gpgpu_mem_window_base: 0x0000000000000000  # identity-map of GPU DPA into 1 GiB aperture (static)
+
+regions:
+  - name: dram_aperture_1gib
+    base_pa: "0x0000_0000_0000_0000"
+    end_exclusive_pa: "0x0000_0000_4000_0000"
+    size_mib: 1024
+    owner: dram_stack_controller
+    initiator_access:
+      gpgpu_memory_adapter: read_write_within_gpgpu_mem_window
+      hipi_bulk_adapter: read_write_within_lifecycle_allowed_subregion
+      hipi_control_or_jtag: deny
+    firewall: static_default_deny_then_aperture
+    sub_regions_ref: SYS/model_memory_region_map.yaml#regions
+
+  - name: id_capability_window
+    base_pa: "0x0000_0000_4000_0000"
+    end_exclusive_pa: "0x0000_0000_4000_1000"
+    size_kib: 4
+    owner: system_csr
+    rdl_ref: REG/system_registers.rdl#gpgpu_chiplets_id
+    initiator_access:
+      hipi_control_or_jtag: read_only_by_lifecycle_policy
+      gpgpu_memory_adapter: deny
+      hipi_bulk_adapter: deny
+    firewall: lifecycle_gated
+
+  - name: launch_shadow_window
+    base_pa: "0x0000_0000_4000_1000"
+    end_exclusive_pa: "0x0000_0000_4000_2000"
+    size_kib: 4
+    # RB-01 Round C3A (2026-07-12): owner changed from system_csr (M05) to
+    # gpgpu_subsystem_wrapper (M08). M08 is now the SOLE owner of the
+    # launch_shadow_window slave port, the DOORBELL write-decode, the 19-field
+    # atomic snapshot, the launch side-effect, AND the DOORBELL transaction's
+    # AXI-Lite BRESP. M05 no longer accepts the DOORBELL write, generates no
+    # doorbell pulse, and returns no DOORBELL BRESP. The prior owner line
+    # (`owner: system_csr`) is superseded — see ownership_note below.
+    owner: gpgpu_subsystem_wrapper  # M08 (RB-01 Round C3A 2026-07-12)
+    rdl_ref: REG/system_registers.rdl#launch_shadow_window
+    initiator_access:
+      hipi_control_or_jtag: read_write_by_lifecycle_policy
+      gpgpu_memory_adapter: deny
+      hipi_bulk_adapter: deny
+    firewall: lifecycle_gated
+
+  - name: completion_fault_window
+    base_pa: "0x0000_0000_4000_2000"
+    end_exclusive_pa: "0x0000_0000_4000_3000"
+    size_kib: 4
+    owner: system_csr
+    rdl_ref: REG/system_registers.rdl#completion_fault_window
+    initiator_access:
+      hipi_control_or_jtag: read_write_by_lifecycle_policy
+      gpgpu_memory_adapter: deny
+      hipi_bulk_adapter: deny
+    firewall: lifecycle_gated
+
+  - name: status_window
+    base_pa: "0x0000_0000_4000_3000"
+    end_exclusive_pa: "0x0000_0000_4000_4000"
+    size_kib: 4
+    owner: system_csr
+    rdl_ref: REG/system_registers.rdl#status_window
+    initiator_access:
+      hipi_control_or_jtag: read_only_by_lifecycle_policy
+      gpgpu_memory_adapter: deny
+      hipi_bulk_adapter: deny
+    firewall: lifecycle_gated
+
+  - name: ras_perf_window
+    base_pa: "0x0000_0000_4000_4000"
+    end_exclusive_pa: "0x0000_0000_4000_5000"
+    size_kib: 4
+    owner: system_csr
+    rdl_ref: REG/system_registers.rdl#ras_perf_window
+    initiator_access:
+      hipi_control_or_jtag: read_only_by_lifecycle_policy
+      gpgpu_memory_adapter: deny
+      hipi_bulk_adapter: deny
+    firewall: lifecycle_gated
+
+  - name: reserved_default_deny
+    base_pa: "0x0000_0000_4000_5000"
+    end_exclusive_pa: "0xFFFF_FFFF_FFFF_FFFF"
+    owner: none
+    initiator_access: deny_all
+    firewall: default_deny
+    fault_behavior: deterministic_DECERR + first_fault_record
+
+rules:
+  - all_regions_non_overlapping
+  - decode_generated_from_this_file_and_RDL_only (RTL + header + RAL + doc)
+  - no_IOVA_no_page_table_no_ASID_PASID_no_IOTLB
+  - GPGPU_data_master_never_accesses_CSR
+  - HIPI_control_master_never_accesses_DRAM
+  - security_policy_agent_enforces_static_default_deny_post_reset
+  - offsets_match_REG_system_registers_rdl_exactly
+
+# ----------------------------------------------------------------------
+# H-02 Round C3C (2026-07-12): M07 control-fabric FULL decode contract.
+# ----------------------------------------------------------------------
+# M07 (axil_ctrl_fabric_1m2s) performs a FULL decode of the system PA:
+#   (1) pa[63:32]==0 guard (qualified at M06 ingress; M07 defensive),
+#   (2) addr[31:16]==0x4000 aperture-prefix qualify (M07 defensive re-check),
+#   (3) addr[15:12] window select ONLY when the prefix qualifies.
+# Any pa[63:32]!=0, any addr[31:16]!=0x4000, or any qualified-prefix
+# addr[15:12] in 0x5..0xF => M07-local DECERR (2'b11) + first-fault, no
+# slave-select, no side effect. The reserved_default_deny region is enforced
+# by the prefix check (out-of-aperture => DECERR).
+# The Round C3A decode used a bare addr[15:12] slice with NO prefix
+# qualification — that was under-decoded (aliased across 64 KiB strides and
+# out-of-aperture) and is WITHDRAWN; see decode_key_superseded. The still-older
+# addr[31:24] key (Round C2 and earlier) is likewise superseded.
+aperture_base_pa: "0x0000_0000_4000_0000"
+pa_hi_guard: "pa[63:32]==0 else DECERR (qualified at M06 ingress; M07 defensive re-check)"
+decode_prefix: "addr[31:16]==0x4000 (M07 defensive re-check; also qualified at M06 ingress) — full-decode prefix qualifier; prefix-mismatch => M07-local DECERR + first-fault, no slave-select"
+decode_key: "addr[15:12]"   # WINDOW selector — gated by decode_prefix; only meaningful when addr[31:16]==0x4000
+decode_key_note: >-
+  H-02 Round C3C (2026-07-12): decode is a FULL decode. addr[15:12] is only the
+  window selector and is valid ONLY after the addr[31:16]==0x4000 prefix
+  qualifies AND pa[63:32]==0. A bare addr[15:12] slice with no prefix
+  qualification is under-decoded (aliases 64 KiB strides and out-of-aperture
+  PAs) and is WITHDRAWN — see decode_key_superseded.
+decode_value_to_owner:
+  # NOTE (H-02 Round C3C): every entry below is gated by decode_prefix
+  # (addr[31:16]==0x4000) AND pa_hi_guard (pa[63:32]==0). addr[15:12] is the
+  # in-aperture window selector only.
+  "0x0":
+    slave: s1
+    owner: system_csr
+    window: id_capability_window
+  "0x1":
+    slave: s0
+    owner: gpgpu_subsystem_wrapper
+    window: launch_shadow_window
+    rb_01_note: "M08 is the SOLE owner of launch_shadow_window, DOORBELL write-decode, 19-field snapshot, launch side-effect, AND DOORBELL BRESP (OKAY on full-predicate pass with exactly one launch; SLVERR on busy/invalid-field/duplicate with no mutation). M05 has no DOORBELL path and emits no doorbell pulse."
+  "0x2":
+    slave: s1
+    owner: system_csr
+    window: completion_fault_window
+  "0x3":
+    slave: s1
+    owner: system_csr
+    window: status_window
+  "0x4":
+    slave: s1
+    owner: system_csr
+    window: ras_perf_window
+  "0x5..0xF":
+    slave: none
+    owner: none
+    window: unmapped
+    m07_action: "M07-local DECERR (2'b11) on B/R, no slave-select, no side effect, raise first-fault"
+  "prefix_mismatch (addr[31:16]!=0x4000)":
+    slave: none
+    owner: none
+    window: out_of_aperture
+    m07_action: "M07-local DECERR (2'b11) + first-fault (also caught at M06 ingress). Enforces reserved_default_deny for all out-of-aperture PAs (H-02 Round C3C)."
+  "pa_hi_nonzero (pa[63:32]!=0)":
+    slave: none
+    owner: none
+    window: out_of_aperture_high
+    m07_action: "DECERR (2'b11) + first-fault; qualified at M06 ingress (pa_hi_violation_o) before any 32-bit truncation; M07 defensively never accepts a truncated high-PA."
+within_window_subdecode: "Any unimplemented offset inside a routed 4 KiB window is DECERR'd by the OWNING slave (M05 or M08), not silently aliased (H-02 Round C3C)."
+alias_enumeration_frozen:
+  "0x4000_0000": "M05 (s1, id_capability)"
+  "0x4000_1000": "M08 (s0, launch_shadow)"
+  "0x4000_2000": "M05 (s1, completion_fault)"
+  "0x4000_3000": "M05 (s1, status)"
+  "0x4000_4000": "M05 (s1, ras_perf)"
+  "0x4000_5000": "DECERR (unmapped window 0x5)"
+  "0x0000_1000": "DECERR (prefix mismatch)"
+  "0x4001_1000": "DECERR (prefix mismatch)"
+  "0xDEAD_1000": "DECERR (prefix mismatch)"
+  "0x1_4000_1000": "DECERR (pa[63:32]!=0, PA-high guard)"
+decode_key_superseded: >-
+  Superseded twice. (1) RB-01 Round C3A (2026-07-12): the prior decode key was
+  `addr[31:24]` with launch_shadow_window owned by `system_csr` (M05); that
+  split the DOORBELL write-accept / BRESP across M05 and M08 and is WITHDRAWN
+  (launch_shadow_window is now owned solely by M08). (2) H-02 Round C3C
+  (2026-07-12): the Round C3A intermediate contract "M07 slices addr[15:12]
+  (4 bits) only; the 0x4000_0000 aperture BASE is consumed upstream; addr[31:24]
+  is no longer a decode input" is ALSO WITHDRAWN as under-decoded — a bare
+  addr[15:12] slice with no prefix qualification aliased across 64 KiB strides
+  and accepted out-of-aperture PAs. The live decode is the full-decode contract:
+  pa[63:32]==0 guard + addr[31:16]==0x4000 prefix + addr[15:12] window (see
+  pa_hi_guard / decode_prefix / decode_key above).
+
+ownership_note: >-
+  M05 canonical name = `system_csr`. Legacy alias `system_csr_debug_status` is
+  carried as a rename target for the MAS round (mas.json + downstream RTL slave
+  names). REG/system_registers.rdl is the SOLE generatable source for register
+  offsets; this file is its address-projection companion and MUST stay in sync.
+  RB-01 Round C3A (2026-07-12): launch_shadow_window's owner is now
+  `gpgpu_subsystem_wrapper` (M08); the remaining four CSR windows
+  (id_capability / completion_fault / status / ras_perf) stay with
+  `system_csr` (M05). See `decode_value_to_owner` above.

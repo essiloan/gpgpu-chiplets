@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_contract_identity_table",
+  "design_name": "gpgpu_chiplets",
+  "round": "coverage-contract-adjudication-successor",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0009",
+  "arch_release_id": "ARCH-R-0002",
+  "arch_candidate_id": "ARCH-C-0005",
+  "entries": [
+    {
+      "name": "architecture_release_manifest",
+      "path": "designs/gpgpu_chiplets/architecture/releases/ARCH-R-0002/composite_release_envelope.json",
+      "sha256": "ae38211b6eeb7a7b7c36431e5385ee52fd88aff4a89ce4bf194c1c84793d0d2d",
+      "exists": true,
+      "binds_identity_vector": "ARCH-R-0002 / candidate ARCH-C-0005 frozen arch authority"
+    },
+    {
+      "name": "rtl_candidate_identity",
+      "path": "designs/gpgpu_chiplets/rtl_artifact.json",
+      "sha256": "65ecaf2ce7bfdcf7fbcf700e2895ca0de02de59c1f4805191cceb908185e339d",
+      "exists": true,
+      "binds_identity_vector": "RTL-C-0009 read-only RTL candidate identity"
+    },
+    {
+      "name": "verification_release_report_top",
+      "path": "designs/gpgpu_chiplets/verification_release_report.json",
+      "sha256": "8ec338b2769aee4b24c5d7fe759ce5ce0c2012f197bbbf1c04505001dc10c6a5",
+      "exists": true,
+      "binds_identity_vector": "verif release report (design-level)"
+    },
+    {
+      "name": "verification_release_report_run",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/release/verif_release_report.json",
+      "sha256": "d80ec51d9b6393658b252b146f0374a4ea3075e602b7636c60f811fd4db6b95d",
+      "exists": true,
+      "binds_identity_vector": "verif release report (run-1784211569)"
+    },
+    {
+      "name": "merged_coverage_db",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/system_merged.dat",
+      "sha256": "130738284e9df10102e715524483f6bdd44c8c4d93c9ee9f6061e66a763796a2",
+      "exists": true,
+      "binds_identity_vector": "dedup-merged system coverage DB (verilator 5.050)"
+    },
+    {
+      "name": "denominator_audit",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/denominator_audit.json",
+      "sha256": "4f9ff78895d4cd40af4e6d42da975373cfa83c6055c6ff9fd0a173f5ff807ad6",
+      "exists": true,
+      "binds_identity_vector": "FINAL denominators 907/1148/45636 (per-WP sum basis)"
+    },
+    {
+      "name": "coverage_eligibility_manifest",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/coverage_eligibility_manifest.json",
+      "sha256": "9fcd0c45af2c82c0532baeed8459fdf5f5ab6a3e89558c5afa87c343f8aaa94a",
+      "exists": true,
+      "binds_identity_vector": "single authorized M15 store_q.data/.check exclusion (0 pts)"
+    },
+    {
+      "name": "formal_freshness_check",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/freshness_check.json",
+      "sha256": "a5132af02044855994939223e7b299d9bfb536938b5056a2e41b693f735d1365",
+      "exists": true,
+      "binds_identity_vector": "formal 9/9 reuse binding to RTL-C-0009"
+    },
+    {
+      "name": "system_coverage_summary_STALE",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/system_coverage_summary.json",
+      "sha256": "ddc512c1dbbbb4efb3fd32c3fc4a52978ab3f701bd051ccca134a53719639066",
+      "exists": true,
+      "binds_identity_vector": "STALE denominators 888/1144 (merged-DB basis)"
+    },
+    {
+      "name": "coverage_metric_ledger_STALE",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/coverage_metric_ledger.json",
+      "sha256": "661bda2808b8a072de938cd417b123f804429d2f8cd6414f395652c7f2b4568b",
+      "exists": true,
+      "binds_identity_vector": "STALE denominators 888/1144 (merged-DB basis)"
+    }
+  ],
+  "identity_mismatches": [],
+  "identity_consistent": true
+}

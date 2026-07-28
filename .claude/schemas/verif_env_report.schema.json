@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verif_env_report.schema.json",
+  "title": "Verif Environment Report (cadence_harness)",
+  "description": "Environment-stage report: the frozen probe of every dynamic/formal/coverage backend the run will use, with resolved_path + version + smoke status so no worker silently falls back to an unpinned binary. Records IMC availability (drives the xcelium+IMC vs Verilator-coverage decision). Inlines verif_stage_envelope via allOf. bba-guru-verification refactor plan §8.2/§6.10.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "verif_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "verif_env_report"},
+    "stage": {"const": "env"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["backends", "imc_available"],
+      "properties": {
+        "backends": {
+          "type": "array",
+          "description": "One entry per probed backend (xcelium/verilator/icarus/jaspergold/imc). smoke_status not_available means the binary was absent or a signature mismatch — never silently promoted to available.",
+          "items": {
+            "type": "object",
+            "required": ["name", "smoke_status"],
+            "properties": {
+              "name": {"type": "string"},
+              "resolved_path": {"type": ["string", "null"], "description": "realpath of the binary that answered the probe."},
+              "version": {"type": ["string", "null"]},
+              "smoke_status": {"type": "string", "enum": ["passed", "failed", "not_available"]},
+              "license_status": {"type": ["string", "null"], "description": "checked-out | denied | not_required | unknown."}
+            }
+          }
+        },
+        "imc_available": {"type": "boolean", "description": "True = xcelium+IMC coverage path usable (primary). False = fall back to Verilator+verilator_coverage; the coverage report must record the gap."}
+      }
+    }
+  }
+}

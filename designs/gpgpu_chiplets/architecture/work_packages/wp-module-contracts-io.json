@@ -1,0 +1,61 @@
+{
+  "package_id": "wp-module-contracts-io",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Module contracts for IO/HIPI path: M10 HIPI endpoint, M11 HIPI CDC, M12 AXI CDC HIPI-to-mem",
+  "fact_classes": [
+    "hipi_module",
+    "hipi_cdc",
+    "io_module"
+  ],
+  "assigned_modules": [
+    "hipi_endpoint",
+    "hipi_cdc_bridge",
+    "axi_cdc_hipi_to_mem"
+  ],
+  "canonical_authority_ownership": [
+    "m10_contract",
+    "m11_contract",
+    "m12_contract"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/modules/io/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/idea/",
+    "architecture/contracts/system/"
+  ],
+  "retrieval_slice": [
+    "wiki/protocols/hipi/"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "HIPI selected profile parameters match idea",
+      "type": "consistency"
+    },
+    {
+      "check": "width conversion 8:1 ratio documented",
+      "type": "completeness"
+    },
+    {
+      "check": "HIPI CDC dual-domain per-leg (C3H) documented",
+      "type": "completeness"
+    },
+    {
+      "check": "all OI-HIPI-001..004 blockers annotated",
+      "type": "blocker_tracking"
+    }
+  ],
+  "output_schemas": [
+    "module_contract"
+  ],
+  "concurrency_group": "module-parallel",
+  "depends_on": [
+    "wp-system-arch"
+  ],
+  "invalidation_deps": [
+    "system_architecture",
+    "interconnect_contract"
+  ],
+  "owner_worker": "bba-arch-module-io",
+  "status": "completed"
+}

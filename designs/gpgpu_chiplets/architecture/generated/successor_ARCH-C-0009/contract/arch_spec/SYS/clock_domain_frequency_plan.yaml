@@ -1,0 +1,116 @@
+# GPGPU Chiplets — Clock Domain Frequency Plan (authoritative)
+# Source of truth for mas.json clock_domains[] + bb-create-sdc + bb-check-cdc.
+# Schema-aligned to parsed_idea.json; do not edit frequency values without new arch/profile revision.
+
+schema_version: 1
+profile_id: gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v2
+design_name: gpgpu_chiplets
+target_pdk: asap7
+current_gate: G2_ARCH
+next_gate: G3_MAS
+
+clock_plans:
+  CLKPLAN_F0_500:
+    status: authoritative
+    selection_state: selected
+    selectable_at_runtime: false
+    clk_sys_mhz: 500
+    clk_gpgpu_mhz: 500
+    clk_mem_mhz: 500
+    clk_hipi_mhz: 500
+    period_ns:
+      clk_sys: 2.0
+      clk_gpgpu: 2.0
+      clk_mem: 2.0
+      clk_hipi: 2.0
+    rule: sole authoritative functional plan; no strap/CSR/runtime selector
+
+evaluated_not_selected_clock_plans:
+  CLKPLAN_F1_1000:
+    clk_sys_mhz: 500
+    clk_gpgpu_mhz: 1000
+    clk_mem_mhz: 1000
+    clk_hipi_mhz: 1000
+    status: evaluated-not-selected
+    reason: "not required by frozen workload; no full-top post-route WNS/TNS, CTS, power/thermal, KPI bottleneck evidence"
+  CLKPLAN_F2_2000:
+    clk_sys_mhz: 500
+    clk_gpgpu_mhz: 2000
+    clk_mem_mhz: 2000
+    clk_hipi_mhz: 2000
+    status: evaluated-not-selected
+    reason: "0.5 ns digital period unsupported by workload need, frozen core, 1024-bit fabric, CTS, power, thermal closure evidence"
+
+functional_clock_domains:
+  - name: clk_sys
+    reset: rst_sys_n
+    freq_mhz: 500
+    period_ns: 2.0
+    owner: management/control/security/RAS/system CSR/AXI4-Lite control fabric/clock-reset monitor
+    relationship_default: asynchronous-to-all-other-functional-roots
+    always_available_management_domain: true
+  - name: clk_gpgpu
+    reset: rst_gpgpu_n
+    freq_mhz: 500
+    period_ns: 2.0
+    owner: gpgpu_subsystem_wrapper + frozen GPU core
+    relationship_default: asynchronous-to-all-other-functional-roots
+    frozen_core_rearchitecture_allowed: false
+  - name: clk_mem
+    reset: rst_mem_n
+    freq_mhz: 500
+    period_ns: 2.0
+    owner: 1024-bit AXI4 data fabric + memory-side CDC termination + dram_stack_controller + logical TSV digital shell
+    relationship_default: asynchronous-to-all-other-functional-roots
+    dram_timing_profile: fixed 500 MHz cycle contract
+  - name: clk_hipi
+    reset: rst_hipi_n
+    freq_mhz: 500
+    period_ns: 2.0
+    owner: HIPI AXI width converter + Packet/CN + PAIF/Flit/CRC9/ARQ (no ECC10/FEC) + link behavioral logic
+    relationship_default: asynchronous-to-all-other-functional-roots
+    paif_width_bits: 768
+    paif_ideal_payload_gbytes_per_second: 48
+
+ancillary_clock_interfaces:
+  - name: ref_clk
+    freq_mhz: 25
+    period_ns: 40.0
+    status: modeled-reference-input
+  - name: clk_hipi_sb
+    freq_mhz: 250
+    period_ns: 4.0
+    mode: SDR
+    status: authoritative
+  - name: hipi_tx_rx_forwarded_recovered
+    freq_mhz: 4000
+    period_ns: 0.25
+    mode: DDR
+    io_rate_gbps: 8
+    status: modeled-PHY-package-blackbox
+  - name: jtag_tck
+    nominal_freq_mhz: 25
+    max_freq_mhz: 50
+    status: authoritative-project-profile
+  - name: scan_shift_clk
+    max_freq_mhz: 50
+    status: authoritative-project-profile
+
+clock_selection_contract:
+  selection_mode: fixed architecture profile; no strap/CSR/runtime selector
+  mixed_frequency_combinations_allowed: false
+  runtime_dvfs_enabled: false
+  live_clock_switching_enabled: false
+  frequency_change_requires:
+    - new architecture and profile revision
+    - full system reset
+    - HIPI and DRAM reinitialization
+    - outstanding-state flush
+    - plan-matched SDC/MMMC
+    - plan-matched KPI manifest
+
+sdc_ownership_note: |
+  Synthesis owns SDC (policy SDC_OWNERSHIP). Architect never writes SDC.
+  bb-create-sdc derives SDC from this file + multiclock_mmmc_scenarios.yaml.
+
+open_item_ledger_ref: OI-CLK-001..006

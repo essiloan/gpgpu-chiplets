@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "lane": "A",
+  "run_tag": "run-1784681970-uaq-link-01",
+  "rtl_candidate_id": "RTL-C-0021",
+  "architecture_release_id": "ARCH-R-0003",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "generated_at": "2026-07-22T09:21:05",
+  "verdict": "A (rtl-needs-fix) \u2014 canonical is unique and RTL M12 pack is wrong",
+  "Q1_canonical_fault_code_unique_at_119_112": {
+    "answer": "YES \u2014 UNIQUELY frozen at envelope bits [119:112]",
+    "authority_sources": [
+      {
+        "file": "mas/interfaces/first_fault_event.yaml",
+        "lines": "44, 45, 94, 96",
+        "statement": "csr_record.fields.fault_code = { width: 8, rdl_field: FIRST_FAULT_CODE, payload_bits: 119:112 }; transport_envelope.layout = { event_epoch[167:152], launch_sequence[151:120], fault_code[119:112], requester_id[111:104], address[103:40], syndrome[39:8], reset_cause[7:0] }"
+      },
+      {
+        "file": "mas/M05_system_csr/MAS.md",
+        "lines": "39, 359",
+        "statement": "port mapping [119:112]=fault_code[7:0]; \u00a711.3.1 payload bit-map row"
+      },
+      {
+        "file": "mas/M01_gpgpu_chiplet_top/MAS.md",
+        "lines": "139, 140",
+        "statement": "\u00a77 envelope layout"
+      },
+      {
+        "file": "arch_spec/REG/system_registers.rdl",
+        "lines": "164, 296",
+        "statement": "FIRST_FAULT_CODE_t data[7:0]; instance @0x028"
+      },
+      {
+        "file": "arch_spec/ID/error_code.yaml",
+        "lines": "158, 166, 184, 194",
+        "statement": "first_fault_record_fields includes fault_code; capture_producers[0x35] lists M12; no 0x05/0x06 in fault_code_numeric_map"
+      }
+    ],
+    "conflicting_statement_found": false
+  },
+  "Q2_payload_151_144_meaning": {
+    "answer": "Low byte of launch_sequence[151:120] (i.e., launch_sequence[7:0])",
+    "authority_sources": [
+      {
+        "file": "mas/interfaces/first_fault_event.yaml",
+        "lines": "44, 94, 96, 328-329",
+        "statement": "launch_sequence = { width: 32, payload_bits: 151:120 }; fill_ownership.launch_sequence.owner = M08 (NOT M12)"
+      },
+      {
+        "file": "mas/M05_system_csr/MAS.md",
+        "lines": "39, 358",
+        "statement": "[151:120]=launch_sequence[31:0]"
+      },
+      {
+        "file": "mas/M01_gpgpu_chiplet_top/MAS.md",
+        "lines": "139, 152, 160",
+        "statement": "\u00a77 launch_sequence[151:120]; \u00a7F-10 aggregator writes m08_launch_sequence_snapshot_o"
+      },
+      {
+        "file": "mas/M12_hipi_mem_cdc_bridge/MAS.md",
+        "lines": "164",
+        "statement": "\u00a76 launch_sequence[31:0] = aggregator-filled, M12 contributes 0"
+      }
+    ],
+    "refutation_of_alternative": "No authority source supports payload[151:144] as fault_code."
+  },
+  "Q3_second_peer_authority_conflict": {
+    "answer": "NO",
+    "peer_level_conflicting_authority_count": 0,
+    "exhaustive_authority_list": [
+      "mas/interfaces/first_fault_event.yaml",
+      "mas/M05_system_csr/MAS.md",
+      "mas/M01_gpgpu_chiplet_top/MAS.md",
+      "arch_spec/REG/system_registers.rdl",
+      "arch_spec/ID/error_code.yaml",
+      "mas/M12_hipi_mem_cdc_bridge/MAS.md",
+      "mas/M12_hipi_mem_cdc_bridge/datapath.md",
+      "mas/M12_hipi_mem_cdc_bridge/FSM.md",
+      "mas/M12_hipi_mem_cdc_bridge/tasks.md"
+    ]
+  },
+  "bit_field_cross_reference": [
+    {
+      "field": "event_epoch",
+      "bits": "167:152",
+      "width": 16,
+      "rtl_match": true,
+      "rtl_evidence": "ff_payload_q[167:152] <= event_epoch_i"
+    },
+    {
+      "field": "launch_sequence",
+      "bits": "151:120",
+      "width": 32,
+      "rtl_match": false,
+      "rtl_evidence": "M12 writes 0x05/0x06 at [151:144] only (sv:261-262); clobbers launch_sequence[7:0]; [143:120] left 0. Authority owner is M08."
+    },
+    {
+      "field": "fault_code",
+      "bits": "119:112",
+      "width": 8,
+      "rtl_match": false,
+      "rtl_evidence": "M12 leaves [119:112] at 0; the 8-bit code is placed at [151:144] instead."
+    },
+    {
+      "field": "requester_id",
+      "bits": "111:104",
+      "width": 8,
+      "rtl_match": false,
+      "rtl_evidence": "left 0; authority value 0xF5"
+    },
+    {
+      "field": "address",
+      "bits": "103:40",
+      "width": 64,
+      "rtl_match": true,
+      "rtl_evidence": "left 0 (matches authority value 0)"
+    },
+    {
+      "field": "syndrome",
+      "bits": "39:8",
+      "width": 32,
+      "rtl_match": false,
+      "rtl_evidence": "left 0; authority requires {reserved[3:0], side, leg_id[2:0], stuck_epoch, new_epoch, old_epoch}"
+    },
+    {
+      "field": "reset_cause",
+      "bits": "7:0",
+      "width": 8,
+      "rtl_match": true,
+      "rtl_evidence": "left 0 (aggregator-filled from M02)"
+    }
+  ],
+  "conflicts": {
+    "authority_vs_authority": [],
+    "rtl_m12_vs_authority": [
+      {
+        "id": "RTL-M12-FF-01",
+        "kind": "wrong_bit_slice_for_fault_code",
+        "evidence": "hipi_mem_cdc_bridge.sv:261-262 packs into [151:144]; authority mandates [119:112]"
+      },
+      {
+        "id": "RTL-M12-FF-02",
+        "kind": "non_authority_fault_code_value",
+        "evidence": "emits 0x05/0x06; error_code.yaml reserves that block and authorizes M12 ONLY for 0x35"
+      },
+      {
+        "id": "RTL-M12-FF-03",
+        "kind": "dual_domain_split_not_implemented",
+        "evidence": "C3H F-05 requires independent hipi/mem bundles; RTL exposes a single scalar triple (sv:76-78)"
+      },
+      {
+        "id": "RTL-M12-FF-04",
+        "kind": "producer_fields_unsourced",
+        "evidence": "[143:120], [119:112], [111:104], [39:8] decode to 0 in M05 CSR readback"
+      }
+    ]
+  },
+  "m01_m05_consumption": {
+    "m01_aggregator": "Opaque 168-bit sample (rtl/top/gpgpu_chiplet_top.sv:822-840); bit-for-bit priority select across m03/m04/m08/m12/m11/m13/m14 bundles",
+    "m05_csr_readback": "Per-field canonical slices (rtl/ctrl/system_csr.sv:255-260); M05 reads FIRST_FAULT_CODE at [119:112] = 0x00 for every M12-origin fault",
+    "conclusion": "M01 and M05 are NOT defective; defect is entirely in M12 producer pack"
+  },
+  "disposition": {
+    "blocker_class": "AUTHORITY_VS_RTL_CONFLICT",
+    "route": "rtl-needs-fix",
+    "must_fix_items": [
+      "Move 8-bit code assignment from ff_payload_q[151:144] to ff_payload_q[119:112]",
+      "Replace 0x05/0x06 with 0x35 (EPOCH_HANDOFF_STALE) for both DR_FAULT and fifo_overflow paths (error_code.yaml reserves 0x00-0x0F; M12 authorized only for 0x35)",
+      "Source requester_id=0xF5 at [111:104]",
+      "Source syndrome={reserved[3:0], side, leg_id[2:0], stuck_epoch, new_epoch, old_epoch} at [39:8] (side=0 hipi / side=1 mem)",
+      "Leave launch_sequence[151:120]=0 (M12 contributes 0; aggregator fills from M08) and reset_cause[7:0]=0 (aggregator fills from M02)",
+      "Implement C3H F-05 dual-domain split (separate hipi-side and mem-side bundles) per M12 MAS \u00a76, OR obtain user-authorized MAS revision"
+    ]
+  }
+}

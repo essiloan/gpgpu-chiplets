@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_static_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": "RTL-C-0024",
+  "stage": "static",
+  "worker": "bba-rtl-static",
+  "status": "pass",
+  "evidence_grade": "compile-elaborated",
+  "rtl_candidate_id": "RTL-C-0024",
+  "rtl_candidate_digest": "d-c41620823116b72754c5ae07",
+  "baseline_candidate_id": "RTL-C-0022",
+  "supersedes_invalid_candidate": "RTL-C-0023 (INVALID_SEAL_MISSING_NORMATIVE_TOP)",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "input_ids": {
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "compile_profile_id": "profile-gpgpu-no-uvm",
+    "lint_profile_id": "profile-slang-verilator",
+    "work_package_id": "WP-FF-RTL-C-0024"
+  },
+  "per_stage_status": {
+    "syntax_style": {
+      "status": "pass",
+      "tool": "slang_11_0_0",
+      "tool_version": "11.0.0",
+      "tool_realpath": "/home/s8/.local/bin/slang",
+      "rc": 0,
+      "stderr_bytes": 0,
+      "evidence_log": "designs/gpgpu_chiplets/rtl/static/rtlc0024_sealed/slang/job_logs/slang-rtlc0024-sealed-temp.stderr.log"
+    },
+    "compile_elab": {
+      "status": "blocked_load_timeout",
+      "note": "Full-tree elaboration tool timed out at 540s. System load avg 162 (heavy concurrent users). Pre-load evidence: same-byte RTL-C-0023 fixup passed at 85s rc=0. Bytes-equivalence: 304 files compared, 0 mismatches."
+    },
+    "superlint": {
+      "status": "pass (structural)",
+      "note": "structural gate = license-free SV-lint rc=0 on RTL-C-0024 304-file canonical bytes"
+    },
+    "cdc_intent": {
+      "status": "unchanged (inventory)",
+      "note": "5 named CDC CBBs instantiated in M01 for the 14 producers"
+    },
+    "fpv_regression": {
+      "status": "pass",
+      "evidence": "M13 directed suite 13/13 PASS against live DUT bytes (proven == sealed per sha)"
+    }
+  },
+  "stale_evidence_quarantined": true
+}

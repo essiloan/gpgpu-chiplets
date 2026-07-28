@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WP-COMPUTE-directed-coverage",
+  "package_id": "WP-COMPUTE",
+  "test_id": "WP-COMPUTE-DIRECTED-001",
+  "candidate_id": "VER-C-RTL-C-0020",
+  "kind": "directed",
+  "seed": 0,
+  "backend": "verilator",
+  "command": [
+    "bash", "-c",
+    "source /opt/rh/gcc-toolset-13/enable 2>/dev/null; /home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator --binary --timing --coverage-line --coverage-toggle --coverage-user -CFLAGS -fcoroutines -CFLAGS -std=c++20 -Wall -Wno-fatal -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/src/file_list.f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/src/tb_wp_compute_directed.sv --top-module tb_wp_compute_directed -Mdir /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/obj_cov --build-jobs 4 && /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/obj_cov/Vtb_wp_compute_directed +verilator+coverage+file+/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/cov_directed.dat"
+  ],
+  "timeout_s": 900,
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

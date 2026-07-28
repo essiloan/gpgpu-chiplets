@@ -1,0 +1,85 @@
+{
+  "candidate_bound": true,
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "checks": {
+    "all_input_digests_resolved": true,
+    "compiler_schema_valid": true,
+    "dft_ppa_pkg_kpi_external_owner_tagged": true,
+    "e2e_scenario_ids": [
+      "E2E-COLD-BOOT",
+      "E2E-COMPLETION-READBACK",
+      "E2E-DECODE-EXEC",
+      "E2E-DRAIN-CANCEL-RESET",
+      "E2E-KERNEL-LAUNCH",
+      "E2E-MODEL-PROVISION"
+    ],
+    "e2e_scenarios_retained": 6,
+    "external_owner_tagged_count": 6,
+    "frozen_core_excluded": true,
+    "in_scope_all_mapped": true,
+    "no_uvm_adr_honored": true,
+    "package_ids": [
+      "WP-CLK",
+      "WP-COMPUTE",
+      "WP-CTRL",
+      "WP-DRAM",
+      "WP-LINK",
+      "WP-SYS"
+    ],
+    "required_six_e2e_present": true,
+    "requirements_mapped": 81,
+    "requirements_total": 81,
+    "threshold_conflicts": [],
+    "work_packages": 6,
+    "write_sets": [
+      "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/work/WP-CLK/**",
+      "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/work/WP-COMPUTE/**",
+      "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/work/WP-CTRL/**",
+      "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/work/WP-DRAM/**",
+      "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/work/WP-LINK/**",
+      "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/work/WP-SYS/**"
+    ],
+    "write_sets_disjoint": true
+  },
+  "coverage_scope": {
+    "denominator_exclusions": [
+      "EXC-FROZEN-GPGPU-CORE"
+    ]
+  },
+  "formal_must_prove_sets": [
+    "R-AXI-CHANNEL",
+    "R-CTRL-INGRESS",
+    "R-CMD-ATOMIC",
+    "R-HIPI-REPLAY",
+    "R-SRC-ID-REMAP",
+    "R-EXACTLY-ONCE"
+  ],
+  "formal_policy_required": true,
+  "methodology": "directed_sva_scoreboard_no_uvm",
+  "notes": [
+    "compiled by .claude/scripts/verification/compile_plan.py (deterministic)",
+    "companions are read-only projections of the compiled plan; no requirement/threshold/verdict authored by hand",
+    "MAPPING_NOT_CLOSURE enforced: every requirement status=unverified at contract stage",
+    "RTL-C-0031 carries SYS-079 wg_id packing regression guard (REV-007); directed to WP-COMPUTE T5"
+  ],
+  "plan_id": "22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063",
+  "primary_dynamic_backend": "verilator",
+  "profile_id": "system-gpgpu-no-uvm",
+  "rtl_candidate_id": "RTL-C-0031",
+  "schema_version": "1.0",
+  "secondary_dynamic_backend": "xcelium",
+  "source_hashes": {
+    "mas": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+    "profile": "959f074e9421c3db2e97718d8260c85f02b5e32be2c4d91be37e1c5c5a1c0944",
+    "rtl_manifest": "05c5d3303f145ed3d01a34d5c9d55884b0e1aca8acd26b00273dded8911ef836",
+    "seed": "70d7e488ab52d9a87aabcb4179443f7053d9ef270d46aa440cebb73d71f43148",
+    "traceability": "fbae964d3c1a7e462b3617551ce01b350ed9d5fa98b13801677a7b7060ca57a7"
+  },
+  "status": "pass",
+  "thresholds_locked": {
+    "branch": 80,
+    "line": 90,
+    "toggle": 70
+  },
+  "verif_candidate_id": "VER-c31-run-1784907886"
+}

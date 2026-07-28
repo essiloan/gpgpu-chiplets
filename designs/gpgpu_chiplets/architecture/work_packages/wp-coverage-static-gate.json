@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "package_id": "wp-coverage-static-gate",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Static gate over the coverage scope/eligibility contract: reverse-discovery denominator check (every instrumented point assigned to exactly one class), partition exact-sum check, unreachable-claim proof-basis check, negative-mutation resistance (product-control or datapath point injected into an exclusion must FAIL).",
+  "fact_classes": [],
+  "assigned_modules": [],
+  "canonical_authority_ownership": [],
+  "allowed_write_paths": [
+    "architecture/reports/coverage_static/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/architecture/contracts/coverage/"
+  ],
+  "retrieval_slice": [],
+  "acceptance_checks": [
+    {
+      "check": "partition sums reproduced from merged coverage DB; 0 unassigned residual or named residual present",
+      "type": "reproduce"
+    },
+    {
+      "check": "negative mutations (M15-ctrl / M08-datapath into exclusion) REJECTED",
+      "type": "mutation"
+    }
+  ],
+  "output_schemas": [
+    "architecture_static_report"
+  ],
+  "concurrency_group": "coverage-successor",
+  "depends_on": [
+    "wp-coverage-scope"
+  ],
+  "invalidation_deps": [
+    "coverage_scope_contract"
+  ],
+  "owner_worker": "bba-arch-static",
+  "status": "completed"
+}

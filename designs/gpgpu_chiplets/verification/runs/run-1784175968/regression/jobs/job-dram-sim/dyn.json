@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "error": "VERILATOR_SIM_EXIT_1",
+  "backend": "verilator",
+  "test_verdict": "fail",
+  "process_return_code": 1,
+  "completed": false,
+  "verdict_markers": {
+    "positive_verdict": false,
+    "run_complete": false,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "WP-DRAM",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-DRAM"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-DRAM"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-DRAM"
+      }
+    }
+  },
+  "log_path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-dram-sim/job-dram-sim_20260716_150525_2383308_206759/stdout.log",
+  "summary_path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-dram-sim/coverage_summary.txt"
+}

@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "error": "NO_POSITIVE_TEST_VERDICT",
+  "backend": "verilator",
+  "test_verdict": "unknown",
+  "process_return_code": 0,
+  "completed": true,
+  "verdict_markers": {
+    "positive_verdict": false,
+    "run_complete": true,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "M01_M03_M04_M05_M07_M16_M17_M18",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": 424,
+        "denominator": 495,
+        "pct": 85.7,
+        "backend": "verilator",
+        "scope": "M01_M03_M04_M05_M07_M16_M17_M18"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": 293,
+        "denominator": 374,
+        "pct": 78.3,
+        "backend": "verilator",
+        "scope": "M01_M03_M04_M05_M07_M16_M17_M18"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": 5074,
+        "denominator": 12336,
+        "pct": 41.1,
+        "backend": "verilator",
+        "scope": "M01_M03_M04_M05_M07_M16_M17_M18"
+      }
+    }
+  },
+  "log_path": "designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-CTRL/logs/sim_srcid.log",
+  "summary_path": "designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-CTRL/logs/coverage_summary.txt"
+}

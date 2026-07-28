@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/test_report.schema.json",
+  "title": "TestReport (cadence_harness)",
+  "$comment": "COMPATIBILITY VIEW. As of the bba-guru-verification Stage-0 refactor this artifact is no longer authored directly — it is GENERATED (projected) from verification_release_report.json, which is now the canonical verification signoff artifact (see verif_release_report.schema.json). The authoritative waiver path is verification_waiver_ledger.json (external, approver-signed); coverage_waiver.authorized here is DEPRECATED as a gate bypass and is retained ONLY for legacy chiplet_example byte-compat — new flows must relax a gate through the external waiver ledger, never by self-authorizing this field. All existing fields are preserved so legacy chiplet_example artifacts still validate.",
+  "description": "Verification stage report (compatibility view — generated from verification_release_report.json). Coverage layout identical to Babel (nested code_coverage.{line,branch,toggle}). DEFAULT stack = Xcelium (sim) + IMC (coverage) + JasperGold (formal SVA). sim_engine is chosen once up front via an IMC probe: 'xcelium' when IMC is installed (primary), 'verilator' when IMC is absent (fallback, real line/branch/toggle from verilator_coverage). On Chiplet_Server IMC binary is absent (license present) so the engine auto-selects verilator and coverage_path_note records the gap; install IMC to use the primary path. JasperGold formal SVA proof runs by default whenever the RTL has SVA (recorded under 'formal'). Gate thresholds: functional==100, line==100, branch>=95, toggle>=90.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["design_name", "functional_coverage", "code_coverage", "tests", "inputs", "iteration_count"],
+  "properties": {
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "functional_coverage": {"type": "number", "minimum": 0, "maximum": 100},
+    "code_coverage": {
+      "type": "object",
+      "required": ["line", "branch", "toggle"],
+      "properties": {
+        "line": {"type": "number", "minimum": 0, "maximum": 100},
+        "branch": {"type": "number", "minimum": 0, "maximum": 100},
+        "toggle": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "tests": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string"},
+          "status": {"type": "string", "enum": ["pass", "fail", "skip"]}
+        }
+      }
+    },
+    "uncovered_bins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group": {"type": "string"},
+          "bin": {"type": "string"},
+          "hits": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "sim_engine": {"type": "string", "enum": ["xcelium", "verilator"], "default": "xcelium"},
+    "coverage_path_note": {"type": "string", "description": "Optional. Explains the coverage source when it is not the default xcelium+IMC path — e.g. the IMC-absent Verilator+cpp fallback. Set whenever sim_engine=verilator due to IMC absence so the install gap is visible."},
+    "formal": {
+      "type": "object",
+      "description": "Optional but DEFAULT-on whenever the RTL contains SVA assert property. JasperGold formal proof evidence (engine-independent — runs in both xcelium and verilator paths).",
+      "required": ["tool", "ran"],
+      "properties": {
+        "tool": {"type": "string", "enum": ["jaspergold"]},
+        "ran": {"type": "boolean"},
+        "proven": {"type": "integer", "minimum": 0},
+        "falsified": {"type": "integer", "minimum": 0},
+        "unknown": {"type": "integer", "minimum": 0},
+        "must_prove_not_proven": {"type": "integer", "minimum": 0, "description": "Count of must-prove properties NOT in a satisfying terminal state (assert→proven, cover→covered). The synth gate _verif_formal_required_ok requires 0 when formal_required=true; projected from the formal fan-in, never hand-set."},
+        "report_path": {"type": "string"}
+      }
+    },
+    "formal_required": {"type": "boolean", "description": "Projected from the verification profile's formal_policy.required. When true, the synth gate requires formal.ran=true and formal.must_prove_not_proven=0."},
+    "coverage_targets": {
+      "type": "object",
+      "description": "Projected from the verification profile's coverage_targets — the SINGLE threshold authority (§5.10). The synth-side test gate reads these instead of a hardcoded floor; absent ⇒ legacy strict floor (functional 100 / line 100 / branch 95 / toggle 90) for chiplet_example byte-compat.",
+      "properties": {
+        "functional": {"type": "number", "minimum": 0, "maximum": 100},
+        "line": {"type": "number", "minimum": 0, "maximum": 100},
+        "branch": {"type": "number", "minimum": 0, "maximum": 100},
+        "toggle": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "iteration_count": {"type": "integer", "minimum": 0, "maximum": 8},
+    "coverage_waiver": {
+      "type": "object",
+      "description": "DEPRECATED gate bypass — retained only for legacy chiplet_example byte-compat. The authoritative waiver path is now the EXTERNAL verification_waiver_ledger.json (approver-signed, scoped to a candidate_id; report authors cannot self-authorize). Historically the ONLY machine-checkable way to bypass the coverage gate when it cannot be met: the test gate honors coverage_waiver.authorized (see gate_runner _cov_or_waiver) and records the bypass as a debt warning. A handoff-md 'coverage_gate: WAIVED' note alone no longer bypasses (harness audit §3.4 / P1.10). New flows must NOT rely on this field.",
+      "required": ["authorized", "reason"],
+      "properties": {
+        "authorized": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1},
+        "debt": {"type": "string"},
+        "authorized_by": {"type": "string"},
+        "authorized_at": {"type": "string"}
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "description": "Optional. Reusable lessons captured from this verification run, written via /bb-capture-lesson into wiki/lessons/verification/. Enforced by the gate predicate lesson_captured and the PreToolUse hook bb-hook-handoff-lesson-check: at least one entry with a non-empty path, OR lessons_declined.reason.",
+      "items": {
+        "type": "object", "required": ["path"],
+        "properties": {
+          "path":  {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "kind":  {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]},
+          "stage": {"type": "string"}
+        }
+      }
+    },
+    "lessons_declined": {
+      "type": "object",
+      "description": "Optional. Explicit justified opt-out of lesson capture for this run (modeled on coverage_waiver). Required by the lesson_captured predicate when lessons[] is empty — a trivial stage is not forced to emit noise, but the decision must be explicit and auditable.",
+      "required": ["reason"],
+      "properties": {
+        "reason":      {"type": "string", "minLength": 1},
+        "declined_by": {"type": "string"},
+        "declined_at": {"type": "string"}
+      }
+    },
+    "inputs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    }
+  }
+}

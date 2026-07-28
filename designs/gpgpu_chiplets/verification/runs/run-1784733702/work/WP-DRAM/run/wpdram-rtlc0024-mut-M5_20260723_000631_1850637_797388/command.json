@@ -1,0 +1,17 @@
+{
+  "job_id": "wpdram-rtlc0024-mut-M5",
+  "test_id": "WP_DRAM_MUT_M5_S14",
+  "backend": "verilator",
+  "command": [
+    "bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/wp_dram_build.sh",
+    "S14",
+    "M5"
+  ],
+  "command_digest": "1acf3a4c11e68253da08fda4b0a29abc625aebc047a71a7416aa25d7f653cb1e",
+  "timeout_s": 1200,
+  "candidate_id": "RTL-C-0024",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

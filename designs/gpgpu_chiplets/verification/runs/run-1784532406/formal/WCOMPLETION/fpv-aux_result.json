@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "fpv-aux",
+    "test_id": "fpv-aux-RTL-C-0018",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0018",
+    "command_digest": "d2e9acadd5962ca4521b4e688bca8971c49975c4b3add600039448e8bfbf999e",
+    "started_at": "2026-07-20T14:46:34.410422+00:00",
+    "ended_at": "2026-07-20T14:59:23.091041+00:00",
+    "timeout_s": 2000,
+    "process_return_code": -15,
+    "signal": 15,
+    "compile_status": "pass",
+    "elaboration_status": "pass",
+    "simulation_status": "fail",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_proj_aux_job_logs/fpv-aux_20260720_224634_4097223_67500",
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "missing_outputs": []
+}

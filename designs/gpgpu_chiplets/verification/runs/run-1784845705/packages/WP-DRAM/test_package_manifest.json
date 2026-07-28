@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-DRAM",
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-DRAM/src/tb_wp_dram_pkg.sv",      "sha256": "b2e187a49c1ee8ba20b6e945b3ad407d5363e76c7a11452b2df31968a5b1c850"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-DRAM/src/tb_wp_dram.sv",          "sha256": "befff6f744d8cfaf28fd456257a527e6e1149d80ff6f15ee44175b60732c92f1"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-DRAM/src/tb_wp_dram_scoreboard.sv","sha256": "12dcdf93d398d1cac66f79b5f0cd816b7ed62b3c6c286a7a5a8e034d3ab39582"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-DRAM/src/tb_wp_dram_sva.sv",      "sha256": "6baaf9d27a1e09462283cbecbf44ced9636cbb36bdd627b92d555b1c2d5763b7"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-DRAM/src/file_list.f",           "sha256": "25a4f7e572ca522e9c5df38188051cb7f2c227b9cf04a3e648d6a49427085af2"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-DRAM/run.sh",                   "sha256": "eb56253c24cf8822984b52c3646eb52dcb49be8e47a4f1a45b380aa5cf94e433"}
+  ],
+  "tests": [
+    {"test_id": "T_COLD_BOOT",            "kind": "directed", "seed_policy": null},
+    {"test_id": "T_WRITE_DISPATCH",       "kind": "directed", "seed_policy": null},
+    {"test_id": "T_READ_BACK",            "kind": "directed", "seed_policy": null},
+    {"test_id": "T_BID_RID_CONSERVE",     "kind": "directed", "seed_policy": null},
+    {"test_id": "T_REFRESH_NO_STARVE",    "kind": "directed", "seed_policy": null},
+    {"test_id": "T_LAT_NO_ALIAS",         "kind": "directed", "seed_policy": null},
+    {"test_id": "T_RANDOM_TRAFFIC",       "kind": "random",   "seed_policy": "fixed", "seed": 3221344478},
+    {"test_id": "T_BID_RID_INORDER_FIFO", "kind": "directed", "seed_policy": null,   "added_in": "VB-03", "purpose": "differential proof: 3 distinct AWIDs/ARIDs back-to-back, OLD oracle bid_mm>=1, NEW queue oracle bid_mm==0"}
+  ],
+  "checkers": [
+    "bb_test_begin",
+    "bb_check",
+    "bb_test_end_RECORDS_ONLY_no_finish_since_VB02",
+    "bb_suite_end_single_finish_site",
+    "bb_progress_boot_diagnostic",
+    "S1_accept_vs_retire_conservation",
+    "S2_BID_eq_AWID_and_RID_eq_ARID_VB03_queue_oracle",
+    "S2_legacy_live_signal_differential_witness_bid_mm_legacy_cnt_rid_mm_legacy_cnt",
+    "S3_write_dispatch_landed_on_M15",
+    "S4_layer_bijection_payload_match",
+    "inorder_fifo_b_retired",
+    "inorder_fifo_r_retired",
+    "inorder_fifo_legacy_diff_WARN_only",
+    "P_INIT_DONE",
+    "P_SCRUB_TIMER_not_pinned"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"name": "cp_state",        "kind": "coverpoint", "bins": ["reset","init","ready","degraded","failed"]},
+      {"name": "cp_op",           "kind": "coverpoint", "bins": ["nop","read","write","refresh","activate","precharge","scrub","other"]},
+      {"name": "cp_layer_wr",     "kind": "coverpoint", "bins": ["l0","l1","l2","l3"]},
+      {"name": "cp_layer_rd",     "kind": "coverpoint", "bins": ["l0","l1","l2","l3"]},
+      {"name": "cp_aw_hs",        "kind": "coverpoint", "bins": ["accept","idle"]},
+      {"name": "cp_ar_hs",        "kind": "coverpoint", "bins": ["accept","idle"]},
+      {"name": "cp_b_hs",         "kind": "coverpoint", "bins": ["retire","idle"]},
+      {"name": "cp_r_hs",         "kind": "coverpoint", "bins": ["retire","idle"]},
+      {"name": "cp_ecc_ce",       "kind": "coverpoint", "bins": ["seen","none"]},
+      {"name": "cp_ecc_ue",       "kind": "coverpoint", "bins": ["seen","none"]},
+      {"name": "cp_scrub_active", "kind": "coverpoint", "bins": ["on","off"]},
+      {"name": "cr_state_op",     "kind": "cross", "operands": ["cp_state","cp_op"]},
+      {"name": "cr_layer_wr_rd",  "kind": "cross", "operands": ["cp_layer_wr","cp_layer_rd"]}
+    ],
+    "exclusions": [
+      {"bin": "cp_state.degraded, cp_state.failed", "reason": "require thermal/power fault injection; out of WP-DRAM scope (DFT/RAS evidence owner). Candidate — approval belongs to bba-verif-coverage + external ledger."},
+      {"bin": "cp_ecc_ce.seen, cp_ecc_ue.seen",     "reason": "ECC error injection needs directed fault-injection test (SYS-010); not in current directed suite. Candidate — see Q-WP-DRAM-VB02-02."}
+    ]
+  },
+  "watchdog_timeout_s": 240,
+  "change_binding": {
+    "change_id": "VB-03",
+    "change_class": "TB_ORACLE_DEFECT_FIX",
+    "predecessor_change_id": "VB-02",
+    "predecessor_finding_resolved": "FINDING-WP-DRAM-VB02-01",
+    "root_cause_adjudicated": "TB oracle bug (parent-coordinator adjudication: candidate b, NOT RTL). RTL M14 B-FIFO discipline intact — no rtl-needs-fix.",
+    "rtl_defect_suspected": false
+  }
+}

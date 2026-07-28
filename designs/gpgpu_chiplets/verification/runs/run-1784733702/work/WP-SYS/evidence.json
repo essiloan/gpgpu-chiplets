@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784733834",
+  "run_tag": "run-1784733702",
+  "evidence_grade": "tool-executed",
+  "candidate": {
+    "verif_candidate_id": "RTL-C-0024",
+    "rtl_candidate_id": "RTL-C-0024",
+    "candidate_digest": "d-c41620823116b72754c5ae07"
+  },
+  "engine": {
+    "requested": "verilator",
+    "actual": "verilator-5.050"
+  },
+  "qualifications": {
+    "manifest_schema_valid": true,
+    "checkers_emit_markers": true,
+    "every_test_has_finite_timeout": true,
+    "random_tests_record_seed": true,
+    "coverage_model_enumerated": true,
+    "no_frozen_rtl_edit": true,
+    "write_scope_respected": true,
+    "local_selftest_built": true,
+    "local_selftest_markers_fired": true,
+    "orphan_count_zero": true
+  },
+  "inputs": [
+    {
+      "path": "work/WP-SYS/test_package_manifest.json",
+      "sha256": "b6fc918c643188e749138cdd4d87bf09eddfee5a459e16bacef8ae3b46679ba3",
+      "role": "test_package_manifest"
+    },
+    {
+      "path": "work/WP-SYS/inventory.json",
+      "sha256": "c3c69216fd46734c694a5fa9b9da6bb479d2146b6c3571824623a75d025eacda",
+      "role": "inventory"
+    },
+    {
+      "path": "work/WP-SYS/self_test.json",
+      "sha256": "9230a82dc13cc583a59f82629edaada0105544f1f5992994b1eaef047376f803",
+      "role": "self_test"
+    }
+  ],
+  "outputs": [],
+  "metrics": {
+    "package_id": "WP-SYS",
+    "tests": [
+      {
+        "test_id": "WP-SYS-E2E-FF-CONSERVATION",
+        "kind": "directed"
+      }
+    ],
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "compile_status": "pass",
+    "lint_status": "pass",
+    "checker_count": 22,
+    "property_count": 4,
+    "coverpoint_count": 9,
+    "exclusion_candidate_count": 1,
+    "selftest_verdict": "fail",
+    "selftest_process_rc": 0,
+    "orphan_count": 0,
+    "requirement_delta": [
+      {
+        "req_id": "SYS-078",
+        "reason": "provisioning-fence commit ordering is a WP-COMPUTE-owned deep CSR/doorbell path; the top io_host_req_bits[351:0] ingress packing is not exercised to commit from this package boundary."
+      },
+      {
+        "req_id": "SYS-079",
+        "reason": "doorbell exactly-once + BID==AWID/RID==ARID round-trip is WP-COMPUTE-owned; GPU-stub launch FSM proven reachable but boundary doorbell packing not driven."
+      },
+      {
+        "req_id": "SYS-081",
+        "reason": "scenario matrix negative rows (profile-mismatch, memory-UE, HIPI-retrain, DFT-entry/exit, thermal-containment) require deep fault injection unreachable through the top boundary; observed as structural monitors only."
+      },
+      {
+        "req_id": "SYS-038",
+        "reason": "completion-readback CSR value scoreboard blocked: cold-boot reset-release deadlock (RTL_FUNCTIONAL_BUG below) prevents the design leaving reset, so downstream completion path cannot be exercised."
+      },
+      {
+        "req_id": "SYS-001",
+        "reason": "cold-boot sequence checker authored + fires, but the design never leaves reset due to the M02/M03 reset-release deadlock (blocking RTL finding); scenario cannot pass until RTL fix."
+      }
+    ]
+  },
+  "failure": {
+    "failure_class": "assertion_failure",
+    "blocking": true,
+    "summary": "Package builds + lints clean + markers fire (rc 0), but the self-test surfaced a CRITICAL candidate-affecting RTL reset-release deadlock (WP-SYS-FIND-RESET-RELEASE-DEADLOCK). Not a clean pass; routed rtl-needs-fix. No RTL edited (no write authority)."
+  },
+  "change_request": {
+    "route": "rtl-needs-fix",
+    "owner": "rtl",
+    "candidate_id": "RTL-C-0024",
+    "finding_id": "WP-SYS-FIND-RESET-RELEASE-DEADLOCK",
+    "classification": "rtl_bug",
+    "severity": "critical"
+  },
+  "provenance": {
+    "worker": "bba-verif-test-author",
+    "package_id": "WP-SYS",
+    "depth": 1
+  }
+}

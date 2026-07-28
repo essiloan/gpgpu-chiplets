@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "run_tag": "run-1784602218",
+  "rtl_candidate_id": "RTL-C-0018",
+  "profile_id": "system-gpgpu-no-uvm",
+  "backend": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "gcc_toolset": "/opt/rh/gcc-toolset-13/enable (--timing -CFLAGS -fcoroutines per verilator_timing_gcc13_recipe)"
+  },
+  "timestamp": "2026-07-21T12:30:00",
+  "overall_status": "fail",
+  "overall_reason": "verilator build phase incomplete: obj_dir contains emitted .cpp/.o compilation artifacts but no Vtb_wp_sys_e2e executable was produced, build log is 0 bytes, no sim log, no coverage.dat. Self-test gate requires rc==0 build + marker fire; cannot confirm markers fire.",
+  "results": [
+    {
+      "testbench": "tb_wp_sys_e2e",
+      "tb_file": "tb_wp_sys_e2e.sv",
+      "top": "tb_wp_sys_e2e",
+      "suite": "e2e",
+      "compile_rc": null,
+      "compile_rc_note": "build did not finish; no exit code recorded (build log 0 bytes). obj_dir has 1076 generated .cpp/.o artifacts (verilation + cc occurred) but link/final step never produced the Vtb_wp_sys_e2e binary.",
+      "sim_rc": null,
+      "sim_rc_note": "sim never started: Vtb_wp_sys_e2e binary absent.",
+      "markers": {
+        "test_begin_count": 0,
+        "check_count": 0,
+        "check_pass": 0,
+        "check_fail": 0,
+        "test_end_count": 0,
+        "verilator_run_complete": false,
+        "exit_rc": null
+      },
+      "verdict": "not_run",
+      "log_path": "logs/sim_e2e.log (absent)",
+      "build_log_path": "logs/verilator_build_e2e.log (0 bytes)"
+    }
+  ],
+  "artifact_evidence": {
+    "obj_dir_entries": 1076,
+    "obj_dir_has_executable": false,
+    "build_log_bytes": 0,
+    "sim_log_exists": false,
+    "coverage_dat_exists": false,
+    "verilator_coverage_backend": "verilator_coverage (license-free, IMC-absent per capability manifest cap-16ad36278d5e660c)"
+  },
+  "notes": [
+    "This is a partial build proof, NOT a regression. The build phase produced partial obj_dir artifacts but never completed the link step that yields the Vtb_wp_sys_e2e executable.",
+    "The local self-test gate requires: (a) rc==0 build, (b) rc==0 sim with markers fire (BB_TEST_BEGIN/CHECK/END + VERILATOR_RUN_COMPLETE + exit:0). Neither is met; overall_status=fail.",
+    "Marker protocol is present in source (BB_TEST_BEGIN test_id=WP-SYS-E2E-CONSERVATION seed=0 candidate=... + 21 BB_CHECK observation points + BB_TEST_END verdict=...) but could not be confirmed to fire because sim never ran.",
+    "Honest status recorded per MACHINE_VERDICT policy: never mark failing/incomplete as PASS."
+  ]
+}

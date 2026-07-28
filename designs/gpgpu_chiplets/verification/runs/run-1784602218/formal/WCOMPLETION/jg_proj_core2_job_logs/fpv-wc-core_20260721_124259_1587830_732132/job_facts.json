@@ -1,0 +1,13 @@
+{
+  "failure_class": "elaboration_error",
+  "retry": {
+    "auto_retry": false,
+    "handling": "return to test author / RTL owner"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/formal/WCOMPLETION/jg_proj_core2_job_logs/fpv-wc-core_20260721_124259_1587830_732132",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/formal/WCOMPLETION/jg_proj_core2_job_logs/fpv-wc-core_20260721_124259_1587830_732132/replay.sh"
+}

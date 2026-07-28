@@ -1,0 +1,58 @@
+{
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "engine": "verilator",
+  "markers": {
+    "begin": 8,
+    "check": 18,
+    "end": 9,
+    "suite_summary": 1
+  },
+  "package_id": "WP-DRAM",
+  "rtl_candidate_id": "RTL-C-0031",
+  "run_tag": "run-1784907886",
+  "self_test_rc": 0,
+  "self_test_status": "pass",
+  "sim_rc": 0,
+  "stages": {
+    "coverage": {
+      "produced": true,
+      "rc": 0
+    },
+    "frontend": {
+      "argv": [
+        "/home/s8/.local/bin/verilator",
+        "--cc",
+        "--coverage",
+        "--assert",
+        "--timing",
+        "--main",
+        "-CFLAGS",
+        "-fcoroutines",
+        "--public-flat-rw",
+        "-Wno-fatal",
+        "-Wno-WIDTH",
+        "-Wno-UNOPTFLAT",
+        "-Wno-UNSIGNED",
+        "-Wno-CASEINCOMPLETE",
+        "-Wno-TIMESCALEMOD",
+        "-Wno-PINMISSING",
+        "-f",
+        "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/src/file_list.f",
+        "--top-module",
+        "tb_wp_dram",
+        "-Mdir",
+        "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/build/obj_dir"
+      ],
+      "rc": 0
+    },
+    "link": {
+      "rc": 0
+    },
+    "make": {
+      "rc": 0
+    },
+    "sim": {
+      "rc": 0
+    }
+  }
+}

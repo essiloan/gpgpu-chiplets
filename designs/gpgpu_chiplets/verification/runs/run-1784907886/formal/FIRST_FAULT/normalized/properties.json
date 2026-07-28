@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "FIRST_FAULT",
+  "properties": [
+    {
+      "property_id": "FIRST_FAULT_EXACTLY_ONCE_WINNER_ACK",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "FIRST_FAULT_ACK_TARGETS_WINNER",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "FIRST_FAULT_STALE_ACK_TARGETS_WINNER",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "FIRST_FAULT_FIRST_EVENT_WINS",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "Hp",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "COV_LIVE_EVENT",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "bound": "1"
+    },
+    {
+      "property_id": "COV_STALE_EVENT",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "N",
+      "bound": "1"
+    },
+    {
+      "property_id": "COV_LIVE_CLEAR",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "N",
+      "bound": "2"
+    },
+    {
+      "property_id": "COV_TWO_LEGS_PRESENT",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "bound": "1"
+    },
+    {
+      "property_id": "all",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

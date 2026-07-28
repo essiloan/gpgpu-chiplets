@@ -1,0 +1,21 @@
+{
+  "name": "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+  "partition": "WCOMPLETION",
+  "status": "falsified",
+  "engine": "Tri",
+  "runtime_s": 61.6,
+  "depth_or_bound": 4098,
+  "cex_ref": {
+    "bound_cycles": 4098,
+    "engine": "Tri",
+    "found_by_incidental_trace": "wp_wcompletion_fpv_top.g_wprop[22].P7_SAT:precondition1",
+    "source": "WCOMPLETION/fpv_proj/jg.log IPF055 line 5442",
+    "classification": "verification-owned FPV ghost-harness property (P_ALLOC_SINGLE_ARM is a worker-authored allocator single-arm lemma on the ghost model ghost_valid == !lat_valid_q); CEX at induction depth-boundary; NOT a canonical must_prove property; RTL bytes (dram_stack_controller sha 27c5fe93) unchanged from prior rounds; routes to verification re-author OR escalate-user for typed-debt authorization"
+  },
+  "assumptions_count": 5,
+  "must_prove": false,
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "prior_debt_adjudication": "Worker-authored allocator single-arm lemma. Related to prior MR1/P_ALLOC_NO_LIVE_REUSE mutation-resistance debt."
+}

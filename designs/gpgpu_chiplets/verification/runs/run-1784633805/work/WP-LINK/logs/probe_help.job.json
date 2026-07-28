@@ -1,0 +1,11 @@
+{
+  "job_id": "probe_help",
+  "command": ["bash", "-c", "/home/s8/.local/bin/verilator --help 2>&1 | grep -iE 'coverage'"],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-LINK",
+  "timeout_s": 60,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-LINK/logs",
+  "expect_rc": 0
+}

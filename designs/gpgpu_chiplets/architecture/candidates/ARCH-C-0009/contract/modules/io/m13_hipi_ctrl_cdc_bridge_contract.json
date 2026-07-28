@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "module_id": "M13",
+  "module_name": "hipi_ctrl_cdc_bridge",
+  "package_id": "wp-module-contracts-io",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "description": "CDC bridge from clk_hipi to clk_sys for HIPI in-band control-path AXI4-Lite. Uses request/response mailbox pair (cbb_req_ack_sync) with single-outstanding semantics. Carries link-local sideband events and link/status snapshot.",
+  "source_clock_domain": "clk_hipi",
+  "destination_clock_domain": "clk_sys",
+  "source_reset": "rst_hipi_n (async assert, clk_hipi sync release)",
+  "destination_reset": "rst_sys_n (async assert, clk_sys sync release)",
+  "frequency_mhz": 500,
+  "binding_decisions": [
+    "UD-001: HIPI physical params normative with blocker-annotation",
+    "UD-005: incremental migration, reuse stable names"
+  ],
+  "cdc_crossing_id": "CDC-04",
+  "crossing_primitive": "2x cbb_req_ack_sync (request mailbox 120-bit clk_hipi->clk_sys + response mailbox 51-bit clk_sys->clk_hipi)",
+  "direction": "bidirectional (full-duplex request/response)",
+  "mailbox_params": {
+    "request": {
+      "width": 120,
+      "sync_stages": 2,
+      "direction": "clk_hipi -> clk_sys",
+      "packing": "epoch[15:0] + is_write[0] + addr[63:0] + prot[2:0] + wdata[31:0] + wstrb[3:0]",
+      "field_breakdown": {
+        "epoch": {
+          "bits": "119:104",
+          "width": 16
+        },
+        "is_write": {
+          "bits": "103",
+          "width": 1
+        },
+        "addr": {
+          "bits": "102:39",
+          "width": 64
+        },
+        "prot": {
+          "bits": "38:36",
+          "width": 3
+        },
+        "wdata": {
+          "bits": "35:4",
+          "width": 32
+        },
+        "wstrb": {
+          "bits": "3:0",
+          "width": 4
+        }
+      }
+    },
+    "response": {
+      "width": 51,
+      "sync_stages": 2,
+      "direction": "clk_sys -> clk_hipi",
+      "packing": "epoch[15:0] + is_read[0] + resp[1:0] + rdata[31:0]",
+      "field_breakdown": {
+        "epoch": {
+          "bits": "50:35",
+          "width": 16
+        },
+        "is_read": {
+          "bits": "34",
+          "width": 1
+        },
+        "resp": {
+          "bits": "33:32",
+          "width": 2
+        },
+        "rdata": {
+          "bits": "31:0",
+          "width": 32
+        }
+      }
+    }
+  },
+  "preserves": [
+    "lifecycle/access policy",
+    "quiescent HIPI/JTAG ingress handover",
+    "read response correlation",
+    "sticky event no-loss",
+    "epoch match between request and response"
+  ],
+  "constraints": [
+    "single outstanding (global max 1 accepted operation)",
+    "event pulse stretcher/handshake for link-local sideband events",
+    "coherent snapshot for link status",
+    "AW/W half-transaction blocks owner handover until complete",
+    "LOCKED state: no JTAG bus ownership (M13 path inactive in LOCKED)"
+  ],
+  "ports": [
+    {
+      "name": "clk_hipi",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "clock (source side)"
+    },
+    {
+      "name": "rst_hipi_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "async_reset_active_low (source)"
+    },
+    {
+      "name": "clk_sys",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "clock (destination side)"
+    },
+    {
+      "name": "rst_sys_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "async_reset_active_low (destination)"
+    },
+    {
+      "name": "s_axil_aw_addr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AW (from M11 hipi_endpoint ctrl path)"
+    },
+    {
+      "name": "s_axil_aw_prot",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AW PROT"
+    },
+    {
+      "name": "s_axil_aw_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AW valid"
+    },
+    {
+      "name": "s_axil_aw_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AW ready"
+    },
+    {
+      "name": "s_axil_w_data",
+      "direction": "input",
+      "width": 32,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite W data"
+    },
+    {
+      "name": "s_axil_w_strb",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite W strobe"
+    },
+    {
+      "name": "s_axil_w_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite W valid"
+    },
+    {
+      "name": "s_axil_w_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite W ready"
+    },
+    {
+      "name": "s_axil_b_resp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite B response"
+    },
+    {
+      "name": "s_axil_b_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite B valid"
+    },
+    {
+      "name": "s_axil_b_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite B ready"
+    },
+    {
+      "name": "s_axil_ar_addr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AR"
+    },
+    {
+      "name": "s_axil_ar_prot",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AR PROT"
+    },
+    {
+      "name": "s_axil_ar_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AR valid"
+    },
+    {
+      "name": "s_axil_ar_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AR ready"
+    },
+    {
+      "name": "s_axil_r_data",
+      "direction": "output",
+      "width": 32,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite R data"
+    },
+    {
+      "name": "s_axil_r_resp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite R response"
+    },
+    {
+      "name": "s_axil_r_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite R valid"
+    },
+    {
+      "name": "s_axil_r_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite R ready"
+    },
+    {
+      "name": "m_axil_aw_addr",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite AW (to M06 ctrl_ingress_mux)"
+    },
+    {
+      "name": "m_axil_aw_prot",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite AW PROT"
+    },
+    {
+      "name": "m_axil_aw_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite AW valid"
+    },
+    {
+      "name": "m_axil_aw_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite AW ready"
+    },
+    {
+      "name": "m_axil_w_data",
+      "direction": "output",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite W data"
+    },
+    {
+      "name": "m_axil_w_strb",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite W strobe"
+    },
+    {
+      "name": "m_axil_w_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite W valid"
+    },
+    {
+      "name": "m_axil_w_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite W ready"
+    },
+    {
+      "name": "m_axil_b_resp",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite B response"
+    },
+    {
+      "name": "m_axil_b_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite B valid"
+    },
+    {
+      "name": "m_axil_b_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite B ready"
+    },
+    {
+      "name": "m_axil_ar_addr",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite AR"
+    },
+    {
+      "name": "m_axil_ar_prot",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite AR PROT"
+    },
+    {
+      "name": "m_axil_ar_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite AR valid"
+    },
+    {
+      "name": "m_axil_ar_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite AR ready"
+    },
+    {
+      "name": "m_axil_r_data",
+      "direction": "input",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite R data"
+    },
+    {
+      "name": "m_axil_r_resp",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite R response"
+    },
+    {
+      "name": "m_axil_r_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite R valid"
+    },
+    {
+      "name": "m_axil_r_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite R ready"
+    },
+    {
+      "name": "link_event_i",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_hipi",
+      "protocol": "link-local sideband event pulses (stretched/handshake to clk_sys)"
+    },
+    {
+      "name": "link_event_o",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_sys",
+      "protocol": "synchronized link events to M03/M05"
+    },
+    {
+      "name": "link_status_snapshot_i",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_hipi",
+      "protocol": "link health snapshot from M11 (request-captured to clk_sys)"
+    },
+    {
+      "name": "link_status_snapshot_o",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "coherent link status in clk_sys domain"
+    },
+    {
+      "name": "event_epoch_i",
+      "direction": "input",
+      "width": 16,
+      "domain": "clk_hipi",
+      "protocol": "epoch broadcast (synchronized to clk_hipi)"
+    },
+    {
+      "name": "first_fault_evt_payload_o",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_hipi",
+      "protocol": "valid-only pulse",
+      "description": "First-fault event payload to M01 aggregator leg 5 (ctrl-path timeout/protocol errors)"
+    }
+  ],
+  "counters": [
+    {
+      "name": "drain_abort_count",
+      "width_bits": 6,
+      "threshold": 32,
+      "compare": ">=",
+      "compare_note": "counter[5:0] >= 6'd32; C3F fix: widened from [4:0], compare changed == to >=",
+      "action": "FATAL drain-abort escalation + first-fault event emitted on first_fault_evt_payload_o (leg 5 to M01)"
+    }
+  ],
+  "first_fault_production": {
+    "producer": true,
+    "leg_id": 5,
+    "target": "M01 (m01_first_fault_aggregator)",
+    "connection_ref": "CONN-031",
+    "events": [
+      "ctrl_mailbox_timeout",
+      "ctrl_protocol_violation",
+      "ctrl_response_error"
+    ],
+    "envelope_width": 168,
+    "domain": "clk_hipi",
+    "note": "M13 produces first-fault events directly to M01 aggregator leg 5 for ctrl-path errors. The dedicated first-fault output is separate from the ctrl mailbox data path (no circular dependency)."
+  },
+  "dual_domain_per_leg_bundle": {
+    "requirement": "C3H: M13 produces first-fault on a dedicated output port (first_fault_evt_payload_o, 168-bit, clk_hipi domain) routed to M01 aggregator leg 5. This is separate from the ctrl mailbox pair (CDC-04) to avoid deadlock.",
+    "ctrl_path": "CDC-04 (clk_hipi -> clk_sys mailbox pair, AXI-Lite control)",
+    "first_fault_path": "first_fault_evt_payload_o -> M01 leg 5 (dedicated valid-only pulse, not through ctrl mailbox)",
+    "justification": "dedicated output avoids circular dependency between single-outstanding ctrl mailbox and hold-until-ack first-fault semantics"
+  },
+  "blockers": [
+    {
+      "id": "OI-HIPI-001",
+      "parameter": "final clause text for management aperture allowlist",
+      "owner": "architecture",
+      "close_by_gate": "G2_ARCH",
+      "evidence_needed": "official GB/T 46280 final text for U0 management service",
+      "impact": "allowlisted addresses before SW_COMPAT_CHECK may change"
+    },
+    {
+      "id": "OI-HIPI-002",
+      "parameter": "CPIF/sideband event encoding affects link_event width",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "final CPIF/sideband profile",
+      "impact": "link_event bus width (8-bit) is architecture seed; may need revision"
+    },
+    {
+      "id": "OI-HIPI-003",
+      "parameter": "ARQ state machine interactions with ctrl path quiescence",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "ARQ/retrain vs ctrl-mailbox drain ordering evidence",
+      "impact": "retrain procedure must define ctrl mailbox drain-before-block"
+    },
+    {
+      "id": "OI-HIPI-004",
+      "parameter": "sideband clock derivation affects event timing",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "P5 sideband timing/clock profile",
+      "impact": "link-local event latency undefined until sideband clock closed"
+    }
+  ],
+  "outstanding_policy": "single outstanding operation (matches control fabric global-max-1)",
+  "owner_handover": "HIPI/JTAG quiescent handover; no switch while AW/W half-transaction, R/B response or pending side-effect remains",
+  "reset_relation": "asynchronous assert / synchronous release on respective domains; mailbox cleared on either-side reset",
+  "requirement_refs": [
+    "SYS-064",
+    "SYS-071"
+  ],
+  "upstream_contracts": [
+    "interconnect_contract.json (control_fabric)",
+    "cdc_rdc_matrix.json (CDC-04)"
+  ],
+  "bundle_aliases": {
+    "axil_hipi_side": [
+      "s_axil_ar_addr",
+      "s_axil_ar_prot",
+      "s_axil_ar_ready",
+      "s_axil_ar_valid",
+      "s_axil_aw_addr",
+      "s_axil_aw_prot",
+      "s_axil_aw_ready",
+      "s_axil_aw_valid",
+      "s_axil_b_ready",
+      "s_axil_b_resp",
+      "s_axil_b_valid",
+      "s_axil_r_data",
+      "s_axil_r_ready",
+      "s_axil_r_resp",
+      "s_axil_r_valid",
+      "s_axil_w_data",
+      "s_axil_w_ready",
+      "s_axil_w_strb",
+      "s_axil_w_valid"
+    ],
+    "axil_sys_side": [
+      "m_axil_ar_addr",
+      "m_axil_ar_prot",
+      "m_axil_ar_ready",
+      "m_axil_ar_valid",
+      "m_axil_aw_addr",
+      "m_axil_aw_prot",
+      "m_axil_aw_ready",
+      "m_axil_aw_valid",
+      "m_axil_b_ready",
+      "m_axil_b_resp",
+      "m_axil_b_valid",
+      "m_axil_r_data",
+      "m_axil_r_ready",
+      "m_axil_r_resp",
+      "m_axil_r_valid",
+      "m_axil_w_data",
+      "m_axil_w_ready",
+      "m_axil_w_strb",
+      "m_axil_w_valid"
+    ],
+    "first_fault_evt": [
+      "first_fault_evt_payload_o"
+    ],
+    "epoch_in": [
+      "event_epoch_i"
+    ]
+  }
+}

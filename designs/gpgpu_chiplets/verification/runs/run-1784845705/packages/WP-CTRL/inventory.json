@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "run_tag": "run-1784845705",
+  "tests": [
+    { "test_id": "WP-CTRL-AXIL-01", "kind": "directed", "seed": 0, "checks": ["axil_write_irqmask", "axil_readback_irqmask"] },
+    { "test_id": "WP-CTRL-AXIL-02", "kind": "directed", "seed": 0, "checks": ["axil_wstrb_clear", "axil_wstrb_write", "axil_wstrb_byte_enable", "axil_wstrb_byte0_applies"] },
+    { "test_id": "WP-CTRL-AXIL-03", "kind": "directed", "seed": 0, "checks": ["axil_decerr_write", "axil_decerr_read"] },
+    { "test_id": "WP-CTRL-AXIL-04", "kind": "directed", "seed": 0, "checks": ["axil_page0_identity_read"] },
+    { "test_id": "WP-CTRL-AXIL-05", "kind": "directed", "seed": 0, "checks": ["axil_slave1_write_route", "axil_slave1_read_route"] },
+    { "test_id": "WP-CTRL-LC-01", "kind": "directed", "seed": 0, "checks": ["locked_strap_state", "locked_aperture_disabled"] },
+    { "test_id": "WP-CTRL-LC-02", "kind": "directed", "seed": 0, "checks": ["test_strap_state"] },
+    { "test_id": "WP-CTRL-JTAG-01", "kind": "directed", "seed": 0, "checks": ["jtag_idcode_lsb"] },
+    { "test_id": "WP-CTRL-JTAG-02", "kind": "directed", "seed": 0, "checks": ["sysdbg_denied_locked"] },
+    { "test_id": "WP-CTRL-DFT-01", "kind": "directed", "seed": 0, "checks": ["dft_entry_guard_quiesce_done", "dft_test_mode_active", "dft_functional_clamp"] },
+    { "test_id": "WP-CTRL-DFT-02", "kind": "directed", "seed": 0, "checks": ["dft_exit_precondition_active", "dft_exit_test_mode_inactive"] },
+    { "test_id": "WP-CTRL-FF-01", "kind": "directed", "seed": 0, "checks": ["ff_ctrl_first_fault_fired", "ff_ctrl_code_0x66_drain_stuck"] },
+    { "test_id": "WP-CTRL-FF-02", "kind": "directed", "seed": 0, "checks": ["ff_sticky_held", "ff_single_ack_sva_enforced"] },
+    { "test_id": "WP-CTRL-FF-03", "kind": "directed", "seed": 0, "checks": ["ff_priority_no_active"] },
+    { "test_id": "WP-CTRL-FF-04", "kind": "directed", "seed": 0, "checks": ["ff_no_spurious_epoch_stale"] },
+    { "test_id": "WP-CTRL-FF-05", "kind": "directed", "seed": 0, "checks": ["ff_env_epoch_nonzero", "ff_env_code_nonzero", "ff_env_reqid_nonzero"] },
+    { "test_id": "WP-CTRL-SRCID-01", "kind": "directed", "seed": 0, "checks": ["srcid_bid_roundtrip", "srcid_rid_roundtrip"], "source": "wp_ctrl_srcid_tb.sv (separate TB, unchanged from predecessor)" },
+    { "test_id": "WP-CTRL-AGGREGATE", "kind": "directed", "seed": 0, "checks": ["aggregate"] }
+  ],
+  "checkers": [
+    "wp_ctrl_tb_top scoreboard (BB_TEST_BEGIN/BB_CHECK/BB_TEST_END markers, errors_total accumulator)",
+    "wp_ctrl_srcid_tb scoreboard (BID/RID conservation vs captured AWID/ARID)",
+    "wp_ctrl_sva concurrent assertions: P-LC-001 (a_locked_denies), P-FF-001 (a_ff_code_nonzero), P-FF-002 (a_ff_single_ack), P-SRCID-001 (a_srcid_bid_match, a_srcid_rid_match)"
+  ],
+  "coverage": {
+    "coverpoints": [
+      "cp_axil_csr_write_readback", "cp_axil_wstrb", "cp_axil_decerr", "cp_axil_page0_identity",
+      "cp_axil_slave1_route", "cp_lc_locked_deny", "cp_lc_test_strap", "cp_jtag_idcode",
+      "cp_jtag_sysdbg_locked", "cp_dft_entry", "cp_dft_exit", "cp_ff_ctrl_drain_stuck",
+      "cp_ff_single_ack", "cp_ff_authority_codeset", "cp_ff_stale_epoch",
+      "cp_ff_envelope_conservation", "cp_srcid_bid_roundtrip", "cp_srcid_rid_roundtrip",
+      "cp_sva_p_lc_001", "cp_sva_p_ff_001", "cp_sva_p_ff_002", "cp_sva_p_srcid"
+    ],
+    "coverpoint_count": 22,
+    "exclusion_candidates": 4,
+    "measured": { "line": "70.8%", "toggle": "15.7%", "branch": "64.0%" }
+  },
+  "properties": [
+    "P-LC-001 a_locked_denies (concurrent SVA)",
+    "P-FF-001 a_ff_code_nonzero (concurrent SVA)",
+    "P-FF-002 a_ff_single_ack (concurrent SVA)",
+    "P-SRCID-001 a_srcid_bid_match / a_srcid_rid_match (concurrent SVA)"
+  ],
+  "source_files": [
+    "src/wp_ctrl_pkg.svh",
+    "src/wp_ctrl_markers.svh",
+    "src/wp_ctrl_axil_driver.svh",
+    "src/wp_ctrl_dut_shell.sv",
+    "src/wp_ctrl_sva.sv",
+    "src/wp_ctrl_tb_top.sv",
+    "src/wp_ctrl_srcid_tb.sv",
+    "sim/wp_ctrl_main_combined.f",
+    "run.sh"
+  ]
+}

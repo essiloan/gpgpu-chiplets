@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_package_inventory",
+  "package_id": "WP-CTRL",
+  "run_tag": "run-1784392043",
+  "verif_candidate_id": "VER-C-RTL-C-0016",
+  "rtl_candidate_id": "RTL-C-0016",
+  "tests": {
+    "directed_count": 52,
+    "random_count": 0,
+    "total_count": 52,
+    "by_suite": {
+      "csr":  {"directed": 7,  "random": 0, "top": "tb_system_csr",         "dut": "system_csr (M05)"},
+      "sec":  {"directed": 13, "random": 0, "top": "tb_security_policy",    "dut": "security_policy_agent (M04)"},
+      "tap":  {"directed": 14, "random": 0, "top": "tb_jtag_tap",           "dut": "jtag_tap_debug_gateway (M16) + cbb_async_fifo_gray + cbb_sync_2ff"},
+      "dft":  {"directed": 10, "random": 0, "top": "tb_dft_lifecycle",      "dut": "dft_scan_mbist_controller (M17)"},
+      "fifo": {"directed": 8,  "random": 0, "top": "tb_cbb_fifo",           "dut": "cbb_async_fifo_gray (CBB)"}
+    },
+    "test_ids": [
+      "T-CSR-001","T-CSR-002","T-CSR-003","T-CSR-004","T-CSR-005","T-CSR-006","T-CSR-007-TOGGLE",
+      "T-SEC-001","T-SEC-002","T-SEC-003","T-SEC-004","T-SEC-005","T-SEC-006","T-SEC-007-TOGGLE",
+      "T-SEC-008","T-SEC-009","T-SEC-010","T-SEC-011","T-SEC-012","T-SEC-013",
+      "T-TAP-001","T-TAP-002","T-TAP-003","T-TAP-004","T-TAP-005","T-TAP-006","T-TAP-007-TOGGLE",
+      "T-TAP-008","T-TAP-009","T-TAP-010","T-TAP-011","T-TAP-012","T-TAP-013","T-TAP-014",
+      "T-DFT-001","T-DFT-002","T-DFT-003","T-DFT-004","T-DFT-005","T-DFT-006-TOGGLE",
+      "T-DFT-007","T-DFT-008","T-DFT-009","T-DFT-010",
+      "T-FIFO-001","T-FIFO-002","T-FIFO-003","T-FIFO-004","T-FIFO-005","T-FIFO-006","T-FIFO-007","T-FIFO-008"
+    ]
+  },
+  "checkers": {
+    "marker_protocol": "BB_TEST_BEGIN test_id=<id> seed=<seed> candidate=<verif_candidate_id> / BB_CHECK name=<name> status=<PASS|FAIL> count=<n> / BB_TEST_END verdict=<PASS|FAIL> errors=<n> warnings=<n> sim_time_fs=<fs>",
+    "per_suite_summary_checkers": [
+      "WP_CTRL_CSR_SUITE (tb_system_csr.sv)",
+      "WP_CTRL_SEC_SUITE (tb_security_policy.sv)",
+      "WP_CTRL_TAP summary (tb_jtag_tap.sv)",
+      "WP_CTRL_DFT_SUITE (tb_dft_lifecycle.sv)",
+      "WP_CTRL_FIFO_SUITE (tb_cbb_fifo.sv)"
+    ],
+    "watchdog_checkers": ["CSR/SEC/DFT/FIFO WATCHDOG_CYCLES per-test watchdog", "TAP WATCHDOG_SYS per-test watchdog"],
+    "scoreboard_components": [
+      "tb_system_csr.axil_write/axil_read AXI4-Lite driver+scoreboard (expected R/W resp + readback)",
+      "tb_security_policy.bb_check (lifecycle/firewall/audit/alert/aperture scoreboard)",
+      "tb_jtag_tap AXI4-Lite slave model + IDCODE/SYSDBG shift-register scoreboard",
+      "tb_dft_lifecycle dual-instance (W1+W2) FSM transition scoreboard",
+      "tb_cbb_fifo fill/drain + overflow/underflow scoreboard"
+    ],
+    "bb_check_total_count": 174
+  },
+  "coverage": {
+    "backend": "verilator_coverage 5.050",
+    "merged_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/sim_work/coverage.dat",
+    "coverpoint_count": 52,
+    "exclusion_count": 4,
+    "measured": {"line_pct": 89.1, "branch_pct": 86.8, "toggle_pct": 67.0, "expr_pct": 72.8},
+    "profile_targets": {"line_pct": 90, "branch_pct": 80, "toggle_pct": 70},
+    "closure_verdict_owner": "bba-verif-coverage + external waiver ledger (NO_SELF_CLOSURE)"
+  },
+  "properties": {
+    "formal_properties_count": 0,
+    "formal_note": "WP-CTRL does not author formal SVA properties in this iteration; formal property sets (R-CTRL-INGRESS, R-EXACTLY-ONCE sub-set, R-AXI-CHANNEL sub-set) are owned by the formal package per the profile. The directed tests in WP-CTRL exercise the same intent dynamically."
+  }
+}

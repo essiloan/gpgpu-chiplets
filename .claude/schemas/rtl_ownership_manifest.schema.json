@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_ownership_manifest.schema.json",
+  "title": "RTL Ownership Manifest (cadence_harness)",
+  "description": "The source-set ownership partition map frozen at contract time. Declares, for every region of the design tree, who may write it and how its integrity is checked. This is what makes the frozen GPU boundary enforceable: the frozen_gpgpu_core partition is read-only-exact-digest, so any byte change is a hard release block, while authorized_dram is authorized-write and generated_integration is scoped-write. For gpgpu_chiplets the canonical partitions are: frozen_gpgpu_core (rtl/gpgpu/**, read-only-exact-digest), authorized_dram (rtl/dram/**, authorized-write), generated_integration (scoped-write), reused_cbb (cbb/rtl/**, read-only-reuse), verification, architecture (mas/**, read-only), harness (.claude/**, run-time-read-only).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_id", "design_name", "source_sets"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "manifest_id": {"type": "string", "description": "Stable id for this frozen ownership manifest (pointed to by rtl_stage_envelope.input_ids.ownership_manifest_id)."},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "source_sets": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered partition list. For gpgpu_chiplets: frozen_gpgpu_core, authorized_dram, generated_integration, reused_cbb, verification, architecture, harness.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["set_id", "name", "path_glob", "permission"],
+        "properties": {
+          "set_id": {"type": "string"},
+          "name": {"type": "string"},
+          "path_glob": {"type": "string", "description": "Glob for the partition (e.g. rtl/gpgpu/**, rtl/dram/**, cbb/rtl/**, mas/**, .claude/**)."},
+          "permission": {"type": "string", "enum": ["read-only-exact-digest", "authorized-write", "scoped-write", "read-only-reuse", "read-only", "run-time-read-only"], "description": "read-only-exact-digest = frozen, any byte change is a release block (frozen_gpgpu_core); authorized-write = an owning worker may modify (authorized_dram); scoped-write = new generated files within scope (generated_integration); read-only-reuse = instantiate but do not edit (reused_cbb); read-only = consume only (architecture/mas); run-time-read-only = harness runtime, never edited by the design flow (.claude)."},
+          "expected_digest": {"type": ["string", "null"], "description": "Frozen digest for read-only-exact-digest partitions (checked by rtl_release frozen_integrity)."},
+          "file_count": {"type": ["integer", "null"], "minimum": 0},
+          "owner_role": {"type": ["string", "null"], "description": "Which worker/role owns writes to this partition."},
+          "mutability_note": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

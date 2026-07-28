@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verification_rerun_test_obligations",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "1.0-recommended-path-draft",
+  "machine_executable_resume_manifest": {
+    "resume_target": "verification",
+    "resume_authorized_by": "ARCH-DEC-0007 / COV-Q4 = authorize-followon-publish-and-resume-same-rtl-verif",
+    "bound_rtl_candidate": "RTL-C-0009",
+    "bound_rtl_sha256": "65ecaf2ce7bfdcf7fbcf700e2895ca0de02de59c1f4805191cceb908185e339d",
+    "rtl_edit_permitted": false,
+    "synthesis_start_permitted": false,
+    "coverage_gate_verdict": "BLOCKED",
+    "closure_condition": "ALL TEST_OBLIGATION legs show MEASURED coverage lift on named in-denominator reachable points in a fresh coverage DB bound to RTL-C-0009; no exclusion/waiver closure permitted.",
+    "obligation_ids": ["VR-OBL-A", "VR-OBL-C", "VR-OBL-D", "VR-OBL-DENOM"]
+  },
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0009",
+  "principle": "These are TEST OBLIGATIONS (directed stimulus to raise coverage on reachable in-denominator points), NOT exclusions. Same frozen RTL-C-0009; no RTL edit. Owner_stage = verification.",
+  "acceptance_rule_global": "An obligation is satisfied only by MEASURED coverage lift on the named points recorded in a fresh coverage DB bound to RTL-C-0009. No obligation may be closed by exclusion or by low-coverage waiver.",
+  "obligations": [
+    {
+      "id": "VR-OBL-A",
+      "tier": "TIER_P",
+      "class": "a_project_owned_synth_rtl",
+      "target_points": "M14 DRAM ctrl, M05 CSR, M04 sec, M02 clk/rst, M16 JTAG, CBB async-fifo/sync — datapath + control toggles",
+      "directed_stimulus": "walking-1/0 + random burst on register/datapath buses; error-injection on CSR/sec paths; corner FSM transitions",
+      "current": {"line": "200/253", "branch": "252/336", "toggle": "4499/15684 (28.7%)"},
+      "expected_lift": "toggle 28.7% -> >=70% via wide-datapath directed stimulus; line->90; branch->80",
+      "owner_stage": "verification",
+      "obligation_type": "TEST_OBLIGATION"
+    },
+    {
+      "id": "VR-OBL-C",
+      "tier": "TIER_P",
+      "class": "c_project_integration_wrappers",
+      "target_points": "gpgpu_subsystem_wrapper + dram_subsystem_wrap 1024-bit AXI wdata/rdata, HIPI flit/CRC9 wide buses",
+      "directed_stimulus": "full-width AXI data patterns (all-0/all-1/alternating/random) across both edges; HIPI flit field sweep + CRC9 corner vectors",
+      "current": {"line": "88/98", "branch": "145/154", "toggle": "3792/11024 (34.4%)"},
+      "expected_lift": "toggle 34.4% -> >=70% (largest absolute wide-datapath contributor); line->90; branch->80",
+      "owner_stage": "verification",
+      "obligation_type": "TEST_OBLIGATION"
+    },
+    {
+      "id": "VR-OBL-D",
+      "tier": "TIER_P",
+      "class": "d_m15_product_control",
+      "target_points": "dram_stack_blackbox control-plane: bb_state/refresh/lat/cmd/handshake/addr-bookkeeping (store_q.data/.check EXCLUDED, 0 pts)",
+      "directed_stimulus": "bring-up + refresh + latency + command handshake sequences; address-bookkeeping corner sweeps",
+      "current": {"line": "42/74", "branch": "63/116", "toggle": "741/4564 (16.2%)"},
+      "expected_lift": "toggle 16.2% -> >=70% on reachable control-plane; line->90; branch->80",
+      "owner_stage": "verification",
+      "obligation_type": "TEST_OBLIGATION",
+      "note": "reachable product control — TEST OBLIGATION, never an exclusion despite lowest current toggle"
+    },
+    {
+      "id": "VR-OBL-DENOM",
+      "tier": "cross-cutting",
+      "class": "all",
+      "target_points": "denominator provenance",
+      "directed_stimulus": "n/a — re-emit coverage summary/ledger on the gen-B canonical basis (907/1148/45636); mark gen-A carriers stale",
+      "current": {"finding": "COV-DRIFT-001 two generations coexist"},
+      "expected_lift": "single canonical basis reported; stale-ledger reconciled",
+      "owner_stage": "verification",
+      "obligation_type": "TEST_OBLIGATION"
+    }
+  ],
+  "obligation_count": 4,
+  "non_obligations_note": "Tier F (frozen b), Tier B (behavioral e beyond store_q), Tier G (f/g fail-closed), Tier U (h empty) are NOT re-run test obligations this round: b is TYPED_DEFERRED, f/g are scope-gated fail-closed, e-beyond-store_q needs per-point synth+COI proof, h is empty."
+}

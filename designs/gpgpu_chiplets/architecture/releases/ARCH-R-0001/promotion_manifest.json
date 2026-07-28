@@ -1,0 +1,53 @@
+{
+  "release_id": "ARCH-R-0001",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "candidate_id": "ARCH-C-0004",
+  "mas_candidate_id": "MAS-C-0002",
+  "candidate_digest": "d-625e122685f31b91d13982f8",
+  "promoted_at": "2026-07-15T11:33:50Z",
+  "promotions": [
+    {
+      "source": "designs/gpgpu_chiplets/architecture/generated/prd/PRD_candidate.md",
+      "target": "designs/gpgpu_chiplets/PRD.md",
+      "sha256": "4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392",
+      "bytes": 65351
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/generated/mas/mas_candidate.json",
+      "target": "designs/gpgpu_chiplets/mas/mas.json",
+      "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+      "bytes": 286844
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/generated/mas/blocker_consolidation_38.json",
+      "target": "designs/gpgpu_chiplets/mas/blocker_consolidation_38.json",
+      "sha256": "786bc50f3410104ea81d7b0573684c56e0817b874385edb49402b0d608af6664",
+      "bytes": 23801
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/generated/mas/requirement_traceability_mas.json",
+      "target": "designs/gpgpu_chiplets/mas/requirement_traceability_mas.json",
+      "sha256": "fbae964d3c1a7e462b3617551ce01b350ed9d5fa98b13801677a7b7060ca57a7",
+      "bytes": 21930
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/generated/mas/information_drift_audit.json",
+      "target": "designs/gpgpu_chiplets/mas/information_drift_audit.json",
+      "sha256": "7788cbb06a1ac250baaddf4fa3479f0385d0b1f19aca2e8e4c96f6e78a6e4356",
+      "bytes": 3674
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/generated/mas/blocker_determinism_audit.json",
+      "target": "designs/gpgpu_chiplets/mas/blocker_determinism_audit.json",
+      "sha256": "3f15455b2188fe0edce1032f61df12db0565d20c8d54d6c7e981060af6e4d070",
+      "bytes": 9373
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/generated/mas/mas_expansion_summary.json",
+      "target": "designs/gpgpu_chiplets/mas/mas_expansion_summary.json",
+      "sha256": "88fd576be05a1298e7652196149bac1afb3139513f8024a8b8cf70de4995b3a8",
+      "bytes": 1447
+    }
+  ],
+  "verification": "all_exact_byte_match"
+}

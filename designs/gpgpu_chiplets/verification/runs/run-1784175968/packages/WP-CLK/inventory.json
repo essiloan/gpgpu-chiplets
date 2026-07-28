@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "tests": [
+    { "test_id": "T_RST_SEQ_NORMAL", "kind": "directed", "top": "clk_tb_top", "req_ids": ["SYS-073","SYS-015","CDC-09"] },
+    { "test_id": "T_RST_SEQ_ORDER",  "kind": "directed", "top": "clk_tb_top", "req_ids": ["SYS-073","CDC-09"] },
+    { "test_id": "T_CLK_QUAL",       "kind": "directed", "top": "clk_tb_top", "req_ids": ["SYS-041","SYS-071","SYS-074"] },
+    { "test_id": "T_EPOCH_COUNTER",  "kind": "directed", "top": "clk_tb_top", "req_ids": ["SYS-041"] },
+    { "test_id": "T_RESET_CAUSE",    "kind": "directed", "top": "clk_tb_top", "req_ids": ["SYS-015","SYS-073"] },
+    { "test_id": "T_POR_REASSERT",   "kind": "directed", "top": "clk_tb_top", "req_ids": ["SYS-015","SYS-073","CDC-09"] },
+    { "test_id": "T_CDC01_DOORBELL", "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-041","SYS-055"] },
+    { "test_id": "T_CDC02_FILL",     "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-041","SYS-055"] },
+    { "test_id": "T_CDC02_EPOCH",    "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-041"] },
+    { "test_id": "T_CDC03_BURST",    "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-041","SYS-055"] },
+    { "test_id": "T_CDC04_READ",     "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-041"] },
+    { "test_id": "T_CDC05_STICKY",   "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-041"] },
+    { "test_id": "T_CDC09_DRAIN",    "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-015","SYS-041"] },
+    { "test_id": "T_CDC11_SB",       "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-041"] },
+    { "test_id": "T_CDC12_HB",       "kind": "directed", "top": "clk_cdc_tb_top", "req_ids": ["SYS-041","SYS-073"] }
+  ],
+  "checkers": [
+    {
+      "name": "clk_scoreboard",
+      "file": "src/clk_scoreboard.sv",
+      "marker_protocol": "BB_CHECK",
+      "checks": [
+        "SCOREBOARD_ORDER_SYS_BEFORE_HIPI",
+        "SCOREBOARD_ORDER_HIPI_BEFORE_MEM",
+        "SCOREBOARD_ORDER_MEM_BEFORE_GPGPU",
+        "SCOREBOARD_EPOCH_MONOTONE"
+      ]
+    },
+    {
+      "name": "sva_clk_rst",
+      "file": "src/sva_clk_rst.sv",
+      "marker_protocol": "SVA_assert",
+      "properties": [
+        "SVA-RST-01","SVA-RST-02","SVA-RST-03","SVA-RST-04",
+        "SVA-RST-05","SVA-RST-06","SVA-RST-07",
+        "SVA-CLK-01","SVA-EPOCH-01","SVA-ACK-01","SVA-POR-01"
+      ]
+    }
+  ],
+  "properties": [
+    "SVA-RST-01: rst_sys_n   only deasserts after clk_sys_qualified",
+    "SVA-RST-02: rst_gpgpu_n only deasserts after clk_gpgpu_qualified",
+    "SVA-RST-03: rst_mem_n   only deasserts after clk_mem_qualified",
+    "SVA-RST-04: rst_hipi_n  only deasserts after clk_hipi_qualified",
+    "SVA-RST-05: rst_hipi_n deasserts after rst_sys_n (ordering)",
+    "SVA-RST-06: rst_mem_n  deasserts after rst_hipi_n (ordering)",
+    "SVA-RST-07: rst_gpgpu_n deasserts after rst_mem_n (ordering)",
+    "SVA-CLK-01: clock_health_status[0] == clk_sys_qualified",
+    "SVA-EPOCH-01: epoch_broadcast_valid is a single-cycle pulse",
+    "SVA-ACK-01: reset_release_ack is single-cycle (clears next cycle)",
+    "SVA-POR-01: por_n=0 implies rst_sys_n=0 within 1 cycle"
+  ],
+  "coverpoints": [
+    "CVP-01a: cg_reset_sequence.cp_sys_rel   bins={released,asserted}",
+    "CVP-01b: cg_reset_sequence.cp_hipi_rel  bins={released,asserted}",
+    "CVP-01c: cg_reset_sequence.cp_mem_rel   bins={released,asserted}",
+    "CVP-01d: cg_reset_sequence.cp_gpgpu_rel bins={released,asserted}",
+    "CVP-02a: cg_clk_qualified.cp_sys_q      bins={qual,unqual}",
+    "CVP-02b: cg_clk_qualified.cp_gpgpu_q    bins={qual,unqual}",
+    "CVP-02c: cg_clk_qualified.cp_mem_q      bins={qual,unqual}",
+    "CVP-02d: cg_clk_qualified.cp_hipi_q     bins={qual,unqual}",
+    "CVP-03a: cg_epoch.cp_epoch_valid        bins={valid_pulse,idle}",
+    "CVP-03b: cg_epoch.cp_epoch_range        bins={zero,nonzero}",
+    "CVP-04:  cg_reset_cause.cp_cause        bins={por_active,por_inactive}",
+    "CVP-05:  cg_cdc_crossings.cp_crossing   bins={cdc01,cdc02,cdc03,cdc04,cdc05,cdc09,cdc11,cdc12}"
+  ],
+  "exclusion_candidates": ["EXC-CLK-01","EXC-CLK-02","EXC-CLK-03","EXC-CLK-04","EXC-CLK-05"]
+}

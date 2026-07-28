@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0.0",
+  "design_name": "gpgpu_chiplets",
+  "top_module": "gpgpu_chiplet_top",
+  "modules": [
+    {
+      "name": "gpgpu_chiplet_top",
+      "file": "gpgpu_chiplet_top.sv"
+    }
+  ],
+  "file_list": "designs/gpgpu_chiplets/rtl/file_list.f",
+  "lint_clean": true,
+  "rtl_candidate_id": "RTL-C-0021",
+  "mas_set_id": null,
+  "source_sets": [],
+  "clock_reset_domains": [],
+  "compile_profile_id": null,
+  "elaborated_top": "gpgpu_subsystem_wrapper",
+  "static_status": {
+    "compile_elab": "pass",
+    "superlint": "pass",
+    "blocking_findings": 0
+  },
+  "review_status": {
+    "blocking_findings": 0,
+    "status": "pass"
+  },
+  "frozen_integrity": {
+    "match": false,
+    "expected_digest": null,
+    "actual_digest": null
+  },
+  "iteration_count": 6,
+  "downstream_claim_boundary": "evidence_grade=compile-elaborated; superlint gate mode is STRUCTURAL; no formal proof unless superlint-formal",
+  "outputs": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/source_manifest.json",
+      "sha256": "5a4d441cf69b9a77c41aeb83e594a19e26e8562fe7d2e249d228143b69a004b1"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/rtl_source_manifest.json",
+      "sha256": "5a4d441cf69b9a77c41aeb83e594a19e26e8562fe7d2e249d228143b69a004b1"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/reports/rtl_integration_report.json",
+      "sha256": "0b170e5307fc52dae67873d7381b075f0f2f73f23de8755a38f51e5e2709b924"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "sha256": "9a62db73956d3614ef67ca65fcbc82f42eec6f32ae14337f70ddc71332eb6ee7"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "sha256": "abbb8ad60423f569495ee33e315523cf8e1d45fa1c016ff4fabadb1d6dfe126d"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv",
+      "sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/file_list.f",
+      "sha256": "6c3f6a7fbb0135df9b081ac899dd7d23d04d00c1d9167e8963665114c21f596a"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0021/manifest.json",
+      "sha256": "f319df0daf9ddf7ee765a84adc3e296dce099e4f3746c3fd156b56e6c6d4a0af"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_WP-generated_ctrl-M13-fix.json",
+      "sha256": "b54026eaecbaa88ea9e938e32b37d344572cbdc2483dbed63e0468e3c47d3de8"
+    }
+  ],
+  "lessons": [
+    {
+      "path": "wiki/lessons/rtl/axi-lite-master-cdc-mailbox-admission-must-gate-on-mailbox-src-i.md",
+      "kind": "pitfall",
+      "stage": "rtl",
+      "topic": "axi-lite-master-cdc-mailbox-admission-gate",
+      "title": "AXI-Lite master CDC mailbox re-arm race \u2014 admission must gate on mailbox src_i not just !toggle"
+    },
+    {
+      "path": "wiki/lessons/rtl/verilator-timing-axi-tb-must-sample-ready-on-negedge-not-posedge.md",
+      "kind": "pitfall",
+      "stage": "rtl",
+      "topic": "verilator-timing-axi-tb-negedge-sample",
+      "title": "Verilator --timing AXI TBs must sample READY on negedge, not posedge (DUT FSM race)"
+    }
+  ]
+}

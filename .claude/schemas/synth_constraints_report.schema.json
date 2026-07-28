@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_constraints_report.schema.json",
+  "title": "Synth Constraints Report (cadence_harness)",
+  "description": "SDC constraint package + SEMANTIC coverage evidence (the constraints worker output). Syntax-valid is necessary but NOT sufficient (synthesis refactor plan §4.13) — this report must also carry required clock/mode/view coverage, object-match counts, unconstrained-path accounting, every exception with an owner/source/rationale, and max tran/cap/fanout policy. Folds the prior synth_constraint_package concept into the constraints stage report. Synthesis refactor plan §9.1/§14.1.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "synth_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "synth_constraints_report"},
+    "stage": {"const": "constraints"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["syntax_valid", "semantic_valid", "unconstrained_path_count"],
+      "properties": {
+        "syntax_valid": {"type": "boolean", "description": "Genus read_sdc / syntax-only validation passed."},
+        "semantic_valid": {"type": "boolean", "description": "Design-aware validation: object collections resolve, no broad wildcard exceptions, required modes/views covered. True only when the coverage fields below are themselves complete."},
+        "sdc_path": {"type": "string"},
+        "sdc_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "clocks": {"type": "array", "items": {"type": "object"}, "description": "Required root clocks. For gpgpu_chiplets baseline: clk_sys/clk_gpgpu/clk_mem/clk_hipi @ 500 MHz (synchronous-asynchronous roots) + 250 MHz sideband; 4 GHz PHY/forwarded-clock kept at blackbox boundary only."},
+        "generated_clocks": {"type": "array", "items": {"type": "object"}},
+        "modes": {"type": "array", "items": {"type": "string"}, "description": "Required functional/test modes covered by the SDC."},
+        "views": {"type": "array", "items": {"type": "object"}, "description": "Required analysis views (mode × corner) for the selected timing_profile."},
+        "io_delays": {"type": "array", "items": {"type": "object"}},
+        "exceptions": {"type": "array", "items": {"type": "object", "required": ["kind", "owner", "rationale"], "properties": {"kind": {"type": "string", "enum": ["false_path", "multicycle_path", "case_analysis", "disable_timing"]}, "owner": {"type": "string"}, "source": {"type": "string"}, "rationale": {"type": "string"}, "broad_wildcard": {"type": "boolean", "description": "True = a wildcard exception with no owner/rationale — fails the gate."}}}, "description": "Every exception MUST carry owner+rationale; broad wildcard exceptions are rejected (refactor plan §9.1)."},
+        "unconstrained_path_count": {"type": "integer", "minimum": 0, "description": "Zero unexplained unconstrained paths required. A non-zero count MUST be explained in warnings or it fails the gate."},
+        "object_match": {"type": "object", "description": "Object-collection hit counts (clocks/ports/pins) proving the SDC objects actually resolve.", "properties": {"clocks": {"type": "integer", "minimum": 0}, "ports": {"type": "integer", "minimum": 0}, "pins": {"type": "integer", "minimum": 0}}},
+        "max_tran_cap_fanout": {"type": "object", "description": "Design-rule constraints present (max transition / capacitance / fanout)."}
+      }
+    }
+  }
+}

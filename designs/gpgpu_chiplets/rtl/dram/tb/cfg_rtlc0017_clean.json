@@ -1,0 +1,9 @@
+{
+  "job_id": "rtlc0017_clean_smoke",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram",
+  "timeout_s": 600,
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/build_rtlc0017",
+  "declared_typed_status": "unknown",
+  "command": "source /opt/rh/gcc-toolset-13/enable && /home/s8/.local/bin/verilator --cc --exe --build --timing --public-flat-rw -Wno-fatal -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSEDPARAM -Wno-UNUSED -Wno-CASEINCOMPLETE -Wno-INITIALDLY -Wno-BLKANDNBLK -Wno-PINMISSING -Wno-IMPLICIT -Wno-LITENDIAN -Wno-MULTIDRIVEN -CFLAGS -fcoroutines --top-module dram_stack_controller -Mdir build_rtlc0017 dram_stack_controller.sv tb/tb_rtlc0017_response_buffer.cpp 2>&1 && echo '=== RUN ===' && build_rtlc0017/Vdram_stack_controller"
+}

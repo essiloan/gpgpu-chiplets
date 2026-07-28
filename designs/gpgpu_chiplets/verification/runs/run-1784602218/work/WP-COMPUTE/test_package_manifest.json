@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/src/gpu_stub.sv",                "sha256": "cd02fb940aff410c569876af3ced426b06e6a0417c4daba591ddf63d36453537"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/src/tb_wp_compute_smoke.sv",     "sha256": "4cfdba7cdb7db145e4910841e8185bd9c2d8394c83c974e45876eab5bbb0cf63"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/src/tb_wp_compute_directed.sv",  "sha256": "b64595adea288ec7b10909918076ec8d9db1c8ff0e1e8c6ea7e7315ec3200ba4"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/src/tb_wp_compute_random.sv",    "sha256": "7ed0e05ee5841dfe3056c74d7eca181f69fe7f77ccbd26209554e9660ea08e53"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/src/wp_compute_sva.svh",         "sha256": "dc9c7cceb24ae2a27a9f10e855cd8291df9ced10972be50bc6a980d7aca9496e"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/src/file_list.f",                "sha256": "a083a189cbbf4a125075993613c652a6620cc9fc40971b2f7841d52671e0e1f5"},
+    {"path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0018/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",               "sha256": "6df9a42354b59c1b00b449267eabc6930ea72f79fc0a8ec5ade2fb40927f3aff"}
+  ],
+  "tests": [
+    {
+      "test_id": "WP-COMPUTE-SMOKE-000",
+      "kind": "directed",
+      "seed_policy": "fixed"
+    },
+    {
+      "test_id": "WP-COMPUTE-DIRECTED-001",
+      "kind": "directed",
+      "seed_policy": "fixed"
+    },
+    {
+      "test_id": "WP-COMPUTE-RANDOM-002",
+      "kind": "random",
+      "seed_policy": "per-run"
+    }
+  ],
+  "checkers": [
+    "axi4_id_scoreboard_bid",
+    "axi4_id_scoreboard_rid",
+    "doorbell_exactly_once_slVERR",
+    "first_fault_conservation_no_spurious",
+    "gpu_busy_cdc_2ff",
+    "status_postreset_busy_clear",
+    "status_completion_done_set",
+    "unmapped_csr_slverr",
+    "bresp_x_propagation_abort"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_db_fire_resp", "bin": "ok",     "values": "2'd0"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_db_fire_resp", "bin": "slverr", "values": "2'd1"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_lfsm",         "bin": "idle_only", "values": "2'd0"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_lfsm",         "bin": "active",    "values": "2'd1"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_lfsm",         "bin": "other",     "values": "2'd2"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_csr_addr",     "bin": "db_doorbell", "values": "4'h0"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_csr_addr",     "bin": "db_cfg",      "values": "4'h1"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_csr_addr",     "bin": "db_status",   "values": "4'h2"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_csr_addr",     "bin": "db_default",  "values": "4'h3"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_ff",           "bin": "none",  "values": "1'b0"},
+      {"covergroup": "cg_wp_compute (directed TB)", "clock": "posedge clk_sys", "coverpoint": "cp_ff",           "bin": "fired", "values": "1'b1"},
+      {"covergroup": "cg_wp_compute_rand (random TB)", "clock": "posedge clk_sys", "coverpoint": "cp_fire_resp", "bin": "okay",   "values": "2'd0"},
+      {"covergroup": "cg_wp_compute_rand (random TB)", "clock": "posedge clk_sys", "coverpoint": "cp_fire_resp", "bin": "slverr", "values": "2'd1"}
+    ],
+    "exclusions": [
+      {
+        "target": "designs/gpgpu_chiplets/rtl/gpgpu/** (Ventus frozen core)",
+        "kind": "scope_exclusion",
+        "rationale": "FROZEN_CORE_READ_ONLY policy (gpgpu-chiplets-verification-policy §2). Ventus GPGPU core is a read-only black box wrapped by M08 and stubbed behaviorally in this package; its internal coverage is outside the package denominator.",
+        "approval_owner": "bba-verif-coverage + external waiver ledger (NOT this worker)"
+      },
+      {
+        "target": "gpu_stub.sv internal FSM (u_gpu.icache_inv_seen, tl_seq counter, tl_a_data_r generator)",
+        "kind": "stub_exclusion",
+        "rationale": "Behavioral stub coverage is not design evidence; only the stub's interface interactions with M08 are in-scope.",
+        "approval_owner": "bba-verif-coverage + external waiver ledger (NOT this worker)"
+      }
+    ]
+  },
+  "watchdog_timeout_s": 600
+}

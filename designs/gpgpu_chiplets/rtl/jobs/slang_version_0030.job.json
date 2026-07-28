@@ -1,0 +1,7 @@
+{
+  "job_id": "RTL-C-0030-SLANG-VER",
+  "command": ["/home/s8/.local/bin/slang","--version"],
+  "shell": false, "cwd": "/home/s8/Babel", "timeout_s": 30,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0030/slang", "expect_rc": 0
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_event.schema.json",
+  "title": "Architecture Flow Event (cadence_harness)",
+  "description": "One append-only line in designs/<name>/architecture/events.jsonl. The durable, rebuildable record of every architecture state transition; the mutable architecture_flow_state.json snapshot is rebuilt from it (agent transcript/resume is an optimization, NOT a recovery prerequisite). Only architecture_event_journal.append() writes here — hooks never do (parallel-hook race). Each line carries a monotonic seq + prev_hash for tamper/continuity detection. Mirrors rtl_flow_event.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["seq", "time", "flow_id", "event", "prev_hash"],
+  "properties": {
+    "seq": {"type": "integer", "minimum": 0, "description": "Monotonic sequence number; max(existing)+1."},
+    "time": {"type": "string", "description": "ISO-8601 UTC timestamp."},
+    "flow_id": {"type": "string", "minLength": 1},
+    "event": {"type": "string", "enum": ["RUN_CREATED", "PREFLIGHTED", "IDEA_CONTRACT_FROZEN", "AUTHORITY_REGISTERED", "WORK_PACKAGE_LEASED", "WORK_PACKAGE_HEARTBEAT", "WORK_PACKAGE_COMPLETED", "PRD_CANDIDATE_SEALED", "SYSTEM_CANDIDATE_SEALED", "MODULE_CANDIDATE_SEALED", "CANDIDATE_INTEGRATED", "USER_GATE_OPENED", "USER_GATE_RESOLVED", "STATIC_STARTED", "STATIC_COMPLETED", "REVIEW_COMPLETED", "FINDING_ROUTED", "CANDIDATE_INVALIDATED", "RELEASE_VALIDATED", "CANDIDATE_PROMOTED", "RELEASE_PROMOTED", "HANDOFF_WRITTEN", "DESIGN_ITERATION_BUMPED"], "description": "Typed event name; rebuild_state_snapshot maps these back into the stages{} view. RELEASE_PROMOTED records that promote_architecture_candidate.py minted a release id (carries release_id + the accepted architecture_candidate_id); CANDIDATE_PROMOTED records the candidate acceptance that precedes it. DESIGN_ITERATION_BUMPED is the durable record of a bump_design_iteration call so the design-iteration count is recovered exactly (not guessed from re-integration counts)."},
+    "prev_hash": {"type": ["string", "null"], "description": "sha256 of the prior journal line; genesis = 64 zeros. verify() raises on a broken chain."},
+    "stage": {"type": ["string", "null"], "enum": ["contract", "prd", "system", "module", "integration", "static", "review", "release", null]},
+    "architecture_candidate_id": {"type": ["string", "null"]},
+    "release_id": {"type": ["string", "null"], "description": "ARCH-Rxxxx minted at promotion; set on RELEASE_PROMOTED so rebuild_state_snapshot can recover accepted_release_id from the durable journal."},
+    "work_package_id": {"type": ["string", "null"]},
+    "attempt": {"type": ["object", "integer", "null"], "description": "Attempt marker for this event (stage_attempt/design_iteration or a scalar)."},
+    "artifact": {"type": ["string", "null"], "description": "Path to the stage report / candidate manifest / user-gate record this event records."},
+    "reason": {"type": ["string", "null"], "description": "Free-text reason code (e.g. invalidation trigger, failure class, routed finding id, gate decision id)."}
+  }
+}

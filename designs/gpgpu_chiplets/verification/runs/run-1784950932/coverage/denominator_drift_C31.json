@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "denominator_drift_C31",
+  "rtl_candidate_id": "RTL-C-0031",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "run_tag": "run-1784950932",
+  "canonical_reference_run": "run-1784211569 (RTL-C-0009)",
+  "canonical_denominator_basis": "generation_B_perWP_sum",
+  "canonical_denominator": {
+    "line": 907,
+    "branch": 1148,
+    "toggle": 45636
+  },
+  "canonical_numerators_C9": {
+    "line": 706,
+    "branch": 789,
+    "toggle": 13187
+  },
+  "brief_premise_claim": "the C31 RTL files in designs/gpgpu_chiplets/rtl/** are byte-identical to C9 for classes a, b, d, e, f, g \u2014 only class-c M08 gpgpu_subsystem_wrapper.sv changed in C31 with the wg_id packing fix",
+  "machine_evidence_contradicts_brief_premise": true,
+  "actual_c31_changes": {
+    "summary": "8 of 10 WP source files DIFFER between C9 and C31 (only system_csr.sv [class a] and gpgpu_chiplets_cbb.sv [reused CBB] are byte-identical); class b frozen GPGPU IS byte-identical (verified separately). The brief's premise that 'only class-c M08 changed' is contradicted by machine evidence.",
+    "deltas": [
+      {
+        "file": "rtl/ctrl/clock_reset_manager.sv",
+        "class": "a_project_owned_synth_rtl",
+        "module": "M02",
+        "wp": "WP-CLK",
+        "status": "DIFFERS",
+        "c9_sha256": "d934230b379f9ab011bbf71d14500212ad146501b854aecc58f8e6948d7edacb",
+        "c31_sha256": "b0a560aec588d9eb346b3ce64f41af311e23652c0fcd86ee50a234a01ffc422c",
+        "added_lines_C31": 248,
+        "removed_lines_C9": 22
+      },
+      {
+        "file": "rtl/ctrl/system_csr.sv",
+        "class": "a_project_owned_synth_rtl",
+        "module": "M05",
+        "wp": "WP-CTRL/csr",
+        "status": "IDENTICAL",
+        "sha256": "11438afd7d319dcc3c982fbe91c19111927614c95a7ca28746ab8b4c9e1da2b8"
+      },
+      {
+        "file": "rtl/ctrl/security_policy_agent.sv",
+        "class": "a_project_owned_synth_rtl",
+        "module": "M04",
+        "wp": "WP-CTRL/sec",
+        "status": "DIFFERS",
+        "c9_sha256": "b13371cf26c7a7f3e30f4522d76e8e0dc03a77883dc6d6ae36aa74bd65ca7c39",
+        "c31_sha256": "54e122a039319c6d0ddc22312f9e759abf4befe4203c8b9890840b53a1a9e5f3",
+        "added_lines_C31": 154,
+        "removed_lines_C9": 35
+      },
+      {
+        "file": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+        "class": "c_project_integration_wrappers",
+        "module": "M08",
+        "wp": "WP-COMPUTE, WP-SYS",
+        "status": "DIFFERS",
+        "c9_sha256": "6df9a42354b59c1b00b449267eabc6930ea72f79fc0a8ec5ade2fb40927f3aff",
+        "c31_sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+        "added_lines_C31": 256,
+        "removed_lines_C9": 97
+      },
+      {
+        "file": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+        "class": "a_project_owned_synth_rtl",
+        "module": "M16",
+        "wp": "WP-CTRL/tap",
+        "status": "DIFFERS",
+        "c9_sha256": "f00922611642b2d1eb74bd1e4a4fbacfe17973dc5b913c550bd69ab767bb93f3",
+        "c31_sha256": "6d3d74989f574410787a19124724308e339f9d3953f50fd20c9902428c9d5668",
+        "added_lines_C31": 182,
+        "removed_lines_C9": 1
+      },
+      {
+        "file": "rtl/dft/dft_scan_mbist_controller.sv",
+        "class": "g_m17_m18_evidence_pending",
+        "module": "M17",
+        "wp": "WP-CTRL/dft",
+        "status": "DIFFERS",
+        "c9_sha256": "3063dc61481ebd416e3154c7873b0acab495650157e7d135deadea1795f60eb2",
+        "c31_sha256": "342e3053b2b22e74456f0b3abd7395bd3f6f7014cb43157a0b6d91bc174eacee",
+        "added_lines_C31": 135,
+        "removed_lines_C9": 16
+      },
+      {
+        "file": "rtl/io/hipi_endpoint.sv",
+        "class": "f_m11_partial_failclosed",
+        "module": "M11",
+        "wp": "WP-LINK",
+        "status": "DIFFERS",
+        "c9_sha256": "d5a8cd0928bb02090bfbaa39243b3dc29807241e0852763166d8002b0c7a451e",
+        "c31_sha256": "7c2aabf1d568a8f336040f1f1a4b29361b34fc5fc6c7aa0aabbe9fb2c1d69fbf",
+        "added_lines_C31": 29,
+        "removed_lines_C9": 16
+      },
+      {
+        "file": "rtl/dram/dram_stack_controller.sv",
+        "class": "a_project_owned_synth_rtl",
+        "module": "M14",
+        "wp": "WP-DRAM, WP-SYS",
+        "status": "DIFFERS",
+        "c9_sha256": "e8da0eee93d7674e50c4676a9d31a228c3262eb73e8912da49b2e004670917d5",
+        "c31_sha256": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+        "added_lines_C31": 1139,
+        "removed_lines_C9": 117
+      },
+      {
+        "file": "rtl/dram/dram_stack_blackbox.sv",
+        "class": "d_m15_product_control",
+        "module": "M15",
+        "wp": "WP-DRAM, WP-SYS",
+        "status": "DIFFERS",
+        "c9_sha256": "6b0e1d2db74228b959af34944d98aac98a5173baa678cbd80d9d8a6ecd0deb0b",
+        "c31_sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f",
+        "added_lines_C31": 147,
+        "removed_lines_C9": 32
+      },
+      {
+        "file": "cbb/rtl/gpgpu_chiplets_cbb.sv",
+        "class": "reused_cbb",
+        "module": "CBB",
+        "wp": "WP-CTRL/tap,fifo",
+        "status": "IDENTICAL",
+        "sha256": "89af4cd877ab4cdf512ae43ffab6074ebf70698d3883f768401ad40e2fb66471"
+      }
+    ]
+  },
+  "wp_rebuild_outcomes_C31": [
+    {
+      "wp": "WP-CLK",
+      "outcome": "COMPILE_FAILED",
+      "rc": 1,
+      "root_cause": "C31 clock_reset_manager.sv added first-fault ports (m02_first_fault_*) and ack_i; C9 TB missing these pins -> PINMISSING -> -Wall fatal"
+    },
+    {
+      "wp": "WP-LINK",
+      "outcome": "BUILT_OK",
+      "rc": 0,
+      "root_cause": "hipi_endpoint.sv delta=45 lines but TB still compiles (probably output-only additions / not connected at TB port map); coverage.dat generated"
+    },
+    {
+      "wp": "WP-CTRL/csr",
+      "outcome": "BUILT_OK",
+      "rc": 0,
+      "root_cause": "system_csr.sv byte-identical to C9; coverage.dat generated"
+    },
+    {
+      "wp": "WP-CTRL/sec",
+      "outcome": "COMPILE_FAILED",
+      "rc": 1,
+      "root_cause": "C31 security_policy_agent.sv added m04_first_fault_* ports; C9 TB missing -> PINMISSING -> -Wall fatal"
+    },
+    {
+      "wp": "WP-CTRL/tap",
+      "outcome": "COMPILE_FAILED",
+      "rc": 1,
+      "root_cause": "C31 jtag_tap_debug_gateway.sv added event_epoch_i port; C9 TB missing -> PINMISSING -> -Wall fatal"
+    },
+    {
+      "wp": "WP-CTRL/dft",
+      "outcome": "COMPILE_FAILED",
+      "rc": 1,
+      "root_cause": "C31 dft_scan_mbist_controller.sv added scan_clk_functional_i port; C9 TB missing -> PINMISSING -> -Wall fatal"
+    },
+    {
+      "wp": "WP-CTRL/fifo",
+      "outcome": "BUILT_OK",
+      "rc": 0,
+      "root_cause": "cbb_async_fifo_gray.sv byte-identical to C9; coverage.dat generated"
+    },
+    {
+      "wp": "WP-COMPUTE",
+      "outcome": "COMPILE_FAILED",
+      "rc": 1,
+      "root_cause": "C31 gpgpu_subsystem_wrapper.sv added m08_first_fault_evt_valid_o_extras / ack_i / event_epoch_i / launch_sequence_snapshot_i / launch_gate; C9 TB missing -> PINMISSING x5 -> -Wall fatal"
+    },
+    {
+      "wp": "WP-DRAM",
+      "outcome": "COMPILE_FAILED",
+      "rc": 1,
+      "root_cause": "C31 dram_stack_controller.sv delta=1256 lines + dram_stack_blackbox.sv delta=179 lines added many ports; C9 cpp TB pin map broken -> PINMISSING x11 -> -Wall fatal"
+    },
+    {
+      "wp": "WP-SYS",
+      "outcome": "COMPILE_FAILED",
+      "rc": 1,
+      "root_cause": "C31 gpgpu_subsystem_wrapper.sv + dram files added first-fault/thermal/power-emergency/launch_gate ports; C9 TB missing -> PINMISSING x16 -> -Wall fatal"
+    }
+  ],
+  "successful_rebuilds": [
+    "WP-LINK",
+    "WP-CTRL/csr",
+    "WP-CTRL/fifo"
+  ],
+  "failed_rebuilds": [
+    "WP-CLK",
+    "WP-CTRL/sec",
+    "WP-CTRL/tap",
+    "WP-CTRL/dft",
+    "WP-COMPUTE",
+    "WP-DRAM",
+    "WP-SYS"
+  ],
+  "root_cause_classification": "missing-test (TB-interface incompatibility): canonical C9 TB sources do not instantiate the new ports C31 RTL added across classes a/c/d/f/g; PINMISSING warnings -> -Wall fatal",
+  "denominator_reconciliation_status": "BLOCKED \u2014 cannot establish a C31 denominator from the canonical C9 TB set",
+  "rule_from_brief_step_1_7": "If denominator reconciliation CANNOT be completed (e.g., a WP coverage.dat fails to generate), STOP with BLOCKED_INPUT \u2014 do NOT write new coverage tests yet",
+  "rule_action": "STOPPED at BLOCKED_INPUT. No new coverage tests authored (Phase 4). No denominator normalization. The canonical reference 907/1148/45636 stays as the C9-bound historical evidence; a fresh C31-bound denominator requires TB refresh to match C31 RTL ports (Phase 4 = test-author scope, NOT this coverage-accounting worker).",
+  "frozen_gpgpu_boundary_intact": {
+    "class_b_byte_identical_C9_vs_C31": true,
+    "evidence": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/exc_frozen_gpgpu_core_machine_check_C31.json (4-condition machine check, all pass)",
+    "note": "the frozen GPGPU core (rtl/gpgpu/**, 285 .sv files) is byte-identical across C9 baseline, C31 working tree, and C31 candidate src snapshot \u2014 this is the basis for the EXC-FROZEN-GPGPU-CORE-C31 reissue"
+  },
+  "no_normalization_performed": true,
+  "explanation_for_drift": "C31 RTL added new ports across multiple classes (first-fault enrichment RTL-C-0023, launch_gate RTL-C-0024 reset/epoch fix, DRAM RTL-C-0019 readpath+scrubtimer, M11 failclosed, etc.). The canonical TB sources are bound to C9 RTL port surface. Re-executing the canonical TB builds against C31 RTL produces 7 compile failures (PINMISSING -> -Wall fatal). This is genuine TB-interface drift, not a counting-basis drift (gen-A vs gen-B). The 3 WPs that did build (WP-LINK, WP-CTRL/csr, WP-CTRL/fifo) are insufficient to compute a system-wide C31 denominator \u2014 4 of 6 per-WP coverage.dats are missing.",
+  "machine_check_at": "2026-07-25T00:00:00+00:00"
+}

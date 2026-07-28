@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_ctrl_fab_t_fab_005",
+  "test_id": "T-FAB-005",
+  "package_id": "WP-CTRL",
+  "seed": "0",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "5f76e202c8e59e29700d031727015106f46c34e845342f1ae262fda4017fce64",
+  "started_at": "2026-07-21T03:55:00+00:00",
+  "ended_at": "2026-07-21T03:55:01+00:00",
+  "timeout_s": 240,
+  "process_return_code": 1,
+  "compile_status": "fail",
+  "elaboration_status": "not_run",
+  "simulation_status": "not_run",
+  "test_verdict": "not_run",
+  "coverage_db": null,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CTRL/logs/verilator_build_fab.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": null,
+    "parser_completed": false,
+    "parser_verdict": "fail",
+    "parser_error": "VERILATOR_SIM_EXIT_1"
+  },
+  "failure_kind": "compile_fail",
+  "notes": "tb_axil_ctrl_fabric.sv:124 PROCASSWIRE \u2014 TB-owned wire m0_axil_rdata procedurally assigned; build aborts; suite never runs."
+}

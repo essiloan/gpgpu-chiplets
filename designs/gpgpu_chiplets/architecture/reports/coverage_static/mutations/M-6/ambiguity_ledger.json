@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_ambiguity_ledger",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "items": [
+    {
+      "id": "AMB-COV-001",
+      "ambiguity": "Two denominator generations coexist in one run (888/1144 vs 907/1148).",
+      "source": "coverage/system_coverage_summary.json vs coverage/denominator_audit.json",
+      "classification": "downstream_obligation",
+      "routed_to": "COV-OBL-2 (wp-coverage-scope reconciles)",
+      "resolution": "recorded as finding COV-DRIFT-001; not a regression (numerators invariant)"
+    },
+    {
+      "id": "AMB-COV-002",
+      "ambiguity": "Is 70% toggle a mathematical ceiling or observed-with-current-stimulus?",
+      "source": "coverage/ceiling_analysis.json ('70% mathematically unreachable')",
+      "classification": "user_decision_or_obligation",
+      "routed_to": "downgraded to observed-with-current-stimulus; unreachability per-point needs a proof basis (see unreachability_claims.json)",
+      "resolution": "NO mathematical-ceiling claim accepted without formal/elab-const/controllability proof"
+    },
+    {
+      "id": "AMB-COV-003",
+      "ambiguity": "Does this round INTERPRET, REVISE, or REPLACE existing PRD/ARCH coverage authority?",
+      "source": "no sealed arch-owned coverage-scope fact-class exists (targets only in mas/verif_plan_seed.md + verif profile)",
+      "classification": "user_decision_required",
+      "routed_to": "UD-COV-001",
+      "resolution": "CREATE new system-authority fact-class = spec-meaning ADDITION -> needs explicit user authorization"
+    },
+    {
+      "id": "AMB-COV-004",
+      "ambiguity": "M15 naming: verif evidence 'M14_product_control' (DRAM ctrl) vs 'M15_behavioral_model' (blackbox) vs contract class d 'M15 product control' / class e 'non-synth behavioral'.",
+      "source": "coverage/denominator_audit.json toggle_by_class keys",
+      "classification": "knowledge_lookup/mapping",
+      "routed_to": "per_point_partition.json class_descriptions",
+      "resolution": "MAPPING FIXED: dram_stack_controller.sv (audit M14)=class a project-synth; dram_stack_blackbox.sv (audit M15)=class d product control; store_q.data/.check scaffolding=class e concept but 0 toggle pts; TB files=class e"
+    }
+  ]
+}

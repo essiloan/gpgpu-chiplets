@@ -1,0 +1,13 @@
+{
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/cov_text/job-clk-cov-text_20260716_150937_2391954_573914",
+  "replay_script": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/cov_text/job-clk-cov-text_20260716_150937_2391954_573914/replay.sh"
+}

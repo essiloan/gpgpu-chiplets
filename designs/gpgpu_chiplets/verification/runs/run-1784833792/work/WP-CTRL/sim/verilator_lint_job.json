@@ -1,0 +1,10 @@
+{
+  "job_id": "wp-ctrl-verilator-lint",
+  "command": ["verilator", "--lint-only", "-Wno-fatal", "-f", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/sim/all_lint.f", "--top-module", "wp_ctrl_tb_top"],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 180,
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CTRL/sim/logs",
+  "declared_typed_status": "unknown",
+  "expect_rc": 0
+}

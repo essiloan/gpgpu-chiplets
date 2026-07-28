@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "run_tag": "run-1784662084",
+  "rtl_candidate_id": "RTL-C-0021",
+  "profile_id": "system-gpgpu-no-uvm",
+  "backend": "verilator-5.050",
+  "timestamp": "2026-07-22T04:44:29",
+  "overall_status": "fail",
+  "results": [
+    {
+      "testbench": "tb_wp_sys_e2e",
+      "tb_file": "src/tb_wp_sys_e2e.sv",
+      "top": "tb_wp_sys_e2e",
+      "compile_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "test_begin_count": 1,
+        "test_begin_ids": [
+          "WP-SYS-E2E-CONSERVATION"
+        ],
+        "check_count": 21,
+        "check_pass": 18,
+        "check_fail": 3,
+        "test_end_count": 1,
+        "test_end_verdicts": [
+          "fail"
+        ],
+        "package_verdict": "fail",
+        "verilator_run_complete_seen": true,
+        "exit_rc": 0
+      },
+      "status": "fail",
+      "coverage": {
+        "cov_data_path": "designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-SYS/run/vobj_e2e/coverage.dat"
+      },
+      "tb_sha256": "n/a"
+    }
+  ],
+  "all_builds_pass": true,
+  "all_sims_pass": false,
+  "all_markers_emitted": true,
+  "adjudication": {
+    "failures": "3 stimulus-gap fails (CONSERVATION_WB_ONE_B_PER_AW aw=0 b=0, CONSERVATION_AR_LE_R ar=0 r=0, F04_MEM_SUSTAINED_BUDGET sustained_b=0); M08/M14/M15 byte-identical to RTL-C-0020 (previously released); no candidate RTL defect"
+  }
+}

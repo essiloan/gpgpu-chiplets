@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "revise_binding_conditions",
+  "decision_id": "ARCH-DEC-0007",
+  "authority_disposition": "REVISE",
+  "canonical_denominator_basis": "generation_B_907_1148",
+  "gen_A_888_1144_status": "historical_evidence_only",
+  "ceiling_claim_disposition": "downgraded_to_observed_with_current_stimulus_28.9pct",
+  "followon": "authorize-publish-successor-and-resume-same-RTL-C-0009-verification",
+  "coverage_gate_verdict_stays": "BLOCKED",
+  "no_ready_for_rtl_or_synth": true,
+  "binding_conditions": [
+    "(1) Keep 90/80/70 thresholds unchanged; PERMANENTLY report BOTH raw and signoff-eligible coverage (dual-reporting rule).",
+    "(2) TIER_P: all project-owned + synthesizable + architecturally-reachable points stay IN the signoff denominator; 9032/31272=28.9% may only be classified TEST_OBLIGATION, never used as an exclusion reason.",
+    "(3) TIER_F: frozen GPGPU internals may leave the integration denominator ONLY when frozen-ownership + exact-byte identity + independent-IP obligation + interface-level verification are all bound; they MUST stay TYPED_DEFERRED, never counted verified.",
+    "(4) TIER_B: point-level, proof-backed, non-synthesizable-model-state exclusions only; M15 store_q.data/.check hits 0 toggle points -> must NOT create a fake exclusion benefit.",
+    "(5) TIER_G: split M11/M17/M18 into (a) implemented-and-reachable fail-closed/control surface -> enters eligible denominator, and (b) authority-blocked unimplemented capability -> typed-deferred, never counted verified.",
+    "(6) TIER_U: accept ONLY formal / elaboration-constant-analysis / structured-controllability proof; keep 0/0 currently.",
+    "(7) FORBID wildcard-hierarchy exclusion, exclude-by-low-coverage, threshold lowering, or editing product RTL for coverage."
+  ]
+}

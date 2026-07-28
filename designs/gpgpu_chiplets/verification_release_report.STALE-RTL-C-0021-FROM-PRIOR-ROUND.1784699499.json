@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_release_report",
+  "design_name": null,
+  "flow_id": "verif-release",
+  "run_tag": "run-1784662084",
+  "stage": "release",
+  "status": "failed",
+  "evidence_grade": "coverage-closed",
+  "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": null
+  },
+  "engine": {
+    "requested": "deterministic",
+    "actual": "deterministic"
+  },
+  "provenance": {
+    "profile_id": null,
+    "plan_id": "b7b98c401eaf1e9bbd2f2786fb2c155fca825d47512a8a00fbff2a4ce8556b23"
+  },
+  "attempt": {
+    "stage_attempt": 1,
+    "verif_iteration": 1
+  },
+  "metrics": {
+    "promotion": "blocked",
+    "evidence_integrity": "fail",
+    "dynamic_quality": "fail",
+    "formal_quality": "pass",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail",
+    "knowledge_hygiene": "fail",
+    "blockers": [
+      {
+        "dimension": "evidence_integrity",
+        "detail": "all_stages_passed_no_partial: non-passed: ['test_package=partial', 'dynamic=partial', 'formal=blocked', 'coverage=blocked']; verif_candidate_id_agreement: flow=None; mismatched: ['contract=VER-C-RTL-C-0021', 'env=VER-C-RTL-C-0021', 'test_package=VER-C-RTL-C-0021', 'dynamic=VER-C-RTL-C-0021', 'formal=VER-C-RTL-C-0021', 'coverage=VER-C-RTL-C-0021']; rtl_candidate_id_agreement: flow=None; mismatched: ['contract=RTL-C-0021', 'env=RTL-C-0021', 'test_package=RTL-C-0021', 'dynamic=RTL-C-0021', 'formal=RTL-C-0021', 'coverage=RTL-C-0021']; profile_id_agreement: flow=None; mismatched: ['contract=system-gpgpu-no-uvm', 'env=system-gpgpu-no-uvm', 'test_package=system-gpgpu-no-uvm', 'dynamic=system-gpgpu-no-uvm', 'formal=system-gpgpu-no-uvm', 'coverage=system-gpgpu-no-uvm']"
+      },
+      {
+        "dimension": "dynamic_quality",
+        "detail": "dynamic fan-in: missing=['wp_compute_directed_c0021', 'wp_compute_random_c0021', 'wp_compute_smoke_c0021', 'wp_dram_buildonly_c0021', 'wp_dram_s14_c0021', 'wp_dram_s14_lat_c0021', 'wp_dram_s14_src_c0021', 'wp_dram_s15_c0021', 'wp_dram_s16_c0021', 'wp_dram_s17_c0021', 'wp_dram_s18_c0021', 'wp_dram_s18x_c0021', 'wp_dram_s21_c0021', 'wp_dram_s22_c0021', 'wp_dram_s23_c0021', 'wp_dram_smoke_c0021', 'wp_sys_e2e_c0021'] stale=[] dup=[] unexpected=[]; all dynamic jobs test_verdict=pass"
+      },
+      {
+        "dimension": "coverage_quality",
+        "detail": "coverage ledger not clean"
+      },
+      {
+        "dimension": "requirement_closure",
+        "detail": "requirement closure incomplete"
+      }
+    ],
+    "rtl_candidate_id": null,
+    "verif_candidate_id": null,
+    "handoff_ref": null
+  },
+  "dimensions": {
+    "evidence_integrity": "fail",
+    "dynamic_quality": "fail",
+    "formal_quality": "pass",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail"
+  },
+  "promotion": "blocked",
+  "blockers": [
+    {
+      "dimension": "evidence_integrity",
+      "detail": "all_stages_passed_no_partial: non-passed: ['test_package=partial', 'dynamic=partial', 'formal=blocked', 'coverage=blocked']; verif_candidate_id_agreement: flow=None; mismatched: ['contract=VER-C-RTL-C-0021', 'env=VER-C-RTL-C-0021', 'test_package=VER-C-RTL-C-0021', 'dynamic=VER-C-RTL-C-0021', 'formal=VER-C-RTL-C-0021', 'coverage=VER-C-RTL-C-0021']; rtl_candidate_id_agreement: flow=None; mismatched: ['contract=RTL-C-0021', 'env=RTL-C-0021', 'test_package=RTL-C-0021', 'dynamic=RTL-C-0021', 'formal=RTL-C-0021', 'coverage=RTL-C-0021']; profile_id_agreement: flow=None; mismatched: ['contract=system-gpgpu-no-uvm', 'env=system-gpgpu-no-uvm', 'test_package=system-gpgpu-no-uvm', 'dynamic=system-gpgpu-no-uvm', 'formal=system-gpgpu-no-uvm', 'coverage=system-gpgpu-no-uvm']"
+    },
+    {
+      "dimension": "dynamic_quality",
+      "detail": "dynamic fan-in: missing=['wp_compute_directed_c0021', 'wp_compute_random_c0021', 'wp_compute_smoke_c0021', 'wp_dram_buildonly_c0021', 'wp_dram_s14_c0021', 'wp_dram_s14_lat_c0021', 'wp_dram_s14_src_c0021', 'wp_dram_s15_c0021', 'wp_dram_s16_c0021', 'wp_dram_s17_c0021', 'wp_dram_s18_c0021', 'wp_dram_s18x_c0021', 'wp_dram_s21_c0021', 'wp_dram_s22_c0021', 'wp_dram_s23_c0021', 'wp_dram_smoke_c0021', 'wp_sys_e2e_c0021'] stale=[] dup=[] unexpected=[]; all dynamic jobs test_verdict=pass"
+    },
+    {
+      "dimension": "coverage_quality",
+      "detail": "coverage ledger not clean"
+    },
+    {
+      "dimension": "requirement_closure",
+      "detail": "requirement closure incomplete"
+    }
+  ],
+  "formal_required": false,
+  "formal": {
+    "ran": false,
+    "must_prove_not_proven": 4
+  },
+  "assembled_at": "2026-07-21T21:31:14.752082+00:00",
+  "fanin": {
+    "valid": false,
+    "checks": {
+      "all_stages_present": {
+        "pass": true,
+        "detail": "['contract', 'env', 'dynamic', 'coverage'] present"
+      },
+      "all_stages_passed_no_partial": {
+        "pass": false,
+        "detail": "non-passed: ['test_package=partial', 'dynamic=partial', 'formal=blocked', 'coverage=blocked']"
+      },
+      "verif_candidate_id_agreement": {
+        "pass": false,
+        "detail": "flow=None; mismatched: ['contract=VER-C-RTL-C-0021', 'env=VER-C-RTL-C-0021', 'test_package=VER-C-RTL-C-0021', 'dynamic=VER-C-RTL-C-0021', 'formal=VER-C-RTL-C-0021', 'coverage=VER-C-RTL-C-0021']"
+      },
+      "rtl_candidate_id_agreement": {
+        "pass": false,
+        "detail": "flow=None; mismatched: ['contract=RTL-C-0021', 'env=RTL-C-0021', 'test_package=RTL-C-0021', 'dynamic=RTL-C-0021', 'formal=RTL-C-0021', 'coverage=RTL-C-0021']"
+      },
+      "profile_id_agreement": {
+        "pass": false,
+        "detail": "flow=None; mismatched: ['contract=system-gpgpu-no-uvm', 'env=system-gpgpu-no-uvm', 'test_package=system-gpgpu-no-uvm', 'dynamic=system-gpgpu-no-uvm', 'formal=system-gpgpu-no-uvm', 'coverage=system-gpgpu-no-uvm']"
+      },
+      "plan_id_agreement": {
+        "pass": true,
+        "detail": "all at b7b98c401eaf1e9bbd2f2786fb2c155fca825d47512a8a00fbff2a4ce8556b23"
+      },
+      "expected_test_set_nonempty": {
+        "pass": true,
+        "detail": "17 expected job(s)"
+      },
+      "dynamic_fanin_valid": {
+        "pass": false,
+        "detail": "missing=['wp_compute_directed_c0021', 'wp_compute_random_c0021', 'wp_compute_smoke_c0021', 'wp_dram_buildonly_c0021', 'wp_dram_s14_c0021', 'wp_dram_s14_lat_c0021', 'wp_dram_s14_src_c0021', 'wp_dram_s15_c0021', 'wp_dram_s16_c0021', 'wp_dram_s17_c0021', 'wp_dram_s18_c0021', 'wp_dram_s18x_c0021', 'wp_dram_s21_c0021', 'wp_dram_s22_c0021', 'wp_dram_s23_c0021', 'wp_dram_smoke_c0021', 'wp_sys_e2e_c0021'] unexpected=[] duplicates=[] stale=[]"
+      },
+      "dynamic_jobs_all_pass": {
+        "pass": true,
+        "detail": "all dynamic jobs test_verdict=pass"
+      },
+      "formal_fanin_valid": {
+        "pass": true,
+        "detail": "formal not required by profile"
+      },
+      "must_prove_complete": {
+        "pass": true,
+        "detail": "formal not required by profile"
+      },
+      "coverage_targets_met_per_backend": {
+        "pass": false,
+        "detail": "coverage ledger not clean"
+      },
+      "requirement_closure_complete": {
+        "pass": false,
+        "detail": "requirement closure incomplete"
+      },
+      "waiver_ledger_external_only": {
+        "pass": true,
+        "detail": "waivers ledger-backed + valid"
+      }
+    },
+    "reasons": [
+      "all_stages_passed_no_partial: non-passed: ['test_package=partial', 'dynamic=partial', 'formal=blocked', 'coverage=blocked']",
+      "verif_candidate_id_agreement: flow=None; mismatched: ['contract=VER-C-RTL-C-0021', 'env=VER-C-RTL-C-0021', 'test_package=VER-C-RTL-C-0021', 'dynamic=VER-C-RTL-C-0021', 'formal=VER-C-RTL-C-0021', 'coverage=VER-C-RTL-C-0021']",
+      "rtl_candidate_id_agreement: flow=None; mismatched: ['contract=RTL-C-0021', 'env=RTL-C-0021', 'test_package=RTL-C-0021', 'dynamic=RTL-C-0021', 'formal=RTL-C-0021', 'coverage=RTL-C-0021']",
+      "profile_id_agreement: flow=None; mismatched: ['contract=system-gpgpu-no-uvm', 'env=system-gpgpu-no-uvm', 'test_package=system-gpgpu-no-uvm', 'dynamic=system-gpgpu-no-uvm', 'formal=system-gpgpu-no-uvm', 'coverage=system-gpgpu-no-uvm']",
+      "dynamic_fanin_valid: missing=['wp_compute_directed_c0021', 'wp_compute_random_c0021', 'wp_compute_smoke_c0021', 'wp_dram_buildonly_c0021', 'wp_dram_s14_c0021', 'wp_dram_s14_lat_c0021', 'wp_dram_s14_src_c0021', 'wp_dram_s15_c0021', 'wp_dram_s16_c0021', 'wp_dram_s17_c0021', 'wp_dram_s18_c0021', 'wp_dram_s18x_c0021', 'wp_dram_s21_c0021', 'wp_dram_s22_c0021', 'wp_dram_s23_c0021', 'wp_dram_smoke_c0021', 'wp_sys_e2e_c0021'] unexpected=[] duplicates=[] stale=[]",
+      "coverage_targets_met_per_backend: coverage ledger not clean",
+      "requirement_closure_complete: requirement closure incomplete"
+    ],
+    "dynamic_fanin": {
+      "schema_version": "1.0",
+      "expected": [
+        "wp_compute_directed_c0021",
+        "wp_compute_random_c0021",
+        "wp_compute_smoke_c0021",
+        "wp_dram_buildonly_c0021",
+        "wp_dram_s14_c0021",
+        "wp_dram_s14_lat_c0021",
+        "wp_dram_s14_src_c0021",
+        "wp_dram_s15_c0021",
+        "wp_dram_s16_c0021",
+        "wp_dram_s17_c0021",
+        "wp_dram_s18_c0021",
+        "wp_dram_s18x_c0021",
+        "wp_dram_s21_c0021",
+        "wp_dram_s22_c0021",
+        "wp_dram_s23_c0021",
+        "wp_dram_smoke_c0021",
+        "wp_sys_e2e_c0021"
+      ],
+      "observed_terminal": [],
+      "missing": [
+        "wp_compute_directed_c0021",
+        "wp_compute_random_c0021",
+        "wp_compute_smoke_c0021",
+        "wp_dram_buildonly_c0021",
+        "wp_dram_s14_c0021",
+        "wp_dram_s14_lat_c0021",
+        "wp_dram_s14_src_c0021",
+        "wp_dram_s15_c0021",
+        "wp_dram_s16_c0021",
+        "wp_dram_s17_c0021",
+        "wp_dram_s18_c0021",
+        "wp_dram_s18x_c0021",
+        "wp_dram_s21_c0021",
+        "wp_dram_s22_c0021",
+        "wp_dram_s23_c0021",
+        "wp_dram_smoke_c0021",
+        "wp_sys_e2e_c0021"
+      ],
+      "unexpected": [],
+      "duplicates": [],
+      "stale": [],
+      "valid": false
+    },
+    "formal_fanin": {
+      "schema_version": "1.0",
+      "expected_partitions": [
+        "M13HIPI",
+        "WCEQUIV",
+        "WCMR1",
+        "WCOMPLETION"
+      ],
+      "observed_partitions": [],
+      "missing": [
+        "M13HIPI",
+        "WCEQUIV",
+        "WCMR1",
+        "WCOMPLETION"
+      ],
+      "unexpected": [],
+      "duplicates": [],
+      "stale": [],
+      "must_prove_unproven": [
+        "fpv_m13_top.P2_no_admit_during_inflight",
+        "fpv_m13_top.P_gate_admission_req_mailbox_ready",
+        "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+        "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT"
+      ],
+      "valid": false
+    },
+    "summary": "7/14 fan-in checks passed"
+  }
+}

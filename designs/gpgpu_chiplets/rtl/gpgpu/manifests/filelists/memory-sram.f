@@ -1,0 +1,13 @@
+memory/sram/array_256x34.sv
+memory/sram/SRAMTemplate.sv
+memory/sram/array_256x2048.sv
+memory/sram/SRAMTemplate_1.sv
+memory/sram/SRAMTemplate_2.sv
+memory/sram/array_256x20.sv
+memory/sram/SRAMTemplate_3.sv
+memory/sram/array_256x256.sv
+memory/sram/SRAMTemplate_4.sv
+memory/sram/array_512x32.sv
+memory/sram/SRAMTemplate_5.sv
+memory/sram/array_1024x32.sv
+memory/sram/SRAMTemplate_37.sv

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_work_packages.schema.json",
+  "title": "Verification Work Packages (cadence_harness)",
+  "description": "The compiled set of verification work packages, each binding a scope + interfaces to a change authority and an explicit write scope. change_authority=frozen packages are read-only black boxes (e.g. the frozen GPU boundary); a worker may only write inside declared write_scope paths. bba-guru-verification refactor plan §8.1/§9.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["packages"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["package_id", "scope", "change_authority"],
+        "properties": {
+          "package_id": {"type": "string"},
+          "scope": {"type": "string", "description": "The DUT region/units this package verifies."},
+          "interfaces": {"type": "array", "items": {"type": "string"}, "description": "Protocol/port interfaces exercised by this package."},
+          "change_authority": {"type": "string", "enum": ["frozen", "editable"], "description": "frozen = read-only black box; editable = worker may modify within write_scope."},
+          "write_scope": {"type": "array", "items": {"type": "string"}, "description": "Path globs the worker may write. Empty for a frozen package."}
+        }
+      }
+    }
+  }
+}

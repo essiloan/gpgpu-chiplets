@@ -1,0 +1,15 @@
+{
+  "name": "fpv_m13_top.P2_no_admit_during_inflight",
+  "partition": "M13HIPI",
+  "status": "proven",
+  "engine": "Hp",
+  "runtime_s": 0.008,
+  "depth_or_bound": "Infinite",
+  "cex_ref": null,
+  "assumptions_count": 5,
+  "must_prove": false,
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "prior_debt_adjudication": "Worker sub-aspect: no admission during inflight (M13 hipi_ctrl_cdc_bridge). Not a canonical must_prove property."
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "authority_key": "system_arch_summary",
+  "owner_package": "wp-system-arch",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "content": {
+    "fact_classes_authored": ["topology", "interconnect", "address_map", "clock_reset", "cdc_rdc", "mmmc"],
+    "contracts_written": [
+      "designs/gpgpu_chiplets/architecture/contracts/system/topology_contract.json",
+      "designs/gpgpu_chiplets/architecture/contracts/system/interconnect_contract.json",
+      "designs/gpgpu_chiplets/architecture/contracts/system/address_map_contract.json",
+      "designs/gpgpu_chiplets/architecture/contracts/system/clock_reset_contract.json",
+      "designs/gpgpu_chiplets/architecture/contracts/system/cdc_rdc_matrix.json",
+      "designs/gpgpu_chiplets/architecture/contracts/system/mmmc_scenarios.json"
+    ],
+    "module_count": 18,
+    "modules_listed": ["M01 gpgpu_chiplet_top", "M02 clock_reset_manager", "M03 local_system_controller", "M04 security_policy_agent", "M05 system_csr", "M06 ctrl_ingress_mux", "M07 axil_ctrl_fabric_1m2s", "M08 gpgpu_subsystem_wrapper", "M09 gpgpu_mem_cdc_bridge", "M10 axi_mem_fabric_2m1s", "M11 hipi_endpoint", "M12 hipi_mem_cdc_bridge", "M13 hipi_ctrl_cdc_bridge", "M14 dram_stack_controller", "M15 dram_stack_blackbox", "M16 jtag_tap_debug_gateway", "M17 dft_scan_mbist_controller", "M18 multidie_stack_test_wrapper"],
+    "user_decisions_applied": {
+      "UD-001": "HIPI physical params normative with blocker-annotation (768-bit PAIF, 48B Flit, 4 lanes, 8 Gbit/s/IO)",
+      "UD-002": "All 81 requirements normative",
+      "UD-003": "DFT evidence-sized-only (withdraw legacy frozen values)",
+      "UD-004": "M01 is sole first-fault aggregator (168-bit envelope, per C3H)",
+      "UD-005": "v2 fully superseded; incremental migration (reuse stable IDs/names/interfaces where unchanged)"
+    },
+    "blockers_relevant_to_system_arch": [
+      {"id": "AMB-005", "domain": "clock", "summary": "PLL/clock-conditioner macro parameters (OI-CLK-001..006)"},
+      {"id": "AMB-006", "domain": "clock", "summary": "ref_clk measurement/startup qualification windows"},
+      {"id": "AMB-011", "domain": "ppa", "summary": "named MMMC corner for timing closure (OI-PPA-001)"},
+      {"id": "AMB-015", "domain": "dram", "summary": "read-return and maintenance reserve queue sizing"},
+      {"id": "AMB-016", "domain": "clock", "summary": "HIPI sideband clock derivation from P5"},
+      {"id": "AMB-017", "domain": "clock", "summary": "total clk_sys loss retention/readout"},
+      {"id": "AMB-019", "domain": "clock", "summary": "quantitative ASAP7 MTBF (no calibrated tau/T0)"},
+      {"id": "AMB-028", "domain": "interconnect", "summary": "wide_datapath_pipeline_budget detail"}
+    ],
+    "requirement_coverage": {
+      "total_requirements": 81,
+      "normative": true,
+      "key_sys_requirements_covered": [
+        "SYS-021/022 (HIPI AXI width conversion)",
+        "SYS-046 (source[15:0] preservation)",
+        "SYS-051 (write ownership/denied write sink)",
+        "SYS-073 (reset release order)"
+      ]
+    },
+    "architectural_decisions_summary": [
+      "4 independent 500 MHz async-by-default clock domains (CLKPLAN_F0_500)",
+      "dual AXI fabric: 1024-bit data (2M x 1S) + 32-bit control (1M x 2S)",
+      "HIPI as sole D2D transport (GB/T 46280 AXI profile), NOT for logic-to-DRAM",
+      "ADDRMAP_V1: DRAM@0, 5x4KiB CSR pages, full 64-bit decode, default-deny hole",
+      "24 shared ID slots (GPGPU 0x00-0x0F + HIPI 0x10-0x17), one-active-W-burst",
+      "per-domain reset_epoch for stale completion detection",
+      "single supply domain, no DVFS/retention/shutoff",
+      "10 CDC crossings identified with specific bridge primitives and parameters",
+      "3 ASAP7 timing corners (SS/TT/FF) all reusing typ03 QRC"
+    ]
+  }
+}

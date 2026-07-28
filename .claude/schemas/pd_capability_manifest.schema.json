@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_capability_manifest.schema.json",
+  "title": "PD Capability Manifest (cadence_harness)",
+  "description": "Frozen at flow preflight by probe_pd_capabilities.py. Engine resolution consumes this; skills never silently fallback after seeing it. Records the Claude Code version gate + the /usr/sbin/pvs negative fixture. Refactor plan §9.5/§13.4.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["claude_code", "eda", "pdk", "flow_mode"],
+  "properties": {
+    "probe_id": {"type": "string", "description": "Stable id referenced by stage-report engine.capability_probe_id."},
+    "probed_at": {"type": "string"},
+    "claude_code": {
+      "type": "object",
+      "required": ["version", "nested_agents"],
+      "properties": {
+        "version": {"type": "string"},
+        "nested_agents": {"type": "boolean"},
+        "subagent_model_inherit_precedence": {"type": "boolean", "description": "true only on Claude Code >= 2.1.196. false on this server (2.1.195)."}
+      }
+    },
+    "eda": {
+      "type": "object",
+      "additionalProperties": {"type": "object", "properties": {"available": {"type": "boolean"}, "realpath": {"type": ["string", "null"]}, "version": {"type": ["string", "null"]}, "reason": {"type": ["string", "null"], "enum": ["BINARY_NOT_FOUND", "VENDOR_SIGNATURE_MISMATCH", "VERSION_MISMATCH", null]}}},
+      "description": "Keys: innovus, tempus, voltus, pegasus, quantus, conformal, pvs. pvs records the /usr/sbin/pvs collision (Linux procps, not Cadence Physical Verification System)."
+    },
+    "pdk": {
+      "type": "object",
+      "required": ["qrc_unique_techfiles", "foundry_pv_deck"],
+      "properties": {
+        "qrc_unique_techfiles": {"type": "integer", "minimum": 0, "description": "Count of distinct QRC techfile hashes across SS/TT/FF bindings. Current ASAP7 = 1 (typ03 shared)."},
+        "foundry_pv_deck": {"type": "boolean", "description": "false on this box — no foundry-qualified deck."}
+      }
+    },
+    "flow_mode": {"type": "string", "enum": ["research", "foundry_signoff", "auto"], "description": "research on this box — research_closure is the evidence-grade ceiling."}
+  }
+}

@@ -1,0 +1,13 @@
+fpv_m13_top.a_aw_stable:precondition1 covered
+fpv_m13_top.a_w_stable:precondition1 covered
+fpv_m13_top.a_ar_stable:precondition1 covered
+fpv_m13_top.a_bvalid_stable:precondition1 covered
+fpv_m13_top.a_rvalid_stable:precondition1 covered
+fpv_m13_top.P1_one_req_per_roundtrip cex
+fpv_m13_top.P1_one_req_per_roundtrip:precondition1 covered
+fpv_m13_top.P2_no_admit_during_inflight proven
+fpv_m13_top.P2_no_admit_during_inflight:precondition1 covered
+fpv_m13_top.P_gate_admission_req_mailbox_ready proven
+fpv_m13_top.P_gate_admission_req_mailbox_ready:precondition1 covered
+fpv_m13_top.c_p3a_inflight_reachable covered
+fpv_m13_top.c_p3b_re_arm_after_inflight covered

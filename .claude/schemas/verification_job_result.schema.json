@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_job_result.schema.json",
+  "title": "Verification Job Result (cadence_harness)",
+  "description": "The typed runner output for one dynamic job — NO fabrication. Separates process facts (return code/signal/timestamps) from parsed verdicts (compile/elaboration/simulation status + test_verdict), and requires explicit verdict_markers (begin/end seen, checker error count) so a 'pass' can never be constructed from a truncated log. test_verdict=tool_error/unknown/not_run are first-class — a missing verdict is never silently a pass. bba-guru-verification refactor plan §14.1/§19.1. additionalProperties:false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "test_id", "backend", "candidate_id", "process_return_code", "compile_status", "elaboration_status", "simulation_status", "test_verdict"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "job_id": {"type": "string"},
+    "test_id": {"type": "string"},
+    "seed": {"type": ["integer", "null"]},
+    "backend": {"type": "string", "enum": ["xcelium", "verilator", "icarus"]},
+    "tool_version": {"type": ["string", "null"]},
+    "candidate_id": {"type": ["string", "null"]},
+    "command_digest": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "sha256 of the argv vector actually executed (dedup/tamper)."},
+    "started_at": {"type": ["string", "null"]},
+    "ended_at": {"type": ["string", "null"]},
+    "timeout_s": {"type": ["integer", "null"], "minimum": 1},
+    "process_return_code": {"type": "integer", "description": "OS process exit code."},
+    "signal": {"type": ["integer", "null"], "description": "Terminating signal number, or null if exited normally."},
+    "compile_status": {"type": "string", "enum": ["pass", "fail", "not_run"]},
+    "elaboration_status": {"type": "string", "enum": ["pass", "fail", "not_run"]},
+    "simulation_status": {"type": "string", "enum": ["pass", "fail", "not_run"]},
+    "test_verdict": {"type": "string", "enum": ["pass", "fail", "unknown", "not_run", "tool_error"], "description": "Overall verdict. unknown/tool_error/not_run are never treated as pass by fan-in."},
+    "verdict_markers": {
+      "type": "object",
+      "description": "Explicit proof the run reached its end and the checker spoke; guards pass-from-truncated-log.",
+      "properties": {
+        "begin_seen": {"type": "boolean"},
+        "end_seen": {"type": "boolean"},
+        "checker_errors": {"type": "integer", "minimum": 0}
+      }
+    },
+    "coverage_db": {"type": ["object", "null"], "properties": {"path": {"type": "string"}, "digest": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}}}
+  }
+}

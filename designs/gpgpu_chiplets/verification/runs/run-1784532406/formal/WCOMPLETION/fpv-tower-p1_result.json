@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "fpv-tower-p1",
+    "test_id": "fpv-tower-p1-RTL-C-0018",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0018",
+    "command_digest": "b3fe70cae895e3fb89aad8f3623f3710d0387dd959f9a9bf51cd5c037fbe3835",
+    "started_at": "2026-07-20T15:16:45.375441+00:00",
+    "ended_at": "2026-07-20T15:41:45.450265+00:00",
+    "timeout_s": 1500,
+    "process_return_code": 124,
+    "signal": null,
+    "compile_status": "pass",
+    "elaboration_status": "pass",
+    "simulation_status": "fail",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_proj_tp1_job_logs/fpv-tower-p1_20260720_231645_4150955_98640",
+  "failure_class": "timeout",
+  "retry": {
+    "auto_retry": false,
+    "handling": "preserve wave/seed, classify"
+  },
+  "missing_outputs": []
+}

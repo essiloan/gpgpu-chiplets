@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_flow_state.schema.json",
+  "title": "Verification Flow State (cadence_harness)",
+  "description": "The mutable snapshot of one verification run, written ONLY by the state writer (atomic: fcntl.flock + fsync + os.replace). Located at designs/<name>/verification/verification_flow_state.json for hook discoverability. revision is a compare-and-swap counter; agents/hooks never Edit this file directly — the event journal is the durable record and this snapshot is rebuilt from it. Mirrors synthesis_flow_state. bba-guru-verification refactor plan §11.2. additionalProperties:false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["flow_id", "design_name", "verif_candidate_id", "stages", "revision"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "flow_id": {"type": "string", "minLength": 1, "description": "VER-<design>-<timestamp>."},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "run_tag": {"type": ["string", "null"]},
+    "verif_candidate_id": {"type": ["string", "null"], "description": "VER-Cxxxx currently under evaluation."},
+    "rtl_candidate_id": {"type": ["string", "null"]},
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-stage {status, updated_at}.",
+      "properties": {
+        "contract": {"$ref": "#/definitions/stage"},
+        "env": {"$ref": "#/definitions/stage"},
+        "test_package": {"$ref": "#/definitions/stage"},
+        "dynamic": {"$ref": "#/definitions/stage"},
+        "formal": {"$ref": "#/definitions/stage"},
+        "coverage": {"$ref": "#/definitions/stage"},
+        "release": {"$ref": "#/definitions/stage"}
+      }
+    },
+    "revision": {"type": "integer", "minimum": 0, "description": "Compare-and-swap version; a stale write (revision mismatch) is rejected."},
+    "event_journal": {"type": ["string", "null"], "description": "Path to the append-only events.jsonl this snapshot is rebuilt from."},
+    "last_updated": {"type": ["string", "null"]}
+  },
+  "definitions": {
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {"type": "string", "enum": ["passed", "failed", "blocked", "stale", "partial", "not_run", "tool_error", "unknown", "cancelled", "running"]},
+        "updated_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

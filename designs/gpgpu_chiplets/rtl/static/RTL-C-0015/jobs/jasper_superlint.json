@@ -1,0 +1,23 @@
+{
+  "job_id": "jasper_superlint",
+  "command": [
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-batch",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0015/jasper_superlint.tcl"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 1200,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0015/logs",
+  "expect_rc": 0,
+  "env": {
+    "http_proxy": "",
+    "https_proxy": "",
+    "HTTP_PROXY": "",
+    "HTTPS_PROXY": "",
+    "all_proxy": "",
+    "ALL_PROXY": ""
+  }
+}

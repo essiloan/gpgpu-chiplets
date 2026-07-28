@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "packages": [
+    {
+      "package_id": "WP-CLK",
+      "scope": "4x500MHz clocks, reset order, async FIFO CDC, drain/stale-response, CDC-01..09",
+      "change_authority": "editable",
+      "interfaces": [
+        "clk_sys",
+        "clk_gpgpu",
+        "clk_mem",
+        "clk_hipi",
+        "rst_sys_n",
+        "rst_gpgpu_n",
+        "rst_mem_n",
+        "rst_hipi_n"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-CLK/**"
+      ]
+    },
+    {
+      "package_id": "WP-CTRL",
+      "scope": "Boot/config/error registers, JTAG TAP, DFT test-mode, fault reporting, M16/M17 lifecycle gating; RTL-C-0009 fix-D AXI source-ID remap (AWID/ARID round-trip BID/RID assertion)",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi_lite",
+        "jtag_tck",
+        "test_mode",
+        "scan_en"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-CTRL/**"
+      ]
+    },
+    {
+      "package_id": "WP-COMPUTE",
+      "scope": "Frozen GPGPU wrapper M08, enqueue/dispatch/completion/exception, source/ID remap scoreboard; RTL-C-0009 fix-B (doorbell exactly-once) + fix-C (busy CDC 2-FF sync); SYS-078 provisioning fence; SYS-079 aux-port io_cycle_cnt/io_icache_invalidate/io_host_rsp; RTL-C-0012 D-002 first-fault reachability: 14 producers x 7 legs x 168-bit envelope coverage obligation",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_gpgpu",
+        "doorbell_csr",
+        "completion_csr"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-COMPUTE/**"
+      ]
+    },
+    {
+      "package_id": "WP-DRAM",
+      "scope": "MEM1G_4H 4x256MiB, bank/row/column/layer bijection, TSV, ECC/repair/refresh, sustained BW; RTL-C-0009 fix-A DRAM init deadlock (M14 REFRESH_DEADLINE gating in ST_INIT, M15 refresh_block_q asymmetry RV-C009-001/002); RTL-C-0012 D-001 txn_id/txn_len slot-alloc writes (capture_on_accept/stability_during_occupied/retire_on_completion/no_overwrite_full_slot); RTL-C-0012 8W backpressure (eight_w_bound/same_cycle_collision); RTL-C-0012 NBA collision decomposed (id_length_conservation)",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_mem",
+        "dram_tsv_1024b",
+        "ecc_status"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-DRAM/**"
+      ]
+    },
+    {
+      "package_id": "WP-LINK",
+      "scope": "AXI4 channel ownership/IDs/burst, HIPI packet/flit/CRC9/ARQ, AXI-HIPI bridge, M11 9-state FSM fail-closed (ARCH-R-0002 partial: lifecycle/CRC9/replay/768b-PAIF/fail-closed; NOT Flit/ARQ/PHY; no OPERATIONAL traffic); SYS-076 M11/M01 provenance chain",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_hipi",
+        "hipi_d2d_264b",
+        "axi_lite_ctrl"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-LINK/**"
+      ]
+    },
+    {
+      "package_id": "WP-SYS",
+      "scope": "6 E2E: E2E-COLD-BOOT, E2E-MODEL-PROVISION, E2E-KERNEL-LAUNCH, E2E-DECODE-EXEC, E2E-COMPLETION-READBACK, E2E-DRAIN-CANCEL-RESET; SYS-081 scenario matrix coverage; SYS-080 downstream-evidence tag (SYNTH-owned); RTL-C-0012 D-002 first-fault reachability: per-cell coverage points WP-SYS integration",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_chiplet_top"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-SYS/**"
+      ]
+    }
+  ]
+}

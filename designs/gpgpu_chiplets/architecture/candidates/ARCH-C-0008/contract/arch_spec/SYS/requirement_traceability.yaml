@@ -1,0 +1,820 @@
+# GPGPU Chiplets — Requirement Traceability (SYS-044 mandatory, 75/75 mapped)
+# Authority for downstream verif_plan + bb-create-verif-plan.
+# Rule: every SYS-001..SYS-075 must map to owning_artifact + implementation_object + test/assertion/report + maturity + evidence_gap.
+# 75/75 mapped, zero orphans. Module IDs reference the 18-module canonical inventory
+# (arch_doc.md §2, mas.md §2, mas.json::modules[]).
+#
+# G3 Round B 2026-07-12 — evidence-honesty rework:
+#   * "75/75" means every SYS requirement has a responsible module + REQ-M##-F##
+#     mapping (that IS done). It does NOT mean the requirement is verified/closed.
+#   * `maturity` below now means IMPLEMENTATION maturity. Two separate status fields:
+#       implementation_status (formerly `maturity`): spec-only — not yet implemented in RTL;
+#                                  closes at RTL+verif (see entries[].maturity values).
+#       verification_status: not-started for every entry — verification evidence begins at
+#                                  bba-guru-verification and lands in evidence_path.
+#   * `evidence_path` per requirement-group points to where future evidence will land
+#     (e.g. designs/gpgpu_chiplets/runs/<run_tag>/report/test_report.json).
+#   * No "verified"/"closed" claim is made about any of the 75 SYS requirements in this file.
+
+schema_version: 3
+design_name: gpgpu_chiplets
+total_sys_requirements: 75
+mapped_count: 75         # 75/75 mapped (every SYS has a responsible module + REQ mapping)
+verified_count: 0        # zero verified — verification begins at bba-guru-verification
+closed_count: 0          # zero closed — closure requires both implementation + verification evidence
+coverage_target_percent: 100   # = mapped / total (mapping only, NOT verification closure)
+orphans_allowed: 0
+module_id_convention: M01..M18 canonical (18 top-level modules, 1:1 with mas.json::modules[])
+verification_status_default: not-started   # applies to every entry; evidence begins at bba-guru-verification
+evidence_path_default: designs/gpgpu_chiplets/runs/<run_tag>/report/test_report.json
+
+entries:
+  # ---------------------------------------------------------------- REQ-SYS
+  - sys: SYS-001
+    req: REQ-SYS-001
+    domain: SYS
+    owning_artifact: arch_doc.md §1.2 + SYS/system_architecture.md
+    implementation_object: M01 gpgpu_chiplet_top + M03 local_system_controller
+    test_assertion_report: topology inspection; boot sequence tests
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-002
+    req: REQ-SEC-001
+    domain: SEC
+    owning_artifact: SYS/security_threat_model.md + SYS/boot_lifecycle_security.md
+    implementation_object: M04 security_policy_agent
+    test_assertion_report: security architecture review; lifecycle/auth-result transition tests; capability-claim scan
+    maturity: modeled
+    evidence_gap: OI-SEC-001 (real RoT/key/crypto at product gate)
+
+  - sys: SYS-003
+    req: REQ-IO-002
+    domain: IO
+    owning_artifact: arch_doc.md §5 + SYS/hipi_standard_profile_matrix.yaml
+    implementation_object: M11 hipi_endpoint (TC scheduling) + M10 axi_mem_fabric_2m1s (queue separation)
+    test_assertion_report: formal deadlock check; saturation simulation; TC-to-CN naming/profile audit
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-004
+    req: REQ-IO-003
+    domain: IO
+    owning_artifact: arch_doc.md §5 + SYS/hipi_standard_profile_matrix.yaml
+    implementation_object: M11 hipi_endpoint (clk_hipi_sb path)
+    test_assertion_report: link bring-up test; sideband-before-data-lane test
+    maturity: authoritative
+    evidence_gap: OI-HIPI-001..003
+
+  - sys: SYS-005
+    req: REQ-IO-004
+    domain: IO
+    owning_artifact: SYS/d2d_transport_profile.md + SYS/source_id_remap_contract.md
+    implementation_object: M11 hipi_endpoint + M08 gpgpu_subsystem_wrapper source_id_remap_scoreboard
+    test_assertion_report: protocol adapter assertion; requester-ID/QoS/security-attr scoreboard
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-006
+    req: REQ-MEM-007
+    domain: MEM
+    owning_artifact: ADR-005 (design_notes.md) + arch_doc.md §9
+    implementation_object: n/a (baseline architecture profile — software-managed non-coherent)
+    test_assertion_report: architecture-gate review; software ABI review; banned-coherency scan
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-007
+    req: REQ-MEM-008
+    domain: MEM
+    owning_artifact: SYS/memory_ownership_and_firewall_contract.md + SYS/minimal_host_command_abi.md
+    implementation_object: M08 gpgpu_subsystem_wrapper + M14 dram_stack_controller
+    test_assertion_report: driver/ownership/fence litmus tests; HOST/DEVICE ownership transition assertions
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-008
+    req: REQ-MEM-009
+    domain: MEM
+    owning_artifact: ID/address_map.yaml + SYS/memory_subsystem_contract.md
+    implementation_object: M01 gpgpu_chiplet_top (single-source address map) + M14 dram_stack_controller
+    test_assertion_report: generated RTL/header/RAL/doc consistency; address-alias scan
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-009
+    req: REQ-SEC-002
+    domain: SEC
+    owning_artifact: SYS/minimal_address_firewall_contract.md + SYS/memory_ownership_and_firewall_contract.md
+    implementation_object: M01 firewall enable + M10 axi_mem_fabric_2m1s + M14 dram_stack_controller
+    test_assertion_report: negative aperture/boundary tests; security review; default-deny post-reset test
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-010
+    req: REQ-MEM-010
+    domain: MEM
+    owning_artifact: SYS/dram_blackbox_architecture.yaml + SYS/ras_fault_containment.md
+    implementation_object: M14 dram_stack_controller + M15 dram_stack_blackbox
+    test_assertion_report: capability-to-implementation audit; ECC/scrub/poison/repair fault injection; status-log validation
+    maturity: authoritative
+    evidence_gap: OI-MEM-004..006 (product RAS/repair)
+
+  - sys: SYS-011
+    req: REQ-IO-007
+    domain: IO
+    owning_artifact: SYS/hipi_standard_profile_matrix.yaml + REG/system_registers.rdl
+    implementation_object: M11 hipi_endpoint (link-status CSRs)
+    test_assertion_report: link error injection; CSR readback tests
+    maturity: authoritative
+    evidence_gap: OI-HIPI-001..003
+
+  - sys: SYS-012
+    req: REQ-IO-009
+    domain: IO
+    owning_artifact: arch_doc.md §5 + SYS/hipi_standard_profile_matrix.yaml + SYS/dual_axi_fabric_contract.md
+    implementation_object: M11 hipi_endpoint (reserved TC_CTRL/TC_RAS progress) + M10 axi_mem_fabric_2m1s
+    test_assertion_report: stress tests; queue/flow-control proof; management-under-saturation test
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-013
+    req: REQ-SEC-003
+    domain: SEC
+    owning_artifact: SYS/boot_lifecycle_security.md + SYS/jtag_tap_and_debug_access.md
+    implementation_object: M04 security_policy_agent + M16 jtag_tap_debug_gateway
+    test_assertion_report: lifecycle/auth-result tests; LOCKED safe-status-only negative claim audit
+    maturity: authoritative
+    evidence_gap: OI-SEC-001
+
+  - sys: SYS-014
+    req: REQ-DFT-002
+    domain: DFT
+    owning_artifact: arch_doc.md §10 + SYS/multidie_test_access_and_tsv_bist.md
+    implementation_object: M18 multidie_stack_test_wrapper
+    test_assertion_report: DFT topology review; wrapper/bypass and test-mode simulation
+    maturity: architecture-only
+    evidence_gap: OI-DFT-001..004
+
+  - sys: SYS-015
+    req: REQ-CLK-007
+    domain: CLK
+    owning_artifact: SYS/clock_reset_crossing_matrix.yaml + SYS/ras_fault_containment.md
+    implementation_object: M02 clock_reset_manager + all CDC bridges (M09/M12/M13)
+    test_assertion_report: reset injection tests; drain/poison/replay/cancel per-domain assertion
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-016
+    req: REQ-PERF-005
+    domain: PERF
+    owning_artifact: SYS/ras_fault_containment.md + SYS/package_phy_thermal_contract.yaml
+    implementation_object: M03 local_system_controller + M14 dram_stack_controller (thermal)
+    test_assertion_report: thermal/fault model simulation; management-status visibility test
+    maturity: modeled
+    evidence_gap: OI-PKG-007..010 (product thermal)
+
+  - sys: SYS-017
+    req: REQ-PERF-006
+    domain: PERF
+    owning_artifact: REG/system_registers.rdl + SYS/performance_model.md
+    implementation_object: M05 system_csr + M11 hipi_endpoint + M10 axi_mem_fabric_2m1s
+    test_assertion_report: microbenchmark validation; per-requester-ID bandwidth/latency attribution
+    maturity: authoritative
+    evidence_gap: OI-PERF-001..006
+
+  - sys: SYS-018
+    req: REQ-IO-010
+    domain: IO
+    owning_artifact: SYS/minimal_host_command_abi.md + SYS/host_runtime_abi.md
+    implementation_object: M08 gpgpu_cmd_csr_adapter + M05 system_csr
+    test_assertion_report: host smoke tests; ABI compatibility; banned queue/MSI feature scan
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-019
+    req: REQ-SEC-004
+    domain: SEC
+    owning_artifact: SYS/boot_lifecycle_security.md + SYS/minimal_host_command_abi.md
+    implementation_object: M04 security_policy_agent + M03 local_system_controller
+    test_assertion_report: manifest/version/hash/auth-result fault injection; claim audit; no signature-verification claim
+    maturity: modeled
+    evidence_gap: OI-SEC-001
+
+  # ---------------------------------------------------------------- REQ-COMPUTE
+  - sys: SYS-020
+    req: REQ-COMPUTE-001
+    domain: COMPUTE
+    owning_artifact: arch_doc.md §1.2 + SYS/logic_die_partitioning.md
+    implementation_object: M01 gpgpu_chiplet_top (single logic die)
+    test_assertion_report: topology inspection; MAS module-list review
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-021
+    req: REQ-COMPUTE-002
+    domain: COMPUTE
+    owning_artifact: SYS/ventus_reuse_contract.md
+    implementation_object: M08 gpgpu_subsystem_wrapper (frozen GPU instance, rtl/gpgpu, 287 modules)
+    test_assertion_report: Chisel source/profile review; filelist/manifest comparison; forbidden-path scan
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-022
+    req: REQ-IO-001
+    domain: IO
+    owning_artifact: arch_doc.md §4 + SYS/dual_axi_fabric_contract.md
+    implementation_object: M10 axi_mem_fabric_2m1s + M07 axil_ctrl_fabric_1m2s
+    test_assertion_report: width/connectivity lint; AXI/AXI-Lite protocol assertions
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-023
+    req: REQ-IO-005
+    domain: IO
+    owning_artifact: arch_doc.md §5 + SYS/d2d_transport_profile.md
+    implementation_object: M11 hipi_endpoint + M01 top (no PCIe/UCIe/CXL/host-CPU)
+    test_assertion_report: top-level IO inspection; module-list review; banned-host-attach scan
+    maturity: authoritative
+    evidence_gap: none
+
+  # ---------------------------------------------------------------- REQ-MEM
+  - sys: SYS-024
+    req: REQ-MEM-001
+    domain: MEM
+    owning_artifact: arch_doc.md §6 + SYS/memory_subsystem_contract.md + SYS/dram_blackbox_model.md
+    implementation_object: M14 dram_stack_controller + M15 dram_stack_blackbox
+    test_assertion_report: stack/geometry contract review; address range/layer/bandwidth test; no JEDEC claim audit
+    maturity: authoritative
+    evidence_gap: OI-MEM-003 (product physical)
+
+  - sys: SYS-025
+    req: REQ-CLK-008
+    domain: CLK
+    owning_artifact: SYS/clock_domain_frequency_plan.yaml + arch_doc.md §7
+    implementation_object: M02 clock_reset_manager (CLKPLAN_F0_500 sole)
+    test_assertion_report: clock-profile schema; flow/SDC/MMMC review; rejected-plan status check
+    maturity: authoritative
+    evidence_gap: OI-CLK-001..006
+
+  # ---------------------------------------------------------------- REQ-PERF-MODEL
+  - sys: SYS-026
+    req: REQ-PERF-MODEL-001
+    domain: PERF-MODEL
+    owning_artifact: SYS/workload_target_open_llm_profiles.md + SYS/performance_model.md
+    implementation_object: n/a (architecture profile — P0 stories15M / P1 SmolLM2-360M)
+    test_assertion_report: workload/profile schema; target-not-demonstrated audit
+    maturity: authoritative
+    evidence_gap: OI-KPI-001..002 + OI-PERF-001..006
+
+  # ---------------------------------------------------------------- REQ-COMPUTE (cont.)
+  - sys: SYS-027
+    req: REQ-COMPUTE-003
+    domain: COMPUTE
+    owning_artifact: SYS/gpgpu_subsystem_wrapper_contract.md
+    implementation_object: M08 gpgpu_subsystem_wrapper (gpgpu_cmd_csr_adapter + status_perf_adapter)
+    test_assertion_report: CSR tests; host command smoke tests; field-packing assertions
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-028
+    req: REQ-COMPUTE-004
+    domain: COMPUTE
+    owning_artifact: SYS/gpgpu_tl_to_axi_adapter_contract.md
+    implementation_object: M08 gpgpu_subsystem_wrapper (gpgpu_tl_to_axi_mem_adapter)
+    test_assertion_report: protocol adapter assertions; random traffic tests; 128-byte beat scoreboard
+    maturity: authoritative
+    evidence_gap: none
+
+  # ---------------------------------------------------------------- REQ-MEM (cont.)
+  - sys: SYS-029
+    req: REQ-MEM-002
+    domain: MEM
+    owning_artifact: SYS/dram_blackbox_model.md + ADR-004 (design_notes.md)
+    implementation_object: rtl/dram (modifiable) + M15 dram_stack_blackbox
+    test_assertion_report: permission/path policy review; architecture revision check; model regression
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-030
+    req: REQ-MEM-003
+    domain: MEM
+    owning_artifact: SYS/dram_blackbox_architecture.yaml
+    implementation_object: M15 dram_stack_blackbox
+    test_assertion_report: elaboration/config check; full-range layer/bank-group/bank test
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-031
+    req: REQ-COMPUTE-006
+    domain: COMPUTE
+    owning_artifact: SYS/ventus_reuse_contract.md + ADR-008 (design_notes.md)
+    implementation_object: M08 gpgpu_subsystem_wrapper (frozen GPU)
+    test_assertion_report: GPGPU checksum/forbidden-path scan; DRAM schema and claim audit
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-032
+    req: REQ-MEM-011
+    domain: MEM
+    owning_artifact: SYS/minimal_address_firewall_contract.md
+    implementation_object: M01 gpgpu_chiplet_top (static windows) + M08 gpgpu_subsystem_wrapper
+    test_assertion_report: address map review; negative aperture tests; no-IOMMU scan
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-033
+    req: REQ-IO-011
+    domain: IO
+    owning_artifact: SYS/minimal_host_command_abi.md
+    implementation_object: M08 gpgpu_cmd_csr_adapter + M03 local_system_controller
+    test_assertion_report: CSR/ABI review; host command smoke tests; no-multi-queue scan
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-034
+    req: REQ-IO-006
+    domain: IO
+    owning_artifact: SYS/d2d_transport_profile.md + SYS/hipi_standard_profile_matrix.yaml
+    implementation_object: M11 hipi_endpoint
+    test_assertion_report: HIPI standard/profile review; class-to-CN mapping; saturation tests
+    maturity: authoritative
+    evidence_gap: OI-HIPI-001..003
+
+  - sys: SYS-035
+    req: REQ-SYS-002
+    domain: SYS
+    owning_artifact: SYS/complexity_budget_and_phase_gates.md
+    implementation_object: n/a (phase-gate policy)
+    test_assertion_report: phase gate review; evidence log; promotion audit
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-036
+    req: REQ-IO-012
+    domain: IO
+    owning_artifact: SYS/host_runtime_abi.md + REG/system_registers.rdl
+    implementation_object: M05 system_csr + M08 gpgpu_cmd_csr_adapter
+    test_assertion_report: compatibility smoke test; mismatch negative tests; generated-CSR consistency
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-037
+    req: REQ-SEC-005
+    domain: SEC
+    owning_artifact: SYS/boot_lifecycle_security.md + SYS/system_activity_interface_matrix.yaml
+    implementation_object: M03 local_system_controller + M04 security_policy_agent + M11 hipi_endpoint
+    test_assertion_report: state encoding review; per-state access assertions; reset/degrade tests
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-038
+    req: REQ-SYS-003
+    domain: SYS
+    owning_artifact: SYS/system_operational_scenarios.md
+    implementation_object: M03 local_system_controller + M08 gpgpu_subsystem_wrapper + M14 dram_stack_controller
+    test_assertion_report: scenario-to-test traceability; E2E directed regression (6 scenarios)
+    maturity: authoritative
+    evidence_gap: OI-PERF-001..006 (scenario performance closure)
+
+  - sys: SYS-039
+    req: REQ-SEC-006
+    domain: SEC
+    owning_artifact: SYS/security_threat_model.md + SYS/firmware_resilience_contract.md
+    implementation_object: M04 security_policy_agent
+    test_assertion_report: threat-model review; auth/version/hash fault injection; claim-to-implementation audit
+    maturity: modeled
+    evidence_gap: OI-SEC-001
+
+  - sys: SYS-040
+    req: REQ-PKG-001
+    domain: PKG
+    owning_artifact: SYS/package_stack_budget.yaml + SYS/package_phy_thermal_contract.yaml
+    implementation_object: M15 dram_stack_blackbox (package contract consumer) + M01 gpgpu_chiplet_top
+    test_assertion_report: schema validation; RTL/SVG/package-net consistency; no-signoff checks
+    maturity: modeled
+    evidence_gap: OI-PKG-001..010
+
+  # ---------------------------------------------------------------- REQ-CLK
+  - sys: SYS-041
+    req: REQ-CLK-001
+    domain: CLK
+    owning_artifact: SYS/clock_reset_crossing_matrix.yaml
+    implementation_object: M09 gpgpu_mem_cdc_bridge + M12 hipi_mem_cdc_bridge + M13 hipi_ctrl_cdc_bridge
+    test_assertion_report: CDC/RDC static analysis; waiver audit; reset-sequence and data-coherency assertions; capability scan
+    maturity: authoritative
+    evidence_gap: OI-CLK-001..006
+
+  - sys: SYS-042
+    req: REQ-PERF-MODEL-002
+    domain: PERF-MODEL
+    owning_artifact: SYS/performance_model.md + SYS/workload_performance_budget.yaml
+    implementation_object: M03 local_system_controller (counters) + M08 gpgpu_subsystem_wrapper
+    test_assertion_report: benchmark schema check; counter/trace reconciliation; reproducibility rerun
+    maturity: target-not-demonstrated
+    evidence_gap: OI-KPI-001..002 + OI-PERF-001..006
+
+  # ---------------------------------------------------------------- REQ-DFT
+  - sys: SYS-043
+    req: REQ-DFT-001
+    domain: DFT
+    owning_artifact: arch_doc.md §10 + SYS/dfx_test_access.md + SYS/test_access_port_inventory.yaml
+    implementation_object: M16 jtag_tap_debug_gateway + M17 dft_scan_mbist_controller + M18 multidie_stack_test_wrapper
+    test_assertion_report: DFT architecture review; collateral/report presence check; test-mode simulation
+    maturity: architecture-only
+    evidence_gap: OI-DFT-001..004
+
+  # ---------------------------------------------------------------- REQ-SYS (process)
+  - sys: SYS-044
+    req: REQ-SYS-004
+    domain: SYS
+    owning_artifact: SYS/requirement_traceability.yaml (this file)
+    implementation_object: n/a (process)
+    test_assertion_report: traceability schema + orphan check; 75/75 mapping complete (this revision — mapped, NOT verified/closed)
+    maturity: authoritative
+    evidence_gap: none
+
+  # ---------------------------------------------------------------- REQ-PPA
+  - sys: SYS-045
+    req: REQ-PWR-001/002 + REQ-AREA-001/002
+    domain: PPA
+    owning_artifact: arch_doc.md §8 + SYS/ppa_budget.yaml
+    implementation_object: all blocks (hierarchical)
+    test_assertion_report: named-corner Genus + Innovus + rail-analysis reconciliation
+    maturity: planning-target-not-demonstrated
+    evidence_gap: OI-PPA-001..003
+
+  - sys: SYS-046
+    req: REQ-COMPUTE-005
+    domain: COMPUTE
+    owning_artifact: SYS/source_id_remap_contract.md
+    implementation_object: M08 gpgpu_subsystem_wrapper (source_id_remap_scoreboard)
+    test_assertion_report: scoreboard assertion; random source/backpressure; reset-with-outstanding
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-047
+    req: REQ-IO-013
+    domain: IO
+    owning_artifact: SYS/dual_axi_fabric_contract.md
+    implementation_object: M11 hipi_endpoint (hipi_bulk_adapter) + M10 axi_mem_fabric_2m1s
+    test_assertion_report: ID-range assertion; dual-master stress; control-progress-under-backpressure
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-048
+    req: REQ-IO-014
+    domain: IO
+    owning_artifact: SYS/minimal_host_command_abi.md + SYS/memory_ownership_and_firewall_contract.md
+    implementation_object: M08 gpgpu_cmd_csr_adapter + M06 ctrl_ingress_mux
+    test_assertion_report: SystemRDL/ABI consistency; ownership assertion; stale/duplicate/concurrent negative tests
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-049
+    req: REQ-IO-015
+    domain: IO
+    owning_artifact: SYS/top_level_interface_inventory.yaml
+    implementation_object: M01 gpgpu_chiplet_top (top-level ports)
+    test_assertion_report: interface-schema validation; MAS/RTL port diff; TBD-owner audit
+    maturity: authoritative
+    evidence_gap: OI-PKG-001..010 (physical pad/bump)
+
+  - sys: SYS-050
+    req: REQ-AREA-003 + REQ-PWR-003
+    domain: PPA
+    owning_artifact: SYS/ppa_budget.yaml
+    implementation_object: all blocks (hierarchical, anchored on frozen_gpgpu estimate)
+    test_assertion_report: ppa_budget.yaml schema; hierarchical Genus/Innovus/power reconciliation; unknown-status audit
+    maturity: planning-target-not-demonstrated
+    evidence_gap: OI-PPA-001..003
+
+  - sys: SYS-051
+    req: REQ-IO-016
+    domain: IO
+    owning_artifact: SYS/dual_axi_fabric_contract.md + SYS/axi_channel_ownership_and_burst_contract.md
+    implementation_object: M10 axi_mem_fabric_2m1s
+    test_assertion_report: AW/W owner assertions; BID/RID scoreboard; dual-master skew/backpressure and stale-response tests
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-052
+    req: REQ-IO-017
+    domain: IO
+    owning_artifact: arch_doc.md §4 + SYS/dual_axi_fabric_contract.md
+    implementation_object: M06 ctrl_ingress_mux
+    test_assertion_report: ingress ownership FSM review; half-transaction switch tests; lifecycle negative tests
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-053
+    req: REQ-IO-018
+    domain: IO
+    owning_artifact: SYS/minimal_host_command_abi.md
+    implementation_object: M11 hipi_endpoint + M08 gpgpu_cmd_csr_adapter (exactly-once scoreboard)
+    test_assertion_report: replay/duplicate fault injection; atomic descriptor assertions; exactly-once side-effect scoreboard
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-054
+    req: REQ-IO-019
+    domain: IO
+    owning_artifact: SYS/hipi_standard_profile_matrix.yaml + SYS/d2d_transport_profile.md
+    implementation_object: M11 hipi_endpoint
+    test_assertion_report: standard/profile matrix review; HIPI_PROFILE_ID consistency; open-item gate and stale-profile tests
+    maturity: authoritative
+    evidence_gap: OI-HIPI-001..003
+
+  # ---------------------------------------------------------------- REQ-CLK (1024-bit pipeline)
+  - sys: SYS-055
+    req: REQ-CLK-002
+    domain: CLK
+    owning_artifact: SYS/wide_datapath_pipeline_budget.yaml + SYS/clock_reset_crossing_matrix.yaml
+    implementation_object: all 1024-bit boundaries (M08/M09/M10/M11/M12/M14/M15)
+    test_assertion_report: pipeline/CDC-budget schema; combinational-loop lint; async FIFO check; 500 MHz feasibility; CDC stability/latency budget (CDC-01..09)
+    maturity: authoritative
+    evidence_gap: post-route timing pending (OI-PPA-001..003); CDC stability evidence in clock_reset_crossing_matrix.yaml
+
+  # ---------------------------------------------------------------- REQ-SYS (open items)
+  - sys: SYS-056
+    req: REQ-SYS-005
+    domain: SYS
+    owning_artifact: SYS/open_item_ledger.yaml + SYS/kpi_qualification.yaml
+    implementation_object: n/a (process)
+    test_assertion_report: open_item_ledger.yaml + kpi_qualification.yaml schema; owner/orphan/empty-value audit
+    maturity: authoritative
+    evidence_gap: none
+
+  # ---------------------------------------------------------------- REQ-DFT (cont.)
+  - sys: SYS-057
+    req: REQ-DFT-003
+    domain: DFT
+    owning_artifact: arch_doc.md §10 + SYS/jtag_tap_and_debug_access.md
+    implementation_object: M16 jtag_tap_debug_gateway
+    test_assertion_report: TAP FSM/instruction assertion; lifecycle matrix; boundary-cell + reset test
+    maturity: architecture-only
+    evidence_gap: OI-DFT-001..004
+
+  - sys: SYS-058
+    req: REQ-DFT-004
+    domain: DFT
+    owning_artifact: SYS/dft_scan_atpg_mbist_plan.yaml
+    implementation_object: M17 dft_scan_mbist_controller
+    test_assertion_report: DFT DRC; scan insertion/chain report; stuck-at and transition ATPG reports; explicit denominator (excluding frozen core internals)
+    maturity: architecture-only
+    evidence_gap: OI-DFT-001..004
+
+  - sys: SYS-059
+    req: REQ-DFT-005
+    domain: DFT
+    owning_artifact: SYS/dft_scan_atpg_mbist_plan.yaml + SYS/multidie_test_access_and_tsv_bist.md
+    implementation_object: M17 dft_scan_mbist_controller (MBIST) + M14 dram_stack_controller (BIRA/BISR) + M15 dram_stack_blackbox
+    test_assertion_report: MBIST algorithm tests; repair/remap regression; status and manifest checks
+    maturity: architecture-only
+    evidence_gap: OI-DFT-001..004
+
+  - sys: SYS-060
+    req: REQ-DFT-006
+    domain: DFT
+    owning_artifact: SYS/multidie_test_access_and_tsv_bist.md
+    implementation_object: M18 multidie_stack_test_wrapper
+    test_assertion_report: stack topology/bypass tests; TSV continuity/short/loopback patterns; collateral audit
+    maturity: architecture-only
+    evidence_gap: OI-DFT-001..004
+
+  # ---------------------------------------------------------------- REQ-MEM (cont.)
+  - sys: SYS-061
+    req: REQ-MEM-004
+    domain: MEM
+    owning_artifact: SYS/dram_stack_geometry_and_address_map.yaml
+    implementation_object: M14 dram_stack_controller address decoder
+    test_assertion_report: address bijection proof; boundary/full-layer/bank-group/bank/byte-mask tests
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-062
+    req: REQ-MEM-005
+    domain: MEM
+    owning_artifact: SYS/dram_blackbox_architecture.yaml + SYS/dram_timing_refresh_ras_model.yaml
+    implementation_object: M14 dram_stack_controller timing model
+    test_assertion_report: cycle-to-ns arithmetic assertion; refresh/row/turnaround stress; RAS/throttle fault injection
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-063
+    req: REQ-MEM-006
+    domain: MEM
+    owning_artifact: arch_doc.md §10 + SYS/dram_blackbox_model.md
+    implementation_object: M14 dram_stack_controller + M15 dram_stack_blackbox (excluded storage)
+    test_assertion_report: file-list/blackbox audit; Genus/Innovus hierarchy report; claim reconciliation (excluded ≠ zero)
+    maturity: authoritative
+    evidence_gap: OI-MEM-001..006
+
+  # ---------------------------------------------------------------- REQ-IO (cont.)
+  - sys: SYS-064
+    req: REQ-IO-020
+    domain: IO
+    owning_artifact: SYS/hipi_standard_profile_matrix.yaml + SYS/d2d_transport_profile.md
+    implementation_object: M11 hipi_endpoint (width converter + Packet/CN + PAIF)
+    test_assertion_report: width-conversion scoreboard; Packet/CN assertions; PAIF polarity/backpressure tests
+    maturity: authoritative
+    evidence_gap: OI-HIPI-001..003
+
+  - sys: SYS-065
+    req: REQ-IO-021
+    domain: IO
+    owning_artifact: SYS/d2d_transport_profile.md + SYS/hipi_standard_profile_matrix.yaml
+    implementation_object: M11 hipi_endpoint
+    test_assertion_report: profile/frequency schema; CRC9/ARQ test; 4 GHz DDR relation; raw/effective bandwidth accounting
+    maturity: authoritative
+    evidence_gap: OI-HIPI-001..003
+
+  # ---------------------------------------------------------------- REQ-PERF-MODEL (cont.)
+  - sys: SYS-066
+    req: REQ-PERF-MODEL-003
+    domain: PERF-MODEL
+    owning_artifact: SYS/workload_target_open_llm_profiles.md
+    implementation_object: n/a (architecture profile — batch-1 forward-only greedy argmax)
+    test_assertion_report: parameter manifest checks; ABI/scheduler negative tests; banned-mode scan
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-067
+    req: REQ-PERF-MODEL-005
+    domain: PERF-MODEL
+    owning_artifact: SYS/model_quantization_and_image_contract.yaml
+    implementation_object: n/a (architecture profile — P1 W8 image freeze)
+    test_assertion_report: converter arithmetic; image-layout validation; parameter-object assertions; CPU reference comparison
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-068
+    req: REQ-MEM-012
+    domain: MEM
+    owning_artifact: SYS/model_memory_region_map.yaml + ID/address_map.yaml
+    implementation_object: M14 dram_stack_controller address decoder
+    test_assertion_report: generated address-map equality; overlap/alignment/range assertions; boundary/capacity test
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-069
+    req: REQ-PERF-MODEL-004
+    domain: PERF-MODEL
+    owning_artifact: arch_doc.md §11 + SYS/kpi_qualification.yaml + SYS/workload_performance_budget.yaml
+    implementation_object: M08 gpgpu_subsystem_wrapper + M14 dram_stack_controller
+    test_assertion_report: KPI schema; reproducible benchmark harness; trace/counter reconciliation
+    maturity: target-not-demonstrated
+    evidence_gap: OI-KPI-001..002 + OI-PERF-001..006
+
+  # ---------------------------------------------------------------- REQ-COMPUTE (cont.)
+  - sys: SYS-070
+    req: REQ-COMPUTE-007
+    domain: COMPUTE
+    owning_artifact: SYS/ventus_reuse_contract.md + ADR-008 (design_notes.md)
+    implementation_object: M08 gpgpu_subsystem_wrapper (parameters.scala authority)
+    test_assertion_report: Scala compile/object initialization; split-Verilog generation; top-module/module-count checks; filelist/manifest validation; warning ledger
+    maturity: authoritative
+    evidence_gap: none
+
+  # ---------------------------------------------------------------- REQ-CLK (cont.)
+  - sys: SYS-071
+    req: REQ-CLK-003
+    domain: CLK
+    owning_artifact: SYS/clock_domain_frequency_plan.yaml
+    implementation_object: M02 clock_reset_manager + 4 domain roots
+    test_assertion_report: cross-artifact domain/frequency diff; top-level port + module-clock lint
+    maturity: authoritative
+    evidence_gap: OI-CLK-001..006
+
+  - sys: SYS-072
+    req: REQ-CLK-004
+    domain: CLK
+    owning_artifact: SYS/clock_domain_frequency_plan.yaml
+    implementation_object: n/a (architecture profile)
+    test_assertion_report: clock-profile schema; period/rate arithmetic; illegal-plan scan
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-073
+    req: REQ-CLK-005
+    domain: CLK
+    owning_artifact: workflow.md §1.1 + SYS/boot_lifecycle_security.md
+    implementation_object: M02 clock_reset_manager (reset synchronizers + reset_epoch)
+    test_assertion_report: RDC/static reset review; clock-alive/frequency-mismatch test; reset-with-outstanding assertion
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-074
+    req: REQ-CLK-006
+    domain: CLK
+    owning_artifact: SYS/clock_domain_frequency_plan.yaml
+    implementation_object: n/a (forbidden feature)
+    test_assertion_report: register/strap absence review; runtime-switch negative test; clock-source/blackbox audit
+    maturity: authoritative
+    evidence_gap: none
+
+  - sys: SYS-075
+    req: REQ-CLK-009
+    domain: CLK
+    owning_artifact: SYS/multiclock_mmmc_scenarios.yaml + SYS/clock_reset_crossing_matrix.yaml
+    implementation_object: n/a (evidence bundle)
+    test_assertion_report: MMMC mode/corner schema; report reconciliation; CDC/RDC + setup/hold + power + thermal + 1024-bit pipeline depth + DRAM timing + P0/P1 KPI
+    maturity: target
+    evidence_gap: post-route setup/hold + power + thermal reports pending (OI-PPA-001..003)
+
+# Coverage: 75/75 entries SYS-001..SYS-075 mapped (zero orphans). "Mapped" means each
+# SYS has a responsible module + REQ-M##-F## mapping; it does NOT mean verified/closed.
+# The previous "verified"/"closed" implication is removed (G3 Round B 2026-07-12).
+# bb-create-verif-plan consumes this file as the complete mapping input; verification
+# evidence begins at bba-guru-verification and lands in evidence_path per group below.
+coverage_summary:
+  total_entries: 75
+  mapped_count: 75          # 75/75 mapped (responsible module + REQ mapping present)
+  verified_count: 0         # none verified — evidence begins at bba-guru-verification
+  closed_count: 0           # none closed — closure = implementation + verification both done
+  implementation_status_note: |
+    Each entry's `maturity` field records IMPLEMENTATION maturity (the same value set
+    that was previously labeled simply "maturity" — authoritative / architecture_only /
+    modeled / target_not_demonstrated / target). None of these values implies
+    verification closure. spec-only entries are "not yet implemented in RTL; closes at
+    RTL+verif". authoritative entries have an architecture contract and a responsible
+    module but the RTL may or may not yet exist in this design — that is tracked in
+    bba-guru-rtl artifacts, not here.
+  verification_status_default: not-started
+  evidence_path_by_domain:
+    SYS:         designs/gpgpu_chiplets/runs/<run_tag>/report/test_report.json
+    COMPUTE:     designs/gpgpu_chiplets/runs/<run_tag>/report/test_report.json
+    MEM:         designs/gpgpu_chiplets/runs/<run_tag>/report/test_report.json
+    IO:          designs/gpgpu_chiplets/runs/<run_tag>/report/test_report.json
+    SEC:         designs/gpgpu_chiplets/runs/<run_tag>/report/test_report.json
+    DFT:         designs/gpgpu_chiplets/runs/<run_tag>/report/dft_report.json   # OI-DFT-001..004
+    CLK:         designs/gpgpu_chiplets/runs/<run_tag>/report/cdc_report.json
+    PERF-MODEL:  designs/gpgpu_chiplets/runs/<run_tag>/report/kpi_report.json   # OI-KPI-001..002
+    PERF:        designs/gpgpu_chiplets/runs/<run_tag>/report/kpi_report.json   # OI-PERF-001..006
+    PPA:         designs/gpgpu_chiplets/runs/<run_tag>/report/synth_report.json # OI-PPA-001..003
+    PKG:         designs/gpgpu_chiplets/runs/<run_tag>/report/pkg_report.json   # OI-PKG-001..010
+  by_domain:
+    # G3 Round C2 2026-07-12 (RVD-06): re-aggregated by reading each of the 75 master
+    # records' `domain:` field and counting. Each record has exactly ONE primary domain;
+    # the sum of primary-domain counts MUST equal 75 (verified below). The prior by_domain
+    # block was defective: its counts did not match the IDs it listed (e.g. IO claimed 14
+    # but listed 20 IDs; SEC claimed 5 but listed 6; DFT claimed 5 but listed 6; CLK
+    # claimed 10 but listed 9) and it mis-attributed SYS-036 (whose `domain:` field is IO,
+    # NOT SYS) into the SYS bucket. Any cross-domain adjacency noted in a record's prose
+    # (e.g. "REQ-IO-005", "CLK-adjacent") is an ADVISORY overlap, NOT a second primary
+    # domain — those are enumerated separately in `advisory_overlap_by_domain` below and
+    # do NOT contribute to the primary-domain totals here.
+    SYS: 5         # SYS-001, 035, 038, 044, 056 (SYS-036 is IO, not SYS)
+    COMPUTE: 7     # SYS-020, 021, 027, 028, 031, 046, 070
+    MEM: 12        # SYS-006, 007, 008, 010, 024, 029, 030, 032, 061, 062, 063, 068
+    IO: 20         # SYS-003, 004, 005, 011, 012, 018, 022, 023, 033, 034, 036, 047, 048, 049, 051, 052, 053, 054, 064, 065
+    SEC: 6         # SYS-002, 009, 013, 019, 037, 039
+    DFT: 6         # SYS-014, 043, 057, 058, 059, 060
+    CLK: 9         # SYS-015, 025, 041, 055, 071, 072, 073, 074, 075
+    PERF-MODEL: 5  # SYS-026, 042, 066, 067, 069
+    PERF: 2        # SYS-016, 017
+    PPA: 2         # SYS-045, 050
+    PKG: 1         # SYS-040
+    # checksum: 5+7+12+20+6+6+9+5+2+2+1 = 75 (matches total_sys_requirements)
+  advisory_overlap_by_domain:
+    # G3 Round C2 2026-07-12 (RVD-06): advisory cross-domain touches recorded in a
+    # record's PROSE (e.g. a REQ-IO-### requirement, a CLK-adjacent comment, a
+    # secondary owning_artifact) — NOT a second primary `domain:` assignment. These do
+    # NOT count toward by_domain primary totals above. A single record can appear in
+    # multiple advisory buckets. This map is informational only.
+    CLK: 2         # SYS-022 (IO primary; REQ-IO-001 touches dual AXI fabric, CLK-adjacent), SYS-041 (CLK primary; CDC bridges also touch MEM/IO owners — listed here only for the IO-side advisory) — advisory only
+    MEM: 1         # SYS-041 (CLK primary; CDC bridges M09/M12/M13 touch MEM-side owners) — advisory only
+    SEC: 1         # SYS-009 (SEC primary; also touches MEM via firewall on M14) — advisory only
+    PPA: 1         # SYS-055 (CLK primary; 1024-bit pipeline budget is PPA-relevant) — advisory only
+  by_domain_audit_round_c2_2026_07_12:
+    primary_total: 75
+    sum_of_primary_counts: 75
+    match: true
+    advisory_overlap_counted_separately: true
+    method: |
+      Re-aggregated from the 75 master records (entries[] above) by reading each record's
+      `domain:` field; each record contributes exactly ONE primary count. Advisory
+      cross-domain touches recorded only in prose (REQ-* prefixes, "adjacent" notes,
+      secondary owning_artifacts) were moved to the separate `advisory_overlap_by_domain`
+      map and do NOT contribute to the primary totals. The prior by_domain block was
+      defective in 5 places (SYS, IO, SEC, DFT, CLK, PERF-MODEL all mismatched their own
+      enumerated ID lists, and SYS-036 was mis-bucketed as SYS when its `domain:` is IO);
+      the 75 master records themselves were NOT changed (they are authority). No record's
+      primary-domain assignment was found to be genuinely ambiguous — every entry has a
+      single explicit `domain:` value. RVD-06 closed 2026-07-12 by this re-aggregation.
+  maturity_counts:           # = implementation_status (NOT verification status)
+    authoritative: 59         # 75 - (6 architecture_only + 5 modeled + 4 target_not_demonstrated + 1 target)
+    architecture_only: 6      # SYS-014, SYS-043, SYS-057, SYS-058, SYS-059, SYS-060 (DFT/IEEE-1838, OI-DFT gated)
+    modeled: 5                # SYS-002, SYS-016, SYS-019, SYS-039, SYS-040 (security/thermal/package, OI-SEC/OI-PKG gated)
+    target_not_demonstrated: 4  # SYS-042, SYS-045, SYS-050, SYS-069 (PPA/perf, OI-PPA/OI-PERF/OI-KPI gated)
+    target: 1                 # SYS-075 MMMC evidence bundle
+    total: 75                 # 59 + 6 + 5 + 4 + 1 = 75 (reconciled)
+  note: |
+    maturity_counts is the authoritative tally and sums to 75 and records IMPLEMENTATION
+    maturity only. by_domain (Round C2 2026-07-12 RVD-06 re-aggregation) now sums to
+    exactly 75 by counting each record's single primary `domain:` field; advisory
+    cross-domain touches are recorded separately in advisory_overlap_by_domain and do
+    NOT contribute to the primary totals.
+    G3 Round B 2026-07-12: 75/75 means MAPPED (responsible module + REQ mapping present);
+    verified_count = closed_count = 0. No "verified" or "closed" claim is made here.
+    Evidence begins at bba-guru-verification and lands in evidence_path_by_domain.

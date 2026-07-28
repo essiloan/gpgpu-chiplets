@@ -1,0 +1,59 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2026.03 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: Practical_Training
+    User Name: s8
+    Printed on: Saturday, Jul25, 2026 06:11:04 PM CST
+    Working Directory: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/M13HIPI/fpv_proj_c31r5_p1_replay
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 20
+          assumptions     : 5                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 5                   ( 100.0% )
+          assertions      : 4                   
+           - proven       : 2                   ( 50.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 2                   ( 50.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 11                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 11                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+------------------------------------------------------------------------------------------------------------------------------------------
+       Name                                                                              |    Result    |  Engine  |  Bound  |  Time    
+------------------------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]-------------------------------------------------------------------------------------------------------------------------
+[1]   fpv_m13_replay_top.P1_REPLAY_FIXED                                                      cex             N             8    0.006 s      
+[2]   fpv_m13_replay_top.P1_REPLAY_FIXED:precondition1                                        covered         N         2 - 6    0.006 s      
+[3]   fpv_m13_replay_top.u_harness.a_aw_stable:precondition1                                  covered         PRE           1    0.000 s      
+[4]   fpv_m13_replay_top.u_harness.a_w_stable:precondition1                                   covered         PRE           1    0.000 s      
+[5]   fpv_m13_replay_top.u_harness.a_ar_stable:precondition1                                  covered         PRE           1    0.000 s      
+[6]   fpv_m13_replay_top.u_harness.a_bvalid_stable:precondition1                              covered         N             2    0.000 s      
+[7]   fpv_m13_replay_top.u_harness.a_rvalid_stable:precondition1                              covered         N         2 - 5    0.006 s      
+[8]   fpv_m13_replay_top.u_harness.P1_one_req_per_roundtrip                                   cex             N         3 - 8    0.006 s      
+[9]   fpv_m13_replay_top.u_harness.P1_one_req_per_roundtrip:precondition1                     covered         N         2 - 6    0.006 s      
+[10]  fpv_m13_replay_top.u_harness.P2_no_admit_during_inflight                                proven          N      Infinite    0.000 s      
+[11]  fpv_m13_replay_top.u_harness.P2_no_admit_during_inflight:precondition1                  covered         N         2 - 6    0.006 s      
+[12]  fpv_m13_replay_top.u_harness.P_gate_admission_req_mailbox_ready                         proven          N      Infinite    0.000 s      
+[13]  fpv_m13_replay_top.u_harness.P_gate_admission_req_mailbox_ready:precondition1           covered         N             1    0.006 s      
+[14]  fpv_m13_replay_top.u_harness.c_p3a_inflight_reachable                                   covered         N         2 - 6    0.006 s      
+[15]  fpv_m13_replay_top.u_harness.c_p3b_re_arm_after_inflight                                covered         N         2 - 8    0.006 s      

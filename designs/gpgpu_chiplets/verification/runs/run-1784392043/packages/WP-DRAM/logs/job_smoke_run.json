@@ -1,0 +1,11 @@
+{
+  "job_id": "wp-dram-rtlc0016-smoke-T1",
+  "command": "source /opt/rh/gcc-toolset-13/enable && /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-DRAM/obj_dir/Vtb_wp_dram_rtlc0016 +TEST_NAME=T1_SMOKE +SEED=12345",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-DRAM",
+  "timeout_s": 60,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-DRAM/logs",
+  "expect_rc": 0
+}

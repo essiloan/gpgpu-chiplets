@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_compute_wp_compute_random_002",
+  "test_id": "WP-COMPUTE-RANDOM-002",
+  "package_id": "WP-COMPUTE",
+  "seed": "0",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "760c47ba6b46771a350177fd04215f7f0cb3669619f9b196ccb64f299fcc96e7",
+  "started_at": "2026-07-21T03:52:00+00:00",
+  "ended_at": "2026-07-21T03:52:01+00:00",
+  "timeout_s": 300,
+  "process_return_code": 1,
+  "compile_status": "fail",
+  "elaboration_status": "not_run",
+  "simulation_status": "not_run",
+  "test_verdict": "not_run",
+  "coverage_db": null,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/run/compile_random.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": null,
+    "parser_completed": false,
+    "parser_verdict": "unknown",
+    "parser_error": "NO_COVERAGE_SUMMARY"
+  },
+  "failure_kind": "compile_fail",
+  "notes": "TB compile failure: PINMISSING/MULTIDRIVEN/WIDTHEXPAND. TB-source bug; suite never runs. No RTL edit."
+}

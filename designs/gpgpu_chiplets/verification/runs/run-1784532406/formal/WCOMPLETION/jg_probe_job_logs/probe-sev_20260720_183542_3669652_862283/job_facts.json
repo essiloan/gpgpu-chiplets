@@ -1,0 +1,13 @@
+{
+  "failure_class": "elaboration_error",
+  "retry": {
+    "auto_retry": false,
+    "handling": "return to test author / RTL owner"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_probe_job_logs/probe-sev_20260720_183542_3669652_862283",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_probe_job_logs/probe-sev_20260720_183542_3669652_862283/replay.sh"
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "parsed_idea_candidate",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "design_name": "gpgpu_chiplets",
+  "profile_id": "gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v3",
+  "revision": "2026-07-15-full-system-parameter-rtl-consistency-corrected",
+  "document_layout_revision": "modular-r8",
+  "normative_requirement_range": "SYS-001..SYS-081",
+  "requirement_count": 81,
+  "required_architecture_artifact_count": 73,
+  "generated_sv_file_count": 285,
+  "current_gate": "G0_ENTRY",
+  "next_gate": "G1_PRD",
+  "idea_files_read": 22,
+  "topology": {
+    "system_top": "gpgpu_chiplet_top",
+    "logic_die_count": 1,
+    "compute_subsystem": "frozen Ventus GPGPU (2 SM, 8 warps/SM, 32 threads/warp)",
+    "memory_stack": "MEM1G_4H (1 base + 4 x 256 MiB data dies = 1 GiB, 64 banks)",
+    "d2d": "HIPI-only AXI profile (GB/T 46280.1-.5-2025)",
+    "host": "external (no on-die CPU)"
+  },
+  "clock_architecture": {
+    "plan_id": "CLKPLAN_F0_500",
+    "functional_domains": [
+      {"name": "clk_sys", "freq_mhz": 500, "reset": "rst_sys_n", "owner": "management/control/CSR"},
+      {"name": "clk_gpgpu", "freq_mhz": 500, "reset": "rst_gpgpu_n", "owner": "frozen GPU + wrapper"},
+      {"name": "clk_mem", "freq_mhz": 500, "reset": "rst_mem_n", "owner": "data fabric + DRAM controller"},
+      {"name": "clk_hipi", "freq_mhz": 500, "reset": "rst_hipi_n", "owner": "HIPI protocol/link"}
+    ],
+    "ancillary": [
+      {"name": "ref_clk", "freq_mhz": 25, "role": "clock-health monitor input"},
+      {"name": "jtag_tck", "nominal_mhz": 25, "max_mhz": 50},
+      {"name": "scan_shift", "max_mhz": 50}
+    ],
+    "relationship": "independent-by-default/asynchronous",
+    "dvfs": false,
+    "live_clock_switching": false
+  },
+  "interconnect": {
+    "data_fabric": {
+      "name": "axi_mem_fabric_2m1s",
+      "protocol": "AXI4",
+      "shape": "2M x 1S",
+      "data_width": 1024,
+      "address_width": 64,
+      "id_width": 8,
+      "masters": ["gpgpu_memory_adapter_axi4", "hipi_bulk_adapter_axi4"],
+      "slave": "dram_stack_controller"
+    },
+    "control_fabric": {
+      "name": "axil_ctrl_fabric_1m2s",
+      "protocol": "AXI4-Lite",
+      "shape": "1M x 2S",
+      "data_width": 32,
+      "address_width": 64,
+      "master": "lifecycle_authorized_hipi_or_sysdbg_control_ingress",
+      "slaves": ["gpgpu_command_csr_adapter", "system_csr"]
+    }
+  },
+  "address_map": {
+    "profile_id": "ADDRMAP_V1",
+    "pa_bits": 64,
+    "apertures": [
+      {"name": "dram", "base": "0x0000000000000000", "end": "0x0000000040000000", "size_mib": 1024},
+      {"name": "identity_capability", "base": "0x0000000040000000", "end": "0x0000000040001000", "size_kib": 4},
+      {"name": "gpgpu_launch_doorbell", "base": "0x0000000040001000", "end": "0x0000000040002000", "size_kib": 4},
+      {"name": "completion_first_fault", "base": "0x0000000040002000", "end": "0x0000000040003000", "size_kib": 4},
+      {"name": "system_control_status", "base": "0x0000000040003000", "end": "0x0000000040004000", "size_kib": 4},
+      {"name": "ras_audit_performance", "base": "0x0000000040004000", "end": "0x0000000040005000", "size_kib": 4},
+      {"name": "upper_default_deny", "base": "0x0000000040005000", "end": "2^64", "policy": "DECERR"}
+    ]
+  },
+  "kpi_targets": {
+    "p0_warm_ttft_ms": 200,
+    "p0_decode_tps": 100,
+    "p1_warm_ttft_ms": 5000,
+    "p1_decode_tps": 10,
+    "p1_median_itl_ms": 100,
+    "p1_p95_itl_ms": 150,
+    "p1_perplexity_increase_pct_max": 1.0,
+    "memory_sustained_gbps": 38.4,
+    "area_hard_mm2": 80,
+    "area_target_mm2": 72,
+    "power_hard_w": 20,
+    "power_target_w": 18,
+    "freq_mhz": 500,
+    "all_status": "target-not-demonstrated"
+  },
+  "workload": {
+    "mode": "batch-1 device-local forward-only autoregressive inference",
+    "p0_model": "stories15M FP32 (15.19M params, context=256)",
+    "p1_model": "SmolLM2-360M-Instruct (361.82M params, W8+FP32, context=1024)",
+    "p1_quantization": "symmetric-signed-int8-per-output-row-group64",
+    "p1_packed_image_bytes": 384618240
+  },
+  "frozen_reuse": {
+    "gpgpu": {
+      "top": "GPU",
+      "modules": 285,
+      "files": 285,
+      "sm_count": 2,
+      "warps_per_sm": 8,
+      "lanes_per_sm": 32,
+      "source_width_bits": 16,
+      "outstanding_limit": 16,
+      "reset_style": "active-high synchronous"
+    },
+    "dram": {
+      "authority": "project-owned, full refactor allowed",
+      "stack_count": 1,
+      "data_dies": 4,
+      "capacity_gib": 1,
+      "banks_total": 64,
+      "tsv_payload_bits": 1024
+    }
+  },
+  "module_tree_expected": [
+    "M01_gpgpu_chiplet_top",
+    "M02_clock_reset_manager",
+    "M03_local_system_controller",
+    "M04_security_policy_agent",
+    "M05_system_csr",
+    "M06_ctrl_ingress_mux",
+    "M07_axil_ctrl_fabric_1m2s",
+    "M08_gpgpu_subsystem_wrapper",
+    "M09_axi_cdc_gpgpu_to_mem",
+    "M10_hipi_endpoint",
+    "M11_hipi_cdc_bridge",
+    "M12_axi_cdc_hipi_to_mem",
+    "M13_axi_mem_fabric_2m1s",
+    "M14_dram_stack_controller",
+    "M15_dram_stack_blackbox",
+    "M16_jtag_tap_complex",
+    "M17_dft_scan_occ",
+    "M18_mbist_controller"
+  ],
+  "security_lifecycle": ["TEST", "DEV", "LOCKED"],
+  "activity_states": ["RESET", "EARLY_MGMT", "INITIALIZING", "OPERATIONAL", "DEGRADED", "RECOVERY"],
+  "explicit_non_goals": [
+    "training", "fine-tuning", "multi-request serving", "dynamic batching",
+    "second GPGPU/NPU", "independent SRAM/cache chiplet", "on-chip host CPU",
+    "full IOMMU/PASID/SVM", "hardware coherency", "PCIe/CXL/UCIe/BoW/AIB/CHI",
+    "runtime DVFS", "real DRAM array/TSV PHY", "product secure boot crypto", "tapeout"
+  ],
+  "gates": ["G0_ENTRY", "G1_PRD", "G2_ARCH", "G3_MAS", "G4_READY_FOR_RTL"]
+}

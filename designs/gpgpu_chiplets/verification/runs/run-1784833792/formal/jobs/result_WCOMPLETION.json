@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "fpv-WCOMPLETION-r1784833792",
+  "test_id": "WCOMPLETION",
+  "seed": null,
+  "backend": "jaspergold-fpv",
+  "tool_version": null,
+  "candidate_id": "RTL-C-0030",
+  "command_digest": "78adbbd89f965be09ef605a26462f86b17dfa53c9a5d2b8b1b025264a8679abb",
+  "started_at": "2026-07-23T20:36:09.130202+00:00",
+  "ended_at": "2026-07-23T21:36:09.441246+00:00",
+  "timeout_s": 3600,
+  "process_return_code": 124,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "fail",
+  "test_verdict": "fail",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

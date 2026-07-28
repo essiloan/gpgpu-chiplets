@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_release_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784602218",
+  "run_tag": "run-1784633805",
+  "stage": "release",
+  "status": "failed",
+  "evidence_grade": "blocked",
+  "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0020"
+  },
+  "engine": {
+    "requested": "deterministic",
+    "actual": "deterministic"
+  },
+  "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27"
+  },
+  "attempt": {
+    "stage_attempt": 1,
+    "verif_iteration": 1
+  },
+  "metrics": {
+    "promotion": "blocked",
+    "evidence_integrity": "fail",
+    "dynamic_quality": "fail",
+    "formal_quality": "fail",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail",
+    "knowledge_hygiene": "pass",
+    "blockers": [
+      {
+        "dimension": "evidence_integrity",
+        "detail": "all_stages_passed_no_partial: non-passed: ['contract=blocked', 'test_package=partial', 'dynamic=failed', 'formal=partial', 'coverage=blocked']; verif_candidate_id_agreement: all at None"
+      },
+      {
+        "dimension": "dynamic_quality",
+        "detail": "dynamic fan-in: missing=['E2E-COLD-BOOT', 'E2E-COMPLETION-READBACK', 'E2E-DECODE-EXEC', 'E2E-DRAIN-CANCEL-RESET', 'E2E-KERNEL-LAUNCH', 'E2E-MODEL-PROVISION'] stale=[] dup=[] unexpected=[]; non-pass verdicts: ['WP-COMPUTE-smoke-selftest', 'WP-COMPUTE-random-002', 'WP-COMPUTE-directed-001', 'WP-COMPUTE-directed-coverage', 'WP-CTRL-csr', 'WP-LINK-hipi_endpoint', 'WP-LINK-hipi_mem_cdc_bridge', 'WP-LINK-hipi_ctrl_cdc_bridge']"
+      },
+      {
+        "dimension": "formal_quality",
+        "detail": "must_prove_unproven=['wp_wcompletion_fpv_top.A_NO_MW2_COLLISION', 'wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL', 'wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION', 'wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM', 'wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT', 'wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0'] missing_partitions=[] stale=[]"
+      },
+      {
+        "dimension": "coverage_quality",
+        "detail": "coverage ledger not clean"
+      },
+      {
+        "dimension": "requirement_closure",
+        "detail": "requirement closure incomplete"
+      }
+    ],
+    "rtl_candidate_id": "RTL-C-0020",
+    "verif_candidate_id": null,
+    "handoff_ref": null
+  },
+  "dimensions": {
+    "evidence_integrity": "fail",
+    "dynamic_quality": "fail",
+    "formal_quality": "fail",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail"
+  },
+  "promotion": "blocked",
+  "blockers": [
+    {
+      "dimension": "evidence_integrity",
+      "detail": "all_stages_passed_no_partial: non-passed: ['contract=blocked', 'test_package=partial', 'dynamic=failed', 'formal=partial', 'coverage=blocked']; verif_candidate_id_agreement: all at None"
+    },
+    {
+      "dimension": "dynamic_quality",
+      "detail": "dynamic fan-in: missing=['E2E-COLD-BOOT', 'E2E-COMPLETION-READBACK', 'E2E-DECODE-EXEC', 'E2E-DRAIN-CANCEL-RESET', 'E2E-KERNEL-LAUNCH', 'E2E-MODEL-PROVISION'] stale=[] dup=[] unexpected=[]; non-pass verdicts: ['WP-COMPUTE-smoke-selftest', 'WP-COMPUTE-random-002', 'WP-COMPUTE-directed-001', 'WP-COMPUTE-directed-coverage', 'WP-CTRL-csr', 'WP-LINK-hipi_endpoint', 'WP-LINK-hipi_mem_cdc_bridge', 'WP-LINK-hipi_ctrl_cdc_bridge']"
+    },
+    {
+      "dimension": "formal_quality",
+      "detail": "must_prove_unproven=['wp_wcompletion_fpv_top.A_NO_MW2_COLLISION', 'wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL', 'wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION', 'wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM', 'wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT', 'wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0'] missing_partitions=[] stale=[]"
+    },
+    {
+      "dimension": "coverage_quality",
+      "detail": "coverage ledger not clean"
+    },
+    {
+      "dimension": "requirement_closure",
+      "detail": "requirement closure incomplete"
+    }
+  ],
+  "formal_required": true,
+  "formal": {
+    "ran": true,
+    "must_prove_not_proven": 6
+  },
+  "assembled_at": "2026-07-21T14:00:54.772027+00:00",
+  "fanin": {
+    "valid": false,
+    "checks": {
+      "all_stages_present": {
+        "pass": true,
+        "detail": "['contract', 'env', 'dynamic', 'coverage', 'formal'] present"
+      },
+      "all_stages_passed_no_partial": {
+        "pass": false,
+        "detail": "non-passed: ['contract=blocked', 'test_package=partial', 'dynamic=failed', 'formal=partial', 'coverage=blocked']"
+      },
+      "verif_candidate_id_agreement": {
+        "pass": false,
+        "detail": "all at None"
+      },
+      "rtl_candidate_id_agreement": {
+        "pass": true,
+        "detail": "all at RTL-C-0020"
+      },
+      "profile_id_agreement": {
+        "pass": true,
+        "detail": "all at system-gpgpu-no-uvm"
+      },
+      "plan_id_agreement": {
+        "pass": true,
+        "detail": "all at 0256b803bdcbfbda993254af66cfc35bc2ac2708195d1db715482586b5596a27"
+      },
+      "expected_test_set_nonempty": {
+        "pass": true,
+        "detail": "28 expected job(s)"
+      },
+      "dynamic_fanin_valid": {
+        "pass": false,
+        "detail": "missing=['E2E-COLD-BOOT', 'E2E-COMPLETION-READBACK', 'E2E-DECODE-EXEC', 'E2E-DRAIN-CANCEL-RESET', 'E2E-KERNEL-LAUNCH', 'E2E-MODEL-PROVISION'] unexpected=[] duplicates=[] stale=[]"
+      },
+      "dynamic_jobs_all_pass": {
+        "pass": false,
+        "detail": "non-pass verdicts: ['WP-COMPUTE-smoke-selftest', 'WP-COMPUTE-random-002', 'WP-COMPUTE-directed-001', 'WP-COMPUTE-directed-coverage', 'WP-CTRL-csr', 'WP-LINK-hipi_endpoint', 'WP-LINK-hipi_mem_cdc_bridge', 'WP-LINK-hipi_ctrl_cdc_bridge']"
+      },
+      "formal_fanin_valid": {
+        "pass": false,
+        "detail": "missing=[] unexpected=[] duplicates=[] stale=[]"
+      },
+      "must_prove_complete": {
+        "pass": false,
+        "detail": "unproven must-prove: ['wp_wcompletion_fpv_top.A_NO_MW2_COLLISION', 'wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL', 'wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION', 'wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM', 'wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT', 'wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0']"
+      },
+      "coverage_targets_met_per_backend": {
+        "pass": false,
+        "detail": "coverage ledger not clean"
+      },
+      "requirement_closure_complete": {
+        "pass": false,
+        "detail": "requirement closure incomplete"
+      },
+      "waiver_ledger_external_only": {
+        "pass": true,
+        "detail": "waivers ledger-backed + valid"
+      }
+    },
+    "reasons": [
+      "all_stages_passed_no_partial: non-passed: ['contract=blocked', 'test_package=partial', 'dynamic=failed', 'formal=partial', 'coverage=blocked']",
+      "verif_candidate_id_agreement: all at None",
+      "dynamic_fanin_valid: missing=['E2E-COLD-BOOT', 'E2E-COMPLETION-READBACK', 'E2E-DECODE-EXEC', 'E2E-DRAIN-CANCEL-RESET', 'E2E-KERNEL-LAUNCH', 'E2E-MODEL-PROVISION'] unexpected=[] duplicates=[] stale=[]",
+      "dynamic_jobs_all_pass: non-pass verdicts: ['WP-COMPUTE-smoke-selftest', 'WP-COMPUTE-random-002', 'WP-COMPUTE-directed-001', 'WP-COMPUTE-directed-coverage', 'WP-CTRL-csr', 'WP-LINK-hipi_endpoint', 'WP-LINK-hipi_mem_cdc_bridge', 'WP-LINK-hipi_ctrl_cdc_bridge']",
+      "formal_fanin_valid: missing=[] unexpected=[] duplicates=[] stale=[]",
+      "must_prove_complete: unproven must-prove: ['wp_wcompletion_fpv_top.A_NO_MW2_COLLISION', 'wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL', 'wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION', 'wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM', 'wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT', 'wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0']",
+      "coverage_targets_met_per_backend: coverage ledger not clean",
+      "requirement_closure_complete: requirement closure incomplete"
+    ],
+    "dynamic_fanin": {
+      "schema_version": "1.0",
+      "expected": [
+        "E2E-COLD-BOOT",
+        "E2E-COMPLETION-READBACK",
+        "E2E-DECODE-EXEC",
+        "E2E-DRAIN-CANCEL-RESET",
+        "E2E-KERNEL-LAUNCH",
+        "E2E-MODEL-PROVISION",
+        "WP-COMPUTE-directed-001",
+        "WP-COMPUTE-directed-coverage",
+        "WP-COMPUTE-random-002",
+        "WP-COMPUTE-smoke-selftest",
+        "WP-CTRL-csr",
+        "WP-CTRL-dft",
+        "WP-CTRL-fab",
+        "WP-CTRL-lsc",
+        "WP-CTRL-sec",
+        "WP-CTRL-srcid",
+        "WP-CTRL-tap",
+        "WP-CTRL-wrp",
+        "WP-DRAM-RAND1",
+        "WP-DRAM-RAND2",
+        "WP-DRAM-RAND3",
+        "WP-DRAM-RAND4",
+        "WP-DRAM-S19",
+        "WP-DRAM-S20",
+        "WP-DRAM-smoke",
+        "WP-LINK-hipi_ctrl_cdc_bridge",
+        "WP-LINK-hipi_endpoint",
+        "WP-LINK-hipi_mem_cdc_bridge"
+      ],
+      "observed_terminal": [
+        "WP-COMPUTE-directed-001",
+        "WP-COMPUTE-directed-coverage",
+        "WP-COMPUTE-random-002",
+        "WP-COMPUTE-smoke-selftest",
+        "WP-CTRL-csr",
+        "WP-CTRL-dft",
+        "WP-CTRL-fab",
+        "WP-CTRL-lsc",
+        "WP-CTRL-sec",
+        "WP-CTRL-srcid",
+        "WP-CTRL-tap",
+        "WP-CTRL-wrp",
+        "WP-DRAM-RAND1",
+        "WP-DRAM-RAND2",
+        "WP-DRAM-RAND3",
+        "WP-DRAM-RAND4",
+        "WP-DRAM-S19",
+        "WP-DRAM-S20",
+        "WP-DRAM-smoke",
+        "WP-LINK-hipi_ctrl_cdc_bridge",
+        "WP-LINK-hipi_endpoint",
+        "WP-LINK-hipi_mem_cdc_bridge"
+      ],
+      "missing": [
+        "E2E-COLD-BOOT",
+        "E2E-COMPLETION-READBACK",
+        "E2E-DECODE-EXEC",
+        "E2E-DRAIN-CANCEL-RESET",
+        "E2E-KERNEL-LAUNCH",
+        "E2E-MODEL-PROVISION"
+      ],
+      "unexpected": [],
+      "duplicates": [],
+      "stale": [],
+      "valid": false
+    },
+    "formal_fanin": {
+      "schema_version": "1.0",
+      "expected_partitions": [
+        "WCEQUIV",
+        "WCMR1",
+        "WCOMPLETION"
+      ],
+      "observed_partitions": [
+        "WCEQUIV",
+        "WCMR1",
+        "WCOMPLETION"
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicates": [],
+      "stale": [],
+      "must_prove_unproven": [
+        "wp_wcompletion_fpv_top.A_NO_MW2_COLLISION",
+        "wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL",
+        "wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION",
+        "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+        "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+        "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0"
+      ],
+      "valid": false
+    },
+    "summary": "6/14 fan-in checks passed"
+  },
+  "lessons": [
+    {
+      "path": "wiki/lessons/verification/formal-depth-wall-cex-with-a-proven-sibling-is-a-harness-propert.md",
+      "kind": "pitfall"
+    },
+    {
+      "path": "wiki/lessons/verification/do-not-waive-a-2x-toggle-deficit-or-an-unevaluable-build-failed.md",
+      "kind": "pitfall"
+    },
+    {
+      "path": "wiki/lessons/verification/untraced-authoritative-requirements-are-a-fail-closed-blocked-in.md",
+      "kind": "pattern"
+    }
+  ]
+}

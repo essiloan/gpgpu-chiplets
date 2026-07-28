@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "typed_status": "pass",
+  "package_count": 6,
+  "topological_order": [
+    "WP-authorized_dram",
+    "WP-generated_ctrl",
+    "WP-generated_dft",
+    "WP-generated_io",
+    "WP-generated_mgmt",
+    "WP-generated_top"
+  ],
+  "cycle": [],
+  "schema_errors": [],
+  "degraded": false,
+  "degradation_reason": null,
+  "assignment_used": true,
+  "packages": [
+    {
+      "package_id": "WP-authorized_dram",
+      "concurrency_group": "authorized_dram",
+      "depends_on": [],
+      "assigned_modules": [
+        "dram_stack_blackbox",
+        "dram_stack_controller"
+      ]
+    },
+    {
+      "package_id": "WP-generated_ctrl",
+      "concurrency_group": "generated_ctrl",
+      "depends_on": [],
+      "assigned_modules": [
+        "axil_ctrl_fabric_1m2s",
+        "clock_reset_manager",
+        "ctrl_ingress_mux",
+        "gpgpu_mem_cdc_bridge",
+        "gpgpu_subsystem_wrapper",
+        "hipi_ctrl_cdc_bridge",
+        "local_system_controller",
+        "security_policy_agent",
+        "system_csr"
+      ]
+    },
+    {
+      "package_id": "WP-generated_dft",
+      "concurrency_group": "generated_dft",
+      "depends_on": [],
+      "assigned_modules": [
+        "dft_scan_mbist_controller",
+        "multidie_stack_test_wrapper"
+      ]
+    },
+    {
+      "package_id": "WP-generated_io",
+      "concurrency_group": "generated_io",
+      "depends_on": [],
+      "assigned_modules": [
+        "axi_mem_fabric_2m1s",
+        "hipi_endpoint",
+        "hipi_mem_cdc_bridge"
+      ]
+    },
+    {
+      "package_id": "WP-generated_mgmt",
+      "concurrency_group": "generated_mgmt",
+      "depends_on": [],
+      "assigned_modules": [
+        "jtag_tap_debug_gateway"
+      ]
+    },
+    {
+      "package_id": "WP-generated_top",
+      "concurrency_group": "generated_top",
+      "depends_on": [
+        "WP-authorized_dram",
+        "WP-generated_ctrl",
+        "WP-generated_dft",
+        "WP-generated_io",
+        "WP-generated_mgmt"
+      ],
+      "assigned_modules": [
+        "gpgpu_chiplet_top"
+      ]
+    }
+  ]
+}

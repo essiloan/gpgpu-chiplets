@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_job.schema.json",
+  "title": "Verification Job (cadence_harness)",
+  "description": "One dynamic simulation job spec: the exact command (argv array, never a shell string), backend, seed, candidate id, and coverage-database placement (covworkdir/covtest/xmlibdirname for the xcelium+IMC path). Expanded from a verification_test_package; the runner consumes it and emits a verification_job_result. bba-guru-verification refactor plan §8.1/§14.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "test_id", "backend", "command"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "job_id": {"type": "string"},
+    "test_id": {"type": "string"},
+    "seed": {"type": ["integer", "null"], "description": "Seed for this job. null for a purely directed test."},
+    "backend": {"type": "string", "enum": ["xcelium", "verilator", "icarus"]},
+    "candidate_id": {"type": ["string", "null"], "description": "verif_candidate_id this job belongs to."},
+    "command": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "argv vector executed verbatim (no shell interpolation)."},
+    "timeout_s": {"type": ["integer", "null"], "minimum": 1},
+    "covworkdir": {"type": ["string", "null"], "description": "cov_work/ directory root (xcelium+IMC)."},
+    "covtest": {"type": ["string", "null"], "description": "coverage test name (xcelium+IMC)."},
+    "xmlibdirname": {"type": ["string", "null"], "description": "xcelium lib dir name."}
+  }
+}

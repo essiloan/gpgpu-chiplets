@@ -1,0 +1,23 @@
+{
+  "job_id": "fpv-reset-test",
+  "test_id": "reset-test",
+  "backend": "jaspergold",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/formal/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/formal/P-COMPUTE/jg_proj_reset_test",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/formal/P-COMPUTE/fpv_reset_test.tcl"
+  ],
+  "command_digest": "e36c53c8ac2de4a7176966c2f4369ebf04a55ff8c41c8083f88f0c4c84e0c5b1",
+  "timeout_s": 120,
+  "candidate_id": "RTL-C-0009",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

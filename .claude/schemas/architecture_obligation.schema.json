@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_obligation.schema.json",
+  "title": "Architecture Obligation Registry (cadence_harness)",
+  "description": "The registry of downstream proof/evidence obligations (plan §8.7). Anything architecture declares but CANNOT itself prove — a fairness property, a PPA budget, a formal target, a physical-macro parameter — MUST be explicitly deferred here with an owner_stage, a method, the input artifacts, an acceptance predicate and a blocking_stage. This is what makes 'downstream_obligation' an honest evidence class (plan §4.3): a claim is either closed with current evidence OR has a tracked owner — never silently assumed. The release fan-in (H6) enforces that every open obligation has an owner_stage + blocking_stage; an unowned obligation blocks release. Authored by bba-arch-system (system obligations) and bba-arch-module (per-module obligations); aggregated by the integrator into designs/<name>/architecture/contracts/obligations.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_name", "obligation_set_id", "obligations"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "obligation_set_id": {"type": "string", "description": "Content-addressed id over the sorted obligation set (obl- prefixed)."},
+    "obligations": {
+      "type": "array",
+      "description": "Downstream obligations. obligation_id MUST be unique. Referenced by requirement.obligation_refs, module_contract.obligations and connection.verification_obligation — a referenced obligation that does not exist here is a dangling-ref fail at ACIR build.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["obligation_id", "claim", "owner_stage", "method", "blocking_stage", "status"],
+        "properties": {
+          "obligation_id": {"type": "string", "pattern": "^OBL-[A-Za-z0-9_.-]+$"},
+          "claim": {"type": "string", "minLength": 1, "description": "The claim being deferred (e.g. 'Eligible request receives service within bounded opportunities')."},
+          "owner_stage": {"type": "string", "enum": ["rtl", "rtl-formal", "verification", "verification-formal", "synthesis", "pd", "pd-signoff", "external-vendor", "silicon"], "description": "The SOLE stage responsible for discharging this obligation. One obligation, one owner stage."},
+          "method": {"type": "string", "minLength": 1, "description": "How it will be discharged (e.g. 'JasperGold BMC + induction', 'Innovus rail-analysis', 'vendor datasheet')."},
+          "inputs": {"type": "array", "items": {"type": "string"}, "description": "Artifacts handed to the owner stage (e.g. generated/sva/m10_fairness.sva)."},
+          "acceptance": {"type": "array", "minItems": 1, "items": {"type": "object"}, "description": "The machine-checkable acceptance predicate(s) (e.g. [{proof_status: proven}]). Discharge is judged against these, not prose."},
+          "blocking_stage": {"type": "string", "enum": ["ready-for-verification", "ready-for-synth", "ready-for-pd", "signoff", "none"], "description": "The pipeline gate this obligation blocks until discharged. 'none' = advisory only."},
+          "evidence_class": {"type": "string", "enum": ["downstream_obligation"], "description": "Always downstream_obligation by construction — this registry exists to keep such claims from masquerading as a higher class."},
+          "source_requirement": {"type": ["string", "null"], "description": "The requirement_id that generated this obligation."},
+          "owner_object": {"type": ["string", "null"], "description": "The module_id/connection_id/fact_class this obligation is attached to."},
+          "status": {"type": "string", "enum": ["open", "discharged", "waived"], "description": "Lifecycle. A waived obligation MUST carry a waiver authorization (recorded elsewhere); architecture never self-waives a blocking obligation."}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_dram_wp_dram_s18_wp_dram_s18_t9_tag_wrap",
+  "test_id": "WP_DRAM_S18_T9_TAG_WRAP",
+  "package_id": "WP-DRAM",
+  "seed": "0",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "e75997f42abe9840cf7b8cc8766d4e19928e740d0ab25c98943cf6bd2f8a8a4d",
+  "started_at": "2026-07-21T03:51:00+00:00",
+  "ended_at": "2026-07-21T03:59:00+00:00",
+  "timeout_s": 1200,
+  "process_return_code": 1,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "fail",
+  "test_verdict": "fail",
+  "coverage_db": null,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-DRAM/log/job_logs/wp_dram_s18.stdout.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": "fail",
+    "runner_status": "pass",
+    "parser_completed": false,
+    "parser_verdict": "unknown",
+    "parser_error": "NO_COVERAGE_SUMMARY",
+    "checks": 1,
+    "fails": 0
+  },
+  "failure_kind": "rtl_bug",
+  "notes": "Assertion fired inside DUT dut_m14.ctrl_seq.unnamedblk15 at dram_stack_controller.sv:1301 \u2014 RTL-C-0018 lat index aliasing; RTL_BUG (not a TB_BUG per task CRITICAL parse rules)."
+}

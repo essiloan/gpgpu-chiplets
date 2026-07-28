@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784833792",
+  "run_tag": "run-1784833792",
+  "observed_status": "partial",
+  "evidence_grade": "smoke-only",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "candidate_build_id": "wp-compute-RTL-C-0030-VER-8fee41319e6f15591622",
+    "source_manifest_sha256": null,
+    "testbench_revision": "wp-compute-tb-9535a1f1"
+  },
+  "engine": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050 2026-07-01",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "capability_probe_id": "verilator-5.050-native"
+  },
+  "provenance": {
+    "rtl_set_id": "RTL-C-0030",
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "4961cc4fb55ef54b93579dbe4632be406c1d002f38425682bf83f8572374b3a2",
+    "testbench_set_id": "wp-compute-tb-9535a1f1",
+    "property_set_id": null,
+    "coverage_model_set_id": "wp-compute-covmodel-17bins",
+    "capability_manifest_id": null,
+    "waiver_ledger_id": null
+  },
+  "inputs": [
+    {"path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv", "sha256": "dd52838f7d6e293ab021223268e1bbcbdc2d4dee11881aa1bf224da38338c85b", "role": "dut"},
+    {"path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/src/gpgpu_stub.sv", "sha256": "578345513828ec1c68fdd88ea77bd2ced15908a39162e7f3c81f2aad3a50b4b2", "role": "frozen_core_stub"},
+    {"path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/src/tb_wp_compute.sv", "sha256": "9535a1f1017e88a898549149d67fa09ce1c3ac667570113ed3c92a1bd5742a76", "role": "tb"},
+    {"path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/src/file_list.f", "sha256": "caa24e6c5b3fc4d83fd7d33d410d3f7ced0d3ca2f8ffd840385965097559e596", "role": "file_list"}
+  ],
+  "outputs": [
+    {"path": "work/WP-COMPUTE/build/job_logs/wp_compute_verilator_compile.result.json", "sha256": "e2f46537ad34e273bd7449e26d339a0e8ffaad21470b491b2f1cf4393f2451b6", "role": "compile_result"},
+    {"path": "work/WP-COMPUTE/build/job_logs/wp_compute_verilator_smoke.result.json", "sha256": "392da294e9a78ebfa42056af5ebcd30e44314eb2ebe9ec695c9cdb8a707a8ec6", "role": "smoke_result"},
+    {"path": "work/WP-COMPUTE/build/job_logs/wp_compute_verilator_smoke.stdout.log", "sha256": "f96757ed74dbe6666fcd857d109632cf49e0d790e48774893fbff77401ad3650", "role": "smoke_markers"}
+  ],
+  "qualifications": {
+    "sources_enumerated_with_sha256": true,
+    "tests_enumerated_with_stable_ids": true,
+    "every_test_has_finite_watchdog": true,
+    "random_tests_record_seed": true,
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "markers_protocol_emitted": true,
+    "no_bare_display_verdict": true,
+    "no_frozen_rtl_edit": true,
+    "local_compile_pass": true,
+    "local_smoke_markers_fired": true,
+    "local_smoke_no_BB_CHECK_FAIL": false,
+    "coverage_dat_produced": false,
+    "local_smoke_verdict_consistent": false
+  },
+  "metrics": {
+    "package_id": "WP-COMPUTE",
+    "tests": [
+      {"test_id": "WP_COMPUTE_SYS078_FENCE_CLOSED", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SYS078_FENCE_OPEN", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_RTL_C0009_FIXB_EXACTLY_ONCE", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_RTL_C0009_FIXC_BUSY_CDC_2FF", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SYS079_HOST_RSP_WGID", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SRC_ID_REMAP_AXI4", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_SYS079_ICACHE_CYCLECNT", "kind": "directed"},
+      {"test_id": "WP_COMPUTE_FINAL_DRAIN", "kind": "directed"}
+    ],
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "coverage_bins_count": 17,
+    "coverage_exclusions_count": 2,
+    "compile_status": "pass",
+    "lint_status": "not_run",
+    "smoke_status": "partial",
+    "smoke_BB_CHECK_FAIL_count": 1,
+    "smoke_BB_CHECK_FAIL_names": ["sys079_rsp_wgid_preserved"],
+    "smoke_contradictory_verdict": true,
+    "coverage_dat_status": "not_produced",
+    "requirement_delta": [
+      {"req_id": "SYS-079", "reason": "wg_id preservation check FAILED in smoke: host_rsp_valid never asserts because M08 never drives io_host_req_valid into the stub. Requirement NOT exercised to a pass; wrapper-contract / TB-stub gap."},
+      {"req_id": "SYS-020", "reason": "exactly-once regression proves SVA stayed clean and the guard was exercised, but does NOT prove the 2nd FIRE returned SLVERR (fire_reject_count never asserted). Partial."},
+      {"req_id": "SYS-021", "reason": "busy CDC structural SVA is correct but low detection power (samples stage2 vs 1-cycle-delayed stage1 mirror). Recommend stronger cross-domain property in WP-CLK/formal."},
+      {"req_id": "SYS-022", "reason": "wr_slot_src observed for 2 slots only; 16-slot remap not fully stimulated; cp_awid collapsed to one wildcard bin by Verilator 5.050."},
+      {"req_id": "SYS-028", "reason": "BID conservation scoreboard saw TB-injected B responses, not DUT-originated (stub emits no autonomous TL traffic). Partial."},
+      {"req_id": "SYS-031", "reason": "RID conservation same as SYS-028 — synthetic R-last injections only."},
+      {"req_id": "SYS-023", "reason": "not targeted by any driver in this package. NOT exercised."},
+      {"req_id": "SYS-033", "reason": "final-drain scoreboard passes only because no DUT-originated AXI traffic was outstanding. Weak evidence."},
+      {"req_id": "SYS-036", "reason": "not targeted by any driver in this package. NOT exercised."},
+      {"req_id": "SYS-046", "reason": "not targeted by any driver in this package. NOT exercised."},
+      {"req_id": "SYS-051", "reason": "not targeted by any driver in this package. NOT exercised."},
+      {"req_id": "SYS-052", "reason": "not targeted by any driver in this package. NOT exercised."},
+      {"req_id": "SYS-053", "reason": "not targeted by any driver in this package. NOT exercised."},
+      {"req_id": "SYS-070", "reason": "not targeted by any driver in this package. NOT exercised."}
+    ],
+    "local_compile": {
+      "status": "pass", "rc": 0, "expect_rc": 0, "duration_s": 277.154,
+      "backend": "verilator", "backend_version": "5.050 2026-07-01",
+      "backend_path": "/home/s8/.local/bin/verilator",
+      "result_json": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/build/job_logs/wp_compute_verilator_compile.result.json",
+      "note": "Compiled with --binary --timing -CFLAGS -fcoroutines (gcc-toolset-13). NOTE: --coverage NOT passed at compile, so coverage instrumentation is absent."
+    },
+    "local_smoke": {
+      "status": "partial", "rc": 0, "expect_rc": 0, "duration_s": 0.225,
+      "sim_time_fs_reported": 1631, "backend": "verilator",
+      "markers_fired": true, "tests_run": 8, "tests_emitting_BB_TEST_END": 8,
+      "BB_CHECK_FAIL_observed": ["sys079_rsp_wgid_preserved"],
+      "contradictory_verdict_observed": "TEST WP_COMPUTE_SYS079_HOST_RSP_WGID emitted BB_CHECK status=FAIL but its BB_TEST_END verdict=PASS errors=0 — verdict formula gates on sb_errors (SVA counter) only and does not aggregate bb_check FAIL lines (marker-protocol defect).",
+      "functional_observation": "DBG_T2/DBG_T5: db_req_vld=1 but accepted_q=0 and io_host_req_valid=0 — M08 forwards db_req_vld into clk_gpgpu but never presents host_req_valid to the stub; stub never latches accepted_q, so host_rsp_valid never fires and wg_id is never echoed. Root cause in M08 wrapper host_req drive or stub ready/valid contract — NOT in the frozen core.",
+      "reproducibility": "Re-ran smoke 2026-07-24: identical marker output byte-for-byte; rc=0; sim 2us; wall 0.005s."
+    }
+  },
+  "attempt": {"stage_attempt": 1, "verif_iteration": 1},
+  "failure": {
+    "class": "TB_BUG",
+    "code": "MARKER_VERDICT_CONTRADICTION_AND_COVERAGE_NOT_MEASURED",
+    "owner": "verification"
+  },
+  "change_request": {
+    "kind": "tb_fix_required",
+    "target_owner": "verification",
+    "rationale": "Two blocking issues before this package can reach pass: (1) BB_TEST_END verdict must aggregate bb_check FAIL lines (currently only counts sb_errors SVA failures) — a FAIL BB_CHECK inside a PASS BB_TEST_END is a contradictory machine verdict; (2) Verilator compile must pass --coverage (or the dynamic stage must own coverage measurement) so coverage.dat is actually produced. SYS-079 wg_id preservation cannot be closed until the M08->stub host_req_valid contract is clarified (architecture question WP-COMPUTE-Q1)."
+  },
+  "lesson_candidates": [
+    {"kind": "pitfall", "title": "BB_TEST_END verdict must aggregate bb_check FAIL lines, not just SVA error counters", "evidence_paths": ["designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/build/job_logs/wp_compute_verilator_smoke.stdout.log"], "candidate_scope": "WP-COMPUTE"},
+    {"kind": "pitfall", "title": "Verilator coverage requires --coverage at compile time, not just +verilator+coverage+file at run time", "evidence_paths": ["designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/build/verilator_compile_job.json"], "candidate_scope": "WP-COMPUTE"},
+    {"kind": "pitfall", "title": "db_req_vld assertion in M08 does not imply io_host_req_valid presentation to the GPU — verify the full doorbell->launch->host_req chain in the stub, not just the CDC stage", "evidence_paths": ["designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/build/job_logs/wp_compute_verilator_smoke.stdout.log"], "candidate_scope": "WP-COMPUTE"}
+  ],
+  "unresolved_questions": [
+    {"id": "WP-COMPUTE-Q1", "class": "architecture", "question": "Does SYS-079 host_rsp wg_id preservation require the stub to auto-complete via io_host_rsp_ready, or must M08 drive io_host_req_valid into the stub on its own? DBG shows io_host_req_valid never asserts post-doorbell — clarify the M08<->GPU host_req contract."},
+    {"id": "WP-COMPUTE-Q2", "class": "harness", "question": "Verilator compile job omits --coverage, so coverage.dat is never produced even though the run passes +verilator+coverage+file. Is the bb-invoke-verilator coverage recipe expected to be wired at the test-package smoke, or is coverage measurement deferred to the dynamic stage?"}
+  ],
+  "notes": {
+    "frozen_core_respected": "rtl/gpgpu/** (285 files) not edited; frozen GPU.sv replaced by TB-only gpgpu_stub.sv inside this package write-scope.",
+    "write_scope_respected": "All writes resolve inside designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/**.",
+    "no_self_closure": "Package does not sign coverage closure, does not self-approve exclusions, does not write the canonical release report. Exclusion candidates route to bba-verif-coverage + external ledger."
+  }
+}

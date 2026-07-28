@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "P-DRAM",
+  "properties": [
+    {
+      "property_id": "P_DRAM_INIT_PROGRESS",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "P_READY_STABLE",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "dram_abstraction_proof_verdicts",
+  "run_tag": "run-1784211569",
+  "rtl_candidate_id": "RTL-C-0009",
+  "top": "wp_dram_fpv_abs_top",
+  "engine_mode": "Hp N Tri (induction-steered)",
+  "session_log": "abs_proj/sessionLogs/session_0/jg_session_0.log",
+  "must_prove": [
+    {"name": "P_DRAM_INIT_PROGRESS", "verdict": "proven", "engine": "N", "time_s": 0.76, "depth": "unbounded (No trace exists)", "vacuous": false},
+    {"name": "P_READY_STABLE", "verdict": "proven", "engine": "N", "time_s": 0.72, "depth": "unbounded (No trace exists)", "vacuous": false}
+  ],
+  "diagnostics_proven": [
+    {"name": "P_FAILED_STICKY", "verdict": "proven", "engine": "Hp", "time_s": 15.39},
+    {"name": "P_BB_FAILED_STICKY", "verdict": "proven", "engine": "Hp", "time_s": 15.39}
+  ],
+  "covers": [
+    {"name": "COV_INIT_PROGRESS_ANTECEDENT", "verdict": "covered", "cycles": 1, "note": "P_DRAM_INIT_PROGRESS antecedent satisfiable -> non-vacuous"},
+    {"name": "P_DRAM_INIT_PROGRESS:precondition1", "verdict": "covered", "cycles": 1},
+    {"name": "COV_READY_STABLE_ANTECEDENT", "verdict": "covered", "cycles": 4097, "note": "P_READY_STABLE antecedent satisfiable -> non-vacuous"},
+    {"name": "P_READY_STABLE:precondition1", "verdict": "covered", "cycles": 4097},
+    {"name": "COV_M14_REACHED_READY", "verdict": "covered", "cycles": 4097},
+    {"name": "COV_M15_REACHED_READY", "verdict": "covered", "cycles": 4097},
+    {"name": "COV_M14_TEMP_CRIT_ESCALATION", "verdict": "unreachable", "note": "diagnostic only; abstract harness injects no thermal stimulus so $rose(temp_crit) in READY is structurally unreachable. NOT a must-prove; does not affect the two must-prove non-vacuity (their antecedents are covered above)."},
+    {"name": "COV_M14_REACHED_FAILED", "verdict": "not_reached_at_stop", "note": "diagnostic; needs deep >4k-cycle FAILED trace; job stopped after must-proves closed."},
+    {"name": "COV_M15_OVERDUE_NONZERO_IN_READY", "verdict": "not_reached_at_stop", "note": "diagnostic; needs deep overdue-accumulation trace; not required for gate."}
+  ],
+  "disproven_or_cex": [],
+  "gate_relevant_summary": {
+    "must_prove_total_partition": 2,
+    "must_prove_proven_partition": 2,
+    "cex": 0,
+    "vacuous": 0,
+    "must_prove_antecedents_covered": true
+  }
+}

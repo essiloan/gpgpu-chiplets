@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-LINK",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "tests": [
+    {"test_id": "WP-LINK-T001-CRC9-GOLDEN",    "kind": "directed", "dut": "hipi_endpoint"},
+    {"test_id": "WP-LINK-T002-M11-LIFECYCLE",  "kind": "directed", "dut": "hipi_endpoint"},
+    {"test_id": "WP-LINK-T003-REPLAY-COUNTER", "kind": "directed", "dut": "hipi_endpoint"},
+    {"test_id": "WP-LINK-T004-PAIF-ALLOC",     "kind": "directed", "dut": "hipi_endpoint"},
+    {"test_id": "WP-LINK-T005-FAIL-CLOSED",    "kind": "directed", "dut": "hipi_endpoint"},
+    {"test_id": "WP-LINK-T006-M13-CDC-AXIL",   "kind": "directed", "dut": "hipi_ctrl_cdc_bridge"},
+    {"test_id": "WP-LINK-T007-FIRST-FAULT",    "kind": "directed", "dut": "hipi_endpoint"}
+  ],
+  "checkers": [
+    "crc9_golden_vector_checker",
+    "m11_fsm_lifecycle_scoreboard",
+    "m11_counter_width_checker",
+    "m11_paif_alloc_checker",
+    "m11_fail_closed_scoreboard",
+    "m13_cdc_write_conservation_checker",
+    "m13_cdc_read_conservation_checker",
+    "m13_resp_conservation_checker",
+    "m11_first_fault_envelope_checker",
+    "wp_link_m11_sva_bind",
+    "wp_link_m13_sva_bind"
+  ],
+  "properties": [
+    {"id": "SVA-A1", "module": "wp_link_m11_sva_bind", "description": "fail_closed_flag_asserted when DUT_PARTIAL=1"},
+    {"id": "SVA-A2", "module": "wp_link_m11_sva_bind", "description": "FSM never enters ST_READY when DUT_PARTIAL=1"},
+    {"id": "SVA-A3", "module": "wp_link_m11_sva_bind", "description": "paif_tx_valid blocked in non-READY states"},
+    {"id": "SVA-A4", "module": "wp_link_m11_sva_bind", "description": "AXI4 mem valid blocked in non-READY states"},
+    {"id": "SVA-A5", "module": "wp_link_m11_sva_bind", "description": "paif_tx_data = 0 when fail-closed"},
+    {"id": "SVA-B1", "module": "wp_link_m11_sva_bind", "description": "crc_err_count = 0 during reset"},
+    {"id": "SVA-C1", "module": "wp_link_m11_sva_bind", "description": "link_status_snapshot[60] = fail_closed flag"},
+    {"id": "SVA-D1", "module": "wp_link_m11_sva_bind", "description": "first_fault_evt_valid holds until ack"},
+    {"id": "SVA-D2", "module": "wp_link_m11_sva_bind", "description": "first_fault_evt_payload stable while valid+no-ack"},
+    {"id": "SVA-E1", "module": "wp_link_m13_sva_bind", "description": "M13 AW+AR not simultaneously accepted on hipi slave"},
+    {"id": "SVA-E2", "module": "wp_link_m13_sva_bind", "description": "M13 AW+AR not simultaneously driven to sys master"}
+  ],
+  "coverpoints_count": 10,
+  "bins_count": 21,
+  "exclusion_candidates_count": 10,
+  "frozen_rtl_edits": 0,
+  "flit_arq_phy_tests_authored": false,
+  "fail_closed_test_present": true
+}

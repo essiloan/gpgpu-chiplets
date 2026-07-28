@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_rtlc0022_first_fault_matrix",
+  "design_name": "gpgpu_chiplets",
+  "rtl_candidate_id": "RTL-C-0022",
+  "rtl_candidate_digest": "d-ca50f23a6d466242c2add562",
+  "authority_source": "mas first_fault_event.yaml + arch_spec error_code.yaml",
+  "round_scope": "UAQ-LINK-01 M12 + Section-2 authorized: M11/M12/M13/M04/M08 (5 producers)",
+  "defect_class_status": "PARTIAL (5/14 closed, 9 deferred with precise successor scope)",
+  "matrix": [
+    {
+      "producer": "M04",
+      "module": "security_policy_agent.sv",
+      "wired": true,
+      "codes": [
+        "0x40",
+        "0x41",
+        "0x42",
+        "0x43",
+        "0x44"
+      ],
+      "reqid": "0xF2",
+      "prior": "canonical concat BUT stale code 0xAA + stale reqid 0x04",
+      "now": "code 0x41 + reqid 0xF2 (canonical); missing valid port still present (deeper defect deferred)",
+      "verdict": "RTL-defect-fixed (canonical code value); missing-valid-port deferred",
+      "e2e": "static assign localparam - regex check PASS + lint tools clean"
+    },
+    {
+      "producer": "M08",
+      "module": "gpgpu_subsystem_wrapper.sv",
+      "wired": true,
+      "codes": [
+        "0x22",
+        "0x30",
+        "0x31",
+        "0x33",
+        "0x62"
+      ],
+      "reqid": "0xF3",
+      "prior": "canonical concat BUT stale code 0xFE + stale reqid 0x08",
+      "now": "code 0x62 + reqid 0xF3 (canonical); launch_sequence/epoch still placeholders (deferred)",
+      "verdict": "RTL-defect-fixed (canonical code value); launch_seq enrichment deferred",
+      "e2e": "static assign localparam - regex check PASS + lint tools clean"
+    },
+    {
+      "producer": "M11",
+      "module": "hipi_endpoint.sv",
+      "wired": true,
+      "codes": [
+        "0x11",
+        "0x21",
+        "0x60",
+        "0x61"
+      ],
+      "reqid": "0xFB",
+      "prior": "NON-CANONICAL concat layout (event_code at [23:16], event_epoch at [15:0]) + unauthorized codes 0x01/0x04",
+      "now": "canonical concat {epoch16, seq32, code8, reqid8, addr64, syndr32, rcause8}; codes 0x11/0x21; reqid 0xFB",
+      "verdict": "RTL-defect-fixed (canonical envelope layout + canonical codes)",
+      "e2e": "tb_m11_canonical 9/9 bit-exact PASS + 2/2 mutations (MUT3/MUT4) CAUGHT"
+    },
+    {
+      "producer": "M12",
+      "module": "hipi_mem_cdc_bridge.sv",
+      "wired": true,
+      "codes": [
+        "0x35"
+      ],
+      "reqid": "0xF5",
+      "prior": "WRONG SLICE [151:144] + unauthorized codes 0x05/0x06",
+      "now": "canonical slice [119:112]=0x35 + reqid 0xF5 + syndrome 0x0A00_0000 + launch_sequence unpolluted",
+      "verdict": "RTL-defect-fixed (canonical slice + canonical code) -- UAQ-LINK-01 CLOSED",
+      "e2e": "tb_producer_canonical 8/8 bit-exact PASS + laneB e2e CSR 0x014=0x0035f500 canonical + 3/3 mutations (MUT1/MUT2/MUT6) CAUGHT"
+    },
+    {
+      "producer": "M13",
+      "module": "hipi_ctrl_cdc_bridge.sv",
+      "wired": true,
+      "codes": [
+        "0x35"
+      ],
+      "reqid": "0xF5",
+      "prior": "canonical concat BUT stale code 0xEF + stale reqid 0x0D + stale syndrome 0xCAFE0D00",
+      "now": "code 0x35 + reqid 0xF5 + syndrome 0x0500_0000; RTL-C-0021 mailbox + src_idle gate byte-semantics PRESERVED",
+      "verdict": "RTL-defect-fixed (canonical code only); mailbox preserved",
+      "e2e": "13/13 directed PASS + FPV P2+P_gate PROVEN + 7/7 baseline mutation suite CAUGHT + MUT5 (revert 0xEF) CAUGHT"
+    },
+    {
+      "producer": "M02",
+      "module": "clock_reset_manager.sv",
+      "wired": false,
+      "codes": [
+        "0x64",
+        "0x65",
+        "0x6B"
+      ],
+      "reqid": "0xF0/0xFA",
+      "prior": "no first_fault output ports",
+      "now": "unchanged (out of scope)",
+      "verdict": "RTL contract defect -- deferred",
+      "successor_scope": "add m02_first_fault_* per producer_legs[M02]"
+    },
+    {
+      "producer": "M06",
+      "module": "ctrl_ingress_mux.sv",
+      "wired": false,
+      "codes": [
+        "0x36",
+        "0x66"
+      ],
+      "reqid": "0xF7",
+      "prior": "no first_fault output ports",
+      "now": "unchanged (out of scope)",
+      "verdict": "RTL contract defect -- deferred",
+      "successor_scope": "add m06_first_fault_* per producer_legs[M06]"
+    },
+    {
+      "producer": "M07",
+      "module": "axil_ctrl_fabric_1m2s.sv",
+      "wired": false,
+      "codes": [
+        "0x67"
+      ],
+      "reqid": "0xF7",
+      "prior": "no first_fault output ports",
+      "now": "unchanged (out of scope)",
+      "verdict": "RTL contract defect -- deferred",
+      "successor_scope": "add m07_first_fault_* per producer_legs[M07]"
+    },
+    {
+      "producer": "M09",
+      "module": "gpgpu_mem_cdc_bridge.sv",
+      "wired": false,
+      "codes": [
+        "0x35"
+      ],
+      "reqid": "0xF5",
+      "prior": "first_fault_evt_payload_i as INPUT only; dual-domain producer bundle missing",
+      "now": "unchanged (out of scope)",
+      "verdict": "RTL contract defect -- deferred (dual-domain split not implemented)",
+      "successor_scope": "add m09_first_fault_*_gpgpu + m09_first_fault_*_mem bundles per producer_legs[M09]"
+    },
+    {
+      "producer": "M10",
+      "module": "axi_mem_fabric_2m1s.sv",
+      "wired": false,
+      "codes": [
+        "0x32",
+        "0x40",
+        "0x6A"
+      ],
+      "reqid": "0xF6",
+      "prior": "no first_fault output ports",
+      "now": "unchanged (out of scope)",
+      "verdict": "RTL contract defect -- deferred",
+      "successor_scope": "add m10_first_fault_* per producer_legs[M10]"
+    },
+    {
+      "producer": "M14",
+      "module": "dram_stack_controller.sv (FROZEN)",
+      "wired": "synthetic stub in M01",
+      "codes": [
+        "0x10",
+        "0x20",
+        "0x37",
+        "0x50",
+        "0x51",
+        "0x52",
+        "0x63"
+      ],
+      "reqid": "0xF1/0xF4 / AXI ID",
+      "prior": "frozen (abbb8ad6); M01 synthesizes 168b stub with WRONG code 8'h03 + WRONG reqid 8'h0E + 176-bit width mismatch",
+      "now": "unchanged (frozen + M01 out of scope)",
+      "verdict": "RTL contract defect -- deferred; REQUIRES escalate-user for frozen-core change",
+      "successor_scope": "escalate-user to unfreeze M14; then add m14_first_fault_* ports + replace M01 synthetic stub"
+    },
+    {
+      "producer": "M16",
+      "module": "jtag_tap_debug_gateway (no RTL)",
+      "wired": false,
+      "codes": [
+        "0x45",
+        "0x35"
+      ],
+      "reqid": "0xF9/0xF5",
+      "prior": "no RTL module file exists",
+      "now": "unchanged (out of scope)",
+      "verdict": "RTL contract defect -- deferred (module not yet instantiated)",
+      "successor_scope": "instantiate M16 RTL then add m16_first_fault_*"
+    },
+    {
+      "producer": "M17",
+      "module": "dft_scan_mbist_controller (no RTL)",
+      "wired": false,
+      "codes": [
+        "0x68"
+      ],
+      "reqid": "0xF8",
+      "prior": "no RTL module file exists",
+      "now": "unchanged (out of scope)",
+      "verdict": "RTL contract defect -- deferred (DFT module not yet instantiated)",
+      "successor_scope": "instantiate M17 RTL then add m17_first_fault_*"
+    },
+    {
+      "producer": "M18",
+      "module": "multidie_stack_test_wrapper (no RTL)",
+      "wired": false,
+      "codes": [
+        "0x69"
+      ],
+      "reqid": "0xF8",
+      "prior": "no RTL module file exists",
+      "now": "unchanged (out of scope)",
+      "verdict": "RTL contract defect -- deferred (DFT module not yet instantiated)",
+      "successor_scope": "instantiate M18 RTL then add m18_first_fault_*"
+    }
+  ],
+  "adjudication_summary": {
+    "canonical_closed_this_round": [
+      "M11",
+      "M12",
+      "M13",
+      "M04",
+      "M08"
+    ],
+    "rtl_contract_defect_deferred": [
+      "M02",
+      "M06",
+      "M07",
+      "M09",
+      "M10",
+      "M14",
+      "M16",
+      "M17",
+      "M18"
+    ],
+    "arch_gap": [],
+    "unadjudicated": [],
+    "blocking_arch_gap_present": false,
+    "uaq_link01_m12_defect_closed": true,
+    "successor_scope_precise": true
+  },
+  "decision_per_section_4": "GAP_IS_UNAUTHORIZED_RTL_MISS_NOT_BLOCKING_ARCH_GAP -> seal/promote RTL-C-0022 as partial-closure successor; do NOT claim defect-class closed; document precise deferred scope in handoff"
+}

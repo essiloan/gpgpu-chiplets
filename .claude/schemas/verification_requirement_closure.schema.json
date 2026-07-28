@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_requirement_closure.schema.json",
+  "title": "Verification Requirement Closure (cadence_harness)",
+  "description": "Per-requirement 8-state closure model — the requirement is closed ONLY when all eight monotone gates are true (mapped → implemented → verification_asset_implemented → executed → passed_or_proven → coverage_observed → reviewed → closed). A late stage cannot claim closure while an earlier gate is false. Consumed by the coverage stage + release requirement_closure verdict. bba-guru-verification refactor plan §9.6/§20.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requirements"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["req_id", "mapped", "implemented", "verification_asset_implemented", "executed", "passed_or_proven", "coverage_observed", "reviewed", "closed"],
+        "properties": {
+          "req_id": {"type": "string"},
+          "mapped": {"type": "boolean", "description": "Requirement is mapped to an evidence owner + testpoints."},
+          "implemented": {"type": "boolean", "description": "RTL/feature implementing the requirement exists."},
+          "verification_asset_implemented": {"type": "boolean", "description": "A test/property/checker exercising it exists."},
+          "executed": {"type": "boolean", "description": "That asset actually ran."},
+          "passed_or_proven": {"type": "boolean", "description": "The run passed / the property proved."},
+          "coverage_observed": {"type": "boolean", "description": "Coverage evidence confirms the requirement was exercised."},
+          "reviewed": {"type": "boolean", "description": "A human/authority reviewed the closing evidence."},
+          "closed": {"type": "boolean", "description": "All prior gates true; requirement is signed off."},
+          "evidence_ids": {"type": "array", "items": {"type": "string"}},
+          "owner": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

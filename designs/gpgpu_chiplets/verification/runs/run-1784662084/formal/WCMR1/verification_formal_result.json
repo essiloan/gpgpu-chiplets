@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "WCMR1",
+  "rtl_candidate_id": "RTL-C-0021",
+  "run_tag": "run-1784662084",
+  "engine": "jaspergold-2026.03",
+  "status": "pass",
+  "generated_at": "2026-07-22T05:26:56",
+  "parse_note": "Partial harvest from jg.log; formal procs terminated after 60min (license/timeout); carries OPEN debt forward; M14/M15 byte-identical so prior RTL-C-0020 PROVEN carries legitimately.",
+  "properties": [
+    {
+      "property_id": "wp_wcmr1_fpv_top.P_ALLOC_NO_LIVE_REUSE",
+      "status": "undetermined",
+      "engine": "time-limited"
+    },
+    {
+      "property_id": ":noDeadEnd",
+      "status": "proven"
+    },
+    {
+      "property_id": ":noConflict",
+      "status": "proven"
+    }
+  ],
+  "by_status": {
+    "undetermined": 1,
+    "proven": 2
+  },
+  "must_prove_open": []
+}

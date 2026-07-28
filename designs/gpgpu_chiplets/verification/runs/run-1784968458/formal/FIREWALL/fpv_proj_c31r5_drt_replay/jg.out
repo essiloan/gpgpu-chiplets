@@ -1,0 +1,404 @@
+Jasper Apps 2026.03 FCS 64 bits 2026.03.26 12:48:29 UTC
+
+Any disclosure about the Cadence Design Systems software or its use
+model to any third party violates the written Non-Disclosure Agreement
+between Cadence Design Systems, Inc. and the customer.
+
+THIS SOFTWARE CONTAINS CONFIDENTIAL INFORMATION AND TRADE SECRETS OF
+CADENCE DESIGN SYSTEMS, INC. USE, DISCLOSURE, OR REPRODUCTION IS
+PROHIBITED WITHOUT THE PRIOR EXPRESS WRITTEN PERMISSION OF CADENCE
+DESIGN SYSTEMS, INC.
+
+Copyright (C) 2000-2026 Cadence Design Systems, Inc. All Rights
+Reserved.  Unpublished -- rights reserved under the copyright laws of
+the United States.
+
+This product includes software developed by others and redistributed
+according to license agreement. See doc/third_party_readme.txt for
+further details.
+
+RESTRICTED RIGHTS LEGEND
+
+Use, duplication, or disclosure by the Government is subject to
+restrictions as set forth in subparagraph (c) (1) (ii) of the Rights in
+Technical Data and Computer Software clause at DFARS 252.227-7013 or
+subparagraphs (c) (1) and (2) of Commercial Computer Software -- Restricted
+Rights at 48 CFR 52.227-19, as applicable.
+
+
+                          Cadence Design Systems, Inc.
+                          2655 Seely Avenue
+                          San Jose, CA 95134
+                          Phone: 408.943.1234
+
+For technical assistance visit http://support.cadence.com.
+
+Jasper Apps Analysis Session - /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay/sessionLogs/session_0
+
+INFO: successfully checked out license "jasper_papp".
+INFO: reading configuration file "/home/s8/.config/cadence/jasper.conf".
+% analyze -sv09 /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/normalized/axi_mem_fabric_2m1s.sv
+[-- (VERI-1482)] Analyzing Verilog file '/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/lib/verilog/packages/std/std.sv' into library 'std'
+[-- (VERI-1482)] Analyzing Verilog file '/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/normalized/axi_mem_fabric_2m1s.sv'
+% analyze -sv09 /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv
+[-- (VERI-1482)] Analyzing Verilog file '/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv'
+% analyze -sv09 /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay/wp_firewall_replay_top.sv
+[-- (VERI-1482)] Analyzing Verilog file '/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay/wp_firewall_replay_top.sv'
+% elaborate -top wp_firewall_replay_top
+INFO (ISW003): Top module name is "wp_firewall_replay_top".
+[INFO (HIER-8002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay/wp_firewall_replay_top.sv(21): Disabling old hierarchical reference handler
+[INFO (VERI-1018)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/normalized/axi_mem_fabric_2m1s.sv(23): compiling module 'axi_mem_fabric_2m1s'
+[INFO (VERI-1018)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(39): compiling module 'wp_firewall_fpv_top'
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(44): net 'firewall_default_deny' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(45): net 'firewall_aperture_enable[5]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(49): net 'm0_awvalid' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(49): net 'm0_awaddr[63]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(49): net 'm0_awid[7]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(50): net 'm0_awlen[3]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(50): net 'm0_awsize[2]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(50): net 'm0_awburst[1]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(51): net 'm0_awcache[3]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(51): net 'm0_awprot[2]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(52): net 'm0_wvalid' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(52): net 'm0_wdata[1023]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(52): net 'm0_wstrb[127]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(52): net 'm0_wlast' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(53): net 'm0_bready' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(54): net 'm0_arvalid' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(54): net 'm0_araddr[63]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(54): net 'm0_arid[7]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(55): net 'm0_arlen[3]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(55): net 'm0_arsize[2]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(55): net 'm0_arburst[1]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(56): net 'm0_arcache[3]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(56): net 'm0_arprot[2]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(57): net 'm0_rready' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(65): net 'm1_awvalid' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(65): net 'm1_awaddr[63]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(65): net 'm1_awid[7]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(66): net 'm1_awlen[3]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(66): net 'm1_awsize[2]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(66): net 'm1_awburst[1]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(67): net 'm1_awcache[3]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(67): net 'm1_awprot[2]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(68): net 'm1_wvalid' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(68): net 'm1_wdata[1023]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(68): net 'm1_wstrb[127]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(68): net 'm1_wlast' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(69): net 'm1_bready' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(70): net 'm1_arvalid' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(70): net 'm1_araddr[63]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(70): net 'm1_arid[7]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(71): net 'm1_arlen[3]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(71): net 'm1_arsize[2]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(71): net 'm1_arburst[1]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(72): net 'm1_arcache[3]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(72): net 'm1_arprot[2]' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(73): net 'm1_rready' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(102): net 'm10_first_fault_ack_i' does not have a driver
+[WARN (VDB-1002)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(103): net 'm10_event_epoch_i[15]' does not have a driver
+[INFO (VERI-1018)] /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay/wp_firewall_replay_top.sv(3): compiling module 'wp_firewall_replay_top'
+INFO (INL208): Elaboration synthesis summary:
+  Single run mode                         On
+  Advanced Incremental run mode           Off
+  Late hierarchical reference connection  On
+  Number of analyzed Verilog modules      3 (6 synthesized)
+  Number of analyzed VHDL entities        0 (0 synthesized)
+  Number of analyzed files                4  
+  Number of netlists                      6 (0 packages) (0 loaded from cache)
+  Pipeline                                On (3 pipelined netlists)
+WARNING (VDB-1002): /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(40): net 'clk_mem' does not have a driver
+WARNING (VDB-1002): /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/src/wp_firewall_fpv_top_hardtie.sv(41): net 'rst_mem_n' does not have a driver
+INFO (IPM034): Property Status database configuration set to: memory.
+INFO (INL003): Clearing all state information (assumes, stopats, and so forth).
+wp_firewall_replay_top
+[<embedded>] % clock u_harness.clk_mem
+[<embedded>] % reset -expression {!u_harness.rst_mem_n}
+INFO (IPM031): Clearing proof results of all properties.
+INFO (IRS006): Current reset condition is "u_harness.rst_mem_n".
+[<embedded>] % get_design_info
+Statistics [for instance "wp_firewall_replay_top"]
+---------------------------
+# Flops:         48 (423) (291 property flop bits)
+# Latches:       0 (0)
+# Gates:         1871 (27889)
+# Nets:          2078
+# Ports:         0
+# RTL Lines:     1471
+# RTL Instances: 3
+# Embedded Assumptions: 6
+# Embedded Assertions:  11
+# Embedded Covers:      17
+714
+[<embedded>] % set_engine_mode {Hp N Tri}
+[<embedded>] % set_prove_per_property_time_limit 60s
+[<embedded>] % prove -all
+Ncustom1: Custom engine code is hT3Ng7hPPfiYQOTDZ3qhYOwGAM51eA+J/FjkM5shLioAsqhgLR4Ft+O1BuKG6ilQ83B9tLXSl+CwjiTMAQA
+INFO (IPF036): Starting proof on task: "<embedded>", 28 properties to prove with 0 already proven/unreachable
+INFO (IRS029): Starting reset analysis: phase 1 of 4.
+INFO (IRS030): Running reset analysis: phase 2 of 4.
+INFO (IRS031): Running reset analysis: phase 3 of 4.
+INFO (IRS020): Starting the reset analysis simulation with a limit of 100 iterations (phase 4 of 4).
+INFO (ISIM006): Running simulation: {mode = single, probe = all}.
+INFO (IRS024): Reset iterations 0 to 4 analyzed.
+INFO (ISIM008): Simulation is processing trace data. Total number of nets in analysis 2831.
+INFO (IRS018): Reset analysis simulation executed for 3 iterations. Assigned values for 423 of 423 design flops, 0 of 0 design latches, 54 of 325 internal elements.
+INFO (IRS039): Reset analysis complete.
+INFO (IPF031): Settings used for proof thread 0:
+    orchestration                      = on
+    time_limit                         = 86400s
+    per_property_time_limit            = 60s * 10 ^ scan
+    engine_mode                        = Hp N Tri 
+    proofgrid_per_engine_max_jobs      = 1
+    max engine jobs                    = auto
+    proofgrid_mode                     = local
+    proofgrid_cloud_file_upload        = auto
+    proofgrid_restarts                 = 10
+0.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 0.0.PRE: The property "wp_firewall_replay_top.DRT_REPLAY_FIXED" was proven in 0.00 s.
+0: Found proofs for 1 properties in preprocessing
+0: Using multistage preprocessing
+AMcustom2: Custom engine code is hT3N1rhP11/52HrFRS21ROp2LOjVTgPvT8L8BGXHgLhaIuqtT4nARFjUqrBL+7pLmaTOzBepZW/Jm8SSrHDybSQtoNiO3y43wk+dEoWlsZizu97Fih6O6lPVG/LpWP5SsUPwlGagLNa1FKEFvwVXyX7//8prySbvSxIHXr5er+z4RAEA
+0: Starting reduce
+Ncustom3: Custom engine code is hT3OXrhPByJp3TrFSTLhUmMH4KVtJgmTCnNDF46yMXOKY48m4LS5nE7yBzFjA7kDuwO/GhGUpEPiky3p3wmPn3dJZHxFMsafSoObRzSC+tn7sEY0WbTdZ/FV4hL3MYH/b1CIUvXSWR4wqEoVLsmMOD4xIPT4lI1LO6ZCO7PnnWQuLwetnvKlrXx6wCW/A+x+enqslg1YPobi4wEF/EvbzOvcTYdJvl2s4H2yZg2b2ofAVN5WvhWk1HoBAA
+ADcustom4: Custom engine code is hT3Nv7hPv1752HrFRa2kROx2f/ECJeZB2AZsLdlO8VwmIuqtT4nIDFXclhg+O+o+DMmQCekbheGk0kK28laA9gaOFDXsQp29J3X615HY1IPHJWd6FUFvCHjO+p1k652b5JJvZlShNpGlGSXAiQe/mEAj6tEBAA
+Tricustom5: Custom engine code is hT3Nu7hPt1752DvFRa0kNDiyIV97VyejwM9C/jCLJjdPvusZONHY42VYUy0Q1ZotnhcVtNc56tJ5wbxv6V2+XpdsaSlHck5vfnbYjdwj1OECy9U+7oSQ0SZE3g5ayD+Phuh4odCJTjeKa2k4elM9ldQfkAEA
+Gcustom6: Custom engine code is hT3NibhPDfeYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInncipMGcUXqAadachREE9F2PwhBUZUNw5kHnd4JdXkamORRgEA
+C2custom7: Custom engine code is hT3NirhPjfWYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInncgkrYMMXCYbdK0dUjZIF9d4cJ0rHoBDjwVLBKuG86XYVV00BAA
+AGcustom8: Custom engine code is hT3NirhP/fmYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInnckcwYMMXCYbdK0dUjZIF9d4cJ0rHoBDjwVLBKuHEZnZByh0BAA
+Bcustom9: Custom engine code is hT3NjrhPDfiYQADBZnYcglOvK9PfWxFtenjIyBqfrgr7if/jL/yPOuK1BAflEcW0DxNH2eDIoezN2gxlQFg81RZtiWXh7aiTAidvAQA
+Ncustom10: Custom engine code is hT3NR7hPByFp3TrFSTLhUmMH4KWtJglTyV/c51BHEeZWamnJv767nE6PCak26bd3gf3XGN3rIRheufhDieCJQVISo+gNYUKhiUedBKGtsP/a18svAnlMJZudHxDFwK5ufsyoxsIyiAeSY2oi3tEuoDHr5gw42DFKAG3PqO3CEsl8Azzdt3pl5nGA1Ifv2H02eYsFzWb/nfp8PMb3F0krE/EgBcm8TD9Div8BAA
+Tricustom11: Custom engine code is hT3Nu7hP3fiYQADBZnYcglNHp9bfd7EOeniIqP/ji8sGLQu8yhsFO+wxJ+O+R0bU8g/IewXFomyos+viQnWc2xYNYmMqpo3i40O7DaZR7qfp4YqNx26KRvQ/qx0BAA
+0: Finished reduce in 0.003s
+0.0.PRE: Performing Proof Simplification...
+0.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Hp: Proof Simplification Iteration 1	[0.00 s]
+0.0.Hp: Proof Simplification Iteration 2	[0.00 s]
+0.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 0.0.PRE: The property "wp_firewall_replay_top.u_harness.POLICY_PAYLOAD_STABILITY" was proven in 0.00 s.
+0.0.Hp: Proof Simplification Iteration 3	[0.00 s]
+0.0.Hp: Proof Simplification Iteration 4	[0.01 s]
+0.0.Hp: Proof Simplification Iteration 5	[0.01 s]
+0.0.PRE: A max_length bound was found. The shortest trace is no longer than 2 cycles. [0.01 s]
+INFO (IPF008): 0.0.PRE: A max_length bound of 2 was found for the property "wp_firewall_replay_top.u_harness.RESET_LOCKED_DEFAULT_DENY:precondition1" in 0.00 s.
+0.0.PRE: A max_length bound was found. The shortest trace is no longer than 2 cycles. [0.01 s]
+INFO (IPF008): 0.0.PRE: A max_length bound of 2 was found for the property "wp_firewall_replay_top.u_harness.COV_DEFAULT_DENY_ASSERTED" in 0.00 s.
+0.0.PRE: A max_length bound was found. The shortest trace is no longer than 2 cycles. [0.01 s]
+INFO (IPF008): 0.0.PRE: A max_length bound of 2 was found for the property "wp_firewall_replay_top.u_harness.COV_APERTURE_OPEN" in 0.00 s.
+0.0.PRE: Proof Simplification completed in 0.01 s
+0.0.Hp: Identified and disabled 3 duplicated targets.
+0: About to start ProofGrid in its own thread with a limit of 10000 pending notifications and a limit of 10 traces.
+0: ============================= ProofGrid (v3) start =============================
+0: ProofGrid usable level: 23
+0: Initial ProofGrid level: 1
+0: ProofGrid is starting event handling
+0: Computed task hash in 0.00s
+0.0.Hp: Proofgrid shell started at 568887@Practical_Training(local) jg_565982_Practical_Training_1
+0.0.Hp: Connected successfully after 0.00s.
+0.0.N: Proofgrid shell started at 568902@Practical_Training(local) jg_565982_Practical_Training_1
+0.0.N: Connected successfully after 0.00s.
+0.0.Tri: Proofgrid shell started at 568903@Practical_Training(local) jg_565982_Practical_Training_1
+0.0.Tri: Connected successfully after 0.00s.
+0.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.Tri: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: Next scan (0) will use per property time limit: 60s * 10 ^ 0 = 60s
+0.0.N: Starting proof for property "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: A trace with 1 cycles was found. [0.00 s]
+INFO (IPM034): Trace database configuration set to: disk.
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1" was covered in 1 cycles in 0.03 s.
+INFO (IPF055): 0.0.N: A counterexample (cex) with 1 cycles was found for the property "wp_firewall_replay_top.DRT_OLD_FORM_CONTROL" in 0.03 s by the incidental trace "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1".
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.DRT_OLD_FORM_CONTROL:precondition1" was covered in 1 cycles in 0.03 s by the incidental trace "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1".
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.a_m0_aw_stable:precondition1" was covered in 1 cycles in 0.03 s by the incidental trace "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1".
+INFO (IPF055): 0.0.N: A counterexample (cex) with 1 cycles was found for the property "wp_firewall_replay_top.u_harness.STALE_EPOCH_REJECTION_PRIORITY_M1" in 0.03 s by the incidental trace "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1".
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.STALE_EPOCH_REJECTION_PRIORITY_M1:precondition1" was covered in 1 cycles in 0.03 s by the incidental trace "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1".
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.COV_APERTURE_OPEN" was covered in 1 cycles in 0.03 s by the incidental trace "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1".
+INFO (IPF055): 0.0.N: A counterexample (cex) with 1 cycles was found for the property "wp_firewall_replay_top.u_harness.DENIED_REQUEST_TERMINATION" in 0.03 s by the incidental trace "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1".
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.DENIED_REQUEST_TERMINATION:precondition1" was covered in 1 cycles in 0.03 s by the incidental trace "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1".
+0.0.N: Stopped processing property "wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1"	[0.03 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.a_m0_ar_stable:precondition1"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: A trace with 1 cycles was found. [0.00 s]
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.a_m0_ar_stable:precondition1" was covered in 1 cycles in 0.00 s.
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.RESET_LOCKED_DEFAULT_DENY:precondition1" was covered in 1 cycles in 0.00 s by the incidental trace "wp_firewall_replay_top.u_harness.a_m0_ar_stable:precondition1".
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.COV_DEFAULT_DENY_ASSERTED" was covered in 1 cycles in 0.00 s by the incidental trace "wp_firewall_replay_top.u_harness.a_m0_ar_stable:precondition1".
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.a_m0_ar_stable:precondition1"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.a_m1_aw_stable:precondition1"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: A trace with 1 cycles was found. [0.00 s]
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.a_m1_aw_stable:precondition1" was covered in 1 cycles in 0.00 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.a_m1_aw_stable:precondition1"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.a_m1_ar_stable:precondition1"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: A trace with 1 cycles was found. [0.00 s]
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.a_m1_ar_stable:precondition1" was covered in 1 cycles in 0.00 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.a_m1_ar_stable:precondition1"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.FW_AW_NO_BYPASS"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  3	[0.00 s]
+0.0.N: Trace Attempt  4	[0.00 s]
+0.0.N: Trace Attempt  5	[0.00 s]
+0.0.N: Trace Attempt  1	[0.01 s]
+0.0.N: Trace Attempt  2	[0.01 s]
+0.0.N: Validation of fixpoint was successful. Time = 0.00
+0.0.N: A proof was found: No trace exists. [0.01 s]
+INFO (IPF057): 0.0.N: The property "wp_firewall_replay_top.u_harness.FW_AW_NO_BYPASS" was proven in 0.00 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.FW_AW_NO_BYPASS"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.FW_AR_NO_BYPASS"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.Tri: Next scan (0) will use per property time limit: 60s * 10 ^ 0 = 60s
+0.0.Tri: Starting proof for property "wp_firewall_replay_top.u_harness.FW_AR_NO_BYPASS"	[0.00 s].
+0.0.Tri: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  3	[0.00 s]
+0.0.N: Trace Attempt  4	[0.00 s]
+0.0.N: Trace Attempt  5	[0.00 s]
+0.0.N: Trace Attempt  1	[0.01 s]
+0.0.N: Trace Attempt  2	[0.01 s]
+0.0.N: Validation of fixpoint was successful. Time = 0.00
+0.0.N: A proof was found: No trace exists. [0.01 s]
+INFO (IPF057): 0.0.N: The property "wp_firewall_replay_top.u_harness.FW_AR_NO_BYPASS" was proven in 0.00 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.FW_AR_NO_BYPASS"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.RESET_LOCKED_DEFAULT_DENY"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  3	[0.00 s]
+0.0.N: Trace Attempt  4	[0.00 s]
+0.0.N: Trace Attempt  5	[0.00 s]
+0.0.N: Trace Attempt 10	[0.00 s]
+0.0.N: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 0.0.N: The property "wp_firewall_replay_top.u_harness.RESET_LOCKED_DEFAULT_DENY" was proven in 0.00 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.RESET_LOCKED_DEFAULT_DENY"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  3	[0.00 s]
+0.0.N: Trace Attempt  4	[0.00 s]
+0.0.N: Trace Attempt  5	[0.00 s]
+0.0.N: Trace Attempt 10	[0.00 s]
+0.0.N: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 0.0.N: The property "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT" was proven in 0.00 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT:precondition1"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: A trace with 2 cycles was found. [0.00 s]
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT:precondition1" was covered in 2 cycles in 0.00 s.
+INFO (IPF055): 0.0.N: A counterexample (cex) with 1 cycles was found for the property "wp_firewall_replay_top.u_harness.STALE_EPOCH_REJECTION_PRIORITY_M0" in 0.00 s by the incidental trace "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT:precondition1".
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.STALE_EPOCH_REJECTION_PRIORITY_M0:precondition1" was covered in 1 cycles in 0.00 s by the incidental trace "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT:precondition1".
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.COV_S0_AR_FORWARD" was covered in 2 cycles in 0.00 s by the incidental trace "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT:precondition1".
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT:precondition1"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.Tri:    0.00" ---- Launching main thread ----
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.Tri: Stopped processing property "wp_firewall_replay_top.u_harness.FW_AR_NO_BYPASS"	[0.01 s].
+0.0.Tri: Starting proof for property "wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS"	[0.00 s].
+0.0.Tri: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  3	[0.00 s]
+0.0.N: Trace Attempt  3	[0.00 s]
+0.0.N: Trace Attempt  4	[0.01 s]
+0.0.N: Trace Attempt  5	[0.01 s]
+0.0.N: Trace Attempt  1	[0.01 s]
+0.0.N: Trace Attempt  2	[0.01 s]
+0.0.N: Trace Attempt  3	[0.01 s]
+0.0.N: Validation of fixpoint was successful. Time = 0.00
+0.0.N: A proof was found: No trace exists. [0.01 s]
+INFO (IPF057): 0.0.N: The property "wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS" was proven in 0.01 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS"	[0.01 s].
+0.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS:precondition1"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: A trace with 1 cycles was found. [0.00 s]
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS:precondition1" was covered in 1 cycles in 0.00 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS:precondition1"	[0.00 s].
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.COV_M0_AW_FWD"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: Trace Attempt  2	[0.00 s]
+0.0.N: A trace with 2 cycles was found. [0.00 s]
+INFO (IPF047): 0.0.N: The cover property "wp_firewall_replay_top.u_harness.COV_M0_AW_FWD" was covered in 2 cycles in 0.00 s.
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.COV_M0_AW_FWD"	[0.00 s].
+0.0.Hp: Trace Attempt  1	[0.05 s]
+0.0.N: Starting proof for property "wp_firewall_replay_top.u_harness.COV_M0_AW_DENIED"	[0.00 s].
+0.0.Hp: A trace with 1 cycles was found. [0.05 s]
+INFO (IPF047): 0.0.Hp: The cover property "wp_firewall_replay_top.u_harness.COV_M0_AW_DENIED" was covered in 1 cycles in 0.01 s.
+INFO (IPF144): 0: Initiating shutdown of proof [0.09 s]
+0.0.Hp: Requesting engine job to terminate
+0.0.N: Requesting engine job to terminate
+0.0.Tri: Requesting engine job to terminate
+0.0.Hp: All properties determined. [0.05 s]
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Stopped processing property "wp_firewall_replay_top.u_harness.COV_M0_AW_DENIED"	[0.00 s].
+0.0.N: All properties determined. [0.00 s]
+0.0.N: Exited with Success (@ 0.19 s)
+0: ProofGrid usable level: 0
+0.0.Hp: Exited with Success (@ 0.19 s)
+0.0.Tri:    0.18" ---- Launching abstraction thread ----
+0.0.Tri: Stopped processing property "wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS"	[0.18 s].
+0.0.Tri: All properties determined. [0.18 s]
+0.0.Tri: Exited with Success (@ 0.36 s)
+0: --------------------------------------------------------------
+ProofGrid Summary (utilization 68.01 % idle time 0.00 s)
+--------------------------------------------------------------
+     engines started                               :     3
+     engine jobs started                           :     3
+
+    Time in state (seconds)
+    --------------------------------------------------------
+               Pending     Running        Dying       Dead
+    --------------------------------------------------------
+    min           0.00        0.00        0.00        0.00
+    mean          0.03        0.07        0.16        0.11
+    median        0.03        0.06        0.10        0.17
+    max           0.04        0.09        0.27        0.17
+    sum           0.10        0.21        0.47        0.34
+
+    Data read    : 52.69 kiB
+    Data written : 1.96 kiB
+
+INFO (IPF180): 0: ProofGrid utilization: 68.01% slot-seconds: 0.61
+0: ProofGrid usable level: 0
+0: All pending notifications were processed.
+INFO (IPF059): 0: Completed proof on task: "<embedded>"
+
+==============================================================
+SUMMARY
+==============================================================
+           Properties Considered              : 28
+                 assertions                   : 11
+                  - proven                    : 7 (63.6364%)
+                  - bounded_proven (user)     : 0 (0%)
+                  - bounded_proven (auto)     : 0 (0%)
+                  - marked_proven             : 0 (0%)
+                  - cex                       : 4 (36.3636%)
+                  - ar_cex                    : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+                 covers                       : 17
+                  - unreachable               : 0 (0%)
+                  - bounded_unreachable (user): 0 (0%)
+                  - covered                   : 17 (100%)
+                  - ar_covered                : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+determined
+[<embedded>] % report -summary -results -force -file /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay/replay_summary.txt
+[<embedded>] % report -results -force -file /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay/replay_results.txt
+[<embedded>] % exit -force
+[<embedded>] % INFO (IPL005): Received request to exit from the console.
+INFO (IPL014): Waiting for the Tcl-thread to exit.
+INFO: Waiting for proof threads to stop...
+INFO: Proof threads stopped.
+INFO (IPL018): The peak resident set memory use for this session was 0.529 GB.
+INFO (IPL015): The Tcl-thread exited with status 0.
+INFO (IPL016): Exiting the analysis session with status 0.

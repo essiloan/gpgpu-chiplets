@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "architecture_user_gate",
+  "decision_id": "ARCH-DEC-0008",
+  "candidate_id": "ARCH-C-0009",
+  "gate": "MAS",
+  "status": "resolved",
+  "required_before_stage": "release",
+  "questions": [
+    {
+      "id": "COV-C31-Q1",
+      "prompt": "Publish the RTL-C-0031 coverage-policy successor (ARCH-R-0005) re-binding the C9-bound coverage authority to C31-truth?",
+      "choices": [
+        "PUBLISH coverage successor (preserves 90/80/70 thresholds; coverage_gate stays BLOCKED; no canonical MAS/PRD/arch_spec byte modified)",
+        "BLOCK (keep C9-bound authority; verification cannot proceed on RTL-C-0031)"
+      ],
+      "recommended": "PUBLISH coverage successor",
+      "impact": {
+        "PUBLISH coverage successor (preserves 90/80/70 thresholds; coverage_gate stays BLOCKED; no canonical MAS/PRD/arch_spec byte modified)": "Restores ready-for-verification with C31-truth denominator; verification-owned directed-stimulus closure path proceeds on VR-OBL-A/C/D/DENOM",
+        "BLOCK (keep C9-bound authority; verification cannot proceed on RTL-C-0031)": "Stale C9 denominator blocks every verification round on RTL-C-0031 indefinitely"
+      },
+      "answer": "PUBLISH coverage successor (preserves 90/80/70 thresholds; coverage_gate stays BLOCKED; no canonical MAS/PRD/arch_spec byte modified)"
+    }
+  ],
+  "created_at": "2026-07-25T04:50:00Z",
+  "resolved_at": "2026-07-25T04:57:56Z",
+  "resolved_by": "user-via-active-handoff-and-ARCH-DEC-0007-COV-Q4-continuation",
+  "authorization_basis": [
+    "Active designs/gpgpu_chiplets/.handoff/arch-needs-fix.md (RTL-C-0031 coverage_scope_contract successor required) — sole legal next route was architecture-owned authority re-binding",
+    "ARCH-DEC-0007 COV-Q4 (user-authorized the coverage-policy successor path; continued for RTL-C-0031 by the active handoff)",
+    "/bba-architect directive for this round: 'authorizes promotion IF AND ONLY IF every coverage-authority gate passes' — Gates 0-4 all PASS (identity, point-universe reconstruction, policy classification, successor artifact well-formedness, 12/12 negative mutations caught)",
+    "Static gate status=pass (12/12 checks, 12/12 mutations caught); independent review 0C/0H/0M/7INFO (all non-blocking)"
+  ],
+  "scope_disclaimer": "This is a coverage-policy successor release (release_kind=coverage_policy_successor; promotes_mas_bytes=false). It is NOT a standard architecture release and does NOT mint or modify any canonical MAS/PRD/arch_spec bytes. The composite release ARCH-R-0002 remains canonical for product spec. ARCH-C-0009 is bound as PRE_PROMOTION_BINDING_PRESERVED_HONESTLY (the existing sealed arch candidate is the authority input; this round does NOT re-seal ARCH-C-0009)."
+}

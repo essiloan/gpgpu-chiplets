@@ -1,0 +1,14 @@
+{
+  "partition": "M13HIPI",
+  "canonical_rtl_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+  "canonical_sha256": "dc4284d20dcd3f9d1d3ba4abdca3c0e62227a7f83257573e9fc6a6c3bda7d95e",
+  "normalized_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/M13HIPI/normalized/hipi_ctrl_cdc_bridge.sv",
+  "normalized_sha256": "777bfb64ed1ddc2b3d05eb543b5906f82dccd024eb0dbca28f3d41efe5dd6a16",
+  "normalization_kind": "default_nettype_none_to_wire_tool_compat",
+  "normalization_diff_lines": [
+    7
+  ],
+  "semantic_impact": "NONE \u2014 all ports explicitly declared as input/output logic; the `default_nettype` directive only governs implicit net typing, of which there are none in this module's port/declaration list. JasperGold VERI-1906 rejects `logic` ports under `none` mode even when explicitly typed; `wire` mode is the SystemVerilog default and is semantically identical for explicitly-typed logic ports.",
+  "authorization": "matches the WCMR1/WCOMPLETION authorized pattern (memory gpgpu_dram_formal_abstraction_closed.md); RTL is sealed read-only so normalization is a verification-owned tool-compat copy.",
+  "proof_is_on_canonical_bytes": true
+}

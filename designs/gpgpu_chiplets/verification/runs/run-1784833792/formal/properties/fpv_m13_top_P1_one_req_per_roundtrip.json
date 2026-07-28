@@ -1,0 +1,20 @@
+{
+  "name": "fpv_m13_top.P1_one_req_per_roundtrip",
+  "partition": "M13HIPI",
+  "status": "falsified",
+  "engine": "Hp",
+  "runtime_s": 0.035,
+  "depth_or_bound": 8,
+  "cex_ref": {
+    "bound_cycles": 8,
+    "engine": "Hp",
+    "source": "M13HIPI/logs/fpv_summary.txt",
+    "classification": "verification-owned harness property (worker sub-aspect, not canonical must_prove); prior C21 documented this depth-8 cex; RTL bytes unchanged (hipi_ctrl_cdc_bridge sha dc4284d2)"
+  },
+  "assumptions_count": 5,
+  "must_prove": false,
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "prior_debt_adjudication": "Worker sub-aspect: one-req-per-roundtrip has a depth-8 cex (prior-known from C21). Not a canonical must_prove property."
+}

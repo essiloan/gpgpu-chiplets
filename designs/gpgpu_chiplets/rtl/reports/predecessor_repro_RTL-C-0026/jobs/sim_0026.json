@@ -1,0 +1,9 @@
+{
+  "job_id": "RTL-C-0026-WPSYS-SIM",
+  "command": ["bash","-c","cd /home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0026/build && source /opt/rh/gcc-toolset-13/enable && exec ./vsys26 +verilator+rand+reset+2"],
+  "shell": false,
+  "timeout_s": 600,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0026/job_logs",
+  "expect_rc": 0
+}

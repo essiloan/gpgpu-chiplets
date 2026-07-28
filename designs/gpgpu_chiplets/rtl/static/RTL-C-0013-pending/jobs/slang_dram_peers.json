@@ -1,0 +1,14 @@
+{
+  "job_id": "slang_lint_dram_peers",
+  "command": ["/home/s8/.local/bin/slang", "--lint-only", "-Wall",
+              "designs/gpgpu_chiplets/rtl/dram/DRAM_AXI_VIP.sv",
+              "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv",
+              "designs/gpgpu_chiplets/rtl/dram/tb_DRAM_AXI_VIP.sv"],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 300,
+  "env": {},
+  "declared_typed_status": "pass",
+  "log_dir": "designs/gpgpu_chiplets/rtl/static/RTL-C-0013-pending/logs",
+  "expect_rc": 0
+}

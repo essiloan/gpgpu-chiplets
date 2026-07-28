@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "uaq_adjudication_unified",
+  "design": "gpgpu_chiplets",
+  "adjudication_id": "UAQ-LINK-01",
+  "run_tag": "run-1784681970-uaq-link-01",
+  "rtl_candidate_id": "RTL-C-0021",
+  "candidate_digest": "d-7aeed6c667c25b6d7d5fa645",
+  "m12_sha256": "146c2cb310e329b76492d9498a3c100748249578b3391c6134729c852eb67e2c",
+  "generated_at": "2026-07-22T09:22:02",
+  "lanes": {
+    "A": {
+      "path": "laneA_authority/laneA_authority_adjudication.json",
+      "verdict": "A (rtl-needs-fix)"
+    },
+    "B": {
+      "path": "laneB_e2e/laneB_e2e_report.json",
+      "verdict": "A (rtl-needs-fix)"
+    },
+    "C": {
+      "path": "laneC_ledger_audit/",
+      "verdict": "UAQ-LINK-01 unchanged: arch-needs-fix candidate for RTL-C-0022 (or rtl-needs-fix per Lane A authority adjudication)"
+    }
+  },
+  "lane_consilience": {
+    "all_three_lanes_agree": true,
+    "authoritative_route": "A (rtl-needs-fix)",
+    "consilience_basis": "Lane A establishes canonical authority is unique and M12 deviates; Lane B reproduces the deviation end-to-end with first-violation-cycle evidence + mutation oracle file; Lane C confirms the deviation is pre-existing latent (not RTL-C-0021 regression) and that the dynamic/formal failures of round run-1784662084 are orthogonal (TB-model/stimulus + carried OPEN formal debt)."
+  },
+  "unified_route": "A",
+  "unified_route_meaning": "rtl-needs-fix \u2014 the M12 first-fault envelope bit-offset deviation IS a real candidate-affecting RTL defect against the unique canonical authority. Lane A established authority uniqueness; Lane B reproduced the defect E2E with first-violation-cycle 0/63 and a saved waveform; Lane C confirmed it is pre-existing latent in unchanged M12 (byte-identical RTL-C-0020/0021).",
+  "coordinator_authorization_for_rtl_directed_fix_round": {
+    "permitted": true,
+    "scope": "ONE directed M12 fix round on the next legal candidate ID assigned by the RTL journal (NOT RTL-C-0021; NOT a working-tree mutation; the next RTL-C-00NN assigned by rtl_candidate.py seal)",
+    "must_preserve": "RTL-C-0021 M13 defect-set closure (9a62db73 hipi_ctrl_cdc_bridge.sv UNCHANGED)",
+    "must_fix_items_in_M12_priority_order": [
+      "FF-01: Move 8-bit code assignment ff_payload_q[151:144] -> ff_payload_q[119:112] (hipi_mem_cdc_bridge.sv:261-262)",
+      "FF-02: Replace 0x05/0x06 emitted values with 0x35 (EPOCH_HANDOFF_STALE) per error_code.yaml (M12 authorized ONLY for 0x35; 0x00-0x0F reserved)",
+      "FF-03: Source requester_id[111:104] = 0xF5",
+      "FF-04: Source syndrome[39:8] = {reserved[3:0], side, leg_id[2:0], stuck_epoch[7:0], new_epoch[7:0], old_epoch[7:0]} (side=0 hipi / side=1 mem)",
+      "FF-05: Implement C3H F-05 dual-domain split (separate hipi-side and mem-side first-fault bundles) OR obtain user-authorized MAS revision \u2014 never silently ship a scalar bundle under a dual-domain contract"
+    ],
+    "defect_class_closure_must_audit_all_14_producers": true,
+    "post_fix_must_rerun": [
+      "first_fault_event conservation TB (Lane B's laneB_e2e_tb.sv or successor) \u2014 confirm T-UAQ-01/02 PASS at canonical slice",
+      "mutation suite \u2014 confirm MW1/MW3/M7 caught (write-completion), M5/MR1 (read-path) verdicts preserved",
+      "slang --lint-only + Verilator --timing --public-flat-rw (0 new warnings)",
+      "JasperGold FPV on M12 first-fault partition (P_FM12_ENVELOPE_CANONICAL must PROVE on canonical bytes)",
+      "first-fault conservation across all 14 producers (M03/M04/M08/M09/M10/M11/M12/M13/M14/M16/M17/M18 + M01 aggregator + M05 sink) \u2014 defect-class closure"
+    ],
+    "post_fix_handoff_back_to": "verification stage (fresh round, fresh run_tag, NO freshness inheritance from run-1784662084 or run-1784681970-uaq-link-01)"
+  },
+  "minimal_blocking_surface_typed": [
+    {
+      "id": "UAQ-LINK-01-FF-01",
+      "type": "rtl-needs-fix",
+      "severity": "HIGH",
+      "class": "RAS telemetry corruption (fault_code field mis-categorized as launch_sequence low byte at M05 CSR readback)",
+      "removable_by": "/bba-guru-rtl directed M12 fix round (per this adjudication's explicit authorization)"
+    },
+    {
+      "id": "UAQ-LINK-01-FF-02",
+      "type": "rtl-needs-fix",
+      "severity": "MEDIUM",
+      "class": "non-authority fault_code value (0x05/0x06 reserved block; 0x35 mandated)",
+      "removable_by": "same directed M12 fix round"
+    },
+    {
+      "id": "UAQ-LINK-01-FF-03",
+      "type": "rtl-needs-fix",
+      "severity": "MEDIUM",
+      "class": "producer-side requester_id unsourced (authority value 0xF5)",
+      "removable_by": "same directed M12 fix round"
+    },
+    {
+      "id": "UAQ-LINK-01-FF-04",
+      "type": "rtl-needs-fix",
+      "severity": "MEDIUM",
+      "class": "producer-side syndrome unsourced",
+      "removable_by": "same directed M12 fix round"
+    },
+    {
+      "id": "UAQ-LINK-01-FF-05",
+      "type": "rtl-needs-fix-or-arch revision",
+      "severity": "MEDIUM",
+      "class": "C3H F-05 dual-domain split unimplemented (scalar triple exposed)",
+      "removable_by": "M12 RTL fix OR user-authorized MAS revision ( NEVER silently ship scalar bundle under dual-domain contract)"
+    }
+  ],
+  "carried_OPEN_debt_unchanged": [
+    "G_BIND per-index lemma",
+    "P4_CREDIT_CONSERVATION",
+    "A_NO_MW2_COLLISION",
+    "A_NO_MW4_DUEFULL",
+    "MR1 (P_ALLOC_NO_LIVE_REUSE) \u2014 INDEPENDENT, not merged with the four above",
+    "WCOMPLETION partition (RUN-terminated)",
+    "WCMR1 partition (RUN-terminated)",
+    "Coverage thresholds (line<branch<toggle all below 90/80/70 gen-B TIER_P)"
+  ],
+  "stays_blocked": {
+    "RTL-C-0021": "BLOCKED at verification user gate (unchanged)",
+    "ready_for_synth_opened": false,
+    "synthesis_started": false,
+    "coverage_threshold_lowered": false,
+    "formal_debt_accepted_as_closed": false
+  },
+  "handoff_target_on_user_authorization": {
+    "stage": "/bba-guru-rtl",
+    "issue_label": "rtl-needs-fix",
+    "issue_title": "M12 hipi_mem_cdc_bridge first-fault envelope bit-offset deviation (UAQ-LINK-01; 5 must-fix items; preserve RTL-C-0021 M13)",
+    "bound_adjudication_run": "run-1784681970-uaq-link-01"
+  }
+}

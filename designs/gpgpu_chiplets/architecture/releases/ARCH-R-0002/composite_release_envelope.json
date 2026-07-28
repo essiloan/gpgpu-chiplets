@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "release_id": "ARCH-R-0002",
+  "release_type": "composite_successor",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "predecessor": {
+    "release_id": "ARCH-R-0001",
+    "invalidation_reason": "post-promotion canonical mutation; incomplete transitive closure; flow_state not advanced; G4 blockers unclosed; stale RTL projections",
+    "preserved": true
+  },
+  "candidate_binding": {
+    "arch_candidate_id": "ARCH-C-0002",
+    "arch_candidate_digest": "d-9bec0bf8a7a797106a96b086",
+    "arch_file_count": 44,
+    "mas_candidate_id": "MAS-C-0002",
+    "mas_candidate_container": "ARCH-C-0004",
+    "mas_candidate_digest": "d-625e122685f31b91d13982f8",
+    "mas_file_count": 6,
+    "total_sealed_files": 50
+  },
+  "idea_set": {
+    "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+    "source_files": [
+      "designs/gpgpu_chiplets/idea/gpgpu_chiplets_v3.md"
+    ],
+    "note": "idea v3 frozen; v2 fully superseded per UD-005"
+  },
+  "prd_binding": {
+    "source": "designs/gpgpu_chiplets/architecture/generated/prd/PRD_candidate.md",
+    "canonical_path": "designs/gpgpu_chiplets/PRD.md",
+    "sha256": "4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392",
+    "bytes": 65351,
+    "requirement_count": 81
+  },
+  "arch_contracts_binding": {
+    "source_candidate": "ARCH-C-0002",
+    "file_count": 44,
+    "includes": [
+      "system/topology_contract.json",
+      "system/interconnect_contract.json",
+      "system/address_map_contract.json",
+      "system/clock_reset_contract.json",
+      "system/cdc_rdc_matrix.json",
+      "system/mmmc_scenarios.json",
+      "system/system_arch_summary.json",
+      "integration/authority_registry.json",
+      "integration/blocker_completions.json",
+      "integration/cdc_inventory.json",
+      "integration/connection_graph.json",
+      "integration/module_tree.json",
+      "integration/system_level_requirement_allocations.json",
+      "modules/core/m08_gpgpu_subsystem_wrapper.json",
+      "modules/core/m09_gpgpu_mem_cdc_bridge.json",
+      "modules/core/package_summary.json",
+      "modules/core/source_id_scoreboard.json",
+      "modules/dft/M16_jtag_tap_debug_gateway.json",
+      "modules/dft/M17_dft_scan_mbist_controller.json",
+      "modules/dft/M18_multidie_stack_test_wrapper.json",
+      "modules/dft/wp_module_contracts_dft_summary.json",
+      "modules/io/m11_hipi_endpoint_contract.json",
+      "modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+      "modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+      "modules/io/package_summary.json",
+      "modules/memory/m10_axi_mem_fabric_2m1s.json",
+      "modules/memory/m14_dram_stack_controller.json",
+      "modules/memory/m15_dram_stack_blackbox.json",
+      "modules/memory/summary.json",
+      "modules/mgmt/m01_gpgpu_chiplet_top.json",
+      "modules/mgmt/m02_clock_reset_manager.json",
+      "modules/mgmt/m03_local_system_controller.json",
+      "modules/mgmt/m04_security_policy_agent.json",
+      "modules/mgmt/m05_system_csr.json",
+      "modules/mgmt/m06_ctrl_ingress_mux.json",
+      "modules/mgmt/m07_axil_ctrl_fabric_1m2s.json",
+      "modules/mgmt/summary.json"
+    ],
+    "verification": "all sha256 from ARCH-C-0002 manifest are the sealed source of truth"
+  },
+  "mas_binding": {
+    "source_candidate": "ARCH-C-0004",
+    "sealed_sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+    "sealed_bytes": 286844,
+    "canonical_path": "designs/gpgpu_chiplets/mas/mas.json",
+    "current_sha256": "6c4264a680ec82a3d9b5b5e3c44d0f73bca13968b81eb3dfa20dd81cf87c409e",
+    "current_bytes": 287059,
+    "divergence_cause": "lessons_declined field appended post-promotion (215 bytes)",
+    "authoritative_hash": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+    "note": "successor release must use sealed bytes only; lessons belong in release report not canonical MAS"
+  },
+  "ownership_manifest": {
+    "path": "designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json",
+    "note": "Created by successor round; distinguishes frozen-digest (gpgpu) from authorized-write (dram, project modules)"
+  },
+  "blockers_rtl_affecting": {
+    "g4_ready_for_rtl_unclosed": [
+      {
+        "id": "OI-HIPI-002",
+        "parameter": "PAIF width field layout, Flit field layout, CPIF serialization",
+        "status": "OPEN_ESCALATED"
+      },
+      {
+        "id": "OI-HIPI-003",
+        "parameter": "ARQ TX_NUM, DET_NUM, replay buffer depth",
+        "status": "OPEN_ESCALATED"
+      },
+      {
+        "id": "OI-HIPI-004",
+        "parameter": "lane/macro/IO/rate/bump/package/SI/PI, sideband clock",
+        "status": "OPEN_ESCALATED"
+      }
+    ],
+    "tbd_port_widths": {
+      "M17": [
+        "scan_in",
+        "scan_out",
+        "mbist_start",
+        "mbist_done",
+        "mbist_fail",
+        "first_fail_addr",
+        "first_fail_data",
+        "mbist_multiple_fail"
+      ],
+      "M18": [
+        "fpp_tx",
+        "fpp_rx",
+        "wrapper_bypass",
+        "wrapper_sel"
+      ],
+      "status": "FAIL_CLOSED_UNTIL_EVIDENCE",
+      "note": "RTL workers must not implement TBD-width ports; these modules are partially blocked"
+    },
+    "resolution_policy": "M11 HIPI datapath RTL is fail-closed until HIPI profile is fully decided; M17/M18 DFT ports are evidence-sized post-synthesis"
+  },
+  "semantic_corrections": {
+    "module_count": {
+      "old_stale": 287,
+      "correct": "18 canonical M01-M18 + 285 frozen GPGPU internal files"
+    },
+    "clock_plan": {
+      "old_stale": "internal PLL x20",
+      "correct": "4 functional domains all 500MHz, PLL behavioral black-box (OI-CLK)"
+    },
+    "arq_model": {
+      "old_stale": "custom sequence",
+      "correct": "standard pointer/window ARQ per SYS-053"
+    },
+    "dft_values": {
+      "old_stale": "6 partitions/8-bit/16-chain/99%/90%",
+      "correct": "evidence-sized only per UD-003"
+    },
+    "dram_ownership": {
+      "old_stale": "frozen read-only",
+      "correct": "project-owned authorized-write"
+    }
+  },
+  "user_decisions_materialized": {
+    "UD-001": {
+      "decision": "include-as-normative-with-blocker-annotation",
+      "materialized_in": "PRD SYS-065 TBD-blocking annotation"
+    },
+    "UD-002": {
+      "decision": "include-all-81-normative",
+      "materialized_in": "PRD 81 active requirements"
+    },
+    "UD-003": {
+      "decision": "evidence-sized-only-per-idea-v3",
+      "materialized_in": "MAS DFT no frozen values"
+    },
+    "UD-004": {
+      "decision": "proceed-with-m01-aggregator-per-c3h",
+      "materialized_in": "MAS M01 first_fault_aggregator"
+    },
+    "UD-005": {
+      "decision": "fully-superseded-regenerate-from-v3",
+      "materialized_in": "idea v3 sole authority"
+    }
+  },
+  "lineage": {
+    "idea_version": "v3",
+    "design_iterations": 2,
+    "candidates": [
+      "ARCH-C-0001",
+      "ARCH-C-0002",
+      "ARCH-C-0003",
+      "ARCH-C-0004"
+    ],
+    "user_gates_resolved": [
+      "ARCH-DEC-0001 (PRD)",
+      "ARCH-DEC-0003 (ARCH)",
+      "ARCH-DEC-0005 (MAS)"
+    ],
+    "review_rounds": "C3A through C3M (15+ rounds)"
+  },
+  "integrity_requirements": {
+    "rule_1": "canonical MAS must match sealed_sha256 fa77ab3a... (lessons_declined must be removed or moved to release report)",
+    "rule_2": "arch_spec/** and mas/module_tree.md must be regenerated from sealed contracts, not stale v2 projections",
+    "rule_3": "RTL workers must consume sealed contracts only, never stale arch_spec prose",
+    "rule_4": "flow_state.status must be advanced and candidate fields populated",
+    "rule_5": "G4_READY_FOR_RTL blockers must be escalated (not silently passed)",
+    "rule_6": "12 TBD port widths must be fail-closed in RTL dispatch"
+  },
+  "release_status": "PENDING_USER_GATE",
+  "note": "This envelope defines what the successor release MUST achieve. It is NOT yet promoted. Requires: (1) mas.json restored to sealed bytes, (2) stale projections superseded, (3) semantic gates passing, (4) user authorization."
+}

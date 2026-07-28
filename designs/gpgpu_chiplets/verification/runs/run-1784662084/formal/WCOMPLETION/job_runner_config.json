@@ -1,0 +1,11 @@
+{
+  "job_id": "WCOMPLETION_NEUTRALIZED_by_coordinator",
+  "command": "echo 'NEUTRALIZED: round blocked at coverage; formal debt stays OPEN; no further proof attempts permitted by coordinator'",
+  "shell": true,
+  "cwd": "designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCOMPLETION",
+  "timeout_s": 5,
+  "env": {},
+  "declared_typed_status": "blocked",
+  "log_dir": "designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCOMPLETION/logs",
+  "expect_rc": 0
+}

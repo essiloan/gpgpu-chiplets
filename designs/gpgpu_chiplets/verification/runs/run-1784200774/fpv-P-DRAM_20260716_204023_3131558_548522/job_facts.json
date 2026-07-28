@@ -1,0 +1,13 @@
+{
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/fpv-P-DRAM_20260716_204023_3131558_548522",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/fpv-P-DRAM_20260716_204023_3131558_548522/replay.sh"
+}

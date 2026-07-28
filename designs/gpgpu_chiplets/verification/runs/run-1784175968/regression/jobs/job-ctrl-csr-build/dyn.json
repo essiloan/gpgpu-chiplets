@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "error": "VERILATOR_NO_COMPLETION",
+  "backend": "verilator",
+  "test_verdict": "fail",
+  "process_return_code": 0,
+  "completed": false,
+  "verdict_markers": {
+    "positive_verdict": false,
+    "run_complete": false,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "WP-CTRL-CSR",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-CTRL-CSR"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-CTRL-CSR"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "WP-CTRL-CSR"
+      }
+    }
+  },
+  "log_path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-ctrl-csr-build/job-ctrl-csr-build_20260716_150452_2382134_127196/stdout.log",
+  "summary_path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-ctrl-csr-build/coverage_summary.txt"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "M13HIPI",
+  "properties": [
+    {
+      "property_id": "P_gate_admission_req_mailbox_ready",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "P2_no_admit_during_inflight",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

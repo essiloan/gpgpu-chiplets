@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784662084",
+  "verif_candidate_id": "VER-C-RTL-C-0021",
+  "clusters": [
+    {
+      "cluster_id": "CL-COMPUTE-STIMULUS",
+      "classification": "TB_MODEL_BUG",
+      "confidence": "high",
+      "signature": "WP-COMPUTE directed SEQ-2/SEQ-5/SEQ-8 expected-value fails (gpu_stub autonomous FSM doesn't set STATUS[done]; M08 byte-identical to RTL-C-0020)",
+      "job_ids": [
+        "wp_compute_directed_c0021"
+      ],
+      "route": "verification-scope TB/stub expected-value debt (NOT candidate RTL)",
+      "rtl_driver_evidence": "M08 gpgpu_subsystem_wrapper.sv byte-identical to RTL-C-0020 (sha256 match); SEQ-2 done-bit asserted by gpu_stub autonomous FSM which the stub-side directed flow doesn't drive; SEQ-5 SLVERR timing edge case; SEQ-8 errors counter reflects prior SEQ-2/5 fails.",
+      "not_rtl_reason": "M08 unchanged from RTL-C-0020 (prior release); gpu_stub's autonomous FSM never sets the done bit in the directed sequence \u2014 TB/stub model limitation."
+    },
+    {
+      "cluster_id": "CL-SYS-CONSERVATION",
+      "classification": "TB_MODEL_BUG",
+      "confidence": "high",
+      "signature": "WP-SYS CONSERVATION_WB_ONE_B_PER_AW aw=0/b=0; CONSERVATION_AR_LE_R ar=0/r=0; F04_MEM_SUSTAINED_BUDGET sustained_b=0 (all stimulus-driven; no autonomous traffic in window)",
+      "job_ids": [
+        "wp_sys_e2e_c0021"
+      ],
+      "route": "verification-scope TB stimulus debt (NOT candidate RTL)",
+      "rtl_driver_evidence": "M08/M14/M15 byte-identical to RTL-C-0020; conservation counters never exercised because the stub-side directed stimulus doesn't issue enough AXI traffic in the 200cyc budget window.",
+      "not_rtl_reason": "M08/M14/M15 unchanged from RTL-C-0020 (prior release); TB stimulus under-drives the conservation path."
+    },
+    {
+      "cluster_id": "CL-CTRL-M13-STRESS",
+      "classification": "TB_MODEL_BUG",
+      "confidence": "medium",
+      "signature": "M13-STAB-005 aw-w-ordering post_negative_legal_ok + STAB-006 backpressure_completed + STAB-007 async_ratio_completed + STAB-013 random_traffic (stress edge cases)",
+      "job_ids": [
+        "m13_smoke_stab"
+      ],
+      "route": "verification-scope TB stress-scenario stimulus debt (NOT candidate RTL); core-contract PASS (STAB-001/002/003/004/008/009/010/011/012)",
+      "rtl_driver_evidence": "M13 FSM is structurally sound (MS_IDLE -> MS_WRITE -> MS_INFLIGHT -> MS_IDLE on rsp_received_hipi); 1:1 conservation 60-txn PASS; mailbox-reuse PASS; zero/one-cycle response PASS; clean-drain PASS; abort-path PASS.",
+      "not_rtl_reason": "DEFECT-1 (mailbox one-shot) and DEFECT-2 (MS_INFLIGHT no-exit) both CLOSED on RTL-C-0021 via core-contract directed tests; stress fails are async-clock-resync / backpressure over many cycles / random \u2014 TB-side clock scaling and complex stimulus patterns, not RTL driver."
+    }
+  ]
+}

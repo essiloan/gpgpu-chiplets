@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "package_id": "wp-module-contracts-mgmt",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "summary": "Module contracts for management/control path (M01-M07)",
+  "modules_authored": [
+    {"module_id": "M01", "module_name": "gpgpu_chiplet_top", "file": "m01_gpgpu_chiplet_top.json"},
+    {"module_id": "M02", "module_name": "clock_reset_manager", "file": "m02_clock_reset_manager.json"},
+    {"module_id": "M03", "module_name": "local_system_controller", "file": "m03_local_system_controller.json"},
+    {"module_id": "M04", "module_name": "security_policy_agent", "file": "m04_security_policy_agent.json"},
+    {"module_id": "M05", "module_name": "system_csr", "file": "m05_system_csr.json"},
+    {"module_id": "M06", "module_name": "ctrl_ingress_mux", "file": "m06_ctrl_ingress_mux.json"},
+    {"module_id": "M07", "module_name": "axil_ctrl_fabric_1m2s", "file": "m07_axil_ctrl_fabric_1m2s.json"}
+  ],
+  "acceptance_checks": {
+    "m03_6state_fsm": "PASS - 6 states: RESET/EARLY_MGMT/INITIALIZING/OPERATIONAL/DEGRADED/RECOVERY matching idea boot/lifecycle model",
+    "m04_lifecycle_3state": "PASS - TEST/DEV/LOCKED matching idea lifecycle states with correct access matrix",
+    "m05_irq_equation": "PASS - irq = irq_mask & (completion_pending | first_fault_valid | ras_alert_pending) per C3A/C2 final form",
+    "m02_epoch_16bit_broadcast": "PASS - 16-bit epoch counter broadcast to 14 consumers documented with monotonic semantics"
+  },
+  "first_fault_details": {
+    "aggregator_location": "M01 (m01_first_fault_aggregator instance)",
+    "envelope_width": 168,
+    "fields": "SEQ[32] + CODE[8] + REQID[8] + ADDR[64] + SYNDROME[32] + RESET_CAUSE[8] + EVENT_EPOCH[16]",
+    "producers": 14,
+    "legs": 7,
+    "dual_domain_split": "M09 (clk_gpgpu/clk_mem), M12 (clk_hipi/clk_mem)",
+    "m05_role": "CSR-only read export of aggregated snapshot; NOT the aggregator home (moved to M01 per C3H)"
+  },
+  "counters_summary": [
+    {"module": "M02", "counter": "epoch_counter", "width": 16, "note": "broadcast to 14 consumers"},
+    {"module": "M04", "counter": "debug_unlock_attempt_count", "width": 8, "note": "audit saturating counter"}
+  ],
+  "blockers": [
+    {"module": "M02", "id": "OI-CLK-001", "description": "PLL/clock-conditioner parameters"},
+    {"module": "M02", "id": "OI-CLK-002", "description": "Clock-health monitor/AON/reset-cause observability"}
+  ],
+  "requirement_refs_all": [
+    "SYS-001", "SYS-002", "SYS-003", "SYS-005", "SYS-006", "SYS-007", "SYS-008", "SYS-009",
+    "SYS-010", "SYS-011", "SYS-012", "SYS-013", "SYS-014", "SYS-015", "SYS-016", "SYS-017",
+    "SYS-018", "SYS-019", "SYS-020", "SYS-046", "SYS-047", "SYS-048", "SYS-049", "SYS-050",
+    "SYS-051", "SYS-052", "SYS-053", "SYS-054", "SYS-055", "SYS-056", "SYS-071", "SYS-072",
+    "SYS-076", "SYS-077", "SYS-078"
+  ],
+  "binding_decisions_applied": [
+    "UD-004: M01 is sole first-fault aggregator (168-bit envelope)",
+    "UD-005: stable IDs M01..M18 reused"
+  ]
+}

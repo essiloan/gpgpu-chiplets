@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-dram-sim",
+  "test_id": "T-DRAM-001",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "00c7799b23bc10df65457a770f4d876471345d32ee3f08a80580224c64c0a098",
+  "started_at": "2026-07-16T07:05:25.626568+00:00",
+  "ended_at": "2026-07-16T07:05:25.634569+00:00",
+  "timeout_s": 180,
+  "process_return_code": 1,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "fail",
+  "test_verdict": "fail",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": {
+    "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-dram-sim",
+    "digest": null
+  }
+}

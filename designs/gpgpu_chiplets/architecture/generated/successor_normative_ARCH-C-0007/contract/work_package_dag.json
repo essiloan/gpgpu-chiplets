@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "work_package_dag_summary",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "package_count": 9,
+  "topology": "contract -> prd -> system-arch -> [4 module-contract groups in parallel] -> integration",
+  "topo_order": [
+    "wp-contract (COMPLETED)",
+    "wp-prd (pending, leasable)",
+    "wp-system-arch (pending, blocked by wp-prd)",
+    "wp-module-contracts-core (pending, blocked by wp-system-arch)",
+    "wp-module-contracts-memory (pending, blocked by wp-system-arch)",
+    "wp-module-contracts-io (pending, blocked by wp-system-arch)",
+    "wp-module-contracts-mgmt (pending, blocked by wp-system-arch)",
+    "wp-module-contracts-dft (pending, blocked by wp-system-arch)",
+    "wp-integration (pending, blocked by all 5 module-contract packages)"
+  ],
+  "authority_ownership": {
+    "wp-contract": ["parsed_idea_candidate", "change_impact_matrix", "ambiguity_ledger", "scope_boundary", "user_decisions"],
+    "wp-prd": ["prd_document", "requirement_traceability"],
+    "wp-system-arch": ["topology_contract", "interconnect_contract", "address_map_contract", "clock_reset_contract", "cdc_rdc_matrix", "mmmc_scenarios"],
+    "wp-module-contracts-core": ["m08_contract", "m09_contract", "source_id_scoreboard_contract"],
+    "wp-module-contracts-memory": ["m13_contract", "m14_contract", "m15_contract"],
+    "wp-module-contracts-io": ["m10_contract", "m11_contract", "m12_contract"],
+    "wp-module-contracts-mgmt": ["m02_contract", "m03_contract", "m04_contract", "m05_contract", "m06_contract", "m07_contract"],
+    "wp-module-contracts-dft": ["m16_contract", "m17_contract", "m18_contract"],
+    "wp-integration": ["m01_contract", "module_tree", "connection_graph"]
+  },
+  "parallelism": {
+    "max_concurrent_after_system_arch": 5,
+    "module_contract_groups": ["core", "memory", "io", "mgmt", "dft"],
+    "concurrency_group_constraints": "module-parallel group shares no write paths; sequential groups serialize"
+  },
+  "current_frontier": ["wp-prd"],
+  "next_decision_point": "wp-prd completion enables wp-system-arch"
+}

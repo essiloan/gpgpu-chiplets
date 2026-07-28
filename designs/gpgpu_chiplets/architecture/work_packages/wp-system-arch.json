@@ -1,0 +1,69 @@
+{
+  "package_id": "wp-system-arch",
+  "design_name": "gpgpu_chiplets",
+  "scope": "System architecture: topology, interconnect, address map, clock/reset, CDC/RDC matrix, MMMC scenarios",
+  "fact_classes": [
+    "topology",
+    "interconnect",
+    "address_map",
+    "clock_reset",
+    "cdc_rdc",
+    "mmmc"
+  ],
+  "assigned_modules": [
+    "gpgpu_chiplet_top"
+  ],
+  "canonical_authority_ownership": [
+    "topology_contract",
+    "interconnect_contract",
+    "address_map_contract",
+    "clock_reset_contract",
+    "cdc_rdc_matrix",
+    "mmmc_scenarios"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/system/",
+    "architecture/generated/system/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/idea/",
+    "architecture/contracts/parsed_idea_candidate.json",
+    "architecture/contracts/prd/"
+  ],
+  "retrieval_slice": [
+    "wiki/protocols/axi4/",
+    "wiki/cbb/clock-reset/",
+    ".claude/references/asap7_cadence_corners.md"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "all 4 clock domains documented with CDC ledger",
+      "type": "completeness"
+    },
+    {
+      "check": "ADDRMAP_V1 apertures match idea exactly",
+      "type": "consistency"
+    },
+    {
+      "check": "dual-fabric topology matches idea AXI contract",
+      "type": "consistency"
+    },
+    {
+      "check": "reset release order matches idea sequence",
+      "type": "ordering"
+    }
+  ],
+  "output_schemas": [
+    "system_architecture"
+  ],
+  "concurrency_group": "sequential-2",
+  "depends_on": [
+    "wp-prd"
+  ],
+  "invalidation_deps": [
+    "prd_document",
+    "parsed_idea_candidate"
+  ],
+  "owner_worker": "bba-arch-system",
+  "status": "completed"
+}

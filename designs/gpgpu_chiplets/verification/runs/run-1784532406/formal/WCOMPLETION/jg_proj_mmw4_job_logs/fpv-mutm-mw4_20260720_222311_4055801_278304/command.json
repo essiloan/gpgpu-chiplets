@@ -1,0 +1,23 @@
+{
+  "job_id": "fpv-mutm-mw4",
+  "test_id": "fpv-mutm-mw4-RTL-C-0018",
+  "backend": "jaspergold",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_proj_mmw4",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/mutm_MW4.tcl"
+  ],
+  "command_digest": "cc207f6573731260200ba0c438314403aa6296a25dfc3a37f8d7e45c7fba7e17",
+  "timeout_s": 900,
+  "candidate_id": "RTL-C-0018",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

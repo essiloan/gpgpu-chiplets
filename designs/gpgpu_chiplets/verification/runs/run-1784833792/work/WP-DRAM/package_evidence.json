@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "verification-run-1784833792",
+  "run_tag": "run-1784833792",
+  "stage": "test_package",
+  "evidence_grade": "tool-executed",
+  "observed_status": "partial",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "candidate_build_id": null,
+    "source_manifest_sha256": null,
+    "testbench_revision": "tb_wp_dram.sv@073fc45c",
+    "candidate_digest": "d-8478cb3714cf2f8552f952ca"
+  },
+  "engine": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050 2026-07-01 rev v5.050",
+    "resolved_path": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "coverage_tool": "/home/s8/.local/bin/verilator_coverage",
+    "capability_probe_id": null
+  },
+  "provenance": {
+    "rtl_set_id": "RTL-C-0030@d-8478cb3714cf2f8552f952ca",
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "verification_plan.json@run-1784833792",
+    "testbench_set_id": "WP-DRAM-tb-set@073fc45c",
+    "property_set_id": "WP-DRAM-sva-2",
+    "coverage_model_set_id": "WP-DRAM-cov-13cp",
+    "capability_manifest_id": null,
+    "waiver_ledger_id": null
+  },
+  "qualifications": {
+    "compiled_clean_under_timing": true,
+    "checkers_emit_marker_protocol": true,
+    "coverage_model_enumerated": true,
+    "every_test_has_stable_id_and_seed": true,
+    "every_test_has_finite_watchdog": true,
+    "no_frozen_rtl_edit": true,
+    "no_uvm_class_hierarchy": true,
+    "write_scope_respected": true,
+    "self_test_fired_markers_with_real_rc": true,
+    "all_declared_tests_executed": false,
+    "note_on_all_tests_executed": "Only T_COLD_BOOT (1/7) executed due to WP-DRAM-F02 ($finish-on-PASS in bb_test_end). The other 6 tests' BEGIN/CHECK/END markers did not fire. This disqualifies a 'pass' status."
+  },
+  "inputs": [
+    {"path": "work/WP-DRAM/src/tb_wp_dram.sv", "sha256": "073fc45cc72e71df291d08a017b99582eb2db2a8446eeb1b0d406c5eef2c76e4", "role": "tb_main"},
+    {"path": "work/WP-DRAM/src/tb_wp_dram_pkg.sv", "sha256": "25c5714374ed48caabe6ebc3b8f409bf872780993cc6e8c8f0b2b700d0a79206", "role": "tb_pkg_marker_protocol"},
+    {"path": "work/WP-DRAM/src/tb_wp_dram_scoreboard.sv", "sha256": "ce9af602e0a7db28307148d4ab146125ade9bb14317ff39d5806055e659434a2", "role": "tb_scoreboard"},
+    {"path": "work/WP-DRAM/src/tb_wp_dram_sva.sv", "sha256": "6baaf9d27a1e09462283cbecbf44ced9636cbb36bdd627b92d555b1c2d5763b7", "role": "tb_sva_and_coverage_model"},
+    {"path": "work/WP-DRAM/src/file_list.f", "sha256": "e426b223b8a0e38a057907a137701f8be99d148129a71465c72f31683b548aac", "role": "filelist"}
+  ],
+  "outputs": [
+    {"path": "work/WP-DRAM/report/verilator_compile.log", "sha256": "abf06e9471baf40d4eac11732cdd7b2b2ae59cba38b4673a821f86c0558f7d9e", "role": "verilator_build_log"},
+    {"path": "work/WP-DRAM/report/verilator_run.log", "sha256": "15a69ce8eab70aebe97194361aace9f5a386c547a0eafbfef20b7758d8c70fae", "role": "verilator_smoke_log"},
+    {"path": "work/WP-DRAM/data/markers.txt", "sha256": "fe79ad23e9151330066f088748986b6be7f9a08ec81be227fe67378823c99ef8", "role": "bb_marker_capture"},
+    {"path": "work/WP-DRAM/coverage.dat", "sha256": "a336d414f08db67b6616e4f807f8160f1e1eeacbe17ee34f38a0ea8bc240b5e7", "role": "verilator_coverage_dat_init_only"}
+  ],
+  "metrics": {
+    "package_id": "WP-DRAM",
+    "test_count": 7,
+    "test_kinds": {"directed": 6, "random": 1},
+    "tests_executed_to_completion": 1,
+    "checker_count": 8,
+    "checkers_present": true,
+    "compile_status": "pass",
+    "lint_status": "pass",
+    "smoke_status": "partial",
+    "coverage_model_enumerated": true,
+    "coverpoint_count": 13,
+    "exclusion_candidate_count": 2,
+    "sva_property_count": 2,
+    "coverage_dat_produced": true,
+    "coverage_dat_note": "coverage.dat produced (2.7MB, sha256 a336d414...) but reflects only T_COLD_BOOT init-only traffic due to WP-DRAM-F02; data-plane coverpoints near-vacuous.",
+    "self_test_rc": 0,
+    "self_test_compile_rc": 0,
+    "self_test_run_rc": 0,
+    "self_test_sim_time_fs": 8205,
+    "self_test_bb_test_begin_count": 1,
+    "self_test_bb_test_end_count": 1,
+    "self_test_bb_check_count": 3,
+    "self_test_bb_check_fail_count": 0,
+    "self_test_smoke_verdict": "partial",
+    "self_test_smoke_errors": 0,
+    "self_test_smoke_warnings": 0,
+    "requirement_delta_count": 13,
+    "requirement_delta_exercised": 1,
+    "requirement_delta_not_exercised": 11,
+    "requirement_delta_partial": 1
+  },
+  "requirement_delta": [
+    {"req_id": "SYS-006", "reason": "Refresh-no-starve (T05) did not run due to WP-DRAM-F02 early-$finish; deferred."},
+    {"req_id": "SYS-007", "reason": "Random-traffic (T07) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-010", "reason": "ECC coverage declared (cp_ecc_ce/cp_ecc_ue) but T06 did not execute due to WP-DRAM-F02; ECC error path is a coverage gap."},
+    {"req_id": "SYS-011", "reason": "Write-dispatch-landed (T02) did not run due to WP-DRAM-F02; S3 checker only exercised vacuously (zero traffic)."},
+    {"req_id": "SYS-012", "reason": "Sustained-BW random (T07) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-024", "reason": "4-layer bijection readback (T03) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-029", "reason": "TSV write-dispatch coverage model declared (cp_op write bin); T02 did not run. Static bin enumeration only."},
+    {"req_id": "SYS-030", "reason": "Randomized address/layer traffic (T07) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-032", "reason": "Random traffic (T07) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-061", "reason": "Layer-bijection readback (T03) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-062", "reason": "T_COLD_BOOT PASS: init_done asserted post-init, RTL-C-0009 init-deadlock regression NOT reproduced. S1 conservation PASS. Only fully-exercised requirement in this pass."},
+    {"req_id": "SYS-063", "reason": "BID/RID conservation (T04) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-068", "reason": "Lat-no-alias (T06, RTL-C-0018) did not run due to WP-DRAM-F02; deferred."}
+  ],
+  "findings": [
+    {"id": "WP-DRAM-F01", "classification": "tb_compile_blocker_resolved", "severity": "high", "test_id": "ALL", "symptom": "Verilator 5.050 compile failed (rc=2): $random(longint) lowered to VL_RANDOM_SEEDED_II rvalue-cast. APPLIED one surgical fix: longint->int unsigned random_seed_q. compile now rc=0."},
+    {"id": "WP-DRAM-F02", "classification": "tb_orchestration_defect", "severity": "high", "test_id": "T_WRITE_DISPATCH,T_READ_BACK,T_BID_RID_CONSERVE,T_REFRESH_NO_STARVE,T_LAT_NO_ALIAS,T_RANDOM_TRAFFIC", "symptom": "bb_test_end() in src/tb_wp_dram_pkg.sv:42 unconditionally $finish on PASS; T_COLD_BOOT terminated sim at 8us; 6/7 tests never ran. NOT fixed (one-surgical-fix budget consumed by F01). Coordinator to route back to tb-author."}
+  ],
+  "unresolved_questions": [
+    {"id": "Q-WP-DRAM-01", "question": "Should tb-author remove the $finish-on-PASS from bb_test_end, or refactor the 7 tests into 7 independent sim invocations?", "route": "coordinator"},
+    {"id": "Q-WP-DRAM-02", "question": "SYS-010 ECC coverage has bins but no directed ECC-injection test. Is ECC error-injection in scope for WP-DRAM or a separate evidence owner (DFT/ATPG)?", "route": "coordinator"}
+  ],
+  "harness": {"change_id": "HV-EMIT-01", "producer": "bba-verif-test-author"}
+}

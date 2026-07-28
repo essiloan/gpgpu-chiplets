@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "fpv-P-DRAM-miter",
+    "test_id": "fpv-P-DRAM-miter-RTL-C-0009",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0009",
+    "command_digest": "c9611108cf65611914427276ef6925315eab0dabbd6a201b4e6574abd1292a95",
+    "started_at": "2026-07-17T02:04:57.185662+00:00",
+    "ended_at": "2026-07-17T02:44:57.203095+00:00",
+    "timeout_s": 2400,
+    "process_return_code": 124,
+    "signal": null,
+    "compile_status": "pass",
+    "elaboration_status": "pass",
+    "simulation_status": "fail",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/miter_proj_job_logs/fpv-P-DRAM-miter_20260717_100457_609732_245604",
+  "failure_class": "timeout",
+  "retry": {
+    "auto_retry": false,
+    "handling": "preserve wave/seed, classify"
+  },
+  "missing_outputs": []
+}

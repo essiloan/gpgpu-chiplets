@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-LINK",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "rtl_candidate_id": "RTL-C-0008",
+  "run_tag": "run-1784175968",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv",
+      "sha256": "d5a8cd0928bb02090bfbaa39243b3dc29807241e0852763166d8002b0c7a451e",
+      "role": "dut_read_only"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "sha256": "cbbdba65e5ff7f3f3da69d2e273899dafca8ae6552f14ce9ff1905cd97d49654",
+      "role": "dut_read_only"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/tb_m11_lifecycle_fsm.sv",
+      "sha256": "9557c02171a6d8f13ee234d3ee000719bb7d65334b10f79e1fa95ba05ca2e4f9",
+      "role": "testbench"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/tb_crc9_checker.sv",
+      "sha256": "4ab9a939d7bc2facc3b023451d0237fca356a186dfce729f5ad643b159d5cd1a",
+      "role": "testbench"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/tb_m11_replay_counter.sv",
+      "sha256": "c704ebd2cad59a5ed129ef87fd38b7dab013b3c90f1d4c9a41d67b9540aa1896",
+      "role": "testbench"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/tb_m11_paif_alloc.sv",
+      "sha256": "b35f93a211c55523171e3c3c8700275560e1606380418ac48716179144804efd",
+      "role": "testbench"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/tb_m11_fail_closed.sv",
+      "sha256": "6cf9f62e3027519ee486938b1aacf2f4eb8f0680ce0d411cc11213098d549a69",
+      "role": "testbench"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/tb_m11_first_fault.sv",
+      "sha256": "faf725f285d06df00dba5976815389eed933a52f572712624064b715d61adbdb",
+      "role": "testbench"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/tb_m13_cdc_axil.sv",
+      "sha256": "19f1fbdd911c3e3861bccb4216aa67766507fc341a6796087ee86a9b937cbd92",
+      "role": "testbench"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/wp_link_sva.sv",
+      "sha256": "f840ec2e1571fa2db97915d3b289a87898783d040d3134551f8e588108bcfcc3",
+      "role": "property"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/wp_link_coverage.sv",
+      "sha256": "9d0bd6b6c5b33cef537bcf54fc4350fcd9524d6e8256ead1b0622d856d800783",
+      "role": "coverage_model"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "WP-LINK-T001-CRC9-GOLDEN",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 60,
+      "req_ids": ["SYS-064"],
+      "dut_scope": "hipi_endpoint.crc9",
+      "build_top": "tb_crc9_checker",
+      "notes": "Standalone golden-vector CRC9 model; no DUT instantiation needed"
+    },
+    {
+      "test_id": "WP-LINK-T002-M11-LIFECYCLE",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 60,
+      "req_ids": ["SYS-064", "SYS-065", "SYS-076"],
+      "dut_scope": "hipi_endpoint",
+      "build_top": "tb_m11_lifecycle_fsm",
+      "notes": "9-state FSM + fail-closed; smoke test verified rc=0"
+    },
+    {
+      "test_id": "WP-LINK-T003-REPLAY-COUNTER",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 60,
+      "req_ids": ["SYS-064", "SYS-076"],
+      "dut_scope": "hipi_endpoint.counters",
+      "build_top": "tb_m11_replay_counter",
+      "notes": "Counter width/saturation structural verification; ARQ events stub"
+    },
+    {
+      "test_id": "WP-LINK-T004-PAIF-ALLOC",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 60,
+      "req_ids": ["SYS-064"],
+      "dut_scope": "hipi_endpoint.paif",
+      "build_top": "tb_m11_paif_alloc",
+      "notes": "768-bit PAIF bus allocation; field layout excluded (OI-HIPI-002)"
+    },
+    {
+      "test_id": "WP-LINK-T005-FAIL-CLOSED",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 120,
+      "req_ids": ["SYS-064", "SYS-065", "SYS-076"],
+      "dut_scope": "hipi_endpoint",
+      "build_top": "tb_m11_fail_closed",
+      "notes": "CRITICAL: business traffic blocked 5000 cycles; must-pass for WP-LINK"
+    },
+    {
+      "test_id": "WP-LINK-T006-M13-CDC-AXIL",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 120,
+      "req_ids": ["SYS-003", "SYS-004", "SYS-011"],
+      "dut_scope": "hipi_ctrl_cdc_bridge",
+      "build_top": "tb_m13_cdc_axil",
+      "notes": "req120/rsp51 mailbox CDC; WSTRB/RDATA/RESP conservation; drain_abort [5:0]>=32"
+    },
+    {
+      "test_id": "WP-LINK-T007-FIRST-FAULT",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 60,
+      "req_ids": ["SYS-064", "SYS-065"],
+      "dut_scope": "hipi_endpoint.first_fault",
+      "build_top": "tb_m11_first_fault",
+      "notes": "168-bit envelope hold-until-ack; no spurious trigger in partial-impl"
+    }
+  ],
+  "checkers": [
+    "crc9_golden_vector_checker",
+    "m11_fsm_lifecycle_scoreboard",
+    "m11_counter_width_checker",
+    "m11_paif_alloc_checker",
+    "m11_fail_closed_scoreboard",
+    "m13_cdc_write_conservation_checker",
+    "m13_cdc_read_conservation_checker",
+    "m13_resp_conservation_checker",
+    "m11_first_fault_envelope_checker",
+    "wp_link_m11_sva_bind",
+    "wp_link_m13_sva_bind"
+  ],
+  "coverage_model": {
+    "coverpoints": [
+      {"name": "cp_m11_fsm_state",     "group": "CG_M11_FSM_STATES",  "description": "M11 lifecycle FSM 9-state coverage"},
+      {"name": "cp_m11_crc_thresh",    "group": "CG_M11_COUNTERS",    "description": "M11 CRC error threshold hit/not-hit"},
+      {"name": "cp_m11_arq_thresh",    "group": "CG_M11_COUNTERS",    "description": "M11 ARQ replay threshold hit/not-hit"},
+      {"name": "cp_m11_retrain_thresh","group": "CG_M11_COUNTERS",    "description": "M11 retrain threshold hit/not-hit"},
+      {"name": "cp_m11_fc_flag",       "group": "CG_M11_FAIL_CLOSED", "description": "M11 fail_closed_paif_field_layout observed asserted"},
+      {"name": "cp_m11_ff_valid",      "group": "CG_M11_FIRST_FAULT", "description": "M11 first_fault_evt_valid lifecycle"},
+      {"name": "cp_m13_aw_accepted",   "group": "CG_M13_MBOX_WRITE",  "description": "M13 AW handshake on hipi slave"},
+      {"name": "cp_m13_ar_accepted",   "group": "CG_M13_MBOX_READ",   "description": "M13 AR handshake on hipi slave"},
+      {"name": "cp_m13_b_resp",        "group": "CG_M13_RESP_TYPES",  "description": "M13 B response codes OKAY/SLVERR"},
+      {"name": "cp_m13_r_resp",        "group": "CG_M13_RESP_TYPES",  "description": "M13 R response codes OKAY/SLVERR"}
+    ],
+    "bins": [
+      {"coverpoint": "cp_m11_fsm_state",      "bin": "ST_RESET",            "value": "4'd0"},
+      {"coverpoint": "cp_m11_fsm_state",      "bin": "ST_SIDEBAND_ALIVE",   "value": "4'd1"},
+      {"coverpoint": "cp_m11_fsm_state",      "bin": "ST_LINK_PROFILE_CHK", "value": "4'd2"},
+      {"coverpoint": "cp_m11_fsm_state",      "bin": "ST_TRAINING",         "value": "4'd3"},
+      {"coverpoint": "cp_m11_fsm_state",      "bin": "ST_U0_MGMT_SERVICE",  "value": "4'd4"},
+      {"coverpoint": "cp_m11_fsm_state",      "bin": "ST_SW_COMPAT_CHECK",  "value": "4'd5"},
+      {"coverpoint": "cp_m11_fsm_state",      "bin": "ST_RETRAIN",          "value": "4'd7"},
+      {"coverpoint": "cp_m11_fsm_state",      "bin": "ST_FATAL",            "value": "4'd8"},
+      {"coverpoint": "cp_m11_crc_thresh",     "bin": "below_thresh",        "value": "1'b0"},
+      {"coverpoint": "cp_m11_arq_thresh",     "bin": "below_thresh",        "value": "1'b0"},
+      {"coverpoint": "cp_m11_retrain_thresh", "bin": "below_thresh",        "value": "1'b0"},
+      {"coverpoint": "cp_m11_fc_flag",        "bin": "asserted",            "value": "1'b1"},
+      {"coverpoint": "cp_m11_ff_valid",       "bin": "not_triggered",       "value": "1'b0"},
+      {"coverpoint": "cp_m13_aw_accepted",    "bin": "handshake",           "value": "1'b1"},
+      {"coverpoint": "cp_m13_aw_accepted",    "bin": "idle",                "value": "1'b0"},
+      {"coverpoint": "cp_m13_ar_accepted",    "bin": "handshake",           "value": "1'b1"},
+      {"coverpoint": "cp_m13_ar_accepted",    "bin": "idle",                "value": "1'b0"},
+      {"coverpoint": "cp_m13_b_resp",         "bin": "OKAY",                "value": "2'b00"},
+      {"coverpoint": "cp_m13_b_resp",         "bin": "SLVERR",              "value": "2'b10"},
+      {"coverpoint": "cp_m13_r_resp",         "bin": "OKAY",                "value": "2'b00"},
+      {"coverpoint": "cp_m13_r_resp",         "bin": "SLVERR",              "value": "2'b10"}
+    ],
+    "exclusion_candidates": [
+      {
+        "id": "EXC-M11-READY",
+        "coverpoint": "cp_m11_fsm_state",
+        "bin": "ST_READY",
+        "rationale": "DUT_PARTIAL_IMPLEMENTATION=1 blocks ST_READY by design. Exclusion valid until OI-HIPI-002/003/004 resolved. Approval required from bba-verif-coverage + external ledger.",
+        "classification": "architecture_blocked",
+        "open_item_refs": ["OI-HIPI-002", "OI-HIPI-003", "OI-HIPI-004"]
+      },
+      {
+        "id": "EXC-M11-CRC-THRESH",
+        "coverpoint": "cp_m11_crc_thresh",
+        "bin": "at_thresh",
+        "rationale": "crc9_rx_error is STUB=0 in partial impl (OI-HIPI-002 field layout blocked). CRC threshold hit requires PAIF flit data path, not yet implemented.",
+        "classification": "architecture_blocked",
+        "open_item_refs": ["OI-HIPI-002"]
+      },
+      {
+        "id": "EXC-M11-ARQ-THRESH",
+        "coverpoint": "cp_m11_arq_thresh",
+        "bin": "at_thresh",
+        "rationale": "ARQ replay count is STUB; events not wired per OI-HIPI-003. Threshold hit requires ARQ TX_NUM/DET_NUM datapath.",
+        "classification": "architecture_blocked",
+        "open_item_refs": ["OI-HIPI-003"]
+      },
+      {
+        "id": "EXC-M11-RETRAIN-THRESH",
+        "coverpoint": "cp_m11_retrain_thresh",
+        "bin": "at_thresh",
+        "rationale": "Retrain threshold requires multiple RETRAIN transitions which require ARQ/CRC threshold events. Blocked by OI-HIPI-003.",
+        "classification": "architecture_blocked",
+        "open_item_refs": ["OI-HIPI-003"]
+      },
+      {
+        "id": "EXC-M11-FC-DEASSERT",
+        "coverpoint": "cp_m11_fc_flag",
+        "bin": "deasserted",
+        "rationale": "fail_closed_paif_field_layout deasserts only when DUT_PARTIAL_IMPLEMENTATION=0. Not the profile. Downstream evidence owner closes when OI-HIPI-002 resolved.",
+        "classification": "profile_scope",
+        "open_item_refs": ["OI-HIPI-002"]
+      },
+      {
+        "id": "EXC-M11-FF-TRIGGER",
+        "coverpoint": "cp_m11_ff_valid",
+        "bin": "triggered",
+        "rationale": "First-fault trigger requires crc_err/retrain threshold events which are blocked by PAIF/ARQ stubs. Architecture-owned downstream evidence.",
+        "classification": "architecture_blocked",
+        "open_item_refs": ["OI-HIPI-002", "OI-HIPI-003"]
+      },
+      {
+        "id": "EXC-M13-DECERR",
+        "coverpoint": "cp_m13_b_resp",
+        "bin": "DECERR",
+        "rationale": "DECERR requires address-decode logic outside M13 scope. Not exercised by ctrl-plane directed tests.",
+        "classification": "out_of_scope",
+        "open_item_refs": []
+      },
+      {
+        "id": "EXC-OI-HIPI-002-DOWNSTREAM",
+        "coverpoint": "N/A",
+        "bin": "N/A",
+        "rationale": "OI-HIPI-002: PAIF/Flit field layout NOT implemented. Coverage for flit packing, header encoding, TC-to-CN mapping is architecture-owned downstream evidence. No dynamic test exercises this path.",
+        "classification": "architecture_owned_downstream",
+        "open_item_refs": ["OI-HIPI-002"]
+      },
+      {
+        "id": "EXC-OI-HIPI-003-DOWNSTREAM",
+        "coverpoint": "N/A",
+        "bin": "N/A",
+        "rationale": "OI-HIPI-003: ARQ TX_NUM/DET_NUM/buffer depth NOT implemented. ARQ retry, duplicate-drop, credit flow coverage is architecture-owned downstream. R-HIPI-REPLAY (SYS-053) formal proof is assigned to bba-verif-formal (F-AXI-HIPI-PROTOCOL partition).",
+        "classification": "architecture_owned_downstream",
+        "open_item_refs": ["OI-HIPI-003", "SYS-053"]
+      },
+      {
+        "id": "EXC-OI-HIPI-004-DOWNSTREAM",
+        "coverpoint": "N/A",
+        "bin": "N/A",
+        "rationale": "OI-HIPI-004: PHY lane/macro/IO NOT implemented. PHY-level coverage (lane bonding, sideband protocol, equalization) is architecture-owned downstream.",
+        "classification": "architecture_owned_downstream",
+        "open_item_refs": ["OI-HIPI-004"]
+      }
+    ]
+  },
+  "watchdog_timeout_s": 120,
+  "dut_partial_implementation_note": "M11 DUT_PARTIAL_IMPLEMENTATION=1. Only lifecycle FSM / CRC9 LFSR / counter widths / PAIF bus allocation / fail-closed behavior are verified by this package. Flit/ARQ/PHY datapath tests are NOT authored and must NOT be treated as validated."
+}

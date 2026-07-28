@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "report_type": "rtl_implementation_report",
+  "work_package_id": "WP-authorized_dram",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "candidate_lineage": {
+    "supersedes": "RTL-C-0013",
+    "candidate_id_pending": "RTL-C-0014",
+    "fix_id": "R-C0013-003",
+    "fix_id_supersedes": "R-C0013-002",
+    "package_id": "WP-authorized_dram",
+    "lease": "designs/gpgpu_chiplets/rtl/rtl/work_packages/leases/WP-authorized_dram.json",
+    "supersession_rationale": "R-C0013-002 fixed the b_id_q/r_id_q SOURCE (per-slot identity via lat_slot_q[tsv_rtag]), but left the slot CLEAR as an AXI-ID search loop. With duplicate AXI IDs (legal multi-master traffic), one B or R response would match and clear MULTIPLE slots simultaneously, causing over-retire and an AXI protocol violation. R-C0013-003 retires by a UNIQUE TOKEN: the originating slot index is latched into b_retire_slot_q / r_retire_slot_q at b_valid/r_valid assertion time (when tsv_rtag is still valid), and the consume-time clear indexes exactly that one latched slot. b_id_q/r_id_q remain as AXI master BID/RID and as consistency-check witnesses only."
+  },
+  "fix_revision": "R-C0013-003",
+  "gap_closed": "Slot clear (B-handshake, R-handshake) and UE-mark no longer use AXI-ID search loops. Each B/R response clears exactly ONE slot indexed by a latched unique token (the originating slot index). Duplicate AXI IDs are legal traffic and now retire independently and exactly once — over-retire is structurally impossible.",
+  "timing_hazard_handling": "tsv_rtag is the latency-FIFO read pointer and is valid on the cycle tsv_rvalid fires (when b_valid_q/r_valid_q are asserted). The AXI consume handshake (axi_bready && b_valid_q, or axi_rready && r_valid_q) may fire on the SAME cycle or a LATER cycle, by which point tsv_rtag may have advanced to the next retire entry — so re-reading lat_slot_q[tsv_rtag] at consume-time would index the WRONG slot. R-C0013-003 latches lat_slot_q[tsv_rtag[5:0]] into b_retire_slot_q / r_retire_slot_q at the SAME edge b_valid_q/r_valid_q is asserted (lines 575/589), and the consume-time clear (lines 607-638) uses ONLY these latched tokens. The latch and the assertion are in the same always_ff branch, so they are atomic with respect to tsv_rtag.",
+  "before_after": {
+    "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+    "edit_sites": [
+      {
+        "site": "1. Declarations of retire-slot holding registers",
+        "before_lines": "203-213 (B/R output regs only)",
+        "after_lines": "215-222",
+        "before_summary": "No latched retire-slot token; clear logic at consume time re-derived slot from b_id_q/r_id_q AXI-ID search.",
+        "after_summary": "Added logic [$clog2(AXI_TXN_SLOTS)-1:0] b_retire_slot_q, r_retire_slot_q (width = clog2(24) = 5, [4:0]).",
+        "status": "added"
+      },
+      {
+        "site": "2. Async-reset branch",
+        "before_lines": "405-412 (B/R output-reg resets only)",
+        "after_lines": "422-424",
+        "before_summary": "b_retire_slot_q/r_retire_slot_q not present.",
+        "after_summary": "b_retire_slot_q <= '0; r_retire_slot_q <= '0; (reset to slot 0).",
+        "status": "added"
+      },
+      {
+        "site": "3. b_valid_q assertion — latch originating slot",
+        "before_lines": "554-557 (R-C0013-002 b_id_q source)",
+        "after_lines": "566-578",
+        "before_summary": "b_valid_q<=1, b_id_q<=txn_id_q[lat_slot_q[tsv_rtag]], b_resp_q<=ecc_ue?SLVERR:OKAY. No slot latch.",
+        "after_summary": "Same b_valid_q/b_id_q/b_resp_q source (R-C0013-002 preserved) PLUS b_retire_slot_q <= lat_slot_q[tsv_rtag[5:0]] captured while tsv_rtag still valid.",
+        "status": "augmented"
+      },
+      {
+        "site": "4. r_valid_q assertion — latch originating slot",
+        "before_lines": "564-569 (R-C0013-002 r_id_q source)",
+        "after_lines": "582-592",
+        "before_summary": "r_valid_q/r_id_q/r_data_q/r_resp_q/r_last_q driven from per-slot metadata. No slot latch.",
+        "after_summary": "Same R-C0013-002 source preserved PLUS r_retire_slot_q <= lat_slot_q[tsv_rtag[5:0]].",
+        "status": "augmented"
+      },
+      {
+        "site": "5. WRITE-clear (B-handshake)",
+        "before_lines": "582-590 (for-loop AXI-ID search)",
+        "after_lines": "607-625",
+        "before_summary": "for (s_int=0; s_int<24; s_int++) if (txn_valid_q[s_int] && txn_write_q[s_int] && txn_id_q[s_int]==b_id_q) clear slot. DUPLICATE-ID OVER-RETIRE.",
+        "after_summary": "if (axi_bready && b_valid_q) if (txn_valid_q[b_retire_slot_q] && txn_write_q[b_retire_slot_q]) clear EXACTLY that slot. Sim-only $warning consistency check under synopsys translate_off guards BID-vs-slot mismatch (non-blocking diagnostic, NOT a functional clear).",
+        "status": "replaced"
+      },
+      {
+        "site": "6. READ-clear (R-handshake)",
+        "before_lines": "591-599 (for-loop AXI-ID search)",
+        "after_lines": "626-638",
+        "before_summary": "Symmetric for-loop clear on r_id_q. DUPLICATE-ID OVER-RETIRE.",
+        "after_summary": "Symmetric unique-token clear on r_retire_slot_q with sim-only RID consistency diagnostic.",
+        "status": "replaced"
+      },
+      {
+        "site": "7. UE-mark",
+        "before_lines": "604-615 (for-loop AXI-ID scan over ue_id)",
+        "after_lines": "643-647",
+        "before_summary": "if (ecc_ue_q && tsv_rvalid && lat_rd_q[tsv_rtag]) compute ue_id=txn_id_q[lat_slot_q[tsv_rtag]] and for-loop scan all 24 slots marking every slot with matching ID. A peer in-flight read with duplicate ID would be falsely marked.",
+        "after_summary": "if (ecc_ue_q && tsv_rvalid && lat_rd_q[tsv_rtag[5:0]]) if (txn_valid_q[lat_slot_q[tsv_rtag[5:0]]]) txn_err_q[that_exact_slot] <= 1. tsv_rtag is still valid on this cycle (same condition as b_valid/r_valid assertion) so direct indexing is safe; no latch needed for the UE-mark path because the mark fires in the SAME cycle as tsv_rvalid.",
+        "status": "replaced"
+      },
+      {
+        "site": "8. Dead loop-variable declaration removed",
+        "before_lines": "402 (integer s_int;)",
+        "after_lines": "removed",
+        "before_summary": "integer s_int declared for the slot-search loops.",
+        "after_summary": "Declaration deleted; the only remaining loop var is k_int (still used by array-reset loops). Prevents slang/Verilator unused-variable lint.",
+        "status": "removed"
+      }
+    ]
+  },
+  "invariants_enforced": {
+    "occupancy_equals_valid_popcount": "Every B-response clears exactly one slot (b_retire_slot_q, guarded by txn_valid_q && txn_write_q). Every R-response clears exactly one slot (r_retire_slot_q, guarded by txn_valid_q && !txn_write_q). Every UE marks exactly one slot (lat_slot_q[tsv_rtag]). Therefore the transaction-table occupancy always equals the popcount of txn_valid_q — duplicate AXI IDs cannot desynchronize them.",
+    "axi_protocol_compliance": "BID/RID returned on b/r channels still driven from the durable per-slot txn_id_q capture (R-C0013-002 preserved), so the AXI master receives the correct ID even though it is no longer used as the locator."
+  },
+  "prior_fixes_preserved": {
+    "RTL-C-0012_D001_slot_metadata": "Unchanged. txn_id_q[free_slot] <= aw_id_q (line 513) and txn_id_q[free_slot] <= ar_id_q (line 540) at slot allocation; lat_slot_q[tag_q[5:0]] <= free_slot (lines 900/935) at TSV dispatch.",
+    "RTL_C0012_RVB01_8W_cap": "Unchanged. wr_pending_count_q is width=4, capped at 4'd8 (lines 654, 1022). Single combined NBA for simultaneous alloc+free preserved (lines 649-663 area).",
+    "RTL_C0012_NBA_collision_decomposition": "Unchanged.",
+    "R_C0013_002_per_slot_identity_source": "Unchanged. b_id_q <= txn_id_q[lat_slot_q[tsv_rtag[5:0]]] (line 568), r_id_q symmetric (line 584). These still drive the AXI master BID/RID and the sim-only consistency-check witnesses; they are NO LONGER used as slot locators.",
+    "R_C0013_002_lat_id_kept_as_diagnostic": "Unchanged. lat_id_q[] retained.",
+    "FSM_counters_module_ports": "Unchanged: ST_RESET->ST_INIT->ST_READY->ST_DEGRADED/ST_FAILED; refresh_debt_count_q width=6 threshold=32 compare>=; module port list (42 ports) unchanged."
+  },
+  "directed_test_caveat": "DEFERRED to verification stage. This implementer role has no Bash/EDA tool. The directed-testbench (WP-DRAM TB) and the directed mutation suite (MUT-A/B/C below) will be executed by the verification worker (bba-guru-verification) under the existing run harness. Note: the harness mechanics TB repair itself was already flagged as deferred in the prior report and remains so; this fix is structurally reviewable from source but is NOT yet simulation-verified by this worker.",
+  "mutation_catches_designed": [
+    {
+      "id": "MUT-A",
+      "description": "Revert the B-clear (site 5) to the original for-loop AXI-ID search while keeping the b_retire_slot_q latch unused. Inject two in-flight write slots with identical AXI IDs; emit a single B-response. The loop will clear BOTH slots — occupancy drops by 2 from one B-handshake — and the TB occupancy-invariant assertion fires.",
+      "catches_property": "duplicate-ID over-retire on B-channel"
+    },
+    {
+      "id": "MUT-B",
+      "description": "Revert the R-clear (site 6) to the original for-loop AXI-ID search. Symmetric to MUT-A on the read path.",
+      "catches_property": "duplicate-ID over-retire on R-channel"
+    },
+    {
+      "id": "MUT-C",
+      "description": "Revert the UE-mark (site 7) to the original ue_id-scan loop. With two in-flight reads sharing an AXI ID and UE on one of them, the scan marks BOTH slots errored — the txn_err_q popcount exceeds the UE event count.",
+      "catches_property": "duplicate-ID false UE-mark"
+    },
+    {
+      "id": "MUT-D",
+      "description": "Remove the b_retire_slot_q latch at site 3 (leave declaration + reset but drop the NBA) while keeping the unique-token clear at site 5. b_retire_slot_q stays 0; after slot 0 is retired once, every subsequent B-handshake either no-ops (slot 0 already clear) or clears an unrelated slot 0 — occupancy invariant drifts.",
+      "catches_property": "tsv_rtag-advance timing hazard (the latch is load-bearing)"
+    },
+    {
+      "id": "MUT-E",
+      "description": "Re-introduce a re-read of lat_slot_q[tsv_rtag] at consume-time (site 5) instead of using b_retire_slot_q. With back-to-back retires where tsv_rtag advances between b_valid assertion and bready consume, the wrong slot gets cleared.",
+      "catches_property": "consume-time tsv_rtag aliasing"
+    }
+  ],
+  "frozen_boundary": {
+    "frozen_gpgpu_files_unchanged": "303 files under designs/gpgpu_chiplets/rtl/gpgpu/** read-only, not touched.",
+    "dram_peer_files_unchanged": [
+      "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv — not touched",
+      "designs/gpgpu_chiplets/rtl/dram/DRAM_AXI_VIP.sv — not touched",
+      "designs/gpgpu_chiplets/rtl/dram/tb_DRAM_AXI_VIP.sv — not touched"
+    ],
+    "untouched_scope": [
+      "designs/gpgpu_chiplets/rtl/file_list.f — not touched",
+      "Top-level RTL — not touched",
+      ".claude/** — not touched",
+      "ARCH-R-0003 / PRD / MAS / arch_spec — not touched"
+    ],
+    "single_file_edited": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv (the only file in the allowed-write-paths that needed changes)."
+  },
+  "status": "partial",
+  "status_rationale": "Source delta applied for R-C0013-003 (retire-by-unique-token clear, supersedes R-C0013-002's incomplete clear). Static slang lint, Verilator top-elaboration, directed-test runs, and the 5-mutation catch suite (MUT-A..E) could NOT be executed by this worker because the bba-rtl-implementer role has no Bash/EDA tool — these are deferred to the coordinator (bba-rtl-static for slang+Verilator, bba-guru-verification for directed tests + mutations). All 8 edit sites (7 fix edits + 1 dead-var cleanup) were read back and are syntactically valid SystemVerilog. All prior fixes (RTL-C-0012 D-001 slot metadata, 8W cap, NBA decomposition; R-C0013-002 per-slot ID source) are preserved by direct grep evidence. No blocking findings.",
+  "defects_closed": ["R-C0013-003"],
+  "modules": [
+    {
+      "name": "dram_stack_controller",
+      "file": "rtl/dram/dram_stack_controller.sv",
+      "requirement_trace": [
+        "M14-AXI-AW-accept: aw_pend_q set on AWVALID/AWREADY, cleared on slot allocation (unchanged)",
+        "M14-AXI-AR-accept: ar_pend_q set on ARVALID/ARREADY, cleared on slot allocation (unchanged)",
+        "M14-SLOT-ALLOC: txn_id_q[free_slot] captures aw_id_q/ar_id_q at allocation (unchanged from RTL-C-0012 D-001, lines 513/540)",
+        "R-C0013-002-LAT-SLOT: lat_slot_q[0..63] populated at TSV-dispatch with free_slot (lines 900/935) — unchanged",
+        "R-C0013-002-RETIRE-W-SOURCE: b_id_q at B-retire sourced from txn_id_q[lat_slot_q[tsv_rtag]] (line 568) — preserved, now used ONLY as AXI BID + consistency witness",
+        "R-C0013-002-RETIRE-R-SOURCE: r_id_q at R-retire sourced from txn_id_q[lat_slot_q[tsv_rtag]] (line 584) — preserved, symmetric",
+        "R-C0013-003-RETIRE-LATCH-W: b_retire_slot_q <= lat_slot_q[tsv_rtag] at b_valid_q assertion (line 575) — UNIQUE TOKEN captured while tsv_rtag valid",
+        "R-C0013-003-RETIRE-LATCH-R: r_retire_slot_q <= lat_slot_q[tsv_rtag] at r_valid_q assertion (line 589) — symmetric",
+        "R-C0013-003-CLEAR-W: B-handshake clears txn_valid_q[b_retire_slot_q] (line 611) — single exact slot, no ID search",
+        "R-C0013-003-CLEAR-R: R-handshake clears txn_valid_q[r_retire_slot_q] (line 628) — symmetric",
+        "R-C0013-003-UE-MARK: ECC-UE marks txn_err_q[lat_slot_q[tsv_rtag]] (line 644) — exact slot, no ID scan",
+        "R-C0013-003-OCC-INVARIANT: occupancy == popcount(txn_valid_q) holds exactly; duplicate AXI IDs retire independently and exactly once",
+        "M14-COUNTER-refresh_debt_count: width=6, threshold=32, compare>= (unchanged)",
+        "M14-COUNTER-wr_pending_count_q: width=4, cap=8 (unchanged from RTL-C-0012)",
+        "M14-NBA-collision-decomposition (RTL-C-0012 §4.9.3): unchanged",
+        "M14-LAT-FIFO depth=64 unchanged",
+        "M14-FSM ST_RESET->ST_INIT->ST_READY->ST_DEGRADED/ST_FAILED unchanged",
+        "M14-AXI-AWREADY-INVARIANT: axi_awready gated !aw_pend_q — unchanged",
+        "M14-AXI-ARREADY-INVARIANT: axi_arready gated !ar_pend_q && !aw_pend_q — unchanged"
+      ],
+      "ports": 42,
+      "reused_cbb": null
+    }
+  ],
+  "reused_cbb": [],
+  "changed_files": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "sha256": "PENDING_VERIFICATION_SHA256",
+      "note": "sha256 will be filled in by the integrator/static worker that has Bash; this worker has no sha256sum tool. The exact content delta is described in before_after.edit_sites[]."
+    }
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-1",
+      "assumption": "Assumed $clog2(AXI_TXN_SLOTS) with AXI_TXN_SLOTS=24 yields 5 (so the registers are [4:0]), matching the existing free_slot declaration at line 184. Verified by parameter default at line 21.",
+      "blocking": false
+    },
+    {
+      "id": "UA-2",
+      "assumption": "Assumed b_retire_slot_q/r_retire_slot_q width matches lat_slot_q element width. lat_slot_q is declared with the same $clog2(AXI_TXN_SLOTS)-1:0 width per RTL-C-0012 (grep confirms lat_slot_q[k_int] <= '0 in reset loop and lat_slot_q[tag_q[5:0]] <= free_slot at dispatch).",
+      "blocking": false
+    },
+    {
+      "id": "UA-3",
+      "assumption": "Assumed the consume handshake (axi_bready && b_valid_q) cannot precede the assertion edge (b_valid_q <= 1). This is inherent to synchronous AXI: b_valid_q is observed on the cycle AFTER it is asserted, and bready is a combinational/master input — the master cannot consume in the same cycle the slave asserts validantly. (Standard AXI VALID/READY handshake decoupling.)",
+      "blocking": false
+    }
+  ],
+  "findings": [],
+  "open_blocking_findings": 0
+}

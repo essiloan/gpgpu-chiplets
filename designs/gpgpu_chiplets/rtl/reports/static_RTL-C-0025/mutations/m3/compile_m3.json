@@ -1,0 +1,13 @@
+{
+  "job_id": "RTL-C-0025-MUT-m3-COMPILE",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable && exec /home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator --binary --timing -CFLAGS -fcoroutines -Wno-fatal --coverage-line --coverage-toggle --coverage-user -j 4 -Mdir /home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0025/mutations/m3/build --top-module tb_wp_sys_e2e -f /home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0025/mutations/m3/wp_sys_m3.f -o vsys"
+  ],
+  "shell": false,
+  "timeout_s": 1800,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0025/job_logs",
+  "expect_rc": 0
+}

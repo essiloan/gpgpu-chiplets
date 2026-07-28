@@ -1,0 +1,82 @@
+# GPGPU Chiplets — Wide Datapath Pipeline Budget (SYS-055, R-WIDE-DATAPATH)
+# Authority for mas.json datapath.md + 1024-bit timing closure.
+# Rule: every 1024-bit AXI channel boundary must have explicit register-slice/skid/queue/dual-clock-FIFO.
+
+schema_version: 1
+active_clock_plan_id: CLKPLAN_F0_500
+data_width_bits: 1024
+target_frequency_mhz: 500
+period_ns: 2.0
+selected_ideal_peak_payload_gbytes_per_second: 64
+evaluated_higher_frequency_peak_is_not_baseline_or_closure_evidence: true
+
+boundaries:
+  - id: WPB-01
+    name: raw_gpgpu_to_memory_adapter
+    between: [GPU.io_out_a_0_d_0, gpgpu_tl_to_axi_mem_adapter]
+    allowed_structure: project-owned input skid/register; must NOT modify raw core port
+    budget_impact: request_acceptance + source_scoreboard_alloc_latency + clk_gpgpu timing
+    reset_behavior: stop_allocation + drain + cancel/poison on timeout
+    verification_owner: gpgpu_integration_owner
+
+  - id: WPB-02
+    name: gpgpu_adapter_clk_gpgpu_to_data_fabric_clk_mem
+    between: [gpgpu_tl_to_axi_mem_adapter, axi_mem_fabric_2m1s]
+    allowed_structure: protocol-aware dual-clock FIFO + AXI-compliant register slice
+    depth_entries: 32   # honest token-count floor (CDC-02); prior 64 (stall-window) withdrawn 2026-07-11
+    depth_recompute_basis: "GPGPU single-beat (ARLEN=AWLEN=0, WLAST=1, frozen): 16 outstanding x 1 beat + 2 Gray-skew = 18 -> ceil pow2 = 32. Per-channel separate cbb_async_fifo_gray instances: AW 96/32, W 1153/32, B 8/32, AR 96/32, R 1033/32 (Width/Depth/SyncStages=2). DRAM 58c stall = residency DURATION (timing closure), not depth dimension. AXI backpressure into GPGPU is LEGAL, not a frozen-core modification."
+    budget_impact: pointer_CDC + VALID_READY_stability + backpressure + added_src_cycles + added_dst_cycles
+    reset_behavior: drain + reset_epoch bump
+    verification_owner: gpgpu_integration_owner
+
+  - id: WPB-03
+    name: data_fabric_arbitration
+    between: [gpgpu_master, hipi_bulk_master]  # into single dram_stack_controller slave
+    allowed_structure: registered grant/owner state; combinational READY loop PROHIBITED
+    budget_impact: AW_W_owner_lock + AR_AW_fairness + critical_mux_depth
+    reset_behavior: owner state cleared; reset_epoch bump
+    verification_owner: interconnect_owner
+
+  - id: WPB-04
+    name: hipi_bulk_clk_hipi_to_data_fabric_clk_mem
+    between: [hipi_bulk_adapter, axi_mem_fabric_2m1s]
+    allowed_structure: channel-complete AXI CDC bridge
+    depth_entries: 128   # FROZEN 2026-07-11 Option A (was BLOCKED-EscalateUser-M12)
+    width_recomputed_2026_07_11: {AW: 109, W: 1161, B: 18, AR: 109, R: 1043}
+    depth_frozen_option_A: "AW/B/AR depth=16; W/R depth=128; SyncStages=2; NO admission-credit shaper"
+    depth_recompute_basis: "FROZEN Option A 2026-07-11. HIPI bulk INCR <= 16, OS <= 8 (frozen): 8 OS x 16 beats = 128 worst-case W/R beats + 2 Gray-skew = 130 -> pow2 = 128. AW/B/AR: 8 OS x 1 + 2 = 10 -> pow2 = 16. Option B (64 + admission credit) WITHDRAWN."
+    budget_impact: AW_W_owner_context + BID_RID_routing + burst_atomicity + queue_depth
+    reset_behavior: drain + cancel/poison on timeout; reset_epoch bump
+    verification_owner: d2d_architect
+    superseded_escalate_user_ref: "clock_reset_crossing_matrix.yaml CDC-03.escalate_user_status = closed-2026-07-11-option-A-frozen"
+
+  - id: WPB-05
+    name: data_fabric_to_dram_stack_controller
+    between: [axi_mem_fabric_2m1s, dram_stack_controller]
+    allowed_structure: output skid/register + response register
+    budget_impact: R_B_routing + timeout + read_write_service_latency + selected clk_mem plan
+    reset_behavior: drain + cancel + reset_epoch bump
+    verification_owner: memory_architect
+
+  - id: WPB-06
+    name: dram_stack_controller_to_logical_wide_tsv_blackbox
+    between: [dram_stack_controller, dram_stack_blackbox]
+    allowed_structure: project-owned cmd/data/status pipeline; physical implementation model-only
+    budget_impact: layer_bank_decode + inter_die_timing + clocking + PHY/package_budget
+    reset_behavior: per_layer_refresh_block; BISR reload on mem_init
+    verification_owner: memory_architect
+
+prohibited:
+  - input_to_output_combinational_path
+  - unbudgeted_zero_stage_1024bit_path_assumption
+  - unsynchronized_multi_bit_clock_domain_crossing
+  - independent_AXI_channel_crossing_without_AW_W_and_BID_RID_context_preservation
+  - frozen_core_modification_for_timing_closure
+
+reconciliation: selected-profile FIFO depth and added stages must update reset_epoch, timeout, 500 MHz DRAM cycles, performance, PPA, and verification evidence
+
+sdc_ownership_note: |
+  Synthesis owns SDC (policy SDC_OWNERSHIP). bb-create-sdc derives false_path/multicycle
+  exceptions per boundary_id from this file; architect never writes SDC.
+
+open_item_ledger_ref: OI-CLK-001..006, OI-PERF-001..006, OI-PPA-001..003

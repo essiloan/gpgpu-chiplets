@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp-compute-smoke-001",
+  "test_id": "TC-COMPUTE-SMOKE",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "7bcdc24f84103056d0122c02f34a70b250f34a01f7d417737997ba4591246d85",
+  "started_at": "2026-07-16T05:32:23.946270+00:00",
+  "ended_at": "2026-07-16T05:32:28.855449+00:00",
+  "timeout_s": 120,
+  "process_return_code": 2,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "fail",
+  "test_verdict": "fail",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

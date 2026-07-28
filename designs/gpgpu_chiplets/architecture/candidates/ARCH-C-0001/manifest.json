@@ -1,0 +1,220 @@
+{
+  "architecture_candidate_id": "ARCH-C-0001",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-0e2ac98dff75cc051d7204da",
+  "authority_set_id": null,
+  "design_iteration": null,
+  "work_package_ids": [
+    "wp-integration"
+  ],
+  "files": [
+    {
+      "path": "contract/ambiguity_ledger.json",
+      "sha256": "40ee857d558360f375ea51950a5aeb258aa6f997faea787ee98280ccafda394d",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/ambiguity_ledger.json"
+    },
+    {
+      "path": "contract/change_impact_matrix.json",
+      "sha256": "e6f10bbd6608ba0dba92b08a6db66b9d9ed10f905a860f14b0782f7fad3735af",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/change_impact_matrix.json"
+    },
+    {
+      "path": "contract/integration/authority_registry.json",
+      "sha256": "b79f1f949e26fa9cac6f8734a4684f39bee7e22e63a54b4076df1448f9c8e408",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/integration/authority_registry.json"
+    },
+    {
+      "path": "contract/integration/connection_graph.json",
+      "sha256": "0a06ad4ad40037fd4fd811a54fec3be175c99d46721216f509d5f48c960228ff",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/integration/connection_graph.json"
+    },
+    {
+      "path": "contract/integration/module_tree.json",
+      "sha256": "5c40769e30453cd08fe2a902b8a37cbfa575fb2894e4f45143041e254e69e849",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/integration/module_tree.json"
+    },
+    {
+      "path": "contract/modules/core/m08_gpgpu_subsystem_wrapper.json",
+      "sha256": "ad91c3fbd8b97ec71dee013b6c6f0970c299094b0dcbe49dd39a91dc76dc96ac",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/core/m08_gpgpu_subsystem_wrapper.json"
+    },
+    {
+      "path": "contract/modules/core/m09_gpgpu_mem_cdc_bridge.json",
+      "sha256": "b2ee1fb822a9f1386692f8ff038884d18c87162a3947450ec361905e7108095b",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/core/m09_gpgpu_mem_cdc_bridge.json"
+    },
+    {
+      "path": "contract/modules/core/package_summary.json",
+      "sha256": "da9fc111f59e69208087fe8a7abc175c8f38e68318b8493f63456f64a6489f32",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/core/package_summary.json"
+    },
+    {
+      "path": "contract/modules/core/source_id_scoreboard.json",
+      "sha256": "55545c226064f23a2c2a34aa9922be34d6fb2016cf3035dc8ff2d1e2fa610da6",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/core/source_id_scoreboard.json"
+    },
+    {
+      "path": "contract/modules/dft/M16_jtag_tap_debug_gateway.json",
+      "sha256": "c00fdf53e5a1d9ea073f52813f1bf73c449479e43e2b247ed40d875fd1b186a0",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M16_jtag_tap_debug_gateway.json"
+    },
+    {
+      "path": "contract/modules/dft/M17_dft_scan_mbist_controller.json",
+      "sha256": "10eea1f7f310103d82c2615652c188bb37aaeb2cb55595a7dc2e214fce9ba8fe",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M17_dft_scan_mbist_controller.json"
+    },
+    {
+      "path": "contract/modules/dft/M18_multidie_stack_test_wrapper.json",
+      "sha256": "1ebb44b9b35e4aee3f97afef25950d8e6c6e55d490ec005308ca051cf0b0ce03",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M18_multidie_stack_test_wrapper.json"
+    },
+    {
+      "path": "contract/modules/dft/wp_module_contracts_dft_summary.json",
+      "sha256": "ac075e060c8b684772a2a511afd3ca491fb18ab16f57476818b9dc7f18c99556",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/wp_module_contracts_dft_summary.json"
+    },
+    {
+      "path": "contract/modules/io/m11_hipi_endpoint_contract.json",
+      "sha256": "0c9616b1b25b7d1d2d7fc9adf5e5adeb56ed84e8030c0464477be2a3677e6e3c",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m11_hipi_endpoint_contract.json"
+    },
+    {
+      "path": "contract/modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+      "sha256": "467c573ca54d45d6af9bb31f9d49aea75942ae1a15a986a3baa158205128ba16",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m12_hipi_mem_cdc_bridge_contract.json"
+    },
+    {
+      "path": "contract/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+      "sha256": "464f94d35add73620c67ed36ecdd8abebff2d0f65b66f1c8d5254d45d73de6d2",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json"
+    },
+    {
+      "path": "contract/modules/io/package_summary.json",
+      "sha256": "d24f4054b47162efe9ea0f0effec65ad996336de6183b568cefc00fb0dac66c1",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/io/package_summary.json"
+    },
+    {
+      "path": "contract/modules/memory/m10_axi_mem_fabric_2m1s.json",
+      "sha256": "177f96e2bccbb46c2cee0d86093df319a9a99fb47fd601394b21339e1615417b",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m10_axi_mem_fabric_2m1s.json"
+    },
+    {
+      "path": "contract/modules/memory/m14_dram_stack_controller.json",
+      "sha256": "0e37c6b25f56fd8da95339a43697d4552c3e37691cfe12be72ae913f66562953",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m14_dram_stack_controller.json"
+    },
+    {
+      "path": "contract/modules/memory/m15_dram_stack_blackbox.json",
+      "sha256": "d5216f106c0e45ea10b5b1604506d0db780e07213a1f3fbd3346130ad8ac07d8",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m15_dram_stack_blackbox.json"
+    },
+    {
+      "path": "contract/modules/memory/summary.json",
+      "sha256": "e664af410b35410a726271510365f3f72e65fe642dc45796fef2471da926bd5d",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/summary.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m01_gpgpu_chiplet_top.json",
+      "sha256": "758048d39b43e30fbe6d80d78a9f2feebd2b20e71c859665fd367291d0a70991",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m01_gpgpu_chiplet_top.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m02_clock_reset_manager.json",
+      "sha256": "740c64eb63523f65ea5fc7c492a26d1192da48e2483e88544d9985d64422a7a9",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m02_clock_reset_manager.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m03_local_system_controller.json",
+      "sha256": "62fbd702be79893df00bc0b66e8bffc030425746e26656047254a4ef8ace5388",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m03_local_system_controller.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m04_security_policy_agent.json",
+      "sha256": "1885b5d75c03ecbc15d283120422d70d08eb27970a7f4506aa1eb24ce435847d",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m04_security_policy_agent.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m05_system_csr.json",
+      "sha256": "042697cfdf535d17b2b00009c81f6f1cec5d329e72937c537dea1f29a6f6bddd",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m05_system_csr.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m06_ctrl_ingress_mux.json",
+      "sha256": "cc55b145ce57fa6b11317ff5c6848ee368de30b385a3564b3dcada1064ad44ee",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m06_ctrl_ingress_mux.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m07_axil_ctrl_fabric_1m2s.json",
+      "sha256": "adf2ef29e841f9ad7889d5053035a416a67045fe76ca22c567a3cd041e5de526",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m07_axil_ctrl_fabric_1m2s.json"
+    },
+    {
+      "path": "contract/modules/mgmt/summary.json",
+      "sha256": "8f57a3ade0f20ce5133840a09bd680eec6335eda6824d2f68489ad0ccd0ccf8b",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/summary.json"
+    },
+    {
+      "path": "contract/parsed_idea_candidate.json",
+      "sha256": "e9ab469d95adb69340409f3262e3982690591466646cb64dd7653a34bd73f254",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/parsed_idea_candidate.json"
+    },
+    {
+      "path": "contract/retrieval_manifest.json",
+      "sha256": "21ca597a1dbe8bb9a54ab6e4c554052df53a63055a3f7eaa3a3c14f8f63892b4",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/retrieval_manifest.json"
+    },
+    {
+      "path": "contract/scope_boundary.json",
+      "sha256": "1f6ffb5f79f2732066a5baf97621b8d4bf50d0f771bd529f89c935b52dfab3c7",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/scope_boundary.json"
+    },
+    {
+      "path": "contract/system/address_map_contract.json",
+      "sha256": "a8bb8cee9cd815b91dc77da3ab34983518cb5362cdd60172fe80651fc2fa482b",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/system/address_map_contract.json"
+    },
+    {
+      "path": "contract/system/cdc_rdc_matrix.json",
+      "sha256": "bd8340f827e3d301790bc3b81b51a982fd5fff4b88988935bab312813eee048f",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/system/cdc_rdc_matrix.json"
+    },
+    {
+      "path": "contract/system/clock_reset_contract.json",
+      "sha256": "4b413601d1b21eb7a80f641ee1bf8dc0a6f8a469d88ac5e0eb1db7657f789896",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/system/clock_reset_contract.json"
+    },
+    {
+      "path": "contract/system/interconnect_contract.json",
+      "sha256": "b3bbc83018899b5f036619b77b6986ca15c7a0900cd39981d6283be3e73cbcef",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/system/interconnect_contract.json"
+    },
+    {
+      "path": "contract/system/mmmc_scenarios.json",
+      "sha256": "585234f5c1c3deb6707dfffecbb3b2d87e22df52e726d45e5e9d72e3341e784e",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/system/mmmc_scenarios.json"
+    },
+    {
+      "path": "contract/system/system_arch_summary.json",
+      "sha256": "eaf62168d4a7892772b66554e53bbf681039a1be4bf9ec638f733f66f3c2f7ea",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/system/system_arch_summary.json"
+    },
+    {
+      "path": "contract/system/topology_contract.json",
+      "sha256": "1304a53b63b44fecd6205b6cad0c6f00c77b98b1440df5ca2f4ce454675eba28",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/system/topology_contract.json"
+    },
+    {
+      "path": "contract/user_decisions_required.json",
+      "sha256": "8263b98c54cf8c42506973a5b2fdcde396435e8bbcddd99aef89ca266021bfe3",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/user_decisions_required.json"
+    },
+    {
+      "path": "contract/work_package_dag.json",
+      "sha256": "ba93b407c7e01594c5baf7c820fd46a5dc7373dd0bb5d0633f85e27b6959e9a3",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/work_package_dag.json"
+    }
+  ],
+  "file_count": 41,
+  "immutable": true,
+  "sealed_at": "2026-07-15T09:27:23.235290+00:00"
+}

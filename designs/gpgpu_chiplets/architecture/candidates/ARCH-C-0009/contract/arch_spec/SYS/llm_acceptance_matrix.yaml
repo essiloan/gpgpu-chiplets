@@ -1,0 +1,91 @@
+# GPGPU Chiplets — LLM Acceptance Matrix (SYS-026, SYS-067, SYS-068, SYS-069)
+# Freezes which workload/precision/context combos are in-scope and their acceptance gates.
+# Idea source: idea/llm-workload-dram-ventus-fixed-profile.md §10.2.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+profile_id: gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v2
+
+acceptance_matrix:
+  - profile: KPI-P0-CORRECTNESS
+    model: stories15M
+    precision: fp32
+    context: 256
+    prompts: [1, 16, 64, 128]
+    max_output: 128
+    correctness_gate: "greedy token全等 vs CPU reference; operator atol<=1e-5, rtol<=1e-4"
+    performance_gate: "all cases pass"
+    scope: in_scope
+
+  - profile: KPI-P0-PERF
+    model: stories15M
+    precision: fp32
+    context: 256
+    prompt: 128
+    max_new_tokens: 128
+    warm_ttft_ms_max: 200
+    decode_tps_min: 100
+    scope: in_scope
+
+  - profile: KPI-P1-CORRECTNESS
+    model: SmolLM2-360M-Instruct
+    precision: W8_storage_FP32_execute
+    context: 1024
+    prompts: [1, 32, 128, 256]
+    max_output: 256
+    correctness_gate: "greedy token全等 vs same-W8 CPU reference; Wikitext perplexity increase <=1.00%"
+    scope: in_scope
+
+  - profile: KPI-P1-PERF
+    model: SmolLM2-360M-Instruct
+    precision: W8_storage_FP32_execute
+    context: 1024
+    prompt: 256
+    max_new_tokens: 256
+    warm_ttft_ms_max: 5000
+    decode_tps_min: 10
+    median_itl_ms_max: 100
+    p95_itl_ms_max: 150
+    scope: in_scope
+
+  - profile: COLD-PROVISION
+    p0_cold_provisioning_ms_max: 100
+    p1_cold_provisioning_ms_max: 1000
+    scope: in_scope
+    rule: "reported separately from warm KPIs"
+
+  - profile: MEM-SUSTAINED
+    sustained_payload_gbs_min: 38.4
+    scope: in_scope
+    rule: "must NOT judge pass by 64 GB/s peak"
+
+out_of_scope:
+  - model_sizes_500M_and_above
+  - training_or_finetuning
+  - multi_request_serving
+  - native_w8a8_or_w4_without_new_architecture_profile
+  - FP16_BF16_arithmetic
+  - dynamic_batching
+  - paged_attention
+  - preemption
+
+failure_handling:
+  p0_gate_fail: "blocks P1 validation start"
+  p1_gate_fail: "profile judged not-achieved"
+  allowed_optimizations:
+    - converter
+    - layout
+    - kernel_fusion
+    - software_scheduling
+    - 64_bank_arbitration
+    - wrapper_refactor
+  prohibited_auto_changes:
+    - model_revision
+    - W8_format
+    - context_cap
+    - MEM1G_4H_geometry
+    - SM_warp_thread_count
+    - KPI_targets
+  unrealizable_rule: "new decision record + new profile ID required; cannot overwrite v2"
+
+evidence_status: target_not_demonstrated

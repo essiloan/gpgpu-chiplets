@@ -1,0 +1,33 @@
+{
+  "partition_id": "WCEQUIV",
+  "rtl_candidate_id": "RTL-C-0021",
+  "run_tag": "run-1784662084",
+  "mode": "byte-identity-carry-forward",
+  "rationale": "M14 dram_stack_controller.sv and M15 dram_stack_blackbox.sv are byte-identical between RTL-C-0020 and RTL-C-0021; per Task D, a deterministic formal proof on identical bytes carries forward as PROVEN with explicit byte-identity evidence. No new jg run required (deterministic proof on identical bytes).",
+  "byte_identity_evidence": {
+    "M14_dram_stack_controller.sv": {
+      "rtl_candidate_0020_sha256": "abbb8ad60423f569495ee33e315523cf8e1d45fa1c016ff4fabadb1d6dfe126d",
+      "rtl_candidate_0021_sha256": "abbb8ad60423f569495ee33e315523cf8e1d45fa1c016ff4fabadb1d6dfe126d",
+      "byte_identical": true
+    },
+    "M15_dram_stack_blackbox.sv": {
+      "rtl_candidate_0020_sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f",
+      "rtl_candidate_0021_sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f",
+      "byte_identical": true
+    },
+    "M15_abstraction_dram_stack_blackbox_abs.sv": {
+      "rtl_candidate_0020_normalized_sha256": "byte-identical to RTL-C-0021 (diff -q clean)",
+      "rtl_candidate_0021_normalized_sha256": "byte-identical to RTL-C-0020 (diff -q clean)",
+      "byte_identical": true,
+      "abstraction_note": "AUTHORIZED control-equivalent storage-data cut of M15 (cut store_q data/check only; control+status+TSV interface preserved). Same abstraction used in RTL-C-0019/0020/0021."
+    },
+    "wp_wcompletion_fpv_top.sv": {
+      "rtl_candidate_0020_byte_identical": true,
+      "rtl_candidate_0021_byte_identical": true,
+      "note": "same FPV top harness (hierarchical refs unchanged; M14 internal arrays names/widths unchanged across RTL-C-0018->0019->0020->0021)."
+    }
+  },
+  "carried_from": "run-1784633805 (RTL-C-0020) WCOMPLETION partition per-property status set",
+  "engine": "deterministic-proof-on-identical-bytes",
+  "no_re_run_required": true
+}

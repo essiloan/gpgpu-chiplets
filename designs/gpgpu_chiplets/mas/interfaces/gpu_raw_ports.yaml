@@ -1,0 +1,187 @@
+# GPGPU Chiplets — Frozen GPU Raw Ports Manifest (signal-level, authoritative)
+#
+# The READ-ONLY blackbox boundary of rtl/gpgpu/** (frozen Ventus 287-module core).
+# M08 gpgpu_subsystem_wrapper consumes these ports; the core interior is NEVER
+# modified (SYS-021/031).
+#
+# This manifest is the authoritative port list for rtl/gpgpu/top/GPU.sv (46 named
+# ports, lines 83-128). It is a CONTRACT — bb-rtl-coder wires M08 to these
+# EXACT names. The frozen core is itself Chisel-generated SystemVerilog; the
+# port names below are the elaborated names from GPU.sv and MUST match exactly.
+#
+# C-15 closure (G3 Directed Fix Round A, 2026-07-12):
+#   - Total: 46 named ports (prior 45 was off-by-one).
+#   - Directions corrected: io_cycle_cnt and io_icache_invalidate are INPUTS to
+#     the GPU (were mislabeled as out-of-GPU); io_inst_cnt_0/1 are OUTPUTS.
+#   - Signal-level enumeration: EVERY port listed; no "OUT OF SCOPE" escape at
+#     signal level. Group-level prose still references OUT OF SCOPE for
+#     core-internal wiring (which is NOT a port-level concern).
+#   - Companion manifest: mas/interfaces/gpu_host_req_descriptor.yaml covers the
+#     19 io_host_req_bits_* descriptor fields + host_rsp + tl/d + counters +
+#     misc_in (this file also enumerates the same ports signal-level for
+#     one-stop wrapper wiring).
+#
+# Direction convention: dir is w.r.t. the GPU MODULE (in = input to GPU,
+# out = output of GPU). bb-rtl-coder MUST invert when connecting from M08.
+
+schema_version: 2
+manifest_id: gpu_raw_ports
+profile_name: "Frozen GPGPU raw port boundary — signal-level (rtl/gpgpu/top/GPU.sv)"
+status: authoritative_frozen
+revision: "g3-closure-2026-07-12"
+owner: gpgpu_integration_owner
+frozen_ref: "rtl/gpgpu/** (287 modules, read-only black-box per SYS-021/031)"
+source_of_truth: "rtl/gpgpu/top/GPU.sv lines 83-128 (46 named ports)"
+
+# ----------------------------------------------------------------------
+# Coverage summary — every GPU port listed exactly once below.
+# ----------------------------------------------------------------------
+port_coverage:
+  total_gpu_named_ports: 46
+  breakdown:
+    clock_reset: 2
+    host_req_handshake: 2          # io_host_req_valid/ready
+    host_req_descriptor_fields: 19 # io_host_req_bits_* (see gpu_host_req_descriptor.yaml for full map)
+    host_rsp: 3                    # io_host_rsp_*
+    tl_a_channel: 9                # io_out_a_0_*
+    tl_d_channel: 7                # io_out_d_0_*
+    counters: 2                    # io_inst_cnt_0/1
+    misc_in: 2                     # io_cycle_cnt, io_icache_invalidate
+  check: "2+2+19+3+9+7+2+2 = 46 (matches GPU.sv lines 83-128)"
+
+# ----------------------------------------------------------------------
+# Signal-level manifest. `dir` is w.r.t. the GPU module.
+# ----------------------------------------------------------------------
+port_groups:
+
+  clock_reset:
+    note: "clk_gpgpu is the root clock; rst_gpgpu_n is async active-low, sampled/synchronized by M02."
+    signals:
+      - {name: clock,                dir: in,  width_bits: 1, clock: self,  reset: n/a,    required: true, note: "clk_gpgpu root"}
+      - {name: reset,                dir: in,  width_bits: 1, clock: async, reset: self,   required: true, note: "async active-high reset (Chisel convention; M02 inverts rst_gpgpu_n to drive this)"}
+
+  host_command_request:  # io_host_req_* — M08 gpgpu_cmd_csr_adapter drives this (21 ports: 2 handshake + 19 descriptor)
+    note: |
+      MMIO/host-ABI launch descriptor. M08's gpgpu_cmd_csr_adapter translates
+      AXI4-Lite writes into these. The 19 io_host_req_bits_* fields are mapped
+      1:1 to launch_shadow_window CSRs — see gpu_host_req_descriptor.yaml for
+      the full field map (atomicity groups, validation, CSR offsets).
+    consumed_by: "M08 gpgpu_cmd_csr_adapter"
+    signals:
+      # Handshake (2)
+      - {name: io_host_req_ready,                                             dir: out, width_bits: 1,    note: "GPU signals it can accept a workgroup"}
+      - {name: io_host_req_valid,                                             dir: in,  width_bits: 1,    note: "adapter asserts when launching one workgroup"}
+      # The 19 descriptor fields (full map in gpu_host_req_descriptor.yaml)
+      - {name: io_host_req_bits_host_wg_id,                                   dir: in,  width_bits: 32,   group: wg_id_group}
+      - {name: io_host_req_bits_host_num_wf,                                  dir: in,  width_bits: 4,    group: size_group}
+      - {name: io_host_req_bits_host_wf_size,                                 dir: in,  width_bits: 6,    group: size_group}
+      - {name: io_host_req_bits_host_start_pc,                                dir: in,  width_bits: 32,   group: pc_group}
+      - {name: io_host_req_bits_host_kernel_asid,                             dir: in,  width_bits: 16,   group: asid_group}
+      - {name: io_host_req_bits_host_kernel_size_3d_0,                        dir: in,  width_bits: 11,   group: grid_group}
+      - {name: io_host_req_bits_host_kernel_size_3d_1,                        dir: in,  width_bits: 11,   group: grid_group}
+      - {name: io_host_req_bits_host_kernel_size_3d_2,                        dir: in,  width_bits: 11,   group: grid_group}
+      - {name: io_host_req_bits_host_csr_knl,                                 dir: in,  width_bits: 32,   group: csr_group}
+      - {name: io_host_req_bits_host_vgpr_size_total,                         dir: in,  width_bits: 11,   group: gpr_group}
+      - {name: io_host_req_bits_host_sgpr_size_total,                         dir: in,  width_bits: 12,   group: gpr_group}
+      - {name: io_host_req_bits_host_lds_size_total,                          dir: in,  width_bits: 18,   group: gpr_group}
+      - {name: io_host_req_bits_host_vgpr_size_per_wf,                        dir: in,  width_bits: 11,   group: gpr_group}
+      - {name: io_host_req_bits_host_sgpr_size_per_wf,                        dir: in,  width_bits: 12,   group: gpr_group}
+      - {name: io_host_req_bits_host_pds_size_per_wf,                         dir: in,  width_bits: 18,   group: pds_group}
+      - {name: io_host_req_bits_host_pds_baseaddr,                            dir: in,  width_bits: 32,   group: addr_group}
+      - {name: io_host_req_bits_host_gds_baseaddr,                            dir: in,  width_bits: 32,   group: addr_group}
+      - {name: io_host_req_bits_host_gds_size_total,                          dir: in,  width_bits: 32,   group: addr_group}
+      - {name: io_host_req_bits_host_asid,                                    dir: in,  width_bits: 16,   group: asid_group}
+
+  host_command_response:  # io_host_rsp_* — M08 reads completions (3 ports)
+    note: "Completion / status. M08 surfaces these via M05 COMPLETION_* CSRs."
+    consumed_by: "M08 gpgpu_cmd_csr_adapter"
+    signals:
+      - {name: io_host_rsp_ready,                                             dir: in,  width_bits: 1,    note: "adapter drives ready when it can accept a wf_done"}
+      - {name: io_host_rsp_valid,                                             dir: out, width_bits: 1,    note: "GPU pulses when a warp completes"}
+      - {name: io_host_rsp_bits_inflight_wg_buffer_host_wf_done_wg_id,        dir: out, width_bits: 32,   note: "wg_id whose last warp completed; correlate to host_wg_id"}
+
+  memory_tile_request:  # io_out_a_0_* — GPU → DRAM (9 ports)
+    note: |
+      GPU tile-link-like memory request (A-channel). M08 gpgpu_tl_to_axi_mem_adapter
+      packs each beat into a single-beat AXI4 transaction (ARLEN=AWLEN=0, WLAST=1).
+      Raw source[15:0] is preserved through the 16-entry scoreboard into AXI ID
+      0x00..0x0F (SYS-046). TL-UL opcode/param semantics documented in
+      gpu_host_req_descriptor.yaml tl_a_channel.
+    consumed_by: "M08 gpgpu_tl_to_axi_mem_adapter + source_id_remap_scoreboard"
+    raw_source_width_bits: 16
+    wpb_boundary: "WPB-01"
+    signals:
+      - {name: io_out_a_0_ready,                                              dir: in,  width_bits: 1,     note: "mem-side ready (adapter drives via tl_to_axi FSM)"}
+      - {name: io_out_a_0_valid,                                              dir: out, width_bits: 1,     note: "GPU has a beat"}
+      - {name: io_out_a_0_bits_opcode,                                        dir: out, width_bits: 3,     note: "TL-UL opcode"}
+      - {name: io_out_a_0_bits_size,                                          dir: out, width_bits: 7,     note: "log2 beat size"}
+      - {name: io_out_a_0_bits_source,                                        dir: out, width_bits: 16,    note: "raw source (preserved by scoreboard)"}
+      - {name: io_out_a_0_bits_address,                                       dir: out, width_bits: 32}
+      - {name: io_out_a_0_bits_mask,                                          dir: out, width_bits: 128,   note: "byte-enable mask for 1024-bit beat"}
+      - {name: io_out_a_0_bits_data,                                          dir: out, width_bits: 1024}
+      - {name: io_out_a_0_bits_param,                                         dir: out, width_bits: 3,     note: "TL-UL param"}
+
+  memory_tile_response:  # io_out_d_0_* — DRAM → GPU (7 ports)
+    note: "DRAM response back to GPU. M08 gpgpu_tl_to_axi_mem_adapter unpacks from AXI4 R-channel."
+    consumed_by: "M08 gpgpu_tl_to_axi_mem_adapter"
+    wpb_boundary: "WPB-01"
+    signals:
+      - {name: io_out_d_0_ready,                                              dir: out, width_bits: 1,     note: "GPU ready for response"}
+      - {name: io_out_d_0_valid,                                              dir: in,  width_bits: 1,     note: "mem-side response valid"}
+      - {name: io_out_d_0_bits_opcode,                                        dir: in,  width_bits: 3,     note: "TL-UL opcode (AccessAck / AccessAckData)"}
+      - {name: io_out_d_0_bits_size,                                          dir: in,  width_bits: 7}
+      - {name: io_out_d_0_bits_source,                                        dir: in,  width_bits: 16,    note: "echoed raw source (must match scoreboard)"}
+      - {name: io_out_d_0_bits_data,                                          dir: in,  width_bits: 1024}
+      - {name: io_out_d_0_bits_param,                                         dir: in,  width_bits: 3}
+
+  status_perf_counters:  # 4 ports: 2 OUTPUTS (inst_cnt) + 2 INPUTS (cycle_cnt, icache_inv)
+    note: |
+      inst_cnt_0/1 are SM instruction counters (OUTPUTS of GPU).
+      cycle_cnt is an external free-running cycle counter fed INTO the GPU (INPUT).
+      icache_invalidate is a pulse INPUT to GPU.
+      M08 gpgpu_status_perf_adapter surfaces all four to M05 CSRs.
+    consumed_by: "M08 gpgpu_status_perf_adapter"
+    signals:
+      - {name: io_inst_cnt_0,         dir: out, width_bits: 32,  note: "SM0 instruction counter (OUTPUT of GPU)"}
+      - {name: io_inst_cnt_1,         dir: out, width_bits: 32,  note: "SM1 instruction counter (OUTPUT of GPU)"}
+      - {name: io_cycle_cnt,          dir: in,  width_bits: 20,  note: "external cycle counter (INPUT to GPU)"}
+      - {name: io_icache_invalidate,  dir: in,  width_bits: 1,   note: "pulse: invalidate GPU i-cache (INPUT to GPU)"}
+
+# ----------------------------------------------------------------------
+# WPB-01 boundary (raw port to skid/register; SYS-021/031)
+# ----------------------------------------------------------------------
+wpb_01_contract:
+  boundary: "GPU.io_out_a_0 / io_out_d_0 ↔ gpgpu_tl_to_axi_mem_adapter input skid/register"
+  rule: "M08 adds a 1-cycle skid/register at the adapter input; the raw core port itself is NEVER modified (SYS-021/031)."
+  multicycle_in_mas_json: "path_exceptions[] WPB-01 cycles=1 same-domain clk_gpgpu"
+
+# ----------------------------------------------------------------------
+# Direction self-check (C-15/2f)
+# ----------------------------------------------------------------------
+direction_corrections_vs_v1:
+  - port: io_cycle_cnt
+    was: out
+    now: in
+    reason: "GPU.sv line 127: `input [19:0] io_cycle_cnt` — external cycle counter into GPU"
+  - port: io_icache_invalidate
+    was: out
+    now: in
+    reason: "GPU.sv line 128: `input io_icache_invalidate` — pulse into GPU"
+  - port: io_inst_cnt_0
+    was: ambiguous
+    now: out
+    reason: "GPU.sv line 125: `output [31:0] io_inst_cnt_0`"
+  - port: io_inst_cnt_1
+    was: ambiguous
+    now: out
+    reason: "GPU.sv line 126: `output [31:0] io_inst_cnt_1`"
+
+# ----------------------------------------------------------------------
+# Out of scope (preserved — these are NOT signal-level port omissions)
+# ----------------------------------------------------------------------
+not_in_scope:
+  - "Core-internal timing / floorplan (frozen)."
+  - "Coverage of core internals (excluded from denominator per SYS-058)."
+  - "Core-internal (intra-GPU) wires that are not module ports."
+
+evidence_status: authoritative_frozen_boundary

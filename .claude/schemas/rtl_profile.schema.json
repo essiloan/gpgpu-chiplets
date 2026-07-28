@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_profile.schema.json",
+  "title": "RTL Profile (cadence_harness)",
+  "description": "Orthogonal claim axes for one bba-guru-rtl run. Splits the caliber of RTL evidence so each axis is gated on ITS OWN evidence and a syntax-only pass can never masquerade as a formally-linted release. validate_rtl_profile.py enforces the per-axis required-evidence rules and the axes feed the evidence_grade ladder in rtl_stage_envelope. Mirrors synthesis_profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["syntax_style", "compile_elab", "superlint", "cdc_intent", "release_claim"],
+  "properties": {
+    "syntax_style": {"type": "string", "enum": ["off", "advisory", "required"], "description": "Fast syntax/style pre-pass (slang --lint-only / regex). advisory = run but non-blocking; required = must pass."},
+    "compile_elab": {"type": "string", "enum": ["required", "advisory", "disabled"], "description": "Top-level compile/elaboration. required = integrated top must elaborate clean (0 PORTSHORT/MULTIDRIVEN); advisory = run non-blocking; disabled = not run (caps evidence_grade below compile-elaborated)."},
+    "superlint": {"type": "string", "enum": ["disabled", "structural", "formal"], "description": "Deep lint caliber. disabled = none; structural = JasperGold/xrun structural superlint (evidence_grade ceiling superlint-structural); formal = formal-proof lint (ceiling superlint-formal)."},
+    "cdc_intent": {"type": "string", "enum": ["off", "inventory", "structural"], "description": "CDC/RDC handling at RTL stage. off = none; inventory = crossing inventory only; structural = structural CDC checks (JasperGold CDC)."},
+    "release_claim": {"type": "string", "enum": ["compile-only", "structural-lint", "formal-lint"], "description": "The strongest claim this run may promote. compile-only = elaboration clean; structural-lint = compile + structural superlint clean; formal-lint = compile + formal superlint clean. Must be consistent with the superlint/compile_elab axes."}
+  }
+}

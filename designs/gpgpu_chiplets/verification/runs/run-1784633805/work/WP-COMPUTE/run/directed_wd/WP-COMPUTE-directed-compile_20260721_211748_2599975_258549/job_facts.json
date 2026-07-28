@@ -1,0 +1,13 @@
+{
+  "failure_class": "assertion_failure",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/directed_wd/WP-COMPUTE-directed-compile_20260721_211748_2599975_258549",
+  "replay_script": "designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-COMPUTE/run/directed_wd/WP-COMPUTE-directed-compile_20260721_211748_2599975_258549/replay.sh"
+}

@@ -1,0 +1,33 @@
+{
+  "test_id": "T-LINK-200-TO-205",
+  "top": "tb_hipi_ctrl_cdc_bridge",
+  "build_status": "PASS",
+  "build_rc": 0,
+  "sim_status": "PASS",
+  "sim_rc": 0,
+  "markers": {
+    "test_begin_count": 6,
+    "test_begin_ids": [
+      "T-LINK-200",
+      "T-LINK-201",
+      "T-LINK-202",
+      "T-LINK-203",
+      "T-LINK-204",
+      "T-LINK-205"
+    ],
+    "check_count": 11,
+    "check_pass": 11,
+    "check_fail": 0,
+    "check_warn": 0,
+    "end_count": 1,
+    "final_verdict": "PASS",
+    "final_errors": 0,
+    "final_warnings": 0
+  },
+  "coverage": {
+    "cov_data_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/sim_work/tb_hipi_ctrl_cdc_bridge/coverage.dat",
+    "aggregate_rc": 1,
+    "aggregate_tail": "\n---STDERR---\n%Error: Invalid option: --json\n        ... See the manual at https://verilator.org/verilator_doc.html?v=5.050 for more assistance.\n\n[runner proc rc=0 result_rc=1]"
+  },
+  "sim_log_tail": "returns_defined_data status=PASS count=3\nBB_TEST_BEGIN test_id=T-LINK-202 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=202_three_serial_writes_complete_no_hang status=PASS count=4\nBB_TEST_BEGIN test_id=T-LINK-203 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=203_ff_code_zero_below_threshold status=PASS count=5\nBB_CHECK name=203_ff_payload_event_code_0xEF_at_119_112 status=PASS count=6\nBB_CHECK name=203_ff_seq_0xDEAD0013_at_151_120 status=PASS count=7\nBB_CHECK name=203_ff_reqid_0x0D_at_111_104 status=PASS count=8\nBB_CHECK name=203_old_check_151_144_was_wrong_field status=PASS count=9\nBB_TEST_BEGIN test_id=T-LINK-204 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=204_link_event_propagates_sys status=PASS count=10\nBB_TEST_BEGIN test_id=T-LINK-205 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=205_snapshot_captured_on_link_event status=PASS count=11\nBB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=10602000\n- /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/src/tb_hipi_ctrl_cdc_bridge.sv:388: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 11us; walltime 0.033 s; speed 320.478 us/s\n- Verilator: cpu 0.033 s on 1 threads; allocated 21 MB\n\n---STDERR---\n\n[runner proc rc=0 result_rc=0]"
+}

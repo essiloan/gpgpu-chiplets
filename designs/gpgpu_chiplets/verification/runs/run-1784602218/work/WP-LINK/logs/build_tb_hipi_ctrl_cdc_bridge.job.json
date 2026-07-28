@@ -1,0 +1,15 @@
+{
+  "job_id": "build_tb_hipi_ctrl_cdc_bridge",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable 2>/dev/null; exec /home/s8/.local/bin/verilator --binary --timing -Wno-fatal -Wno-WIDTHEXPAND -Wno-UNOPTFLAT -Wno-UNUSEDPARAM -Wno-UNUSED -Wno-DECLFILENAME -Wno-MULTIDRIVEN -Wno-INITIALDLY -Wno-PINMISSING -Wno-IMPLICIT -Wno-CASEINCOMPLETE -Wno-PINCONNECTEMPTY -CFLAGS -fcoroutines -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/sim_work/tb_hipi_ctrl_cdc_bridge/filelist.f --top-module tb_hipi_ctrl_cdc_bridge -Mdir /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/sim_work/tb_hipi_ctrl_cdc_bridge/obj --build-jobs 4 -o /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/sim_work/tb_hipi_ctrl_cdc_bridge/Vtb_hipi_ctrl_cdc_bridge"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/sim_work/tb_hipi_ctrl_cdc_bridge",
+  "timeout_s": 240,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/logs",
+  "expect_rc": 0
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "module_id": "M17",
+  "module_name": "dft_scan_mbist_controller",
+  "package_id": "wp-module-contracts-dft",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "domain": "scan_clk/functional",
+  "parent_module": "M01",
+  "role": "DFT scan insertion control, on-chip clocking (OCC), MBIST controller; mode arbitration for all destructive test operations",
+  "requirement_refs": ["SYS-057", "SYS-078"],
+  "user_decisions_applied": ["UD-003", "UD-005"],
+
+  "ports": {
+    "scan_interface": [
+      {"name": "scan_enable", "direction": "output", "width": 1, "description": "Global scan enable to all scan chains"},
+      {"name": "scan_in", "direction": "input", "width": "TBD (evidence-sized)", "description": "External scan channel inputs; width determined by post-insertion sizing report"},
+      {"name": "scan_out", "direction": "output", "width": "TBD (evidence-sized)", "description": "External scan channel outputs; width matches scan_in"},
+      {"name": "scan_clk", "direction": "input", "width": 1, "description": "Shift clock for scan chains (planning ceiling: 50 MHz, actual limited by pad/chain/power/ATE)"},
+      {"name": "scan_rst_n", "direction": "input", "width": 1, "description": "Scan mode reset; controllable during shift/capture without destroying scan state"}
+    ],
+    "occ_interface": [
+      {"name": "occ_clk_sys_bypass", "direction": "output", "width": 1, "description": "OCC bypass/control for clk_sys domain"},
+      {"name": "occ_clk_gpgpu_bypass", "direction": "output", "width": 1, "description": "OCC bypass/control for clk_gpgpu domain"},
+      {"name": "occ_clk_mem_bypass", "direction": "output", "width": 1, "description": "OCC bypass/control for clk_mem domain"},
+      {"name": "occ_clk_hipi_bypass", "direction": "output", "width": 1, "description": "OCC bypass/control for clk_hipi domain"},
+      {"name": "occ_capture_pulse", "direction": "output", "width": 4, "description": "Per-domain at-speed capture pulse (one per 500 MHz root)"}
+    ],
+    "mbist_interface": [
+      {"name": "mbist_start", "direction": "output", "width": "TBD (per-instance)", "description": "Per-memory-instance MBIST start; count determined by memory inventory"},
+      {"name": "mbist_done", "direction": "input", "width": "TBD (per-instance)", "description": "Per-instance MBIST completion"},
+      {"name": "mbist_fail", "direction": "input", "width": "TBD (per-instance)", "description": "Per-instance MBIST fail indication"},
+      {"name": "mbist_first_fail_addr", "direction": "input", "width": "TBD", "description": "First-fail address for diagnosis"},
+      {"name": "mbist_first_fail_data", "direction": "input", "width": "TBD", "description": "First-fail expected vs actual data"},
+      {"name": "mbist_multiple_fail", "direction": "input", "width": "TBD (per-instance)", "description": "More than one failure detected"}
+    ],
+    "mode_control": [
+      {"name": "test_mode", "direction": "input", "width": 3, "description": "One-hot/safe-encoded mode select; latched at POR/test-lifecycle window; NOT async combinational mux or SW-writable"},
+      {"name": "test_mode_active", "direction": "output", "width": 1, "description": "Any destructive test mode active (to system quiesce logic)"},
+      {"name": "functional_clamp", "direction": "output", "width": 1, "description": "Assert functional output clamp during destructive test"}
+    ],
+    "instrument_access": [
+      {"name": "instrument_tdr_in", "direction": "input", "width": 1, "description": "Serial control from M16 INSTRUMENT_ACCESS gateway"},
+      {"name": "instrument_tdr_out", "direction": "output", "width": 1, "description": "Serial status back to M16"},
+      {"name": "instrument_sel", "direction": "input", "width": 1, "description": "INSTRUMENT_ACCESS instruction active from M16"}
+    ],
+    "system_control": [
+      {"name": "lifecycle_state", "direction": "input", "width": 2, "description": "TEST/DEV/LOCKED from M04; destructive test requires TEST"},
+      {"name": "quiesce_done", "direction": "input", "width": 1, "description": "All AXI/GPGPU/HIPI/DRAM drained and safe for destructive test"},
+      {"name": "test_epoch", "direction": "output", "width": 8, "description": "Incremented on each test entry/exit cycle"},
+      {"name": "test_fault_sticky", "direction": "output", "width": 1, "description": "Illegal multi-mode or guard failure; fail-closed sticky"}
+    ]
+  },
+
+  "fsm": {
+    "type": "DFT mode controller (one-hot safe arbiter)",
+    "modes": [
+      "MISSION",
+      "JTAG_BOUNDARY",
+      "SCAN_SHIFT",
+      "SCAN_CAPTURE",
+      "MEMORY_TEST",
+      "STACK_INTERCONNECT_TEST",
+      "HIPI_PHY_LINK_TEST"
+    ],
+    "reset_state": "MISSION",
+    "entry_guards": [
+      "lifecycle_state == TEST",
+      "test strap latched at POR window",
+      "quiesce_done == 1 (AXI/GPGPU/HIPI/DRAM drained)",
+      "DRAM refresh policy set (continue/self-refresh/test-takeover)",
+      "functional_clamp asserted",
+      "scan/test clock qualified",
+      "test request sequence + topology/profile/build digest match"
+    ],
+    "illegal_multi_mode": "fail-closed: maintain functional clamp, stop capture/action, assert test_fault_sticky",
+    "exit_sequence": [
+      "stop engine",
+      "immutable result snapshot",
+      "clear scan_enable/test overrides/segment enables",
+      "assert affected functional resets",
+      "invalidate affected caches/queues/memory content",
+      "restore functional clock/reset muxes",
+      "rerun DRAM init/HIPI training if affected",
+      "increment test_epoch",
+      "rerun compatibility checks",
+      "allow normal INITIALIZING -> OPERATIONAL"
+    ]
+  },
+
+  "scan_architecture": {
+    "evidence_sized_only": true,
+    "frozen_values": "NONE — all below are TBD until post-insertion evidence",
+    "partition_count": "TBD (determined by clock/reset/power/physical/hierarchy/blackbox/shift-power/tester inputs)",
+    "external_channels": "TBD (determined by sizing report)",
+    "chains_per_partition": "TBD",
+    "compression_ratio": "TBD",
+    "max_chain_length": "TBD",
+    "coverage_target_stuck_at": "TBD-blocking (no denominator, no ATPG baseline, no quality/cost owner yet)",
+    "coverage_target_transition": "TBD-blocking",
+    "sizing_inputs": [
+      "clock/reset domain and reset controllability",
+      "power domain/isolation/retention intent",
+      "physical floorplan/congestion region",
+      "hierarchical wrapper/core pattern reuse boundary",
+      "memory/analog/PHY/blackbox boundary",
+      "shift/capture power budget and simultaneous partition schedule",
+      "tester channel, memory, frequency, and total test-time budget"
+    ],
+    "clock_rules": [
+      "Each 500 MHz functional root has independent OCC",
+      "At-speed capture uses corresponding qualified functional source, not async scan_clk",
+      "Four roots default asynchronous; cross-domain paths are NOT synchronous transition-ATPG targets",
+      "Chain preference: same clock/reset/power domain; cross-domain requires characterized lockup + hold analysis",
+      "Project-owned ICG uses characterized test enable/bypass"
+    ],
+    "frozen_gpgpu_strategy": "Evaluate netlist-level scan at synthesized gate level; frozen source RTL not modified; hierarchical/flat insertion feasibility first; only tool/IP/waiver-accepted objects excluded from denominator"
+  },
+
+  "mbist_architecture": {
+    "evidence_sized_only": true,
+    "memory_inventory": "TBD — requires synthesis mapping to classify inferred SRAM vs flop bank vs compiled macro",
+    "algorithm_candidates": ["March C-", "checkerboard", "walking", "address uniqueness"],
+    "algorithm_selection": "Per-instance based on fault model, port architecture, compiler, retention/coupling",
+    "multi_port_handling": "Port-conflict fault model required for multi-port register files; single-port March names not directly reused",
+    "destructive_policy": "On completion/abort: affected cache/RF/queue/DRAM content invalidated; must reinitialize before mission use",
+    "repair_status": "BIRA/BISR deferred — no spare architecture/delivery/fuse/NVM evidence; default repair-disabled",
+    "flop_bank_policy": "Logic scan/ATPG; NEVER MBIST for standard-cell flop banks, small queues, or ordinary CSR regardless of naming"
+  },
+
+  "counters": [],
+
+  "modus_not_on_path_disclosure": {
+    "engine_status": "MODUS_NOT_ON_PATH",
+    "manufacturing_test_claim": "prohibited",
+    "netlist_transform": "none",
+    "impact": "Scan chain sizing, ATPG coverage, DFT DRC, and pattern generation all require Modus or equivalent; currently unavailable"
+  },
+
+  "blockers": [
+    {
+      "id": "OI-DFT-001",
+      "parameter": "scan chain width/topology/pin-mux (AMB-007)",
+      "owner": "implementation (post-synthesis DFT insertion)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Post-insertion DFT report from Modus or equivalent: chain count, length, compression, external channels, DRC clean",
+      "fail_closed_behavior": "scan_in/scan_out widths remain TBD; no scan patterns can be generated; scan coverage = unknown"
+    },
+    {
+      "id": "OI-DFT-002",
+      "parameter": "ATPG coverage denominator and exclusion list (AMB-008)",
+      "owner": "implementation (post-insertion ATPG)",
+      "close_by_gate": "pattern-generated-and-qualified",
+      "evidence_needed": "Blackbox/X/exclusion enumeration from ATPG tool; per-fault-model denominator breakdown",
+      "fail_closed_behavior": "Coverage targets remain TBD-blocking; no percentage can be claimed; no quality/yield assertion possible"
+    },
+    {
+      "id": "OI-DFT-003",
+      "parameter": "All DFT width/partition/compression values (AMB-009)",
+      "owner": "implementation (evidence-sized post-insertion report)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Unified sizing report with all fields: partition_count, chains, compression, channel_count, chain_length stats, ATE memory/time, power estimate",
+      "fail_closed_behavior": "DFT architecture remains intent-only; ALL numeric parameters are TBD; no test-time or ATE planning possible"
+    },
+    {
+      "id": "OI-DFT-005",
+      "parameter": "Memory inventory classification (compiled macro vs inferred vs flop bank)",
+      "owner": "implementation (post-synthesis mapping)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Synthesis memory mapping report classifying each instance; compiler test models for compiled macros",
+      "fail_closed_behavior": "MBIST instance count and algorithm remain TBD; per-instance test method unresolved"
+    }
+  ],
+
+  "design_rules": [
+    "test_mode is POR/test-lifecycle latched; NOT async combinational mux or SW-writable runtime bit",
+    "Illegal multi-mode combination is fail-closed (sticky fault, maintain clamp, stop action)",
+    "Exit sequence cannot skip steps; no direct TEST -> OPERATIONAL jump",
+    "Post-test invalidates ALL affected state/data/ownership; must reinitialize",
+    "Scan shift and capture have separate toggle/power/IR-drop budgets (evidence required)",
+    "LBIST is deferred/not-selected; no in-field safety requirement or PRPG/MISR/aliasing evidence",
+    "Test point insertion requires coverage-analysis justification + timing/area/power/LEC evidence",
+    "Cross-domain scan chains require characterized lockup elements + launch/capture edge + hold analysis"
+  ]
+}

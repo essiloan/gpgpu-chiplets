@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "design": "gpgpu_chiplets",
+  "verif_candidate_id": "VER-C-RTL-C-0021",
+  "run_tag_source": "run-1784662084",
+  "lane": "C",
+  "task": "P_SCHED_SINGLE_EMIT / WCEQUIV / MR1 explicit final status \u2014 no silent disappear",
+  "policy": "every must_prove / carried_open item must have an explicit final status with evidence file:line; items must NOT be silently merged or dropped",
+  "items": {
+    "P_SCHED_SINGLE_EMIT": {
+      "scope": "the property is declared in two partitions (WCEQUIV byte-identity carry + WCOMPLETION fresh attempt); each partition's status is reported separately",
+      "occurrences": [
+        {
+          "partition": "WCEQUIV",
+          "property_id": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+          "status": "undetermined",
+          "must_prove": true,
+          "kind": "assert",
+          "carry_forward_from": "RTL-C-0020/run-1784633805",
+          "carry_forward_reason": "byte-identical M14+M15+abstraction+fpv_top",
+          "proven_on_rtlc0021_canonical_bytes": false,
+          "evidence": {
+            "file": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCEQUIV/verification_formal_result.json",
+            "location": "properties[923]",
+            "exact_object": {
+              "property_id": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+              "kind": "assert",
+              "must_prove": true,
+              "status": "undetermined",
+              "carry_forward_from": "RTL-C-0020/run-1784633805",
+              "carry_forward_reason": "byte-identical M14+M15+abstraction+fpv_top"
+            }
+          }
+        },
+        {
+          "partition": "WCOMPLETION",
+          "property_id": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+          "status": "not_run",
+          "must_prove": true,
+          "kind": "assert",
+          "carry_forward_from": null,
+          "proven_on_rtlc0021_canonical_bytes": false,
+          "evidence": {
+            "file": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCOMPLETION/verification_formal_result.json",
+            "location": "properties[7]",
+            "exact_object": {
+              "property_id": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+              "kind": "assert",
+              "must_prove": true,
+              "status": "not_run"
+            },
+            "note": "STALE per-partition JSON; WCOMPLETION procs wall-clock-killed at 60min before this property was reached"
+          }
+        }
+      ],
+      "parent_must_open_entries": [
+        {
+          "property_id": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+          "partition": "WCEQUIV",
+          "status": "undetermined"
+        },
+        {
+          "property_id": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+          "partition": "WCOMPLETION",
+          "status": "undetermined"
+        }
+      ],
+      "fanin_must_prove_unproven_membership": true,
+      "final_status_verdict": "OPEN (undetermined via WCEQUIV carry-forward; not_run in WCOMPLETION fresh attempt). NOT machine-PROVEN on RTL-C-0021 canonical bytes. The property is carried forward from RTL-C-0020 under byte-identity claim.",
+      "silent_disappear": false
+    },
+    "WCEQUIV_partition": {
+      "mode": "byte-identity-carry-forward",
+      "final_status": "100% carry-forward from RTL-C-0020 (byte-identity); NOT run this round",
+      "total": 924,
+      "carry_forward_count": 924,
+      "fresh_count": 0,
+      "by_status": {
+        "proven": 458,
+        "covered": 62,
+        "falsified": 2,
+        "undetermined": 402
+      },
+      "run_evidence": {
+        "jgproject_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCEQUIV/jgproject/",
+        "jgproject_dir_empty": true,
+        "src_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCEQUIV/src/",
+        "src_dir_empty": true,
+        "harvest_file_present": false
+      },
+      "byte_identity_verification": {
+        "rtl_c0020_vs_rtl_c0021_dram_stack_controller_sha256": "abbb8ad60423f569495ee33e315523cf8e1d45fa1c016ff4fabadb1d6dfe126d (both)",
+        "rtl_c0020_vs_rtl_c0021_dram_stack_blackbox_sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f (both)",
+        "sole_rtl_c0021_delta_file": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv (M11 CDC; orthogonal to M14/M15 write-completion)"
+      },
+      "final_status_verdict": "STABLE-BUT-OPEN: WCEQUIV was not re-run; all 924 properties carried forward. Of these, 458 proven + 62 covered + 2 falsified are closed (522/924); 402 undetermined remain OPEN debt. The carry-forward itself is legitimate (byte-identity verified) but does not discharge OPEN debt.",
+      "silent_disappear": false
+    },
+    "MR1": {
+      "property_id": "wp_wcmr1_fpv_top.P_ALLOC_NO_LIVE_REUSE",
+      "partition": "WCMR1",
+      "status": "undetermined",
+      "engine": "time-limited",
+      "evidence": {
+        "file": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCMR1/verification_formal_result.json",
+        "location": "properties[0]",
+        "exact_object": {
+          "property_id": "wp_wcmr1_fpv_top.P_ALLOC_NO_LIVE_REUSE",
+          "status": "undetermined",
+          "engine": "time-limited"
+        }
+      },
+      "parent_carried_open_debt_entry": [
+        {
+          "id": "MR1",
+          "kind": "read-path tag_index mutation equivalence",
+          "status": "open",
+          "machine_evidence": "UNDETERMINED (WCMR1 P_ALLOC_NO_LIVE_REUSE trace attempts >3300, >120s/prop; per-property time limit not enforced; terminated by wall-clock)",
+          "binding": "WCMR1 wp_wcmr1_fpv_top.P_ALLOC_NO_LIVE_REUSE",
+          "carried_since": "RTL-C-0019 round"
+        }
+      ],
+      "fanin_must_prove_unproven_membership": true,
+      "independence_from_typed_debt": {
+        "G_BIND": "MR1 is INDEPENDENT \u2014 G_BIND is the per-index bit<->ghost membership lemma in WCOMPLETION g_gbind[N].genblk1.GBIND_LEMMA_0 series; MR1 is the read-path tag_index mutation equivalence in WCMR1. Different partition, different proof task, different carry-since (MR1 carried since RTL-C-0019, G_BIND since RTL-C-0018).",
+        "P4_CREDIT_CONSERVATION": "MR1 is INDEPENDENT \u2014 P4 is a credit-conservation invariant in WCOMPLETION; MR1 is read-path tag_index reuse.",
+        "A_NO_MW2_COLLISION": "MR1 is INDEPENDENT \u2014 A_NO_MW2 is a no-mutation-MW2 write-collision assumption in WCOMPLETION; MR1 is read-path.",
+        "A_NO_MW4_DUEFULL": "MR1 is INDEPENDENT \u2014 A_NO_MW4 is a no-mutation-MW4 due-full assumption in WCOMPLETION; MR1 is read-path.",
+        "verdict": "MR1 is a distinct carried_open_debt entry (id='MR1') in parent verif_formal_report.json; it is NOT merged into G_BIND / P4_CREDIT / A_NO_MW2 / A_NO_MW4. The four typed-debt items belong to the WCOMPLETION write-completion proofs; MR1 belongs to the WCMR1 read-path mutation partition.",
+        "parent_carried_open_debt_ids": [
+          "G_BIND",
+          "P4_CREDIT_CONSERVATION",
+          "A_NO_MW2_COLLISION",
+          "A_NO_MW4_DUEFULL",
+          "MR1",
+          "WCOMPLETION",
+          "WCMR1"
+        ]
+      },
+      "final_status_verdict": "OPEN (UNDETERMINED, engine=time-limited). MR1 remains a distinct, unmerged OPEN debt item.",
+      "silent_disappear": false
+    }
+  },
+  "task3_summary": "All three items have explicit final status with file:line evidence; NONE has silently disappeared; MR1 is explicitly INDEPENDENT of the four typed-debt items (G_BIND / P4_CREDIT_CONSERVATION / A_NO_MW2_COLLISION / A_NO_MW4_DUEFULL)."
+}

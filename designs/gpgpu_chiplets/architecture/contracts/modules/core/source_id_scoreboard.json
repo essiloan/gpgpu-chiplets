@@ -1,0 +1,94 @@
+{
+  "module_id": "M08-sub-01",
+  "module_name": "source_id_scoreboard",
+  "package_id": "wp-module-contracts-core",
+  "description": "16-entry source/requester ID mapping; maps 16-bit TileLink source to 8-bit AXI ID (0x00-0x0F); enforces one-live-transaction-per-ID",
+  "parent_module": "M08 (gpgpu_subsystem_wrapper, inside gpgpu_tl_to_axi_mem_adapter)",
+  "clock_domain": "clk_gpgpu",
+  "reset": {
+    "signal": "rst_gpgpu_n",
+    "polarity": "active_low",
+    "style": "async_assert_sync_release"
+  },
+  "parameters": {
+    "MAX_OUTSTANDING": 16,
+    "RAW_SOURCE_WIDTH": 16,
+    "AXI_ID_WIDTH": 8,
+    "AXI_ID_RANGE": "0x00..0x0F"
+  },
+  "ports": [
+    {"name": "clk", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "clock"},
+    {"name": "rst_n", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "reset"},
+    {"name": "alloc_valid", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "valid-ready"},
+    {"name": "alloc_ready", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "valid-ready"},
+    {"name": "alloc_source", "direction": "input", "width": 16, "domain": "clk_gpgpu", "protocol": "valid-ready"},
+    {"name": "alloc_rw", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "valid-ready"},
+    {"name": "alloc_size", "direction": "input", "width": 7, "domain": "clk_gpgpu", "protocol": "valid-ready"},
+    {"name": "alloc_opcode", "direction": "input", "width": 3, "domain": "clk_gpgpu", "protocol": "valid-ready"},
+    {"name": "alloc_id", "direction": "output", "width": 8, "domain": "clk_gpgpu", "protocol": "valid-ready"},
+    {"name": "release_valid", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "valid-only"},
+    {"name": "release_id", "direction": "input", "width": 8, "domain": "clk_gpgpu", "protocol": "valid-only"},
+    {"name": "release_is_last", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "valid-only"},
+    {"name": "lookup_id", "direction": "input", "width": 8, "domain": "clk_gpgpu", "protocol": "combinational"},
+    {"name": "lookup_source", "direction": "output", "width": 16, "domain": "clk_gpgpu", "protocol": "combinational"},
+    {"name": "lookup_valid", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "combinational"},
+    {"name": "full", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "status"},
+    {"name": "occupancy", "direction": "output", "width": 5, "domain": "clk_gpgpu", "protocol": "status"},
+    {"name": "epoch_reset", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "control"}
+  ],
+  "entry_fields": [
+    {"name": "source", "width": 16, "description": "Full 16-bit TileLink source preserved"},
+    {"name": "rw", "width": 1, "description": "0=read, 1=write"},
+    {"name": "size", "width": 7, "description": "TileLink size field"},
+    {"name": "opcode", "width": 3, "description": "TileLink A-channel opcode"},
+    {"name": "epoch", "width": 8, "description": "Reset epoch tag"},
+    {"name": "error_ctx", "width": 2, "description": "Error context (00=none, 01=resp_err, 10=timeout, 11=reserved)"},
+    {"name": "valid", "width": 1, "description": "Entry occupied"}
+  ],
+  "source_id_semantics": {
+    "source_15": "Must be 0 in current profile (asserted)",
+    "source_14": "SM select (distinguishes 2 SMs)",
+    "source_13_0": "Local source; L2 fill/read uses MSHR indices (observed subset 0..31)",
+    "preservation_rule": "Full 16-bit value MUST be preserved and returned with response; NEVER truncated to 8-bit AXI ID"
+  },
+  "instances": [],
+  "fsm": null,
+  "counters": [
+    {"name": "occupancy", "width": 5, "threshold": 16, "compare_op": ">=", "note": "Occupancy counter; width 5 > log2(16)=4; full asserted when occupancy >= 16"}
+  ],
+  "cdc_interfaces": [],
+  "transactions": [
+    {
+      "name": "id_allocate",
+      "type": "request_response",
+      "description": "Allocate free AXI ID slot, store full source; backpressure via alloc_ready when full"
+    },
+    {
+      "name": "id_release",
+      "type": "notification",
+      "description": "Release slot on terminal B handshake (write) or terminal R+RLAST handshake (read)"
+    }
+  ],
+  "invariants": [
+    "At most 16 entries occupied at any time",
+    "No AXI ID reuse before terminal response (BVALID for write, RVALID+RLAST for read)",
+    "epoch_reset drains or quarantines; direct clear + ID reuse prohibited",
+    "alloc_ready deasserted iff occupancy >= 16 (backpressure, no GPU modification)",
+    "source[15] == 0 assertion (current profile guard)"
+  ],
+  "dft_hooks": {
+    "scan": true,
+    "bist": false
+  },
+  "verification_obligations": [
+    "Formal: prove occupancy never exceeds 16",
+    "Formal: prove no double-allocation of same AXI ID",
+    "Formal: prove full 16-bit source round-trip (alloc_source == lookup_source for same ID)",
+    "Formal: prove release only on terminal handshake",
+    "Formal: prove epoch_reset quarantines in-flight (no stale lookup after reset)",
+    "Functional: 16 concurrent outstanding transactions sustained under backpressure",
+    "Assertion: source[15] == 0 (profile guard)"
+  ],
+  "blockers": [],
+  "requirement_refs": ["SYS-015", "SYS-022", "SYS-052"]
+}

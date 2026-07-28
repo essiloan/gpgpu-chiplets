@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "self_test_status": "partial",
+  "build": {
+    "job_id": "wp-compute-build-001",
+    "rc": 0,
+    "duration_s": 23.489,
+    "timed_out": false,
+    "engine": "verilator",
+    "engine_version": "5.050",
+    "engine_path": "/home/s8/.local/bin/verilator",
+    "gcc_toolset": "gcc-toolset-13",
+    "flags_summary": "--binary --timing -CFLAGS -fcoroutines --coverage --assert -Wall",
+    "result": "pass"
+  },
+  "sim": {
+    "job_id": "wp-compute-sim-002",
+    "rc": 0,
+    "duration_s": 0.149,
+    "timed_out": false,
+    "sim_time_fs": 1923000,
+    "result": "partial",
+    "markers_fired": true
+  },
+  "test_results": [
+    {"test_id": "TC-COMPUTE-001", "verdict": "pass",  "errors": 0, "sim_time_fs": 155000},
+    {"test_id": "TC-COMPUTE-002", "verdict": "fail",  "errors": 2, "sim_time_fs": 357000,  "finding_ref": "F-COMPUTE-STATUS-CDC"},
+    {"test_id": "TC-COMPUTE-003", "verdict": "fail",  "errors": 2, "sim_time_fs": 549000,  "finding_ref": "F-COMPUTE-DUP-FIRE-NO-REJECT"},
+    {"test_id": "TC-COMPUTE-004", "verdict": "pass",  "errors": 0, "sim_time_fs": 705000},
+    {"test_id": "TC-COMPUTE-005", "verdict": "pass",  "errors": 0, "sim_time_fs": 793000},
+    {"test_id": "TC-COMPUTE-006", "verdict": "pass",  "errors": 0, "sim_time_fs": 835000},
+    {"test_id": "TC-COMPUTE-007", "verdict": "pass",  "errors": 0, "sim_time_fs": 1239000},
+    {"test_id": "TC-COMPUTE-008", "verdict": "pass",  "errors": 0, "sim_time_fs": 1767000},
+    {"test_id": "TC-COMPUTE-009", "verdict": "pass",  "errors": 0, "sim_time_fs": 1923000}
+  ],
+  "summary": {
+    "tests_total": 9,
+    "tests_pass": 7,
+    "tests_fail": 2,
+    "checker_errors_total": 4,
+    "markers_protocol_compliant": true,
+    "all_tests_have_watchdog": true,
+    "random_tests_have_seed": true,
+    "frozen_rtl_not_edited": true
+  },
+  "stdout_log": "work/job_logs/job_logs/wp-compute-sim-002.stdout.log"
+}

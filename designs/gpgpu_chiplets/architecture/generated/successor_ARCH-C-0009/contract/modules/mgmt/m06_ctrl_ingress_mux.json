@@ -1,0 +1,544 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M06",
+  "module_name": "ctrl_ingress_mux",
+  "package_id": "wp-module-contracts-mgmt",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "role": "Control path ingress selection (HIPI ctrl vs JTAG debug), quiescent-switch protocol",
+  "parent": "M01",
+  "domain": "clk_sys",
+  "ports": [
+    {
+      "name": "clk_sys",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_sys_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "reset"
+    },
+    {
+      "name": "hipi_ctrl_awaddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_awvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_awready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_wdata",
+      "direction": "input",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_wstrb",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_wvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_wready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_bresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_bvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_bready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_araddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_arvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_arready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_rdata",
+      "direction": "output",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_rresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_rvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "hipi_ctrl_rready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_awaddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite",
+      "note": "from M16 JTAG gateway, after TCK->clk_sys CDC"
+    },
+    {
+      "name": "sysdbg_awvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_awready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_wdata",
+      "direction": "input",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_wstrb",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_wvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_wready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_bresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_bvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_bready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_araddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_arvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_arready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_rdata",
+      "direction": "output",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_rresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_rvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "sysdbg_rready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_awaddr",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite",
+      "note": "to M07 ctrl fabric"
+    },
+    {
+      "name": "m_axil_awvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_awready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_wdata",
+      "direction": "output",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_wstrb",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_wvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_wready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_bresp",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_bvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_bready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_araddr",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_arvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_arready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_rdata",
+      "direction": "input",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_rresp",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_rvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "m_axil_rready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite"
+    },
+    {
+      "name": "owner_select",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status",
+      "note": "0=HIPI, 1=SYSDBG"
+    },
+    {
+      "name": "quiescent",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "lifecycle_state",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "encoded"
+    },
+    {
+      "name": "sysdbg_access_grant",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "gate"
+    },
+    {
+      "name": "first_fault_evt_payload_o",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_sys",
+      "protocol": "first-fault",
+      "note": "C3: authority-required 168b first-fault envelope (MAS first_fault_network); producer had no 168b first-fault output"
+    },
+    {
+      "name": "first_fault_evt_valid_o",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "first-fault",
+      "note": "C3: first-fault event valid strobe"
+    },
+    {
+      "name": "epoch_in",
+      "direction": "input",
+      "width": 16,
+      "domain": "clk_sys",
+      "protocol": "epoch",
+      "note": "C5: system reset-epoch consumer (M02 epoch_broadcast, 14-consumer set); stale-completion detection tag"
+    }
+  ],
+  "instances": [],
+  "fsm": null,
+  "counters": [],
+  "quiescent_switch_protocol": {
+    "description": "Owner switch (HIPI <-> SYSDBG) only when fully quiescent",
+    "quiescence_conditions": [
+      "No pending AW (no AW accepted without matching B completed)",
+      "No pending W (no W beats in flight)",
+      "No unconsumed B response",
+      "No unconsumed R response",
+      "No internal side-effect pending"
+    ],
+    "locked_behavior": "LOCKED lifecycle: SYSDBG never granted; HIPI is sole possible owner",
+    "test_behavior": "TEST lifecycle: SYSDBG allowed by policy",
+    "dev_behavior": "DEV lifecycle: SYSDBG requires debug_auth_ok from M04"
+  },
+  "transactions": [
+    {
+      "name": "ingress_forward",
+      "description": "Forward selected master's AXI4-Lite to downstream ctrl fabric; inactive master sees ready=0",
+      "protocol": "axi4-lite mux (1-of-2 to 1)"
+    },
+    {
+      "name": "owner_handover",
+      "description": "Quiescent-verified switch between HIPI and SYSDBG ownership",
+      "protocol": "internal state machine"
+    }
+  ],
+  "verification_obligations": [
+    "Owner switch only when all 5 quiescence conditions met",
+    "LOCKED: SYSDBG never granted regardless of auth",
+    "No combinational path from input to output (registered)",
+    "Inactive master port: awready/arready/wready deasserted",
+    "No transaction corruption during switch: no partial AW/W forwarding",
+    "HIPI control and SYSDBG cannot simultaneously drive downstream"
+  ],
+  "blockers": [],
+  "requirement_refs": [
+    "SYS-017",
+    "SYS-018",
+    "SYS-055"
+  ],
+  "bundle_aliases": {
+    "hipi_ctrl_in": [
+      "hipi_ctrl_araddr",
+      "hipi_ctrl_arready",
+      "hipi_ctrl_arvalid",
+      "hipi_ctrl_awaddr",
+      "hipi_ctrl_awready",
+      "hipi_ctrl_awvalid",
+      "hipi_ctrl_bready",
+      "hipi_ctrl_bresp",
+      "hipi_ctrl_bvalid",
+      "hipi_ctrl_rdata",
+      "hipi_ctrl_rready",
+      "hipi_ctrl_rresp",
+      "hipi_ctrl_rvalid",
+      "hipi_ctrl_wdata",
+      "hipi_ctrl_wready",
+      "hipi_ctrl_wstrb",
+      "hipi_ctrl_wvalid"
+    ],
+    "jtag_ctrl_in": [
+      "sysdbg_access_grant",
+      "sysdbg_araddr",
+      "sysdbg_arready",
+      "sysdbg_arvalid",
+      "sysdbg_awaddr",
+      "sysdbg_awready",
+      "sysdbg_awvalid",
+      "sysdbg_bready",
+      "sysdbg_bresp",
+      "sysdbg_bvalid",
+      "sysdbg_rdata",
+      "sysdbg_rready",
+      "sysdbg_rresp",
+      "sysdbg_rvalid",
+      "sysdbg_wdata",
+      "sysdbg_wready",
+      "sysdbg_wstrb",
+      "sysdbg_wvalid"
+    ],
+    "axil_master_out": [
+      "m_axil_araddr",
+      "m_axil_arready",
+      "m_axil_arvalid",
+      "m_axil_awaddr",
+      "m_axil_awready",
+      "m_axil_awvalid",
+      "m_axil_bready",
+      "m_axil_bresp",
+      "m_axil_bvalid",
+      "m_axil_rdata",
+      "m_axil_rready",
+      "m_axil_rresp",
+      "m_axil_rvalid",
+      "m_axil_wdata",
+      "m_axil_wready",
+      "m_axil_wstrb",
+      "m_axil_wvalid"
+    ],
+    "first_fault_evt": [
+      "first_fault_evt_payload_o",
+      "first_fault_evt_valid_o"
+    ]
+  }
+}

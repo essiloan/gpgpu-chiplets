@@ -1,0 +1,62 @@
+{
+  "raw": {
+    "toggle": {
+      "cov": 13187,
+      "tot": 45636,
+      "pct": 28.9
+    },
+    "line": {
+      "cov": 706,
+      "tot": 907,
+      "pct": 77.8
+    },
+    "branch": {
+      "cov": 789,
+      "tot": 1148,
+      "pct": 68.7
+    }
+  },
+  "eligible": {
+    "toggle": {
+      "cov": 13187,
+      "tot": 45636,
+      "pct": 28.9
+    },
+    "line": {
+      "cov": 706,
+      "tot": 907,
+      "pct": 77.8
+    },
+    "branch": {
+      "cov": 789,
+      "tot": 1148,
+      "pct": 68.7
+    }
+  },
+  "excluded_points": {
+    "toggle": {
+      "cov": 0,
+      "tot": 0,
+      "pct_of_raw_denom": 0.0
+    },
+    "line": {
+      "cov": 0,
+      "tot": 0,
+      "pct_of_raw_denom": 0.0
+    },
+    "branch": {
+      "cov": 0,
+      "tot": 0,
+      "pct_of_raw_denom": 0.0
+    }
+  },
+  "toggle_by_class": {
+    "synthesizable_project_RTL": 8322,
+    "TB_model_only": 8578,
+    "frozen_GPGPU": 12480,
+    "M15_behavioral_model": 4564,
+    "M14_product_control": 9972,
+    "DRAM_wrap_product": 1720
+  },
+  "protected_signals_wrongly_excluded": []
+}

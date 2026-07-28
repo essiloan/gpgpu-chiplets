@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_job.schema.json",
+  "title": "Synth Job (cadence_harness)",
+  "description": "External-runner record for one EDA invocation in the synthesis flow (synthesis refactor plan §13.5). Long EDA processes are NOT held by an agent's natural-language context; each run goes through synth_job_runner.py, which records a command digest (so a crash/recovery can decide reuse-vs-rerun), a resource lease + heartbeat (so an expired lease cannot start a duplicate EDA job), the native log path, and the result-manifest path. The runner writes full stdout/stderr into the run bundle and exposes only a bounded log slice to workers — hour-scale logs never flood a worker context.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["job_id", "command_digest", "stage", "resource_class", "lease_id", "status"],
+  "properties": {
+    "job_id": {"type": "string", "pattern": "^SYNJOB-[A-Za-z0-9_-]+$"},
+    "command_digest": {"type": "string", "pattern": "^[a-f0-9]{16,}$", "description": "sha256 over the resolved command + script + key inputs. A completed result manifest with this digest is reused on recovery; a PID/agent resume alone is NOT completion evidence (refactor plan §13.5)."},
+    "stage": {"type": "string", "enum": ["constraints", "cdc", "implementation", "dft", "equivalence", "timing", "power"]},
+    "resource_class": {"type": "string", "enum": ["genus", "jasper", "conformal", "innovus_timing", "joules-or-xcelium"], "description": "Semaphore class. Baseline slots=1 each (license/memory telemetry-gated before raising). joules-or-xcelium is mutually exclusive with verification's xcelium when the wrapper resolves to Xcelium."},
+    "lease_id": {"type": "string"},
+    "lease_expires_at": {"type": ["string", "null"], "description": "An expired lease only permits reconcile/kill-or-adopt — never an unconditional second identical EDA job."},
+    "status": {"type": "string", "enum": ["queued", "running", "completed", "failed", "lost"]},
+    "heartbeat_path": {"type": ["string", "null"]},
+    "native_log_path": {"type": ["string", "null"]},
+    "result_manifest_path": {"type": ["string", "null"], "description": "null until the run lands a valid result manifest; an API/subagent exception with no manifest must NOT be interpreted as a stage pass (refactor plan §19.4)."},
+    "started_at": {"type": ["string", "null"]},
+    "ended_at": {"type": ["string", "null"]}
+  }
+}

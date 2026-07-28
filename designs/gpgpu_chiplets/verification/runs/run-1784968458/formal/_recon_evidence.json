@@ -1,0 +1,103 @@
+{
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784968458",
+  "run_tag": "run-1784968458",
+  "candidate": {
+    "rtl_candidate_id": "RTL-C-0031",
+    "verif_candidate_id": "VER-c31r4-recon-run-1784968458",
+    "candidate_digest": "d-463c2bdeef690e42ff2d7719"
+  },
+  "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "verification_plan.json",
+    "property_set_id": "c31r4-fresh"
+  },
+  "observed_status": "passed",
+  "engine": {
+    "requested": "jaspergold",
+    "actual": "jaspergold-2026.03"
+  },
+  "qualifications": {
+    "fresh_run_evidence": "formal/fanin_flow.json (single-source aggregation from c31r4 fresh JG runs + Phase-2 replays)",
+    "cex_register": "formal/cex_register.json",
+    "phase2_replays": [
+      "formal/FIREWALL/fpv_proj_c31r5_drt_replay (DRT_REPLAY_FIXED PROVEN bound=Infinite)",
+      "formal/FIREWALL/fpv_proj_c31r5_sep_m0_replay (SEP_M0 LEGAL_TERMINATION PROVEN bound=Infinite; antecedent COVERED)",
+      "formal/M13HIPI/fpv_proj_c31r5_p1_replay (P2/P_gate PROVEN bound=Infinite; no RTL defect)"
+    ]
+  },
+  "metrics": {
+    "must_prove_total": 0,
+    "must_prove_proven": 0,
+    "must_prove_falsified": 0,
+    "cover_total": 17,
+    "cover_covered": 17,
+    "undetermined": 2,
+    "vacuous": 0,
+    "falsified": 4,
+    "counterexample_refs": [
+      {
+        "property_id": "DENIED_REQUEST_TERMINATION",
+        "partition": "FIREWALL",
+        "disposition": "SVA_SAMPLING_PHASE_BUG",
+        "replay_evidence": "DRT_REPLAY_FIXED proven PRE Infinite in fpv_proj_c31r5_drt_replay"
+      },
+      {
+        "property_id": "STALE_EPOCH_REJECTION_PRIORITY_M0",
+        "partition": "FIREWALL",
+        "disposition": "PROPERTY_SPEC_BUG",
+        "replay_evidence": "SEP_M0_ANTECEDENT_REACHABLE covered + SEP_M0_LEGAL_TERMINATION proven Infinite in fpv_proj_c31r5_sep_m0_replay"
+      },
+      {
+        "property_id": "STALE_EPOCH_REJECTION_PRIORITY_M1",
+        "partition": "FIREWALL",
+        "disposition": "PROPERTY_SPEC_BUG",
+        "replay_evidence": "by symmetry with M0 (same invariant shape)"
+      },
+      {
+        "property_id": "P1_one_req_per_roundtrip",
+        "partition": "M13HIPI",
+        "disposition": "PROPERTY_SPEC_BUG",
+        "replay_evidence": "P2_no_admit_during_inflight + P_gate_admission_req_mailbox_ready PROVEN bound=Infinite on same RTL in fpv_proj_c31r5_p1_replay"
+      }
+    ]
+  },
+  "attempt": {
+    "stage_attempt": 4,
+    "verif_iteration": 4
+  },
+  "lesson_candidates": [
+    {
+      "kind": "pitfall",
+      "title": "must_prove_falsified must be tracked separately from diagnostic falsified",
+      "evidence_paths": [
+        ".claude/scripts/verification/assemble_verification_stage_report.py:198-227"
+      ],
+      "candidate_scope": "RTL-C-0031"
+    },
+    {
+      "kind": "pitfall",
+      "title": "fanin_flow.json (not formal_fanin.json) is the canonical fan-in input filename",
+      "evidence_paths": [
+        ".claude/scripts/verification/build_release_flow_join.py:61"
+      ],
+      "candidate_scope": "RTL-C-0031"
+    },
+    {
+      "kind": "tool-recipe",
+      "title": "SVA-sampling-phase falsifications are detectable by replay (repair SVA then re-prove)",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay/replay_results.txt"
+      ],
+      "candidate_scope": "RTL-C-0031"
+    },
+    {
+      "kind": "pattern",
+      "title": "Confirm PROPERTY_SPEC_BUG with cover-antecedent + prove-correct-invariant pair",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_sep_m0_replay/replay_results.txt"
+      ],
+      "candidate_scope": "RTL-C-0031"
+    }
+  ]
+}

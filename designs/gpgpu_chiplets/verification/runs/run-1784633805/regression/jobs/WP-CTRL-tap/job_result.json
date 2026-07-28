@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WP-CTRL-tap",
+  "test_id": "T-CSR-TAP",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-RTL-C-0020",
+  "command_digest": "81fb72252556f9a6666dfd54241ea2abce04f71d129ecd7cdd1c44d7fff7f9a4",
+  "started_at": "2026-07-21T14:00:00+00:00",
+  "ended_at": "2026-07-21T14:00:00+00:00",
+  "timeout_s": null,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "pass",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

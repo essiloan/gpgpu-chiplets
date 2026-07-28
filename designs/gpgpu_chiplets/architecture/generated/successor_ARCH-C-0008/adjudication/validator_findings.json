@@ -1,0 +1,520 @@
+{
+ "edges": 70,
+ "findings": [
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-001 M08.axi4_mem_master->M09.axi4_gpgpu_side",
+   "detail": "M08.axi4_mem_master is a bundle alias (not a declared port); 29 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-001 M08.axi4_mem_master->M09.axi4_gpgpu_side",
+   "detail": "M09.axi4_gpgpu_side is a bundle alias; 29 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-002 M09.axi4_mem_side->M10.M0_axi4_slave",
+   "detail": "M09.axi4_mem_side is a bundle alias (not a declared port); 29 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-002 M09.axi4_mem_side->M10.M0_axi4_slave",
+   "detail": "M10.M0_axi4_slave is a bundle alias; 33 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-003 M11.axi4_mem_master->M12.axi4_hipi_side",
+   "detail": "M11.axi4_mem_master is a bundle alias (not a declared port); 5 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-003 M11.axi4_mem_master->M12.axi4_hipi_side",
+   "detail": "M12.axi4_hipi_side is a bundle alias; 15 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-004 M12.axi4_mem_side->M10.M1_axi4_slave",
+   "detail": "M12.axi4_mem_side is a bundle alias (not a declared port); 15 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-004 M12.axi4_mem_side->M10.M1_axi4_slave",
+   "detail": "M10.M1_axi4_slave is a bundle alias; 33 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-005 M10.S0_axi4_master->M14.axi4_slave",
+   "detail": "M10.S0_axi4_master is a bundle alias (not a declared port); 33 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-005 M10.S0_axi4_master->M14.axi4_slave",
+   "detail": "M14.axi4_slave is a bundle alias; 33 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-006 M14.mem_interface->M15.dram_interface",
+   "detail": "M14.mem_interface is a bundle alias (not a declared port); 19 backing scalars exist"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_ALIAS",
+   "edge": "CONN-006 M14.mem_interface->M15.dram_interface",
+   "detail": "M15.dram_interface: bundle alias with NO backing scalars"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-007 M11.ctrl_axil_master->M13.axil_hipi_side",
+   "detail": "M11.ctrl_axil_master is a bundle alias (not a declared port); 5 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-007 M11.ctrl_axil_master->M13.axil_hipi_side",
+   "detail": "M13.axil_hipi_side is a bundle alias; 19 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-008 M13.axil_sys_side->M06.hipi_ctrl_in",
+   "detail": "M13.axil_sys_side is a bundle alias (not a declared port); 19 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-008 M13.axil_sys_side->M06.hipi_ctrl_in",
+   "detail": "M06.hipi_ctrl_in is a bundle alias; 17 backing scalars exist"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_SOURCE_ALIAS",
+   "edge": "CONN-009 M16.axil_sys_master->M06.jtag_ctrl_in",
+   "detail": "M16.axil_sys_master: bundle alias with NO backing scalars"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_ALIAS",
+   "edge": "CONN-009 M16.axil_sys_master->M06.jtag_ctrl_in",
+   "detail": "M06.jtag_ctrl_in: bundle alias with NO backing scalars"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_SOURCE",
+   "edge": "CONN-010 M06.axil_master_out->M07.M0_axil_slave",
+   "detail": "M06.axil_master_out is a bundle alias (not a declared port); 17 backing scalars exist"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-010 M06.axil_master_out->M07.M0_axil_slave",
+   "detail": "M07.M0_axil_slave is a bundle alias; 17 backing scalars exist"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_SOURCE_ALIAS",
+   "edge": "CONN-011 M07.S0_axil_master->M08.gpgpu_cmd_csr_adapter",
+   "detail": "M07.S0_axil_master: bundle alias with NO backing scalars"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-011 M07.S0_axil_master->M08.gpgpu_cmd_csr_adapter",
+   "detail": "M08.gpgpu_cmd_csr_adapter is a bundle alias; 17 backing scalars exist"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_SOURCE_ALIAS",
+   "edge": "CONN-012 M07.S1_axil_master->M05.axil_slave",
+   "detail": "M07.S1_axil_master: bundle alias with NO backing scalars"
+  },
+  {
+   "severity": "medium",
+   "code": "ALIAS_BACKED_DEST",
+   "edge": "CONN-012 M07.S1_axil_master->M05.axil_slave",
+   "detail": "M05.axil_slave is a bundle alias; 17 backing scalars exist"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-015 M02.clk_qualified->M03.clk_qualified",
+   "detail": "M02.clk_qualified not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_SECURITY_GATE_DEST",
+   "edge": "CONN-019 M03.launch_gate->M08.launch_gate",
+   "detail": "M08.launch_gate not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_SECURITY_GATE_DEST",
+   "edge": "CONN-020 M03.bulk_gate->M10.bulk_gate",
+   "detail": "M10.bulk_gate not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_SECURITY_GATE_DEST",
+   "edge": "CONN-021 M03.firewall_enable->M04.firewall_enable",
+   "detail": "M04.firewall_enable not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-022 M03.first_fault_evt_payload_o->M01.ff_leg0",
+   "detail": "M01.ff_leg0 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-023 M04.first_fault_evt_payload_o->M01.ff_leg0",
+   "detail": "M01.ff_leg0 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-024 M05.first_fault_evt_payload_o->M01.ff_leg1",
+   "detail": "M05.first_fault_evt_payload_o not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-024 M05.first_fault_evt_payload_o->M01.ff_leg1",
+   "detail": "M01.ff_leg1 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-025 M06.first_fault_evt_payload_o->M01.ff_leg1",
+   "detail": "M06.first_fault_evt_payload_o not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-025 M06.first_fault_evt_payload_o->M01.ff_leg1",
+   "detail": "M01.ff_leg1 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-026 M07.first_fault_evt_payload_o->M01.ff_leg1",
+   "detail": "M07.first_fault_evt_payload_o not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-026 M07.first_fault_evt_payload_o->M01.ff_leg1",
+   "detail": "M01.ff_leg1 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-027 M08.first_fault_evt_payload_o->M01.ff_leg2",
+   "detail": "M08.first_fault_evt_payload_o not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-027 M08.first_fault_evt_payload_o->M01.ff_leg2",
+   "detail": "M01.ff_leg2 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-028 M10.first_fault_evt_payload_o->M01.ff_leg3",
+   "detail": "M10.first_fault_evt_payload_o not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-028 M10.first_fault_evt_payload_o->M01.ff_leg3",
+   "detail": "M01.ff_leg3 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-029 M14.first_fault_evt_payload_o->M01.ff_leg3",
+   "detail": "M14.first_fault_evt_payload_o not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-029 M14.first_fault_evt_payload_o->M01.ff_leg3",
+   "detail": "M01.ff_leg3 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-030 M11.first_fault_evt_payload_o->M01.ff_leg4",
+   "detail": "M01.ff_leg4 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-031 M13.first_fault_evt_payload_o->M01.ff_leg5",
+   "detail": "M01.ff_leg5 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-032 M09.first_fault_evt_payload_o->M01.ff_leg6",
+   "detail": "M09.first_fault_evt_payload_o not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-032 M09.first_fault_evt_payload_o->M01.ff_leg6",
+   "detail": "M01.ff_leg6 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-033 M12.first_fault_evt_payload_o->M01.ff_leg6",
+   "detail": "M01.ff_leg6 not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-034 M02.epoch_broadcast->M03.epoch_in",
+   "detail": "M03.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-035 M02.epoch_broadcast->M04.epoch_in",
+   "detail": "M04.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-036 M02.epoch_broadcast->M05.epoch_in",
+   "detail": "M05.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-037 M02.epoch_broadcast->M06.epoch_in",
+   "detail": "M06.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-038 M02.epoch_broadcast->M07.epoch_in",
+   "detail": "M07.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-039 M02.epoch_broadcast->M08.epoch_in",
+   "detail": "M08.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-040 M02.epoch_broadcast->M09.epoch_in",
+   "detail": "M09.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-041 M02.epoch_broadcast->M10.epoch_in",
+   "detail": "M10.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-042 M02.epoch_broadcast->M11.epoch_in",
+   "detail": "M11.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-043 M02.epoch_broadcast->M12.epoch_in",
+   "detail": "M12.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-044 M02.epoch_broadcast->M13.epoch_in",
+   "detail": "M13.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-045 M02.epoch_broadcast->M14.epoch_in",
+   "detail": "M14.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-046 M02.epoch_broadcast->M16.epoch_in",
+   "detail": "M16.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_EPOCH_DEST",
+   "edge": "CONN-047 M02.epoch_broadcast->M18.epoch_in",
+   "detail": "M18.epoch_in not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-048 M02.rst_sys_n->M01.rst_sys_n",
+   "detail": "M01.rst_sys_n not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-058 M17.scan_enable->M01.scan_enable",
+   "detail": "M01.scan_enable not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-059 M18.die_chain_tdi->M17.die_chain_tdi",
+   "detail": "M18.die_chain_tdi not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "GHOST_DEST_PORT",
+   "edge": "CONN-059 M18.die_chain_tdi->M17.die_chain_tdi",
+   "detail": "M17.die_chain_tdi not declared (no scalar input, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-060 M14.dram_init_valid->M03.dram_init_valid",
+   "detail": "M14.dram_init_valid not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-061 M14.dram_ras_fault->M03.dram_ras_fault",
+   "detail": "M14.dram_ras_fault not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-062 M11.hipi_link_state->M03.hipi_link_state",
+   "detail": "M11.hipi_link_state not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-063 M11.hipi_profile_match->M03.hipi_profile_match",
+   "detail": "M11.hipi_profile_match not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-064 M11.hipi_u0_ready->M03.hipi_u0_ready",
+   "detail": "M11.hipi_u0_ready not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-065 M08.gpgpu_wrapper_ready->M03.gpgpu_wrapper_ready",
+   "detail": "M08.gpgpu_wrapper_ready not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-066 M08.gpgpu_wg_done->M03.gpgpu_wg_done",
+   "detail": "M08.gpgpu_wg_done not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-067 M08.gpgpu_fault->M03.gpgpu_fault",
+   "detail": "M08.gpgpu_fault not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "MISSING_SOURCE_PORT",
+   "edge": "CONN-068 M05.irq_pending->M01.irq",
+   "detail": "M05.irq_pending not declared (no scalar port, no alias)"
+  },
+  {
+   "severity": "high",
+   "code": "DIRECTION_ERROR_DEST",
+   "edge": "CONN-068 M05.irq_pending->M01.irq",
+   "detail": "M01.irq declared dir=output (dest must be input)"
+  },
+  {
+   "severity": "high",
+   "code": "DIRECTION_ERROR_SOURCE",
+   "edge": "CONN-069 M01.lifecycle_strap->M04.lifecycle_strap",
+   "detail": "M01.lifecycle_strap declared dir=input (source must be output)"
+  },
+  {
+   "severity": "high",
+   "code": "UNCONSUMED_NORMATIVE_OUTPUT",
+   "edge": "M04.debug_auth_ok",
+   "detail": "normative output never appears as a graph source (w=1)"
+  },
+  {
+   "severity": "high",
+   "code": "UNCONSUMED_NORMATIVE_OUTPUT",
+   "edge": "M04.jtag_bus_grant",
+   "detail": "normative output never appears as a graph source (w=1)"
+  },
+  {
+   "severity": "high",
+   "code": "UNCONSUMED_NORMATIVE_OUTPUT",
+   "edge": "M04.firewall_default_deny",
+   "detail": "normative output never appears as a graph source (w=1)"
+  },
+  {
+   "severity": "high",
+   "code": "UNCONSUMED_NORMATIVE_OUTPUT",
+   "edge": "M04.firewall_aperture_enable",
+   "detail": "normative output never appears as a graph source (w=6)"
+  },
+  {
+   "severity": "high",
+   "code": "UNCONSUMED_NORMATIVE_OUTPUT",
+   "edge": "M04.dft_enable",
+   "detail": "normative output never appears as a graph source (w=1)"
+  },
+  {
+   "severity": "high",
+   "code": "UNCONSUMED_NORMATIVE_OUTPUT",
+   "edge": "M04.audit_log_valid",
+   "detail": "normative output never appears as a graph source (w=1)"
+  },
+  {
+   "severity": "high",
+   "code": "UNCONSUMED_NORMATIVE_OUTPUT",
+   "edge": "M04.audit_log_data",
+   "detail": "normative output never appears as a graph source (w=32)"
+  }
+ ],
+ "severity_totals": {
+  "medium": 19,
+  "high": 64
+ },
+ "by_code": {
+  "ALIAS_BACKED_SOURCE": 9,
+  "ALIAS_BACKED_DEST": 10,
+  "GHOST_DEST_ALIAS": 2,
+  "GHOST_SOURCE_ALIAS": 3,
+  "MISSING_SOURCE_PORT": 18,
+  "GHOST_SECURITY_GATE_DEST": 3,
+  "GHOST_DEST_PORT": 15,
+  "GHOST_EPOCH_DEST": 14,
+  "DIRECTION_ERROR_DEST": 1,
+  "DIRECTION_ERROR_SOURCE": 1,
+  "UNCONSUMED_NORMATIVE_OUTPUT": 7
+ }
+}

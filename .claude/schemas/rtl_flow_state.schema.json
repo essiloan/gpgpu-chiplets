@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_flow_state.schema.json",
+  "title": "RTL Flow State (cadence_harness)",
+  "description": "The mutable snapshot of one bba-guru-rtl run, written ONLY by rtl_state.py (atomic: fcntl.flock + fsync + os.replace). Located at designs/<name>/rtl/rtl_flow_state.json (parallel to the synthesis/pd flow-state files so hooks can discover it). Agents/hooks never Edit this file directly; the event journal (rtl_flow_event / events.jsonl) is the durable record and this snapshot is rebuilt from it. Mirrors synthesis_flow_state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["flow_id", "design_name", "profiles", "status", "design_iteration_count", "stages", "event_journal"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "flow_id": {"type": "string", "minLength": 1, "description": "RTL-<design>-<timestamp>."},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "run_tag": {"type": ["string", "null"]},
+    "profiles": {"type": "object", "description": "The frozen rtl_profile axes for this run (syntax_style/compile_elab/superlint/cdc_intent/release_claim)."},
+    "status": {"type": "string", "enum": ["NEW", "PREFLIGHTED", "CONTRACT_FROZEN", "IMPLEMENTING", "IMPLEMENTED", "INTEGRATED", "STATIC_EVALUATED", "REVIEWED", "RELEASE_CANDIDATE", "RELEASED", "HANDED_OFF", "BLOCKED_INPUT", "FAILED_IMPLEMENTATION", "FAILED_INTEGRATION", "FAILED_STATIC", "FAILED_REVIEW", "TOOL_ERROR", "STALE", "ABORTED"], "description": "FSM top-level status. Lifecycle: NEW→PREFLIGHTED→CONTRACT_FROZEN→IMPLEMENTING→IMPLEMENTED→INTEGRATED→STATIC_EVALUATED→REVIEWED→RELEASE_CANDIDATE→RELEASED→HANDED_OFF, with FAILED_*/BLOCKED_INPUT/TOOL_ERROR/STALE/ABORTED off-ramps."},
+    "active_rtl_candidate_id": {"type": ["string", "null"], "description": "RTL-Cxxxx under evaluation."},
+    "accepted_rtl_candidate_id": {"type": ["string", "null"], "description": "RTL-Cxxxx that passed fan-in; promoted by release."},
+    "design_iteration_count": {"type": "integer", "minimum": 0, "description": "Design-fix iterations (a new candidate from a review/static change-request). Only the coordinator increments this."},
+    "design_iteration_limit": {"type": "integer", "minimum": 1, "default": 3, "description": "Design-fix iteration budget. Default 3 for design fixes."},
+    "global_feedback_count": {"type": "integer", "minimum": 0, "description": "Returns to architecture/upstream. Uses the global budget."},
+    "tool_retries": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-stage same-input tool/setup/parser retry counters. These do NOT consume the design-iteration budget.",
+      "properties": {
+        "contract": {"type": "integer", "minimum": 0},
+        "implementation": {"type": "integer", "minimum": 0},
+        "integration": {"type": "integer", "minimum": 0},
+        "static": {"type": "integer", "minimum": 0},
+        "review": {"type": "integer", "minimum": 0},
+        "release": {"type": "integer", "minimum": 0}
+      }
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-stage status. Each value is {status, report?, rtl_candidate_id?, work_package_id?, ...}.",
+      "properties": {
+        "contract": {"type": "object"},
+        "implementation": {"type": "object"},
+        "integration": {"type": "object"},
+        "static": {"type": "object"},
+        "review": {"type": "object"},
+        "release": {"type": "object"}
+      }
+    },
+    "invalidated": {"type": "array", "description": "Append-only invalidation records produced when an upstream input changes.", "items": {"type": "object"}},
+    "capability_manifest": {"type": ["object", "string", "null"], "description": "The rtl_capability_manifest (inline object or path) frozen at preflight."},
+    "work_packages": {"type": "array", "description": "The decomposed rtl_work_package set for this run (refs or embedded summaries).", "items": {"type": "object"}},
+    "event_journal": {"type": "string", "description": "Path to the append-only events.jsonl (the durable truth; this snapshot is rebuilt from it)."},
+    "last_updated": {"type": ["string", "null"]}
+  }
+}

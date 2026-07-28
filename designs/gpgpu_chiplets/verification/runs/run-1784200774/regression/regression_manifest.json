@@ -1,0 +1,489 @@
+{
+ "schema_version": "1.0",
+ "verif_candidate_id": null,
+ "rtl_candidate_id": "RTL-C-0009",
+ "run_tag": "run-1784200774",
+ "flow_id": "VERIF-gpgpu_chiplets-1784200774",
+ "design_name": "gpgpu_chiplets",
+ "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918",
+ "jobs": [
+  {
+   "job_id": "WP-CLK/T_CDC01_DOORBELL",
+   "test_id": "T_CDC01_DOORBELL",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CDC02_EPOCH",
+   "test_id": "T_CDC02_EPOCH",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CDC02_FILL",
+   "test_id": "T_CDC02_FILL",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CDC03_BURST",
+   "test_id": "T_CDC03_BURST",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CDC04_READ",
+   "test_id": "T_CDC04_READ",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CDC05_STICKY",
+   "test_id": "T_CDC05_STICKY",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CDC09_DRAIN",
+   "test_id": "T_CDC09_DRAIN",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CDC11_SB",
+   "test_id": "T_CDC11_SB",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CDC12_HB",
+   "test_id": "T_CDC12_HB",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_CLK_QUAL",
+   "test_id": "T_CLK_QUAL",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_EPOCH_COUNTER",
+   "test_id": "T_EPOCH_COUNTER",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_POR_REASSERT",
+   "test_id": "T_POR_REASSERT",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_RESET_CAUSE",
+   "test_id": "T_RESET_CAUSE",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_RST_SEQ_NORMAL",
+   "test_id": "T_RST_SEQ_NORMAL",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CLK/T_RST_SEQ_ORDER",
+   "test_id": "T_RST_SEQ_ORDER",
+   "backend": "verilator",
+   "package": "WP-CLK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-COMPUTE/WP-COMPUTE-B-C-D",
+   "test_id": "WP-COMPUTE-B-C-D",
+   "backend": "verilator",
+   "package": "WP-COMPUTE",
+   "authoritative_verdict": "pass",
+   "process_rc": 0,
+   "carry_forward": false
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-001",
+   "test_id": "T-CSR-001",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-002",
+   "test_id": "T-CSR-002",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-003",
+   "test_id": "T-CSR-003",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-004",
+   "test_id": "T-CSR-004",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-005",
+   "test_id": "T-CSR-005",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-006",
+   "test_id": "T-CSR-006",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-001",
+   "test_id": "T-DFT-001",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-002",
+   "test_id": "T-DFT-002",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-003",
+   "test_id": "T-DFT-003",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-004",
+   "test_id": "T-DFT-004",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-005",
+   "test_id": "T-DFT-005",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-001",
+   "test_id": "T-SEC-001",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-002",
+   "test_id": "T-SEC-002",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-003",
+   "test_id": "T-SEC-003",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-004",
+   "test_id": "T-SEC-004",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-005",
+   "test_id": "T-SEC-005",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-006",
+   "test_id": "T-SEC-006",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-001",
+   "test_id": "T-TAP-001",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-002",
+   "test_id": "T-TAP-002",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-003",
+   "test_id": "T-TAP-003",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-004",
+   "test_id": "T-TAP-004",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-005",
+   "test_id": "T-TAP-005",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-006",
+   "test_id": "T-TAP-006",
+   "backend": "verilator",
+   "package": "WP-CTRL",
+   "authoritative_verdict": "partial",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-DRAM/OBL1_HAPPY_PATH",
+   "test_id": "OBL1_HAPPY_PATH",
+   "backend": "verilator",
+   "package": "WP-DRAM",
+   "authoritative_verdict": "pass",
+   "process_rc": 0,
+   "carry_forward": false
+  },
+  {
+   "job_id": "WP-DRAM/OBL2_REFRESH_FROZEN_INIT",
+   "test_id": "OBL2_REFRESH_FROZEN_INIT",
+   "backend": "verilator",
+   "package": "WP-DRAM",
+   "authoritative_verdict": "pass",
+   "process_rc": 0,
+   "carry_forward": false
+  },
+  {
+   "job_id": "WP-DRAM/OBL3_REFRESH_OVERDUE_POST_READY",
+   "test_id": "OBL3_REFRESH_OVERDUE_POST_READY",
+   "backend": "verilator",
+   "package": "WP-DRAM",
+   "authoritative_verdict": "pass",
+   "process_rc": 0,
+   "carry_forward": false
+  },
+  {
+   "job_id": "WP-DRAM/OBL4A_SCRUB_TIMER_INIT",
+   "test_id": "OBL4A_SCRUB_TIMER_INIT",
+   "backend": "verilator",
+   "package": "WP-DRAM",
+   "authoritative_verdict": "pass",
+   "process_rc": 0,
+   "carry_forward": false
+  },
+  {
+   "job_id": "WP-DRAM/OBL4B_REFRESH_BLOCK_ASYMMETRY",
+   "test_id": "OBL4B_REFRESH_BLOCK_ASYMMETRY",
+   "backend": "verilator",
+   "package": "WP-DRAM",
+   "authoritative_verdict": "pass",
+   "process_rc": 0,
+   "carry_forward": false
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T001-CRC9-GOLDEN",
+   "test_id": "WP-LINK-T001-CRC9-GOLDEN",
+   "backend": "verilator",
+   "package": "WP-LINK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T002-M11-LIFECYCLE",
+   "test_id": "WP-LINK-T002-M11-LIFECYCLE",
+   "backend": "verilator",
+   "package": "WP-LINK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T003-REPLAY-COUNTER",
+   "test_id": "WP-LINK-T003-REPLAY-COUNTER",
+   "backend": "verilator",
+   "package": "WP-LINK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T004-PAIF-ALLOC",
+   "test_id": "WP-LINK-T004-PAIF-ALLOC",
+   "backend": "verilator",
+   "package": "WP-LINK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T005-FAIL-CLOSED",
+   "test_id": "WP-LINK-T005-FAIL-CLOSED",
+   "backend": "verilator",
+   "package": "WP-LINK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T006-M13-CDC-AXIL",
+   "test_id": "WP-LINK-T006-M13-CDC-AXIL",
+   "backend": "verilator",
+   "package": "WP-LINK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T007-FIRST-FAULT",
+   "test_id": "WP-LINK-T007-FIRST-FAULT",
+   "backend": "verilator",
+   "package": "WP-LINK",
+   "authoritative_verdict": "pass",
+   "process_rc": null,
+   "carry_forward": true
+  },
+  {
+   "job_id": "WP-SYS/E2E_DECODE_EXEC_RTL_C0009",
+   "test_id": "E2E_DECODE_EXEC_RTL_C0009",
+   "backend": "verilator",
+   "package": "WP-SYS",
+   "authoritative_verdict": "pass",
+   "process_rc": 0,
+   "carry_forward": false
+  },
+  {
+   "job_id": "WP-SYS/ELAB_TOP",
+   "test_id": "ELAB_TOP",
+   "backend": "verilator",
+   "package": "WP-SYS",
+   "authoritative_verdict": "pass",
+   "process_rc": 0,
+   "carry_forward": false
+  }
+ ],
+ "job_count": 53
+}

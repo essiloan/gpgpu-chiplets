@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_release_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "verif-run-1784907886",
+  "run_tag": "run-1784907886",
+  "stage": "release",
+  "status": "failed",
+  "evidence_grade": "smoke-only",
+  "candidate": {
+    "verif_candidate_id": "VER-c31-run-1784907886",
+    "rtl_candidate_id": "RTL-C-0031"
+  },
+  "engine": {
+    "requested": "deterministic",
+    "actual": "deterministic"
+  },
+  "provenance": {
+    "profile_id": null,
+    "plan_id": "22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063"
+  },
+  "attempt": {
+    "stage_attempt": 1,
+    "verif_iteration": 1
+  },
+  "metrics": {
+    "promotion": "blocked",
+    "evidence_integrity": "fail",
+    "dynamic_quality": "pass",
+    "formal_quality": "pass",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail",
+    "knowledge_hygiene": "fail",
+    "blockers": [
+      {
+        "dimension": "evidence_integrity",
+        "detail": "all_stages_passed_no_partial: non-passed: ['test_package=None', 'dynamic=failed', 'formal=blocked', 'coverage=failed']; verif_candidate_id_agreement: flow=VER-c31-run-1784907886; mismatched: ['env=RTL-C-0031', 'formal=VER-c31r4-recon-run-1784968458', 'coverage=VER-c31r3-run-1784956044']; profile_id_agreement: flow=None; mismatched: ['contract=system-gpgpu-no-uvm', 'env=system-gpgpu-no-uvm', 'formal=system-gpgpu-no-uvm', 'coverage=system-gpgpu-no-uvm']; plan_id_agreement: flow=22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063; mismatched: ['formal=verification_plan.json']; expected_test_set_nonempty: profile requires tests but the compiled plan's expected job set is EMPTY — contract failure, not a vacuous pass"
+      },
+      {
+        "dimension": "coverage_quality",
+        "detail": "coverage ledger not clean"
+      },
+      {
+        "dimension": "requirement_closure",
+        "detail": "requirement closure incomplete"
+      }
+    ],
+    "rtl_candidate_id": "RTL-C-0031",
+    "verif_candidate_id": "VER-c31-run-1784907886",
+    "handoff_ref": null
+  },
+  "dimensions": {
+    "evidence_integrity": "fail",
+    "dynamic_quality": "pass",
+    "formal_quality": "pass",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail"
+  },
+  "promotion": "blocked",
+  "blockers": [
+    {
+      "dimension": "evidence_integrity",
+      "detail": "all_stages_passed_no_partial: non-passed: ['test_package=None', 'dynamic=failed', 'formal=blocked', 'coverage=failed']; verif_candidate_id_agreement: flow=VER-c31-run-1784907886; mismatched: ['env=RTL-C-0031', 'formal=VER-c31r4-recon-run-1784968458', 'coverage=VER-c31r3-run-1784956044']; profile_id_agreement: flow=None; mismatched: ['contract=system-gpgpu-no-uvm', 'env=system-gpgpu-no-uvm', 'formal=system-gpgpu-no-uvm', 'coverage=system-gpgpu-no-uvm']; plan_id_agreement: flow=22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063; mismatched: ['formal=verification_plan.json']; expected_test_set_nonempty: profile requires tests but the compiled plan's expected job set is EMPTY — contract failure, not a vacuous pass"
+    },
+    {
+      "dimension": "coverage_quality",
+      "detail": "coverage ledger not clean"
+    },
+    {
+      "dimension": "requirement_closure",
+      "detail": "requirement closure incomplete"
+    }
+  ],
+  "formal_required": false,
+  "formal": {
+    "ran": true,
+    "must_prove_not_proven": 0
+  },
+  "assembled_at": "2026-07-25T10:18:58.334373+00:00",
+  "fanin": {
+    "valid": false,
+    "checks": {
+      "all_stages_present": {
+        "pass": true,
+        "detail": "['contract', 'env', 'dynamic', 'coverage'] present"
+      },
+      "all_stages_passed_no_partial": {
+        "pass": false,
+        "detail": "non-passed: ['test_package=None', 'dynamic=failed', 'formal=blocked', 'coverage=failed']"
+      },
+      "verif_candidate_id_agreement": {
+        "pass": false,
+        "detail": "flow=VER-c31-run-1784907886; mismatched: ['env=RTL-C-0031', 'formal=VER-c31r4-recon-run-1784968458', 'coverage=VER-c31r3-run-1784956044']"
+      },
+      "rtl_candidate_id_agreement": {
+        "pass": true,
+        "detail": "all at RTL-C-0031"
+      },
+      "profile_id_agreement": {
+        "pass": false,
+        "detail": "flow=None; mismatched: ['contract=system-gpgpu-no-uvm', 'env=system-gpgpu-no-uvm', 'formal=system-gpgpu-no-uvm', 'coverage=system-gpgpu-no-uvm']"
+      },
+      "plan_id_agreement": {
+        "pass": false,
+        "detail": "flow=22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063; mismatched: ['formal=verification_plan.json']"
+      },
+      "expected_test_set_nonempty": {
+        "pass": false,
+        "detail": "profile requires tests but the compiled plan's expected job set is EMPTY — contract failure, not a vacuous pass"
+      },
+      "dynamic_fanin_valid": {
+        "pass": true,
+        "detail": "missing=[] unexpected=[] duplicates=[] stale=[]"
+      },
+      "dynamic_jobs_all_pass": {
+        "pass": true,
+        "detail": "all dynamic jobs test_verdict=pass"
+      },
+      "formal_fanin_valid": {
+        "pass": true,
+        "detail": "formal not required by profile"
+      },
+      "must_prove_complete": {
+        "pass": true,
+        "detail": "formal not required by profile"
+      },
+      "coverage_targets_met_per_backend": {
+        "pass": false,
+        "detail": "coverage ledger not clean"
+      },
+      "requirement_closure_complete": {
+        "pass": false,
+        "detail": "requirement closure incomplete"
+      },
+      "waiver_ledger_external_only": {
+        "pass": true,
+        "detail": "waivers ledger-backed + valid"
+      }
+    },
+    "reasons": [
+      "all_stages_passed_no_partial: non-passed: ['test_package=None', 'dynamic=failed', 'formal=blocked', 'coverage=failed']",
+      "verif_candidate_id_agreement: flow=VER-c31-run-1784907886; mismatched: ['env=RTL-C-0031', 'formal=VER-c31r4-recon-run-1784968458', 'coverage=VER-c31r3-run-1784956044']",
+      "profile_id_agreement: flow=None; mismatched: ['contract=system-gpgpu-no-uvm', 'env=system-gpgpu-no-uvm', 'formal=system-gpgpu-no-uvm', 'coverage=system-gpgpu-no-uvm']",
+      "plan_id_agreement: flow=22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063; mismatched: ['formal=verification_plan.json']",
+      "expected_test_set_nonempty: profile requires tests but the compiled plan's expected job set is EMPTY — contract failure, not a vacuous pass",
+      "coverage_targets_met_per_backend: coverage ledger not clean",
+      "requirement_closure_complete: requirement closure incomplete"
+    ],
+    "dynamic_fanin": {
+      "schema_version": "1.0",
+      "expected": [],
+      "observed_terminal": [],
+      "missing": [],
+      "unexpected": [],
+      "duplicates": [],
+      "stale": [],
+      "valid": true
+    },
+    "formal_fanin": {
+      "schema_version": "1.0",
+      "expected_partitions": [
+        "FIREWALL",
+        "FIRST_FAULT",
+        "LAUNCH_GATE",
+        "M11_FAIL_CLOSED",
+        "M13HIPI",
+        "WCMR1",
+        "WCOMPLETION"
+      ],
+      "observed_partitions": [
+        "FIREWALL",
+        "FIRST_FAULT",
+        "LAUNCH_GATE",
+        "M11_FAIL_CLOSED",
+        "M13HIPI",
+        "WCMR1",
+        "WCOMPLETION"
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicates": [],
+      "stale": [
+        "FIREWALL",
+        "FIRST_FAULT",
+        "LAUNCH_GATE",
+        "M11_FAIL_CLOSED",
+        "M13HIPI",
+        "WCMR1",
+        "WCOMPLETION"
+      ],
+      "must_prove_unproven": [],
+      "valid": false
+    },
+    "summary": "7/14 fan-in checks passed"
+  }
+}

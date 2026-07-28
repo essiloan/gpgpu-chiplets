@@ -1,0 +1,37 @@
+{
+  "binding": {
+    "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END",
+    "profile": "system-gpgpu-no-uvm",
+    "rtl_candidate_id": "RTL-C-0030",
+    "run_tag": "run-1784833792",
+    "uvm": false,
+    "verif_candidate_id": "VER-8fee41319e6f15591622"
+  },
+  "compile_status": "pass",
+  "lint_status": "pass",
+  "qualification_notes": [
+    "All 3 self-test jobs ran via rtl_job_runner.py (approved verif runner); raw EDA binaries never invoked directly (bb-hook-rtl-bash-runner-policy).",
+    "verilator main TB rc=0 (warnings only on frozen CBB RTL \u2014 TIMESCALEMOD, RTL-owned, advisory).",
+    "verilator srcid TB rc=0 AFTER surgical fix (was rc=1: empty labeled disable-target block syntax error at lines 169/192; wrapped in named begin/end).",
+    "slang rc=5 advisory: TIMESCALEMOD errors on frozen CBB RTL only; no TB/DUT-shell source errors. slang advisory per verilator-native-policy.",
+    "Coverage model is enumerable (23 bins + 4 exclusions), not a target %. Exclusions are PROPOSED only \u2014 approval belongs to bba-verif-coverage + external ledger (NO_SELF_CLOSURE).",
+    "All 18 tests are directed (stable test_id, seed=0); every checker emits BB_TEST_BEGIN/BB_CHECK/BB_TEST_END markers (MACHINE_VERDICT); every test has a finite watchdog (FINITE_WATCHDOG)."
+  ],
+  "self_test": {
+    "slang_lint": {
+      "job_id": "wp-ctrl-slang-lint",
+      "note": "advisory; rc=5 from TIMESCALEMOD on frozen CBB RTL (RTL-owned, not this package's source); no errors in TB/DUT-shell source",
+      "rc": 5
+    },
+    "verilator_lint": {
+      "job_id": "wp-ctrl-verilator-lint",
+      "note": "main TB top compiles clean (warnings only on frozen CBB RTL)",
+      "rc": 0
+    },
+    "verilator_srcid": {
+      "job_id": "wp-ctrl-verilator-srcid-lint",
+      "note": "POST-SURGICAL-FIX: srcid TB originally rc=1 (empty labeled disable-target block syntax error at lines 169/192); wrapped in named begin/end, now compiles clean (PINMISSING warnings only on intentionally-unconnected M09 first-fault producer ports)",
+      "rc": 0
+    }
+  }
+}

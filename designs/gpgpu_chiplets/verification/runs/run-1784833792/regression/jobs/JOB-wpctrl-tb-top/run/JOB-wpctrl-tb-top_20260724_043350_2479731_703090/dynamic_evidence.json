@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "error": "TEST_FAIL_MARKER",
+  "backend": "verilator",
+  "test_verdict": "fail",
+  "process_return_code": 0,
+  "completed": true,
+  "verdict_markers": {
+    "positive_verdict": false,
+    "run_complete": true,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "WP-CTRL:wp_ctrl_tb_top",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": 258,
+        "denominator": 368,
+        "pct": 70.1,
+        "backend": "verilator",
+        "scope": "WP-CTRL:wp_ctrl_tb_top"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": 300,
+        "denominator": 460,
+        "pct": 65.2,
+        "backend": "verilator",
+        "scope": "WP-CTRL:wp_ctrl_tb_top"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": 4283,
+        "denominator": 24096,
+        "pct": 17.8,
+        "backend": "verilator",
+        "scope": "WP-CTRL:wp_ctrl_tb_top"
+      }
+    }
+  },
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/sim.log.normalized",
+  "summary_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/coverage_summary.txt"
+}

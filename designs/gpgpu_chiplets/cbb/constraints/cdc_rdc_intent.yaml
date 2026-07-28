@@ -1,0 +1,60 @@
+schema_version: 2
+updated: 2026-07-11
+design_name: gpgpu_chiplets
+scope: project-owned CBB crossings; concrete instance paths are supplied by MAS
+authority:
+  - designs/gpgpu_chiplets/idea/05-clock-reset-power-and-physical-closure.md
+  - wiki/cbb/governance/cbb-reuse-governance-and-selection-matrix.md
+  - wiki/verification/cdc-rdc/cdc-rdc-tool-and-waiver-contract.md
+baseline_clock_profile:
+  name: CLKPLAN_F0_500
+  note: Logical 500 MHz functional baseline. Same frequency does not imply synchronous phase.
+  domains:
+    - {name: clk_sys, relationship: asynchronous-to-other-functional-domains}
+    - {name: clk_gpgpu, relationship: asynchronous-to-other-functional-domains}
+    - {name: clk_mem, relationship: asynchronous-to-other-functional-domains}
+    - {name: clk_hipi, relationship: asynchronous-to-other-functional-domains}
+approved_crossings:
+  - reuse: 2ff-sync
+    module: cbb_sync_2ff
+    class: single-bit-level-or-gray-bit
+    synchronizer_stages: ">=2"
+    allowed_payload: one independent control bit or one Gray-coded pointer bit
+    prohibited_payload: correlated binary or encoded multi-bit bus
+    structural_checks: [no-combinational-logic-between-stages, no-first-stage-fanout, recognized-chain]
+    timing_intent: constrain asynchronous launch to first stage only; preserve inter-stage timing
+    reset_policy: destination reset initializes every stage
+  - reuse: reset-synchronizer
+    module: cbb_reset_sync
+    class: asynchronous-assert-synchronous-release
+    structural_checks: [one-chain-per-destination-reset, no-unsynchronized-release-reconvergence]
+    timing_intent: recovery/removal and destination release checks remain enabled
+  - reuse: pulse-toggle-synchronizer
+    module: cbb_pulse_toggle_sync
+    class: bounded-rate-event-toggle
+    structural_checks: [toggle-chain-recognized, source-rate-bound-reviewed]
+    reset_policy: both domains reset before traffic; reset during traffic may discard an event
+  - reuse: req-ack-handshake-cdc
+    module: cbb_req_ack_sync
+    class: bundled-data-four-phase-handshake
+    structural_checks: [request-chain, acknowledge-chain, held-payload, no-per-bit-synchronizers]
+    timing_intent: payload stability/multicycle intent must be instance-specific; do not blanket-false-path payload
+    reset_policy: coordinated source/destination reset and idle observation before traffic
+  - reuse: async-fifo-gray-pointer
+    module: cbb_async_fifo_gray
+    class: ordered-data-gray-pointer-fifo
+    structural_checks: [gray-pointer-chain, one-bit-or-hold, full-empty-domain-local, storage-crossing-recognized]
+    timing_intent: Gray bus skew/max-delay derived from fastest participating clock
+    reset_policy: both domains initialized before traffic; one-sided recovery requires a new architecture contract
+rdc_rules:
+  - reset controller outputs requests; each destination uses cbb_reset_sync
+  - StateDrain keeps target reset released while ingress is closed and outstanding work drains
+  - reset assertion during outstanding AXI/HIPI traffic requires drain, timeout and visible forced-reset cause
+  - independently reset stateful CDC endpoints require stale-epoch handling or are prohibited
+waiver_schema:
+  required_fields: [id, exact_path, from_clock, to_clock, crossing_pattern, evidence, owner, expiration, reason]
+  wildcard_policy: template-only-not-signoff
+open_items:
+  - Replace module-name patterns with MAS-derived exact instance paths.
+  - Generate tool-native CDC/RDC constraints after clocks and hierarchy are concrete.
+  - Run structural CDC/RDC and review every waived finding before integration qualification.

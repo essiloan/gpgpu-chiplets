@@ -1,0 +1,29 @@
+{
+  "job_id": "wpsys-vlt-lint-coldboot2",
+  "test_id": "WPSYS-VLT-LINT-COLD-BOOT",
+  "backend": "verilator",
+  "command": [
+    "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "--lint-only",
+    "-Wno-WIDTHEXPAND",
+    "-Wno-UNOPTFLAT",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-UNUSED",
+    "-Wno-BLKANDNBLK",
+    "-Wno-DECLFILENAME",
+    "-Wno-UNUSEDSIGNAL",
+    "--top-module",
+    "tb_e2e_cold_boot",
+    "-I/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/src",
+    "-f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/src/rtl_candidate_file_list.f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/bind/sys_e2e_sva.sv",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/e2e/tb_e2e_cold_boot.sv"
+  ],
+  "command_digest": "268e2d88b09fabafc05d950a730f8818fdbcf283566e63a7870f99761e9fa047",
+  "timeout_s": 300,
+  "candidate_id": "RTL-C-0030",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

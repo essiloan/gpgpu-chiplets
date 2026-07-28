@@ -1,0 +1,7 @@
+{
+  "syntax_style": "required",
+  "compile_elab": "required",
+  "superlint": "disabled",
+  "cdc_intent": "inventory",
+  "release_claim": "compile-only"
+}

@@ -1,0 +1,30 @@
+{
+  "job_id": "verilator_top_elab_file_list",
+  "command": [
+    "/home/s8/.local/bin/verilator",
+    "--lint-only",
+    "--no-timing",
+    "--top-module",
+    "gpgpu_chiplet_top",
+    "-f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/file_list.f",
+    "-Wno-fatal",
+    "-Wno-DECLFILENAME",
+    "-Wno-UNUSED",
+    "-Wno-WIDTH",
+    "-Wno-UNOPTFLAT",
+    "-Wno-BLKANDNBLK",
+    "-Wno-UNDRIVEN",
+    "-Wno-CASEINCOMPLETE",
+    "-Wno-TIMESCALEMOD",
+    "-Wno-PINMISSING",
+    "-Wno-IMPLICIT",
+    "-Wno-LITENDIAN"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 1200,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0015/logs",
+  "expect_rc": 0
+}

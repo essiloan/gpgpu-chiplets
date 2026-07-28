@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_user_gate.schema.json",
+  "title": "Architecture User Gate (cadence_harness)",
+  "description": "A durable human-decision record (plan §6.2) so user gates NEVER depend on session memory. At each gate the coordinator emits a request (status=waiting) with typed questions + impact; the user's response is written back (status=resolved) and becomes a subsequent candidate input. This lets a subagent end, a session compact, or the service restart without losing the decision. Located at designs/<name>/architecture/reports/architecture_user_gate_<decision_id>.json. Referenced from architecture_flow_state.user_gates[].",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "decision_id", "gate", "status", "created_at"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "decision_id": {"type": "string", "pattern": "^ARCH-DEC-[0-9]{4,}$", "description": "ARCH-DEC-nnnn."},
+    "candidate_id": {"type": ["string", "null"], "description": "The ARCH-Cxxxx this decision is taken against."},
+    "gate": {"type": "string", "enum": ["PRD", "ARCH", "MAS", "RELEASE"], "description": "Which lifecycle gate (plan §6.1: PRD_USER_GATE / ARCH_USER_GATE / MAS_USER_GATE / release)."},
+    "status": {"type": "string", "enum": ["waiting", "resolved", "superseded"], "description": "waiting = request open; resolved = user answered; superseded = a new candidate invalidated this gate before it was answered."},
+    "required_before_stage": {"type": ["string", "null"], "enum": ["system", "module", "integration", "static", "review", "release", null], "description": "The stage that MUST NOT proceed until this gate is resolved."},
+    "questions": {
+      "type": "array",
+      "description": "The typed decisions the user must make. Each records choices + a recommended default + per-choice impact so the decision is reproducible from the artifact alone.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "choices"],
+        "properties": {
+          "id": {"type": "string"},
+          "prompt": {"type": ["string", "null"]},
+          "choices": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+          "recommended": {"type": ["string", "null"]},
+          "impact": {"type": "object", "description": "choice -> human-readable impact string."},
+          "answer": {"type": ["string", "null"], "description": "The user's selected choice (null until resolved)."}
+        }
+      }
+    },
+    "created_at": {"type": "string", "description": "ISO-8601 UTC when the request was opened."},
+    "resolved_at": {"type": ["string", "null"], "description": "ISO-8601 UTC when the user answered."},
+    "resolved_by": {"type": ["string", "null"]}
+  }
+}

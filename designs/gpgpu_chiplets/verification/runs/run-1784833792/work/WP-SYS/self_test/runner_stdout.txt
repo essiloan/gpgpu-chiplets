@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "job_id": "wpsys-vlt-lint-coldboot2",
+  "process_return_code": 124,
+  "signal": null,
+  "test_verdict": "fail",
+  "failure_class": "timeout",
+  "auto_retry": false,
+  "missing_outputs": [],
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/self_test/wpsys-vlt-lint-coldboot2_20260724_033405_2140207_323282",
+  "out": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/self_test/result_vlt_lint_coldboot2.json"
+}

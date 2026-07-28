@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verif_fanin.schema.json",
+  "title": "Verif Fan-in Result (cadence_harness)",
+  "description": "Output shape of verif_fanin.py — the dependency-aware release gate engine (bba-guru-verification refactor plan §11.5). A single matching verif_candidate_id is NOT sufficient: dynamic/formal/coverage results can each consume different source/property/coverage-model sets while the id is identical. This validator joins the candidate identity + provenance vector across the 7 stage reports. The release worker calls it before promotion; the verification fan-in handoff hook calls it on ready-for-synth handoff writes. Mirrors synth_fanin.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["valid", "checks", "reasons", "summary"],
+  "properties": {
+    "valid": {"type": "boolean"},
+    "checks": {"type": "object", "description": "name -> {pass, detail}. Includes: all_stages_present, all_stages_passed_no_partial, verif_candidate_id_agreement, rtl_candidate_id_agreement, source_manifest_agreement, profile_id_agreement, plan_id_agreement, dynamic_fanin_valid, formal_fanin_valid, must_prove_complete, coverage_targets_met_per_backend, requirement_closure_complete, waiver_ledger_external_only, evidence_grade_min, blockers_zero.", "additionalProperties": {"type": "object", "properties": {"pass": {"type": "boolean"}, "detail": {"type": "string"}}}},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "string"}
+  }
+}

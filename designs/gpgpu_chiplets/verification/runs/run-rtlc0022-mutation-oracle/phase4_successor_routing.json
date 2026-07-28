@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtlc0022_phase4_successor_routing",
+  "design": "gpgpu_chiplets",
+  "predecessor_rtl_candidate_id": "RTL-C-0022",
+  "predecessor_rtl_candidate_digest": "d-ca50f23a6d466242c2add562",
+  "archived_rtl_needs_fix": {
+    "path": "/home/s8/Babel/designs/gpgpu_chiplets/.handoff/closed/rtl-needs-fix.RTL-C-0022.M12-UAQ-LINK01-closed.2026-07-22.md",
+    "sha256": "d2ae50c43b22766c6ab15c2193cb920320acd95e009bf32f27a674a892b359bb",
+    "reason": "UAQ-LINK-01 M12 defect CLOSED in RTL-C-0022; 5/14 producers canonical; old fix scope exhausted"
+  },
+  "new_active_rtl_needs_fix": {
+    "path": "/home/s8/Babel/designs/gpgpu_chiplets/.handoff/rtl-needs-fix.md",
+    "sha256": "f126cb8ba8c54a7681449e14138a4c58928bc91a407e70c3407c8400aa613f4e",
+    "correlation_id": "rtlc0022-9-producer-first-fault-port-surface-completion",
+    "successor_scope_count": 9,
+    "deferred_producers": [
+      "M02",
+      "M06",
+      "M07",
+      "M09",
+      "M10",
+      "M14",
+      "M16",
+      "M17",
+      "M18"
+    ],
+    "architecture_gap": false,
+    "blocking_arch_gap_present": false,
+    "m14_requires_escalate_user": true
+  },
+  "ready_for_verification": {
+    "count": 0,
+    "note": "NONE active. The previous RTL-C-0021 ready-for-verification was archived by main agent in Phase 0."
+  },
+  "ready_for_synth": {
+    "count": 0,
+    "note": "NONE (never created)"
+  },
+  "work_package_plan_for_rtlc0023": [
+    {
+      "wp": "WP-M02-ff",
+      "modules": [
+        "M02"
+      ],
+      "independent": true
+    },
+    {
+      "wp": "WP-M06M07-ff",
+      "modules": [
+        "M06",
+        "M07"
+      ],
+      "independent": true
+    },
+    {
+      "wp": "WP-M09-ff",
+      "modules": [
+        "M09"
+      ],
+      "independent": true
+    },
+    {
+      "wp": "WP-M10-ff",
+      "modules": [
+        "M10"
+      ],
+      "independent": true
+    },
+    {
+      "wp": "WP-M0408-ff-enrich",
+      "modules": [
+        "M04",
+        "M08"
+      ],
+      "independent": true
+    },
+    {
+      "wp": "WP-M14-unfreeze",
+      "modules": [
+        "M14"
+      ],
+      "independent": false,
+      "blocked_on": "escalate-user"
+    },
+    {
+      "wp": "WP-M161718-ff",
+      "modules": [
+        "M16",
+        "M17",
+        "M18"
+      ],
+      "independent": true
+    },
+    {
+      "wp": "WP-TB-and-mutation",
+      "modules": [
+        "all"
+      ],
+      "independent": false,
+      "depends_on": "all producer WPs"
+    },
+    {
+      "wp": "WP-top-integration",
+      "modules": [
+        "M01"
+      ],
+      "independent": false,
+      "depends_on": "all producer WPs + M14 unfreeze"
+    }
+  ]
+}

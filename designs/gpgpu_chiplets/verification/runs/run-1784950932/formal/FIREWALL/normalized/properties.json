@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "FIREWALL",
+  "properties": [
+    {
+      "property_id": "FW_AW_NO_BYPASS",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "FW_AR_NO_BYPASS",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "RESET_LOCKED_DEFAULT_DENY",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "LEGAL_ONLY_APERTURE_AFTER_COMPAT",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "N",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "POLICY_PAYLOAD_STABILITY",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "PRE",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "DENIED_REQUEST_TERMINATION",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified",
+      "engine": "N",
+      "bound": "5",
+      "counterexample_ref": "bound=5 engine=N (see log_path)"
+    },
+    {
+      "property_id": "LEGAL_REQUEST_PROGRESS",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified",
+      "engine": "N",
+      "bound": "1",
+      "counterexample_ref": "bound=1 engine=N (see log_path)"
+    },
+    {
+      "property_id": "STALE_EPOCH_REJECTION_PRIORITY",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified",
+      "engine": "N",
+      "bound": "1",
+      "counterexample_ref": "bound=1 engine=N (see log_path)"
+    },
+    {
+      "property_id": "COV_DEFAULT_DENY_ASSERTED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "N",
+      "bound": "1"
+    },
+    {
+      "property_id": "COV_APERTURE_OPEN",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "N",
+      "bound": "1"
+    },
+    {
+      "property_id": "COV_M0_AW_FWD",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "N",
+      "bound": "2"
+    },
+    {
+      "property_id": "COV_M0_AW_DENIED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "bound": "1"
+    },
+    {
+      "property_id": "COV_S0_AR_FORWARD",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "Hp",
+      "bound": "2"
+    },
+    {
+      "property_id": "all",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

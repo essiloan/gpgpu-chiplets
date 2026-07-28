@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "raw_vs_eligible_dual_reporting_rule",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "1.0-recommended-path-draft",
+  "dual_reporting_mandate": "PERMANENT and MANDATORY (ARCH-DEC-0007 binding condition 1): BOTH raw AND signoff-eligible coverage are always reported; raw is never discarded; this rule cannot be relaxed by any downstream stage.",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0009",
+  "rule": {
+    "both_always_reported": true,
+    "raw_permanently_retained": true,
+    "eligible_definition": "eligible = raw MINUS only proof-backed point-level exclusions",
+    "no_other_reduction": "eligible is NEVER reduced by whole-module, wildcard, low-coverage, or tier removal. Tier removal (e.g. frozen-IP from integration denominator) is a SIGNOFF-denominator accounting move recorded separately; it does NOT alter raw or eligible.",
+    "denominator_basis": "generation_B_perWP_sum (907/1148/45636)"
+  },
+  "current_fact": {
+    "eligible_equals_raw": true,
+    "points_excluded_today": 0,
+    "sole_authorized_exclusion": "M15 store_q.data/.check (proof-backed: formal P-DRAM COI + miter 72/0-CEX) — removes 0 toggle points",
+    "raw": {
+      "line": {"hits": 706, "total": 907, "pct": 77.8},
+      "branch": {"hits": 789, "total": 1148, "pct": 68.7},
+      "toggle": {"hits": 13187, "total": 45636, "pct": 28.9}
+    },
+    "eligible": {
+      "line": {"hits": 706, "total": 907, "pct": 77.8},
+      "branch": {"hits": 789, "total": 1148, "pct": 68.7},
+      "toggle": {"hits": 13187, "total": 45636, "pct": 28.9}
+    }
+  }
+}

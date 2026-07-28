@@ -1,0 +1,134 @@
+{
+  "metrics": [
+    {
+      "metric_id": "COV-LINE-TIERP-DUT",
+      "kind": "line",
+      "backend": "verilator",
+      "tool_version": "Verilator 5.050 (verilator_coverage)",
+      "scope": "dut-eligible (rtl/{ctrl,io,dft,mgmt,top}); TIER_P denominator",
+      "covered": 353,
+      "total": 515,
+      "excluded": 0,
+      "database_digest": "8f65a9cd94a879072aa5b2323ef342fa5c24b03c17e98ef59155d7fa635561f8",
+      "exclusion_ids": [
+        "EXC-FROZEN-GPGPU-CORE",
+        "EXC-CBB",
+        "EXC-DRAM-STORAGE",
+        "EXC-VERILATOR-RUNTIME",
+        "EXC-TB-FILES"
+      ],
+      "source_dbs": [
+        "JOB-wpclk-tb_20260724_043348_2479450_70912",
+        "JOB-wpctrl-srcid_20260724_042539_2437667_836910",
+        "JOB-wpctrl-tb-top_20260724_043350_2479731_703090",
+        "JOB-wplink-m10_20260724_042539_2437665_683046",
+        "JOB-wplink-m11-fc_20260724_043153_2470165_749191",
+        "JOB-wplink-m11-ff_20260724_042539_2437666_303909"
+      ]
+    },
+    {
+      "metric_id": "COV-BRANCH-TIERP-DUT",
+      "kind": "branch",
+      "backend": "verilator",
+      "tool_version": "Verilator 5.050 (verilator_coverage)",
+      "scope": "dut-eligible (rtl/{ctrl,io,dft,mgmt,top}); TIER_P denominator",
+      "covered": 567,
+      "total": 836,
+      "excluded": 0,
+      "database_digest": "8f65a9cd94a879072aa5b2323ef342fa5c24b03c17e98ef59155d7fa635561f8",
+      "exclusion_ids": [
+        "EXC-FROZEN-GPGPU-CORE",
+        "EXC-CBB",
+        "EXC-DRAM-STORAGE",
+        "EXC-VERILATOR-RUNTIME",
+        "EXC-TB-FILES"
+      ],
+      "source_dbs": [
+        "JOB-wpclk-tb_20260724_043348_2479450_70912",
+        "JOB-wpctrl-srcid_20260724_042539_2437667_836910",
+        "JOB-wpctrl-tb-top_20260724_043350_2479731_703090",
+        "JOB-wplink-m10_20260724_042539_2437665_683046",
+        "JOB-wplink-m11-fc_20260724_043153_2470165_749191",
+        "JOB-wplink-m11-ff_20260724_042539_2437666_303909"
+      ]
+    },
+    {
+      "metric_id": "COV-TOGGLE-TIERP-DUT",
+      "kind": "toggle",
+      "backend": "verilator",
+      "tool_version": "Verilator 5.050 (verilator_coverage)",
+      "scope": "dut-eligible (rtl/{ctrl,io,dft,mgmt,top}); TIER_P denominator",
+      "covered": 6943,
+      "total": 42932,
+      "excluded": 0,
+      "database_digest": "8f65a9cd94a879072aa5b2323ef342fa5c24b03c17e98ef59155d7fa635561f8",
+      "exclusion_ids": [
+        "EXC-FROZEN-GPGPU-CORE",
+        "EXC-CBB",
+        "EXC-DRAM-STORAGE",
+        "EXC-VERILATOR-RUNTIME",
+        "EXC-TB-FILES"
+      ],
+      "source_dbs": [
+        "JOB-wpclk-tb_20260724_043348_2479450_70912",
+        "JOB-wpctrl-srcid_20260724_042539_2437667_836910",
+        "JOB-wpctrl-tb-top_20260724_043350_2479731_703090",
+        "JOB-wplink-m10_20260724_042539_2437665_683046",
+        "JOB-wplink-m11-fc_20260724_043153_2470165_749191",
+        "JOB-wplink-m11-ff_20260724_042539_2437666_303909"
+      ]
+    },
+    {
+      "metric_id": "COV-LINE-WHOLEDB-XCHECK",
+      "kind": "line",
+      "backend": "verilator",
+      "tool_version": "Verilator 5.050 (verilator_coverage)",
+      "scope": "whole-db (all scopes incl. tb/cbb/verilator-runtime) \u2014 cross-check only, NOT gated",
+      "covered": 718,
+      "total": 942,
+      "excluded": 0,
+      "database_digest": "8f65a9cd94a879072aa5b2323ef342fa5c24b03c17e98ef59155d7fa635561f8",
+      "exclusion_ids": [],
+      "fully_excluded": true,
+      "note": "cross-check row vs verilator_coverage --report summary; not a TIER_P metric"
+    },
+    {
+      "metric_id": "COV-BRANCH-WHOLEDB-XCHECK",
+      "kind": "branch",
+      "backend": "verilator",
+      "tool_version": "Verilator 5.050 (verilator_coverage)",
+      "scope": "whole-db (all scopes) \u2014 cross-check only, NOT gated",
+      "covered": 815,
+      "total": 1152,
+      "excluded": 0,
+      "database_digest": "8f65a9cd94a879072aa5b2323ef342fa5c24b03c17e98ef59155d7fa635561f8",
+      "exclusion_ids": [],
+      "fully_excluded": true,
+      "note": "cross-check row"
+    },
+    {
+      "metric_id": "COV-TOGGLE-WHOLEDB-XCHECK",
+      "kind": "toggle",
+      "backend": "verilator",
+      "tool_version": "Verilator 5.050 (verilator_coverage)",
+      "scope": "whole-db (all scopes) \u2014 cross-check only, NOT gated",
+      "covered": 12470,
+      "total": 71854,
+      "excluded": 0,
+      "database_digest": "8f65a9cd94a879072aa5b2323ef342fa5c24b03c17e98ef59155d7fa635561f8",
+      "exclusion_ids": [],
+      "fully_excluded": true,
+      "note": "cross-check row"
+    }
+  ],
+  "merged_db_digest": "8f65a9cd94a879072aa5b2323ef342fa5c24b03c17e98ef59155d7fa635561f8",
+  "per_db_digests": {
+    "JOB-wpclk-tb_20260724_043348_2479450_70912": "d695d98c65b5ee5a79a143f4d073525443e9299ccdeb0bcdea781e53acf76a23",
+    "JOB-wpctrl-srcid_20260724_042539_2437667_836910": "d83cf83c6225e21e5ca81c73746b79d66cf8cc00da9d8307995c6d71a03959c2",
+    "JOB-wpctrl-tb-top_20260724_043350_2479731_703090": "279bf1268a8d72c132091f7d1dfa1c003744b36b414ad900d91edb6699c9948f",
+    "JOB-wplink-m10_20260724_042539_2437665_683046": "d5f13e3e3b301f2b4ced46cb91d047d910bb364d4f3ca9b3a6f583ecb58b7992",
+    "JOB-wplink-m11-fc_20260724_043153_2470165_749191": "e071375d3d90d5f58fa372bdbc9d3353bbde215ef8e1ada215f49502ef07f2bc",
+    "JOB-wplink-m11-ff_20260724_042539_2437666_303909": "757c9460cb7c42ce8156771cdd0d06b9cdb054ac2d4d5cdc6e155f66271f6002"
+  },
+  "tool_version": "Verilator 5.050 (verilator_coverage)"
+}

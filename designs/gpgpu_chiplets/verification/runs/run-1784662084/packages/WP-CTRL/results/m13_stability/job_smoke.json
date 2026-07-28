@@ -1,0 +1,13 @@
+{
+  "job_id": "m13_smoke",
+  "command": [
+    "bash", "-c",
+    "source /opt/rh/gcc-toolset-13/enable >/dev/null 2>&1; cd obj_dir && timeout 20 stdbuf -oL -eL ./Vhipi_ctrl_cdc_bridge 2>&1 | head -80; echo \"===RC=$?===\""
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/results/m13_stability",
+  "timeout_s": 40,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/results/m13_stability/logs",
+  "expect_rc": 0
+}

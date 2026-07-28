@@ -1,0 +1,136 @@
+{
+  "valid": true,
+  "query": "control ingress mux CSR JTAG TAP DFT lifecycle scan MBIST quiescent handover",
+  "expanded_terms": [
+    "lifecycle",
+    "quiescent",
+    "handover",
+    "control",
+    "ingress",
+    "mbist",
+    "jtag",
+    "scan",
+    "mux",
+    "csr",
+    "tap",
+    "dft"
+  ],
+  "count": 228,
+  "matches": [
+    {
+      "path": "wiki/protocols/chiplet/hipi-top-integration-clock-reset-power-dft-contract.md",
+      "title": "HIPI Top Integration Clock Reset Power and DFT Contract",
+      "type": "protocol-note",
+      "score": 43,
+      "matched_terms": [
+        "lifecycle",
+        "quiescent",
+        "control",
+        "mbist",
+        "scan",
+        "csr",
+        "tap",
+        "dft"
+      ],
+      "snippet": "---\ntitle: \"HIPI Top Integration Clock Reset Power and DFT Contract\"\ntype: protocol-note"
+    },
+    {
+      "path": "wiki/design-patterns/gpgpu/ventus-gpgpu.md",
+      "title": "Ventus GPGPU Agent AI 知识参考手册",
+      "type": "design-note",
+      "score": 41,
+      "matched_terms": [
+        "lifecycle",
+        "control",
+        "csr",
+        "tap"
+      ],
+      "snippet": "CTA scheduler       -> workgroup admission, resource allocation, WF dispatch\nwarp scheduler      -> warp selection, barrier/endprg lifecycle, PC replay\nSIMT stack          -> branch divergence and reconvergence control"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-security-debug-management-channel-contract.md",
+      "title": "HIPI Security Debug and Management Channel Contract",
+      "type": "protocol-note",
+      "score": 34,
+      "matched_terms": [
+        "lifecycle",
+        "control",
+        "jtag",
+        "scan",
+        "csr",
+        "dft"
+      ],
+      "snippet": "\nHIPI management/debug traffic must be modeled as a privileged, auditable traffic class. It must not become a permanent production debug backdoor or a bypass around address-map, lifecycle and security-domain checks.\n"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-protocol.md",
+      "title": "HIPI Protocol Agent Reference",
+      "type": "agent-knowledge-note",
+      "score": 31,
+      "matched_terms": [
+        "control",
+        "mbist",
+        "scan",
+        "tap",
+        "dft"
+      ],
+      "snippet": "- 当用户询问合规性、字段编码、状态、接口方向、电气数值、bumpmap 或训练流程时，优先依据 `P1-P5` 标准标签；若需要对外发布、采购、合规认证或产品签核，应回到正式 PDF 标准文本复核。\n- 当用户询问 RTL 架构、Controller、Credit、Loopback、Debug、DFT、PI/DCDL、Auto/Manual/Lite training、PAM3 或时序案例时，可使用 `L1/L2` 讲义信息，但必须标注为工程建议、课程 profile 或实现补充，不能默认视为 GB/T 46280 强制项。\n- 当用户把 HIPI 与 UCIe、BoW、AIB、HBM、CXL、PCIe、AXI、CHI、ACE 对比时，只能做定位和边界比较，不能把其他标准的字段、寄存器、状态机或训练规则直接迁移到 HIPI。"
+    },
+    {
+      "path": "wiki/cbb/interconnect/stream-mux-demux-router-contract.md",
+      "title": "Stream Mux Demux Router Contract",
+      "type": "cbb-note",
+      "score": 28,
+      "matched_terms": [
+        "control",
+        "mux",
+        "csr"
+      ],
+      "snippet": "---\ntitle: Stream Mux Demux Router Contract\ntype: cbb-note"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-link-lifecycle-training-error-recovery-contract.md",
+      "title": "HIPI Link Lifecycle Training and Error Recovery Contract",
+      "type": "protocol-note",
+      "score": 28,
+      "matched_terms": [
+        "lifecycle",
+        "quiescent",
+        "control",
+        "csr",
+        "tap",
+        "dft"
+      ],
+      "snippet": "---\ntitle: \"HIPI Link Lifecycle Training and Error Recovery Contract\"\ntype: protocol-note"
+    },
+    {
+      "path": "wiki/physical-design/signoff-checklists/multidie-dft-ieee1838-test-access.md",
+      "title": "Multi-Die DFT and IEEE 1838 Test Access Checklist",
+      "type": "pd-pattern",
+      "score": 27,
+      "matched_terms": [
+        "lifecycle",
+        "control",
+        "mbist",
+        "jtag",
+        "scan",
+        "tap",
+        "dft"
+      ],
+      "snippet": "---\ntitle: Multi-Die DFT and IEEE 1838 Test Access Checklist\ntype: pd-pattern"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-courseware-evidence-and-gap-audit-2026-07-14.md",
+      "title": "HIPI Courseware Evidence and Gap Audit 2026-07-14",
+      "type": "review",
+      "score": 26,
+      "matched_terms": [
+        "lifecycle",
+        "control",
+        "tap",
+        "dft"
+      ],
+      "snippet": "\n结论：基础协议字段覆盖已经较完整，但工程契约和证据治理存在实质缺口。缺口主要集中在 Controller 微架构、Logic PHY 数据路径与训练、顶层时钟复位电源/DFT、Debug 数据通路、逐页来源定位和冲突控制。\n"
+    }
+  ]
+}

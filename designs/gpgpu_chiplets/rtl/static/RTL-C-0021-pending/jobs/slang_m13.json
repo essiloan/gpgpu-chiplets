@@ -1,0 +1,11 @@
+{
+  "job_id": "slang_m13_rtlc0021",
+  "command": ["/home/s8/.local/bin/slang", "--lint-only", "-Wno-fatal", "-I", "designs/gpgpu_chiplets/rtl", "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv"],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 300,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "designs/gpgpu_chiplets/rtl/static/RTL-C-0021-pending/logs/job_logs",
+  "expect_rc": 0
+}

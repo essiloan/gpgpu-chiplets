@@ -1,0 +1,15 @@
+{
+  "job_id": "T-UAQ-sim-unmut",
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784681970-uaq-link-01/laneB_e2e/run/laneB_e2e_unmut.vvp",
+    "-lxt2"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784681970-uaq-link-01/laneB_e2e/run",
+  "timeout_s": 300,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784681970-uaq-link-01/laneB_e2e/job_logs",
+  "expect_rc": 0
+}

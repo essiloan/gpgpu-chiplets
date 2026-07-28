@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verif_formal_report.schema.json",
+  "title": "Verif Formal Report (cadence_harness)",
+  "description": "Formal-stage report: the aggregate over verification_formal_result partitions after formal fan-in. Separates must-prove proof counts from cover counts and calls out undetermined/vacuous/falsified results explicitly \u2014 a vacuous or undetermined proof is NOT a pass. Inlines verif_stage_envelope via allOf. bba-guru-verification refactor plan \u00a78.2/\u00a79.5.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "$ref": "verif_stage_envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "artifact_type": {
+      "const": "verif_formal_report"
+    },
+    "stage": {
+      "const": "formal"
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "must_prove_total",
+        "must_prove_proven",
+        "cover_total",
+        "cover_covered",
+        "undetermined",
+        "vacuous",
+        "falsified"
+      ],
+      "properties": {
+        "must_prove_total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of properties the profile marked must-prove."
+        },
+        "must_prove_proven": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Fully proven must-prove properties. must_prove_proven < must_prove_total fails the formal gate."
+        },
+        "must_prove_falsified": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "Must-prove properties with a counterexample \u2014 a real RTL functional defect; routes to rtl-needs-fix. MUST be 0 for acceptance. Conservation: must_prove_proven + must_prove_falsified <= must_prove_total. Added by HV-FORMAL-RECON-01 2026-07-25."
+        },
+        "cover_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cover_covered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "undetermined": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bounded/inconclusive/timeout results \u2014 counted as NOT proven."
+        },
+        "vacuous": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Vacuously-true results \u2014 reported explicitly, never counted as a proof."
+        },
+        "falsified": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total counterexample count (must_prove + diagnostic). The verdict logic splits this into must_prove_falsified (routes to rtl-needs-fix) and diagnostic falsified (routes to verif-needs-fix as verification-owned property/harness debt). See must_prove_falsified."
+        },
+        "counterexample_refs": {
+          "type": "array",
+          "description": "Pointers to CEX traces for falsified properties.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "property_id": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

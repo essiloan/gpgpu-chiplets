@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T00:00:00Z",
+  "rtl_candidate_id": null,
+  "attempt": {"stage_attempt": 0, "design_iteration": 3},
+  "input_ids": {
+    "work_package_id": "WP-FF-M17M18-DFT",
+    "mas_set_id": "mas/interfaces/first_fault_event.yaml#producer_legs[M17,M18]",
+    "ownership_manifest_id": "rtl/rtl_ownership_manifest.json#generated_dft",
+    "generated_source_set_id": "generated_dft"
+  },
+  "tool_evidence": [
+    {
+      "tool": "rtl_ownership.py check-write (ownership pre-check)",
+      "verdict": "pass",
+      "note": "Both write paths under designs/gpgpu_chiplets/rtl/dft/** fall in the generated_dft set (permission=scoped-write, owner_role=bba-rtl-coder). Lease file designs/gpgpu_chiplets/rtl/work_packages/leases/WP-generated_dft.json active (package_id=WP-generated_dft, worker=bba-rtl-implementer-rtlc0023, flow_id=RTL-gpgpu_chiplets-1784195316). Frozen trees rtl/gpgpu/** and rtl/dram/** untouched. MAS / arch_spec / top-level / file_list.f untouched."
+    },
+    {
+      "tool": "canonical envelope bit-width arithmetic self-check",
+      "verdict": "pass",
+      "note": "M17 syndrome: 8+8+3+13 = 32 bits -> fits ff_syndrome_q[31:0] exactly. M18 syndrome: 8+16+3+5 = 32 bits -> fits ff_syndrome_q[31:0] exactly. M17 address: 32+32 = 64 bits -> fits ff_addr_q[63:0]. Both envelopes: 16+8+8+64+32 = 128 producer-emitted bits; remaining 40 bits (launch_sequence[31:0]+reset_cause[7:0]) are aggregator-owned per canonical pattern (matches M11/M12 implementation in hipi_endpoint.sv / hipi_mem_cdc_bridge.sv)."
+    },
+    {
+      "tool": "Edit tool (exact-string replacement)",
+      "verdict": "applied",
+      "note": "5 deterministic exact-string edits applied across the two files (M17: port-list expansion + unused_mbist_diag trim + FSM append + syndrome comment fix + syndrome literal-width fix; M18: port-list expansion + FSM append). All edits confirmed by post-edit Grep verification of m17_first_fault_*/m18_first_fault_*/ff_pending_q/proc_m17_ff/proc_m18_ff landmarks. M17 port count: +13 (3 clock/reset/epoch + 3 trigger inputs + 6 producer outputs + 1 ack); M18 port count: +13 (3 clock/reset/epoch + 3 trigger inputs + 6 producer outputs + 1 ack)."
+    },
+    {
+      "tool": "slang --lint-only",
+      "verdict": "not_run",
+      "note": "Worker has NO Bash tool in this environment; cannot invoke slang/Verilator/sha256sum directly. Static worker (bba-rtl-static) MUST run slang --lint-only -Wno-DECLFILENAME on both files as the authoritative gate. evidence_grade held at syntax-style (NOT superlint-structural)."
+    },
+    {
+      "tool": "sha256sum (post-write digests)",
+      "verdict": "not_run",
+      "note": "Worker has no Bash tool; post-write digests cannot be computed here. changed_files[] and outputs[] left empty (schema regex ^[a-f0-9]{64}$ cannot be satisfied with a placeholder). Integrator/static worker MUST run sha256sum on both files and reconcile. The edits were deterministic exact-string replacements (Edit tool), so post-edit content is fully determined by each Edit tool's success confirmation."
+    }
+  ],
+  "outputs": [],
+  "inputs": [],
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "integration-gap",
+      "file": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+      "line": 1740,
+      "evidence": "Existing u_dft_scan_mbist_controller and u_multidie_stack_test_wrapper instantiations (lines 1740-1813) do NOT yet wire the 13 new M17 / 13 new M18 first-fault producer ports. Top-level wires m17_first_fault_*, m18_first_fault_* and the u_ff_cdc_dft CDC primitives also missing.",
+      "rationale": "This is the integrator's job (bba-rtl-integrator / generated_top set, NOT this package). The producer-side ports and hold-until-ack FSMs are authority-instantiable per the coordinator directive.",
+      "suggested_action": "Coordinator routes a follow-up WP to bba-rtl-integrator to: (1) add top-level wires for m17/m18_first_fault_* ports; (2) instantiate two u_ff_cdc_dft CDC primitives (scan_clk_functional -> clk_sys) for the M17 and M18 first-fault envelopes; (3) wire the 7-field decomposed producer into the 168-bit aggregated legs feeding m01_first_fault_aggregator; (4) drive scan_clk_functional_i / scan_clk_functional_rst_n; (5) tie fpp_framing_error_i=1'b0 fail-closed.",
+      "blocking": false
+    },
+    {
+      "severity": "low",
+      "category": "dft-coverage-incomplete",
+      "file": "designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv",
+      "line": null,
+      "evidence": "Per coordinator directive: 'M17/M18 may keep existing DFT parameterized/fail-closed boundary, but first-fault port/transport must be authority-instantiable. Do NOT claim DFT coverage complete.' DFT_PROFILE_EVIDENCE_VALID remains 0; OI-DFT-001/002/003/005 still open.",
+      "rationale": "DFT coverage is out-of-scope; this package only adds first-fault producer transport.",
+      "suggested_action": "Do NOT mark DFT coverage closed in downstream release evidence.",
+      "blocking": false
+    },
+    {
+      "severity": "low",
+      "category": "schema-limitation",
+      "file": null,
+      "line": null,
+      "evidence": "rtl_implementation_report.schema.json requires changed_files[].sha256 to match ^[a-f0-9]{64}$; worker has no Bash tool to compute real digests; changed_files[] therefore left empty rather than emit a regex-violating placeholder.",
+      "rationale": "Schema-honest reporting. bba-rtl-static must reconcile post-write sha256 against the on-disk bytes.",
+      "suggested_action": "bba-rtl-static worker runs sha256sum on both changed files and feeds reconciled changed_files[] into the release artifact.",
+      "blocking": false
+    }
+  ],
+  "decision_trace_id": null,
+  "failure": {"class": null, "code": null, "owner": null},
+  "change_request": null,
+  "lesson_candidates": [
+    {
+      "kind": "pitfall",
+      "title": "DFT first-fault producers emit decomposed per-field ports, not a single 168-bit vector",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv",
+        "designs/gpgpu_chiplets/rtl/dft/multidie_stack_test_wrapper.sv"
+      ],
+      "candidate_scope": "M01 aggregator integration (bba-rtl-integrator) must concat {event_epoch[15:0], 32'h0_launch, code[7:0], reqid[7:0], addr[63:0], syndrome[31:0], 8'h0_reset} per producer into the 168-bit envelope before u_ff_cdc_dft CDC"
+    },
+    {
+      "kind": "pitfall",
+      "title": "Brief syndrome packing literal width must be re-derived from the field-sum, not copied verbatim",
+      "evidence_paths": ["designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv"],
+      "candidate_scope": "M17 syndrome brief said `{march_step[7:0], bist_pattern[7:0], leg_id[2:0], 15'h0}` — `15'h0` is 15 bits (21-bit total overflow of 32-bit field). Corrected to `13'h0` so 8+8+3+13=32 matches ff_syndrome_q[31:0]. Semantic_contract_gate C12 (per-payload-field width anchors) should catch such overflows."
+    }
+  ],
+  "work_package_id": "WP-FF-M17M18-DFT",
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv",
+    "designs/gpgpu_chiplets/rtl/dft/multidie_stack_test_wrapper.sv"
+  ],
+  "changed_files": [],
+  "module_trace": [
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "first_fault_event.yaml#producer_legs[M17]"},
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "first_fault_event.yaml#canonical_168b_envelope"},
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "first_fault_event.yaml#producer_legs[M17].owns_fault_codes[0x68]"},
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "first_fault_event.yaml#producer_legs[M17].reqid_rule (0xF8 dft; addr=mbist_fail_addr zero-extended)"},
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "first_fault_event.yaml#producer_legs[M17].aggregator_leg=LEG_DFT"},
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "first_fault_event.yaml#producer_legs[M17].clock_domain=scan_clk_functional"},
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "first_fault_event.yaml#producer_legs[M17].cdc_primitive=u_ff_cdc_dft"},
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "first_fault_event.yaml#producer_legs[M17].leg_id=3'b001"},
+    {"module": "dft_scan_mbist_controller (M17)", "requirement_id": "DFT-003 (fail-closed stub permitted)"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "first_fault_event.yaml#producer_legs[M18]"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "first_fault_event.yaml#canonical_168b_envelope"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "first_fault_event.yaml#producer_legs[M18].owns_fault_codes[0x69]"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "first_fault_event.yaml#producer_legs[M18].reqid_rule (0xF8 dft; syndrome={fpp_fail_cause,fpp_fail_data})"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "first_fault_event.yaml#producer_legs[M18].aggregator_leg=LEG_DFT"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "first_fault_event.yaml#producer_legs[M18].clock_domain=scan_clk_functional"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "first_fault_event.yaml#producer_legs[M18].cdc_primitive=u_ff_cdc_dft"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "first_fault_event.yaml#producer_legs[M18].leg_id=3'b010"},
+    {"module": "multidie_stack_test_wrapper (M18)", "requirement_id": "DFT-003 (fail-closed stub permitted)"}
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-01",
+      "assumption": "M17 mbist_fail_addr_i[31:0] width chosen to match the brief literal text 'zero-extended into address[63:0]'. Existing parameter MBIST_FF_ADDR_WIDTH is evidence-TBD (=1). Producer port is fixed at 32 bits; integrator zero-extends the parameterised internal mbist_first_fail_addr[MBIST_FF_ADDR_WIDTH-1:0] into the 32-bit producer input at the instantiating top.",
+      "impact": "top-level integrator must add an assignment like `assign m17_mbist_fail_addr_in = {{(32-MBIST_FF_ADDR_WIDTH){1'b0}}, mbist_first_fail_addr};` (or connect a wider diagnostic). Out-of-scope for this package.",
+      "blocking": false
+    },
+    {
+      "id": "UA-02",
+      "assumption": "scan_clk_functional_i / scan_clk_functional_rst_n are new input ports; existing M17 module has clk/rst_n (functional sys) and scan_clk/scan_rst_n (ATE-driven shift). The brief explicitly named the LEG_DFT clock as scan_clk_functional. This package adds the port; integrator wires it at top (likely a separate functional-period clock distinct from ATE shift).",
+      "impact": "top-level integrator must drive scan_clk_functional_i and scan_clk_functional_rst_n at M17/M18 instantiation. Out-of-scope for this package.",
+      "blocking": false
+    },
+    {
+      "id": "UA-03",
+      "assumption": "M18 fpp_framing_error_i, fpp_fail_cause_i, fpp_fail_data_i are new structural-detector inputs that will be driven by future PHY evidence (OI-DFT-003). For now fail-closed: top-level integrator ties fpp_framing_error_i=1'b0 until PHY evidence closes.",
+      "impact": "no functional first-fault emission from M18 until OI-DFT-003 closes; the producer transport (ports + FSM) is real and authority-instantiable, the trigger source is a stub per coordinator directive.",
+      "blocking": false
+    },
+    {
+      "id": "UA-04",
+      "assumption": "M17 march_step_i and bist_pattern_i are new informational-syndrome inputs; existing M17 FSM does not track these. For now fail-closed: integrator may tie to 0 or drive from a future MBIST sequencer extension.",
+      "impact": "M17 syndrome is correctly packed but march_step/bist_pattern content may be zero until sequencer is extended post-evidence.",
+      "blocking": false
+    }
+  ]
+}

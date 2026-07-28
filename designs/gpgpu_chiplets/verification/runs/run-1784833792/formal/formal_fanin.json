@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verification_formal_fanin",
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "run_tag": "run-1784833792",
+  "profile": "system-gpgpu-no-uvm",
+  "denominator": 13,
+  "proven_count": 0,
+  "non_proven": [
+    {
+      "name": "FW_AW_NO_BYPASS",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "FW_AR_NO_BYPASS",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "RESET_LOCKED_DEFAULT_DENY",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "LEGAL_ONLY_APERTURE_AFTER_COMPAT",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "POLICY_PAYLOAD_STABILITY",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "DENIED_REQUEST_TERMINATION",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "LEGAL_REQUEST_PROGRESS",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "LAUNCH_GATE_ENFORCEMENT",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "FIRST_FAULT_EXACTLY_ONCE_WINNER_ACK",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "STALE_EPOCH_REJECTION_PRIORITY",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "DRAM_WRITE_COMPLETION_NO_COLLISION",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "DRAM_READ_NO_LAT_ALIASING",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    },
+    {
+      "name": "M11_FAIL_CLOSED",
+      "status": "not_run",
+      "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran)",
+      "route": "successor round must execute the canonical firewall/launch_gate/first-fault/M11 FPV partitions"
+    }
+  ],
+  "prior_debt": [
+    {
+      "id": "G_BIND",
+      "prior_status": "open, 0 CEX to depth ~85",
+      "c30_status": "SUPERSEDED \u2014 new CEX at depth 4099 on GBIND_LEMMA_0 (WCOMPLETION)",
+      "route": "verification re-author GBIND ghost OR escalate-user for typed-debt re-authorization"
+    },
+    {
+      "id": "P4_CREDIT_CONSERVATION",
+      "prior_status": "true-but-0-CEX-to-depth~85, ACCEPTED typed-formal-debt",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "A_NO_MW2_COLLISION",
+      "prior_status": "true-but-0-CEX-to-depth~85, ACCEPTED typed-formal-debt",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "A_NO_MW4_DUEFULL",
+      "prior_status": "true-but-0-CEX-to-depth~85, ACCEPTED typed-formal-debt",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "MR1/P_ALLOC_NO_LIVE_REUSE",
+      "prior_status": "mutation-resistance",
+      "c30_status": "OPEN \u2014 related P_ALLOC_SINGLE_ARM CEX @ 4098; WCMR1 partition not_run",
+      "route": "WCMR1 must run in successor round with external wall-clock watchdog"
+    },
+    {
+      "id": "WCOMPLETION_PARTITION_INTERRUPTED",
+      "prior_status": "interrupted (924 props, 460 PROVEN, 2 falsified, 403 undetermined)",
+      "c30_status": "RESOLVED_PARTIAL \u2014 ran to wall-clock budget (926 props, 458 PROVEN, 3 cex, 377 undetermined)",
+      "route": "closed as interruption debt; deeper proof open via P4/A_NO_MW2/A_NO_MW4"
+    },
+    {
+      "id": "WCMR1_PARTITION_INTERRUPTED",
+      "prior_status": "interrupted (3 props, 2 PROVEN preconditions, 1 UNDETERMINED)",
+      "c30_status": "STILL_INTERRUPTED \u2014 only elab_smoke ran, no prove -all",
+      "route": "WCMR1 must run in successor round with external wall-clock watchdog"
+    }
+  ],
+  "expected_partitions": [
+    "M13HIPI",
+    "WCOMPLETION",
+    "WCMR1",
+    "FIREWALL",
+    "LAUNCH_GATE",
+    "FIRST_FAULT",
+    "M11_FAIL_CLOSED"
+  ],
+  "observed_partitions": [
+    "M13HIPI",
+    "WCOMPLETION",
+    "WCMR1"
+  ],
+  "missing_partitions": [
+    "FIREWALL",
+    "LAUNCH_GATE",
+    "FIRST_FAULT",
+    "M11_FAIL_CLOSED"
+  ],
+  "unexpected_partitions": [],
+  "duplicate_partitions": [],
+  "stale_partitions": [],
+  "valid": false,
+  "validity_failures": [
+    "must_prove_unproven not empty (13 of 13 canonical must_prove not_run)",
+    "missing_partitions non-empty (FIREWALL, LAUNCH_GATE, FIRST_FAULT, M11_FAIL_CLOSED canonical partitions not executed)",
+    "WCMR1 partition not_run",
+    "G_BIND prior-debt SUPERSEDED by new CEX (verification-owned, re-adjudication required)",
+    "M13HIPI ASSUMPTION_UNREVIEWED (5 temporary assumptions, none in accepted contract)"
+  ],
+  "rtl_defect_confirmed_count": 0,
+  "verification_owned_cex_count": 4,
+  "worker_subaspect_proven_count": 460,
+  "worker_subaspect_cex_count": 4,
+  "worker_subaspect_undetermined_count": 3,
+  "worker_cover_covered_count": 98,
+  "notes": "Fan-in INVALID: 0/13 canonical must_prove proven, 4 missing canonical partitions, WCMR1 not_run, G_BIND SUPERSEDED. However, NO confirmed RTL defects \u2014 all 4 CEX are on worker-authored FPV ghost-harness properties; RTL bytes (dram_stack_controller sha 27c5fe93, hipi_ctrl_cdc_bridge sha dc4284d2) UNCHANGED from prior rounds. Lane status = blocked (NOT failed_technical) because no falsified canonical must_prove property."
+}

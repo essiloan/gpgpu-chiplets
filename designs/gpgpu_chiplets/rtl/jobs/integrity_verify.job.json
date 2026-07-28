@@ -1,0 +1,18 @@
+{
+  "job_id": "RTL-C-0028-INTEGRITY",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/.claude/scripts/rtl_candidate.py",
+    "--design",
+    "gpgpu_chiplets",
+    "verify-integrity",
+    "--candidate-id",
+    "RTL-C-0028"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 120,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0028/integrity",
+  "expect_rc": 0
+}

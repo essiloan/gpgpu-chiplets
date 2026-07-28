@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_formal_fanin.schema.json",
+  "title": "Verification Formal Fan-in Result (cadence_harness)",
+  "description": "Expected-vs-observed set comparison over formal partitions + property completeness: joins the plan's expected partitions/must-prove properties against observed verification_formal_result entries and reports missing/unexpected/duplicate/stale sets plus the must-prove closure gap. valid is true only when every expected partition is present and every must-prove property is proven with no stale/undetermined/vacuous counted as a proof. Mirrors verification_dynamic_fanin. bba-guru-verification refactor plan §11.5/§9.5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["expected_partitions", "observed_partitions", "missing", "unexpected", "duplicates", "stale", "must_prove_unproven", "valid"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "expected_partitions": {"type": "array", "items": {"type": "string"}},
+    "observed_partitions": {"type": "array", "items": {"type": "string"}},
+    "missing": {"type": "array", "items": {"type": "string"}, "description": "Expected partitions with no observed result."},
+    "unexpected": {"type": "array", "items": {"type": "string"}},
+    "duplicates": {"type": "array", "items": {"type": "string"}},
+    "stale": {"type": "array", "items": {"type": "string"}, "description": "Results whose property_set_id no longer matches the active candidate."},
+    "must_prove_unproven": {"type": "array", "items": {"type": "string"}, "description": "must-prove property ids not in a proven state — must be empty for valid."},
+    "valid": {"type": "boolean", "description": "True only when all expected partitions present, must_prove_unproven empty, and missing/unexpected/duplicates/stale all empty."}
+  }
+}

@@ -1,0 +1,101 @@
+# GPGPU Chiplets — KPI Qualification (SYS-026, SYS-042, SYS-056, SYS-069)
+# Every target = target_not_demonstrated until metric profile + reproducible evidence complete.
+# Idea source: idea/06 §Workload metric boundary, parameter annex §10.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+active_clock_plan_id: CLKPLAN_F0_500
+
+profiles:
+  - id: KPI-P0-CORRECTNESS
+    model_precision: stories15M_FP32
+    prompts: [1, 16, 64, 128]
+    max_output: 128
+    correctness_gate: "greedy token全等 vs CPU reference; operator atol<=1e-5, rtol<=1e-4"
+    performance_gate: "all cases pass"
+    status: target_not_demonstrated
+
+  - id: KPI-P0-PERF
+    model_precision: stories15M_FP32
+    prompt_tokens: 128
+    max_new_tokens: 128
+    correctness_gate: "same token sequence as correctness build"
+    performance_gate:
+      warm_ttft_ms_max: 200
+      decode_tps_min: 100
+    status: target_not_demonstrated
+
+  - id: KPI-P1-CORRECTNESS
+    model_precision: SmolLM2-360M_W8_storage_FP32_execute
+    prompts: [1, 32, 128, 256]
+    max_output: 256
+    correctness_gate: "greedy token全等 vs same-W8 CPU reference; quantized perplexity increase <=1.00%"
+    performance_gate: "all cases pass"
+    status: target_not_demonstrated
+
+  - id: KPI-P1-PERF
+    model_precision: SmolLM2-360M_W8_storage_FP32_execute
+    prompt_tokens: 256
+    max_new_tokens: 256
+    context_cap: 1024
+    correctness_gate: "same token sequence as correctness build"
+    performance_gate:
+      warm_ttft_ms_max: 5000
+      decode_tps_min: 10
+      median_itl_ms_max: 100
+      p95_itl_ms_max: 150
+    status: target_not_demonstrated
+
+  - id: COLD-PROVISION
+    scope: includes HIPI load + size/revision check + fence + launch + first output
+    p0_cold_provisioning_ms_max: 100
+    p1_cold_provisioning_ms_max: 1000
+    rule: "reported separately from warm KPIs"
+    status: target_not_demonstrated
+
+  - id: MEM-SUSTAINED
+    scope: 1 GiB / 64-bank synthetic aligned traffic
+    sustained_payload_gbs_min: 38.4
+    rule: "must NOT judge pass by 64 GB/s peak"
+    status: target_not_demonstrated
+
+measurement_protocol:
+  warmup_runs: 5
+  measured_runs: 30
+  percentile: nearest_rank  # p95 of 30 samples = rank-29
+  statistics: [min, median, p95, max]
+  report_metadata:
+    - profile_id
+    - model_revision
+    - model_size
+    - prompt_tokens
+    - output_tokens
+    - batch_concurrency  # = 1
+    - sampling_policy    # greedy_argmax
+    - cold_warm_state
+    - preloaded_weights
+    - clock_mhz
+    - dram_model
+    - hipi_model
+    - simulator_build_id
+
+evaluation_corpus:
+  dataset: Salesforce/wikitext
+  revision: b08601e04326c79dfdd32d625aee71d232d685c3
+  config: wikitext-2-raw-v1
+  split: validation
+  tokenizer: p1_fixed_revision
+  token_count: 262144
+  block_tokens: 1024
+  quantized_perplexity_relative_increase_percent_max: 1.00
+
+closure_rule: >-
+  No KPI pass without profile ID, baseline hash, and metric. P0 gate failure
+  blocks P1 validation start. P1 gate failure = profile not achieved. May optimize
+  converter/layout/kernel fusion/scheduling/64-bank arbitration/wrapper, but MUST
+  NOT auto-change model revision, W8 format, context, MEM1G_4H geometry, SM/warp/
+  thread, or KPI. If frozen params unrealizable, new decision record + new profile
+  ID required (cannot overwrite v2).
+
+evidence_status: target_not_demonstrated
+open_item_refs: [OI-KPI-001..002, OI-PERF-001..006]

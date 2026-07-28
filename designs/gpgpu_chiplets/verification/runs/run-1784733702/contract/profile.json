@@ -1,0 +1,37 @@
+{
+  "coverage_scope": {
+    "denominator_exclusions": [
+      "EXC-FROZEN-GPGPU-CORE"
+    ]
+  },
+  "coverage_targets": {
+    "branch": 80,
+    "line": 90,
+    "toggle": 70
+  },
+  "formal_policy": {
+    "must_prove_property_sets": [
+      "R-AXI-CHANNEL",
+      "R-CTRL-INGRESS",
+      "R-CMD-ATOMIC",
+      "R-HIPI-REPLAY",
+      "R-SRC-ID-REMAP",
+      "R-EXACTLY-ONCE"
+    ],
+    "required": true
+  },
+  "methodology": "directed_sva_scoreboard_no_uvm",
+  "primary_dynamic_backend": "verilator",
+  "profile_id": "system-gpgpu-no-uvm",
+  "required_evidence": [
+    "coverage_db",
+    "formal_report",
+    "requirement_closure"
+  ],
+  "schema_version": "1.0",
+  "secondary_dynamic_backend": "xcelium",
+  "waiver_policy": {
+    "allow_external_ledger": true,
+    "self_authorization_forbidden": true
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "package_id": "WP-COMPUTE",
+  "run_tag": "run-1784900000",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "backend": {
+    "tool": "verilator",
+    "version": "5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "flags": "--binary --cc --coverage --timing -CFLAGS -fcoroutines -CFLAGS -O2",
+    "gcc_toolchain": "gcc-toolset-13",
+    "coverage_tool": "/home/s8/.local/bin/verilator_coverage"
+  },
+  "build": {
+    "rc": 0,
+    "verilator_report": "Built from 0.211 MB sources in 14 modules, into 1.966 MB in 28 C++ files needing 0.007 MB",
+    "walltime_s": 35.612,
+    "obj_dir": "build/obj_dir",
+    "top_module": "tb_wp_compute",
+    "compile_warnings_treated_as_error_via_Wno": ["WIDTH","UNOPTFLAT","UNUSEDPARAM","UNUSED","MULTIDRIVEN","CASEINCOMPLETE","TIMESCALEMOD","PINMISSING","IMPLICIT","LITENDIAN"]
+  },
+  "simulation": {
+    "rc": 0,
+    "sim_finish_time_fs": 2839000,
+    "walltime_s": 0.030,
+    "speed_us_per_s": 87.149,
+    "finish_reason": "$finish at 3us (tb_wp_compute.sv:1007)",
+    "watchdog": "200000 (200us, ~120k clk_sys cycles) — not triggered",
+    "stdout_log": "build/sim_stdout.log",
+    "stderr_log": "build/sim_stderr.log"
+  },
+  "verdict": {
+    "suite_verdict": "fail",
+    "parsed_verdict": "build/parsed_verdict.json",
+    "bb_test_begin_count": 9,
+    "bb_test_end_count": 9,
+    "bb_check_pass_count": 24,
+    "bb_check_fail_count": 6,
+    "marker_protocol_conformant": true,
+    "no_bare_display_verdict": true,
+    "all_tests_finite_timeout": true,
+    "seed_recorded": "0xC001D0DE (directed, deterministic replay)"
+  },
+  "smoking_gun_handshake": {
+    "DBG_T5_DRAIN_DONE": "lfsm=0 db_req_vld=0 accepted_q=0 host_req_valid=0 ack_sync=00 ack_gpgpu=0 (clean reset)",
+    "DBG_FSM_t2219000": "lfsm 0->0 db_req_gpgpu_r=1 (M08 dispatch pulse)",
+    "DBG_FSM_t2221000": "lfsm 0->1 host_req_valid=1 host_req_ready=1 (HANDSHAKE CYCLE)",
+    "DBG_FSM_t2223000": "lfsm 1->2 ack_gpgpu=1 accepted_q=1 (stub latched via NBA)",
+    "DBG_T5_M234_DONE": "m2=3 saw_accept=1 wg_at_accept=0x20000001 accepted_q=1 settle=1 (merged loop caught it; wg_id is RTL-corrupted, not 0xA005)",
+    "DBG_T5_REARM_DONE": "r2=3 saw_req_valid_2=1 saw_accept_2=1 wg_at_accept_2=0x20000001 accepted_q=0 (re-arm handshake also caught)"
+  },
+  "failures_classification": {
+    "tb_sampling_bugs_fixed": [
+      {"name": "VB-12-T5-MERGE-M234", "tests_fixed": ["sys079_m4_host_req_handshake_accept", "sys079_m4_stub_accepted_q_set", "sys079_handshake_never_occurred"]},
+      {"name": "VB-12-T5-MERGE-REARM", "tests_fixed": ["sys079_rearm_accept_handshake", "sys079_rearm_gpu_req_valid_reasserted"]},
+      {"name": "VB-12-T3-EXACTLY-ONCE-RAPID-FIRE", "tests_fixed": ["rtl_c0009_fixb_exactly_once_guard_exercised"]},
+      {"name": "VB-12-T3-CASCADE-SNAPSHOT", "tests_fixed": ["rtl_c0009_fixb_sva_continuous_pass"]}
+    ],
+    "rtl_defect_exposed": [
+      {"finding": "RTL-C-0030-FIND-WGID-PACKING", "tests_failing": ["sys079_m4_wgid_at_handshake_matches_doorbell", "sys079_rsp_wgid_preserved", "sys079_rearm_wgid_at_handshake_0xB006", "sys079_back_to_back_rearm_second_wg", "sys079_payload_stability"], "root_cause": "gpgpu_subsystem_wrapper.sv:371 gpu_wg_id=db[31:0] reads wrong bits"}
+    ],
+    "meta_count": ["total_sva_errors (count=5 = the 5 rtl-defect FAILs)"]
+  },
+  "coverage": {
+    "produced": true,
+    "coverage_dat_size_bytes": 2237421,
+    "coverage_summary_info_size_bytes": 174045
+  },
+  "rtl_defect_suspected": true,
+  "orphan_count": 0,
+  "self_test_pass": false,
+  "self_test_pass_reason": "Suite verdict=fail due to 5 BB_CHECKs failing on the RTL wg_id packing defect (RTL-C-0030-FIND-WGID-PACKING). All 4 TB sampling bugs are fixed (handshake/CDC/FSM/exactly-once checks now PASS). The package BUILT and RAN cleanly (rc=0/rc=0); markers fire conformantly. The failure is an honest rtl-needs-fix, not a TB or tool defect."
+}

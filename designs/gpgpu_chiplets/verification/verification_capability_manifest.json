@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "probe_id": "cap-16ad36278d5e660c",
+  "probed_at": "2026-07-24T15:45:19.180309+00:00",
+  "claude_code": {
+    "version": "2.1.195",
+    "nested_agents": true,
+    "subagent_model_inherit_precedence": false
+  },
+  "tools": [
+    {
+      "tool": "xrun",
+      "resolved_path": "/data/eda_tools/z_cadence/xcelium/grid/avs/install/xcelium/AGILE8/26.03.081/tools.lnx86/inca/bin/64bit/xrun",
+      "version": "26.03-a081",
+      "app": "TOOL:\txrun(64)\t26.03-a081",
+      "binary_sha256": "db7e805570a064b180a03f2d701599706389578acb04d8cf1fa859ebdca9a646",
+      "license_status": "unknown",
+      "probe_rc": 0,
+      "smoke": {
+        "status": "passed",
+        "evidence_path": null,
+        "proof_summary": "structured smoke passed"
+      },
+      "selectable": true,
+      "reason": null,
+      "smoke_envelope_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/env/smoke_xcelium.json"
+    },
+    {
+      "tool": "jaspergold",
+      "resolved_path": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+      "version": "2026.03",
+      "app": "2026.03 FCS 64 bits",
+      "binary_sha256": "2ae33788ad841e9fcf57263eef88624d5cda9fb7c873894889247b9e9a0e6c08",
+      "license_status": "unknown",
+      "probe_rc": 0,
+      "smoke": {
+        "status": "passed",
+        "evidence_path": null,
+        "proof_summary": "structured smoke passed"
+      },
+      "selectable": true,
+      "reason": null,
+      "smoke_envelope_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/env/smoke_jaspergold.json"
+    },
+    {
+      "tool": "imc",
+      "resolved_path": null,
+      "version": null,
+      "app": null,
+      "license_status": "unknown",
+      "probe_rc": null,
+      "smoke": {
+        "status": "not_available",
+        "evidence_path": null,
+        "proof_summary": "BINARY_NOT_FOUND"
+      },
+      "selectable": false,
+      "reason": "BINARY_NOT_FOUND"
+    },
+    {
+      "tool": "verilator",
+      "resolved_path": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+      "version": "5.050",
+      "app": "Verilator 5.050 2026-07-01 rev v5.050",
+      "binary_sha256": "fb2cc573b1055cf096c90e1efc9966fe56bdb4b265c83590cf2a49f7a0defcdf",
+      "license_status": "not_required",
+      "probe_rc": 0,
+      "smoke": {
+        "status": "passed",
+        "evidence_path": null,
+        "proof_summary": "structured smoke passed"
+      },
+      "selectable": true,
+      "reason": null,
+      "smoke_envelope_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/env/smoke_verilator.json"
+    },
+    {
+      "tool": "verilator_coverage",
+      "resolved_path": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator_coverage",
+      "version": "5.050",
+      "app": "Verilator 5.050 2026-07-01 rev v5.050",
+      "binary_sha256": "11d69c7bc1a99027a70fd544a22cb6e5e45caea026a85b5581b6530367fcddd5",
+      "license_status": "not_required",
+      "probe_rc": 0,
+      "smoke": {
+        "status": "passed",
+        "evidence_path": null,
+        "proof_summary": "structured smoke passed"
+      },
+      "selectable": true,
+      "reason": null,
+      "smoke_envelope_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/env/smoke_verilator.json"
+    },
+    {
+      "tool": "iverilog",
+      "resolved_path": "/home/s8/.local/eda-tools/install/iverilog/13.0/bin/iverilog",
+      "version": "13.0",
+      "app": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+      "binary_sha256": "edfe0f957fba0d08814ae9b4ddd96ca07a1b62e78c840562dc5aec379af608a6",
+      "license_status": "not_required",
+      "probe_rc": 0,
+      "smoke": {
+        "status": "passed",
+        "evidence_path": null,
+        "proof_summary": "structured smoke passed"
+      },
+      "selectable": true,
+      "reason": null,
+      "smoke_envelope_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/env/smoke_iverilog.json"
+    },
+    {
+      "tool": "vvp",
+      "resolved_path": "/home/s8/.local/eda-tools/install/iverilog/13.0/bin/vvp",
+      "version": "13.0",
+      "app": "Icarus Verilog runtime version 13.0 (stable) (v13_0-dirty)",
+      "binary_sha256": "85408bb3933b8edacdf7c30bddec448542b6dc96b68c107896cfcda1c132eb0d",
+      "license_status": "not_required",
+      "probe_rc": 0,
+      "smoke": {
+        "status": "passed",
+        "evidence_path": null,
+        "proof_summary": "structured smoke passed"
+      },
+      "selectable": true,
+      "reason": null,
+      "smoke_envelope_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/env/smoke_iverilog.json"
+    }
+  ],
+  "coverage_backend": "verilator",
+  "imc_available": false,
+  "refined_at": "2026-07-24T16:05:44.078022+00:00",
+  "run_tag": "run-1784907886",
+  "verif_candidate_id": "RTL-C-0031"
+}

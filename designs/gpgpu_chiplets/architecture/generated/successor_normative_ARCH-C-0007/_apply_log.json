@@ -1,0 +1,71 @@
+{
+  "decisions": {
+    "M01-004": {
+      "class": "REVISE",
+      "status": "MATERIALIZED",
+      "change": "added lifecycle_strap[1:0] top input (17 ports total) + binding_decision"
+    },
+    "M04-005A": {
+      "class": "REVISE",
+      "status": "MATERIALIZED",
+      "change": "CONN-070 sysdbg_access_grant->M06 (sole authority-complete enforcement edge)"
+    },
+    "M04-005B+": {
+      "class": "ARCH_DECISION_REQUIRED",
+      "status": "REVISE_OPEN",
+      "fail_closed": true,
+      "no_port_creation": true,
+      "proposed_consumers_NON_AUTHORITATIVE": {
+        "firewall_aperture_enable[6]": "candidate: M10 axi_mem_fabric decode (NO input port today)",
+        "dft_enable": "candidate: M16/M17 (declare ZERO input ports today)",
+        "audit_log_valid/data": "candidate: M05 CSR audit page (NO audit input today)",
+        "jtag_bus_grant": "candidate: M16 TAP (NO input port today)"
+      },
+      "note": "Producer width alone is insufficient authority for consumer semantics/reset/handshake/enforcement-point/failure-response. Requires a dedicated interface-semantics adjudication. Capabilities remain FAIL-CLOSED: no claim of firewall/DFT/audit/JTAG enforcement."
+    },
+    "M02-005": {
+      "class": "REVISE",
+      "status": "MATERIALIZED",
+      "change": "reconciled 2 M02 epoch descriptions to cold-POR-only; bridge-local warm/fault",
+      "mas_json_note": "canonical mas/mas.json (lines 502/518) NOT edited (release-promotion-only); regenerates via promote projection at the user-gated step (deferred)."
+    },
+    "M03-005": {
+      "class": "REVISE",
+      "status": "MATERIALIZED",
+      "change": "added 3 *_ack input ports + level-until-accepted + scoped-reset target scope",
+      "producer_ack_outputs_OBLIGATION": {
+        "status": "ARCH_DECISION_REQUIRED / interface-addition",
+        "missing_producer_ports": {
+          "M14.dram_init_ack": "DRAM controller must expose a dram_init completion ack output",
+          "M08.gpgpu_scoped_reset_ack": "gpgpu wrapper must expose a scoped-reset completion ack output",
+          "M11.hipi_retrain_ack": "HIPI endpoint must expose a retrain completion ack output"
+        },
+        "note": "M03-005 materialized the M03-side ack inputs + level-until-accepted + scoped-reset scope (the adjudicated M03 change). Producer-side ack outputs on M14/M08/M11 are a downstream module-interface addition, not invented here (fail-closed)."
+      }
+    },
+    "CBB-002": {
+      "class": "REVISE",
+      "status": "MATERIALIZED",
+      "change": "added CBB-LIB module_tree node + cbb_library authority_registry entry (read-only-reuse)"
+    }
+  },
+  "edited_files": [
+    "modules/mgmt/m01_gpgpu_chiplet_top.json",
+    "integration/connection_graph.json",
+    "modules/mgmt/m02_clock_reset_manager.json",
+    "system/clock_reset_contract.json",
+    "modules/mgmt/m03_local_system_controller.json",
+    "integration/module_tree.json",
+    "integration/authority_registry.json"
+  ],
+  "carried": {
+    "INTERPRET_binding_clarifications": {
+      "RTLDEF-M05-003": "reserved bits = RAZ/WI; unmapped offsets = DECERR (contract already says so).",
+      "RTLDEF-M06-005": "AXI has no timeout; single-outstanding + quiescent handover is contract-mandated (no early-abort)."
+    },
+    "RTL_FIX_downstream_manifest_count": 16,
+    "EVIDENCE_DEFERRED": {
+      "RTLDEF-M05-004": "fail-closed: needs sealed RDL + machine equivalence tool."
+    }
+  }
+}

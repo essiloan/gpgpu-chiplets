@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "VERIF-gpgpu_chiplets-1784602218",
+  "run_tag": "run-1784602218",
+  "stage": "dynamic",
+  "candidate_id": "RTL-C-0018",
+  "valid": true,
+  "expected": {
+    "work_packages": [
+      "WP-CLK",
+      "WP-COMPUTE",
+      "WP-CTRL",
+      "WP-DRAM",
+      "WP-LINK",
+      "WP-SYS"
+    ],
+    "job_count": 118,
+    "candidate_id": "RTL-C-0018"
+  },
+  "observed": {
+    "work_packages": [
+      "WP-CLK",
+      "WP-COMPUTE",
+      "WP-CTRL",
+      "WP-DRAM",
+      "WP-LINK",
+      "WP-SYS"
+    ],
+    "job_count": 118,
+    "candidate_mismatches": [],
+    "missing_work_packages": [],
+    "unexpected_work_packages": [],
+    "duplicate_job_ids": [],
+    "stale_job_ids": []
+  },
+  "checks": {
+    "candidate_binding_exact": true,
+    "all_wps_present": true,
+    "no_unexpected_wps": true,
+    "no_duplicate_job_ids": true,
+    "no_stale_jobs": true,
+    "exact_terminal_set_match": true,
+    "count_match": true
+  },
+  "rollup": {
+    "total_jobs": 118,
+    "passed": 76,
+    "failed": 11,
+    "not_run": 31,
+    "unknown": 0
+  },
+  "failed_by_cluster": {
+    "RTL_C_0018_FIND_READ_PATH_LEAK": 1,
+    "WP_CTRL_CHECKER_MISMATCHES": 5,
+    "WP_DRAM_RAND_CONSERVATION_SAMPLING": 4,
+    "WP_CTRL_FAB_PROCASSWIRE": 9,
+    "WP_LINK_BADVLTPRAGMA_WIDTH": 19,
+    "WP_COMPUTE_PROCASSWIRE_BADVLTPRAGMA": 3,
+    "WP_SYS_BUILD_INCOMPLETE": 1
+  },
+  "generated_at": "2026-07-21T04:35:17.706928+00:00",
+  "validity_note": "valid=true means every job is bound to candidate RTL-C-0018 and every expected work package is represented in the observed set. It does NOT mean the stage passed \u2014 see verif_dynamic_report.json for stage-level status. The dynamic stage is NOT passing: 1 RTL_BUG (S18) + 30 TB_BUG/compile_fail + 5 checker mismatches + 1 INFRA block the stage."
+}

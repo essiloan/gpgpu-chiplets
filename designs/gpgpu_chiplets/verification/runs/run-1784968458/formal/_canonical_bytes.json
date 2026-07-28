@@ -1,0 +1,49 @@
+{
+  "rtl_candidate_id": "RTL-C-0031",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "run_tag": "run-1784956044",
+  "files": [
+    {
+      "partition": "FIREWALL",
+      "file": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "dest": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/FIREWALL/normalized/axi_mem_fabric_2m1s.sv",
+      "sha256": "52621734380fb799ff8653488546e2338b93a04bd8e81863c06ef3e259b50463",
+      "matches_manifest": true
+    },
+    {
+      "partition": "M11_FAIL_CLOSED",
+      "file": "rtl/io/hipi_endpoint.sv",
+      "dest": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/M11_FAIL_CLOSED/normalized/hipi_endpoint.sv",
+      "sha256": "7c2aabf1d568a8f336040f1f1a4b29361b34fc5fc6c7aa0aabbe9fb2c1d69fbf",
+      "matches_manifest": true
+    },
+    {
+      "partition": "M13HIPI",
+      "file": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "dest": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/M13HIPI/normalized/hipi_ctrl_cdc_bridge.sv",
+      "sha256": "dc4284d20dcd3f9d1d3ba4abdca3c0e62227a7f83257573e9fc6a6c3bda7d95e",
+      "matches_manifest": true
+    },
+    {
+      "partition": "WCMR1",
+      "file": "rtl/dram/dram_stack_controller.sv",
+      "dest": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/WCMR1/normalized/dram_stack_controller.sv",
+      "sha256": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+      "matches_manifest": true
+    },
+    {
+      "partition": "WCOMPLETION",
+      "file": "rtl/dram/dram_stack_controller.sv",
+      "dest": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/WCOMPLETION/normalized/dram_stack_controller.sv",
+      "sha256": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+      "matches_manifest": true
+    },
+    {
+      "partition": "LAUNCH_GATE",
+      "file": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "dest": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/LAUNCH_GATE/normalized/gpgpu_subsystem_wrapper.sv",
+      "sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+      "matches_manifest": true
+    }
+  ]
+}

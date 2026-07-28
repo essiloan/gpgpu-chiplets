@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "ledger_id": "WAIVER-gpgpu_chiplets-multi-candidate",
+  "design": "gpgpu_chiplets",
+  "rtl_candidate_id": "RTL-C-0012",
+  "waivers": [
+    {
+      "waiver_id": "EXC-FROZEN-GPGPU-CORE",
+      "kind": "exclusion",
+      "scope": {
+        "candidate_id": "RTL-C-0012",
+        "metric_ids": [
+          "toggle.gpgpu_subsystem_wrapper",
+          "branch.gpgpu_subsystem_wrapper",
+          "line.gpgpu_subsystem_wrapper",
+          "toggle.WP-COMPUTE",
+          "branch.WP-COMPUTE",
+          "line.WP-COMPUTE"
+        ]
+      },
+      "reason": "Frozen Ventus/GPGPU core (285 RTL files, read-only design boundary per chiplet_frozen_rtl.md) is excluded from coverage denominator. The verification profile system-gpgpu-no-uvm explicitly lists EXC-FROZEN-GPGPU-CORE as a design-intent pre-review denominator exclusion (coverage_scope.denominator_exclusions). Wrapper/integration scope only per profile \u00a711.2. The frozen core internals are tested at the chip level as black-box via documented interface contracts (46-port GPU.sv boundary). This exclusion covers Verilator toggle/branch/line denominator inflation caused by Verilator flattening the frozen GPU hierarchy when computing WP-COMPUTE (gpgpu_subsystem_wrapper) coverage metrics.",
+      "risk": "Low. The frozen GPU core has 285 files tested independently. Only wrapper-level integration coverage is in scope for this stage. The 14x7x168-bit first-fault reachability matrix covers the most safety-critical interface paths.",
+      "approver": "verification_profile.system-gpgpu-no-uvm (design-intent authority per profile \u00a711.2 + coverage-and-waiver-policy reference)",
+      "approved_at": "2026-07-13T00:00:00+00:00",
+      "expires_at": null,
+      "compensating_evidence": [
+        "designs/gpgpu_chiplets/.handoff/ready-for-verification.md (285-file frozen boundary documented)",
+        ".claude/references/verification/profiles/system-gpgpu-no-uvm.yaml (coverage_scope.denominator_exclusions lists EXC-FROZEN-GPGPU-CORE)",
+        "designs/gpgpu_chiplets/verification/runs/run-1784311272/formal/P-COMPUTE/fpv-P-COMPUTE-formal_report.json (7/7 must-prove proven for GPU compute interface)",
+        "designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-COMPUTE/first_fault_matrix.json (14x7 reachability matrix, M08 boundary documented)"
+      ],
+      "status": "approved"
+    },
+    {
+      "waiver_id": "EXC-FROZEN-GPGPU-CORE-C31",
+      "kind": "integration_signoff_denominator_removal_only",
+      "scope": {
+        "candidate_id": "RTL-C-0031",
+        "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+        "run_tag": "run-1784950932",
+        "metric_ids": [
+          "line.class_b_frozen_gpgpu_internals",
+          "branch.class_b_frozen_gpgpu_internals",
+          "toggle.class_b_frozen_gpgpu_internals"
+        ],
+        "files_in_scope": [
+          "gpu_stub.sv"
+        ],
+        "removal_scope": "INTEGRATION-signoff denominator ONLY; raw + eligible UNCHANGED"
+      },
+      "reason": "TIER_F conditional removal of class b (frozen GPGPU internals, gpu_stub.sv boundary surface) from the INTEGRATION signoff denominator for RTL-C-0031. Per coverage_scope_contract.json tiers[TIER_F].machine_predicate, all four removal conditions hold: frozen ownership (rtl_ownership_manifest.json: frozen_gpgpu_core, read-only-exact-digest, expected_digest 0d0d72526b14d180c3ac72c05cd172af9b2506d55c70edad9d778e8514edb799, 285 .sv files); exact-byte identity (C9 baseline digest 8d7264c521ac1e3ca26f8a8430cb290876c6c03328b973651688d54bfda7927b == C31 working tree == C31 candidate src); independent-IP obligation (gpu_stub.sv is the frozen 285-file GPGPU boundary surface, not project-authored); interface-level verification (class c wrapper gpgpu_subsystem_wrapper.sv is in WP-COMPUTE compile scope). Raw coverage RETAINS class b points; eligible == raw; this is a signoff-accounting move only.",
+      "risk": "None for raw/eligible (no point removed). Signoff risk = LOW: gpu_stub.sv is the frozen boundary surface (285-file GPGPU core), tested independently at chip-level via the documented 46-port GPU.sv interface contract; counted_verified stays FALSE (TYPED_DEFERRED).",
+      "bound_conditions": {
+        "machine_check_artifact": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/exc_frozen_gpgpu_core_machine_check_C31.json",
+        "frozen_ownership_pass": true,
+        "exact_byte_identity_pass": true,
+        "independent_ip_obligation_pass": true,
+        "interface_level_verification_pass": true,
+        "all_four_pass": true
+      },
+      "approver": "ARCH-DEC-0007 COV-Q1 user-authorized reissue for RTL-C-0031 (round run-1784950932)",
+      "approved_at": "2026-07-25T03:52:19.750701+00:00",
+      "expires_at": null,
+      "compensating_evidence": [
+        "designs/gpgpu_chiplets/architecture/contracts/coverage/coverage_scope_contract.json (contract_version 2.0-successor-ARCH-DEC-0007, tiers[TIER_F].machine_predicate)",
+        "designs/gpgpu_chiplets/architecture/contracts/coverage/raw_vs_eligible_dual_reporting_rule.json (raw_permanently_retained=true)",
+        "designs/gpgpu_chiplets/architecture/contracts/coverage/point_classification_manifest.json (class b_frozen_gpgpu_internals)",
+        "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/exc_frozen_gpgpu_core_machine_check_C31.json (4-condition machine check)",
+        "designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json (frozen_gpgpu_core read-only-exact-digest)"
+      ],
+      "obligation_type_after_removal": "TYPED_DEFERRED",
+      "counted_verified": false,
+      "invariants": {
+        "raw_retains_class_b": true,
+        "eligible_equals_raw": true,
+        "no_point_removed_from_raw_or_eligible": true,
+        "never_counted_verified": true
+      },
+      "status": "approved",
+      "note": "APPENDED to ledger (existing EXC-FROZEN-GPGPU-CORE for RTL-C-0012 retained unchanged). This entry is candidate-bound to RTL-C-0031 only."
+    }
+  ],
+  "description": "Multi-candidate waiver ledger: retains RTL-C-0012 EXC-FROZEN-GPGPU-CORE + appends RTL-C-0031 EXC-FROZEN-GPGPU-CORE-C31"
+}

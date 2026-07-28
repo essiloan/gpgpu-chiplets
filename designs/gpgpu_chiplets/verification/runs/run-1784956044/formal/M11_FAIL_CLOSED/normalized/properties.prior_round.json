@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "M11_FAIL_CLOSED",
+  "properties": [
+    {
+      "property_id": "M11_FAIL_CLOSED_NO_AW",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "PRE",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "M11_FAIL_CLOSED_NO_AR",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "PRE",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "M11_FAIL_CLOSED_NO_W",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "PRE",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "M11_FAIL_CLOSED_NO_READY",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "PRE",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "M11_FAIL_CLOSED",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "proven",
+      "engine": "PRE",
+      "bound": "Infinite"
+    },
+    {
+      "property_id": "COV_FAIL_CLOSED_ASSERTED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "bound": "1"
+    },
+    {
+      "property_id": "COV_RESET_REACHED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "bound": "1"
+    },
+    {
+      "property_id": "all",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

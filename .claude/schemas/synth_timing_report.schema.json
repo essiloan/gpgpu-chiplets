@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_timing_report.schema.json",
+  "title": "Synth Timing Report (cadence_harness)",
+  "description": "Synthesis-stage STA over the immutable release candidate, with SETUP and HOLD proven INDEPENDENTLY per view (synthesis refactor plan §4.3/§9.6). The prior parse_sta.py concatenated setup+hold reports and parsed only the first WNS — so timing_met=true could not prove hold clean. This schema requires a per-view {mode,corner} block carrying separate setup{wns_ns,tns_ns,violating_paths,parse_ok} and hold{...} sub-objects; a missing hold view fails the gate. engine.actual=innovus-integrated, stage=pre-layout — NOT routed signoff semantics. Native timing units captured + normalized (ASAP7 ps → ns).",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "synth_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "synth_timing_report"},
+    "stage": {"const": "timing"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["views", "timing_unit_normalized", "stage_claim"],
+      "properties": {
+        "views": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Per mode×corner view. Each view MUST carry BOTH setup and hold sub-objects; a missing hold fails hold_separated.",
+          "items": {
+            "type": "object",
+            "required": ["mode", "corner", "setup", "hold"],
+            "properties": {
+              "mode": {"type": "string"},
+              "corner": {"type": "string", "description": "tt_0p77v_25c (current research default) | ss_0p72v_100c | ff_0p88v_m40c."},
+              "setup": {"type": "object", "required": ["wns_ns", "tns_ns", "parse_ok"], "properties": {"wns_ns": {"type": ["number", "null"]}, "tns_ns": {"type": ["number", "null"]}, "violating_paths": {"type": ["integer", "null"], "minimum": 0}, "parse_ok": {"type": "boolean"}}},
+              "hold": {"type": "object", "required": ["wns_ns", "tns_ns", "parse_ok"], "properties": {"wns_ns": {"type": ["number", "null"]}, "tns_ns": {"type": ["number", "null"]}, "violating_paths": {"type": ["integer", "null"], "minimum": 0}, "parse_ok": {"type": "boolean", "description": "False when the hold report was missing/unparseable — the gate must not construct a 0-slack pass from a missing hold."}}}
+            }
+          }
+        },
+        "timing_unit_normalized": {"type": "boolean", "description": "True = native report/lib unit positively identified and wns_ns/tns_ns are converted to ns. False → fail-closed."},
+        "timing_unit_native": {"type": ["string", "null"]},
+        "unconstrained_paths": {"type": "integer", "minimum": 0, "description": "Zero unexplained unconstrained paths required."},
+        "disabled_paths": {"type": "integer", "minimum": 0},
+        "max_tran_violations": {"type": ["integer", "null"], "minimum": 0},
+        "max_cap_violations": {"type": ["integer", "null"], "minimum": 0},
+        "max_fanout_violations": {"type": ["integer", "null"], "minimum": 0},
+        "required_views_covered": {"type": "boolean", "description": "All views mandated by the timing_profile are present."},
+        "stage_claim": {"type": "string", "enum": ["pre-layout"], "description": "This is synthesis-stage STA; it must NOT be described as routed signoff."}
+      }
+    }
+  }
+}

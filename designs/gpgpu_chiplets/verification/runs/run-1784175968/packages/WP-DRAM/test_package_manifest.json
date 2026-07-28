@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-DRAM",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/tb_dram_top.sv",
+      "sha256": "d41a9d41023e2ab791b14721afb23c8ab587b131b6d9267f81e9d9ae7245ab1f",
+      "role": "tb_top"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/dram_scoreboard.sv",
+      "sha256": "5137da1ba31cd0740344ab5b6d9fe7a5880237e846c4dfe3f17fa54aabf0aef8",
+      "role": "checker"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/dram_coverage.sv",
+      "sha256": "288365559011a8c51456eb6b43f58e7cfd86b3bde200e884506693a8c2fcc327",
+      "role": "coverage_model"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/dram_sva.sv",
+      "sha256": "57d91cfe26ce57a245f32a67622bab91b55583921e6a77f35fb4b7ac5c13f2fa",
+      "role": "sva_properties"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_reset_init.sv",
+      "sha256": "3ab5ef332ec682837e854841ceaba07f23995d1a620177d69be90b0fc153476b",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_rw_basic.sv",
+      "sha256": "22f496568c0d165a9f44be371a4ff8eaf292d9b585432ae72cefed11e24512bc",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_bank_bijection.sv",
+      "sha256": "31e78d14bd26fad6bc4e032dc30a34c5847f8e2ed992020f2dacae5a99f34bb7",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_layer_select.sv",
+      "sha256": "749d13b55051208884cbe4cfa5efe3430521028acef0d2cf68c3465920974351",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_ecc_secded.sv",
+      "sha256": "f5a504dc8aee23cdbe494cb787766310e14eeab5a504179284ad834c9d436e2a",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_refresh_backpressure.sv",
+      "sha256": "91cb8fb341ecea3890e5e31bee8d05138634804d503fb806df05a7d02bd1d039",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_queue_depth.sv",
+      "sha256": "f26c2359a6aa7a1aa69d95275336d3175c7908140f2464ebcf0c82933d5d40ef",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_completion_error.sv",
+      "sha256": "f9c3fdb9519dbcf06bacb99d093e4f661b8f3b3b4d201c3da012ffc5664c4ef3",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_burst_alignment.sv",
+      "sha256": "66c1b0e3705341cd91854a29f9c97b150348e52983ba529069fb1370d2ed69a2",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/test_thermal_fault.sv",
+      "sha256": "0c5fc5da01e17fa1dff4214dbd4976bff574613075334450aa931494198ae8e7",
+      "role": "test_task"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/src/file_list.f",
+      "sha256": "28597e1a8218153c2b842ff1e38ffedc4e1a9eab5c0c87bc1cd6c0cf5da801ca",
+      "role": "file_list"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "T-DRAM-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 10,
+      "req_ids": ["SYS-024"],
+      "description": "Reset and init sequence: init_done assertion, AXI idle, M15 not-FAILED, monotonicity"
+    },
+    {
+      "test_id": "T-DRAM-002",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 10,
+      "req_ids": ["SYS-024", "SYS-068"],
+      "description": "Basic AXI write then read: data integrity, B/R OKAY response"
+    },
+    {
+      "test_id": "T-DRAM-003",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-030", "SYS-061"],
+      "description": "Bank/row/column/layer address bijection: all 4x2 layer/group combos, boundary rows/cols"
+    },
+    {
+      "test_id": "T-DRAM-004",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-029", "SYS-030"],
+      "description": "TSV layer/group select isolation: same row/col across all layers, cross-contamination check"
+    },
+    {
+      "test_id": "T-DRAM-005",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 20,
+      "req_ids": ["SYS-010", "SYS-062"],
+      "description": "ECC SECDED inject/correct/detect: clean path verified; UE injection noted as unresolved (no test-mode port)"
+    },
+    {
+      "test_id": "T-DRAM-006",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-062"],
+      "description": "Refresh scheduling and backpressure: REFRESH issued before deadline, AXI transactions survive stall"
+    },
+    {
+      "test_id": "T-DRAM-007",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": [],
+      "description": "Queue depth=32 backpressure: 16 sequential writes+reads, awready/arready backpressure structural check"
+    },
+    {
+      "test_id": "T-DRAM-008",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 20,
+      "req_ids": ["SYS-010", "SYS-062"],
+      "description": "Completion and error paths: every AW/AR gets B/R response, first_fault_snapshot consistency, uninit read no-hang"
+    },
+    {
+      "test_id": "T-DRAM-009",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 20,
+      "req_ids": ["SYS-061", "SYS-024"],
+      "description": "Burst/alignment/byte-mask: partial strobe overlay, 128B alignment, sequential adjacent columns"
+    },
+    {
+      "test_id": "T-DRAM-010",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 20,
+      "req_ids": ["SYS-062"],
+      "description": "Thermal fault / degraded state: temp_warn→DEGRADED, temp_crit→FAILED (awready off), reset recovery"
+    }
+  ],
+  "checkers": [
+    "dram_scoreboard",
+    "dram_sva_checker",
+    "dram_coverage"
+  ],
+  "coverage_model": {
+    "coverpoints": [
+      {"id": "cp_aw_layer_group",    "description": "AXI write address DPA layer[0..3] x group[0..1]",             "bins": 8},
+      {"id": "cp_ar_layer_group",    "description": "AXI read address DPA layer[0..3] x group[0..1]",              "bins": 8},
+      {"id": "cp_aw_row_boundary",   "description": "AXI write address row == 0 (min boundary)",                   "bins": 1},
+      {"id": "cp_aw_row_max",        "description": "AXI write address row == 1023 (max boundary)",                "bins": 1},
+      {"id": "cp_ar_row_boundary",   "description": "AXI read address row == 0 (min boundary)",                    "bins": 1},
+      {"id": "cp_ar_row_max",        "description": "AXI read address row == 1023 (max boundary)",                 "bins": 1},
+      {"id": "cp_aw_col_boundary",   "description": "AXI write address col == 0 (min boundary)",                   "bins": 1},
+      {"id": "cp_aw_col_max",        "description": "AXI write address col == 1023 (max boundary)",                "bins": 1},
+      {"id": "cp_ar_col_boundary",   "description": "AXI read address col == 0 (min boundary)",                    "bins": 1},
+      {"id": "cp_ar_col_max",        "description": "AXI read address col == 1023 (max boundary)",                 "bins": 1},
+      {"id": "cp_b_resp_okay",       "description": "B-channel OKAY response observed",                            "bins": 1},
+      {"id": "cp_b_resp_slverr",     "description": "B-channel SLVERR response observed",                          "bins": 1},
+      {"id": "cp_r_resp_okay",       "description": "R-channel OKAY response observed",                            "bins": 1},
+      {"id": "cp_r_resp_slverr",     "description": "R-channel SLVERR response observed",                          "bins": 1},
+      {"id": "cp_tsv_op_read",       "description": "TSV OP_READ command fired",                                   "bins": 1},
+      {"id": "cp_tsv_op_write",      "description": "TSV OP_WRITE command fired",                                  "bins": 1},
+      {"id": "cp_tsv_op_refresh",    "description": "TSV OP_REFRESH command fired",                                "bins": 1},
+      {"id": "cp_tsv_op_activate",   "description": "TSV OP_ACTIVATE command fired",                               "bins": 1},
+      {"id": "cp_tsv_op_precharge",  "description": "TSV OP_PRECHARGE command fired",                              "bins": 1},
+      {"id": "cp_tsv_op_scrub",      "description": "TSV OP_SCRUB command fired",                                  "bins": 1},
+      {"id": "cp_tsv_layer",         "description": "TSV command issued to each layer [0..3]",                     "bins": 4},
+      {"id": "cp_tsv_group",         "description": "TSV command issued to each group [0..1]",                     "bins": 2},
+      {"id": "cp_tsv_refresh_layer", "description": "REFRESH issued to each layer [0..3] independently",           "bins": 4},
+      {"id": "cp_init_done_seen",    "description": "init_done asserted at least once",                            "bins": 1},
+      {"id": "cp_fault_irq_seen",    "description": "fault_irq asserted at least once (ECC UE path)",              "bins": 1}
+    ],
+    "total_bins": 55,
+    "exclusion_candidates": [
+      {
+        "id": "excl_tsv_nop",
+        "coverpoint": "cp_tsv_op_nop",
+        "rationale": "OP_NOP is a no-op with no functional effect; M14 never issues NOP to M15 under normal operation. Exclusion candidate — approval by bba-verif-coverage + ledger required.",
+        "approved": false
+      },
+      {
+        "id": "excl_frozen_core_internals",
+        "coverpoint": "all M14/M15 internal signals not observable at AXI/TSV boundary",
+        "rationale": "Frozen-core internals (store_q[], lat_valid_q[], bb_state_q, ctrl_state_q) are outside the denominator per coverage-and-waiver-policy.md. Not in coverage model.",
+        "approved": false
+      },
+      {
+        "id": "excl_ecc_full_inject",
+        "coverpoint": "cp_r_resp_slverr via ECC UE injection",
+        "rationale": "M15 has no test-mode port for bit-flip injection from TB. Full ECC UE path (SLVERR) requires DPI-C or RTL test-mode port. Partial exclusion pending arch decision — logged as unresolved architecture question UAQ-WP-DRAM-001.",
+        "approved": false
+      },
+      {
+        "id": "excl_fault_irq_seen",
+        "coverpoint": "cp_fault_irq_seen",
+        "rationale": "fault_irq requires ECC UE path (same as excl_ecc_full_inject) — blocked by F-WP-DRAM-INIT-DEADLOCK and UAQ-WP-DRAM-001.",
+        "approved": false
+      }
+    ]
+  },
+  "watchdog_timeout_s": 120,
+  "dut_files": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "sha256": "3de5bd13fde6a06ebcb9a3eba3b1be32dcdf8f5ffbfac914df9e980d200a1ade",
+      "role": "dut_m14",
+      "frozen": true
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv",
+      "sha256": "688df138479c19f059650d1b001a2484a724020461794dab79b5b82dbfad4a54",
+      "role": "dut_m15",
+      "frozen": true
+    }
+  ],
+  "mem1g4h_geometry_preserved": true,
+  "geometry_note": "MEM1G_4H geometry (4 layers x 2 groups x 8 banks x 1024 rows x 1024 cols x 1024b payload x 72b ECC) is instantiated from frozen RTL at defaults. TB does NOT fake it as SRAM or override capacity/geometry parameters.",
+  "unresolved_architecture_questions": [
+    {
+      "id": "UAQ-WP-DRAM-001",
+      "description": "M15 dram_stack_blackbox has no test-mode port or DPI-C hook to inject bit-flip faults into sparse_entry_t.fault_inject from the TB. Full ECC UE/CE injection verification requires either a dedicated test-mode port added to M15, or a DPI-C interface. The structural ECC check path (ecc_syndrome → SLVERR) in M14 is verified via clean-path tests only.",
+      "route": "arch-needs-fix"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-WP-DRAM-INIT-DEADLOCK",
+      "classification": "rtl_bug",
+      "owner": "rtl",
+      "severity": "critical",
+      "files": [
+        "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv",
+        "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv"
+      ],
+      "sha256": {
+        "blackbox": "688df138479c19f059650d1b001a2484a724020461794dab79b5b82dbfad4a54",
+        "controller": "3de5bd13fde6a06ebcb9a3eba3b1be32dcdf8f5ffbfac914df9e980d200a1ade"
+      },
+      "root_cause": "REFRESH_DEADLINE (3900, default param) < init_ctr threshold (12'hFFE=4094 cycles). Refresh timers count down unconditionally from reset (not gated on BS_READY/ST_READY state). refresh_active fires at cycle ~3900, refresh_overdue/debt saturates (6-bit counter at 63) before init completes at cycle 4094. On first BS_READY/ST_READY entry, refresh_overdue_count_q>=32 => immediate BS_FAILED/ST_FAILED. OP_REFRESH acceptance requires cmd_ready=(BS_READY||BS_DEGRADED) which is never reachable => DRAM permanently stuck in FAILED, never serves any AXI transaction.",
+      "repro": "Instantiate M14+M15 at default parameters, release rst_mem_n, observe tsv_status=0xFF (STATUS_FAILED) by ~cycle 4100; axi_awready never asserts; all AXI transactions timeout.",
+      "observed_sim_evidence": "sim_time=8247000 fs: BB_CHECK name=M15_NOT_FAILED status=FAIL (status=0xff); axi_write AW/W handshake timeout at sim_time=12249000 fs. Verilator build rc=0, sim rc=1.",
+      "suggested_fix": "Option A: raise REFRESH_DEADLINE_CYC above init threshold (e.g. 5000) in both M14 and M15; Option B: gate refresh_timer countdown and refresh_needed/overdue accumulation on ctrl_state_q==ST_READY (M14) / bb_state_q==BS_READY (M15); Option C: permit OP_REFRESH acceptance during BS_INIT to service refresh before BS_READY.",
+      "route": "rtl-needs-fix"
+    }
+  ]
+}

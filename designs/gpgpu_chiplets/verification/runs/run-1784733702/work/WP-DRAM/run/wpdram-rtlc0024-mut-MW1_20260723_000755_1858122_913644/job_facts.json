@@ -1,0 +1,13 @@
+{
+  "failure_class": "none",
+  "retry": {
+    "auto_retry": false,
+    "handling": "no failure"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/wpdram-rtlc0024-mut-MW1_20260723_000755_1858122_913644",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/wpdram-rtlc0024-mut-MW1_20260723_000755_1858122_913644/replay.sh"
+}

@@ -1,0 +1,754 @@
+{
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "design": "gpgpu_chiplets",
+  "external_owner_tagged_count": 6,
+  "external_owner_tagged_ids": [
+    "SYS-002",
+    "SYS-009",
+    "SYS-013",
+    "SYS-019",
+    "SYS-037",
+    "SYS-039"
+  ],
+  "note": "MAPPING_NOT_CLOSURE: every entry status=unverified; closure is owned by downstream dynamic/formal/coverage stages.",
+  "plan_id": "22159967831297b76ca2c948b7355607cb765fb3e77608aeb110b1a5c95d0063",
+  "requirements": [
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-001",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M01; method=formal+simulation; gate=G3_RTL; owners=['M01']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "review",
+      "requirement_id": "SYS-002",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M01; method=formal+simulation; gate=G3_RTL; owners=['M01']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-003",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M01; method=formal+simulation; gate=G3_RTL; owners=['M01']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-004",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=interconnect_contract; method=analysis; gate=G4_READY_FOR_RTL; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-005",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M02; method=formal+simulation; gate=G3_RTL; owners=['M02']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-006",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M02; method=formal+simulation; gate=G3_RTL; owners=['M02']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-007",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M03; method=formal+simulation; gate=G3_RTL; owners=['M03']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-008",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M03; method=formal+simulation; gate=G3_RTL; owners=['M03']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "review",
+      "requirement_id": "SYS-009",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M03; method=formal+simulation; gate=G3_RTL; owners=['M03']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-010",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M04; method=formal+simulation; gate=G3_RTL; owners=['M04']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-011",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M04; method=formal+simulation; gate=G3_RTL; owners=['M04']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-012",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M04; method=formal+simulation; gate=G3_RTL; owners=['M04']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "review",
+      "requirement_id": "SYS-013",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M05; method=formal+simulation; gate=G3_RTL; owners=['M05']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-014",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M05; method=formal+simulation; gate=G3_RTL; owners=['M05']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-015",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M08; method=formal+simulation; gate=G3_RTL; owners=['M08', 'M08-sub-01', 'M05']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-016",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M05; method=formal+simulation; gate=G3_RTL; owners=['M05']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-017",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M06; method=formal+simulation; gate=G3_RTL; owners=['M06']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-018",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M06; method=formal+simulation; gate=G3_RTL; owners=['M06']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "review",
+      "requirement_id": "SYS-019",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M07; method=formal+simulation; gate=G3_RTL; owners=['M07']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-020",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M07; method=formal+simulation; gate=G3_RTL; owners=['M07']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-021",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=inspection; gate=G3_RTL; owners=['wp-module-contracts-core']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-022",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M08; method=formal+simulation; gate=G3_RTL; owners=['M08', 'M09', 'M08-sub-01']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-023",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=inspection; gate=G2_ARCH; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-024",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=inspection; gate=G2_ARCH; owners=['wp-module-contracts-memory']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-025",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=mmmc_scenarios; method=inspection; gate=G4_SYNTH; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-026",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=test; gate=G5_VERIF; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-027",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=m08_contract; method=formal; gate=G3_RTL; owners=['wp-module-contracts-core']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-028",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M08; method=formal+simulation; gate=G3_RTL; owners=['M08', 'M09']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-029",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=m15_contract; method=inspection; gate=G2_ARCH; owners=['wp-module-contracts-memory']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-030",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M10; method=formal+simulation; gate=G3_RTL; owners=['M10']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-031",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M10; method=formal+simulation; gate=G3_RTL; owners=['M10']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-032",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M10; method=formal+simulation; gate=G3_RTL; owners=['M10']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-033",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M10; method=formal+simulation; gate=G3_RTL; owners=['M10']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-034",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M10; method=formal+simulation; gate=G3_RTL; owners=['M10']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-035",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M10; method=formal+simulation; gate=G3_RTL; owners=['M10']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-036",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M14; method=formal+simulation; gate=G3_RTL; owners=['M14', 'M15']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "review",
+      "requirement_id": "SYS-037",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M14; method=formal+simulation; gate=G3_RTL; owners=['M14']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-038",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M14; method=formal+simulation; gate=G3_RTL; owners=['M14']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "review",
+      "requirement_id": "SYS-039",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M14; method=formal+simulation; gate=G3_RTL; owners=['M14']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-040",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M14; method=formal+simulation; gate=G3_RTL; owners=['M14']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-041",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M14; method=formal+simulation; gate=G3_RTL; owners=['M14']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-042",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M14; method=formal+simulation; gate=G3_RTL; owners=['M14']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-043",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M14; method=formal+simulation; gate=G3_RTL; owners=['M14']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "coverage",
+      "requirement_id": "SYS-044",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M15; method=formal+simulation; gate=G3_RTL; owners=['M15']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-045",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M15; method=formal+simulation; gate=G3_RTL; owners=['M15']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "formal",
+      "requirement_id": "SYS-046",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M08; method=formal+simulation; gate=G3_RTL; owners=['M08', 'M09', 'M01', 'M03']",
+        "MAS authority_key=module_contract_M15; method=formal+simulation; gate=G3_RTL; owners=['M15']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-047",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M08; method=formal+simulation; gate=G3_RTL; owners=['M08', 'M09', 'M01', 'M03']",
+        "MAS authority_key=module_contract_M15; method=formal+simulation; gate=G3_RTL; owners=['M15']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "formal",
+      "requirement_id": "SYS-048",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M15; method=formal+simulation; gate=G3_RTL; owners=['M15']",
+        "MAS authority_key=module_contract_M01; method=formal+simulation; gate=G3_RTL; owners=['M01', 'M03']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-049",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M03; method=formal+simulation; gate=G3_RTL; owners=['M03']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-050",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M04; method=formal+simulation; gate=G3_RTL; owners=['M04']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "formal",
+      "requirement_id": "SYS-051",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M08; method=formal+simulation; gate=G3_RTL; owners=['M08', 'M04']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "formal",
+      "requirement_id": "SYS-052",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M08; method=formal+simulation; gate=G3_RTL; owners=['M08', 'M08-sub-01', 'M04']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "formal",
+      "requirement_id": "SYS-053",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M05; method=formal+simulation; gate=G3_RTL; owners=['M05']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-054",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M05; method=formal+simulation; gate=G3_RTL; owners=['M05']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-055",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M08; method=formal+simulation; gate=G3_RTL; owners=['M08', 'M06']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-056",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M07; method=formal+simulation; gate=G3_RTL; owners=['M07']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-057",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M16; method=formal+simulation; gate=G3_RTL; owners=['M16', 'M17', 'M18', 'wp_module_contracts_dft_summary.json']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-058",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=m17_contract; method=report; gate=G4_SYNTH; owners=['wp-module-contracts-dft']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-059",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=m17_contract; method=report; gate=G4_SYNTH; owners=['wp-module-contracts-dft']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-060",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=m18_contract; method=analysis; gate=G2_ARCH; owners=['wp-module-contracts-dft']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-061",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=m14_contract; method=formal; gate=G3_RTL; owners=['wp-module-contracts-memory']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-062",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M09; method=formal+simulation; gate=G3_RTL; owners=['M09']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-063",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=report; gate=G4_SYNTH; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-064",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M11; method=formal+simulation; gate=G3_RTL; owners=['M11', 'M12', 'M13']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-065",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M11; method=formal+simulation; gate=G3_RTL; owners=['M11']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-066",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=test; gate=G5_VERIF; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-067",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=test; gate=G5_VERIF; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-068",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=address_map_contract; method=analysis; gate=G2_ARCH; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-069",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=test; gate=G5_VERIF; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-070",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=inspection; gate=G3_RTL; owners=['wp-module-contracts-core']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-071",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M12; method=formal+simulation; gate=G3_RTL; owners=['M12', 'M13', 'M02']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-072",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M02; method=formal+simulation; gate=G3_RTL; owners=['M02']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-073",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=clock_reset_contract; method=formal; gate=G3_RTL; owners=['wp-module-contracts-mgmt']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-074",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=clock_reset_contract; method=inspection; gate=G4_SYNTH; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-075",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=mmmc_scenarios; method=report; gate=G4_SYNTH; owners=['wp-system-arch']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-076",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M11; method=formal+simulation; gate=G3_RTL; owners=['M11', 'M01']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-077",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M03; method=formal+simulation; gate=G3_RTL; owners=['M03']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-078",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M16; method=formal+simulation; gate=G3_RTL; owners=['M16', 'M17', 'M18', 'wp_module_contracts_dft_summary.json', 'M05']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-079",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M16; method=formal+simulation; gate=G3_RTL; owners=['M16', 'wp_module_contracts_dft_summary.json']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "architecture",
+      "requirement_id": "SYS-080",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=module_contract_M18; method=formal+simulation; gate=G3_RTL; owners=['M18', 'wp_module_contracts_dft_summary.json']"
+      ]
+    },
+    {
+      "domain": "",
+      "evidence_owner": "dynamic",
+      "requirement_id": "SYS-081",
+      "status": "unverified",
+      "testpoints": [
+        "MAS authority_key=topology_contract; method=test; gate=G5_VERIF; owners=['wp-system-arch']"
+      ]
+    }
+  ],
+  "requirements_mapped": 81,
+  "requirements_total": 81,
+  "rtl_candidate_id": "RTL-C-0031",
+  "schema_version": "1.0",
+  "verif_candidate_id": "VER-c31-run-1784907886"
+}

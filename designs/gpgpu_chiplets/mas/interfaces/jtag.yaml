@@ -1,0 +1,88 @@
+# GPGPU Chiplets — JTAG (IEEE 1149.1-style) Interface Manifest
+# Machine-readable, signal-level contract for the JTAG TAP port at the
+# top-level chip boundary. Consumed by M16 jtag_tap_debug_gateway,
+# M01 top wiring, and top_level_interface_inventory.yaml.
+#
+# REVISED 2026-07-11 (G3 closure round): the prior manifest marked all 5 JTAG
+# signals as `inout` which was a DIRECTION DEFECT. IEEE 1149.1 has explicit
+# directions: TCK/TMS/TDI/TRST_n are INPUTS; TDO is an OUTPUT. SUPERSEDED.
+
+schema_version: 2
+manifest_id: jtag
+profile_name: "IEEE 1149.1-style JTAG TAP (project profile)"
+status: authoritative
+revision: "g3-closure-2026-07-11-fix-direction-defect"
+owner: dft_debug_owner
+
+standard_ref: "IEEE 1149.1 (project-style; no compliance claim until BSDL/pattern)"
+
+# ----------------------------------------------------------------------
+# §1 Signal-level manifest
+# ----------------------------------------------------------------------
+signals:
+  TCK:
+    direction: input
+    width_bits: 1
+    clock: self (jtag_tck; 25 MHz nominal / 50 MHz max)
+    reset: n/a (TCK is itself a clock)
+    required: true
+    tied_off_when_unused: "driven by package TAP; no internal tie"
+    owner: dft_debug_owner
+    notes: "JTAG test clock; async to functional domains; CDC-06 source"
+  TMS:
+    direction: input
+    width_bits: 1
+    clock: TCK
+    reset: n/a
+    required: true
+    tied_off_when_unused: "pull-up to TCK domain (force TLR state when idle)"
+    owner: dft_debug_owner
+    notes: "TAP mode select"
+  TDI:
+    direction: input
+    width_bits: 1
+    clock: TCK
+    reset: n/a
+    required: true
+    tied_off_when_unused: "pull-up (logic 1 = BYPASS fill)"
+    owner: dft_debug_owner
+    notes: "TAP serial data in"
+  TDO:
+    direction: output
+    width_bits: 1
+    clock: TCK
+    reset: n/a
+    required: true
+    tied_off_when_unused: "3-state when not shifting (Z)"
+    owner: dft_debug_owner
+    notes: "TAP serial data out"
+  TRST_n:
+    direction: input
+    width_bits: 1
+    clock: async
+    reset: self
+    required: true
+    tied_off_when_unused: "pull-down (asserts TAP reset when idle)"
+    owner: dft_debug_owner
+    notes: |
+      Async active-low INPUT scoped to the TAP controller ONLY. Does NOT
+      release functional logic (SYS-014/057). Project decision per IEEE 1149.1
+      allowance. NOT optional.
+
+# ----------------------------------------------------------------------
+# §2 Aggregate bundle width (sum of signal widths)
+# ----------------------------------------------------------------------
+aggregate_bundle_width:
+  total_bits: 5   # TCK(1) + TMS(1) + TDI(1) + TDO(1) + TRST_n(1)
+  inputs_bits: 4  # TCK + TMS + TDI + TRST_n
+  outputs_bits: 1 # TDO
+  superseded_prior_treatment: "prior mas marked all 5 as `inout` — DIRECTION DEFECT; SUPERSEDED 2026-07-11"
+
+# ----------------------------------------------------------------------
+# §3 Consumed by
+# ----------------------------------------------------------------------
+consumers:
+  - M16_jtag_tap_debug_gateway
+  - M01 top wiring (pad → M16)
+
+evidence_status: authoritative_directions_2026_07_11

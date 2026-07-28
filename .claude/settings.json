@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "BB_CAD_ENV": ".claude/scripts/cadence_env.sh",
+    "BB_CAD_TIMEOUT_DEFAULT": "3600",
+    "ASAP7_ROOT": "/home/s8/PDK/asap7",
+    "SC7P5T_28": "/home/s8/PDK/asap7/asap7sc7p5t_28",
+    "BB_ASAP7_TECH_LEF": "/home/s8/PDK/asap7/asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.lef",
+    "BB_ASAP7_CELL_LEF_GLOB": "/home/s8/PDK/asap7/asap7sc7p5t_28/LEF/*.lef",
+    "BB_ASAP7_QRC_TECH_FILE": "/home/s8/PDK/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+    "BB_ASAP7_QRC_SS": "/home/s8/PDK/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+    "BB_ASAP7_QRC_TT": "/home/s8/PDK/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+    "BB_ASAP7_QRC_FF": "/home/s8/PDK/asap7/asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+    "BB_ASAP7_STREAMOUT_MAP": "/home/s8/PDK/asap7/asap7_pdk_r1p7/cdslib/asap7_TechLib_10/asap7_fromAPR_08b.layermap",
+    "BB_ASAP7_CORE_SITE": "asap7sc7p5t",
+    "BB_CAD_TIMEOUT_BB_CREATE_SDC": "180",
+    "BB_CAD_NATIVE_OSS_BIN": "/home/s8/.local/bin",
+    "BB_CAD_REQUIRE_NATIVE_OSS_SIM": "1",
+    "BB_IVERILOG": "/home/s8/.local/bin/iverilog",
+    "BB_VVP": "/home/s8/.local/bin/vvp",
+    "BB_VERILATOR": "/home/s8/.local/bin/verilator",
+    "BB_VERILATOR_COVERAGE": "/home/s8/.local/bin/verilator_coverage",
+    "BB_CAD_PYTHON": "/home/s8/Babel/.venv/bin/python",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./**/id_rsa*)",
+      "Bash(rm -rf *)",
+      "Bash(git reset --hard*)",
+      "Bash(git checkout -- *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-commit-quality-gate.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-validate-bash-cmd.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-rtl-bash-runner-policy.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-verif-bash-runner-policy.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-architect-bash-runner-policy.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-write-arch-freeze-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-handoff-lesson-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-pd-fanin-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-pd-stage-artifact-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-synthesis-fanin-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-synthesis-stage-artifact-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-rtl-write-scope.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-rtl-frozen-digest-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-rtl-fanin-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-verif-stage-artifact-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-verif-write-scope.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-verif-promotion-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-architect-write-scope.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-architect-fanin-check.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-pd-agent-spawn-policy.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-synthesis-agent-allowlist.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-rtl-agent-spawn-policy.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-verif-agent-allowlist.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-architect-agent-allowlist.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-change-propagate.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-pipeline-advance.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-rtl-stage-artifact-check.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-architect-stage-artifact-check.sh\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-rtl-subagent-stop.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-architect-subagent-stop.sh\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-validate-input-schema.sh\""
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bb-hook-session-summarize.sh\""
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
+  }
+}

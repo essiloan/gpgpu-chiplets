@@ -1,0 +1,12 @@
+{
+  "partition": "M11_FAIL_CLOSED",
+  "process_rc": 0,
+  "elapsed_s": 89.5,
+  "watchdog_s": 1200,
+  "watchdog_fired": false,
+  "jg_proj": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/M11_FAIL_CLOSED/fpv_proj_c31r4_m11_fail_closed",
+  "log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/M11_FAIL_CLOSED/logs/M11_FAIL_CLOSED.jg.log",
+  "verif_candidate_id": "RTL-C-0031",
+  "run_tag": "run-1784968458",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719"
+}

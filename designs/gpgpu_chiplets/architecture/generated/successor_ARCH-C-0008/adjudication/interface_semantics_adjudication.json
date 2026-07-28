@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "interface_semantics_adjudication",
+  "status": "PRE_DECISION_EVIDENCE_ONLY",
+  "design_name": "gpgpu_chiplets",
+  "round": "M03-005-PRODUCER-ACK + M04-005B interface-semantics adjudication",
+  "adjudicated_at": "2026-07-23",
+  "authority_note": "Verdicts derived from the SEALED ARCH-C-0008 contract bytes (immutable, digest d-4ab1ae13a5dbf8eb725b9c11). RTL ports were consulted as implementation evidence ONLY, never as normative authority. No consumer inferred from producer width. ARCH-C-0008 NOT edited; no canonical/RTL/CBB edit. Stops at user gate.",
+  "bound_evidence": {
+    "candidate_digest": "d-4ab1ae13a5dbf8eb725b9c11",
+    "phase1_adjudication_sha256": "3da3eb54ed784c1fb28a3adb2657bd6503ff16b019e1ff5647ff76b5680c7e6b",
+    "audit_sha256": "bfe795b7d459877564ede62989987f8fea134a332a52bf0ce8dbddfdde27b77c",
+    "verified_from": "candidates/ARCH-C-0008/contract/** (probe_consumers.py, probe_cdc.py, probe_m03_status_and_m04notes.py, probe_amap_fsm.py, probe_amap2.py)"
+  },
+
+  "KEY_STRUCTURAL_FINDING_M03": "M03 (local_system_controller) ALREADY declares AND is ALREADY wired to the producer completion-STATUS signals via the connection graph + CDC: CONN-060 M14.dram_init_valid->M03 (clk_mem->clk_sys, CDC-05 cbb_req_ack_sync), CONN-062 M11.hipi_link_state[4]->M03 + CONN-064 M11.hipi_u0_ready->M03 (clk_hipi->clk_sys 2ff), CONN-065 M08.gpgpu_wrapper_ready->M03 + CONN-066 M08.gpgpu_wg_done->M03 (clk_gpgpu->clk_sys 2ff/pulse). The M03-005 REVISE additionally added NEW *_ack INPUT ports (dram_init_ack, hipi_retrain_ack, gpgpu_scoped_reset_ack) that have NO producer-side OUTPUT driver: M14 exposes only init_done (1b clk_mem), M11 only link_state_o (4b clk_hipi), M08 only gpu_busy (1b clk_gpgpu), M09 only epoch_id (8b clk_mem). So the acks are unwired duplicates of an already-realized status path; the true adjudication is whether to REALIZE a real req/ack producer output or fold the ack semantic onto the existing status signals.",
+
+  "M03-005-PRODUCER-ACK": {
+    "dram_init_req": {
+      "verdict": "EVIDENCE_DEFERRED",
+      "producer": "M14 dram_stack_controller (clk_mem)",
+      "existing_completion_source": "init_done (output, w1, clk_mem, level) -> synchronized to M03 as dram_init_valid via CONN-060 / CDC-05 (clk_mem->clk_sys, cbb_req_ack_sync, multi-bit status bundle + single-bit events)",
+      "gap": "M14 declares NO dram_init_req INPUT and NO dram_init_ack OUTPUT. Init is autonomous-on-reset, not request-driven. The M03-side dram_init_ack input added by M03-005 has no driver.",
+      "ack_semantics_if_realized": "level-until-accepted: M03 holds dram_init_req high; M14 asserts dram_init_ack while init sequence reaches READY; completion = ack observed while req high, then req deasserts.",
+      "clock_domains": "req clk_sys (M03) / completion clk_mem (M14)",
+      "cdc": "clk_mem->clk_sys required for the ack; a req/ack pair needs cbb_req_ack_sync (as CDC-05 already provides for the status bundle). Reusing the existing CDC-05 bridge is the natural home.",
+      "reset_epoch": "M14 reset rst_mem_n; release order rst_mem_n(DRAM init) before rst_gpgpu_n (clock_reset_contract). M02-005: warm/fault resets use per-domain reset_epoch, system epoch only on cold POR. dram_init completion is a cold-boot bring-up event.",
+      "failure_response": "M14 refresh.overdue_is_fatal=true; refresh_debt_count[6] >= 32 -> fatal; REFRESH_DEADLINE vs init threshold is the recorded RTL-C-0008 init/refresh deadlock (bring-up can go BS_FAILED before READY). A realized ack MUST define the NO-completion timeout path (init-fail -> fault_irq + first_fault, req times out) or it re-introduces a hang.",
+      "missing_external_authority": "OI-MEM-004 (memory technology / max_debt TBD-blocking) governs the init/refresh timing; the init-completion vs refresh-overdue race is unresolved at architecture level.",
+      "owner": "architecture (M14 contract interface owner) + memory-technology decision (OI-MEM-004)",
+      "blocking_gate": "architecture static gate G2 connection conservation (a new dram_init_ack output+edge must resolve) + a new counter-bound check on the init-completion timeout",
+      "acceptance_predicate": "M14 declares dram_init_ack OUTPUT (w1, clk_mem) driven by the bring-up FSM READY state; connection edge M14.dram_init_ack->M03.dram_init_ack via cbb_req_ack_sync (clk_mem->clk_sys); AND a bounded init-completion watchdog exists such that init-fail deterministically deasserts/NAKs within a finite bound (no permanent req-high hang), proven against the RTL-C-0008 deadlock scenario.",
+      "why_not_realize": "M14's completion port does not exist as an ack; realizing requires a new M14 output + resolving the init/refresh deadlock timing (external memory-tech authority). Cannot specify a safe ack without the timeout bound.",
+      "why_not_fail_closed": "dram_init completion IS available (init_done/dram_init_valid already wired); the capability is real, only the ack FORM + failure-timeout is unresolved. Fail-closing would discard a working bring-up gate."
+    },
+    "hipi_retrain_req": {
+      "verdict": "EVIDENCE_DEFERRED",
+      "producer": "M11 hipi_endpoint (clk_hipi)",
+      "existing_completion_source": "link_state_o (output, w4, clk_hipi, 9-state endpoint_lifecycle_fsm incl RETRAIN/READY) -> M03 as hipi_link_state via CONN-062 (clk_hipi->clk_sys 2ff); hipi_u0_ready via CONN-064.",
+      "gap": "M11 declares NO hipi_retrain_req INPUT and NO retrain_done/retrain_ack OUTPUT. Retrain is autonomous (counter/ARQ-triggered). The M03-side hipi_retrain_ack input has no driver.",
+      "ack_semantics_if_realized": "level-until-accepted: req high triggers retrain FSM; ack asserted when link_state_o returns to READY (U0). completion = ack while req high.",
+      "clock_domains": "req clk_sys (M03) / retrain FSM clk_hipi (M11)",
+      "cdc": "clk_hipi->clk_sys; either derive the ack from the already-synchronized link_state_o==READY (no new CDC) or add a dedicated retrain_ack via 2ff/req_ack_sync.",
+      "reset_epoch": "M11 link_epoch_q is M11-OWNED (starts 0x0001, bumps on RETRAIN/FATAL-recovery), DISTINCT from M02 system epoch (RC-03 frozen). Retrain does not touch system reset tree.",
+      "failure_response": "retrain_count[6] >= 32 -> FATAL + first-fault event (CDC-09 leg); arq_timeout_count -> retrain escalation. A realized ack MUST define retrain-exhaustion -> NAK/timeout, else req hangs when retrain escalates to FATAL.",
+      "missing_external_authority": "HIPI PHY evidence (M11 is partial fail-closed, PHY evidence-pending per the M01 port map 'blocked' disposition). Retrain completion semantics depend on PHY training authority not yet sealed.",
+      "owner": "architecture (M11 contract interface owner) + HIPI PHY evidence owner",
+      "blocking_gate": "architecture static gate G2 + a retrain-exhaustion timeout check; PHY-evidence gate for M11",
+      "acceptance_predicate": "M11 declares hipi_retrain_ack OUTPUT (or a normative binding that hipi_retrain_ack := (link_state_o==READY) synchronized) with a finite retrain-exhaustion path such that req cannot hang past retrain_count>=32 (FATAL deterministically NAKs the req); edge resolves in connection_graph; CDC clk_hipi->clk_sys declared.",
+      "why_not_realize": "M11 retrain-completion port does not exist; M11 is PHY-evidence-pending (partial fail-closed). Cannot seal retrain ack semantics before PHY authority.",
+      "why_not_fail_closed": "link readiness IS observable (link_state_o/hipi_u0_ready wired); folding the ack onto the existing READY status is a viable REALIZE path once PHY evidence lands."
+    },
+    "gpgpu_scoped_reset_req": {
+      "verdict": "EVIDENCE_DEFERRED",
+      "producer": "M08 wrapper (clk_gpgpu) + GPU core (clk_gpgpu, frozen black box) + M09 gpgpu-side epoch (clk_mem)",
+      "existing_completion_source": "PARTIAL: M08 gpgpu_wrapper_ready (CONN-065) + gpgpu_wg_done (CONN-066) reach M03 (clk_gpgpu->clk_sys). M08 wrapper_ctrl_fsm has RESET_RECOVERY->IDLE ('reset sequence complete') but that transition is INTERNAL (not a port). M09 epoch_id[8] (clk_mem) + epoch_drain_count[6] drain-watchdog are NOT wired to M03 (no clk_mem->clk_sys edge for M09 completion). GPU core exposes NO reset-completion output.",
+      "gap": "NO single scoped-reset-done port on M08/M09/GPU. Completion is a 3-way aggregate {M08 wrapper quiescent (gpu_busy=0 / RESET_RECOVERY->IDLE), GPU core reset applied (no observable done), M09 gpgpu-side drain complete + epoch bump} that does not exist as an aggregated port. M09's clk_mem completion has no path to clk_sys.",
+      "ack_semantics_if_realized": "level-until-accepted with aggregation: ack := (M08 wrapper IDLE after RESET_RECOVERY) AND (M09 gpgpu-side drain_complete + epoch advanced). Scope = {M08 wrapper + GPU core + M09 gpgpu-side epoch}, NOT the system reset tree.",
+      "clock_domains": "req clk_sys (M03); contributors clk_gpgpu (M08/GPU) AND clk_mem (M09 epoch_id). This is a DUAL-domain aggregation.",
+      "cdc": "clk_gpgpu->clk_sys available (CDC-14 2ff / CDC-15,16 pulse_sync). M09 clk_mem->clk_sys for a scoped-reset-complete bit is UNSPECIFIED (CDC-19 is the reverse clk_sys->clk_gpgpu epoch broadcast). A realized ack needs a NEW clk_mem->clk_sys crossing for the M09 contributor + an aggregator.",
+      "reset_epoch": "clock_reset_contract domain_isolation_rules: rst_gpgpu_n assertion must NOT clear DRAM/host-owned data; per-domain reset_epoch (M02-005 cold-POR-only for system epoch). Scoped reset uses M09 epoch_reset (input, clk_gpgpu) + per-domain reset_epoch, not the system tree.",
+      "failure_response": "M09 epoch_drain_count[6] >= 32 -> drain timeout; M08 FAULT->RESET_RECOVERY via CSR ack. A realized scoped-reset ack MUST define drain-timeout -> NAK so a stuck drain cannot hang the req.",
+      "missing_external_authority": "A normative scoped-reset-completion AGGREGATION rule (who is the aggregator: M08? a new top-level combiner?) + the M09 clk_mem->clk_sys completion crossing. Neither is sealed.",
+      "owner": "architecture (M08 + M09 contract interface owners + connection/CDC integrator)",
+      "blocking_gate": "architecture static gate G2 (new aggregated ack edge) + AC-G6 transaction model (dual-domain aggregation) + counter-bound check on drain-timeout",
+      "acceptance_predicate": "A named aggregator produces gpgpu_scoped_reset_ack (clk_sys) = f(M08 wrapper-IDLE-after-RESET_RECOVERY [clk_gpgpu->clk_sys], M09 drain_complete+epoch_advanced [NEW clk_mem->clk_sys]); connection edges resolve for all contributors; drain-timeout deterministically NAKs; scope proven = {M08+GPU+M09 gpgpu-side} with no system-reset-tree effect.",
+      "why_not_realize": "The completion aggregation and the M09 clk_mem->clk_sys crossing do not exist; realizing needs new ports + a new CDC + an aggregator authority decision.",
+      "why_not_fail_closed": "wrapper readiness/drain machinery exists and is partly wired; the scoped-reset capability is real, only its aggregated-ack form is unspecified."
+    }
+  },
+
+  "M04-005B": {
+    "firewall_aperture_enable": {
+      "verdict": "NORMATIVE_FAIL_CLOSED",
+      "m04_output": "firewall_aperture_enable (output, w6, clk_sys, gate); note 'per-aperture fixed enable bits; opened only after compat pass'. Companion firewall_default_deny (w1) 'always 1 from POR; software cannot clear'.",
+      "candidate_consumer": "M10 axi_mem_fabric_2m1s (clk_mem)",
+      "consumer_input_exists": false,
+      "consumer_evidence": "M10 declares 57 inputs, ALL clk_mem AXI (m0/m1 slave-side, s0 response) — ZERO firewall/aperture/gate input. firewall_aperture_enable appears in NO connection_graph edge (M04 sources only CONN-013/014 lifecycle_state, CONN-023 first_fault, CONN-070 sysdbg). address_map has 7 apertures (DRAM + CSR_PAGE_0..4 + DEFAULT_DENY_HOLE) matching w6 intent, but the CSR apertures are decoded on the AXI-Lite control fabric (M05/M07/M08), not M10; M10 decodes only S0->M14 DRAM.",
+      "enforcement_module": "NONE declared. M10's own error_response (DECERR on decode miss, SLVERR on policy deny) is self-contained, not gated by M04.",
+      "polarity_reset_deny_domain": "producer-side: default-deny from POR (firewall_default_deny=1, SW cannot clear); per-aperture enable opens only after compat pass. Consumer-side polarity/reset/deny UNDEFINED (no consumer). Domain mismatch: M04 clk_sys vs M10 clk_mem, no CDC declared.",
+      "rationale": "No consumer input port anywhere; not even a graph dest_port. The firewall enforcement point is not architecturally placed. Producer default is already fail-closed (default-deny from POR). Safe termination: the enable outputs are held at their fail-closed default (deny) and NOT claimed as an active firewall. Realizing would require choosing an enforcement module (M10 or the control fabric decoder), adding a consumer input, defining a clk_sys->clk_mem CDC, and specifying deny-response — a real interface-semantics decision, not a width match.",
+      "downstream_rtl_impact": "None until realized. If later realized: M10 (or fabric decoder) gains a 6-bit aperture-enable input + CDC + per-region gate logic; DECERR/SLVERR on disabled-aperture access."
+    },
+    "dft_enable": {
+      "verdict": "NORMATIVE_FAIL_CLOSED",
+      "m04_output": "dft_enable (output, w1, clk_sys, gate); note 'TEST only'.",
+      "candidate_consumers": "M16 jtag_tap_debug_gateway, M17 dft_scan_mbist_controller",
+      "consumer_input_exists": false,
+      "consumer_evidence": "Neither M16 (18 inputs, grouped-dict) nor M17 (13 inputs, grouped-dict) declares a dft_enable input. dft_enable appears in NO connection edge. DFT qualification is ALREADY realized through a DIFFERENT, connected M04 output: lifecycle_state (w2) -> M16.control_interface.lifecycle_state and -> M17.system_control.lifecycle_state; plus M17.mode_control.test_mode (POR-latched, not SW-writable).",
+      "lifecycle_qualification": "M17 entry guards gate on lifecycle_state==TEST + POR-latched test_mode; M16 gates on lifecycle_state + auth_result. dft_enable is redundant to this realized path.",
+      "sync_failsafe": "M17 test_mode latched at POR/test-lifecycle window; illegal multi-mode -> test_fault_sticky (fail-closed). No sync spec exists for dft_enable (no consumer).",
+      "rationale": "The dedicated dft_enable gate has no consumer and its intent is fully covered by the realized lifecycle_state path. Safe termination: dft_enable held at its fail-closed default (DFT disabled outside TEST); DFT authorization is governed by lifecycle_state==TEST, which IS wired. Not EVIDENCE_DEFERRED because no missing authority blocks it — the capability is realized elsewhere and the redundant port is safely inert.",
+      "downstream_rtl_impact": "None. DFT enable in RTL should key off the realized lifecycle_state/test_mode, not a separate dft_enable line."
+    },
+    "audit_log": {
+      "verdict": "EVIDENCE_DEFERRED",
+      "m04_output": "audit_log_valid (output, w1, clk_sys, event) + audit_log_data (output, w32, clk_sys, data); M04 transaction 'audit_log: Log lifecycle transitions, unlock attempts, manifest mismatches; valid/data pair to M05 CSR'.",
+      "candidate_consumer": "M05 system_csr (clk_sys)",
+      "consumer_input_exists": false,
+      "consumer_evidence": "M05 declares 20 inputs (AXI-Lite slave + completion_pending/first_fault_valid/first_fault_snapshot[168]/ras_alert_pending/activity_state/lifecycle_state/boot_status/counter_snapshot_data[64]/valid) — NO audit-log ingress (no valid+32b data pair). audit_log_* appears in NO connection edge. address_map DOES define CSR_PAGE_4_RAS_AUDIT (0x4000_4000, target M05) but M05 populates it via its INTERNAL snapshot_protocol (host writes SNAPSHOT_REQUEST -> HW captures counter_snapshot), NOT an M04 push.",
+      "payload_valid_ready_loss_buffering_overflow_csr": "M04 intends a valid/data pair (event+32b), but NONE of {valid/ready vs lossy policy, buffering depth, overflow behavior, CSR register layout for the pushed audit record} is specified because the consumer port does not exist. M05's CSR_PAGE_4 is RO + WO(snapshot request); its content is snapshot-driven, not stream-driven.",
+      "rationale": "Unlike firewall/jtag, audit_log has a same-domain (clk_sys) producer and a plausible CSR home (CSR_PAGE_4), AND its intent is NOT covered by any other realized output — so it is a genuine unresolved feature, not a safely-redundant one. It needs an external authority decision: (a) does M05 add an audit-ingress input + audit FIFO/CSR, or (b) is audit folded into the existing snapshot protocol.",
+      "missing_external_authority": "M05 CSR register-definition-language (RDL) for an audit record + audit buffering/loss policy. Related to the EVIDENCE_DEFERRED RTLDEF-M05-004 (sealed RDL + machine equivalence tool).",
+      "owner": "architecture (M05 contract + CSR RDL owner)",
+      "blocking_gate": "architecture static gate G2 (audit edge must resolve) + M05 RDL evidence gate",
+      "acceptance_predicate": "M05 declares an audit-log input pair (audit_log_valid + audit_log_data[31:0], clk_sys) with a specified overflow policy (lossy-drop with sticky-overflow-flag OR backpressured), a CSR_PAGE_4 audit record layout in sealed RDL, and connection edge M04.audit_log_*->M05 resolves; OR a normative decision that audit folds into the snapshot protocol (then dft-style FAIL_CLOSED for the push port).",
+      "downstream_rtl_impact": "If realized (a): M05 gains audit ingress + small FIFO + CSR window + overflow flag. If (b): M04 audit_log_* outputs terminate fail-closed and audit is snapshot-only."
+    },
+    "jtag_bus_grant": {
+      "verdict": "NORMATIVE_FAIL_CLOSED",
+      "m04_output": "jtag_bus_grant (output, w1, clk_sys, gate); note 'LOCKED=never; DEV=requires auth; TEST=allowed'. verification_obligation: 'LOCKED: no JTAG bus ownership (jtag_bus_grant always 0)'.",
+      "candidate_consumer": "M16 jtag_tap_debug_gateway",
+      "consumer_input_exists": false,
+      "consumer_evidence": "M16 control_interface inputs = lifecycle_state, auth_result, por_n only — NO jtag_bus_grant input. The only same-named M16 port is ingress_owner_jtag, which is an OUTPUT (M16 CLAIMS ctrl_ingress_mux ownership to M06), opposite direction. jtag_bus_grant appears in NO connection edge. The debug-ownership GRANT is instead REALIZED via a different connected M04 output: sysdbg_access_grant -> M06.sysdbg_access_grant (CONN-070; M06 declares the input); M06 quiescent_switch_protocol gates SYSDBG ownership ('LOCKED never becomes ingress owner').",
+      "authorization_lifetime_reset_cdc": "producer-side: LOCKED=never / DEV=auth-gated / TEST=allowed, always 0 from POR under LOCKED. Consumer-side lifetime/reset/CDC (tck domain) UNDEFINED (no consumer). M16 CDC is tck<->clk_sys via async FIFO but nothing consumes jtag_bus_grant.",
+      "rationale": "No consumer input; opposite-direction M16 port; intent (debug bus authorization) is realized through the sysdbg_access_grant->M06 path (CONN-070). Safe termination: jtag_bus_grant held at fail-closed default 0 ('LOCKED=never'), consistent with the M04 verification obligation. Not EVIDENCE_DEFERRED because the authorization capability is realized elsewhere and no missing authority blocks it.",
+      "downstream_rtl_impact": "None. JTAG/debug bus authorization in RTL keys off the realized sysdbg_access_grant->M06 arbitration; jtag_bus_grant terminates at 0."
+    }
+  },
+
+  "decision_matrix": [
+    {"item": "M03: dram_init_req",         "verdict": "EVIDENCE_DEFERRED",       "consumer_or_producer_port_exists": "status(init_done/dram_init_valid) YES; ack NO", "blocker": "M14 dram_init_ack output + init/refresh deadlock timeout (OI-MEM-004)"},
+    {"item": "M03: hipi_retrain_req",       "verdict": "EVIDENCE_DEFERRED",       "consumer_or_producer_port_exists": "status(link_state_o/u0_ready) YES; ack NO", "blocker": "M11 retrain_ack + retrain-exhaustion NAK; HIPI PHY evidence"},
+    {"item": "M03: gpgpu_scoped_reset_req", "verdict": "EVIDENCE_DEFERRED",       "consumer_or_producer_port_exists": "partial (M08 ready/wg_done wired; M09 clk_mem completion NOT)", "blocker": "aggregator authority + M09 clk_mem->clk_sys CDC + drain-timeout NAK"},
+    {"item": "M04: firewall_aperture_enable","verdict": "NORMATIVE_FAIL_CLOSED",   "consumer_or_producer_port_exists": "NO (M10 has no gate input; domain mismatch)", "blocker": "no enforcement point placed; producer default-deny already fail-closed"},
+    {"item": "M04: dft_enable",             "verdict": "NORMATIVE_FAIL_CLOSED",   "consumer_or_producer_port_exists": "NO (realized via lifecycle_state instead)", "blocker": "redundant to realized lifecycle_state/test_mode path"},
+    {"item": "M04: audit_log",              "verdict": "EVIDENCE_DEFERRED",       "consumer_or_producer_port_exists": "NO (M05 has no audit ingress; CSR_PAGE_4 snapshot-only)", "blocker": "M05 audit CSR RDL + overflow/loss policy (RTLDEF-M05-004)"},
+    {"item": "M04: jtag_bus_grant",         "verdict": "NORMATIVE_FAIL_CLOSED",   "consumer_or_producer_port_exists": "NO (M16 ingress_owner_jtag is an OUTPUT; realized via sysdbg_access_grant->M06)", "blocker": "redundant to realized sysdbg_access_grant->M06 (CONN-070)"}
+  ],
+
+  "verdict_tally": {"REALIZE": 0, "NORMATIVE_FAIL_CLOSED": 3, "EVIDENCE_DEFERRED": 4},
+
+  "no_realize_rationale": "ZERO items reach REALIZE. Every producer/consumer port needed is either (a) absent with no external authority to specify it safely (the 4 EVIDENCE_DEFERRED), or (b) absent with the capability safely realized through a different already-connected signal or safely terminated at a fail-closed default (the 3 NORMATIVE_FAIL_CLOSED). No consumer was inferred from producer width. This is consistent with the M04-005B / M03-005-PRODUCER-ACK obligations carried fail-closed in ARCH-C-0008 — this round classifies each precisely without inventing interface.",
+
+  "connection_deltas_if_each_were_realized": {
+    "note": "NOT applied this round (ARCH-C-0008 immutable). Documented for the eventual successor.",
+    "dram_init_req": "add M14.dram_init_ack output (w1 clk_mem) + edge M14.dram_init_ack->M03.dram_init_ack via cbb_req_ack_sync (reuse CDC-05 bridge)",
+    "hipi_retrain_req": "add M11.hipi_retrain_ack output OR normative binding hipi_retrain_ack:=sync(link_state_o==READY); edge ->M03 clk_hipi->clk_sys",
+    "gpgpu_scoped_reset_req": "add aggregator producing gpgpu_scoped_reset_ack (clk_sys) + NEW clk_mem->clk_sys crossing for M09 drain/epoch contributor + edges from M08/M09",
+    "firewall_aperture_enable": "IF realized: M10 (or fabric decoder) +6b aperture_enable input + clk_sys->clk_mem CDC + edge M04->consumer",
+    "dft_enable": "none (keep fail-closed; realized path is lifecycle_state edges CONN to M16/M17 — note M17 lifecycle_state edge is currently port-declared but graph-unwired, a separate pre-existing gap)",
+    "audit_log": "IF realized: M05 +audit_log_valid/data inputs + CSR_PAGE_4 audit record + edge M04->M05",
+    "jtag_bus_grant": "none (keep fail-closed; realized path is sysdbg_access_grant->M06 CONN-070)"
+  },
+
+  "cdc_implications": {
+    "dram_init_req": "clk_mem->clk_sys req/ack (cbb_req_ack_sync); existing CDC-05 already bridges the M14 status bundle",
+    "hipi_retrain_req": "clk_hipi->clk_sys; reuse the CONN-062 2ff link_state path or add dedicated ack sync",
+    "gpgpu_scoped_reset_req": "DUAL-domain: clk_gpgpu->clk_sys (exists CDC-14/15/16) + clk_mem->clk_sys (MISSING for M09 completion; CDC-19 is reverse broadcast only)",
+    "firewall_aperture_enable": "clk_sys->clk_mem (MISSING; would be new)",
+    "dft_enable": "n/a (fail-closed)",
+    "audit_log": "same-domain clk_sys (no CDC needed)",
+    "jtag_bus_grant": "n/a (fail-closed; realized path sysdbg->M06 is clk_sys)"
+  },
+
+  "negative_tests": [
+    "NT-1 (dram): assert NO permanent req-high hang — inject init-fail (refresh overdue before READY, RTL-C-0008 scenario); the realized ack path (or its absence) must deterministically resolve within a finite bound; a design that lets dram_init_req stay high forever is a FAIL.",
+    "NT-2 (dram): assert dram_init_ack is NOT sourced from a free-running level miscast as a handshake (ack must be gated by req-high; spurious ack while req low = FAIL).",
+    "NT-3 (hipi): retrain_count>=32 -> FATAL must NAK/timeout the retrain req (no hang); folding ack:=link_state==READY must still terminate on FATAL.",
+    "NT-4 (scoped): drain-timeout (epoch_drain_count>=32) must NAK the scoped-reset req; a stuck M09 drain must not hang M03.",
+    "NT-5 (scoped): scoped-reset scope must NOT touch the system reset tree or DRAM/host-owned data (domain_isolation_rules); a mutation that lets scoped reset assert rst_sys_n = FAIL.",
+    "NT-6 (firewall): with firewall_aperture_enable unconsumed, a disabled aperture access must still DECERR/SLVERR via M10's own decode (fail-closed default-deny holds); a design that treats the unconsumed enable as 'all-open' = FAIL.",
+    "NT-7 (dft): outside lifecycle_state==TEST, DFT must be disabled regardless of the inert dft_enable line; DFT active in LOCKED = FAIL.",
+    "NT-8 (audit): if audit push is fail-closed, no partial/undefined audit record may appear in CSR_PAGE_4; if realized, an overflow must set a sticky flag and never silently corrupt the record.",
+    "NT-9 (jtag): under LOCKED, jtag_bus_grant==0 and M16 obtains no bus ownership via any path (including sysdbg_access_grant->M06 must also deny under LOCKED); ownership under LOCKED = FAIL.",
+    "NT-10 (all): reverse-discovery — every one of the 7 signals is accounted for as REALIZE/FAIL_CLOSED/DEFERRED with a named consumer-port existence check; a signal silently 'wired' by width-match without a declared consumer input = FAIL."
+  ],
+
+  "downstream_rtl_impact_summary": "No RTL change is authorized or implied by this round. For the 3 NORMATIVE_FAIL_CLOSED signals, RTL must terminate them at fail-closed defaults and route the real capability through the already-realized signals (lifecycle_state for DFT; sysdbg_access_grant->M06 for debug bus; M10 own default-deny for firewall). For the 4 EVIDENCE_DEFERRED items, RTL stays as-is (the M03 *_ack inputs remain unwired/tied fail-closed) until a successor seals the producer ports + external authority; the existing status paths (dram_init_valid, hipi_link_state/u0_ready, gpgpu_wrapper_ready/wg_done) remain the operative completion signals.",
+
+  "stop_gate": "ADJUDICATION_USER_GATE",
+  "forbidden_this_round": ["edit ARCH-C-0008", "edit canonical mas/PRD/arch_spec", "edit RTL", "edit CBB", "promote", "mint release", "infer consumer from producer width"]
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784392043",
+  "rtl_candidate_id": "RTL-C-0016",
+  "plan_id": "f4a3154558ae1a88ed7aabce17c664663ecdc33d85197edb71eec60cce7ca29a",
+  "profile_id": "system-gpgpu-no-uvm",
+  "candidate_digest": "d-070a3065a8fccfb39d46339d",
+  "completeness_checks": [
+    {
+      "check": "all_81_reqs_mapped",
+      "pass": true,
+      "detail": "81/81"
+    },
+    {
+      "check": "no_unmapped_in_scope",
+      "pass": true,
+      "detail": "65 in-scope all have WP+testpoints"
+    },
+    {
+      "check": "dft_ppa_pkg_kpi_external_tagged",
+      "pass": true,
+      "detail": "16 tagged downstream-evidence (NOT counted as RTL dynamic closure)"
+    },
+    {
+      "check": "no_uvm_override",
+      "pass": true,
+      "detail": "methodology=directed_sva_scoreboard_no_uvm; primary=verilator"
+    },
+    {
+      "check": "frozen_gpgpu_excluded",
+      "pass": true,
+      "detail": "EXC-FROZEN-GPGPU-CORE; WP-COMPUTE scope declares read-only core"
+    },
+    {
+      "check": "dram_3dstack_authority_in_wp",
+      "pass": true,
+      "detail": "WP-DRAM scope: MEM1G_4H 4x256MiB 3D-stack + TSV; project-owned behavioral blackbox M15"
+    },
+    {
+      "check": "four_clock_package",
+      "pass": true,
+      "detail": "WP-CLK: 4x500MHz, 4 resets, 9 CDC"
+    },
+    {
+      "check": "six_e2e_present",
+      "pass": true,
+      "detail": "all 6 E2E: ['E2E-COLD-BOOT', 'E2E-MODEL-PROVISION', 'E2E-KERNEL-LAUNCH', 'E2E-DECODE-EXEC', 'E2E-COMPLETION-READBACK', 'E2E-DRAIN-CANCEL-RESET']"
+    },
+    {
+      "check": "disjoint_write_sets",
+      "pass": true,
+      "detail": "work/WP-<id>/** unique per package, 0 overlap"
+    },
+    {
+      "check": "threshold_from_profile_only",
+      "pass": true,
+      "detail": "line=90 branch=80 toggle=70 (no other source picked)"
+    },
+    {
+      "check": "rtl_c0016_three_critical_closures_bound",
+      "pass": true,
+      "detail": "WRITE_DISPATCH + AUTONOMOUS_RESPONSE_ISOLATION + TAG_UNIQUENESS all bound to WP-DRAM + existing reqs"
+    },
+    {
+      "check": "rtl_c0016_real_m14_m15_integration_required",
+      "pass": true,
+      "detail": "WP-DRAM + WP-SYS scope: REAL M14+M15 integration; synthetic tagged-completion model is unit-only (rtl/dram/tb/tb_rtlc0016_write_conservation.cpp)"
+    },
+    {
+      "check": "prior_rtlc12_13_14_15_invalidated",
+      "pass": true,
+      "detail": "fresh verification; prior DRAM-cone evidence NOT reused as freshness"
+    }
+  ],
+  "freshness": {
+    "rtl_candidate_id": "RTL-C-0016",
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "mas_digest": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+    "rtl_manifest_files": 304,
+    "dram_delta_sha256": "794085c15ee9d4f05e2959cde46edcdb98708b7d8c17ac5c0aa43cf51a9d5b3d",
+    "prior_candidates_invalidated": [
+      "RTL-C-0012",
+      "RTL-C-0013",
+      "RTL-C-0014",
+      "RTL-C-0015"
+    ]
+  },
+  "threshold_authority": {
+    "source": "system-gpgpu-no-uvm.yaml",
+    "coverage_targets": {
+      "line": 90,
+      "branch": 80,
+      "toggle": 70
+    },
+    "conflict_detected": false
+  },
+  "honest_boundary": {
+    "M11": {
+      "status": "PARTIAL-FAIL-CLOSED",
+      "verifiable": [
+        "9-state-FSM",
+        "CRC9",
+        "replay>=512-sat",
+        "768b-PAIF",
+        "fail-closed"
+      ],
+      "not_verifiable": [
+        "OI-HIPI-002",
+        "OI-HIPI-003",
+        "OI-HIPI-004"
+      ],
+      "exclusion_id": "ARCH-R-0002"
+    },
+    "M17": {
+      "status": "PARAMETERIZED-EVIDENCE-PENDING",
+      "dft_profile_evidence_valid": 0
+    },
+    "M18": {
+      "status": "PARAMETERIZED-EVIDENCE-PENDING",
+      "dft_profile_evidence_valid": 0
+    },
+    "frozen_gpgpu": {
+      "status": "EXCLUDED-FROM-DENOMINATOR",
+      "exclusion_id": "EXC-FROZEN-GPGPU-CORE"
+    }
+  },
+  "gaps": [],
+  "blockers": []
+}

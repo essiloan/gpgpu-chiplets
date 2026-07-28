@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "proof_of_no_rtl_semantic_impact",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "1.0-recommended-path-draft",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "verdict": "PASS",
+  "proof_of_no_rtl_semantic_impact": true,
+  "revises_only_coverage_authority": true,
+  "assertion": "This successor round revises ONLY the coverage-authority contract layer under architecture/contracts/coverage/. RTL-C-0009 and its formal 9/9 evidence keep their ORIGINAL hashes and qualifiers. No RTL / mas / PRD / arch byte touched.",
+  "rtl_c_0009_and_formal_evidence_unchanged": [
+    {"item": "RTL-C-0009 candidate identity", "path": "designs/gpgpu_chiplets/rtl_artifact.json", "sha256": "65ecaf2ce7bfdcf7fbcf700e2895ca0de02de59c1f4805191cceb908185e339d", "unchanged_verified": true},
+    {"item": "formal 9/9 freshness/reuse binding to RTL-C-0009", "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/freshness_check.json", "sha256": "a5132af02044855994939223e7b299d9bfb536938b5056a2e41b693f735d1365", "unchanged_verified": true},
+    {"item": "merged coverage DB (verilator 5.050)", "path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/system_merged.dat", "sha256": "130738284e9df10102e715524483f6bdd44c8c4d93c9ee9f6061e66a763796a2", "unchanged_verified": true},
+    {"item": "ARCH-R-0002 composite release envelope", "path": "designs/gpgpu_chiplets/architecture/releases/ARCH-R-0002/composite_release_envelope.json", "sha256": "ae38211b6eeb7a7b7c36431e5385ee52fd88aff4a89ce4bf194c1c84793d0d2d", "unchanged_verified": true},
+    {"item": "mas/mas.json", "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c", "unchanged_verified": true},
+    {"item": "PRD.md", "sha256": "4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392", "unchanged_verified": true}
+  ],
+  "exact_byte_non_impact_assertions": [
+    {"item": "RTL-C-0009 source bytes", "anchor": "rtl_artifact.json sha256 65ecaf2ce7bfdcf7fbcf700e2895ca0de02de59c1f4805191cceb908185e339d", "touched": false},
+    {"item": "mas/mas.json", "anchor": "sha256 fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c", "touched": false},
+    {"item": "PRD.md", "anchor": "sha256 4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392", "touched": false},
+    {"item": "module contracts (architecture/contracts/modules/, 36 files)", "anchor": "sealed ARCH-C-0002", "touched": false},
+    {"item": "system contracts (architecture/contracts/system/, 7 files)", "anchor": "sealed ARCH-C-0002", "touched": false},
+    {"item": "integration contracts (architecture/contracts/integration/, 7 files)", "anchor": "sealed ARCH-C-0002", "touched": false},
+    {"item": "ARCH-R-0002 composite release envelope", "anchor": "sha256 ae38211b6eeb7a7b7c36431e5385ee52fd88aff4a89ce4bf194c1c84793d0d2d", "touched": false},
+    {"item": "ports / FSM / counter internals of any module", "anchor": "bba-arch-module ownership, not this worker", "touched": false},
+    {"item": "SDC / CDC signoff", "anchor": "synthesis ownership", "touched": false},
+    {"item": "verification coverage .dat / merged DB", "anchor": "system_merged.dat sha256 130738284e9df10102e715524483f6bdd44c8c4d93c9ee9f6061e66a763796a2 (read-only)", "touched": false}
+  ],
+  "what_it_does_touch": [
+    "architecture/contracts/coverage/ (this worker write-set ONLY): new coverage_scope_contract + point_classification_manifest + requirement_coverage_obligation_matrix + raw_vs_eligible_dual_reporting_rule + this proof + verification_rerun_test_obligations"
+  ],
+  "route_check": {
+    "any_item_requires_rtl_functional_change": false,
+    "route": "none",
+    "note": "No exclusion, target, or obligation in this contract requires an RTL functional-contract change, a port change, or a MAS byte change. If a future point-level exclusion were found to require an RTL fix, the correct route would be arch-needs-fix/rtl-needs-fix as a user-decision — none found this round."
+  }
+}

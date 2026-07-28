@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-DRAM",
+  "run_tag": "run-1784956044",
+  "rtl_candidate_id": "RTL-C-0031",
+  "candidate_build_id": "d-463c2bdeef690e42ff2d7719",
+  "verif_candidate_id": "VER-c31r3-run-1784956044",
+  "profile_id": "system-gpgpu-no-uvm",
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/src/file_list.f",            "sha256": "7fc5352ba31c614a5f7f075c2b6a2646d5cec3d9b6239844fc67c45ad4e35446", "bytes": 1743,  "role": "Verilator file_list (DUT paths + TB sources)"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/src/tb_wp_dram_pkg.sv",      "sha256": "63ea7c781aba4c9c9c9c8e395b4a21e604b6cd361c8a5bed71c3a27e6175453b", "bytes": 7907,  "role": "TB package: marker protocol + address-map + ref-model types (VB-02/VB-03 + bb_note witness)"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/src/tb_wp_dram_scoreboard.sv","sha256": "cd261ed0535664b0b39d5b9ae599dc5f6bd59c713a3ba54b3dbb2636407a78e4", "bytes": 14094, "role": "In-DUT scoreboard S1..S4 + coverage-lift witnesses (r_retire_busy_cnt, r_peak_inflight)"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/src/tb_wp_dram_sva.sv",       "sha256": "401c1999fb51353a23beae79bd9d9e4d6f4da01c115610ac058caf921cb879ee", "bytes": 9275,  "role": "SVA (P_INIT_DONE) + coverage model cg_wp_dram (13 base + 5 coverage-lift coverpoints)"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/src/tb_wp_dram.sv",          "sha256": "092c74ea3827b0db3648aeff5c430feb8e8ace9363d360719f702a0a1ab5eb65", "bytes": 45906, "role": "TB top: M14+M15 instantiations + 14 directed tests + finite watchdog"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/run_selftest.py",            "sha256": "85df76e8cd3189206fc4698c8b14c8cae4c23018f542bfda1e49b20b34e0c7a1", "bytes": 10579, "role": "Python subprocess self-test driver (Verilator fe/make/link/sim/cov)"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/run.sh",                     "sha256": "4ddb9077ae29ec7aecedf85a322f2db663e833c52b17ec2ff01492d78d61883c", "bytes": 912,   "role": "Shell wrapper: sources gcc-toolset-13, invokes run_selftest.py"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/run_mutation_selftest.py",   "sha256": "52c2d7935a03d18c5ed64eb380641055b4e502ebefc8d794bf93694a058f31b7", "bytes": 8854,  "role": "Python subprocess NEGATIVE MUTATION driver (5 M15 hooks)"}
+  ],
+  "tests": [
+    {"test_id": "T_COLD_BOOT",            "kind": "directed", "seed_policy": null,  "carried_from": "VB-02"},
+    {"test_id": "T_WRITE_DISPATCH",       "kind": "directed", "seed_policy": null,  "carried_from": "VB-02"},
+    {"test_id": "T_READ_BACK",            "kind": "directed", "seed_policy": null,  "carried_from": "VB-02"},
+    {"test_id": "T_BID_RID_CONSERVE",     "kind": "directed", "seed_policy": null,  "carried_from": "VB-02"},
+    {"test_id": "T_REFRESH_NO_STARVE",    "kind": "directed", "seed_policy": null,  "carried_from": "VB-02"},
+    {"test_id": "T_LAT_NO_ALIAS",         "kind": "directed", "seed_policy": null,  "carried_from": "VB-02"},
+    {"test_id": "T_RANDOM_TRAFFIC",       "kind": "random",   "seed_policy": "fixed", "seed": 3221344478, "carried_from": "VB-02"},
+    {"test_id": "T_BID_RID_INORDER_FIFO", "kind": "directed", "seed_policy": null,  "carried_from": "VB-03"},
+    {"test_id": "T_SIMULT_EXPIRY",        "kind": "directed", "seed_policy": null,  "new_this_round": true, "targets": "VR-OBL-D / RTL-C-0019 round-robin completion scheduler (simultaneous lat-tag expiry)"},
+    {"test_id": "T_MULTI_SLOT_RETIRE",    "kind": "directed", "seed_policy": null,  "new_this_round": true, "targets": "VR-OBL-D / multi-slot b_fifo retirement (drain counter wrap, AXI_TXN_SLOTS=24)"},
+    {"test_id": "T_SCRUB_TIMER_EDGE",     "kind": "directed", "seed_policy": null,  "new_this_round": true, "targets": "VR-OBL-D / RTL-C-0019 13-bit scrub_timer_q width hold"},
+    {"test_id": "T_WRITE_COMP_COLLISION", "kind": "directed", "seed_policy": null,  "new_this_round": true, "targets": "VR-OBL-D / RTL-C-0018 write-completion collision (partial-WSTRB byte-merge)"},
+    {"test_id": "T_BACKPRESSURE",         "kind": "directed", "seed_policy": null,  "new_this_round": true, "targets": "VR-OBL-D / b_full / aw_pend stalls + rvalid&&!rready backpressure"},
+    {"test_id": "T_TAG_WRAP",             "kind": "directed", "seed_policy": null,  "new_this_round": true, "targets": "VR-OBL-D / lat_id_q full low-6-bit sweep (RTL-C-0018 aliasing)"}
+  ],
+  "checkers": [
+    "BB_TEST_BEGIN test_id=<id> seed=<seed> candidate=<cand>",
+    "BB_CHECK name=<n> status=<PASS|FAIL|WARN> count=<c> detail=<d>",
+    "BB_TEST_END verdict=<PASS|FAIL> errors=<e> warnings=<w> sim_time_fs=<t>",
+    "BB_TEST_END_RECORDS_ONLY_no_finish_since_VB02",
+    "BB_SUITE_SUMMARY_verdict_single_finish_site",
+    "BB_PROGRESS_boot_diagnostic_non_verdict",
+    "BB_NOTE_coverage_lift_witness_non_verdict",
+    "S1_accept_vs_retire_conservation",
+    "S2_axi_id_queue_oracle_VB03",
+    "S2_legacy_live_signal_differential_witness_not_verdict_driving",
+    "S3_write_dispatch_landed_on_M15",
+    "S4_layer_bijection_payload_match",
+    "inorder_fifo_b_retired",
+    "inorder_fifo_r_retired",
+    "inorder_fifo_legacy_diff_WARN_only",
+    "simult_expiry_retired_NEW",
+    "multi_slot_retired_NEW",
+    "scrub_timer_edge_retired_NEW",
+    "write_comp_collision_retired_NEW",
+    "backpressure_retired_NEW",
+    "backpressure_witness_NEW",
+    "tag_wrap_retired_NEW",
+    "P_INIT_DONE_after_threshold_sva",
+    "cover_init_done_sva_cover"
+  ],
+  "coverage_model": {
+    "covergroup": "cg_wp_dram",
+    "bins": [
+      {"name": "cp_state",              "kind": "coverpoint", "bins": ["reset","init","ready","degraded","failed"], "sys_ids": ["SYS-062"]},
+      {"name": "cp_op",                 "kind": "coverpoint", "bins": ["nop","read","write","refresh","activate","precharge","scrub","other"], "sys_ids": ["SYS-063"], "iff": "tsv_cmd_valid && tsv_cmd_ready"},
+      {"name": "cp_layer_wr",           "kind": "coverpoint", "bins": ["l0","l1","l2","l3"], "sys_ids": ["SYS-024","SYS-061"], "iff": "tsv dispatch && op_write"},
+      {"name": "cp_layer_rd",           "kind": "coverpoint", "bins": ["l0","l1","l2","l3"], "sys_ids": ["SYS-024","SYS-061"], "iff": "tsv dispatch && op_read"},
+      {"name": "cp_layer_refr",         "kind": "coverpoint", "bins": ["l0","l1","l2","l3"], "sys_ids": ["SYS-062"], "iff": "tsv dispatch && op_refresh", "new_this_round": true},
+      {"name": "cp_aw_hs",              "kind": "coverpoint", "bins": ["accept","idle"], "sys_ids": ["SYS-012"]},
+      {"name": "cp_ar_hs",              "kind": "coverpoint", "bins": ["accept","idle"], "sys_ids": ["SYS-012"]},
+      {"name": "cp_b_hs",               "kind": "coverpoint", "bins": ["retire","idle"], "sys_ids": ["SYS-007"]},
+      {"name": "cp_r_hs",               "kind": "coverpoint", "bins": ["retire","idle"], "sys_ids": ["SYS-011"]},
+      {"name": "cp_aw_stall",           "kind": "coverpoint", "bins": ["stall","none"], "sys_ids": ["SYS-012"], "new_this_round": true, "driven_by": "T_BACKPRESSURE"},
+      {"name": "cp_ar_stall",           "kind": "coverpoint", "bins": ["stall","none"], "sys_ids": ["SYS-012"], "new_this_round": true, "driven_by": "T_BACKPRESSURE"},
+      {"name": "cp_r_busy",             "kind": "coverpoint", "bins": ["stall","none"], "sys_ids": ["SYS-011"], "new_this_round": true, "driven_by": "T_BACKPRESSURE"},
+      {"name": "cp_b_busy",             "kind": "coverpoint", "bins": ["stall","none"], "sys_ids": ["SYS-007"], "new_this_round": true, "driven_by": "T_BACKPRESSURE"},
+      {"name": "cp_ecc_ce",             "kind": "coverpoint", "bins": ["seen","none"], "sys_ids": ["SYS-010"]},
+      {"name": "cp_ecc_ue",             "kind": "coverpoint", "bins": ["seen","none"], "sys_ids": ["SYS-010"]},
+      {"name": "cp_scrub_active",       "kind": "coverpoint", "bins": ["on","off"], "sys_ids": ["SYS-062"], "rtl_ids": ["RTL-C-0019"]},
+      {"name": "cp_lat_pipe_used",      "kind": "coverpoint", "bins": ["idle","one","few","several","many","lots","near_full","overflow"], "rtl_ids": ["RTL-C-0019"], "new_this_round": true, "driven_by": "T_SIMULT_EXPIRY/T_TAG_WRAP", "regression_role": "round-robin scheduler path — proves multiple lat entries were armed simultaneously"},
+      {"name": "cp_refresh_block_seen", "kind": "coverpoint", "bins": ["active","idle"], "rtl_ids": ["RTL-C-0019"], "new_this_round": true, "regression_role": "M15 refresh_block_q backpressure window"},
+      {"name": "cp_row_open_layer",     "kind": "coverpoint", "bins": ["l0","l1","l2","l3"], "sys_ids": ["SYS-024"], "new_this_round": true, "iff": "row_open_any"},
+      {"name": "cp_row_open_any",       "kind": "coverpoint", "bins": ["seen","none"], "new_this_round": true},
+      {"name": "cp_rdata_uninit",       "kind": "coverpoint", "bins": ["seen","none"], "sys_ids": ["SYS-010"], "new_this_round": true, "regression_role": "M15 ret_uninit_q uninit-read path"},
+      {"name": "cr_state_op",           "kind": "cross", "operands": ["cp_state","cp_op"]},
+      {"name": "cr_layer_wr_rd",        "kind": "cross", "operands": ["cp_layer_wr","cp_layer_rd"]}
+    ],
+    "exclusions": [
+      {"bin": "cp_state.degraded, cp_state.failed", "reason": "FSM degraded/failed states require thermal_warn/thermal_critical/power_emergency fault injection (SYS-050/SYS-051/SYS-052). Out of WP-DRAM directed scope; routed to the RAS/DFT evidence owner. Candidate exclusion — approval belongs to bba-verif-coverage + the external ledger (NO_SELF_CLOSURE)."},
+      {"bin": "cp_ecc_ce.seen, cp_ecc_ue.seen",     "reason": "ECC single/double-bit error injection needs a directed fault-injection test (SYS-010). Not exercised by the current directed suite; recorded as an open coverage hole in requirement_delta. Candidate for a future verif_iteration."},
+      {"bin": "cp_rdata_uninit.seen",               "reason": "M15 ret_uninit_q fires only on a read to an address never written (legitimate cold-read). Not asserted as FAIL by the directed suite (no uninit read issued); the coverpoint is added as a coverage-lift WITNESS only. Candidate exclusion if the directed suite never hits it — approval belongs to bba-verif-coverage."}
+    ],
+    "engine_measured": {
+      "engine": "verilator_coverage 5.050 (OSS, license-free)",
+      "note": "Verilator emits line/toggle/branch/expr/covergroup over the TB + M14 + M15 sources it compiled (the WP-DRAM compile unit). Frozen GPGPU core (rtl/gpgpu/**) is NOT compiled by this package and is outside the denominator.",
+      "scope": "WP-DRAM compile unit (TB + M14 + M15)",
+      "line": 73.7, "toggle": 53.6, "branch": 74.7, "expr": 72.7, "covergroup": 56.0, "user": 100.0,
+      "toggle_note": "Prior C9 system_raw baseline was toggle 28.9%; this round's WP-DRAM-local toggle 53.6% reflects the 6 new class-d directed tests exercising M15 internal state (lat_pipe_used, refresh_block, row_open, ret_uninit, round-robin scheduler). The system-wide TIER_P toggle target (70%) is owned by the coverage worker; this package does NOT sign closure (NO_SELF_CLOSURE).",
+      "coverage_dat_sha256": "86b72e24f897c4adcf0f06f56c9e2ace9bcf2734a6a5f1d5faa82e8f7b8831f1",
+      "coverage_dat_path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/sim_work/coverage.dat"
+    }
+  },
+  "watchdog_timeout_s": 900,
+  "sim_watchdog_sim_time_ns": 20000000,
+  "mutation_results": {
+    "driver": "run_mutation_selftest.py",
+    "mutation_set": "M15 (dram_stack_blackbox.sv) pre-instrumented hooks (\\`ifdef MUTATION_MM15_*)",
+    "caught_count": 5,
+    "total_count": 5,
+    "all_caught": true,
+    "results": [
+      {"mutation": "MUTATION_MM15_OVERWRITE",     "caught": true, "by": "suite_verdict=FAIL", "expected_detector": "T_SIMULT_EXPIRY (drops 7 of 8 R retires)"},
+      {"mutation": "MUTATION_MM15_STARVE",        "caught": true, "by": "suite_verdict=FAIL", "expected_detector": "T_TAG_WRAP / T_SIMULT_EXPIRY (starvation)"},
+      {"mutation": "MUTATION_MM15_CLEAR_ALL_DUE", "caught": true, "by": "suite_verdict=FAIL", "expected_detector": "T_SIMULT_EXPIRY (drops un-emitted due)"},
+      {"mutation": "MUTATION_MM15_WRONG_PAYLOAD", "caught": true, "by": "suite_verdict=FAIL", "expected_detector": "T_WRITE_COMP_COLLISION S4 (payload mismatch)"},
+      {"mutation": "MUTATION_MM15_WRONG_TAG",     "caught": true, "by": "suite_verdict=FAIL", "expected_detector": "T_TAG_WRAP S2 (RID mismatch)"}
+    ],
+    "result_json": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-DRAM/mutation_selftest.json"
+  },
+  "requirement_delta": [
+    {"req_id": "VR-OBL-D", "obligation": "bring-up + refresh + latency + command handshake + address-bookkeeping", "implementation": "14 directed/random tests (8 carried + 6 new class-d corner cases) exercising init_done, refresh timers, lat-index aliasing, round-robin completion scheduler, multi-slot b_fifo drain, scrub-timer width, write-completion collision, backpressure, tag-wrap.", "coverage_status": "exercised", "closure_owner": "bba-verif-coverage"},
+    {"req_id": "SYS-062",  "obligation": "cold-boot + DRAM init (no deadlock) + refresh-no-starve",                  "implementation": "T_COLD_BOOT, T_REFRESH_NO_STARVE, T_SCRUB_TIMER_EDGE", "coverage_status": "exercised"},
+    {"req_id": "SYS-024/SYS-061", "obligation": "4-layer bijection readback",                                       "implementation": "T_READ_BACK, T_TAG_WRAP (70-read sweep across all 4 layers)", "coverage_status": "exercised"},
+    {"req_id": "SYS-078/SYS-079", "obligation": "BID==AWID, RID==ARID conservation",                                "implementation": "T_BID_RID_CONSERVE, T_BID_RID_INORDER_FIFO (VB-03 queue oracle), T_TAG_WRAP", "coverage_status": "exercised"},
+    {"req_id": "SYS-010",  "obligation": "ECC single/double-bit error injection",                                    "implementation": "NOT EXERCISED — cp_ecc_ce/cp_ecc_ue coverage hole. Recorded as candidate exclusion; routed to future verif_iteration.", "coverage_status": "open_hole"},
+    {"req_id": "SYS-050/SYS-051/SYS-052", "obligation": "thermal_warn/thermal_critical/power_emergency fault injection → FSM degraded/failed", "implementation": "NOT EXERCISED — cp_state.degraded/failed coverage hole. Out of WP-DRAM directed scope; routed to RAS/DFT evidence owner.", "coverage_status": "open_hole"}
+  ],
+  "open_questions": [
+    {"id": "OQ-WPDRAM-C31R3-01", "question": "The brief cited prior M15-only toggle 16.2%; the system_raw C9 baseline was 28.9%. The measured WP-DRAM-local toggle this round is 53.6% (line 73.7%, branch 74.7%). The TIER_P target is 90/80/70 system-wide. The system-wide denominator and per-file M15-only breakdown is owned by bba-verif-coverage; this package does NOT assert closure. Is the WP-DRAM-local 53.6% toggle sufficient to close VR-OBL-D, or is additional class-d stimulus (e.g. ECC injection, FSM fault injection) required?", "route": "arch-needs-fix + bba-verif-coverage"},
+    {"id": "OQ-WPDRAM-C31R3-02", "question": "The contract verification_work_packages.json write_scope still points at run-1784907886 paths (stale from the predecessor round). This package wrote ONLY to run-1784956044/packages/WP-DRAM/** (the actual current run package dir). Contract should be re-bound to the current run_tag.", "route": "arch-needs-fix"}
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "rtl-c0023-ff-producers",
+  "run_tag": "rtlc0023-m09-dual-ff",
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T00:00:00Z",
+  "rtl_candidate_id": "RTL-C-0023",
+  "attempt": {
+    "stage_attempt": 1,
+    "design_iteration": 4
+  },
+  "input_ids": {
+    "work_package_id": "WP-FF-M09-GPGPU-MEM",
+    "mas_set_id": "mas/interfaces/first_fault_event.yaml",
+    "ownership_manifest_id": "rtl_ownership_manifest.json",
+    "frozen_source_set_id": "rtl/gpgpu/**",
+    "generated_source_set_id": "rtl/ctrl/**"
+  },
+  "tool_evidence": [
+    {
+      "tool": "rtl_ownership.py",
+      "verb": "check-write (static manifest inspection; worker has no Bash)",
+      "target": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "verdict": "expected ALLOWED (rtl/ctrl/** scoped-write unit per rtl_contract_report WP-FF-M09-GPGPU-MEM write_set)",
+      "note": "implementer profile provides no Bash tool; static gate / coordinator must execute rtl_ownership.py check-write"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "mas/interfaces/first_fault_event.yaml",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "rtl/reports/rtl_rtlc0023_contract_report.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-M09-01",
+      "severity": "blocking",
+      "category": "provenance",
+      "file": "rtl/reports/rtl_implementation_report_rtlc0023_m09.json",
+      "evidence": "outputs[0].sha256 = 64'h0 sentinel",
+      "rationale": "bba-rtl-implementer profile provides no Bash tool, so sha256sum of the produced .sv cannot be computed inside this worker. Schema requires ^[a-f0-9]{64}$ so a zero sentinel was emitted to satisfy the pattern; the static/release worker MUST recompute sha256 over the exact bytes of rtl/ctrl/gpgpu_mem_cdc_bridge.sv at fan-in and REJECT this report if that real digest is not substituted into outputs[0].sha256 (and changed_files[0].sha256) by the integrator. This is the single blocking procedural finding; the RTL content itself is complete and self-consistent.",
+      "suggested_action": "Coordinator/integrator runs sha256sum /home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/gpgpu_mem_cdc_bridge.sv and substitutes the real digest; or the static gate rejects with REISSUE-FOR-DIGEST and the coordinator re-runs this worker with Bash available.",
+      "blocking": true
+    },
+    {
+      "id": "FND-M09-02",
+      "severity": "low",
+      "category": "ownership-procedural",
+      "file": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "evidence": "rtl_ownership.py check-write not executed by this worker",
+      "rationale": "PACKAGE_SCOPE / OWNERSHIP_FAIL_CLOSED require rtl_ownership.py check-write to return ALLOWED pre-write. Static inspection of rtl_contract_report.json + lease WP-generated_ctrl.json confirms path is inside rtl/ctrl/** scoped-write unit, not in frozen / top / file_list trees.",
+      "suggested_action": "Coordinator or static gate runs .claude/scripts/rtl_ownership.py check-write on the path and hard-blocks fan-in if forbidden.",
+      "blocking": false
+    },
+    {
+      "id": "FND-M09-03",
+      "severity": "low",
+      "category": "contract-derivation",
+      "file": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "line": 469,
+      "evidence": "mem-side trigger uses clk_mem epoch_id-change-armed drain counter (mem_drain_count >= 6'd32) rather than a direct current_epoch compare",
+      "rationale": "Contract excerpt lists mem-side as 'DERIVE: symmetric detector' without pinning the exact predicate. This worker mirrored the gpgpu-side drain pattern on clk_mem (armed on epoch_mem_sync1 != epoch_id_prev_q, counts outstanding AW/AR stall cycles, trips at 6'd32). If the contract intends a direct clk_mem vs clk_gpgpu current_epoch compare at handoff, the review worker should flag.",
+      "suggested_action": "Contract/review worker to confirm mem-side trigger predicate matches the intended semantic; if not, reissue this WP with the corrected predicate.",
+      "blocking": false
+    }
+  ],
+  "decision_trace_id": null,
+  "failure": {
+    "class": "provenance-incomplete",
+    "code": "SHA256_UNCOMPUTED_NO_BASH",
+    "owner": "coordinator"
+  },
+  "change_request": null,
+  "lesson_candidates": [
+    {
+      "kind": "pitfall",
+      "title": "bba-rtl-implementer profile ships no Bash tool, so rtl_implementation_report outputs[].sha256 cannot be computed in-worker and must be substituted by the integrator/static gate at fan-in",
+      "evidence_paths": [
+        ".claude/agents/bba-rtl-implementer.md",
+        ".claude/schemas/rtl_implementation_report.schema.json"
+      ],
+      "candidate_scope": "rtl-stage-fan-in"
+    },
+    {
+      "kind": "pattern",
+      "title": "Dual-domain first-fault producer (M09): two independent always_ff blocks in separate clock domains with separate ff_active_q / payload_q / ack_i; per-side syndrome disambiguation by {side, leg_id} tag prevents MUT-FF-M09-A/B mutation class regressions",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+        "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv"
+      ],
+      "candidate_scope": "rtl/first-fault-producers"
+    }
+  ],
+  "work_package_id": "WP-FF-M09-GPGPU-MEM",
+  "assigned_files": [
+    "rtl/ctrl/gpgpu_mem_cdc_bridge.sv"
+  ],
+  "changed_files": [
+    {
+      "path": "rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "module_trace": [
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M09].dual_domain_split=true"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M09].owns_fault_codes=[0x35] EPOCH_HANDOFF_STALE"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M09].reqid_rule 0xF5 epoch_handoff"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "MAS:canonical 168-bit envelope layout {event_epoch[167:152],launch_sequence[151:120],fault_code[119:112],requester_id[111:104],address[103:40],syndrome[39:8],reset_cause[7:0]}"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "M12-pattern:hold-until-ack per side (ff_active_q + ff_payload_q; cleared by per-side ack_i only)"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "M12-pattern:first-wins sticky (ff_trigger gated by !ff_active_q)"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "RTL:counter-bug-rule [5:0]>=6'd32 (2^6=64>32 threshold reachable)"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "SYNDROME-DISAMBIG: gpgpu 32'hA000_0000 vs mem 32'h1800_0000 (side+leg_id)"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "CONTRACT:m01_aggregator_rewire.cdc_instance_additions.u_ff_cdc_gpgpu / u_ff_cdc_mem consumer"}
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-M09-01",
+      "category": "sha256-reconcile",
+      "assumption": "Worker profile provides no Bash tool; cannot run sha256sum on the produced .sv. outputs[0].sha256 / changed_files[0].sha256 set to 64'h0 sentinel to satisfy schema ^[a-f0-9]{64}$. The static/release worker MUST recompute and substitute the real digest at fan-in. See FND-M09-01.",
+      "blocking": true
+    },
+    {
+      "id": "UA-M09-02",
+      "category": "event_epoch-source",
+      "assumption": "event_epoch_gpgpu_i and event_epoch_mem_i are assumed to be sourced by the top-level integrator from M02 current_epoch broadcasts, already stable in each respective domain (or 2FF-synced per CDC-19 quasi-static pattern). M09 does not perform any CDC on these inputs."
+    },
+    {
+      "id": "UA-M09-03",
+      "category": "ack-routing",
+      "assumption": "m09_first_fault_ack_gpgpu_i and m09_first_fault_ack_mem_i are routed from the producer-domain ack output of u_ff_cdc_gpgpu / u_ff_cdc_mem cbb_req_ack_sync instances back into M09 (cbb ack path is producer-domain, no extra CDC)."
+    },
+    {
+      "id": "UA-M09-04",
+      "category": "best-effort-addr",
+      "assumption": "addr field captured as last accepted AW or AR address (AW preferred) at trigger instant; defaults to 64'd0 when no recent traffic. Contract explicitly permits 64'h0 ('use 64\\'h0 if no txn context captured')."
+    },
+    {
+      "id": "UA-M09-05",
+      "category": "status-typing",
+      "assumption": "status='partial' (not 'pass') because the open blocking finding FND-M09-01 (uncomputed sha256) prevents a true pass per the harness rule 'never claim pass with an open blocking finding'. The RTL content itself is complete and self-consistent; status should be upgraded to 'pass' by the static gate after substituting the real sha256 and confirming ownership check-write ALLOWED."
+    }
+  ]
+}

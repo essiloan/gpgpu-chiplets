@@ -1,0 +1,67 @@
+{
+  "package_id": "wp-integration",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Integration: M01 top-level, first-fault aggregator (C3H), module tree, connection graph, MAS assembly",
+  "fact_classes": [
+    "integration",
+    "module_tree",
+    "connection_graph",
+    "first_fault_aggregator"
+  ],
+  "assigned_modules": [
+    "gpgpu_chiplet_top",
+    "m01_first_fault_aggregator"
+  ],
+  "canonical_authority_ownership": [
+    "m01_contract",
+    "module_tree",
+    "connection_graph"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/integration/",
+    "architecture/generated/integration/"
+  ],
+  "read_only_deps": [
+    "architecture/contracts/modules/"
+  ],
+  "retrieval_slice": [],
+  "acceptance_checks": [
+    {
+      "check": "18 modules all connected in DAG",
+      "type": "completeness"
+    },
+    {
+      "check": "first-fault aggregator at M01 per C3H",
+      "type": "consistency"
+    },
+    {
+      "check": "168-bit envelope with 14 producers/7 legs",
+      "type": "consistency"
+    },
+    {
+      "check": "epoch broadcast from M02 to 14 consumers",
+      "type": "completeness"
+    },
+    {
+      "check": "semantic_contract_gate.py 14 checks pass",
+      "type": "gate"
+    }
+  ],
+  "output_schemas": [
+    "module_tree",
+    "connection_graph"
+  ],
+  "concurrency_group": null,
+  "depends_on": [
+    "wp-module-contracts-core",
+    "wp-module-contracts-memory",
+    "wp-module-contracts-io",
+    "wp-module-contracts-mgmt",
+    "wp-module-contracts-dft"
+  ],
+  "invalidation_deps": [
+    "all_module_contracts"
+  ],
+  "owner_worker": "bba-arch-integrator",
+  "status": "completed"
+}

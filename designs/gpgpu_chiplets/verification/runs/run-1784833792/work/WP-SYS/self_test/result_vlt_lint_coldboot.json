@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wpsys-vlt-lint-coldboot",
+  "test_id": "WPSYS-VLT-LINT-COLD-BOOT",
+  "seed": null,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0030",
+  "command_digest": "954fa905f0df5067dc1fc24e56e1ef824afce448b2fc8464137b0b4c0fac03cd",
+  "started_at": "2026-07-23T19:31:25.901405+00:00",
+  "ended_at": "2026-07-23T19:31:37.115392+00:00",
+  "timeout_s": 300,
+  "process_return_code": 1,
+  "signal": null,
+  "compile_status": "fail",
+  "elaboration_status": "not_run",
+  "simulation_status": "not_run",
+  "test_verdict": "fail",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

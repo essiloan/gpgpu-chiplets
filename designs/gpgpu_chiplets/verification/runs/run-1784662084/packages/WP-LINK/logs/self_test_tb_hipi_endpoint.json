@@ -1,0 +1,34 @@
+{
+  "test_id": "T-LINK-001-TO-007",
+  "top": "tb_hipi_endpoint",
+  "build_status": "PASS",
+  "build_rc": 0,
+  "sim_status": "PASS",
+  "sim_rc": 0,
+  "markers": {
+    "test_begin_count": 7,
+    "test_begin_ids": [
+      "T-LINK-001",
+      "T-LINK-002",
+      "T-LINK-003",
+      "T-LINK-004",
+      "T-LINK-005",
+      "T-LINK-006",
+      "T-LINK-007"
+    ],
+    "check_count": 34,
+    "check_pass": 34,
+    "check_fail": 0,
+    "check_warn": 0,
+    "end_count": 1,
+    "final_verdict": "PASS",
+    "final_errors": 0,
+    "final_warnings": 0
+  },
+  "coverage": {
+    "cov_data_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/sim_work/tb_hipi_endpoint/coverage.dat",
+    "aggregate_rc": 1,
+    "aggregate_tail": "\n---STDERR---\n%Error: Invalid option: --json\n        ... See the manual at https://verilator.org/verilator_doc.html?v=5.050 for more assistance.\n\n[runner proc rc=0 result_rc=1]"
+  },
+  "sim_log_tail": "ame=005_snapshot_crc_thresh_mirror_matches_internal status=PASS count=22\nBB_CHECK name=005_snapshot_state_field_encodes_FSM status=PASS count=23\nBB_CHECK name=005_snapshot_no_bogus_state status=PASS count=24\nBB_TEST_BEGIN test_id=T-LINK-006 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=006_axi_mem_aw_valid_low status=PASS count=25\nBB_CHECK name=006_axi_mem_w_valid_low status=PASS count=26\nBB_CHECK name=006_axi_mem_ar_valid_low status=PASS count=27\nBB_CHECK name=006_axil_ctrl_aw_valid_low status=PASS count=28\nBB_CHECK name=006_axil_ctrl_ar_valid_low status=PASS count=29\nBB_CHECK name=006_paif_tx_data_zero status=PASS count=30\nBB_CHECK name=006_paif_rx_ready_low status=PASS count=31\nBB_TEST_BEGIN test_id=T-LINK-007 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=007_retrain_thresh_hit_mirror_set status=PASS count=32\nBB_CHECK name=007_retrain_count_width_6_holds_thresh status=PASS count=33\nBB_CHECK name=007_retrain_count_max_within_width status=PASS count=34\nBB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=481000\n- /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/src/tb_hipi_endpoint.sv:464: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 481ns; walltime 0.017 s; speed 28.192 us/s\n- Verilator: cpu 0.017 s on 1 threads; allocated 19 MB\n\n---STDERR---\n\n[runner proc rc=0 result_rc=0]"
+}

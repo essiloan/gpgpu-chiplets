@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_physverify_report.schema.json",
+  "title": "PD PhysVerify Report (cadence_harness)",
+  "description": "Innovus in-design DRC/connectivity/geometry on this box (standalone pegasus + foundry deck absent). mode=in_design consumes a checkpoint; mode=candidate_gds consumes immutable candidate bytes (future Pegasus). in_design results MUST NOT claim foundry physical DRC/LVS signoff — evidence_grade ceiling is in_design. Refactor plan §8.6/§3.6.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "pd_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "pd_physverify_report"},
+    "stage": {"const": "physverify"},
+    "provenance": {
+      "required": ["deck_set_id"]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "mode": {"type": "string", "enum": ["in_design", "candidate_gds"]},
+        "drc_violations": {"type": ["integer", "null"], "minimum": 0},
+        "drc_classes": {"type": ["array", "null"], "items": {"type": "string"}},
+        "opens": {"type": ["integer", "null"], "minimum": 0},
+        "shorts": {"type": ["integer", "null"], "minimum": 0},
+        "pg_connectivity_clean": {"type": ["boolean", "null"]},
+        "geometry_status": {"type": ["string", "null"]},
+        "foundry_deck_used": {"type": "boolean", "description": "false on this box (Innovus verify_* only). If true, evidence_grade may reach foundry_signoff for this domain — but only when a qualified external deck actually ran."}
+      }
+    }
+  }
+}

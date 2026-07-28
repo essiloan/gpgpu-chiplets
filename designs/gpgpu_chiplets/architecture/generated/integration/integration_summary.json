@@ -1,0 +1,609 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "timestamp": "2026-07-15T09:26:48Z",
+  "total_modules": 18,
+  "total_connections": 68,
+  "total_authority_entries": 26,
+  "total_cdc_crossings": 19,
+  "first_fault": {
+    "aggregator_module": "M01",
+    "envelope_width_bits": 168,
+    "producer_count": 14,
+    "leg_count": 7,
+    "producers": [
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14"
+    ],
+    "note": "M09 and M12 are dual-domain split; 12 distinct modules with M09/M12 counted once each"
+  },
+  "epoch_broadcast": {
+    "source_module": "M02",
+    "width_bits": 16,
+    "consumer_count": 14,
+    "consumers": [
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M16",
+      "M18"
+    ]
+  },
+  "blockers": [
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/core/m08_gpgpu_subsystem_wrapper.json",
+      "id": "B-M08-01",
+      "severity": "MEDIUM",
+      "description": "gpgpu_cmd_csr_adapter register map not yet finalized (offset assignments pending)",
+      "owner": "bba-arch-module/core",
+      "close_by_gate": "G3-rtl"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/core/package_summary.json",
+      "id": "B-M08-01",
+      "severity": "MEDIUM",
+      "description": "gpgpu_cmd_csr_adapter register map not yet finalized (offset assignments pending)",
+      "owner": "bba-arch-module/core",
+      "close_by_gate": "G3-rtl"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M16_jtag_tap_debug_gateway.json",
+      "id": "OI-DFT-001",
+      "parameter": "IR_WIDTH, opcode map, IDCODE manufacturer/part/version, reset-selected instruction, BSDL attributes",
+      "owner": "architecture + licensed IEEE text + package identity",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Licensed IEEE 1149.1-2013 text review, private instruction count, package/manufacturer identity assignment",
+      "fail_closed_behavior": "All instruction opcodes remain TBD; TAP RTL cannot be finalized; boundary scan collateral cannot be generated"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M16_jtag_tap_debug_gateway.json",
+      "id": "OI-DFT-004",
+      "parameter": "TRST_n pin presence/absence",
+      "owner": "architecture (package/pad/TAP physical profile)",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Package profile selects 4-pin or 5-pin TAP; pull resistor and pad assignment",
+      "fail_closed_behavior": "Pin count unresolved; TMS-only reset path must be proven regardless; TRST_n remains optional input"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M16_jtag_tap_debug_gateway.json",
+      "id": "OI-DFT-006",
+      "parameter": "HIPI test/loopback profile for PHY-native test via INSTRUMENT_ACCESS",
+      "owner": "architecture (selected P5/PHY/package profile)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Security review + endpoint behavior + selected P5 physical profile",
+      "fail_closed_behavior": "No HIPI PHY test capability via instrument gateway; PRBS/loopback/lane-repair remain disabled/unadvertised"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M17_dft_scan_mbist_controller.json",
+      "id": "OI-DFT-001",
+      "parameter": "scan chain width/topology/pin-mux (AMB-007)",
+      "owner": "implementation (post-synthesis DFT insertion)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Post-insertion DFT report from Modus or equivalent: chain count, length, compression, external channels, DRC clean",
+      "fail_closed_behavior": "scan_in/scan_out widths remain TBD; no scan patterns can be generated; scan coverage = unknown"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M17_dft_scan_mbist_controller.json",
+      "id": "OI-DFT-002",
+      "parameter": "ATPG coverage denominator and exclusion list (AMB-008)",
+      "owner": "implementation (post-insertion ATPG)",
+      "close_by_gate": "pattern-generated-and-qualified",
+      "evidence_needed": "Blackbox/X/exclusion enumeration from ATPG tool; per-fault-model denominator breakdown",
+      "fail_closed_behavior": "Coverage targets remain TBD-blocking; no percentage can be claimed; no quality/yield assertion possible"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M17_dft_scan_mbist_controller.json",
+      "id": "OI-DFT-003",
+      "parameter": "All DFT width/partition/compression values (AMB-009)",
+      "owner": "implementation (evidence-sized post-insertion report)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Unified sizing report with all fields: partition_count, chains, compression, channel_count, chain_length stats, ATE memory/time, power estimate",
+      "fail_closed_behavior": "DFT architecture remains intent-only; ALL numeric parameters are TBD; no test-time or ATE planning possible"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M17_dft_scan_mbist_controller.json",
+      "id": "OI-DFT-005",
+      "parameter": "Memory inventory classification (compiled macro vs inferred vs flop bank)",
+      "owner": "implementation (post-synthesis mapping)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Synthesis memory mapping report classifying each instance; compiler test models for compiled macros",
+      "fail_closed_behavior": "MBIST instance count and algorithm remain TBD; per-instance test method unresolved"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M18_multidie_stack_test_wrapper.json",
+      "id": "OI-DFT-003",
+      "parameter": "FPP width/direction/lane/clock/framing (AMB-009)",
+      "owner": "architecture + supplier + package",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Test-time budget, microbump routing, power budget, tester capability, and memory supplier FPP interface spec",
+      "fail_closed_behavior": "FPP TX/RX widths remain TBD; no FPP test patterns; serial-only access if any"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M18_multidie_stack_test_wrapper.json",
+      "id": "OI-DFT-005",
+      "parameter": "Memory supplier per-die wrapper/access collateral",
+      "owner": "external (memory supplier)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "Supplier-provided die wrapper description, serial/FPP interface, test procedures, coverage data for base and data dies",
+      "fail_closed_behavior": "Base/data die test remains model-only behavioral; no production memory-die test/repair claim; no KGD"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M18_multidie_stack_test_wrapper.json",
+      "id": "OI-DFT-006",
+      "parameter": "HIPI test/loopback profile (AMB-010) for link-level test through stack",
+      "owner": "architecture (selected P5/PHY/package profile)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "evidence_needed": "P5 profile-defined PRBS/loopback/lane capability + security review",
+      "fail_closed_behavior": "No HIPI PHY test via stack wrapper; protocol/remote loopback disabled/unadvertised"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M18_multidie_stack_test_wrapper.json",
+      "id": "OI-DFT-004",
+      "parameter": "TSV spare/repair capability",
+      "owner": "architecture + package + supplier",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Physical spare architecture, remap logic, delivery storage, apply timing, exhaustion policy",
+      "fail_closed_behavior": "No TSV lane repair; no spare-per-slice; stuck-at detected but not repaired; test is detect-only"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M18_multidie_stack_test_wrapper.json",
+      "id": "AMB-025",
+      "parameter": "IEEE 1838 die wrapper bypass when die missing",
+      "owner": "architecture + package topology",
+      "close_by_gate": "rtl-reachable",
+      "evidence_needed": "Provider collateral + package topology defining through-routes for partial assembly",
+      "fail_closed_behavior": "Cannot bypass missing die; partial-stack test requires alternate access topology evidence"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m11_hipi_endpoint_contract.json",
+      "id": "OI-HIPI-001",
+      "parameter": "authorized final P2/P3/P5 clause and table text",
+      "owner": "architecture",
+      "close_by_gate": "G2_ARCH",
+      "evidence_needed": "obtain official GB/T 46280.1-.5-2025 final text; validate selected profile",
+      "impact": "cannot validate CRC9/ARQ/Flit/PAIF against formal standard"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m11_hipi_endpoint_contract.json",
+      "id": "OI-HIPI-002",
+      "parameter": "PAIF width implementation detail (768-bit selected but field layout TBD), Flit field layout, CPIF serialization",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "final-clause PAIF/Flit/CPIF spec derivation with golden-vector evidence",
+      "impact": "cannot implement HIPI datapath RTL signal-level detail"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m11_hipi_endpoint_contract.json",
+      "id": "OI-HIPI-003",
+      "parameter": "ARQ TX_NUM, DET_NUM, replay buffer depth",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "final P3 clause + implementation budget; both endpoints must match",
+      "impact": "cannot size HIPI replay buffer or implement ARQ FSM parameters"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m11_hipi_endpoint_contract.json",
+      "id": "OI-HIPI-004",
+      "parameter": "lane/macro/IO/rate/bump/package/SI/PI, sideband clock derivation",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "selected P5 physical profile with package evidence",
+      "impact": "cannot implement PHY behavioral model or validate bandwidth"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+      "id": "OI-HIPI-001",
+      "parameter": "final clause text for PAIF/Flit field layout affects upstream M11 data widths",
+      "owner": "architecture",
+      "close_by_gate": "G2_ARCH",
+      "evidence_needed": "official GB/T 46280 final text",
+      "impact": "payload widths on hipi-side are normative per UD-001 but field-level detail blocked"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+      "id": "OI-HIPI-002",
+      "parameter": "PAIF/Flit/CPIF field layout may change internal data packing reaching this bridge",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "final-clause PAIF/Flit/CPIF spec",
+      "impact": "bridge widths (126/1178/35/1060) stable from AXI4 spec; HIPI-side packing may shift"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+      "id": "OI-HIPI-003",
+      "parameter": "ARQ buffer depth indirectly affects W-FIFO depth sizing",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "ARQ/replay buffer budget",
+      "impact": "W FIFO depth=128 is architecture seed; may need resizing"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+      "id": "OI-HIPI-004",
+      "parameter": "PHY/package SI/PI affects maximum sustained injection rate into bridge",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "P5 physical profile closure",
+      "impact": "FIFO depth may need resizing for bandwidth mismatch"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+      "id": "OI-HIPI-001",
+      "parameter": "final clause text for management aperture allowlist",
+      "owner": "architecture",
+      "close_by_gate": "G2_ARCH",
+      "evidence_needed": "official GB/T 46280 final text for U0 management service",
+      "impact": "allowlisted addresses before SW_COMPAT_CHECK may change"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+      "id": "OI-HIPI-002",
+      "parameter": "CPIF/sideband event encoding affects link_event width",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "final CPIF/sideband profile",
+      "impact": "link_event bus width (8-bit) is architecture seed; may need revision"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+      "id": "OI-HIPI-003",
+      "parameter": "ARQ state machine interactions with ctrl path quiescence",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "ARQ/retrain vs ctrl-mailbox drain ordering evidence",
+      "impact": "retrain procedure must define ctrl mailbox drain-before-block"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+      "id": "OI-HIPI-004",
+      "parameter": "sideband clock derivation affects event timing",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "P5 sideband timing/clock profile",
+      "impact": "link-local event latency undefined until sideband clock closed"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m14_dram_stack_controller.json",
+      "id": "AMB-015",
+      "parameter": "read-return and maintenance reserve queue sizing",
+      "severity": "blocking",
+      "close_condition": "traffic analysis + worst-case buffering (OI-MEM-002)"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m14_dram_stack_controller.json",
+      "id": "AMB-022",
+      "parameter": "physical DRAM timing/signaling/TSV electrical",
+      "severity": "non-blocking (blackbox model only)",
+      "close_condition": "technology profile (out of ASAP7 scope)"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m14_dram_stack_controller.json",
+      "id": "AMB-023",
+      "parameter": "repair spare/delivery evidence",
+      "severity": "non-blocking",
+      "close_condition": "spare row/column availability + delivery mechanism"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m15_dram_stack_blackbox.json",
+      "id": "AMB-022",
+      "parameter": "physical DRAM timing/signaling/TSV electrical",
+      "severity": "non-blocking (blackbox model only)",
+      "close_condition": "technology profile (out of ASAP7 scope)"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m15_dram_stack_blackbox.json",
+      "id": "AMB-023",
+      "parameter": "repair spare/delivery evidence",
+      "severity": "non-blocking",
+      "close_condition": "spare row/column availability + delivery mechanism"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/summary.json",
+      "id": "AMB-015",
+      "description": "Read-return and maintenance reserve queue sizing (blocking, OI-MEM-002)"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/summary.json",
+      "id": "AMB-022",
+      "description": "Physical DRAM timing/signaling/TSV electrical (non-blocking, blackbox model)"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/summary.json",
+      "id": "AMB-023",
+      "description": "Repair spare/delivery evidence (non-blocking)"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m02_clock_reset_manager.json",
+      "id": "OI-CLK-001",
+      "description": "PLL/clock-conditioner parameters TBD-blocking"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m02_clock_reset_manager.json",
+      "id": "OI-CLK-002",
+      "description": "Clock-health monitor/AON/reset-cause observability TBD-blocking"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/summary.json",
+      "module": "M02",
+      "id": "OI-CLK-001",
+      "description": "PLL/clock-conditioner parameters"
+    },
+    {
+      "source": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/summary.json",
+      "module": "M02",
+      "id": "OI-CLK-002",
+      "description": "Clock-health monitor/AON/reset-cause observability"
+    }
+  ],
+  "blocker_count": 38,
+  "requirements_coverage": {
+    "SYS-015": [
+      "M08",
+      "M08-sub-01",
+      "M05"
+    ],
+    "SYS-022": [
+      "M08",
+      "M09",
+      "M08-sub-01"
+    ],
+    "SYS-028": [
+      "M08",
+      "M09"
+    ],
+    "SYS-046": [
+      "M08",
+      "M09",
+      "M01",
+      "M03"
+    ],
+    "SYS-047": [
+      "M08",
+      "M09",
+      "M01",
+      "M03"
+    ],
+    "SYS-051": [
+      "M08",
+      "M04"
+    ],
+    "SYS-052": [
+      "M08",
+      "M08-sub-01",
+      "M04"
+    ],
+    "SYS-055": [
+      "M08",
+      "M06"
+    ],
+    "SYS-062": [
+      "M09"
+    ],
+    "SYS-057": [
+      "M16",
+      "M17",
+      "M18",
+      "wp_module_contracts_dft_summary.json"
+    ],
+    "SYS-078": [
+      "M16",
+      "M17",
+      "M18",
+      "wp_module_contracts_dft_summary.json",
+      "M05"
+    ],
+    "SYS-079": [
+      "M16",
+      "wp_module_contracts_dft_summary.json"
+    ],
+    "SYS-080": [
+      "M18",
+      "wp_module_contracts_dft_summary.json"
+    ],
+    "SYS-064": [
+      "M11",
+      "M12",
+      "M13"
+    ],
+    "SYS-065": [
+      "M11"
+    ],
+    "SYS-076": [
+      "M11",
+      "M01"
+    ],
+    "SYS-071": [
+      "M12",
+      "M13",
+      "M02"
+    ],
+    "SYS-030: AXI4 data fabric topology": [
+      "M10"
+    ],
+    "SYS-031: 1024-bit data width": [
+      "M10"
+    ],
+    "SYS-032: 24 shared ID slots": [
+      "M10"
+    ],
+    "SYS-033: write-channel single-owner": [
+      "M10"
+    ],
+    "SYS-034: R-beat interleave disabled": [
+      "M10"
+    ],
+    "SYS-035: INCR only, 128-byte aligned": [
+      "M10"
+    ],
+    "SYS-036: MEM1G_4H geometry (1 GiB, 4 dies, 64 banks)": [
+      "M14",
+      "M15"
+    ],
+    "SYS-037: DPA mapping [3:0]/[6:4]/[8:7]/[9]/[19:10]/[29:20]": [
+      "M14"
+    ],
+    "SYS-038: ECC SECDED 9-bit per 128-bit slice": [
+      "M14"
+    ],
+    "SYS-039: Refresh per-layer deadline": [
+      "M14"
+    ],
+    "SYS-040: First-fault controller-local protected state": [
+      "M14"
+    ],
+    "SYS-041: Uninitialized read = fault (never silent zero)": [
+      "M14"
+    ],
+    "SYS-042: Partial-write atomic RMW with line lock": [
+      "M14"
+    ],
+    "SYS-043: DRAM_MODEL_V0_COMPAT smoke seed timing": [
+      "M14"
+    ],
+    "OI-MEM-001: Authority/schema/profile migration": [
+      "M14"
+    ],
+    "OI-MEM-002: Queue sizing (read-return, maintenance reserve)": [
+      "M14"
+    ],
+    "OI-MEM-003: Geometry/mapping/regions/bijection": [
+      "M14"
+    ],
+    "OI-MEM-004: Timing profile/refresh/init/physical": [
+      "M14"
+    ],
+    "OI-MEM-005: ECC/RMW/validity/scrub/first-fault/repair": [
+      "M14"
+    ],
+    "SYS-044: Behavioral model with sparse storage": [
+      "M15"
+    ],
+    "SYS-045: Configurable latency per DRAM_MODEL_V0_COMPAT": [
+      "M15"
+    ],
+    "SYS-046: Fault injection (SE/DE/stuck-at/thermal)": [
+      "M15"
+    ],
+    "SYS-047: Validity tracking (no silent uninitialized read)": [
+      "M15"
+    ],
+    "SYS-048: Per-layer refresh model with deadline/overdue": [
+      "M15"
+    ],
+    "OI-MEM-004: Physical timing/refresh/init (model seed only)": [
+      "M15"
+    ],
+    "OI-MEM-006: Verification regression/BIST model": [
+      "M15"
+    ],
+    "SYS-001": [
+      "M01"
+    ],
+    "SYS-002": [
+      "M01"
+    ],
+    "SYS-003": [
+      "M01"
+    ],
+    "SYS-048": [
+      "M01",
+      "M03"
+    ],
+    "SYS-005": [
+      "M02"
+    ],
+    "SYS-006": [
+      "M02"
+    ],
+    "SYS-072": [
+      "M02"
+    ],
+    "SYS-007": [
+      "M03"
+    ],
+    "SYS-008": [
+      "M03"
+    ],
+    "SYS-009": [
+      "M03"
+    ],
+    "SYS-049": [
+      "M03"
+    ],
+    "SYS-077": [
+      "M03"
+    ],
+    "SYS-010": [
+      "M04"
+    ],
+    "SYS-011": [
+      "M04"
+    ],
+    "SYS-012": [
+      "M04"
+    ],
+    "SYS-050": [
+      "M04"
+    ],
+    "SYS-013": [
+      "M05"
+    ],
+    "SYS-014": [
+      "M05"
+    ],
+    "SYS-016": [
+      "M05"
+    ],
+    "SYS-053": [
+      "M05"
+    ],
+    "SYS-054": [
+      "M05"
+    ],
+    "SYS-017": [
+      "M06"
+    ],
+    "SYS-018": [
+      "M06"
+    ],
+    "SYS-019": [
+      "M07"
+    ],
+    "SYS-020": [
+      "M07"
+    ],
+    "SYS-056": [
+      "M07"
+    ]
+  },
+  "requirements_covered_count": 69,
+  "acceptance_checks": {
+    "all_18_modules_connected": true,
+    "first_fault_at_M01": true,
+    "envelope_168_bit_14_producers_7_legs": true,
+    "epoch_broadcast_M02_14_consumers": true,
+    "no_authority_ownership_conflicts": true,
+    "no_dangling_connections": true,
+    "result": "PASS"
+  }
+}

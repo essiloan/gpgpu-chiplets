@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WP-SYS-SIM-RTL-C-0024",
+  "test_id": "WP-SYS-E2E-FF-CONSERVATION",
+  "seed": null,
+  "backend": "verilator",
+  "candidate_id": "RTL-C-0024",
+  "timeout_s": 600,
+  "command": [
+    "bash", "-c",
+    "cd /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-SYS/build && source /opt/rh/gcc-toolset-13/enable && exec ./vsys +verilator+rand+reset+2"
+  ],
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

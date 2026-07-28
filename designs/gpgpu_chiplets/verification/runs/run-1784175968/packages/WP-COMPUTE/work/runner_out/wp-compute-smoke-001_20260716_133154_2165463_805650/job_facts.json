@@ -1,0 +1,13 @@
+{
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-COMPUTE/work/runner_out/wp-compute-smoke-001_20260716_133154_2165463_805650",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-COMPUTE/work/runner_out/wp-compute-smoke-001_20260716_133154_2165463_805650/replay.sh"
+}

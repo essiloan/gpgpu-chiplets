@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_stage_envelope.schema.json",
+  "title": "Architecture Stage Envelope (cadence_harness)",
+  "description": "Common envelope shared by every per-stage architecture report (contract/prd/system/module/integration/static/review/release) in the bba-architect split flow (plan §7.2). Each per-stage report INLINES this shape (the harness validators use plain jsonschema.validate with NO cross-file resolver, and draft-07 additionalProperties:false forbids allOf $ref composition — a $ref'd envelope would reject the stage-specific keys — so the shared fields are copied into each report; mirrors rtl_stage_envelope). Source of truth for: candidate identity (architecture_candidate_id), worker attribution, the input dependency vector (input_ids), evidence_grade, and typed failure/change_request routing. evidence_grade is an ORDERED ladder and the release aggregator takes the MIN over the contributing stages — never the average, never LLM-upgraded: inventory-only < parsed-structural < cross-authority-consistent < model-executed < mutation-demonstrated < independently-reviewed (lowest to highest). A stage that only inventoried facts caps the whole flow at inventory-only. A per-stage status of tool_error/partial/unknown MUST NOT aggregate to a release pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "worker", "status", "evidence_grade", "started_at", "ended_at"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "artifact_type": {"type": "string", "pattern": "^architecture_[a-z_]+_report$", "description": "architecture_<stage>_report."},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1, "description": "ARCH-<design>-<timestamp>."},
+    "run_tag": {"type": ["string", "null"]},
+    "stage": {"type": "string", "enum": ["contract", "prd", "system", "module", "integration", "static", "review", "release"]},
+    "worker": {"type": "string", "enum": ["bba-architect", "bba-arch-contract", "bba-arch-prd", "bba-arch-system", "bba-arch-module", "bba-arch-integrator", "bba-arch-static", "bba-arch-review", "bba-arch-release"], "description": "The subagent role that produced this report."},
+    "status": {"type": "string", "enum": ["pass", "fail", "tool_error", "not_run", "partial", "unknown"], "description": "Typed status. tool_error/partial/unknown are honest non-pass verdicts and MUST NEVER be aggregated to a release pass (see architecture_static_report / architecture fan-in)."},
+    "evidence_grade": {"type": "string", "enum": ["inventory-only", "parsed-structural", "cross-authority-consistent", "model-executed", "mutation-demonstrated", "independently-reviewed"], "description": "ORDERED grade ladder (lowest to highest): inventory-only < parsed-structural < cross-authority-consistent < model-executed < mutation-demonstrated < independently-reviewed. The release aggregator takes the MIN over the contributing stages; never averaged, never LLM-upgraded. An inventory-only pass caps the flow at its own rung."},
+    "started_at": {"type": "string", "description": "ISO-8601 UTC start timestamp."},
+    "ended_at": {"type": "string", "description": "ISO-8601 UTC end timestamp."},
+    "architecture_candidate_id": {"type": ["string", "null"], "description": "ARCH-Cxxxx — the integrated candidate this evidence corresponds to (set from integration onward)."},
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage_attempt": {"type": "integer", "minimum": 0, "description": "Same-input tool/setup retries (generator crash, parser). NOT a design iteration."},
+        "design_iteration": {"type": "integer", "minimum": 0, "description": "The design_iteration_count this evidence corresponds to. Only the coordinator increments design iteration."}
+      }
+    },
+    "input_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Dependency provenance vector (plan §7.2). Fan-in requires the relevant *_set_id / *_id fields to agree across the stages that consume them.",
+      "properties": {
+        "idea_set_id": {"type": "string"},
+        "prd_set_id": {"type": "string"},
+        "arch_spec_set_id": {"type": "string"},
+        "authority_set_id": {"type": "string"},
+        "requirement_set_id": {"type": "string"},
+        "module_contract_set_id": {"type": "string"},
+        "connection_graph_id": {"type": "string"},
+        "acir_id": {"type": "string"},
+        "retrieval_manifest_id": {"type": "string"},
+        "work_package_id": {"type": "string"},
+        "architecture_candidate_id": {"type": "string", "description": "ARCH-Cxxxx the consuming stage (static/review/release) is bound to; fan-in requires it to agree with the integration candidate."}
+      }
+    },
+    "tool_evidence": {"type": "array", "description": "Per-tool/generator execution evidence. Generic here; architecture_static_report constrains the item shape.", "items": {"type": "object"}},
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "findings": {"type": "array", "description": "Findings raised by this stage. Generic here; architecture_review_report constrains the item shape.", "items": {"type": "object"}},
+    "decision_trace_id": {"type": ["string", "null"], "description": "Pointer into the decision-trace journal for this stage's accept/reject reasoning."},
+    "failure": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "class": {"type": ["string", "null"], "description": "Typed failure taxonomy (plan §14) — determines the sole routing owner."},
+        "code": {"type": ["string", "null"]},
+        "owner": {"type": ["string", "null"], "description": "Sole return owner for this failure class (one class, one owner)."}
+      }
+    },
+    "change_request": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Typed request from a read-only stage (static/review) to the contract/implementation owner. Never mutates the candidate directly.",
+      "properties": {"kind": {"type": "string"}, "target_owner": {"type": "string"}, "rationale": {"type": "string"}}
+    },
+    "lesson_candidates": {
+      "type": "array",
+      "description": "Workers only propose; the release worker dedups + promotes via bb-capture-lesson. Avoids workers racing the wiki/catalog.",
+      "items": {"type": "object", "required": ["kind", "title"], "additionalProperties": false, "properties": {"kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "title": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}, "candidate_scope": {"type": ["string", "null"]}}}
+    }
+  }
+}

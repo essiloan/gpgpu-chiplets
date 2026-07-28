@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_plan.schema.json",
+  "title": "Verification Plan (cadence_harness)",
+  "description": "The compiled, machine-readable verification plan derived from requirements + profile at the contract stage. Every requirement names its evidence owner and testpoints; work packages, test scenarios, coverage goals, and the clock/reset contract are all enumerated so downstream stages read one authority instead of re-deriving intent. provenance.plan_id joins this. additionalProperties:false — strict input contract. bba-guru-verification refactor plan §8.1/§9.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan_id", "requirements", "work_packages"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "plan_id": {"type": "string", "description": "Digest joined by every stage report's provenance.plan_id."},
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["req_id", "evidence_owner"],
+        "properties": {
+          "req_id": {"type": "string"},
+          "domain": {"type": ["string", "null"], "description": "functional | interface | performance | safety | dft | power etc."},
+          "evidence_owner": {"type": "string", "enum": ["dynamic", "formal", "coverage", "review", "architecture"], "description": "The stage/owner responsible for producing closing evidence."},
+          "testpoints": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "work_packages": {"type": "array", "items": {"type": "object"}, "description": "Compiled work packages (see verification_work_packages.schema.json for entry shape)."},
+    "test_scenarios": {"type": "array", "items": {"type": "object", "properties": {"scenario_id": {"type": "string"}, "req_ids": {"type": "array", "items": {"type": "string"}}, "description": {"type": "string"}}}},
+    "coverage_goals": {"type": "array", "items": {"type": "object", "properties": {"metric": {"type": "string"}, "target": {"type": "number"}, "scope": {"type": "string"}}}},
+    "clock_reset_contract": {"type": ["object", "null"], "description": "Declared clocks/resets/domains the plan assumes (feeds CDC/RDC + formal setup).", "properties": {"clocks": {"type": "array", "items": {"type": "object"}}, "resets": {"type": "array", "items": {"type": "object"}}}},
+    "e2e_scenarios": {"type": "array", "items": {"type": "object", "properties": {"scenario_id": {"type": "string"}, "description": {"type": "string"}, "req_ids": {"type": "array", "items": {"type": "string"}}}}}
+  }
+}

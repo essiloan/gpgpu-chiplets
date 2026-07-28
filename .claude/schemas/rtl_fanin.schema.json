@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_fanin.schema.json",
+  "title": "RTL Fan-in Result (cadence_harness)",
+  "description": "Output shape of validate_rtl_fanin.py — the dependency-aware release gate engine. Joins the candidate identity + input_ids provenance vector across the contract/implementation/integration/static/review reports and confirms the release preconditions: all stages present and pass (no tool_error/partial/unknown), rtl_candidate_id agreement, input-set agreement, no blocking review finding, frozen-source integrity match, and exact-byte promotion. The release worker calls it before promotion; the handoff hook calls it on the ready-for-verification write. Mirrors synth_fanin.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["valid", "checks", "reasons", "summary"],
+  "properties": {
+    "valid": {"type": "boolean"},
+    "checks": {
+      "type": "array",
+      "description": "Ordered check results. Includes: all_stages_present, all_stages_passed_no_tool_error, rtl_candidate_id_agreement, input_set_agreement, no_blocking_review_finding, frozen_integrity_match, evidence_grade_floor_met, exact_byte_promotion.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "pass"],
+        "properties": {
+          "name": {"type": "string"},
+          "pass": {"type": "boolean"},
+          "detail": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "object", "description": "Rollup: {candidate_id, evidence_grade, stages_present, blocking_findings, frozen_match, ...}."}
+  }
+}

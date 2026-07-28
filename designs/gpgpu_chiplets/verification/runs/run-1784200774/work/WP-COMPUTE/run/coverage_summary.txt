@@ -1,0 +1,9 @@
+
+--- verilator_coverage summary ---
+Coverage Summary:
+  line      : 50.0% (  55/ 110)
+  toggle    : 18.2% (1435/7866)
+  branch    : 80.5% ( 124/ 154)
+  expr      : 84.5% ( 174/ 206)
+  fsm_state : 0.0% (   0/   0)
+  fsm_arc   : 0.0% (   0/   0)

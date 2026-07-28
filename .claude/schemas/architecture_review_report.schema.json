@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_review_report.schema.json",
+  "title": "Architecture Review Report (cadence_harness)",
+  "description": "Independent read-only semantic-review verdict emitted by bba-arch-review over a sealed architecture candidate (plan §5.8, §10). The reviewer does NOT read the builder's conclusion fields; it live-reproduces every CRITICAL/HIGH from the exact candidate bytes and reviews the checker coverage DENOMINATOR (reverse discovery, §3.1), not just listed-object PASS. Each finding is fully attributed (candidate_id + object_ids + evidence path/pointer + owner_package + blocking) per §10.4. The unread_objects[]/unchecked_objects[] coverage declaration is MANDATORY — silence is not coverage (§5.8 last bullet). Inlines the architecture_stage_envelope shape (fields copied, not $ref'd); evidence_grade MIN rule and typed-status rule as in architecture_stage_envelope.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "worker", "status", "evidence_grade", "started_at", "ended_at", "architecture_candidate_id", "findings", "coverage_declaration"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "artifact_type": {"const": "architecture_review_report"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1},
+    "run_tag": {"type": ["string", "null"]},
+    "stage": {"const": "review"},
+    "worker": {"type": "string", "enum": ["bba-arch-review"]},
+    "status": {"type": "string", "enum": ["pass", "fail", "tool_error", "not_run", "partial", "unknown"]},
+    "evidence_grade": {"type": "string", "enum": ["inventory-only", "parsed-structural", "cross-authority-consistent", "model-executed", "mutation-demonstrated", "independently-reviewed"]},
+    "started_at": {"type": "string"},
+    "ended_at": {"type": "string"},
+    "architecture_candidate_id": {"type": "string", "minLength": 1},
+    "review_input_manifest_id": {"type": ["string", "null"], "description": "The manifest this review consumed; a review MUST be bound to exactly one manifest (§10.1)."},
+    "attempt": {"type": "object", "additionalProperties": false, "properties": {"stage_attempt": {"type": "integer", "minimum": 0}, "design_iteration": {"type": "integer", "minimum": 0}}},
+    "input_ids": {"type": "object", "additionalProperties": true, "description": "The candidate-binding id vector shared across stage reports (acir_id, authority_registry_id, mas_set_id, ...); a mismatch is a fan-in failure."},
+    "lanes_reviewed": {
+      "type": "array",
+      "description": "Which of the §10.3 review lanes were actually exercised (guards a shallow review claiming completeness). A lane not listed is treated as unreviewed by fan-in.",
+      "items": {"type": "string", "enum": ["requirements-provenance-governance", "module-interface-connectivity", "transaction-fsm-counter", "clock-reset-cdc-epoch", "ras-security-dft", "quantitative-ppa-physical-boundary", "gate-mutation-release-integrity"]}
+    },
+    "findings": {
+      "type": "array",
+      "description": "Structured review findings (§10.4). Every finding is fully attributed so the coordinator can route it to a sole owner_package; a blocking finding must gate the release. Every CRITICAL/HIGH must be live-reproduced (reproduction non-empty).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "severity", "category", "candidate_id", "object_ids", "evidence", "invariant", "owner_package", "blocking", "status"],
+        "properties": {
+          "finding_id": {"type": "string", "pattern": "^ARCH-RV-[0-9]{4,}$"},
+          "severity": {"type": "string", "enum": ["critical", "high", "medium", "low", "info"]},
+          "category": {"type": "string", "enum": ["requirements", "provenance", "governance", "module", "interface", "connectivity", "transaction", "fsm", "counter", "clock", "reset", "cdc", "epoch", "ras", "security", "dft", "quantitative", "ppa", "physical-boundary", "gate-coverage", "mutation", "release-integrity"]},
+          "candidate_id": {"type": "string", "minLength": 1, "description": "MUST equal the report's architecture_candidate_id; builder and reviewer share one candidate."},
+          "object_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "object", "additionalProperties": false, "required": ["path", "pointer"], "properties": {"path": {"type": "string"}, "pointer": {"type": "string", "description": "JSON pointer / line-range / section anchor into the exact candidate bytes."}}}
+          },
+          "invariant": {"type": "string", "minLength": 1, "description": "The architecture invariant this finding violates."},
+          "reproduction": {"type": ["string", "null"], "description": "For CRITICAL/HIGH this MUST be a concrete live reproduction (a graph query, a width computation, a dead-guard trace) — not an assertion. Enforced by validate_architecture_fanin (an unreproduced HIGH is downgraded)."},
+          "owner_package": {"type": "string", "minLength": 1, "description": "The work_package (or role) that owns the fix."},
+          "blocking": {"type": "boolean"},
+          "status": {"type": "string", "enum": ["open", "acknowledged", "downgraded", "resolved", "waived"]},
+          "downgrade_reason": {"type": ["string", "null"], "description": "Required when a HIGH+ finding is downgraded (an unreproduced HIGH); a downgrade without a reason is a fan-in failure."}
+        }
+      }
+    },
+    "coverage_declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "MANDATORY explicit coverage denominator (§5.8, §10.2). The reviewer must declare every object it did NOT read or could NOT check — silence is not coverage. reverse_discovery_performed asserts the reviewer independently swept the population (not just the checker's manifest, §3.1).",
+      "required": ["manifest_object_count", "objects_read", "objects_reviewed", "unread_objects", "unchecked_objects", "byte_coverage_complete", "reverse_discovery_performed"],
+      "properties": {
+        "manifest_object_count": {"type": "integer", "minimum": 0},
+        "objects_read": {"type": "integer", "minimum": 0},
+        "objects_reviewed": {"type": "integer", "minimum": 0},
+        "unread_objects": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["object_id", "reason"], "properties": {"object_id": {"type": "string"}, "reason": {"type": "string"}}}},
+        "unchecked_objects": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["object_id", "reason"], "properties": {"object_id": {"type": "string"}, "reason": {"type": "string"}}}},
+        "byte_coverage_complete": {"type": "boolean", "description": "True iff every manifest file was read in full (no 3000-char truncation, §10.2). False forces status != pass."},
+        "reverse_discovery_performed": {"type": "boolean", "description": "True iff the reviewer swept the live population to prove the checkers' denominators are exhaustive (§3.1), not only that listed objects pass."}
+      }
+    },
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "lesson_candidates": {"type": "array", "items": {"type": "object", "required": ["kind", "title"], "additionalProperties": false, "properties": {"kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "title": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}, "candidate_scope": {"type": ["string", "null"]}}}}
+  }
+}

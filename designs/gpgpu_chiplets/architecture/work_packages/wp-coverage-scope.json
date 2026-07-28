@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "package_id": "wp-coverage-scope",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Author the coverage scope/eligibility contract as a NEW system-authority fact-class for RTL-C-0009: per-point 8-class signoff partition (line/branch/toggle), synthesis-boundary/COI eligibility criteria, tiered signoff targets for frozen-IP/behavioral vs project-synth RTL, and the raw-vs-eligible denominator recount rule. Read-only successor round on frozen ARCH-R-0002 + RTL-C-0009.",
+  "fact_classes": [
+    "coverage_scope_contract",
+    "coverage_eligibility_policy",
+    "coverage_signoff_targets"
+  ],
+  "assigned_modules": [],
+  "canonical_authority_ownership": [
+    "coverage_scope_contract",
+    "coverage_eligibility_policy",
+    "coverage_signoff_targets"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/coverage/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/mas/mas.json",
+    "designs/gpgpu_chiplets/mas/verif_plan_seed.md",
+    "designs/gpgpu_chiplets/architecture/contracts/",
+    "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/",
+    "designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/freshness_check.json",
+    "designs/gpgpu_chiplets/.handoff/verification-blocked.md"
+  ],
+  "retrieval_slice": [
+    "wiki/lessons/verification/",
+    "wiki/lessons/synthesis/",
+    ".claude/references/knowledge_source_policy.md"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "per-point partition mutually-exclusive+exhaustive; per-class totals sum EXACTLY to 907 line/1148 branch/45636 toggle and hits to 706/789/13187",
+      "type": "completeness"
+    },
+    {
+      "check": "eligibility criteria cite synthesis-boundary/COI evidence per point-class; no anonymous waiver",
+      "type": "provenance"
+    },
+    {
+      "check": "every unreachability claim carries proof basis (formal/elaboration-constant/controllability) or is marked unproven-needs-obligation",
+      "type": "fail_closed"
+    },
+    {
+      "check": "coverage_scope_contract owned by exactly one package",
+      "type": "authority"
+    }
+  ],
+  "output_schemas": [
+    "coverage_eligibility_manifest",
+    "coverage_scope_contract"
+  ],
+  "concurrency_group": "coverage-successor",
+  "depends_on": [],
+  "invalidation_deps": [
+    "verification_coverage_feedback",
+    "rtl_candidate_id",
+    "mas_set"
+  ],
+  "owner_worker": "bba-arch-system",
+  "status": "completed"
+}

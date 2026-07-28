@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WP-DRAM-RAND3",
+  "test_id": "WP_DRAM_RAND_SEED3",
+  "seed": 3,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0020",
+  "command_digest": "d9327643af7e1fa3fc3cefec84181ad2812c5a0c3f7d03cfab0cd8a1eb23fbf7",
+  "started_at": "2026-07-21T14:00:00+00:00",
+  "ended_at": "2026-07-21T14:00:00+00:00",
+  "timeout_s": null,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "pass",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

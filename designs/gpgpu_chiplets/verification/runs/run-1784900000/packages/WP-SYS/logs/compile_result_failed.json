@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wpsys-compile-vb10",
+  "test_id": "WPSYS-COMPILE",
+  "seed": null,
+  "backend": "verilator",
+  "tool_version": null,
+  "candidate_id": "RTL-C-0030",
+  "command_digest": "cce1486ae1a55351b1891efedb684593d1cb26aa7531ca927f6d23759cff9b97",
+  "started_at": "2026-07-24T03:59:42.325614+00:00",
+  "ended_at": "2026-07-24T03:59:49.946175+00:00",
+  "timeout_s": 900,
+  "process_return_code": 2,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "fail",
+  "test_verdict": "fail",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

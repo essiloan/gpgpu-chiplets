@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_cdc_report.schema.json",
+  "title": "Synth CDC/RDC Report (cadence_harness)",
+  "description": "JasperGold CDC + RDC evidence with SEPARATE cdc_clean / rdc_clean verdicts (the prior single `cdc_clean` conflated them — synthesis refactor plan §4.14). Structural / functional / reconvergence counts, per-finding typing, and a waiver registry where every waiver carries id/owner/source/validation/expiry. Tool-side waiver TCL parse failures are fail-closed (no `catch` swallowing syntax errors). The accepted-synchronizer/protocol catalog + clock/reset intent hash let fan-in detect a stale report after an RTL/constraint change.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "synth_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "synth_cdc_report"},
+    "stage": {"const": "cdc"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["cdc_clean", "rdc_clean"],
+      "properties": {
+        "cdc_clean": {"type": "boolean", "description": "Zero unwaived CDC findings (clock-domain crossings)."},
+        "rdc_clean": {"type": "boolean", "description": "Zero unwaived RDC findings (reset-domain crossings). Independent of cdc_clean."},
+        "structural_findings": {"type": "integer", "minimum": 0},
+        "functional_findings": {"type": "integer", "minimum": 0},
+        "reconvergence_findings": {"type": "integer", "minimum": 0},
+        "findings": {"type": "array", "items": {"type": "object", "properties": {"kind": {"type": "string", "enum": ["cdc", "rdc"]}, "from_domain": {"type": "string"}, "to_domain": {"type": "string"}, "signal": {"type": "string"}, "rule": {"type": "string"}, "waived": {"type": "boolean"}, "waiver_id": {"type": ["string", "null"]}}}},
+        "waivers": {"type": "array", "description": "Every waiver must come from the accepted registry and carry owner/source/validation/expiry. Tool-side waiver validation failure is fail-closed.", "items": {"type": "object", "required": ["id", "owner", "source"], "properties": {"id": {"type": "string"}, "owner": {"type": "string"}, "source": {"type": "string"}, "validation": {"type": "string", "enum": ["validated", "unvalidated", "syntax_error"], "description": "syntax_error → the waiver TCL failed to parse; the report MUST fail-closed, not aggregate a 'clean'."}, "expiry": {"type": ["string", "null"]}}}},
+        "custom_synchronizers": {"type": "array", "items": {"type": "object"}, "description": "Custom synchronizer / protocol IDs declared and matched."},
+        "clock_reset_intent_hash": {"type": ["string", "null"], "description": "Hash of the MAS clock/reset domain intent this report covers. A change invalidates this report (refactor plan §11.4)."},
+        "rtl_set_id": {"type": ["string", "null"], "description": "Echoes provenance.rtl_set_id for convenience; a stale RTL set invalidates the report."}
+      }
+    }
+  }
+}

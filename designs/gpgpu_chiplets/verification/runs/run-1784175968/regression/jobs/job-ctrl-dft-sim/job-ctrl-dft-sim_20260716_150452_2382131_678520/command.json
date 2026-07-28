@@ -1,0 +1,15 @@
+{
+  "job_id": "job-ctrl-dft-sim",
+  "test_id": "WP-CTRL-DFT-SIM",
+  "backend": "icarus-verilog",
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/job_logs/sim_dft"
+  ],
+  "command_digest": "58d11f3bb9e6d79f8fa3b39e67e8c63aff6cdbd68dcd310b91b9154cbe9e7d98",
+  "timeout_s": 120,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

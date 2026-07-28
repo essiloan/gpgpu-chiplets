@@ -1,0 +1,8 @@
+{
+  "job_id": "mut-M6_LAUNCH_SEQ_POLLUTE-sim",
+  "command": ["/home/s8/.local/bin/vvp", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M6_LAUNCH_SEQ_POLLUTE/Vtb_mut_M6_LAUNCH_SEQ_POLLUTE.vvp"],
+  "shell": false, "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M6_LAUNCH_SEQ_POLLUTE", "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M6_LAUNCH_SEQ_POLLUTE",
+  "expect_rc": 0
+}

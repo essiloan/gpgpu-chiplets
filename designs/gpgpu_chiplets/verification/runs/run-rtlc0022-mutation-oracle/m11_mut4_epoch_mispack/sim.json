@@ -1,0 +1,8 @@
+{
+  "job_id": "rtlc0022-m11-mut4_epoch_mispack-sim",
+  "command": ["/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m11_mut4_epoch_mispack/Vtb_mutation_m11"],
+  "shell": false, "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m11_mut4_epoch_mispack", "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m11_mut4_epoch_mispack/sim_log",
+  "expect_rc": 0
+}

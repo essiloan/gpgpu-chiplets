@@ -1,0 +1,14 @@
+{
+  "job_id": "directed-tb-RTL-C-0021",
+  "tool": "bash-run_directed",
+  "tool_version": "n/a",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0021/directed/invoke_run_directed.sh"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 600,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0021/logs",
+  "expect_rc": 0
+}

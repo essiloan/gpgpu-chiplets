@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_flow_state.schema.json",
+  "title": "Architecture Flow State (cadence_harness)",
+  "description": "The mutable snapshot of one bba-architect run, written ONLY by architecture_state.py (atomic: fcntl.flock + fsync + os.replace). Located at designs/<name>/architecture/architecture_flow_state.json (parallel to the rtl/synthesis/pd flow-state files so hooks can discover it). Agents/hooks never Edit this file directly; the event journal (architecture_event / events.jsonl) is the durable record and this snapshot is rebuilt from it. FSM per plan §6.1. Mirrors rtl_flow_state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["flow_id", "design_name", "profiles", "status", "design_iteration_count", "stages", "event_journal"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "flow_id": {"type": "string", "minLength": 1, "description": "ARCH-<design>-<timestamp>."},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "run_tag": {"type": ["string", "null"]},
+    "profiles": {"type": "object", "description": "The frozen architecture_profile axes for this run (prd_depth/authority_strictness/acir_coverage/review_lanes/release_claim)."},
+    "status": {"type": "string", "enum": ["NEW", "PREFLIGHTED", "IDEA_CONTRACT_FROZEN", "PRD_CANDIDATE", "PRD_USER_GATE", "ARCH_IMPLEMENTING", "ARCH_INTEGRATED", "ARCH_USER_GATE", "MAS_IMPLEMENTING", "CONTRACT_INTEGRATED", "STATIC_EVALUATED", "REVIEWED", "MAS_USER_GATE", "RELEASE_CANDIDATE", "RELEASED", "HANDED_OFF", "BLOCKED_INPUT", "WAITING_USER_DECISION", "FAILED_PRD", "FAILED_CONTRACT", "FAILED_INTEGRATION", "FAILED_STATIC", "FAILED_REVIEW", "TOOL_ERROR", "STALE", "ITERATION_EXHAUSTED", "ABORTED"], "description": "FSM top-level status (plan §6.1). Lifecycle: NEW→PREFLIGHTED→IDEA_CONTRACT_FROZEN→PRD_CANDIDATE→PRD_USER_GATE→ARCH_IMPLEMENTING→ARCH_INTEGRATED→ARCH_USER_GATE→MAS_IMPLEMENTING→CONTRACT_INTEGRATED→STATIC_EVALUATED→REVIEWED→MAS_USER_GATE→RELEASE_CANDIDATE→RELEASED→HANDED_OFF, with BLOCKED_INPUT/WAITING_USER_DECISION/FAILED_*/TOOL_ERROR/STALE/ITERATION_EXHAUSTED/ABORTED off-ramps."},
+    "active_architecture_candidate_id": {"type": ["string", "null"], "description": "ARCH-Cxxxx under evaluation."},
+    "accepted_architecture_candidate_id": {"type": ["string", "null"], "description": "ARCH-Cxxxx that passed fan-in; promoted by release."},
+    "accepted_release_id": {"type": ["string", "null"], "description": "ARCH-Rxxxx minted when the accepted candidate was promoted (set by architecture_state.record-release; recoverable from the RELEASE_PROMOTED journal event). Null until release promotion."},
+    "released_at": {"type": ["string", "null"], "description": "ISO-8601 UTC timestamp of release promotion (set alongside accepted_release_id). Null until release promotion."},
+    "design_iteration_count": {"type": "integer", "minimum": 0, "description": "Design-fix iterations (a new candidate from a review/static change-request). Only the coordinator increments this."},
+    "design_iteration_limit": {"type": "integer", "minimum": 1, "default": 3, "description": "Builder fix-iteration budget per candidate. Default 3 (plan §6.3)."},
+    "global_feedback_count": {"type": "integer", "minimum": 0, "description": "Returns to upstream idea/PRD. Uses the global architecture-feedback budget (max 10, plan §6.3)."},
+    "global_feedback_limit": {"type": "integer", "minimum": 1, "default": 10, "description": "Global architecture-feedback budget (plan §6.3)."},
+    "tool_retries": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-stage same-input tool/setup/parser retry counters. These do NOT consume the design-iteration budget (plan §6.3).",
+      "properties": {
+        "contract": {"type": "integer", "minimum": 0},
+        "prd": {"type": "integer", "minimum": 0},
+        "system": {"type": "integer", "minimum": 0},
+        "module": {"type": "integer", "minimum": 0},
+        "integration": {"type": "integer", "minimum": 0},
+        "static": {"type": "integer", "minimum": 0},
+        "review": {"type": "integer", "minimum": 0},
+        "release": {"type": "integer", "minimum": 0}
+      }
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-stage status. Each value is {status, report?, architecture_candidate_id?, work_package_id?, ...}.",
+      "properties": {
+        "contract": {"type": "object"},
+        "prd": {"type": "object"},
+        "system": {"type": "object"},
+        "module": {"type": "object"},
+        "integration": {"type": "object"},
+        "static": {"type": "object"},
+        "review": {"type": "object"},
+        "release": {"type": "object"}
+      }
+    },
+    "user_gates": {
+      "type": "array",
+      "description": "Durable user-gate decisions (plan §6.2). Each is a resolved architecture_user_gate record ref/summary so the coordinator never relies on session memory.",
+      "items": {"type": "object"}
+    },
+    "invalidated": {"type": "array", "description": "Append-only invalidation records produced when an upstream input changes.", "items": {"type": "object"}},
+    "capability_manifest": {"type": ["object", "string", "null"], "description": "The architecture capability/preflight manifest (inline object or path) frozen at preflight."},
+    "work_packages": {"type": "array", "description": "The decomposed architecture_work_package set for this run (refs or embedded summaries).", "items": {"type": "object"}},
+    "event_journal": {"type": "string", "description": "Path to the append-only events.jsonl (the durable truth; this snapshot is rebuilt from it)."},
+    "last_updated": {"type": ["string", "null"]}
+  }
+}

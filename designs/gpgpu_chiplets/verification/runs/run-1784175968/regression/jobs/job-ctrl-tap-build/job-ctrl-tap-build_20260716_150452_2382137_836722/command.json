@@ -1,0 +1,15 @@
+{
+  "job_id": "job-ctrl-tap-build",
+  "test_id": "WP-CTRL-TAP-SIM",
+  "backend": "icarus-verilog",
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/job_logs/sim_tap"
+  ],
+  "command_digest": "cd504259497a50d2917c6d7651f4d188a70cb0ea6dd639cd13508b388886db69",
+  "timeout_s": 120,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

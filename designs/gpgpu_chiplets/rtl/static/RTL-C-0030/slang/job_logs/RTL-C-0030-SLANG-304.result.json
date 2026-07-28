@@ -1,0 +1,26 @@
+{
+  "runner_status": "pass",
+  "job_id": "RTL-C-0030-SLANG-304",
+  "command": [
+    "/home/s8/.local/bin/slang",
+    "--lint-only",
+    "--timescale",
+    "1ns/1ps",
+    "--error-limit=200",
+    "-f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/file_list.f"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "rc": 0,
+  "expect_rc": 0,
+  "timed_out": false,
+  "timeout_s": 240,
+  "terminating_signal": null,
+  "duration_s": 0.084,
+  "declared_typed_status": "unknown",
+  "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0030/slang/job_logs/RTL-C-0030-SLANG-304.stdout.log",
+  "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0030/slang/job_logs/RTL-C-0030-SLANG-304.stderr.log",
+  "stdout_bytes": 38,
+  "stderr_bytes": 0
+}

@@ -1,0 +1,110 @@
+# GPGPU Chiplets — DRAM Timing / Refresh / RAS Model (SYS-062)
+# Frozen behavioral model at 500 MHz; NOT product DRAM timing.
+# Authority for dram_stack_controller scheduler + verification fault injection.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+dram_profile_id: MEM1G_4H
+active_clock_plan_id: CLKPLAN_F0_500
+
+timing_model_500mhz:
+  clock_mhz: 500
+  period_ns: 2.0
+  read_row_hit_cycles: 24
+  read_row_miss_cycles: 48
+  write_commit_cycles: 20
+  read_write_turnaround_cycles: 4
+  refresh_interval_cycles_per_layer: 3900
+  refresh_block_cycles: 32
+  scrub_interval_idle_cycles: 4096
+  modeled_physical_times_ns:
+    read_row_hit_ns: 48
+    read_row_miss_ns: 96
+    write_commit_ns: 40
+    read_write_turnaround_ns: 8
+    refresh_interval_per_layer_ns: 7800
+    refresh_block_ns: 64
+    scrub_interval_idle_ns: 8192
+  claim_boundary: >-
+    deterministic regression behavior only; NOT product DRAM, retention,
+    TSV electrical, or post-route timing.
+
+contexts:
+  max_total_contexts: 32
+  max_read_contexts: 24
+  max_write_contexts: 8
+
+burst_contract:
+  max_axi_burst_beats: 16
+  max_axi_burst_bytes: 2048
+  axi_boundary_bytes: 4096
+  allowed_burst_type: INCR
+  prohibited: [WRAP, FIXED, narrow_transfer, cross_4kib, cross_aperture, cross_ownership_buffer]
+
+scheduler_policy:
+  open_row_tracking: one_open_row_per_bank
+  row_hit_preference: true
+  starvation_bound: age_counter_override  # bounded; no indefinite starvation
+  refresh_discipline: per_layer_staggered
+  refresh_overdue_injectable: true
+  forced_refresh_injectable: true
+  refresh_time_fault_injectable: true
+  turnaround_modeling: required
+
+ecc_model:
+  type: SECDED_per_128b_slice
+  check_bits_per_slice: 9
+  check_bits_per_1024b_beat: 72
+  correctable_action: correct_data + increment_counter
+  uncorrectable_action: poison_response + SLVERR + record_layer_bank_row_syndrome + block_valid_inference_output
+  first_fault_taxonomy: shared_with_scrub_and_demand
+
+scrub_model:
+  priority: idle_only
+  ordering: lower_than_demand
+  first_fault_taxonomy: shared_with_demand
+
+repair_model:
+  spare_rows_per_bank: 2
+  modeled_spare_tsv_paths_per_slice: 1
+  manifest_loading: BIRA_output_loaded_by_BISR_at_init
+  fuse_nvm_status: absent  # modeled only
+  claim_boundary: modeled_repair_only
+
+thermal_model:
+  abstraction: temp_warn_temp_crit
+  temp_warn_action: throttle_memory_issue_rate
+  temp_crit_action: stop_new_allocation + drain_outstanding + poison + retain_mgmt_jtag_readable
+  calibration_status: not_silicon_calibrated  # modeled thresholds only
+
+ras_capabilities_exposed:
+  - ecc_correctable_counter
+  - ecc_uncorrectable_counter
+  - poison_generated_counter
+  - poison_consumed_counter
+  - refresh_collision_counter
+  - first_fault_record  # layer/bank/row/syndrome
+  - spare_row_remap_digest
+  - thermal_throttle_cycles
+
+verification:
+  - cycle_to_ns_arithmetic_assertions
+  - refresh_overdue_stress
+  - row_hit_miss_stress
+  - turnaround_stress
+  - ras_throttle_fault_injection
+  - ecc_single_double_bit_injection
+  - scrub_collision_with_demand
+  - spare_row_remap_regression
+  - reset_with_outstanding_test
+
+open_items:
+  - id: OI-MEM-001..006
+    owner_role: memory_architect
+    close_by_gate: G2_ARCH/G3_MAS for blackbox bandwidth/geometry/RAS/test; product_memory_gate for real technology
+    fail_criterion: "stack geometry/address/timing/RAS/test differs across projections OR product claim exceeds blackbox evidence"
+    status: TBD-blocking
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/dram_blackbox_architecture.yaml
+    proof_of_no_rtl_impact: "values are model-only; logic-die controller synthesis boundary unchanged"
+
+evidence_status: model-only

@@ -1,0 +1,824 @@
+{
+ "schema_version": "1.0",
+ "design_name": "gpgpu_chiplets",
+ "flow_id": "VERIF-gpgpu_chiplets-1784200774",
+ "run_tag": "run-1784200774",
+ "verif_iteration": 1,
+ "evidence_grade": "coverage-closed",
+ "candidate": {
+  "verif_candidate_id": "VER-C-DF47904FF3DC",
+  "rtl_candidate_id": "RTL-C-0009"
+ },
+ "profile": {
+  "profile_id": "system-gpgpu-no-uvm",
+  "formal_required": true,
+  "requires_tests": true,
+  "primary_dynamic_backend": "verilator",
+  "coverage_targets": {
+   "line": 90,
+   "branch": 80,
+   "toggle": 70
+  },
+  "formal_policy": {
+   "required": true,
+   "must_prove_property_sets": [
+    "R-AXI-CHANNEL",
+    "R-CTRL-INGRESS",
+    "R-CMD-ATOMIC",
+    "R-HIPI-REPLAY",
+    "R-SRC-ID-REMAP",
+    "R-EXACTLY-ONCE"
+   ]
+  }
+ },
+ "plan": {
+  "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918",
+  "expected_job_ids": [
+   "WP-CLK/T_CDC01_DOORBELL",
+   "WP-CLK/T_CDC02_EPOCH",
+   "WP-CLK/T_CDC02_FILL",
+   "WP-CLK/T_CDC03_BURST",
+   "WP-CLK/T_CDC04_READ",
+   "WP-CLK/T_CDC05_STICKY",
+   "WP-CLK/T_CDC09_DRAIN",
+   "WP-CLK/T_CDC11_SB",
+   "WP-CLK/T_CDC12_HB",
+   "WP-CLK/T_CLK_QUAL",
+   "WP-CLK/T_EPOCH_COUNTER",
+   "WP-CLK/T_POR_REASSERT",
+   "WP-CLK/T_RESET_CAUSE",
+   "WP-CLK/T_RST_SEQ_NORMAL",
+   "WP-CLK/T_RST_SEQ_ORDER",
+   "WP-COMPUTE/WP-COMPUTE-B-C-D",
+   "WP-CTRL/T-CSR-001",
+   "WP-CTRL/T-CSR-002",
+   "WP-CTRL/T-CSR-003",
+   "WP-CTRL/T-CSR-004",
+   "WP-CTRL/T-CSR-005",
+   "WP-CTRL/T-CSR-006",
+   "WP-CTRL/T-DFT-001",
+   "WP-CTRL/T-DFT-002",
+   "WP-CTRL/T-DFT-003",
+   "WP-CTRL/T-DFT-004",
+   "WP-CTRL/T-DFT-005",
+   "WP-CTRL/T-SEC-001",
+   "WP-CTRL/T-SEC-002",
+   "WP-CTRL/T-SEC-003",
+   "WP-CTRL/T-SEC-004",
+   "WP-CTRL/T-SEC-005",
+   "WP-CTRL/T-SEC-006",
+   "WP-CTRL/T-TAP-001",
+   "WP-CTRL/T-TAP-002",
+   "WP-CTRL/T-TAP-003",
+   "WP-CTRL/T-TAP-004",
+   "WP-CTRL/T-TAP-005",
+   "WP-CTRL/T-TAP-006",
+   "WP-DRAM/OBL1_HAPPY_PATH",
+   "WP-DRAM/OBL2_REFRESH_FROZEN_INIT",
+   "WP-DRAM/OBL3_REFRESH_OVERDUE_POST_READY",
+   "WP-DRAM/OBL4A_SCRUB_TIMER_INIT",
+   "WP-DRAM/OBL4B_REFRESH_BLOCK_ASYMMETRY",
+   "WP-LINK/WP-LINK-T001-CRC9-GOLDEN",
+   "WP-LINK/WP-LINK-T002-M11-LIFECYCLE",
+   "WP-LINK/WP-LINK-T003-REPLAY-COUNTER",
+   "WP-LINK/WP-LINK-T004-PAIF-ALLOC",
+   "WP-LINK/WP-LINK-T005-FAIL-CLOSED",
+   "WP-LINK/WP-LINK-T006-M13-CDC-AXIL",
+   "WP-LINK/WP-LINK-T007-FIRST-FAULT",
+   "WP-SYS/E2E_DECODE_EXEC_RTL_C0009",
+   "WP-SYS/ELAB_TOP"
+  ],
+  "expected_partitions": [
+   "P-COMPUTE",
+   "P-DRAM"
+  ],
+  "must_prove_ids": [
+   "P_DUP_FIRE_SLVERR",
+   "P_DUP_FIRE_NO_SIDE_EFFECT",
+   "P_BUSY_BOUNDED",
+   "P_STATUS_BUSY_READS",
+   "P_RSP_NONZERO_WHEN_ACTIVE",
+   "P_BID_MATCHES_AWID",
+   "P_RID_MATCHES_ARID",
+   "P_DRAM_INIT_PROGRESS",
+   "P_READY_STABLE"
+  ],
+  "property_set_id": null
+ },
+ "stages": {
+  "contract": {
+   "status": "passed",
+   "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0009"
+   },
+   "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918"
+   }
+  },
+  "env": {
+   "status": "passed",
+   "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0009"
+   },
+   "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918"
+   }
+  },
+  "test_package": {
+   "status": "partial",
+   "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0009"
+   },
+   "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918"
+   }
+  },
+  "dynamic": {
+   "status": "passed",
+   "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0009"
+   },
+   "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918"
+   }
+  },
+  "formal": {
+   "status": "blocked",
+   "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0009"
+   },
+   "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918"
+   }
+  },
+  "coverage": {
+   "status": "failed",
+   "candidate": {
+    "verif_candidate_id": null,
+    "rtl_candidate_id": "RTL-C-0009"
+   },
+   "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918"
+   }
+  },
+  "release": {
+   "status": "not_run",
+   "candidate": {},
+   "provenance": {}
+  }
+ },
+ "job_results": [
+  {
+   "job_id": "WP-CLK/T_CDC01_DOORBELL",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CDC02_EPOCH",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CDC02_FILL",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CDC03_BURST",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CDC04_READ",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CDC05_STICKY",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CDC09_DRAIN",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CDC11_SB",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CDC12_HB",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_CLK_QUAL",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_EPOCH_COUNTER",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_POR_REASSERT",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_RESET_CAUSE",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_RST_SEQ_NORMAL",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-CLK/T_RST_SEQ_ORDER",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CLK"
+  },
+  {
+   "job_id": "WP-COMPUTE/WP-COMPUTE-B-C-D",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-COMPUTE"
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-001",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-002",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-003",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-004",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-005",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-CSR-006",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-001",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-002",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-003",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-004",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-DFT-005",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-001",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-002",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-003",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-004",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-005",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-SEC-006",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-001",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-002",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-003",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-004",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-005",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-CTRL/T-TAP-006",
+   "test_verdict": "partial",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-CTRL"
+  },
+  {
+   "job_id": "WP-DRAM/OBL1_HAPPY_PATH",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-DRAM"
+  },
+  {
+   "job_id": "WP-DRAM/OBL2_REFRESH_FROZEN_INIT",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-DRAM"
+  },
+  {
+   "job_id": "WP-DRAM/OBL3_REFRESH_OVERDUE_POST_READY",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-DRAM"
+  },
+  {
+   "job_id": "WP-DRAM/OBL4A_SCRUB_TIMER_INIT",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-DRAM"
+  },
+  {
+   "job_id": "WP-DRAM/OBL4B_REFRESH_BLOCK_ASYMMETRY",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-DRAM"
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T001-CRC9-GOLDEN",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-LINK"
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T002-M11-LIFECYCLE",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-LINK"
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T003-REPLAY-COUNTER",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-LINK"
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T004-PAIF-ALLOC",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-LINK"
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T005-FAIL-CLOSED",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-LINK"
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T006-M13-CDC-AXIL",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-LINK"
+  },
+  {
+   "job_id": "WP-LINK/WP-LINK-T007-FIRST-FAULT",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-LINK"
+  },
+  {
+   "job_id": "WP-SYS/E2E_DECODE_EXEC_RTL_C0009",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-SYS"
+  },
+  {
+   "job_id": "WP-SYS/ELAB_TOP",
+   "test_verdict": "pass",
+   "candidate_id": "VER-C-7B25057F1306",
+   "verif_candidate_id": null,
+   "package": "WP-SYS"
+  }
+ ],
+ "formal_results": [
+  {
+   "schema_version": "1.0",
+   "partition_id": "P-COMPUTE",
+   "properties": [
+    {
+     "property_id": "A1_BID_AFTER_AW:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "A2_RID_AFTER_AR:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "A3_BID_EQUALS_AWID:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "A4_RID_EQUALS_ARID:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_DUP_FIRE_SLVERR",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_DUP_FIRE_SLVERR:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_DUP_FIRE_NO_SIDE_EFFECT",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_DUP_FIRE_NO_SIDE_EFFECT:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_BUSY_BOUNDED",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_BUSY_BOUNDED:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_STATUS_BUSY_READS",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_STATUS_BUSY_READS:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_RSP_NONZERO_WHEN_ACTIVE",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_RSP_NONZERO_WHEN_ACTIVE:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_BID_MATCHES_AWID",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_BID_MATCHES_AWID:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_RID_MATCHES_ARID",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_RID_MATCHES_ARID:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_FIRST_FIRE_OKAY",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_DUP_FIRE_SLVERR",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_BUSY_DEASSERT",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_STATUS_READ",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_STATUS_NONZERO_READ",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_AXI4_WRITE_ISSUED",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_AXI4_WRITE_COMPLETED",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_AXI4_READ_COMPLETED",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    }
+   ]
+  },
+  {
+   "schema_version": "1.0",
+   "partition_id": "P-DRAM",
+   "properties": [
+    {
+     "property_id": "P_DRAM_INIT_PROGRESS",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "not_run"
+    },
+    {
+     "property_id": "P_READY_STABLE",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "not_run"
+    }
+   ]
+  }
+ ],
+ "coverage": {
+  "clean": false,
+  "ledger": {
+   "schema_version": "1.0",
+   "metrics": [
+    {
+     "metric_id": "WP-COMPUTE-line",
+     "kind": "line",
+     "backend": "verilator",
+     "tool_version": "5.050",
+     "scope": "gpgpu_subsystem_wrapper",
+     "covered": 55,
+     "total": 110,
+     "excluded": 0,
+     "effective_total": 110,
+     "value_pct": 50.0,
+     "database_digest": "da3344dac647546006ab93badf6be8aef90cb0c0c6e7bcf1fea8ec9670091937",
+     "exclusion_ids": [
+      "EXC-FROZEN-GPGPU-CORE"
+     ],
+     "status": "below_target"
+    },
+    {
+     "metric_id": "WP-COMPUTE-branch",
+     "kind": "branch",
+     "backend": "verilator",
+     "tool_version": "5.050",
+     "scope": "gpgpu_subsystem_wrapper",
+     "covered": 124,
+     "total": 154,
+     "excluded": 0,
+     "effective_total": 154,
+     "value_pct": 80.5195,
+     "database_digest": "da3344dac647546006ab93badf6be8aef90cb0c0c6e7bcf1fea8ec9670091937",
+     "exclusion_ids": [
+      "EXC-FROZEN-GPGPU-CORE"
+     ],
+     "status": "met"
+    },
+    {
+     "metric_id": "WP-COMPUTE-toggle",
+     "kind": "toggle",
+     "backend": "verilator",
+     "tool_version": "5.050",
+     "scope": "gpgpu_subsystem_wrapper",
+     "covered": 1435,
+     "total": 7866,
+     "excluded": 0,
+     "effective_total": 7866,
+     "value_pct": 18.2431,
+     "database_digest": "da3344dac647546006ab93badf6be8aef90cb0c0c6e7bcf1fea8ec9670091937",
+     "exclusion_ids": [
+      "EXC-FROZEN-GPGPU-CORE"
+     ],
+     "status": "below_target"
+    }
+   ]
+  },
+  "critical_holes": 7,
+  "backend": "verilator"
+ },
+ "requirement_closure": {
+  "valid": false,
+  "total": 81,
+  "closed": 0,
+  "not_closed": 81
+ },
+ "waivers": {
+  "valid": true,
+  "external_only": true,
+  "authorized_count": 0
+ },
+ "test_report_inputs": [],
+ "lessons": [
+  {
+   "path": "wiki/lessons/verification/cdc-short-lived-state-tb-observability-race-extend-stub-hold-tim.md",
+   "title": "CDC/short-lived-state TB observability race: extend stub hold-time or bounded-poll, do not blame RTL",
+   "kind": "pitfall",
+   "stage": "verification"
+  },
+  {
+   "path": "wiki/lessons/verification/jaspergold-on-this-box-proxy-clear-nettype-normalize-and-abstrac.md",
+   "title": "JasperGold on this box: proxy-clear, nettype-normalize, and abstract behavioral memory before FPV",
+   "kind": "tool-recipe",
+   "stage": "verification"
+  }
+ ],
+ "lessons_declined": null
+}

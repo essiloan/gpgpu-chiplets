@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "P-LINK",
+  "properties": [
+    {
+      "property_id": "A1_fail_closed_flag_asserted",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A2_never_ready_when_partial",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A3_paif_tx_blocked_not_ready",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A4_axi_mem_blocked",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A5_paif_tx_data_zero",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "B1_crc_count_zero_at_reset",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "C1_status_snap_partial_bit",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "D1_ff_valid_holds_until_ack",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "D2_ff_payload_stable",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    }
+  ],
+  "_tool_error": "ELABORATION_FAILURE: wp_link_sva.sv uses input logic ports under default_nettype none (VERI-1906 x14) + VERI-1243 |-> in sequence context. SVA authored for Verilator dynamic sim; requires FPV-compatible port declarations to elaborate in JasperGold."
+}

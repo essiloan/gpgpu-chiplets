@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "run_tag": "run-1784733702",
+  "candidate_id": "RTL-C-0024",
+  "counts": {
+    "tests_total": 1,
+    "tests_directed": 1,
+    "tests_random": 0,
+    "checkers_total": 22,
+    "properties_total": 4,
+    "coverpoints_total": 9,
+    "exclusion_candidates_total": 1,
+    "requirement_delta_total": 5,
+    "findings_total": 1
+  },
+  "tests": [
+    "WP-SYS-E2E-FF-CONSERVATION"
+  ],
+  "checkers": [
+    "E2E_COLD_BOOT_ALL_RESETS_RELEASED",
+    "E2E_COLD_BOOT_RESET_ORDER_SYS_FIRST",
+    "E2E_COLD_BOOT_EPOCH_VALID",
+    "E2E_COLD_BOOT_NO_FALSE_FIRSTFAULT",
+    "SYS080_IRQ_LOW_POST_BOOT",
+    "E2E_DECODE_EXEC_DRAM_INIT_DONE",
+    "E2E_MODEL_PROVISION_INGRESS_ALIVE",
+    "E2E_MODEL_PROVISION_NO_WEDGE_FIRSTFAULT",
+    "E2E_KERNEL_LAUNCH_FSM_REACHABLE",
+    "E2E_COMPLETION_READBACK_RSP_WELLFORMED",
+    "E2E_DRAIN_CANCEL_RESET_ASSERTED",
+    "E2E_DRAIN_CANCEL_RESET_RE_RELEASED",
+    "E2E_DRAIN_CANCEL_RESET_EPOCH_ADVANCED",
+    "FF_CONSERVATION_L2_EQ_L3",
+    "FF_CONSERVATION_L4_LE_L3LIVE",
+    "FF_L4_SNAPSHOT_STABLE_SUMMARY",
+    "FF_DATAPATH_REACHABLE",
+    "FF_L2_WIN_IMPLIES_LEG",
+    "FF_ARB_SEC_PRIORITY",
+    "FF_L4_SNAPSHOT_STABLE",
+    "FF_L3_LIVE_CODE_NONZERO",
+    "WATCHDOG_NOT_EXPIRED"
+  ],
+  "properties": [
+    "p_win_implies_leg_present",
+    "p_sec_priority",
+    "p_snapshot_stable",
+    "p_live_code_nonzero"
+  ],
+  "coverpoints": [
+    "cg_win_leg",
+    "cg_win_mem",
+    "cg_win_ctrl",
+    "cg_multi_prod",
+    "cg_live",
+    "cg_stale",
+    "cg_capture",
+    "verilator_line",
+    "verilator_toggle"
+  ]
+}

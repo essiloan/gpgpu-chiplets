@@ -1,0 +1,107 @@
+# GPGPU Chiplets — DFT Scan / ATPG / MBIST Plan (SYS-058, SYS-059)
+# Authority for dft_scan_mbist_controller (M17) + insertion/pattern/coverage closure (downstream).
+
+schema_version: 1
+design_name: gpgpu_chiplets
+standard_reference: IEEE_1149_1_style_TAP_and_IEEE_1838_like_multidie  # project-defined boundary-scan / die-stack test structure, NOT a foundry compliance certificate — full IEEE compliance is out of scope for this predictive ASAP7 flow (qualifier first-applied 2026-07-12 G3 Round B; subsequent occurrences in this file reference this qualifier)
+
+# Dedicated compressed-scan port (frozen top-level bundle)
+dedicated_scan_port:
+  external_channels: 8
+  signals:
+    - { name: test_mode, direction: input, width_bits: 1 }
+    - { name: scan_clk, direction: input, width_bits: 1, max_freq_mhz: 50 }
+    - { name: scan_enable, direction: input, width_bits: 1 }
+    - { name: scan_in, direction: input, width_bits: 8 }
+    - { name: scan_out, direction: output, width_bits: 8 }
+    - { name: occ_capture, direction: input, width_bits: 1 }
+    - { name: mbist_start, direction: input, width_bits: 1 }
+    - { name: test_reset_n, direction: input, width_bits: 1, scope: DFT_only }
+  test_clock_discipline: >-
+    ICG test bypass plus OCC launch/capture. Cross-domain chains require lockup elements.
+    at-speed capture uses each 500 MHz functional clock via OCC, NOT async scan_clk.
+
+# Six scan partitions (SYS-058)
+scan_partitions:
+  - id: SP1
+    name: GPGPU_embedded_core_wrapper
+    notes: frozen core as embedded core; core internals excluded if no internal scan collateral
+  - id: SP2
+    name: GPGPU_adapters_and_AXI4_data_fabric
+  - id: SP3
+    name: DRAM_controller_and_TSV_digital_shell
+  - id: SP4
+    name: HIPI_protocol_link_logic_PHY_digital
+  - id: SP5
+    name: AXI4_Lite_CSR_management_security_RAS
+  - id: SP6
+    name: JTAG_and_DFT_infrastructure
+
+compression:
+  internal_chains_per_partition_target: 16
+  nominal_compression_ratio: "16:1"  # architecture target, NOT measured — actual scan compression is ATPG/Modus-output-dependent, closes at production test
+  final_chain_count_owner: dft_owner
+  notes: >-
+    Final chain count may be adjusted by Modus/DFT report; any change must update
+    test time, routing, power, and coverage budget. 16:1 is an architecture target,
+    NOT a measured value.
+
+clock_test:
+  icg_test_bypass: required_per_functional_icg
+  occ_launch_capture: required_at_speed
+  async_scan_clk_as_functional_capture: PROHIBITED
+
+coverage_targets:
+  stuck_at_included_digital_percent_min: 99  # architecture target, NOT measured — closes post-synth + ATPG under a named coverage run, OI-PPA/DFT
+  transition_included_digital_percent_min: 90  # architecture target, NOT measured — closes at-speed ATPG under a named coverage run, OI-PPA/DFT
+  denominator_policy: >-
+    Blackbox, X-source, untestable, and core-collateral exclusions remain explicit
+    in the denominator. Frozen GPGPU core internals excluded absent internal scan collateral.
+    99% / 90% are architecture targets, NOT measured values.
+
+mbist_plan:
+  logic_memory_targets:
+    - SRAM FIFOs in wrappers/adapters
+    - Register files in CSR/management
+    - Controller queues
+  algorithms:
+    - march_c_equivalent
+    - checkerboard
+    - walking_1_0
+    - address_uniqueness
+  evidence_per_instance: [instance_inventory, algorithm, pass_fail_address_syndrome, coverage_status]
+
+dram_stack_bist:
+  layers: 4
+  banks_per_layer: 16
+  total_banks: 64
+  patterns: [march_c_equivalent, checkerboard, walking_1_0, address_uniqueness, refresh_collision, ecc_single_double_bit, scrub, spare_row_remap]
+  evidence: [64_bank_coverage_bitmap, first_fail, repair_manifest_digest, post_repair_retest]
+  bira_bisr_note: >-
+    BIRA computes a repair signature; BISR application assumes a fuse/NVM
+    repair-delivery mechanism that is NOT yet instantiated on this predictive ASAP7
+    stack — repair signature generation is modeled, silicon repair delivery is a
+    downstream OI. "post_repair_retest" evidence above refers to a modeled repair
+    retest, not real-silicon fuse/NVM repair.
+
+mutual_exclusion:
+  rule: >-
+    scan_shift, capture, mbist, hipi_prbs, tsv_test are mutually exclusive test modes.
+    illegal combination immediately stops clock, clears test_enable, sets sticky fault.
+
+lifecycle_authorization:
+  destructive_test: TEST_only
+  dev_debug: explicit_auth_result_required
+  locked: safe_status_only
+
+verification:
+  - DFT DRC
+  - scan insertion / chain report
+  - stuck-at ATPG report
+  - transition ATPG report
+  - test-clock simulation
+  - MBIST algorithm regression
+  - repair/remap regression
+
+evidence_status: architecture_target  # insertion/pattern/coverage deferred
+open_item_ref: OI-DFT-001..004

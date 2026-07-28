@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-wpclk-tb",
+  "test_id": "WP-CLK-PKG",
+  "backend": "verilator",
+  "command": [
+    "/bin/bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/wrappers/JOB-wpclk-tb.sh"
+  ],
+  "command_digest": "ee5eb23854a5c00edff757fdf2eb1fa8e73b0fefa31a1837aa6cf83d4da042cb",
+  "timeout_s": 700,
+  "candidate_id": "RTL-C-0030",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

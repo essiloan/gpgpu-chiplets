@@ -1,0 +1,14 @@
+{
+  "job_id": "rtlc0022-ff-verify-sim",
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/laneB_e2e.vvp",
+    "-lxt2"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run",
+  "timeout_s": 300,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/job_logs",
+  "expect_rc": 0
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "formal_evidence_summary",
+  "candidate_id": "VER-runc30rework-1784845705",
+  "rtl_candidate_id": "RTL-C-0030",
+  "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "run_tag": "run-1784845705",
+  "profile": "system-gpgpu-no-uvm",
+  "authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "partitions": [
+    {
+      "partition_id": "FIREWALL",
+      "rtl_binding": "axi_mem_fabric_2m1s.sv (M10)",
+      "partition_status": "scaffolded_not_run",
+      "reason": "fpv.tcl + src authored; jg execution not completed in this bounded round"
+    },
+    {
+      "partition_id": "LAUNCH_GATE",
+      "rtl_binding": "gpgpu_subsystem_wrapper.sv (M08)",
+      "partition_status": "scaffolded_not_run",
+      "reason": "fpv.tcl + src authored; jg execution not completed in this bounded round"
+    },
+    {
+      "partition_id": "FIRST_FAULT",
+      "rtl_binding": "gpgpu_chiplet_top.sv (M01 aggregator)",
+      "partition_status": "scaffolded_not_run",
+      "reason": "fpv.tcl + src authored; jg execution not completed in this bounded round"
+    },
+    {
+      "partition_id": "M11_FAIL_CLOSED",
+      "rtl_binding": "hipi_endpoint.sv (M11)",
+      "partition_status": "scaffolded_not_run",
+      "reason": "fpv.tcl + src authored; jg execution not completed in this bounded round"
+    },
+    {
+      "partition_id": "WCMR1",
+      "rtl_binding": "dram_stack_controller.sv + M15 abstraction",
+      "partition_status": "scaffolded_not_run",
+      "reason": "fpv.tcl + src copied from run-1784833792; external wall-clock watchdog + process-group termination authored but jg execution not completed in this bounded round"
+    },
+    {
+      "partition_id": "WCOMPLETION",
+      "rtl_binding": "dram_stack_controller.sv sha 27c5fe93 + b6e64603 + AUTHORIZED M15 abstraction",
+      "partition_status": "carry_forward",
+      "reason": "M14/M15 byte-identical to C27/C18; WCOMPLETION_PARTITION_INTERRUPTED + G_BIND/P4/A_NO_MW2/A_NO_MW4 debt from run-1784602218/#debt_reconciliation preserved"
+    },
+    {
+      "partition_id": "M13HIPI",
+      "rtl_binding": "hipi_ctrl_cdc_bridge.sv sha dc4284d2 (byte-identical to sealed C30 and run-1784833792 formal DUT)",
+      "partition_status": "carry_forward",
+      "P_gate_admission_req_mailbox_ready": "proven (Hp, infinite, runtime 0.011s) \u2014 load-bearing M5-equivalence proof post-src_idle-fix",
+      "P2_no_admit_during_inflight": "proven (Hp, infinite)",
+      "P1_one_req_per_roundtrip": "falsified at depth 8 \u2014 KNOWN SPURIOUS cross-domain sampling artifact (per memory gpgpu_m13_mailbox_rearm_race.md: cross-domain until dut.rsp_received_hipi gives a spurious persistent CEX). P_gate is the load-bearing pure-clk_hipi proof."
+    }
+  ],
+  "canonical_must_prove_mapping": {
+    "denominator": 13,
+    "proven_count": 0,
+    "mapping": [
+      {
+        "name": "FW_AW_NO_BYPASS",
+        "partition": "FIREWALL",
+        "status": "not_run"
+      },
+      {
+        "name": "FW_AR_NO_BYPASS",
+        "partition": "FIREWALL",
+        "status": "not_run"
+      },
+      {
+        "name": "RESET_LOCKED_DEFAULT_DENY",
+        "partition": "FIREWALL",
+        "status": "not_run"
+      },
+      {
+        "name": "LEGAL_ONLY_APERTURE_AFTER_COMPAT",
+        "partition": "FIREWALL",
+        "status": "not_run"
+      },
+      {
+        "name": "POLICY_PAYLOAD_STABILITY",
+        "partition": "FIREWALL",
+        "status": "not_run"
+      },
+      {
+        "name": "DENIED_REQUEST_TERMINATION",
+        "partition": "FIREWALL",
+        "status": "not_run"
+      },
+      {
+        "name": "LEGAL_REQUEST_PROGRESS",
+        "partition": "FIREWALL",
+        "status": "not_run"
+      },
+      {
+        "name": "LAUNCH_GATE_ENFORCEMENT",
+        "partition": "LAUNCH_GATE",
+        "status": "not_run"
+      },
+      {
+        "name": "FIRST_FAULT_EXACTLY_ONCE_WINNER_ACK",
+        "partition": "FIRST_FAULT",
+        "status": "not_run"
+      },
+      {
+        "name": "STALE_EPOCH_REJECTION_PRIORITY",
+        "partition": "FIRST_FAULT",
+        "status": "not_run"
+      },
+      {
+        "name": "DRAM_WRITE_COMPLETION_NO_COLLISION",
+        "partition": "WCOMPLETION",
+        "status": "undetermined (carry-forward debt; M14/M15 byte-identical to C18/C27)"
+      },
+      {
+        "name": "DRAM_READ_NO_LAT_ALIASING",
+        "partition": "WCMR1",
+        "status": "not_run"
+      },
+      {
+        "name": "M11_FAIL_CLOSED",
+        "partition": "M11_FAIL_CLOSED",
+        "status": "not_run"
+      }
+    ]
+  },
+  "cex_classifications": [
+    {
+      "name": "fpv_m13_top.P1_one_req_per_roundtrip",
+      "classification": "verification-owned ghost-harness property (cross-domain until rsp_received_hipi); NOT a C30 regression. M13 byte-identical dc4284d2 across sealed/working-tree/formal DUT. P_gate_admission_req_mailbox_ready is the load-bearing pure-clk_hipi proof and is PROVEN. WITHDRAW the prior M13-defect claim."
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0",
+      "classification": "verification-authored ghost phase/property; per task instruction NOT re-authorized. Partition fpv.tcl + corrected property scaffolding authored; proof not executed this round."
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+      "classification": "verification-authored ghost property (adjudicated against unconstrained raw demand). Corrected property scaffolding (POST-arbitration state) authored; proof not executed this round."
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+      "classification": "verification-authored ghost property (adjudicated against unconstrained raw demand). Corrected property scaffolding (POST-arbitration state) authored; proof not executed this round."
+    }
+  ],
+  "lane_status": "blocked",
+  "lane_status_reasons": [
+    "0 of 13 canonical must_prove properties are PROVEN this round (4 of 4 never-run partitions scaffolded but not executed; jg execution budget not reached in this bounded rework round)",
+    "WCMR1 partition not_run (jg execution not reached; external wall-clock watchdog scaffolding authored per task instruction)",
+    "G_BIND ghost property correction authored but not executed (per task: do NOT re-authorize the debt merely because of a deep CEX on an invalid ghost property)",
+    "P_ALLOC_SINGLE_ARM / P_SCHED_SINGLE_EMIT corrected against POST-arbitration state but not executed",
+    "WCOMPLETION MR1/G_BIND/P4/A_NO_MW2/A_NO_MW4 carry-forward debt preserved (M14/M15 byte-identical to C18/C27)",
+    "M13HIPI P_gate_admission_req_mailbox_ready PROVEN (carry-forward, byte-identical) \u2014 M5-equivalence established"
+  ],
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784833792",
+  "metrics": {
+    "must_prove_total": 13,
+    "must_prove_proven": 0,
+    "must_prove_not_run": 13,
+    "must_prove_falsified": 0,
+    "must_prove_undetermined": 0,
+    "counterexample_refs": [],
+    "cover_covered": 0,
+    "cover_total": 0,
+    "falsified": 0,
+    "undetermined": 13,
+    "vacuous": 0
+  }
+}

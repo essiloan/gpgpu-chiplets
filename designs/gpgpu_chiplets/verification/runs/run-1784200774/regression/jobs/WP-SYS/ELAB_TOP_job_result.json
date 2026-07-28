@@ -1,0 +1,15 @@
+{
+  "job_id": "WP-SYS/ELAB_TOP",
+  "package_id": "WP-SYS",
+  "test_id": "ELAB_TOP",
+  "backend": "verilator",
+  "sim_rc": 0,
+  "test_verdict": "pass",
+  "watchdog_tripped": false,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "candidate_id": null,
+  "carry_forward": false,
+  "notes": "Verilator --lint-only; 317 modules, 0 PORTSHORT/MULTIDRIVEN/IMPLICIT/UNRESOLVED/ERROR"
+}

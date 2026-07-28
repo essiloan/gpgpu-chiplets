@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_property_manifest.schema.json",
+  "title": "Verification Property Manifest (cadence_harness)",
+  "description": "Formal input contract for one partition: the RTL + property + bind file sets, the clock/reset, the must-prove property ids, cover goals, and assumptions. Digested into provenance.property_set_id; the formal runner consumes it and emits a verification_formal_result. bba-guru-verification refactor plan §8.1/§9.5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["partition_id", "rtl_files", "property_files"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "partition_id": {"type": "string"},
+    "rtl_files": {"type": "array", "items": {"type": "string"}},
+    "property_files": {"type": "array", "items": {"type": "string"}},
+    "bind_files": {"type": "array", "items": {"type": "string"}},
+    "clock": {"type": ["string", "null"]},
+    "reset": {"type": ["string", "null"]},
+    "must_prove": {"type": "array", "items": {"type": "string"}, "description": "Property ids that MUST reach proven for signoff."},
+    "cover_goals": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}, "description": "Assume properties/constraints — over-constraint risk is tracked (vacuity)."}
+  }
+}

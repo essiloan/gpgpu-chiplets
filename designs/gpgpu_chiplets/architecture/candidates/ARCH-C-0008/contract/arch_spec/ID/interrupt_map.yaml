@@ -1,0 +1,23 @@
+# GPGPU Chiplets — Interrupt Map (ID/interrupt_map.yaml)
+# Baseline = polling-first; optional single level/pulse IRQ.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+
+policy: polling_first_authoritative
+optional_irq:
+  type: single_level_or_pulse
+  clock_domain: clk_sys
+  visible_to: host_via_hipi_control_status
+  triggers:
+    - completion_record_valid
+    - first_fault_record_valid
+    - link_state_fatal
+    - thermal_critical
+  deferred_features:
+    - MSI
+    - MSI-X
+    - multi_queue_interrupt_controller
+    - preemption_interrupt
+
+note: IRQ is optional; polling is baseline authority. MSI/MSI-X are explicitly deferred (SYS-018/033).

@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "verif_candidate_id": "VER-C-RTL-C-0021",
+  "rtl_candidate_id": "RTL-C-0021",
+  "candidate_digest": "d-7aeed6c667c25b6d7d5fa645",
+  "run_tag": "run-1784662084",
+  "profile_id": "system-gpgpu-no-uvm",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "architecture_release_id": "ARCH-R-0003",
+  "architecture_candidate_id": "ARCH-C-0005",
+  "carry_forward_note": "Fresh compile for RTL-C-0021 (d-7aeed6c667c25b6d7d5fa645). Sole delta vs RTL-C-0020 = M13 hipi_ctrl_cdc_bridge.sv (cbbdba65 -> 9a62db73); M14 dram_stack_controller.sv (abbb8ad6) UNCHANGED, M15 dram_stack_blackbox.sv (b6e64603) UNCHANGED, 285 frozen GPU core byte-identical, file_list sha256=6c3f6a7fbb...304 entries. RTL-C-0020 and earlier rounds are diagnostic-only (CANDIDATE_BOUND + FAIL_CLOSED); no PASS inherited. SYS-076..081 are NOT arch-needs-fix -- they are present in the sealed MAS requirement_traceability_mas.json (prior run's BLOCKED_INPUT on SYS-076..081 was a verification-owned projection bug, RETRACTED). Formal debt (G_BIND / P4_CREDIT / A_NO_MW2 / A_NO_MW4 / MR1) carried OPEN -- NEVER encoded proven/closed.",
+  "formal_debt_typed_status": [
+    {
+      "id": "G_BIND",
+      "status": "open",
+      "evidence": "not-proven",
+      "note": "per-index bit<->ghost membership lemma; permitted to attempt NEW proof structure (NOT round-5 same property/engine); completes P4/MW4/MW2 if discharged."
+    },
+    {
+      "id": "P4_CREDIT",
+      "status": "open",
+      "evidence": "bounded",
+      "depth": "~85",
+      "subtype": "k-induction_incomplete",
+      "note": "0 CEX across prior rounds; tower invariants hold to depth ~85 but not inductive within budget; carry to signoff formal lane."
+    },
+    {
+      "id": "A_NO_MW2_COLLISION",
+      "status": "open",
+      "evidence": "bounded",
+      "note": "true-but-not-machine-proven; structurally unreachable precondition under fix."
+    },
+    {
+      "id": "A_NO_MW4_DUEFULL",
+      "status": "open",
+      "evidence": "bounded",
+      "note": "true-but-not-machine-proven; structurally unreachable precondition under fix."
+    },
+    {
+      "id": "MR1",
+      "status": "open",
+      "evidence": "benign-by-design-pending",
+      "note": "mutation MR1 caught but ruled benign-by-design pending a C0021-only mutant with equivalent/distinguishing evidence; NOT auto-closed -- carries as typed formal debt for signoff lane."
+    }
+  ],
+  "work_packages": [
+    {
+      "package_id": "WP-CLK",
+      "scope": "4x500 MHz async clock domains (clk_sys / clk_gpgpu / clk_mem / clk_hipi); reset release order sys->hipi->mem->gpgpu; async FIFO CDC (M09/M12/M13 bridges); drain/stale-response; reset_epoch invalidation; CDC-01..09. Post-route setup/hold routed to OI-CLK (external owner -- NOT RTL dynamic closure). Frozen-core-excluded denominator (EXC-FROZEN-GPGPU-CORE).",
+      "change_authority": "editable",
+      "interfaces": [
+        "clk_sys",
+        "clk_gpgpu",
+        "clk_mem",
+        "clk_hipi",
+        "rst_sys_n",
+        "rst_gpgpu_n",
+        "rst_mem_n",
+        "rst_hipi_n"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784662084/work/WP-CLK/**"
+      ]
+    },
+    {
+      "package_id": "WP-CTRL",
+      "scope": "Boot/config/error registers (M03/M05/M07); JTAG TAP FSM + instruction decode + lifecycle (M16); DFT scan/OCC/MBIST (M17 -- typed-deferred to OI-DFT, NOT RTL dynamic closure); IEEE 1838 wrapper/SCM (M18 -- typed-deferred); M04 security policy/firewall; first-fault aggregator (M01) + 14-producer/7-leg/168-bit RAS reachability. AXI source-ID remap BID/RID consistency assertion (carried RTL-C-0009 fix-D).",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi_lite",
+        "jtag_tck",
+        "test_mode",
+        "scan_en"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784662084/work/WP-CTRL/**"
+      ]
+    },
+    {
+      "package_id": "WP-COMPUTE",
+      "scope": "Frozen GPGPU wrapper M08 (frozen-core-excluded denominator per EXC-FROZEN-GPGPU-CORE -- 285 frozen GPU files NOT in coverage denominator; integration boundary only); enqueue/dispatch/completion/exception; source/ID remap scoreboard; doorbell exactly-once + busy CDC 2-FF sync (RTL-C-0009 fix-B/C carried); SYS-078 provisioning fence; SYS-079 aux-port io_cycle_cnt / io_icache_invalidate / io_host_rsp.",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_gpgpu",
+        "doorbell_csr",
+        "completion_csr"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784662084/work/WP-COMPUTE/**"
+      ]
+    },
+    {
+      "package_id": "WP-DRAM",
+      "scope": "MEM1G_4H 4x256MiB (DRAM editable per project authority; M15 dram_stack_blackbox FROZEN per SYS-021/031/058 + project policy -- b6e64603 UNCHANGED; honors 3D-stack + TSV + frozen capacity/geometry); bank/row/column/layer bijection; TSV continuity; ECC/repair/refresh/scrub; sustained BW; F-04 MEM-SUSTAINED<->P1-WARM-PERF budget check. RTL-C-0021 delta vs RTL-C-0020 = NONE in DRAM (dram_stack_controller.sv abbb8ad6 UNCHANGED); M15 blackbox b6e64603 UNCHANGED. MUST re-prove P-DRAM + control-equivalent abstraction miter. Formal debt (G_BIND / P4_CREDIT / A_NO_MW2 / A_NO_MW4) carried OPEN.",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_mem",
+        "dram_tsv_1024b",
+        "ecc_status"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784662084/work/WP-DRAM/**"
+      ],
+      "formal_debt": [
+        {
+          "id": "G_BIND",
+          "status": "open",
+          "evidence": "not-proven",
+          "note": "per-index bit<->ghost membership lemma; permitted to attempt NEW proof structure (NOT round-5 same property/engine); completes P4/MW4/MW2 if discharged."
+        },
+        {
+          "id": "P4_CREDIT",
+          "status": "open",
+          "evidence": "bounded",
+          "depth": "~85",
+          "subtype": "k-induction_incomplete",
+          "note": "0 CEX across prior rounds; tower invariants hold to depth ~85 but not inductive within budget; carry to signoff formal lane."
+        },
+        {
+          "id": "A_NO_MW2_COLLISION",
+          "status": "open",
+          "evidence": "bounded",
+          "note": "true-but-not-machine-proven; structurally unreachable precondition under fix."
+        },
+        {
+          "id": "A_NO_MW4_DUEFULL",
+          "status": "open",
+          "evidence": "bounded",
+          "note": "true-but-not-machine-proven; structurally unreachable precondition under fix."
+        },
+        {
+          "id": "MR1",
+          "status": "open",
+          "evidence": "benign-by-design-pending",
+          "note": "mutation MR1 caught but ruled benign-by-design pending a C0021-only mutant with equivalent/distinguishing evidence; NOT auto-closed -- carries as typed formal debt for signoff lane."
+        }
+      ],
+      "must_prove_property_sets": [
+        "P-DRAM"
+      ]
+    },
+    {
+      "package_id": "WP-LINK",
+      "scope": "AXI4 channel ownership/IDs/burst (R-AXI-CHANNEL); HIPI packet/flit/CRC9/ARQ (R-HIPI-REPLAY); AXI-HIPI bridge M11 9-state FSM fail-closed (partial boundary: lifecycle/CRC9/replay/768b-PAIF/fail-closed; NOT Flit/ARQ/PHY -- owner=architecture downstream, typed-deferred); R-CTRL-INGRESS quiescent handover; R-CMD-ATOMIC descriptor atomicity; R-SRC-ID-REMAP; R-EXACTLY-ONCE scoreboard side-effect monitor; SYS-076 M11/M01 provenance chain.",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_hipi",
+        "hipi_d2d_264b",
+        "axi_lite_ctrl"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784662084/work/WP-LINK/**"
+      ]
+    },
+    {
+      "package_id": "WP-SYS",
+      "scope": "6 E2E scenarios (stable IDs): E2E-COLD-BOOT, E2E-MODEL-PROVISION, E2E-KERNEL-LAUNCH, E2E-DECODE-EXEC, E2E-COMPLETION-READBACK, E2E-DRAIN-CANCEL-RESET (folds the E2E package per binding rule #4); SYS-081 scenario matrix completeness; SYS-001..081 mutual-exclusion conservation; F-04 MEM-SUSTAINED<->P1-WARM-PERF budget check; SYS-080 power-intent negative scan (SYNTH-owned downstream, tagged external -- NOT RTL dynamic closure).",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_chiplet_top"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784662084/work/WP-SYS/**"
+      ]
+    }
+  ],
+  "e2e_scenarios": [
+    {
+      "scenario_id": "E2E-COLD-BOOT",
+      "description": "reset sequence + clock-alive + reset release + reset_epoch bump",
+      "req_ids": [
+        "SYS-015",
+        "SYS-041",
+        "SYS-055"
+      ]
+    },
+    {
+      "scenario_id": "E2E-MODEL-PROVISION",
+      "description": "HIPI bulk model load + size/rev check + fence + ownership handover HOST->DEVICE",
+      "req_ids": [
+        "SYS-006",
+        "SYS-008",
+        "SYS-029",
+        "SYS-032"
+      ]
+    },
+    {
+      "scenario_id": "E2E-KERNEL-LAUNCH",
+      "description": "doorbell launch + descriptor atomicity + exactly-one side effect + first completion",
+      "req_ids": [
+        "SYS-020",
+        "SYS-027",
+        "SYS-048",
+        "SYS-052"
+      ]
+    },
+    {
+      "scenario_id": "E2E-DECODE-EXEC",
+      "description": "GPGPU compute warp execution + mem R/W via adapter/scoreboard + source-ID remap",
+      "req_ids": [
+        "SYS-021",
+        "SYS-028",
+        "SYS-031",
+        "SYS-046"
+      ]
+    },
+    {
+      "scenario_id": "E2E-COMPLETION-READ",
+      "description": "result-ready + completion readback + first-fault 168-bit reachability + BID/RID",
+      "req_ids": [
+        "SYS-034",
+        "SYS-037",
+        "SYS-051",
+        "SYS-053"
+      ]
+    },
+    {
+      "scenario_id": "E2E-DRAIN-RESET",
+      "description": "drain/cancel/reset-recovery + stale-response rejection + CDC reset epoch",
+      "req_ids": [
+        "SYS-019",
+        "SYS-039",
+        "SYS-071",
+        "SYS-075"
+      ]
+    }
+  ],
+  "test_scenarios": [],
+  "clock_reset_contract": {
+    "domains": [
+      {
+        "name": "clk_sys",
+        "freq_mhz": 500,
+        "reset": "rst_sys_n"
+      },
+      {
+        "name": "clk_gpgpu",
+        "freq_mhz": 500,
+        "reset": "rst_gpgpu_n"
+      },
+      {
+        "name": "clk_mem",
+        "freq_mhz": 500,
+        "reset": "rst_mem_n"
+      },
+      {
+        "name": "clk_hipi",
+        "freq_mhz": 500,
+        "reset": "rst_hipi_n"
+      }
+    ],
+    "ancillary": [
+      {
+        "name": "ref_clk",
+        "freq_mhz": 25
+      },
+      {
+        "name": "jtag_tck",
+        "nominal_mhz": 25,
+        "max_mhz": 50
+      },
+      {
+        "name": "scan_shift",
+        "max_mhz": 50
+      }
+    ],
+    "reset_release_order": [
+      "sys",
+      "hipi",
+      "mem",
+      "gpgpu"
+    ],
+    "cdc_matrix_ids": [
+      "CDC-01",
+      "CDC-02",
+      "CDC-03",
+      "CDC-04",
+      "CDC-05",
+      "CDC-06",
+      "CDC-07",
+      "CDC-08",
+      "CDC-09"
+    ]
+  },
+  "coverage_targets_source": "profile only (no number re-derived here)"
+}

@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "sources": [
+    {
+      "path": "src/wp_compute_pkg.sv",
+      "sha256": "eb8640237bb8059e43a028cfa24aa4b4926e9d07f4d0c8e44a1de18245501a06",
+      "role": "package_constants"
+    },
+    {
+      "path": "src/gpu_stub.sv",
+      "sha256": "9acad4624ecc579f7486434925affda41ea046317fd476719131d50fa5834847",
+      "role": "dut_stub"
+    },
+    {
+      "path": "src/compute_ref_model.sv",
+      "sha256": "449df2755c63206d4e4d46bae8191e6ec54c40ddbf18ae17f3505f9cafb17d11",
+      "role": "scoreboard_oracle"
+    },
+    {
+      "path": "src/wp_compute_sva.sv",
+      "sha256": "5725f99e858eade9e65b37abb388238754f831dd93967fa664b65c649a5d8956",
+      "role": "sva_properties"
+    },
+    {
+      "path": "src/wp_compute_tb_top.sv",
+      "sha256": "cb650fbc7983224f3874fd7834dfbcd4aee5d1e53f2796a1426343fd0f762b31",
+      "role": "tb_top"
+    },
+    {
+      "path": "src/wp_compute_tb_main.cpp",
+      "sha256": "804bcdb9ebed422195b30f129795f9289bbee3d3fdf65573b4ee777123fa47c9",
+      "role": "verilator_harness"
+    },
+    {
+      "path": "src/wp_compute.f",
+      "sha256": "70722b6eba462b66a2b48d61e7133326f30723c55a33f8e0db4094ef44a38526",
+      "role": "file_list"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "TC-COMPUTE-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "description": "Single dispatch: write full descriptor + FIRE, await completion, verify busy\u21920, exactly-once, no scoreboard errors.",
+      "requirements": [
+        "SYS-048",
+        "SYS-053"
+      ],
+      "verdict": "pass",
+      "sim_time_fs": 155000
+    },
+    {
+      "test_id": "TC-COMPUTE-002",
+      "kind": "directed",
+      "seed_policy": null,
+      "description": "STATUS register visibility: verify STATUS[0] (gpu_busy) reads non-zero within 50 cycles of FIRE, verifying CDC propagation and REV-F-003. FAILS: STATUS reads 0 \u2014 finding F-COMPUTE-STATUS-CDC.",
+      "requirements": [
+        "SYS-027",
+        "SYS-028"
+      ],
+      "verdict": "fail",
+      "sim_time_fs": 357000,
+      "finding_ref": "F-COMPUTE-STATUS-CDC"
+    },
+    {
+      "test_id": "TC-COMPUTE-003",
+      "kind": "directed",
+      "seed_policy": null,
+      "description": "Duplicate FIRE rejection (R-CMD-ATOMIC): issue FIRE while GPU busy, expect SLVERR, exactly-once scoreboard passes. FAILS: DUT returns OKAY instead of SLVERR \u2014 finding F-COMPUTE-DUP-FIRE-NO-REJECT.",
+      "requirements": [
+        "SYS-048"
+      ],
+      "verdict": "fail",
+      "sim_time_fs": 549000,
+      "finding_ref": "F-COMPUTE-DUP-FIRE-NO-REJECT"
+    },
+    {
+      "test_id": "TC-COMPUTE-004",
+      "kind": "directed",
+      "seed_policy": null,
+      "description": "Source-ID remap: verify m_axi_awid echoes WG_ID[15:0] on TileLink\u2192AXI4 master path, BID matches AWID (R-SRC-ID-REMAP / SYS-046).",
+      "requirements": [
+        "SYS-046"
+      ],
+      "verdict": "pass",
+      "sim_time_fs": 705000
+    },
+    {
+      "test_id": "TC-COMPUTE-005",
+      "kind": "directed",
+      "seed_policy": null,
+      "description": "Torn descriptor detection: write only partial descriptor (omit WG_SIZEXY, WG_STARTZ), verify scoreboard detects missing fields before FIRE.",
+      "requirements": [
+        "SYS-048"
+      ],
+      "verdict": "pass",
+      "sim_time_fs": 793000
+    },
+    {
+      "test_id": "TC-COMPUTE-006",
+      "kind": "directed",
+      "seed_policy": null,
+      "description": "AXI-Lite backpressure: hold awready=0 for 10 cycles, verify transaction completes correctly.",
+      "requirements": [
+        "SYS-027"
+      ],
+      "verdict": "pass",
+      "sim_time_fs": 835000
+    },
+    {
+      "test_id": "TC-COMPUTE-007",
+      "kind": "directed",
+      "seed_policy": null,
+      "description": "Sequential dispatches: 3 back-to-back full dispatch/completion cycles, verify exactly-once across all 3.",
+      "requirements": [
+        "SYS-048",
+        "SYS-053"
+      ],
+      "verdict": "pass",
+      "sim_time_fs": 1239000
+    },
+    {
+      "test_id": "TC-COMPUTE-008",
+      "kind": "random",
+      "seed_policy": "fixed",
+      "seed": 42,
+      "description": "Random stress: 5 random dispatches with varying WG_ID and descriptor fields, verify exactly-once and source-ID remap for all.",
+      "requirements": [
+        "SYS-046",
+        "SYS-048",
+        "SYS-053"
+      ],
+      "verdict": "pass",
+      "sim_time_fs": 1767000
+    },
+    {
+      "test_id": "TC-COMPUTE-009",
+      "kind": "directed",
+      "seed_policy": null,
+      "description": "First-fault payload structural: verify 168-bit first_fault_evt_payload port is present and driven (non-X), structural check for M01 aggregator interface.",
+      "requirements": [
+        "SYS-027",
+        "SYS-028"
+      ],
+      "verdict": "pass",
+      "sim_time_fs": 1923000
+    }
+  ],
+  "checkers": [
+    "compute_ref_model",
+    "wp_compute_sva"
+  ],
+  "coverage_model": {
+    "bins": [
+      {
+        "covergroup": "cg_csr_addr",
+        "description": "AXI-Lite CSR address coverage \u2014 all 22 doorbell descriptor fields plus FIRE and STATUS",
+        "bins": [
+          {
+            "name": "DB_WG_ID",
+            "addr": "12'h000"
+          },
+          {
+            "name": "DB_NUM_WFPM",
+            "addr": "12'h004"
+          },
+          {
+            "name": "DB_WF_SIZE",
+            "addr": "12'h008"
+          },
+          {
+            "name": "DB_METAPTR_LO",
+            "addr": "12'h00C"
+          },
+          {
+            "name": "DB_METAPTR_HI",
+            "addr": "12'h010"
+          },
+          {
+            "name": "DB_PCHBASE_LO",
+            "addr": "12'h014"
+          },
+          {
+            "name": "DB_PCHBASE_HI",
+            "addr": "12'h018"
+          },
+          {
+            "name": "DB_LDMBASE_LO",
+            "addr": "12'h01C"
+          },
+          {
+            "name": "DB_LDMBASE_HI",
+            "addr": "12'h020"
+          },
+          {
+            "name": "DB_WG_SIZEX",
+            "addr": "12'h024"
+          },
+          {
+            "name": "DB_WG_SIZEY",
+            "addr": "12'h028"
+          },
+          {
+            "name": "DB_WG_SIZEZ",
+            "addr": "12'h02C"
+          },
+          {
+            "name": "DB_WFCNT",
+            "addr": "12'h030"
+          },
+          {
+            "name": "DB_WGSZ_FLATX",
+            "addr": "12'h034"
+          },
+          {
+            "name": "DB_WGSZ_FLATY",
+            "addr": "12'h038"
+          },
+          {
+            "name": "DB_WGSZ_FLATZ",
+            "addr": "12'h03C"
+          },
+          {
+            "name": "DB_WG_STARTX",
+            "addr": "12'h040"
+          },
+          {
+            "name": "DB_WG_STARTY",
+            "addr": "12'h044"
+          },
+          {
+            "name": "DB_WG_STARTZ",
+            "addr": "12'h048"
+          },
+          {
+            "name": "DB_VGPR_SIZEPM",
+            "addr": "12'h04C"
+          },
+          {
+            "name": "DB_FIRE",
+            "addr": "12'h050"
+          },
+          {
+            "name": "STATUS_REG",
+            "addr": "12'h100"
+          }
+        ]
+      },
+      {
+        "covergroup": "cg_bresp",
+        "description": "AXI-Lite write response encoding: OKAY (normal) and SLVERR (error conditions)",
+        "bins": [
+          {
+            "name": "BRESP_OKAY",
+            "value": "2'b00"
+          },
+          {
+            "name": "BRESP_SLVERR",
+            "value": "2'b10"
+          }
+        ]
+      },
+      {
+        "covergroup": "cg_gpu_busy",
+        "description": "GPU busy signal transitions: idle\u2192busy\u2192idle and stable busy",
+        "bins": [
+          {
+            "name": "IDLE_TO_BUSY",
+            "transition": "0\u21921"
+          },
+          {
+            "name": "BUSY_STABLE",
+            "value": "1"
+          },
+          {
+            "name": "BUSY_TO_IDLE",
+            "transition": "1\u21920"
+          },
+          {
+            "name": "IDLE_STABLE",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "covergroup": "cg_axi4_wr",
+        "description": "AXI4 master write channel: AW phase, W phase, B phase, and full transaction",
+        "bins": [
+          {
+            "name": "AW_HANDSHAKE",
+            "event": "awvalid && awready"
+          },
+          {
+            "name": "W_HANDSHAKE",
+            "event": "wvalid && wready"
+          },
+          {
+            "name": "B_HANDSHAKE",
+            "event": "bvalid && bready"
+          },
+          {
+            "name": "FULL_WR_CYCLE",
+            "event": "AW+W+B all in one dispatch"
+          }
+        ]
+      },
+      {
+        "covergroup": "cg_first_fault",
+        "description": "First-fault payload output: zero (no fault) vs non-zero (fault event)",
+        "bins": [
+          {
+            "name": "FF_ZERO",
+            "condition": "first_fault_evt_payload == 0"
+          },
+          {
+            "name": "FF_NONZERO",
+            "condition": "first_fault_evt_payload != 0"
+          }
+        ]
+      },
+      {
+        "covergroup": "cg_status_rdata",
+        "description": "STATUS register read data: all-zero vs non-zero (busy/rsp visible)",
+        "bins": [
+          {
+            "name": "STATUS_ZERO",
+            "condition": "rdata == 0"
+          },
+          {
+            "name": "STATUS_NONZERO",
+            "condition": "rdata != 0"
+          }
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "id": "EXCL-COMPUTE-001",
+        "target": "frozen GPGPU core internals (rtl/gpgpu/**, 287 modules)",
+        "rationale": "Frozen-core internals are outside the WP-COMPUTE denominator per PACKAGE_WRITE_SCOPE and FROZEN_CORE_READ_ONLY policies. Coverage of internal GPU micro-architecture is the responsibility of the GPU IP owner, not this package.",
+        "approval_required": true,
+        "approval_owner": "bba-verif-coverage"
+      },
+      {
+        "id": "EXCL-COMPUTE-002",
+        "target": "SLVERR path (cg_bresp.BRESP_SLVERR)",
+        "rationale": "TC-003 demonstrates DUT does NOT return SLVERR on duplicate FIRE (finding F-COMPUTE-DUP-FIRE-NO-REJECT). The SLVERR bin is structurally reachable but behaviorally blocked by the RTL bug. Exclusion pending RTL fix or waiver.",
+        "approval_required": true,
+        "approval_owner": "bba-verif-coverage"
+      },
+      {
+        "id": "EXCL-COMPUTE-003",
+        "target": "cg_status_rdata.STATUS_NONZERO",
+        "rationale": "TC-002 demonstrates STATUS register reads 0 during GPU activity (finding F-COMPUTE-STATUS-CDC). The non-zero STATUS bin is blocked by the CDC propagation defect. Exclusion pending RTL fix.",
+        "approval_required": true,
+        "approval_owner": "bba-verif-coverage"
+      }
+    ]
+  },
+  "watchdog_timeout_s": 60
+}

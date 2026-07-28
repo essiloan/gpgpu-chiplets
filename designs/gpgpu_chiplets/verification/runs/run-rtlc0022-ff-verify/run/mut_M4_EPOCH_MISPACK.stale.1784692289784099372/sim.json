@@ -1,0 +1,8 @@
+{
+  "job_id": "mut-M4-sim",
+  "command": ["/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M4_EPOCH_MISPACK/Vtb_mutation_m11"],
+  "shell": false, "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M4_EPOCH_MISPACK", "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M4_EPOCH_MISPACK",
+  "expect_rc": 0
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "packages": [
+    {
+      "package_id": "WP-DRAM",
+      "scope": "Real M14 dram_stack_controller + M15 dram_stack_blackbox; B/R FIFO stress (depth 8/24); 8 RTL-stage negative mutations (M1..M8) incl head-overwrite/early-credit/FIFO-depth-1; exactly-one terminal response; AXI BVALID/RVALID stability SVA; retire-by-unique-token; T9 tag_wrap witness-attribution fix + T18 random_stress driver",
+      "change_authority": "editable",
+      "interfaces": [
+        "s_axi_* (1024b AXI4 slave)",
+        "tsv_* (wide-TSV native master)",
+        "b_fifo_cnt",
+        "wr_pending",
+        "r_fifo_cnt",
+        "AXI_TXN_SLOTS"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/**"
+      ]
+    },
+    {
+      "package_id": "WP-COMPUTE",
+      "scope": "Compute-path E2E; gpgpu_subsystem_wrapper (M08) + gpgpu_tl_to_axi_adapter; first-fault 168-bit reachability from M01 aggregator through 14 producers / 7 legs; source/ID remap (16-entry scoreboard); frozen GPU.sv is read-only black box (excluded from denominator)",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_launch_doorbell",
+        "tl_*",
+        "axi_gpgpu_*",
+        "first_fault_evt_payload[151:0]",
+        "first_fault_envelope[167:0]"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-COMPUTE/**"
+      ]
+    },
+    {
+      "package_id": "WP-CTRL",
+      "scope": "Control-plane ingress (ctrl_ingress_mux M03 + axil_ctrl_fabric_1m2s); CSR bank; security_policy_agent; DFT lifecycle; JTAG TAP (M16/M17); exactly-one active owner; quiescent handover; LOCKED safe-status-only",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi_lite",
+        "jtag_tck",
+        "test_mode",
+        "scan_en",
+        "lifecycle_state"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-CTRL/**"
+      ]
+    },
+    {
+      "package_id": "WP-CLK",
+      "scope": "clock_reset_manager + 4\u00d7500 MHz async domains (clk_sys/clk_gpgpu/clk_mem/clk_hipi); reset order sys\u2192hipi\u2192mem\u2192gpgpu; reset_epoch bump; CDC-01..09 (M09/M12/M13 bridges); drain/stale-response; OCC for scan; MMMC schema evidence",
+      "change_authority": "editable",
+      "interfaces": [
+        "clk_sys",
+        "clk_gpgpu",
+        "clk_mem",
+        "clk_hipi",
+        "rst_sys_n",
+        "rst_gpgpu_n",
+        "rst_mem_n",
+        "rst_hipi_n",
+        "ref_clk",
+        "jtag_tck"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-CLK/**"
+      ]
+    },
+    {
+      "package_id": "WP-LINK",
+      "scope": "HIPI endpoint + CDC (M11/M12); Packet/CN/CRC9/ARQ (no ECC10/FEC); duplicate-transport cached completion; HIP/CN mapping; PHY blackbox loopback (cdc-07 \u2014 tbd/OI-HIPI-001)",
+      "change_authority": "editable",
+      "interfaces": [
+        "hipi_*",
+        "cn_*",
+        "crc9",
+        "arq_*"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-LINK/**"
+      ]
+    },
+    {
+      "package_id": "WP-SYS",
+      "scope": "System-level E2E coverage (SYS-001..081 mutual-exclusion); firewall default-deny + aperture overlap scan; topology; boot sequence; cross-WP integration smoke; 6 E2E scenarios end-to-end",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_chiplet_top",
+        "firewall_*",
+        "aperture_*"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-SYS/**"
+      ]
+    }
+  ]
+}

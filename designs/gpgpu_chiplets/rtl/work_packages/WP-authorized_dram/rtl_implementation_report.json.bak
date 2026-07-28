@@ -1,0 +1,96 @@
+{
+  "artifact_type": "rtl_implementation_report",
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784122203",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-15T00:00:00Z",
+  "ended_at": "2026-07-15T00:01:00Z",
+  "rtl_candidate_id": null,
+  "work_package_id": "WP-authorized_dram",
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+    "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv"
+  ],
+  "changed_files": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/work_packages/WP-authorized_dram/rtl_implementation_report.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "module_trace": [
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §3.2"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §4.1"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §4.2"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §4.3"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §4.4"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §5.1"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §5.2"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §5.3"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §6.1"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §6.2"},
+    {"module": "dram_stack_controller", "requirement_id": "MAS M14 §6.3"},
+    {"module": "dram_stack_blackbox",   "requirement_id": "MAS M15 §2.1"},
+    {"module": "dram_stack_blackbox",   "requirement_id": "MAS M15 §2.2"},
+    {"module": "dram_stack_blackbox",   "requirement_id": "MAS M15 §2.3"},
+    {"module": "dram_stack_blackbox",   "requirement_id": "MAS M15 §2.4"},
+    {"module": "dram_stack_blackbox",   "requirement_id": "MAS M15 §2.5"},
+    {"module": "dram_stack_blackbox",   "requirement_id": "MAS M15 §2.6"},
+    {"module": "dram_stack_blackbox",   "requirement_id": "MAS M15 §2.7"},
+    {"module": "dram_stack_blackbox",   "requirement_id": "MAS M15 §2.8"}
+  ],
+  "unresolved_assumptions": [],
+  "findings": [
+    {
+      "severity": "blocking",
+      "category": "write_gate_conflict",
+      "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "line": null,
+      "evidence": "bb-hook-verif-write-scope.sh PreToolUse hook exits 2 for any Write|Edit targeting designs/*/rtl/dram/**. Pattern at line 40 is unconditional — no RTL-stage bypass exists. The RTL write-scope hook (bb-hook-rtl-write-scope.sh) only hard-denies rtl/gpgpu/**; rtl/dram/** would be allowed by it (no ownership manifest on disk, so fail-open applies). Conflict is solely in bb-hook-verif-write-scope.sh.",
+      "rationale": "Hook comment says authorized DRAM RTL changes go through the RTL stage, but the implementation blocks all callers uniformly.",
+      "suggested_action": "In bb-hook-verif-write-scope.sh, add an ownership-manifest check before blocking rtl/dram/** — if rtl_ownership.py check-write returns allowed for the calling work package, pass through. Alternatively, scope the rtl/dram freeze guard to verif-stage agent context only (BB_VERIF_STAGE_WORKER env var set by bba-guru-verification). The fix is confined to .claude/hooks/bb-hook-verif-write-scope.sh line 40.",
+      "blocking": true
+    },
+    {
+      "severity": "blocking",
+      "category": "write_gate_conflict",
+      "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv",
+      "line": null,
+      "evidence": "Same hook block as dram_stack_controller.sv. Both M14 and M15 targets are in designs/gpgpu_chiplets/rtl/dram/ and hit the unconditional pattern in bb-hook-verif-write-scope.sh.",
+      "rationale": "See finding for dram_stack_controller.sv.",
+      "suggested_action": "Same fix. Once hook is corrected, RTL bodies produced in this session can be written without further design changes.",
+      "blocking": true
+    }
+  ],
+  "failure": {
+    "class": "WRITE_GATE_CONFLICT",
+    "code": "VERIF_SCOPE_HOOK_UNCONDITIONAL_DRAM_BLOCK",
+    "owner": "harness-maintainer"
+  },
+  "change_request": {
+    "kind": "hook-fix",
+    "target_owner": "harness-maintainer",
+    "rationale": "bb-hook-verif-write-scope.sh line 40 blocks designs/*/rtl/dram/** unconditionally, preventing the authorized RTL implementer from writing M14/M15. Fix: add ownership-manifest bypass before the freeze guard, identical to the pattern already used in bb-hook-rtl-write-scope.sh for the ownership-manifest layer."
+  },
+  "lesson_candidates": [
+    {
+      "kind": "pitfall",
+      "title": "verif-write-scope hook blocks authorized RTL implementer on rtl/dram/**",
+      "evidence_paths": [
+        ".claude/hooks/bb-hook-verif-write-scope.sh"
+      ],
+      "candidate_scope": "WP-authorized_dram"
+    }
+  ],
+  "attempt": {
+    "stage_attempt": 1,
+    "design_iteration": 0
+  },
+  "input_ids": {
+    "work_package_id": "WP-authorized_dram"
+  }
+}

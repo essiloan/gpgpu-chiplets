@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-generated_io",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Author 3 module(s) into set 'generated_io' (scoped-write: rtl/io/**)",
+  "assigned_modules": [
+    "axi_mem_fabric_2m1s",
+    "hipi_endpoint",
+    "hipi_mem_cdc_bridge"
+  ],
+  "allowed_write_paths": [
+    "rtl/io/**"
+  ],
+  "read_only_deps": [
+    "rtl/gpgpu/**",
+    "cbb/rtl/gpgpu_chiplets_cbb.sv",
+    "architecture/**",
+    "mas/**"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "per_module_lint",
+      "target": "axi_mem_fabric_2m1s",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "axi_mem_fabric_2m1s",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "axi_mem_fabric_2m1s",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "hipi_endpoint",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "hipi_endpoint",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "hipi_endpoint",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "hipi_mem_cdc_bridge",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "hipi_mem_cdc_bridge",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "hipi_mem_cdc_bridge",
+      "must": "matches_mas"
+    }
+  ],
+  "concurrency_group": "generated_io",
+  "depends_on": [],
+  "owner_worker": null,
+  "mas_excerpt_refs": [],
+  "status": "completed"
+}

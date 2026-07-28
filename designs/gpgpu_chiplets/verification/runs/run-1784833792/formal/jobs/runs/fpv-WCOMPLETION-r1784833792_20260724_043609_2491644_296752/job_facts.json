@@ -1,0 +1,15 @@
+{
+  "failure_class": "timeout",
+  "retry": {
+    "auto_retry": false,
+    "handling": "preserve wave/seed, classify"
+  },
+  "timed_out": true,
+  "missing_outputs": [
+    "MISSING_OR_EMPTY:/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/WCOMPLETION/logs/fpv_summary.txt"
+  ],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/jobs/runs/fpv-WCOMPLETION-r1784833792_20260724_043609_2491644_296752",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/jobs/runs/fpv-WCOMPLETION-r1784833792_20260724_043609_2491644_296752/replay.sh"
+}

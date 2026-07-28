@@ -1,0 +1,13 @@
+{
+  "job_id": "rtlc0022-m11-build",
+  "command": [
+    "/home/s8/.local/bin/iverilog",
+    "-g2012", "-Wno-IMPLICIT", "-Wno-WIDTH", "-Wno-UNOPTFLAT", "-Wno-INFO",
+    "-o", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/tb_m11.vvp",
+    "-f", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/src/file_list_m11.f"
+  ],
+  "shell": false, "cwd": "/home/s8/Babel", "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/job_logs",
+  "expect_rc": 0
+}

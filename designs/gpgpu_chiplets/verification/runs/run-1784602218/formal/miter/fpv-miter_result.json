@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "fpv-miter",
+    "test_id": "fpv-miter-RTL-C-0018-miter",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0018",
+    "command_digest": "29dc369f00bc70c0305fcab401067e3c98956bb592a0a99e235aa47321f357e9",
+    "started_at": "2026-07-21T04:46:15.047991+00:00",
+    "ended_at": "2026-07-21T05:01:15.063337+00:00",
+    "timeout_s": 900,
+    "process_return_code": 124,
+    "signal": null,
+    "compile_status": "pass",
+    "elaboration_status": "pass",
+    "simulation_status": "fail",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/formal/miter/jg_proj_miter_job_logs/fpv-miter_20260721_124615_1596891_645739",
+  "failure_class": "timeout",
+  "retry": {
+    "auto_retry": false,
+    "handling": "preserve wave/seed, classify"
+  },
+  "missing_outputs": []
+}

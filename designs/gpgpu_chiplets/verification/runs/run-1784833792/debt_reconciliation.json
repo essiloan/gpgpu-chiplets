@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "debt_reconciliation_ledger",
+  "design": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784831425",
+  "run_tag": "run-1784831425",
+  "rtl_candidate_id": "RTL-C-0030",
+  "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "predecessor": "RTL-C-0027",
+  "authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "generated_at": "2026-07-23T18:32:13.813659+00:00",
+  "policy": {
+    "no_debt_disappears": true,
+    "every_item_must_be_classified": "superseded | reproduced_resolved | resolved | open | not_run | interrupted",
+    "evidence_reference_required": true,
+    "typed_debt_only_via_external_authorization": true,
+    "self_authorization_forbidden": true
+  },
+  "items": [
+    {
+      "id": "G_BIND",
+      "kind": "per-index bit-ghost membership lemma",
+      "category": "formal",
+      "state_history": [
+        {
+          "round": "RTL-C-0018",
+          "status": "not_run",
+          "evidence": "verification/runs/run-1784602218/formal/formal_fanin.json"
+        },
+        {
+          "round": "RTL-C-0021",
+          "status": "open_falsified",
+          "evidence": "verification/runs/run-1784662084/formal/verif_formal_report.json#carried_open_debt[0]"
+        }
+      ],
+      "carried_since": "RTL-C-0018",
+      "must_prove": true,
+      "machine_evidence_prior": "0 CEX to depth ~85 across prior rounds; not machine-PROVEN",
+      "binding": "WCOMPLETION g_gbind[N].genblk1.GBIND_LEMMA_0 series",
+      "c30_status_pre_test": "open",
+      "rtl_c30_obligation": "must_prove \u2014 formal worker must prove on RTL-C-0030 byte-identical M14/M15"
+    },
+    {
+      "id": "P4_CREDIT_CONSERVATION",
+      "kind": "credit-conservation invariant",
+      "category": "formal",
+      "state_history": [
+        {
+          "round": "RTL-C-0018",
+          "status": "not_run",
+          "evidence": "verification/runs/run-1784602218/formal/formal_fanin.json"
+        },
+        {
+          "round": "RTL-C-0021",
+          "status": "open_undetermined",
+          "evidence": "verification/runs/run-1784662084/formal/verif_formal_report.json#carried_open_debt[1]"
+        }
+      ],
+      "carried_since": "RTL-C-0018",
+      "must_prove": true,
+      "machine_evidence_prior": "true-but-not-machine-proven (k-induction incomplete within budget)",
+      "binding": "wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION",
+      "c30_status_pre_test": "open",
+      "rtl_c30_obligation": "must_prove; M14/M15 byte-identical to C27/C18 \u2014 same proof obligation"
+    },
+    {
+      "id": "A_NO_MW2_COLLISION",
+      "kind": "no-mutation-MW2 write-collision assumption",
+      "category": "formal",
+      "state_history": [
+        {
+          "round": "RTL-C-0018",
+          "status": "not_run"
+        },
+        {
+          "round": "RTL-C-0021",
+          "status": "open_undetermined",
+          "evidence": "verification/runs/run-1784662084/formal/verif_formal_report.json#carried_open_debt[2]"
+        }
+      ],
+      "carried_since": "RTL-C-0018",
+      "must_prove": true,
+      "machine_evidence_prior": "true-but-not-machine-proven",
+      "binding": "wp_wcompletion_fpv_top.A_NO_MW2_COLLISION",
+      "c30_status_pre_test": "open",
+      "rtl_c30_obligation": "must_prove"
+    },
+    {
+      "id": "A_NO_MW4_DUEFULL",
+      "kind": "no-mutation-MW4 due-full assumption",
+      "category": "formal",
+      "state_history": [
+        {
+          "round": "RTL-C-0018",
+          "status": "not_run"
+        },
+        {
+          "round": "RTL-C-0021",
+          "status": "open_undetermined",
+          "evidence": "verification/runs/run-1784662084/formal/verif_formal_report.json#carried_open_debt[3]"
+        }
+      ],
+      "carried_since": "RTL-C-0018",
+      "must_prove": true,
+      "machine_evidence_prior": "true-but-not-machine-proven",
+      "binding": "wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL",
+      "c30_status_pre_test": "open",
+      "rtl_c30_obligation": "must_prove"
+    },
+    {
+      "id": "MR1",
+      "kind": "read-path tag_index mutation equivalence",
+      "category": "formal",
+      "state_history": [
+        {
+          "round": "RTL-C-0019",
+          "status": "open_undetermined"
+        },
+        {
+          "round": "RTL-C-0021",
+          "status": "open_undetermined",
+          "evidence": "verification/runs/run-1784662084/formal/verif_formal_report.json#carried_open_debt[4]"
+        }
+      ],
+      "carried_since": "RTL-C-0019",
+      "must_prove": true,
+      "machine_evidence_prior": "UNDETERMINED \u2014 WCMR1 P_ALLOC_NO_LIVE_REUSE trace attempts >3300, >120s/prop; per-property time limit not enforced; wall-clock-terminated",
+      "binding": "WCMR1 wp_wcmr1_fpv_top.P_ALLOC_NO_LIVE_REUSE",
+      "c30_status_pre_test": "open",
+      "rtl_c30_obligation": "must_prove with EXTERNAL wall-clock watchdog + per-property time limit (<=120s)"
+    },
+    {
+      "id": "WCOMPLETION_PARTITION_INTERRUPTED",
+      "kind": "DRAM write-completion partition run-terminated",
+      "category": "formal_run_interruption",
+      "state_history": [
+        {
+          "round": "RTL-C-0021",
+          "status": "open_wall_clock_killed",
+          "evidence": "verification/runs/run-1784662084/formal/verif_formal_report.json#carried_open_debt[5]"
+        }
+      ],
+      "carried_since": "RTL-C-0021",
+      "machine_evidence_prior": "924 props: 460 PROVEN, 59 covered, 2 falsified (carry from RTL-C-0020), 403 undetermined (harvested from jg.log after wall-clock kill at 60min)",
+      "binding": "wp_wcompletion_fpv_top \u2014 M14+M15 byte-identical to RTL-C-0020 (authorized control-equivalent abstraction of M15)",
+      "c30_status_pre_test": "interrupted",
+      "rtl_c30_obligation": "must complete with per-property time limit + external watchdog"
+    },
+    {
+      "id": "WCMR1_PARTITION_INTERRUPTED",
+      "kind": "MR1 mutation partition run-terminated",
+      "category": "formal_run_interruption",
+      "state_history": [
+        {
+          "round": "RTL-C-0021",
+          "status": "open_wall_clock_killed",
+          "evidence": "verification/runs/run-1784662084/formal/verif_formal_report.json#carried_open_debt[6]"
+        }
+      ],
+      "carried_since": "RTL-C-0021",
+      "machine_evidence_prior": "3 props harvested: 2 PROVEN (preconditions), 1 UNDETERMINED (P_ALLOC_NO_LIVE_REUSE \u2014 the actual MR1 task)",
+      "binding": "wp_wcmr1_fpv_top",
+      "c30_status_pre_test": "interrupted",
+      "rtl_c30_obligation": "must complete P_ALLOC_NO_LIVE_REUSE proof"
+    },
+    {
+      "id": "P_ALLOC_NO_LIVE_REUSE",
+      "kind": "MR1 sub-property (read-path free-index reuse)",
+      "category": "formal",
+      "state_history": [
+        {
+          "round": "RTL-C-0021",
+          "status": "open_undetermined",
+          "evidence": "verification/runs/run-1784662084/formal/verif_formal_report.json"
+        }
+      ],
+      "carried_since": "RTL-C-0019",
+      "must_prove": true,
+      "c30_status_pre_test": "open",
+      "rtl_c30_obligation": "must_prove"
+    },
+    {
+      "id": "COVERAGE_THRESHOLDS_90_80_70",
+      "kind": "profile coverage thresholds (line/branch/toggle frozen-core-excluded denominator)",
+      "category": "coverage",
+      "state_history": [
+        {
+          "round": "RTL-C-0008",
+          "status": "blocked"
+        },
+        {
+          "round": "RTL-C-0009",
+          "status": "blocked"
+        },
+        {
+          "round": "RTL-C-0018",
+          "status": "blocked"
+        },
+        {
+          "round": "RTL-C-0020",
+          "status": "blocked"
+        },
+        {
+          "round": "RTL-C-0021",
+          "status": "blocked",
+          "evidence": "verification/runs/run-1784662084/coverage/coverage_holes.json"
+        }
+      ],
+      "carried_since": "RTL-C-0008",
+      "must_meet": {
+        "line": 90,
+        "branch": 80,
+        "toggle": 70,
+        "denominator": "frozen-core-EXCLUDED"
+      },
+      "c30_status_pre_test": "open",
+      "rtl_c30_obligation": "must_meet across all 6 WPs + E2E; no threshold lowering; no exclusion addition; no denominator edit; no fabricated null package"
+    },
+    {
+      "id": "WP_SYS_BUILD_STIMULUS_DEBT",
+      "kind": "WP-SYS/LINK/COMPUTE/CTRL historical build + stimulus gaps",
+      "category": "dynamic",
+      "state_history": [
+        {
+          "round": "RTL-C-0024",
+          "status": "blocked",
+          "evidence": "verification/runs/run-1784733702 \u2014 WP-SYS-COMPILE & WP-SYS-SIM produced evidence"
+        }
+      ],
+      "carried_since": "RTL-C-0024",
+      "c30_status_pre_test": "open",
+      "rtl_c30_obligation": "all 6 WPs must build cleanly under RTL-C-0030 with full stimulus for AW/AR firewall, lifecycle, CDC, E2E"
+    },
+    {
+      "id": "REV_006_VERIFICATION_OBLIGATIONS",
+      "kind": "RTL-C-0030 handoff functional/formal/mutation obligations (REV-006)",
+      "category": "handoff",
+      "state_history": [
+        {
+          "round": "RTL-C-0030",
+          "status": "open",
+          "evidence": "designs/gpgpu_chiplets/.handoff/ready-for-verification.md"
+        }
+      ],
+      "carried_since": "RTL-C-0030",
+      "c30_status_pre_test": "open",
+      "obligations": {
+        "functional": [
+          "cold-boot",
+          "reset-release",
+          "warm-reset",
+          "fault-reset",
+          "epoch",
+          "lifecycle",
+          "compatibility",
+          "firewall-6-apertures-AW",
+          "firewall-6-apertures-AR",
+          "denied-holes",
+          "POR",
+          "!lifecycle_valid",
+          "DEV-TEST-LOCKED",
+          "compat-pass-fail",
+          "policy-transitions",
+          "legal-post-compat-DRAM",
+          "denied-DECERR-SLVERR",
+          "AXI-backpressure-burst-completion",
+          "CDC-20-async",
+          "CDC-20-reset-skew",
+          "CDC-20-repeated",
+          "CDC-20-source-dest-reset",
+          "M08-launch_gate",
+          "14-producer-7-leg-first-fault",
+          "canonical-168-bit",
+          "priority",
+          "stale-epoch-rejection",
+          "exactly-once-winner-ACK",
+          "no-double-ACK",
+          "conservation",
+          "DRAM-write-read-regression",
+          "M13-mailbox",
+          "FF_ARB",
+          "system-E2E"
+        ],
+        "formal": [
+          "no-firewall-bypass-AW",
+          "no-firewall-bypass-AR",
+          "reset-default-deny",
+          "LOCKED-default-deny",
+          "legal-only-aperture-opening-after-compat",
+          "policy-payload-stability",
+          "coherent-CDC-20-transfer",
+          "denied-request-eventual-termination",
+          "legal-request-progress",
+          "launch_gate-enforcement",
+          "exactly-once-first-fault",
+          "stale-epoch-rejection",
+          "priority-correctness"
+        ],
+        "mutations": [
+          "default_deny-stuck-open",
+          "aperture-enable-ignored",
+          "LOCKED-aperture-open",
+          "POR-window-grant",
+          "launch_gate-bypass",
+          "ack-to-non-winner",
+          "stale-epoch-accept",
+          "double-ack",
+          "decode-miss-no-DECERR",
+          "policy-deny-no-SLVERR",
+          "AW-only-bypass",
+          "AR-only-bypass",
+          "non-atomic-CDC-policy",
+          "aperture-before-compat",
+          "legal-post-compat-incorrectly-denied",
+          "first-fault-wrong-slice-code",
+          "missing-winner-latch",
+          "repeated-ACK",
+          "stale-epoch",
+          "priority-inversion"
+        ],
+        "critical_regression_guard": "post-boot + compat legal DRAM access MUST be ACCEPTED (REV-001 firewall default_deny polarity fix)"
+      }
+    },
+    {
+      "id": "M02_005_EPOCH_REVISE",
+      "kind": "architect-owned epoch policy REVISE \u2014 needs normative successor",
+      "category": "architect_owned",
+      "state_history": [
+        {
+          "round": "RTL-C-0023",
+          "status": "deferred_REVISE"
+        }
+      ],
+      "carried_since": "RTL-C-0023",
+      "owner": "architecture",
+      "c30_status_pre_test": "open",
+      "note": "Verification cannot resolve; routing-architecture if blocks"
+    },
+    {
+      "id": "M01_004_LIFECYCLE_STRAP_REV_002",
+      "kind": "M01 lifecycle_strap fail-open REV-002",
+      "category": "architect_owned",
+      "state_history": [
+        {
+          "round": "RTL-C-0023",
+          "status": "deferred_REV_002"
+        }
+      ],
+      "carried_since": "RTL-C-0023",
+      "owner": "architecture",
+      "c30_status_pre_test": "open"
+    },
+    {
+      "id": "M01_011_STALE_EPOCH_GUARDS",
+      "kind": "stale-epoch clear guards DEFERRED",
+      "category": "architect_owned",
+      "state_history": [
+        {
+          "round": "RTL-C-0023",
+          "status": "deferred"
+        }
+      ],
+      "carried_since": "RTL-C-0023",
+      "owner": "architecture",
+      "c30_status_pre_test": "open"
+    },
+    {
+      "id": "GAP_07_AUDIT_LOG_INGRESS",
+      "kind": "audit-log ingress DEFERRED",
+      "category": "architect_owned",
+      "state_history": [
+        {
+          "round": "RTL-C-0023",
+          "status": "deferred"
+        }
+      ],
+      "carried_since": "RTL-C-0023",
+      "owner": "architecture",
+      "c30_status_pre_test": "open"
+    },
+    {
+      "id": "GAP_09_DIE_CHAIN_TOPOLOGY",
+      "kind": "die-chain topology DEFERRED",
+      "category": "architect_owned",
+      "state_history": [
+        {
+          "round": "RTL-C-0023",
+          "status": "deferred"
+        }
+      ],
+      "carried_since": "RTL-C-0023",
+      "owner": "architecture",
+      "c30_status_pre_test": "open"
+    },
+    {
+      "id": "M12_DUAL_DOMAIN_REV_004",
+      "kind": "M12 dual-domain first-fault split REV-004 LOW",
+      "category": "architect_owned",
+      "state_history": [
+        {
+          "round": "RTL-C-0023",
+          "status": "deferred_LOW"
+        }
+      ],
+      "carried_since": "RTL-C-0023",
+      "owner": "architecture",
+      "c30_status_pre_test": "open"
+    },
+    {
+      "id": "M05_FIRST_FAULT_MAILBOX_DEBT",
+      "kind": "M05 legacy 168-bit snapshot mailbox interface F-RTL-C-0023-01",
+      "category": "architect_owned",
+      "state_history": [
+        {
+          "round": "RTL-C-0023",
+          "status": "deferred_F-RTL-C-0023-01"
+        }
+      ],
+      "carried_since": "RTL-C-0023",
+      "owner": "architecture",
+      "c30_status_pre_test": "open"
+    },
+    {
+      "id": "PINMISSING_92_ADJUDICATION",
+      "kind": "92 PINMISSING warnings (slang) \u2014 per-instance/port/authority/tie-off/defer record + downstream consequence adjudication",
+      "category": "static",
+      "state_history": [
+        {
+          "round": "RTL-C-0030",
+          "status": "open",
+          "evidence": "designs/gpgpu_chiplets/rtl/reports/rtl_static_report.json \u2014 static worker must adjudicate each"
+        }
+      ],
+      "carried_since": "RTL-C-0030",
+      "c30_status_pre_test": "open",
+      "c30_obligation": "each warning classified; any unconnected C9-required security/firewall/lifecycle/status/first-fault port is a BLOCKING RTL defect"
+    }
+  ],
+  "summary": {
+    "total_items": 19,
+    "by_category": {
+      "formal": 6,
+      "formal_run_interruption": 2,
+      "coverage": 1,
+      "dynamic": 1,
+      "handoff": 1,
+      "architect_owned": 6,
+      "static": 1,
+      "internal_handoff_obligation": 1
+    },
+    "must_prove_open_pre_test": 6,
+    "blocked_categories": [
+      "formal",
+      "coverage",
+      "dynamic",
+      "static-PINMISSING"
+    ],
+    "rtl_c30_obligations": "All must_prove formal items must be re-attempted fresh on RTL-C-0030; coverage thresholds 90/80/70 must be met; all 6 WPs + E2E must build+run; 92 PINMISSING must be adjudicated; 20 mutations must FAIL (canonical PASSes)."
+  }
+}

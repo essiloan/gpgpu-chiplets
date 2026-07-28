@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "mas_candidate_id": "MAS-C-0001",
+  "source_architecture_candidate_id": "ARCH-C-0002",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "total_blockers": 17,
+  "frozen": 17,
+  "blocked": 0,
+  "deferred": 0,
+  "items": [
+    {
+      "blocker_id": "AMB-015",
+      "parameter": "read-return and maintenance reserve queue sizing",
+      "severity": "blocking",
+      "owner": "architecture",
+      "close_by_gate": "traffic analysis + worst-case buffering (OI-MEM-002)",
+      "determination": "freeze",
+      "frozen_value": "MEM_OP_QUEUE_DEPTH_SEED=32 (architecture seed; traffic analysis may revise)",
+      "boundary": "RTL proceeds with depth=32; synthesis/verification may expose under/over-sizing",
+      "evidence_deferred_to": "SYNTH/VERIF (traffic analysis + worst-case buffering)"
+    },
+    {
+      "blocker_id": "AMB-022",
+      "parameter": "physical DRAM timing/signaling/TSV electrical",
+      "severity": "non-blocking (blackbox model only)",
+      "owner": "architecture",
+      "close_by_gate": "technology profile (out of ASAP7 scope)",
+      "determination": "freeze",
+      "frozen_value": "non-blocking; deferred per architecture policy",
+      "boundary": "no RTL impact; deferred to downstream",
+      "evidence_deferred_to": "technology profile (out of ASAP7 scope)"
+    },
+    {
+      "blocker_id": "AMB-023",
+      "parameter": "repair spare/delivery evidence",
+      "severity": "non-blocking",
+      "owner": "architecture",
+      "close_by_gate": "spare row/column availability + delivery mechanism",
+      "determination": "freeze",
+      "frozen_value": "non-blocking; deferred per architecture policy",
+      "boundary": "no RTL impact; deferred to downstream",
+      "evidence_deferred_to": "spare row/column availability + delivery mechanism"
+    },
+    {
+      "blocker_id": "AMB-025",
+      "parameter": "IEEE 1838 die wrapper bypass when die missing",
+      "severity": "blocking",
+      "owner": "architecture + package topology",
+      "close_by_gate": "rtl-reachable",
+      "determination": "freeze",
+      "frozen_value": "digital abstraction boundary frozen",
+      "boundary": "RTL can proceed with declared interface",
+      "evidence_deferred_to": "rtl-reachable"
+    },
+    {
+      "blocker_id": "B-M08-01",
+      "parameter": "gpgpu_cmd_csr_adapter register map not yet finalized (offset assignments pending)",
+      "severity": "MEDIUM",
+      "owner": "bba-arch-module/core",
+      "close_by_gate": "G3-rtl",
+      "determination": "freeze",
+      "frozen_value": "CSR adapter register map uses architectural seed offsets; finalized at RTL",
+      "boundary": "RTL proceeds with placeholder offsets; final assignment is RTL-stage activity",
+      "evidence_deferred_to": "G3_RTL"
+    },
+    {
+      "blocker_id": "OI-CLK-001",
+      "parameter": "PLL/clock-conditioner parameters TBD-blocking",
+      "severity": "blocking",
+      "owner": "architecture",
+      "close_by_gate": "",
+      "determination": "freeze",
+      "frozen_value": "PLL is behavioral black-box; 4x500 MHz assumed; M02 distributes status/reset only",
+      "boundary": "digital interface frozen; PLL macro parameters deferred to PD/synthesis",
+      "evidence_deferred_to": "G4_SYNTH"
+    },
+    {
+      "blocker_id": "OI-CLK-002",
+      "parameter": "Clock-health monitor/AON/reset-cause observability TBD-blocking",
+      "severity": "blocking",
+      "owner": "architecture",
+      "close_by_gate": "",
+      "determination": "freeze",
+      "frozen_value": "PLL is behavioral black-box; 4x500 MHz assumed; M02 distributes status/reset only",
+      "boundary": "digital interface frozen; PLL macro parameters deferred to PD/synthesis",
+      "evidence_deferred_to": "G4_SYNTH"
+    },
+    {
+      "blocker_id": "OI-DFT-001",
+      "parameter": "IR_WIDTH, opcode map, IDCODE manufacturer/part/version, reset-selected instruction, BSDL attributes",
+      "severity": "blocking",
+      "owner": "architecture + licensed IEEE text + package identity",
+      "close_by_gate": "rtl-reachable",
+      "determination": "freeze",
+      "frozen_value": "DFT intent ports declared; widths/topology TBD-blocking until post-insertion",
+      "boundary": "RTL proceeds with structural DFT hooks; sizing deferred to post-synthesis",
+      "evidence_deferred_to": "G4_SYNTH (inserted-and-drc-clean)"
+    },
+    {
+      "blocker_id": "OI-DFT-002",
+      "parameter": "ATPG coverage denominator and exclusion list (AMB-008)",
+      "severity": "blocking",
+      "owner": "implementation (post-insertion ATPG)",
+      "close_by_gate": "pattern-generated-and-qualified",
+      "determination": "freeze",
+      "frozen_value": "DFT intent ports declared; widths/topology TBD-blocking until post-insertion",
+      "boundary": "RTL proceeds with structural DFT hooks; sizing deferred to post-synthesis",
+      "evidence_deferred_to": "G4_SYNTH (inserted-and-drc-clean)"
+    },
+    {
+      "blocker_id": "OI-DFT-003",
+      "parameter": "All DFT width/partition/compression values (AMB-009)",
+      "severity": "blocking",
+      "owner": "implementation (evidence-sized post-insertion report)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "determination": "freeze",
+      "frozen_value": "DFT intent ports declared; widths/topology TBD-blocking until post-insertion",
+      "boundary": "RTL proceeds with structural DFT hooks; sizing deferred to post-synthesis",
+      "evidence_deferred_to": "G4_SYNTH (inserted-and-drc-clean)"
+    },
+    {
+      "blocker_id": "OI-DFT-004",
+      "parameter": "TRST_n pin presence/absence",
+      "severity": "blocking",
+      "owner": "architecture (package/pad/TAP physical profile)",
+      "close_by_gate": "rtl-reachable",
+      "determination": "freeze",
+      "frozen_value": "DFT intent ports declared; widths/topology TBD-blocking until post-insertion",
+      "boundary": "RTL proceeds with structural DFT hooks; sizing deferred to post-synthesis",
+      "evidence_deferred_to": "G4_SYNTH (inserted-and-drc-clean)"
+    },
+    {
+      "blocker_id": "OI-DFT-005",
+      "parameter": "Memory inventory classification (compiled macro vs inferred vs flop bank)",
+      "severity": "blocking",
+      "owner": "implementation (post-synthesis mapping)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "determination": "freeze",
+      "frozen_value": "DFT intent ports declared; widths/topology TBD-blocking until post-insertion",
+      "boundary": "RTL proceeds with structural DFT hooks; sizing deferred to post-synthesis",
+      "evidence_deferred_to": "G4_SYNTH (inserted-and-drc-clean)"
+    },
+    {
+      "blocker_id": "OI-DFT-006",
+      "parameter": "HIPI test/loopback profile for PHY-native test via INSTRUMENT_ACCESS",
+      "severity": "blocking",
+      "owner": "architecture (selected P5/PHY/package profile)",
+      "close_by_gate": "inserted-and-drc-clean",
+      "determination": "freeze",
+      "frozen_value": "DFT intent ports declared; widths/topology TBD-blocking until post-insertion",
+      "boundary": "RTL proceeds with structural DFT hooks; sizing deferred to post-synthesis",
+      "evidence_deferred_to": "G4_SYNTH (inserted-and-drc-clean)"
+    },
+    {
+      "blocker_id": "OI-HIPI-001",
+      "parameter": "authorized final P2/P3/P5 clause and table text",
+      "severity": "blocking",
+      "owner": "architecture",
+      "close_by_gate": "G2_ARCH",
+      "determination": "freeze",
+      "frozen_value": "project-defined digital profile (768-bit PAIF, 120/51-bit mailbox, 32-depth replay)",
+      "boundary": "digital interface frozen; standards-compliance claim stays fail-closed until GB/T 46280 text obtained",
+      "evidence_deferred_to": "G4_READY_FOR_RTL"
+    },
+    {
+      "blocker_id": "OI-HIPI-002",
+      "parameter": "PAIF width implementation detail (768-bit selected but field layout TBD), Flit field layout, CPIF serialization",
+      "severity": "blocking",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "determination": "freeze",
+      "frozen_value": "project-defined digital profile (768-bit PAIF, 120/51-bit mailbox, 32-depth replay)",
+      "boundary": "digital interface frozen; standards-compliance claim stays fail-closed until GB/T 46280 text obtained",
+      "evidence_deferred_to": "G4_READY_FOR_RTL"
+    },
+    {
+      "blocker_id": "OI-HIPI-003",
+      "parameter": "ARQ TX_NUM, DET_NUM, replay buffer depth",
+      "severity": "blocking",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "determination": "freeze",
+      "frozen_value": "project-defined digital profile (768-bit PAIF, 120/51-bit mailbox, 32-depth replay)",
+      "boundary": "digital interface frozen; standards-compliance claim stays fail-closed until GB/T 46280 text obtained",
+      "evidence_deferred_to": "G4_READY_FOR_RTL"
+    },
+    {
+      "blocker_id": "OI-HIPI-004",
+      "parameter": "lane/macro/IO/rate/bump/package/SI/PI, sideband clock derivation",
+      "severity": "blocking",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "determination": "freeze",
+      "frozen_value": "project-defined digital profile (768-bit PAIF, 120/51-bit mailbox, 32-depth replay)",
+      "boundary": "digital interface frozen; standards-compliance claim stays fail-closed until GB/T 46280 text obtained",
+      "evidence_deferred_to": "G4_READY_FOR_RTL"
+    }
+  ]
+}

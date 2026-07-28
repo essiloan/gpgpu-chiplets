@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784311272",
+  "rtl_candidate_id": "RTL-C-0012",
+  "plan_id": "c0b6722527a3a9c869dd9b75ee8f318d2494a3a0667f055165681c97b1fc3710",
+  "denominator_check": {
+    "this_run_denominator": 81,
+    "in_scope_mapped": 63,
+    "downstream_evidence": 17,
+    "blocked_by_authority": 1,
+    "delta_vs_c0009": 0,
+    "note": "RTL-C-0012 is scope-stable vs RTL-C-0009: same 81 requirements, same 317 modules, single-file change in dram_stack_controller.sv"
+  },
+  "completeness_checks": [
+    {
+      "check": "all_81_reqs_mapped",
+      "pass": true,
+      "detail": "81/81"
+    },
+    {
+      "check": "no_unmapped_in_scope",
+      "pass": true,
+      "detail": "63 in-scope all have WP+testpoints"
+    },
+    {
+      "check": "dft_ppa_pkg_kpi_external_tagged",
+      "pass": true,
+      "detail": "17 tagged downstream-evidence (DFT/PPA/PKG/KPI external owners)"
+    },
+    {
+      "check": "no_uvm_override",
+      "pass": true,
+      "detail": "methodology=directed_sva_scoreboard_no_uvm (from profile, ADR-009)"
+    },
+    {
+      "check": "frozen_gpgpu_excluded",
+      "pass": true,
+      "detail": "EXC-FROZEN-GPGPU-CORE in profile coverage_scope.denominator_exclusions"
+    },
+    {
+      "check": "four_clock_package",
+      "pass": true,
+      "detail": "WP-CLK: clk_sys/clk_gpgpu/clk_mem/clk_hipi 4x500MHz + 9 CDC crossings CDC-01..09"
+    },
+    {
+      "check": "six_e2e_present",
+      "pass": true,
+      "detail": "all 6 E2E retained: ['E2E-COLD-BOOT', 'E2E-MODEL-PROVISION', 'E2E-KERNEL-LAUNCH', 'E2E-DECODE-EXEC', 'E2E-COMPLETION-READBACK', 'E2E-DRAIN-CANCEL-RESET']"
+    },
+    {
+      "check": "disjoint_write_sets",
+      "pass": true,
+      "detail": "work/WP-<id>/** unique per package (6 non-overlapping write scopes)"
+    },
+    {
+      "check": "no_threshold_conflict",
+      "pass": true,
+      "detail": "profile sole authority: line=90 branch=80 toggle=70; no seed/traceability conflict"
+    },
+    {
+      "check": "m11_partial_boundary",
+      "pass": true,
+      "detail": "WP-LINK explicitly excludes Flit/ARQ/PHY; only lifecycle/CRC9/replay/768b-PAIF/fail-closed"
+    },
+    {
+      "check": "m17_m18_parameterized",
+      "pass": true,
+      "detail": "DFT_PROFILE_EVIDENCE_VALID=0; M17/M18 downstream-evidence tagged"
+    },
+    {
+      "check": "rtl_c0009_fixes_testpointed",
+      "pass": true,
+      "detail": "A->WP-DRAM init-deadlock; B/C->WP-COMPUTE doorbell+CDC; D->WP-CTRL source-ID-remap"
+    },
+    {
+      "check": "rtl_c0012_fixes_testpointed",
+      "pass": true,
+      "detail": "D-001->WP-DRAM: capture_on_accept/stability_during_occupied/retire_on_completion/no_overwrite_full_slot; 8W->WP-DRAM: eight_w_bound/same_cycle_collision; NBA->WP-DRAM: id_length_conservation; D-002->WP-COMPUTE+WP-SYS: 14-producer x 7-leg x 168b coverage obligation"
+    },
+    {
+      "check": "sys077_blocked",
+      "pass": true,
+      "detail": "SYS-077 blocked-by-authority: SW external deliverable; evidence gate G5_VERIF"
+    },
+    {
+      "check": "sys080_downstream",
+      "pass": true,
+      "detail": "SYS-080 downstream-evidence gate G7_SYNTH; low_power_physical_owner is synthesis stage"
+    },
+    {
+      "check": "rtl_candidate_bound",
+      "pass": true,
+      "detail": "RTL-C-0012 candidate_digest=d-c653360bc1ee1e671e180ebb; all output paths bound to run-1784311272"
+    },
+    {
+      "check": "file_not_in_filelist",
+      "pass": true,
+      "detail": "DRAM_AXI_VIP.sv and tb_DRAM_AXI_VIP.sv are verification-IP/TB (excluded from product-RTL file_list.f). cbb/rtl/gpgpu_chiplets_cbb.sv is in file_list.f at designs/gpgpu_chiplets/cbb/rtl/. 306-file RTL-C-0012 manifest closure verified by compile_plan.py digest check (exit 0). dram_stack_controller.sv sha256=2995b4ac5916332a5e74ed2187fc55618a8ec4cd4d9200cda2eebcfd87e15cca (997 lines, D-001/8W/NBA fixes)."
+    }
+  ],
+  "threshold_conflicts": [],
+  "blockers": [],
+  "warnings": [
+    "SYS-077 blocked-by-authority (SW runtime external deliverable)",
+    "SYS-080 downstream-evidence G7_SYNTH (power/thermal owner is synthesis stage)"
+  ],
+  "rtl_c0012_new_must_prove_properties": {
+    "D001_slot_alloc": [
+      "capture_on_accept",
+      "stability_during_occupied",
+      "retire_on_completion",
+      "no_overwrite_full_slot"
+    ],
+    "8W_backpressure": [
+      "eight_w_bound",
+      "same_cycle_collision"
+    ],
+    "NBA_decomposition": [
+      "id_length_conservation"
+    ],
+    "D002_first_fault_reachability": {
+      "coverage_denominator": "14 producers x 7 legs x 168-bit envelope",
+      "work_packages": [
+        "WP-DRAM",
+        "WP-COMPUTE",
+        "WP-SYS"
+      ],
+      "per_producer_obligations": "per-producer event_epoch; M09/M12 dual-domain split; M11 HIPI CDC leg"
+    }
+  },
+  "no_fabrication_attestation": "no req/mapping/package/digest/status fabricated; all outputs from compile_plan.py exit-0 run"
+}

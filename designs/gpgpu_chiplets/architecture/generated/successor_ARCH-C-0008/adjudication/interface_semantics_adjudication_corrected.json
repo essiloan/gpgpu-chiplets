@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "interface_semantics_adjudication_corrected",
+  "supersedes": "interface_semantics_adjudication.json (sha 49162b3f) — reopened as a connection-graph/port-surface correction round",
+  "status": "PRE_DECISION_EVIDENCE_ONLY",
+  "design_name": "gpgpu_chiplets",
+  "round": "ARCH-C-0008 connection-graph/port-surface correction + interface re-adjudication",
+  "adjudicated_at": "2026-07-23",
+  "authority_note": "Verdicts from the SEALED ARCH-C-0008 bytes (immutable, digest d-4ab1ae13a5dbf8eb725b9c11). RTL is non-authoritative implementation evidence only. NO consumer inferred from producer width. ARCH-C-0008 NOT edited; canonical mas.json fa77ab3a / PRD.md 4739ad76 unchanged; no RTL/CBB edit; nothing promoted; no successor created.",
+
+  "graph_endpoint_validator": {
+    "script": "graph_endpoint_validator.py",
+    "edges_validated": 70,
+    "raw_line_items": 83,
+    "checks": ["source-module-exists", "dest-module-exists", "source-port-declared-output-or-alias",
+               "dest-port-declared-input-or-alias", "direction-sanity", "width-agreement",
+               "domain-sanity", "duplicate-drivers", "unconsumed-normative-outputs (reverse)",
+               "undriven-required-security-inputs (reverse)"],
+    "alias_policy": "endpoint resolved ONLY via explicit contract declaration: a literal scalar port OR a declared bundle alias whose constituent channel scalars exist. Undeclared bulk_gate/epoch_in/lifecycle_state/DFT/AXI labels are REJECTED (ghost) unless channel-backed (then graded MEDIUM alias-convention).",
+    "mutation_suite": "test_validator_mutations.py 8/8 (missing-endpoint, wrong-direction, undeclared-bundle-alias, unconsumed-security-gate, absent-lifecycle-edge, ghost-epoch-edge, count-preserving-substitution + baseline-clean)"
+  },
+
+  "new_findings_denominator": {
+    "note": "SEPARATE denominator — NOT folded into the 24-item Phase-1 Contract-gap set, NOT into the 159 RTL-C-0027 findings. Register: new_findings_register.json.",
+    "class_count": 10, "tally": {"P0": 2, "HIGH": 5, "MEDIUM": 3},
+    "classes": [
+      {"id": "GAP-GRAPH-05-SECURITY-GATE-GHOST", "sev": "P0", "members": "CONN-019/020/021", "detail": "launch_gate->M08, bulk_gate->M10, firewall_enable->M04 all target UNDECLARED sink inputs"},
+      {"id": "GAP-GRAPH-06-M04-FIREWALL-DANGLING", "sev": "P0", "members": "M04.firewall_default_deny, firewall_aperture_enable[6]", "detail": "no graph source; firewall policy never delivered to any consumer"},
+      {"id": "GAP-GRAPH-02-FF-NETWORK-PORTSURFACE", "sev": "HIGH", "members": "CONN-022..033 + M01.ff_leg0..6", "detail": "first-fault fan-in graph-only; producer name variants + M01 declares no ff_legN inputs; M06/M07/M10 declare no first-fault output"},
+      {"id": "GAP-GRAPH-03-STATUS-ALIAS-M03", "sev": "HIGH", "members": "CONN-015,060-068", "detail": "M03 status sources are name-mismatched; some backed under another name, some genuinely absent"},
+      {"id": "GAP-GRAPH-04-EPOCH-SINK-ABSENT", "sev": "HIGH", "members": "CONN-034..047", "detail": "epoch_in absent on 10/14 dests; M02 obligation ('exclude M01/M15/M17/M18') contradicts graph (includes M16+M18, excludes M15+M17)"},
+      {"id": "GAP-GRAPH-07-M04-DEBUG-DFT-DANGLING", "sev": "HIGH", "members": "M04.dft_enable/jtag_bus_grant/audit_log_*/debug_auth_ok", "detail": "no graph source; fail-closed cannot be certified until replacement path graph-complete"},
+      {"id": "GAP-GRAPH-08-LIFECYCLE-EDGE-ABSENT", "sev": "HIGH", "members": "M16/M17/M18/M05 .lifecycle_state, M16.auth_result", "detail": "consumer inputs declared but NO producer edge from M04 (undriven-input sweep)"},
+      {"id": "GAP-GRAPH-01-AXI-BUNDLE-ALIAS", "sev": "MEDIUM", "members": "CONN-001..012", "detail": "bundle labels not declared as aliases, but 15-66 constituent scalars exist (naming-convention gap, not missing hardware)"},
+      {"id": "GAP-GRAPH-09-JTAG-DIECHAIN-GHOST", "sev": "MEDIUM", "members": "CONN-059", "detail": "die_chain_tdi declared on NEITHER M18 (has stack_tdi) nor M17 (has instrument_tdr_*)"},
+      {"id": "GAP-GRAPH-10-DIRECTION-ERRORS", "sev": "MEDIUM", "members": "CONN-068,069", "detail": "top-boundary pins (M01.irq output-as-dest, M01.lifecycle_strap input-as-source) need an explicit top-boundary direction convention"}
+    ]
+  },
+
+  "re_adjudication_M03": {
+    "rule_applied": "An unconnected request or ack is NOT a realized handshake. The 3 C8-added *_ack INPUTS (dram_init_ack, hipi_retrain_ack, gpgpu_scoped_reset_ack) are WITHDRAWN as realized handshake acks — no producer OUTPUT drives them and no complete producer/CDC/failure protocol is authorized. Existing completion-STATUS paths are PRESERVED.",
+    "withdraw_c8_acks": {
+      "verdict": "WITHDRAWN (revert to fail-closed obligation, not a handshake)",
+      "ports": ["M03.dram_init_ack", "M03.hipi_retrain_ack", "M03.gpgpu_scoped_reset_ack"],
+      "basis": "No M14/M11/M08/M09 ack OUTPUT exists; the acks are unwired inputs. Calling them a realized req/ack would be a false handshake. They remain fail-closed architecture obligations pending a complete producer+CDC+failure-timeout protocol (see the prior adjudication's acceptance predicates).",
+      "note": "This does NOT edit ARCH-C-0008 (immutable); it is an adjudication that the sealed *_ack inputs are NOT to be counted as realized until a successor authorizes the full protocol."
+    },
+    "preserved_status_paths": {
+      "note": "These are the OPERATIVE completion signals and MUST be preserved. They are wired (CONN-060,062,064,065,066) but use graph source names that differ from producer output names (GAP-GRAPH-03) — a naming reconciliation, NOT a removal.",
+      "dram_init": "M14.init_done -> (CDC-05 clk_mem->clk_sys) -> M03.dram_init_valid (CONN-060) [backed]",
+      "hipi": "M11.link_state_o[4] + paif readiness -> M03.hipi_link_state/hipi_u0_ready (CONN-062/064, clk_hipi->clk_sys) [backed by link_state_o; hipi_profile_match/hipi_u0_ready have no exact producer output = MISSING-PORT]",
+      "gpgpu": "M08 exposes only gpu_busy; M03.gpgpu_wrapper_ready/gpgpu_wg_done (CONN-065/066) have NO exact M08 producer output = MISSING-PORT; gpgpu_fault backed by M08.first_fault path"
+    },
+    "per_request_classification": {
+      "dram_init_req": {"verdict": "EVIDENCE_DEFERRED", "request_output_status": "CONNECTED (M03.dram_init_req is a declared output; but its consumer M14 has no dram_init_req input — the REQUEST edge itself is not in the graph)", "detail": "completion via init_done/dram_init_valid preserved; ack withdrawn; needs M14 ack output + init/refresh-deadlock timeout (OI-MEM-004)"},
+      "hipi_retrain_req": {"verdict": "EVIDENCE_DEFERRED", "request_output_status": "declared output, no M11 consumer input edge", "detail": "completion via link_state_o preserved; ack withdrawn; needs M11 retrain protocol + PHY evidence"},
+      "gpgpu_scoped_reset_req": {"verdict": "EVIDENCE_DEFERRED", "request_output_status": "declared output, no M08/M09 consumer input edge", "detail": "partial status (gpu_busy) preserved; ack withdrawn; needs dual-domain aggregator + M09 clk_mem->clk_sys CDC + drain-timeout NAK"}
+    }
+  },
+
+  "re_adjudication_firewall_SYS009": {
+    "requirement": "SYS-009: 'Every host-visible memory path shall pass through a reset-default-deny static address firewall; only fixed baseline apertures may be opened after compatibility and policy checks.'",
+    "principle": "An UNCONSUMED enable is NOT enforcement.",
+    "enforcement_point": {
+      "policy_owner": "M04 security_policy_agent (clk_sys): firewall_default_deny (w1, 'always 1 from POR; SW cannot clear'), firewall_aperture_enable[6] ('per-aperture fixed enable; opened only after compat pass')",
+      "physical_enforcement_fabric": "M10 axi_mem_fabric_2m1s (clk_mem) at AW/AR-accept — fabric_fatal_cause_o + error_response {decode_miss->DECERR, policy_deny_or_service_fault->SLVERR}. Per data_flow §9 + memory_ownership_and_firewall §5/§8.",
+      "host_visible_paths": ["GPGPU mem adapter (M08->M09->M10->M14 DRAM aperture)", "HIPI bulk adapter (M11->M12->M10->M14)", "control-plane (M06->M07->M05/M08 CSR pages)"]
+    },
+    "gap": {
+      "verdict": "P0_BLOCKING (unresolved; NOT enforcement today)",
+      "CONN-020": "M03.bulk_gate -> M10.bulk_gate: M10 declares NO bulk_gate input (nor any firewall/aperture/decode-enable input). Sink port ABSENT. Also crosses clk_sys->clk_mem with NO domain_crossing annotation (missing CDC).",
+      "CONN-021": "M03.firewall_enable -> M04.firewall_enable: M04 declares NO firewall_enable input. Sink port ABSENT.",
+      "M04_firewall_outputs": "firewall_default_deny + firewall_aperture_enable[6] have NO graph source edge (dangling). The policy never reaches M10.",
+      "consequence": "The reset-default-deny firewall is NOT wired to its enforcement fabric. M10's internal DECERR/SLVERR decode exists, but the M04 aperture/deny policy that SYS-009 requires is unconsumed. Host-visible DRAM + control apertures have no proven policy-driven gate."
+    },
+    "resolution_requirements_for_a_successor": {
+      "enforcement_point": "M10 fabric at AW/AR-accept (DRAM aperture) + the control-fabric decoder (M06/M07) for CSR pages",
+      "add_ports": "M10 +firewall input surface (aperture_enable[6] + default_deny + decision) OR a decode-policy input; M04 firewall outputs wired to it",
+      "reset_default": "deny (firewall_default_deny=1 from POR, SW cannot clear) — must be the M10 reset state",
+      "compatibility_opening": "apertures opened only after SYS-036 two-stage compat pass (link-local profile, then identity-page validation) — before launch page / DRAM bulk aperture opens",
+      "cdc": "clk_sys (M04) -> clk_mem (M10): a dedicated sys->mem control CDC (cdc_rdc_matrix currently has only the generic CDC-05 sys->mem control direction; no named firewall crossing)",
+      "error_mapping": "decode miss -> DECERR; policy deny -> SLVERR; map into fabric_fatal_cause_o (SECURITY=001) without bit reuse",
+      "acceptance_predicate": "every host-visible path (GPGPU/HIPI-bulk/control) has a machine-checkable gate: from POR, all apertures DENY; an access to a non-enabled aperture returns DECERR/SLVERR + first-fault; an aperture opens ONLY after the SYS-036 compat latch; M04 firewall_aperture_enable[k] connects to the M10 gate for aperture k. Keep P0-BLOCKING until proven for EVERY host-visible path."
+    }
+  },
+
+  "re_adjudication_DFT_JTAG": {
+    "lifecycle_auth_edges": {
+      "verdict": "HIGH — absent authority edges; fail-closed NOT yet certifiable",
+      "detail": "M16.lifecycle_state + M16.auth_result + M17.lifecycle_state + M18.lifecycle_state are declared consumer INPUTS, but M04.lifecycle_state fans ONLY to M03 (CONN-013) + M06 (CONN-014). No edge delivers lifecycle/auth to M16/M17/M18. (M05.lifecycle_state also undriven.) Required: add M04.lifecycle_state -> {M16,M17,M18,M05} and M04.debug_auth_ok/auth -> M16 edges, with declared sink ports (they exist) and TCK/clk_sys CDC where needed.",
+      "epoch_in_dft": "CONN-046 (M16.epoch_in) + CONN-047 (M18.epoch_in) target NON-EXISTENT sink ports AND contradict M02's obligation ('exclude M17/M18'). Resolve: either remove the M16/M18 epoch edges (align to the 'exclude DFT' obligation) or declare epoch_in inputs — but the obligation says DFT is excluded, so the edges are ghosts to be removed, not ports to add."
+    },
+    "dft_enable_termination": {
+      "verdict": "NORMATIVE_FAIL_CLOSED — CONDITIONAL, NOT YET CERTIFIED",
+      "condition": "Acceptable ONLY after (a) the replacement path lifecycle_state->M16/M17 is graph-complete (currently ABSENT, GAP-08) AND (b) LOCKED-deny is machine-checkable end-to-end. Today neither holds: the lifecycle edges are missing, so 'DFT disabled outside TEST' cannot be verified at the graph level. Hold as HIGH until the lifecycle edges are added.",
+      "machine_checkable_predicate": "M17/M16 DFT-active => lifecycle_state==TEST; under LOCKED, dft_enable==0 AND no destructive DFT mode reachable. Requires the lifecycle edge to exist."
+    },
+    "jtag_bus_grant_termination": {
+      "verdict": "NORMATIVE_FAIL_CLOSED — CONDITIONAL, NOT YET CERTIFIED",
+      "condition": "Replacement path is sysdbg_access_grant->M06 (CONN-070, sink declared) — that IS graph-complete. M04 obligation 'LOCKED: jtag_bus_grant always 0' is a literal machine-checkable predicate. BUT M16's LOCKED ownership deny (ingress_owner_jtag / lifecycle gating) depends on M16.lifecycle_state which is UNDRIVEN (GAP-08). So LOCKED-deny is machine-checkable at M04 but NOT end-to-end at M16 until the lifecycle edge exists. Hold as HIGH-conditional.",
+      "machine_checkable_predicate": "lifecycle_state==LOCKED => jtag_bus_grant==0 AND M16 never becomes ingress owner. First conjunct provable at M04; second needs the M16 lifecycle edge."
+    },
+    "die_chain": {
+      "verdict": "MEDIUM — ghost edge", "detail": "CONN-059 die_chain_tdi on neither endpoint; the real inter-die serial ports are M18.stack_tdi/stack_tdo + the instrument_tdr network (M16/M17/M18) which have NO graph edges. Reconcile the DFT chain graph to declared ports."
+    }
+  },
+
+  "audit_log_verdict": {
+    "verdict": "EVIDENCE_DEFERRED (unchanged)",
+    "binding": "M05 sealed CSR RDL (RTLDEF-M05-004) + audit overflow/loss policy. M05 declares no audit ingress; CSR_PAGE_4_RAS_AUDIT is snapshot-driven not M04-pushed. Acceptance: M05 audit input pair + CSR_PAGE_4 record layout in sealed RDL + explicit overflow (sticky-flag lossy OR backpressured) policy."
+  },
+
+  "corrected_decision_matrix": [
+    {"item": "M03 dram_init_req/ack", "verdict": "EVIDENCE_DEFERRED", "correction": "ack WITHDRAWN as realized handshake; status path preserved"},
+    {"item": "M03 hipi_retrain_req/ack", "verdict": "EVIDENCE_DEFERRED", "correction": "ack WITHDRAWN; status path preserved"},
+    {"item": "M03 gpgpu_scoped_reset_req/ack", "verdict": "EVIDENCE_DEFERRED", "correction": "ack WITHDRAWN; partial status preserved"},
+    {"item": "firewall_aperture_enable / SYS-009", "verdict": "P0_BLOCKING", "correction": "upgraded from NORMATIVE_FAIL_CLOSED: unconsumed enable != enforcement; M10 has no gate; policy dangling; CONN-020/021 ghost. Blocks until every host-visible path has a proven gate."},
+    {"item": "dft_enable", "verdict": "NORMATIVE_FAIL_CLOSED (conditional/HIGH)", "correction": "termination NOT certifiable: replacement lifecycle edge to M16/M17 ABSENT (GAP-08)"},
+    {"item": "audit_log", "verdict": "EVIDENCE_DEFERRED", "correction": "unchanged; bound to M05 RDL + overflow policy"},
+    {"item": "jtag_bus_grant", "verdict": "NORMATIVE_FAIL_CLOSED (conditional/HIGH)", "correction": "M04-side predicate holds; M16 end-to-end LOCKED-deny needs the absent lifecycle edge"}
+  ],
+
+  "negative_mutations": [
+    "NM-1 missing endpoint -> GHOST_DEST_PORT (M1 PASS)",
+    "NM-2 wrong direction (input used as source) -> DIRECTION_ERROR_SOURCE (M2 PASS)",
+    "NM-3 undeclared bundle alias -> MISSING_SOURCE_PORT (M3 PASS)",
+    "NM-4 unconsumed security gate -> GHOST_SECURITY_GATE_DEST (M4 PASS)",
+    "NM-5 absent lifecycle edge -> undriven-required-input reverse sweep flags M16/M17/M18.lifecycle_state, clears when edges added (M5 PASS)",
+    "NM-6 ghost epoch edge -> GHOST_EPOCH_DEST (M6 PASS)",
+    "NM-7 count-preserving endpoint substitution -> width mismatch caught (WIDTH_ERROR_DEST); proves the validator is not a pure count check (M7 PASS)",
+    "baseline clean edge -> no error (PASS)"
+  ],
+
+  "downstream_rtl_impact": "No RTL/CBB/candidate change authorized. For a future successor: (1) P0 firewall — add M10 firewall/aperture input surface + M04 wiring + sys->mem CDC + reset-default-deny + SYS-036 compat opening; (2) reconcile the connection graph port-surface: declare AXI bundle aliases, fix first-fault port names + M01 ff_legN inputs, add or remove epoch_in per the 'exclude DFT' obligation, add lifecycle/auth edges to M16/M17/M18/M05, fix die_chain_tdi, define top-boundary direction convention; (3) M03 acks stay withdrawn/fail-closed until a full producer+CDC+timeout protocol is authorized.",
+
+  "stop_gate": "CORRECTED_ARCHITECTURE_USER_GATE",
+  "forbidden_this_round": ["create successor candidate", "edit RTL", "edit CBB", "modify ARCH-C-0008", "edit canonical mas/PRD/arch_spec", "promote", "infer consumer from producer width", "fold new findings into the 24-item denominator"]
+}

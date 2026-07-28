@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WP-DRAM-coverage-smoke",
+  "test_id": "WP-DRAM-COV-SMOKE-001",
+  "seed": 1,
+  "backend": "verilator",
+  "candidate_id": "VER-C-RTL-C-0020",
+  "command": ["bash", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-DRAM/run/vobj_cov/cov_build_run.sh", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-DRAM/run/vobj_cov", "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0020/src/rtl/dram", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-DRAM"],
+  "timeout_s": 900
+}

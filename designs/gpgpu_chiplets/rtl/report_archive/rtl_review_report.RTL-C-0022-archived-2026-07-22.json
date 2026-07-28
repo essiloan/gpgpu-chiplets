@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_review_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": "RTL-C-0022",
+  "stage": "review",
+  "worker": "bba-rtl-review",
+  "status": "pass",
+  "evidence_grade": "compile-elaborated",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T03:30:00Z",
+  "rtl_candidate_id": "RTL-C-0022",
+  "rtl_candidate_digest": "d-ca50f23a6d466242c2add562",
+  "baseline_candidate_id": "RTL-C-0021",
+  "attempt": {
+    "stage_attempt": 1,
+    "design_iteration": 8
+  },
+  "input_ids": {
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "compile_profile_id": "profile-gpgpu-no-uvm",
+    "lint_profile_id": "profile-slang-verilator",
+    "work_package_id": "WP-rtlc0022-ff-canonical"
+  },
+  "inputs": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0022/manifest.json"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+      "sha256": "17fa49642ec9126e50226c75bd775d4865c5f0f31a2aaabfd74c98f61513ca2e"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv",
+      "sha256": "7c2aabf1d568a8f336040f1f1a4b29361b34fc5fc6c7aa0aabbe9fb2c1d69fbf"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "sha256": "dc4284d20dcd3f9d1d3ba4abdca3c0e62227a7f83257573e9fc6a6c3bda7d95e"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+      "sha256": "c5d50c4c8a0cfe9f6b317b4e2273aa56581d956cc89eeead369ede8d108b37a6"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "sha256": "9ceace1c06f4c3b23f2281b2e8ff6bb133dcfae9ab2089194b9bcc9d54341fbe"
+    }
+  ],
+  "outputs": [],
+  "tool_evidence": [],
+  "decision_trace_id": null,
+  "failure": {},
+  "change_request": null,
+  "dimensions_checked": [
+    "mas_architecture_alignment",
+    "interface_protocol_semantics",
+    "reset_clock_cdc_intent",
+    "deadlock_backpressure_ordering",
+    "parameter_width_signedness",
+    "security_isolation_fault_response",
+    "dft_jtag_observability",
+    "frozen_boundary_dram_authorization",
+    "cbb_provenance",
+    "traceability_unsupported_assumptions"
+  ],
+  "findings": [
+    {
+      "finding_id": "RTL-C-0022-REV-001",
+      "severity": "low",
+      "category": "first_fault_epoch_surrogate",
+      "owner_package": "implementer",
+      "file": "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv",
+      "line": "312-321",
+      "requirement_id": "first_fault_event.yaml fill_ownership.event_epoch C3I F-01",
+      "evidence": "M11 packs event_epoch_i into envelope[167:152] canonical AND syndrome[39:24] as link_epoch surrogate; link_epoch_q not declared in OI-HIPI stub.",
+      "rationale": "Authority permits M11 to stamp SYSTEM current_epoch into event_epoch. link_epoch_q absence is accepted OI-HIPI deferral; surrogate documented and acceptable.",
+      "suggested_action": "When OI-HIPI-002 unfreezes and link_epoch_q lands, update syndrome[31:16] to carry the real link_epoch.",
+      "blocking": false,
+      "status": "open (deferred to OI-HIPI successor scope)"
+    },
+    {
+      "finding_id": "RTL-C-0022-REV-002",
+      "severity": "low",
+      "category": "first_fault_missing_valid_port",
+      "owner_package": "implementer",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+      "line": "169-177",
+      "requirement_id": "first_fault_event.yaml producer_legs M04 ports valid=m04_first_fault_valid_o",
+      "evidence": "M04 has only first_fault_evt_payload_o (no valid_o / ack_i ports); FF_EPOCH=0 means M01 epoch-nonzero check cannot distinguish real event from reset.",
+      "rationale": "Pre-existing deeper defect. The code-value fix (0xAA to 0x41) is correct and canonical; the missing-valid-port defect is intentionally deferred.",
+      "suggested_action": "Successor scope: add M04 first_fault_evt_valid_o output + epoch stamping + ack loop; requires integrator wiring at M01.",
+      "blocking": false,
+      "status": "open (deferred to M04 valid-port successor scope)"
+    },
+    {
+      "finding_id": "RTL-C-0022-REV-003",
+      "severity": "low",
+      "category": "first_fault_missing_valid_port",
+      "owner_package": "implementer",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "line": "588-596",
+      "requirement_id": "first_fault_event.yaml producer_legs M13 ports valid + ack",
+      "evidence": "M13 has only first_fault_evt_payload_o (no valid_o / ack_i); payload is comb gated on fatal_drain_abort.",
+      "rationale": "Same shape as M04 deferred defect. Code-value fix (0xEF to 0x35) is correct and canonical; deeper port-level handshake deferred. Directed 13/13 + FPV P2+P_gate PROVEN confirm no functional regression.",
+      "suggested_action": "Successor scope: add M13 first_fault_evt_valid_o + ack_i and a stable epoch source.",
+      "blocking": false,
+      "status": "open (deferred to M13 valid-port successor scope)"
+    },
+    {
+      "finding_id": "RTL-C-0022-REV-004",
+      "severity": "low",
+      "category": "first_fault_static_payload_placeholders",
+      "owner_package": "implementer",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": "584-605",
+      "requirement_id": "first_fault_event.yaml producer_legs M08 ports + fill_ownership.launch_sequence",
+      "evidence": "M08 FF_EPOCH_M08=0 static, FF_SEQ_M08=DEAD0008 placeholder, FF_SYNDR_M08=0; one-cycle ff_valid_r pulse.",
+      "rationale": "Code 0x62 + reqid 0xF3 are canonical. Launch_sequence/epoch/syndrome placeholders acceptable for this round. M08 IS functional via m08_ff_valid_sys 2FF path.",
+      "suggested_action": "Successor scope: drive FF_EPOCH from live event_epoch, FF_SEQ from m08_launch_sequence_snapshot_o, enrich syndrome, add producer-side hold-until-ack.",
+      "blocking": false,
+      "status": "open (deferred to M08 enrichment successor scope)"
+    },
+    {
+      "finding_id": "RTL-C-0022-REV-005",
+      "severity": "info",
+      "category": "first_fault_9_producer_deferred_scope",
+      "owner_package": "architect",
+      "file": "n/a (9 modules)",
+      "line": "n/a",
+      "requirement_id": "first_fault_event.yaml producer_legs covers M02/M06/M07/M09/M10/M14/M16/M17/M18",
+      "evidence": "9 producer modules declared in producer_legs have NO first-fault output ports in RTL: M02, M06, M07, M09 (ff as INPUT only), M10, M14 (frozen), M16/M17/M18 (no RTL file).",
+      "rationale": "Out-of-scope per this round UAQ-LINK-01 + Section-2 authorization (M11/M12/M13/M04/M08 only). Authority defines ownership for all 9; defect is RTL contract gap, not arch gap. M14 additionally requires frozen-core change.",
+      "suggested_action": "Successor rounds: (1) M02/M06/M07/M09/M10 - add producer ports per producer_legs; (2) M16/M17/M18 - instantiate as RTL first; (3) M14 - escalate-user for frozen-core unfreeze.",
+      "blocking": false,
+      "status": "open (deferred to 9-producer successor scope; M14 escalate-user)"
+    },
+    {
+      "finding_id": "RTL-C-0022-REV-006",
+      "severity": "info",
+      "category": "m01_aggregator_m14_synthetic_stub",
+      "owner_package": "integrator",
+      "file": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+      "line": "795-805",
+      "requirement_id": "first_fault_event.yaml aggregator.implementation_home.helper_block=m01_first_fault_aggregator",
+      "evidence": "M01 aggregator still carries M14 synthetic-payload stub: code 8'h03 (unauthorized), reqid 8'h0E (unauthorized), 176-bit width mismatch.",
+      "rationale": "M01 is NOT in this round authorized scope. Does not regress the 5 in-scope producer fixes.",
+      "suggested_action": "Successor scope: replace M01 M14 synthetic stub with the real M14 producer bundle once M14 ports are unfrozen (requires escalate-user).",
+      "blocking": false,
+      "status": "open (deferred to M14+M01 successor scope; requires escalate-user)"
+    }
+  ],
+  "scope_note": "RTL-C-0022 = PARTIAL first-fault defect-class closure. In-scope CLOSED: M11/M12/M13/M04/M08 canonical envelope/code fixes (5/14 producers canonical). UAQ-LINK-01 M12 specific defect: CLOSED. Deferred: M02/M06/M07/M09/M10/M14/M16/M17/M18 (9 RTL contract defects; M14 requires escalate-user). 14-producer defect-class: PARTIAL (5/14 closed, 9 deferred). NOT a blocking arch gap.",
+  "summary": {
+    "blocking_findings": 0,
+    "total_findings": 6,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 4,
+      "info": 2
+    },
+    "findings_by_status": {
+      "resolved": 0,
+      "open_deferred": 6
+    }
+  }
+}

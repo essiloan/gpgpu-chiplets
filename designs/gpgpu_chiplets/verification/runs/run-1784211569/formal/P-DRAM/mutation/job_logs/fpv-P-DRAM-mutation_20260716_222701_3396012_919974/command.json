@@ -1,0 +1,23 @@
+{
+  "job_id": "fpv-P-DRAM-mutation",
+  "test_id": "P-DRAM-mutation-RTL-C-0009",
+  "backend": "jaspergold",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/mutation/jg_proj",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/mutation/fpv_mutation.tcl"
+  ],
+  "command_digest": "aac7614eccc46a9032dd8e597719cec0ab9fc08f5cd560605485c8e40aa4f248",
+  "timeout_s": 1800,
+  "candidate_id": "RTL-C-0009-MUTANT",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

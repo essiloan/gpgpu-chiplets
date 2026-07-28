@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-DRAM",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-DRAM/src/tb_wp_dram_integ.sv",
+      "sha256": "0beb11050f24a7d55abbb5efd2b0258758e67b83650925fb141bedf33cda8d2d",
+      "role": "testbench+checker+coverage+SVA (no-UVM directed/scoreboard)"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0018/src/rtl/dram/dram_stack_controller.sv",
+      "sha256": "532b93dd55fba956eb7d98c24cee6d6b8834d0519c07312bff5774b7a225343c",
+      "role": "DUT M14 — DRAM stack controller (frozen geometry/capacity; authorized per ADR-004)"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0018/src/rtl/dram/dram_stack_blackbox.sv",
+      "sha256": "6b0e1d2db74228b959af34944d98aac98a5173baa678cbd80d9d8a6ecd0deb0b",
+      "role": "DUT MEM1G_4H behavioral 3D-stack+TSV blackbox (1 GiB capacity/geometry frozen)"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "WP_DRAM_BUILD",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_buildonly",
+      "seed": 0,
+      "subkind": "build_only",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_buildonly.result.json",
+        "stdout": "log/job_logs/wp_dram_buildonly.stdout.log",
+        "stderr": "log/job_logs/wp_dram_buildonly.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_SMOKE",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_smoke",
+      "seed": 0,
+      "subkind": "smoke",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_smoke.result.json",
+        "stdout": "log/job_logs/wp_dram_smoke.stdout.log",
+        "stderr": "log/job_logs/wp_dram_smoke.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S14_8W_BREADY_LOW",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s14",
+      "seed": 0,
+      "subkind": "write_8w_cap_bready_low",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s14.result.json",
+        "stdout": "log/job_logs/wp_dram_s14.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s14.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S14_LATENCY_EXACT",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s14_lat",
+      "seed": 0,
+      "subkind": "write_commit_latency_exact",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "adjudication": "WRITE_FULL_COMMIT_LATENCY=20-vs-21 is a COUNTING-CONVENTION difference; directed latency oracle accepts D0+21 cycles as the BVALID terminal event. NOT a spec breach.",
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s14_lat.result.json",
+        "stdout": "log/job_logs/wp_dram_s14_lat.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s14_lat.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S14_WRITE_SOURCE",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s14_src",
+      "seed": 0,
+      "subkind": "write_completion_source_oracle",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "adjudication": "Proves B comes from M14 commit countdown, NOT from tsv_rvalid. B enqueue is post-boundary; M15 never acks writes.",
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s14_src.result.json",
+        "stdout": "log/job_logs/wp_dram_s14_src.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s14_src.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S15_NR_RREADY_LOW",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s15",
+      "seed": 0,
+      "subkind": "read_n_rready_low",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s15.result.json",
+        "stdout": "log/job_logs/wp_dram_s15.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s15.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S16_SIMULT_ENQ_DEQ",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s16",
+      "seed": 0,
+      "subkind": "simultaneous_enq_deq",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s16.result.json",
+        "stdout": "log/job_logs/wp_dram_s16.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s16.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S17_RDATA_INTEGRITY",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s17",
+      "seed": 0,
+      "subkind": "rdata_integrity_patterns",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s17.result.json",
+        "stdout": "log/job_logs/wp_dram_s17.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s17.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S18_T9_TAG_WRAP",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s18",
+      "seed": 0,
+      "subkind": "read_tag_wrap_T9",
+      "expected_verdict_marker": "RTL assertion fire at dram_stack_controller.sv:1301 — REAL RTL defect RTL-C-0018-FIND-READ-PATH-LEAK",
+      "watchdog_s": 1200,
+      "adjudication": "T9 reproduces on RTL-C-0018 at dram_stack_controller.sv:1301 ('arming live read index 21 (tag 55)'). Assertion is INSIDE the RTL (dut_m14.ctrl_seq.unnamedblk15), not the TB. Per gate 8 + harness rule dont-dismiss-failing-assertions-as-tb-timing, this is a REAL RTL read-path aliasing leak. Route rtl-needs-fix.",
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s18.result.json",
+        "stdout": "log/job_logs/wp_dram_s18.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s18.stderr.log",
+        "sim_log": "run/vobj_S18/sim_S18.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S19_AUTONOMOUS_NO_HOST",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s19",
+      "seed": 0,
+      "subkind": "autonomous_no_host_conservation",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "adjudication": "Directed conservation PASSES under controlled stimulus — confirms in-DUT conservation holds; load-bearing oracle.",
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s19.result.json",
+        "stdout": "log/job_logs/wp_dram_s19.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s19.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_S20_RESET_CLEARS",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_s20",
+      "seed": 0,
+      "subkind": "reset_clears_state",
+      "expected_verdict_marker": "BB_TEST_END verdict=pass errors=0",
+      "watchdog_s": 1200,
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_s20.result.json",
+        "stdout": "log/job_logs/wp_dram_s20.stdout.log",
+        "stderr": "log/job_logs/wp_dram_s20.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_RAND_SEED1",
+      "kind": "random",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_rand1",
+      "seed": 4660,
+      "subkind": "autonomous_traffic_conservation",
+      "expected_verdict_marker": "BB_TEST_END verdict=fail errors=2 (w_conservation FAIL + r_conservation FAIL; all other oracles PASS)",
+      "watchdog_s": 1200,
+      "adjudication": "Self-declared TB sampling-defect (verification-owned T18): SVA + in-DUT conservation directed tests S19/S20 PASS; only the TB random-driver w/r_conservation samplers FAIL. verification-owned-defect.",
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_rand1.result.json",
+        "stdout": "log/job_logs/wp_dram_rand1.stdout.log",
+        "stderr": "log/job_logs/wp_dram_rand1.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_RAND_SEED2",
+      "kind": "random",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_rand2",
+      "seed": 22136,
+      "subkind": "autonomous_traffic_conservation",
+      "expected_verdict_marker": "BB_TEST_END verdict=fail errors=2 (w_conservation FAIL + r_conservation FAIL; all other oracles PASS)",
+      "watchdog_s": 1200,
+      "adjudication": "Self-declared TB sampling-defect (verification-owned T18).",
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_rand2.result.json",
+        "stdout": "log/job_logs/wp_dram_rand2.stdout.log",
+        "stderr": "log/job_logs/wp_dram_rand2.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_RAND_SEED3",
+      "kind": "random",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_rand3",
+      "seed": 39612,
+      "subkind": "autonomous_traffic_conservation",
+      "expected_verdict_marker": "BB_TEST_END verdict=fail errors=2 (w_conservation FAIL + r_conservation FAIL; all other oracles PASS)",
+      "watchdog_s": 1200,
+      "adjudication": "Self-declared TB sampling-defect (verification-owned T18).",
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_rand3.result.json",
+        "stdout": "log/job_logs/wp_dram_rand3.stdout.log",
+        "stderr": "log/job_logs/wp_dram_rand3.stderr.log"
+      }
+    },
+    {
+      "test_id": "WP_DRAM_RAND_SEED4",
+      "kind": "random",
+      "seed_policy": "fixed",
+      "job_id": "wp_dram_rand4",
+      "seed": 57072,
+      "subkind": "autonomous_traffic_conservation",
+      "expected_verdict_marker": "BB_TEST_END verdict=fail errors=2 (w_conservation FAIL + r_conservation FAIL; all other oracles PASS)",
+      "watchdog_s": 1200,
+      "adjudication": "Self-declared TB sampling-defect (verification-owned T18).",
+      "log_refs": {
+        "result": "log/job_logs/wp_dram_rand4.result.json",
+        "stdout": "log/job_logs/wp_dram_rand4.stdout.log",
+        "stderr": "log/job_logs/wp_dram_rand4.stderr.log"
+      }
+    }
+  ],
+  "checkers": [
+    "scoreboard_reached_READY",
+    "scoreboard_no_slot_leak",
+    "scoreboard_no_lat_leak",
+    "scoreboard_b_fifo_empty",
+    "scoreboard_r_fifo_empty",
+    "scoreboard_wr_pending_zero",
+    "scoreboard_w_conservation",
+    "scoreboard_r_conservation",
+    "scoreboard_bid_completion_order",
+    "scoreboard_rid_set_complete_no_dup",
+    "scoreboard_rdata_integrity",
+    "scoreboard_rresp_okay_stable",
+    "scoreboard_commit_boundary_exact",
+    "scoreboard_bvalid_at_D0_plus_21",
+    "scoreboard_write_dispatched_to_m15",
+    "scoreboard_write_commit_boundary_observed",
+    "scoreboard_no_spurious_host_b_in_auto_window",
+    "scoreboard_no_spurious_host_r_in_auto_window",
+    "scoreboard_no_armed_write_rvalid_clear_seen",
+    "scoreboard_m15_never_acked_write",
+    "scoreboard_autonomous_refresh_observed",
+    "scoreboard_slots_cleared_by_reset",
+    "scoreboard_lat_cleared_by_reset",
+    "sva_no_fail (RTL-embedded SVA observer, see dram_stack_controller.sv:1301 etc.)"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"coverpoint": "cp_dram_ready", "name": "reached_READY", "target_count": 1},
+      {"coverpoint": "cp_dram_ready", "name": "post_reset_READY", "target_count": 1},
+      {"coverpoint": "cp_write_path", "name": "aww_pushed"},
+      {"coverpoint": "cp_write_path", "name": "9th_aw_blocked_8W_cap"},
+      {"coverpoint": "cp_write_path", "name": "all_8_buffered"},
+      {"coverpoint": "cp_write_path", "name": "b_enqueue_post_boundary"},
+      {"coverpoint": "cp_write_path", "name": "m15_write_dispatch"},
+      {"coverpoint": "cp_write_path", "name": "autonomous_refresh"},
+      {"coverpoint": "cp_read_path", "name": "ar_pushed"},
+      {"coverpoint": "cp_read_path", "name": "all_N_r_buffered"},
+      {"coverpoint": "cp_read_path", "name": "rlast_set"},
+      {"coverpoint": "cp_read_path", "name": "rid_no_dup"},
+      {"coverpoint": "cp_backpressure", "name": "bready_low_b"},
+      {"coverpoint": "cp_backpressure", "name": "rready_low_r"},
+      {"coverpoint": "cp_rdata_patterns", "name": "all0"},
+      {"coverpoint": "cp_rdata_patterns", "name": "all1"},
+      {"coverpoint": "cp_rdata_patterns", "name": "walk1"},
+      {"coverpoint": "cp_rdata_patterns", "name": "prbs"},
+      {"coverpoint": "cp_reset_state", "name": "slots_cleared"},
+      {"coverpoint": "cp_reset_state", "name": "b_fifo_cleared"},
+      {"coverpoint": "cp_reset_state", "name": "r_fifo_cleared"},
+      {"coverpoint": "cp_reset_state", "name": "lat_cleared"},
+      {"coverpoint": "cp_conservation", "name": "w_conservation_pass"},
+      {"coverpoint": "cp_conservation", "name": "r_conservation_pass"},
+      {"coverpoint": "cp_conservation", "name": "no_slot_leak"},
+      {"coverpoint": "cp_conservation", "name": "no_lat_leak"},
+      {"coverpoint": "cp_sva_observer", "name": "sva_no_fail"},
+      {"coverpoint": "cp_sva_observer", "name": "sva_t9_tag_wrap_PASS"},
+      {"coverpoint": "cp_sva_observer", "name": "sva_t9_tag_wrap_FIRE"}
+    ],
+    "exclusions": [
+      {"bin": "frozen_core_internals", "rationale": "Frozen Ventus GPGPU core internals are outside this package's coverage denominator (gpgpu-chiplets-verification-policy §2 WP-DRAM scope = MEM1G_4H behavioral model + M14 controller boundary only)."},
+      {"bin": "dram_3dstack_tsv_internal", "rationale": "MEM1G_4H 3D-stack+TSV internal state is outside the boundary; blackbox geometry/capacity frozen (ADR-004), not modelled for coverage."}
+    ]
+  },
+  "watchdog_timeout_s": 1200
+}

@@ -1,0 +1,13 @@
+{
+  "failure_class": "compile_error",
+  "retry": {
+    "auto_retry": false,
+    "handling": "return to test author / RTL owner"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/self_test/wpsys-vlt-lint-coldboot_20260724_033125_2122979_495403",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/self_test/wpsys-vlt-lint-coldboot_20260724_033125_2122979_495403/replay.sh"
+}

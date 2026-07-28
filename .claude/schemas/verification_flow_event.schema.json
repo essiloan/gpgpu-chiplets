@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_flow_event.schema.json",
+  "title": "Verification Flow Event (cadence_harness)",
+  "description": "One append-only line in designs/<name>/verification/events.jsonl — the durable, rebuildable record of every verification state transition; the mutable verification_flow_state.json snapshot is rebuilt from it. Only the event appender writes here (hooks never do — parallel-hook race). Each line carries a monotonic seq + prev_hash for tamper/continuity detection. Mirrors synthesis_flow_event. bba-guru-verification refactor plan §11.3. additionalProperties:false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["seq", "ts", "kind", "prev_hash"],
+  "properties": {
+    "seq": {"type": "integer", "minimum": 1, "description": "Monotonic sequence number; max(existing)+1."},
+    "prev_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "sha256 of the prior journal line; null for seq 1. replay() raises on a broken chain."},
+    "ts": {"type": "string", "description": "ISO8601 UTC timestamp."},
+    "flow_id": {"type": ["string", "null"], "minLength": 1},
+    "kind": {"type": "string", "description": "Typed event name (e.g. STAGE_ACCEPTED, STAGE_FAILED, CANDIDATE_SEALED, FANIN_ACCEPTED, PROMOTED, FLOW_ESCALATED)."},
+    "payload": {"type": "object", "description": "Event-specific body (stage, candidate ids, artifact paths, reason codes)."}
+  }
+}

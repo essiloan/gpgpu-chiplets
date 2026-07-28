@@ -1,0 +1,7 @@
+{
+  "polarity_selfcheck": "canonical_dut_in_MUT_catch_TB",
+  "expected": "verdict=FAIL (canonical DUT has no property violation; TB's MUT_caught assertion should FAIL = oracle inverted correctly)",
+  "actual": "verdict=FAIL",
+  "polarity_ok": true,
+  "explanation": "When canonical M12 is swapped into the MUT-catch TB, the TB's MUT_caught assertion correctly returns FAIL (count=0) because no mutation is present. The meta-gate accepts this polarity: a confirmed-good canonical produces FAIL (not caught) and a known-bad mutation produces PASS (caught), so swapping inputs inverts the verdict."
+}

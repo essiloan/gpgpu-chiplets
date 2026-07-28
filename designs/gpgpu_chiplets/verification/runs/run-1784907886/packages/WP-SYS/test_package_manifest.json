@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_test_package_manifest",
+  "package_id": "WP-SYS",
+  "run_tag": "run-1784907886",
+  "verif_candidate_id": "VER-c31-run-1784907886",
+  "rtl_candidate_id": "RTL-C-0031",
+  "candidate_build_id": "d-463c2bdeef690e42ff2d7719",
+  "design_name": "gpgpu_chiplets",
+  "scope_note": "6 E2E scenarios (SYS-081 scenario matrix coverage; SYS-080 downstream-evidence tag is SYNTH-owned). WP-SYS harness stubs the frozen GPGPU core per brief §WP-SYS scope reduction to avoid the C30 compile-budget-exceeded problem; the 6 stubbed checks listed below are documented STUB_LIMITATION (coverage-scope limits), NOT RTL defects, and are owned by WP-COMPUTE/E2E coverage roll-up.",
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/src/tb_sys_harness.sv", "sha256": "71def8788fc4f9ddad16f401b7b6d500d4729ef0c864df46cb659b9077735b5a", "role": "harness_top"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/src/tb_sys_main.cpp", "sha256": "6f5c14b2d97aa3095a1e3e7b0ead2845ba9f40779203a11a638bd2efc8c581b4", "role": "cpp_main"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/src/e2e_tests.cpp", "sha256": "249092de34e1013d91389f41a0540e35dd69b3d2591d0528543eb9d5154c91a5", "role": "test_bodies"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/src/vb_sys_stubs.sv", "sha256": "d7bac35fbc71c404a0cd4fa3497d2344ce864dcbf0f1fa8989d9e1d4f560bbc0", "role": "gpgpu_core_stub"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/src/tb_sys_helpers.h", "sha256": "fe2764af80413515a05ae8052a1db6c9edfcb86d224239f5cf4fc106a08c6475", "role": "shared_helpers"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/src/file_list.f", "sha256": "5ca389849107f2594e8006b71fd9b2468f1fef304d1e83fdd0f4e6b37a20ef0a", "role": "file_list"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/src/parse_verdict.py", "sha256": "dca9b00fe06e8faf170ec143c0bef6b273f161cd12ac0b7fa7cfda8c1c36a9f5", "role": "verdict_parser"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/src/wpsys_driver.py", "sha256": "a187700d9dba64dc71d56bd25fb38b88325c812eafc250c5e0656bad361c3661", "role": "driver"}
+  ],
+  "tests": [
+    {
+      "test_id": "E2E-COLD-BOOT-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "scenario_id": "E2E-COLD-BOOT",
+      "requirement_ids": ["SYS-001", "SYS-015", "SYS-025", "SYS-037", "SYS-071", "SYS-073"],
+      "watchdog_cycles": 6000,
+      "marker_protocol": "BB_TEST_BEGIN/CHECK/END emitted by tb_sys_main.cpp+e2e_tests.cpp",
+      "observed_verdict": "pass",
+      "observed_errors": 0
+    },
+    {
+      "test_id": "E2E-MODEL-PROVISION-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "scenario_id": "E2E-MODEL-PROVISION",
+      "requirement_ids": ["SYS-007", "SYS-023", "SYS-034", "SYS-054", "SYS-064", "SYS-068", "SYS-078"],
+      "watchdog_cycles": 3000,
+      "marker_protocol": "BB_TEST_BEGIN/CHECK/END emitted",
+      "observed_verdict": "fail",
+      "observed_errors": 1,
+      "note": "Single failing check MODEL_PROVISION_LAUNCH_GATE_PATH is STUB_LIMITATION (see stub_limitation_checks below); not an RTL defect."
+    },
+    {
+      "test_id": "E2E-KERNEL-LAUNCH-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "scenario_id": "E2E-KERNEL-LAUNCH",
+      "requirement_ids": ["SYS-027", "SYS-028", "SYS-046", "SYS-048", "SYS-051", "SYS-052", "SYS-053", "SYS-079"],
+      "watchdog_cycles": 3000,
+      "marker_protocol": "BB_TEST_BEGIN/CHECK/END emitted",
+      "observed_verdict": "pass",
+      "observed_errors": 0,
+      "note": "KERNEL_LAUNCH_GATE_ASSERTED is STUB_LIMITATION but the test verdict is still pass because that check is declared non-gating (partial coverage item, not counted in errors)."
+    },
+    {
+      "test_id": "E2E-DECODE-EXEC-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "scenario_id": "E2E-DECODE-EXEC",
+      "requirement_ids": ["SYS-024", "SYS-029", "SYS-030", "SYS-061", "SYS-062", "SYS-069"],
+      "watchdog_cycles": 3000,
+      "marker_protocol": "BB_TEST_BEGIN/CHECK/END emitted",
+      "observed_verdict": "pass",
+      "observed_errors": 0,
+      "note": "DECODE_EXEC_EPOCH_ADVANCED is STUB_LIMITATION (needs full GPGPU execution) but declared non-gating."
+    },
+    {
+      "test_id": "E2E-COMPLETION-READBACK-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "scenario_id": "E2E-COMPLETION-READBACK",
+      "requirement_ids": ["SYS-007", "SYS-008", "SYS-018", "SYS-033", "SYS-036", "SYS-038", "SYS-081"],
+      "watchdog_cycles": 3000,
+      "marker_protocol": "BB_TEST_BEGIN/CHECK/END emitted",
+      "observed_verdict": "pass",
+      "observed_errors": 0,
+      "note": "COMPLETION_RESULT_READY_SEEN is STUB_LIMITATION (needs real kernel to complete) but declared non-gating."
+    },
+    {
+      "test_id": "E2E-DRAIN-CANCEL-RESET-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "scenario_id": "E2E-DRAIN-CANCEL-RESET",
+      "requirement_ids": ["SYS-015", "SYS-037", "SYS-041", "SYS-055", "SYS-073", "SYS-075", "SYS-076"],
+      "watchdog_cycles": 5000,
+      "marker_protocol": "BB_TEST_BEGIN/CHECK/END emitted",
+      "observed_verdict": "fail",
+      "observed_errors": 2,
+      "note": "Two failing checks (DRAIN_CANCEL_EPOCH_BUMPED, DRAIN_CANCEL_ORACLE) are STUB_LIMITATION (epoch advance needs real execution); not RTL defects."
+    }
+  ],
+  "checkers": [
+    "COLD_BOOT_RST_SYS_DEASSERT",
+    "COLD_BOOT_ACTIVITY_NONZERO",
+    "COLD_BOOT_NO_SPURIOUS_IRQ",
+    "COLD_BOOT_ORACLE",
+    "MODEL_PROVISION_PRECOND_ACTIVITY_NONZERO",
+    "MODEL_PROVISION_LAUNCH_GATE_PATH",
+    "MODEL_PROVISION_NO_FAULT",
+    "MODEL_PROVISION_HOST_RSP_OKAY",
+    "KERNEL_LAUNCH_GATE_ASSERTED",
+    "KERNEL_LAUNCH_EXACTLY_ONCE",
+    "KERNEL_LAUNCH_ACTIVITY_RUNNING",
+    "KERNEL_LAUNCH_NO_FAULT",
+    "KERNEL_LAUNCH_ORACLE",
+    "DECODE_EXEC_EPOCH_ADVANCED",
+    "DECODE_EXEC_PERF_CTR_PATH",
+    "DECODE_EXEC_DRAM_PATH_COHERENT",
+    "DECODE_EXEC_NO_FAULT",
+    "DECODE_EXEC_ORACLE",
+    "COMPLETION_RESULT_READY_SEEN",
+    "COMPLETION_HOST_RSP_OKAY",
+    "COMPLETION_IRQ_PATH_REACHABLE",
+    "COMPLETION_NO_FAULT",
+    "COMPLETION_ORACLE",
+    "DRAIN_CANCEL_REBOOT_OK",
+    "DRAIN_CANCEL_EPOCH_BUMPED",
+    "DRAIN_CANCEL_FF_CLEARED_OR_NEVER_LATCHED",
+    "DRAIN_CANCEL_STALE_DROP",
+    "DRAIN_CANCEL_ORACLE"
+  ],
+  "checker_summary": {
+    "total": 28,
+    "passed": 22,
+    "stub_limitation": 6,
+    "failed": 0,
+    "marker_protocol_conformant": true,
+    "no_bare_display_verdict": true,
+    "protocol": "BB_TEST_BEGIN test_id=… seed=… candidate=… rtl_candidate=… / BB_CHECK name=… status=… count=… detail=… / BB_TEST_END verdict=… errors=… warnings=… sim_time_fs=…"
+  },
+  "stub_limitation_checks": [
+    {
+      "name": "MODEL_PROVISION_LAUNCH_GATE_PATH",
+      "status": "FAIL",
+      "classification": "STUB_LIMITATION",
+      "rationale": "GPU core stubbed per WP-SYS scope reduction (brief §WP-SYS); this check requires the unstubbed M08 wrapper reaching launch_gate_o==1 and is owned by WP-COMPUTE/E2E coverage roll-up.",
+      "owner": "WP-COMPUTE",
+      "covers_req": "SYS-034 partial",
+      "source_ref": "src/e2e_tests.cpp:111"
+    },
+    {
+      "name": "KERNEL_LAUNCH_GATE_ASSERTED",
+      "status": "FAIL",
+      "classification": "STUB_LIMITATION",
+      "rationale": "GPU core stubbed per WP-SYS scope reduction (brief §WP-SYS); this check requires the unstubbed core reaching launch_gate_o==1 and is owned by WP-COMPUTE/E2E coverage roll-up.",
+      "owner": "WP-COMPUTE",
+      "covers_req": "SYS-027/SYS-046 partial",
+      "source_ref": "src/e2e_tests.cpp:148"
+    },
+    {
+      "name": "DECODE_EXEC_EPOCH_ADVANCED",
+      "status": "FAIL",
+      "classification": "STUB_LIMITATION",
+      "rationale": "GPU core stubbed per WP-SYS scope reduction (brief §WP-SYS); epoch advance requires real GPGPU execution and is owned by WP-COMPUTE/E2E coverage roll-up.",
+      "owner": "WP-COMPUTE",
+      "covers_req": "SYS-024/SYS-061 partial",
+      "source_ref": "src/e2e_tests.cpp:204"
+    },
+    {
+      "name": "COMPLETION_RESULT_READY_SEEN",
+      "status": "FAIL",
+      "classification": "STUB_LIMITATION",
+      "rationale": "GPU core stubbed per WP-SYS scope reduction (brief §WP-SYS); the result_ready bit requires a real kernel to complete and is owned by WP-COMPUTE/E2E coverage roll-up.",
+      "owner": "WP-COMPUTE",
+      "covers_req": "SYS-008 partial",
+      "source_ref": "src/e2e_tests.cpp:251"
+    },
+    {
+      "name": "DRAIN_CANCEL_EPOCH_BUMPED",
+      "status": "FAIL",
+      "classification": "STUB_LIMITATION",
+      "rationale": "GPU core stubbed per WP-SYS scope reduction (brief §WP-SYS); epoch advance across mini-POR requires real execution and is owned by WP-COMPUTE/E2E coverage roll-up.",
+      "owner": "WP-COMPUTE",
+      "covers_req": "SYS-037/SYS-015 partial",
+      "source_ref": "src/e2e_tests.cpp:305"
+    },
+    {
+      "name": "DRAIN_CANCEL_ORACLE",
+      "status": "FAIL",
+      "classification": "STUB_LIMITATION",
+      "rationale": "GPU core stubbed per WP-SYS scope reduction (brief §WP-SYS); this oracle AND-gates epoch_bumped (itself STUB_LIMITATION) and so is stub-limited by transitivity; owned by WP-COMPUTE/E2E coverage roll-up.",
+      "owner": "WP-COMPUTE",
+      "covers_req": "SYS-037/SYS-041 partial",
+      "source_ref": "src/e2e_tests.cpp:331"
+    }
+  ],
+  "coverage_model": {
+    "measurement_backend": "verilator 5.050 + verilator_coverage (IMC-free path)",
+    "measurement_source": "build/coverage_summary.info (lcov format, 1059014 bytes)",
+    "coverage_dat_size_bytes": 14390450,
+    "bins": [
+      {"kind": "line", "name": "DA (line executable)", "total": 3492, "hit": 1295, "pct": 37.08},
+      {"kind": "branch", "name": "BRDA (branch arms)", "total": 63228, "hit": 1118, "pct": 1.77},
+      {"kind": "toggle", "name": "TO (signal toggle)", "total": 0, "hit": 0, "pct": 0.00, "note": "Verilator coverage_summary.info emitted no TO: records for this build (toggle coverage not instrumented); WP-SYS line/branch coverage is the measured proxy."}
+    ],
+    "scope_note": "Measured across the full compiled design graph including the stubbed GPGPU core (Verilator elaborates the entire top instance tree; the stub reduces execution stimulus, not the covered-line denominator). Frozen GPGPU core internals (rtl/gpgpu/**, 285 files) are outside the WP-SYS coverage closure denominator per gpgpu-chiplets-verification-policy §2 — their line/branch counts inflate the denominator here and are an exclusion candidate, not closure debt.",
+    "exclusions": [
+      {
+        "kind": "frozen_core_internal",
+        "target": "rtl/gpgpu/** (285 frozen files)",
+        "rationale": "Frozen Ventus GPGPU core is read-only (FROZEN_CORE_READ_ONLY). Its internals are outside the WP-SYS coverage denominator per gpgpu-chiplets-verification-policy §2; the stubbed harness cannot meaningfully stimulate them. Exclusion approval belongs to bba-verif-coverage + the external waiver ledger, NOT this package.",
+        "owner": "bba-verif-coverage",
+        "status": "exclusion_candidate_proposed"
+      },
+      {
+        "kind": "stub_limited_check",
+        "target": "the 6 STUB_LIMITATION checks listed above (launch_gate / epoch / result_ready / drain paths)",
+        "rationale": "These checks require the unstubbed GPGPU core; coverage of their target RTL paths is deferred to WP-COMPUTE/E2E coverage roll-up per WP-SYS scope.",
+        "owner": "WP-COMPUTE",
+        "status": "exclusion_candidate_proposed"
+      }
+    ]
+  },
+  "watchdog_timeout_s": 300,
+  "finite_watchdog_per_test": true,
+  "backend": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "coverage_tool": "/home/s8/.local/bin/verilator_coverage",
+    "gcc_toolchain": "gcc-toolset-13 (sourced in subprocess env, -fcoroutines for --timing)"
+  },
+  "self_test_evidence": {
+    "compile_rc": 0,
+    "compile_walltime_s": 46.969,
+    "compile_timeout_s": 900,
+    "sim_rc": 1,
+    "sim_rc_honest_note": "sim rc=1 was driven by the suite-verdict FAIL marker emitted by the TB after the 6 STUB_LIMITATION checks (marker_protocol_conformant=true, no crash, no SIGSEGV/SIGABRT; terminating_signal=null). It is NOT a sim crash. The 22 real checks all PASS; the 6 FAILs are documented scope limits, not RTL defects.",
+    "sim_walltime_s": 0.565,
+    "sim_timeout_s": 300,
+    "coverage_rc": 0,
+    "coverage_walltime_s": 0.215,
+    "bb_test_begin_count": 6,
+    "bb_test_end_count": 6,
+    "bb_check_pass_count": 22,
+    "bb_check_fail_count": 6,
+    "bb_progress_count": 3032,
+    "parsed_verdict": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-SYS/build/parsed_verdict.json"
+  },
+  "allowed_write_paths_respected": true,
+  "frozen_rtl_edit": false,
+  "unresolved_questions": [
+    {
+      "id": "WP-SYS-Q1",
+      "question": "WP-SYS line/branch coverage denominator includes the stubbed-but-elaborated frozen GPGPU core. The 37.08% line / 1.77% branch figures will look catastrophic at fan-in unless the frozen-core exclusion is approved. Is the exclusion candidate above acceptable to bba-verif-coverage + the external waiver ledger, or should WP-SYS coverage be re-scoped to only the ctrl/io/dram/mgmt/dft boundary before fan-in?",
+      "owner": "bba-verif-coverage",
+      "route": "coverage-needs-fix"
+    },
+    {
+      "id": "WP-SYS-Q2",
+      "question": "SYS-081 (scenario matrix coverage) is only partially demonstrable with the stubbed core: 4 of 6 E2E scenarios reach their non-stubbed oracles, 2 (E2E-MODEL-PROVISION, E2E-DRAIN-CANCEL-RESET) have stub-limited oracles. Is partial SYS-081 coverage acceptable for this round, or must WP-COMPUTE/E2E roll-up close it before release?",
+      "owner": "bba-verif-coverage",
+      "route": "coverage-needs-fix"
+    }
+  ]
+}

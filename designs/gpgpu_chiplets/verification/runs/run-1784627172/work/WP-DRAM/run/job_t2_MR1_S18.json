@@ -1,0 +1,11 @@
+{
+  "job_id": "wp_dram_t2_MR1_S18",
+  "command": "CAND_LABEL=RTL-C-0019-MR1_S18 /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-DRAM/run/wp_dram_build.sh S18 MR1",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-DRAM/run",
+  "timeout_s": 1500,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/tmp/rtlc0019_logs",
+  "expect_rc": 0
+}

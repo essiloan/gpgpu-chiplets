@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_flow_event.schema.json",
+  "title": "PD Flow Event (cadence_harness)",
+  "description": "One line of the append-only pd_flow_events.jsonl. Monotonic seq; the snapshot in pd_flow_state.json is rebuildable from this journal. Only pd_event_journal.py appends; hooks never write it. Refactor plan §9.4.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["seq", "time", "flow_id", "event"],
+  "properties": {
+    "seq": {"type": "integer", "minimum": 1},
+    "time": {"type": "string", "description": "UTC ISO-8601."},
+    "flow_id": {"type": "string", "minLength": 1},
+    "event": {"type": "string", "enum": ["FLOW_STARTED", "STAGE_ATTEMPTED", "STAGE_ACCEPTED", "STAGE_FAILED", "STAGE_BLOCKED", "STAGE_STALE", "PHYSICAL_REVISION_BUMPED", "CHANGE_REQUEST_OPENED", "CHANGE_REQUEST_RESOLVED", "CANDIDATE_EXPORTED", "CANDIDATE_PV_PASSED", "RELEASE_PROMOTED", "FLOW_PASSED", "FLOW_FAILED"]},
+    "stage": {"type": ["string", "null"]},
+    "physical_revision": {"type": ["integer", "null"]},
+    "artifact": {"type": ["string", "null"]},
+    "artifact_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "reason": {"type": ["string", "null"]},
+    "prev_hash": {"type": ["string", "null"], "description": "sha256 of the previous journal line — sequence-continuity tamper check."}
+  }
+}

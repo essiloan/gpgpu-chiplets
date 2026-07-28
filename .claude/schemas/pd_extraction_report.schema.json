@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_extraction_report.schema.json",
+  "title": "PD Extraction Report (cadence_harness)",
+  "description": "Shared parasitic-set producer (Quantus via Innovus extractRC on this box). Caches by parasitic_set_id = hash(physical_checkpoint + qrc_techfiles + options + tool_version). With one unique typ03 QRC techfile (current ASAP7), SS/TT/FF views share ONE set via corner_bindings — do NOT fabricate 3 RC corners. Refactor plan §8.3/§3.5.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "pd_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "pd_extraction_report"},
+    "stage": {"const": "extraction"},
+    "provenance": {
+      "required": ["parasitic_set_id"]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "extracted_nets": {"type": ["integer", "null"], "minimum": 0},
+        "extracted_caps": {"type": ["integer", "null"], "minimum": 0},
+        "extracted_resistors": {"type": ["integer", "null"], "minimum": 0},
+        "coupling_mode": {"type": ["string", "null"]},
+        "corner_bindings": {"type": "object", "description": "Map of timing-view corner name -> parasitic_set_id. Multiple corners pointing at one typ03 set is the expected current ASAP7 shape.", "additionalProperties": {"type": "string"}},
+        "spef_size_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "qrc_techfile_hashes": {"type": "array", "description": "sha256 of each QRC techfile actually used. Drives dedup; distinct hashes => distinct parasitic sets.", "items": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "self_test_result",
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784900000",
+  "closure": "VB-11",
+  "backend": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050 2026-07-01 rev v5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "flags": ["--binary", "--timing", "-Wno-fatal", "-Wno-WIDTHTRUNC", "-Wno-TIMESCALEMOD", "-CFLAGS", "-fcoroutines", "-O2", "--coverage-line", "--coverage-toggle", "--coverage-user", "--top-module", "tb_wp_clk"],
+    "no_jobs_flag": true,
+    "coverage_tool": "/home/s8/.local/bin/verilator_coverage",
+    "gcc_toolset": "gcc-toolset-13 (g++ 13.2.1 20231205)",
+    "orchestration": "job_runner.py (bash-runner-policy hook over-blocks on tokens)"
+  },
+  "build": {
+    "exit": 0,
+    "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/build.log",
+    "warnings": "non-fatal Verilator Warning-MULTIDRIVEN on `errors` variable (driven by initial block + SVA/always_ff error-counters) — same as VB-04; final Verilator report shows clean build with no %Errors tally",
+    "flist": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/wp_clk_combined.f"
+  },
+  "sim": {
+    "exit": 0,
+    "rc": 0,
+    "sim_time_fs": 43893,
+    "walltime_s": 0.134,
+    "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/sim.log",
+    "verdict": "pass",
+    "errors": 0,
+    "warnings": 1,
+    "pass_checks": 30,
+    "fail_checks": 0,
+    "total_markers_emitted": "10x BB_TEST_BEGIN, 30x BB_CHECK, 10x BB_TEST_END (9 per-test + 1 final package-level)"
+  },
+  "t05_subcase_summary": {
+    "T05a": {"expected": "00", "sampled": "00", "verdict": "pass", "captures_at_sample": 4, "sim_time_fs": 42499},
+    "T05b": {"expected": "10", "sampled": "10", "verdict": "pass", "captures_at_sample": 5, "sim_time_fs": 42509},
+    "T05c": {"expected": "10", "sampled": "10", "verdict": "pass", "captures_at_sample": 6, "sim_time_fs": 42549},
+    "T05d": {"expected": "10", "sampled": "10", "verdict": "pass", "captures_at_sample": 7, "sim_time_fs": 42559},
+    "agreement": "4/4 RTL prediction vs TB sample (predecessor VB-04 was 0/4 due to sampler race)",
+    "vb11_sva": "silent (p_vb11_shadow_captures_every_bvalid did not fire)"
+  },
+  "coverage": {
+    "line_pct": 79.4,
+    "toggle_pct": 19.4,
+    "branch_pct": 78.8,
+    "expr_pct": 0.0,
+    "fsm_pct": 0.0,
+    "summary_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/coverage_summary.txt",
+    "dat_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/coverage.dat",
+    "note": "Line/branch essentially unchanged from VB-04 (only TB sampler changed, not RTL). Toggle 19.4% is a coverage-worker task (frozen-core denominator excluded; broader stimulus needed)."
+  },
+  "scope_compliance": {
+    "allowed_write_paths": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/**",
+    "all_writes_in_scope": true,
+    "rtl_edit_occurred": false,
+    "frozen_core_touched": false,
+    "rtl_defect_suspected": false,
+    "orphan_count": 0
+  },
+  "generated_at": "2026-07-24T11:50:00Z"
+}

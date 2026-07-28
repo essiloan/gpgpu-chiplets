@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "fpv-P-DRAM",
+    "test_id": "P-DRAM-RTL-C-0009",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0009",
+    "command_digest": "3269d92f21859684561e7e04babe94aed830618e1e262bad327325a9998eb437",
+    "started_at": "2026-07-16T14:32:10.881707+00:00",
+    "ended_at": "2026-07-16T15:39:51.832084+00:00",
+    "timeout_s": null,
+    "process_return_code": -15,
+    "signal": 15,
+    "compile_status": "pass",
+    "elaboration_status": "pass",
+    "simulation_status": "fail",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/job_logs/fpv-P-DRAM_20260716_223210_3411076_364647",
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "missing_outputs": []
+}

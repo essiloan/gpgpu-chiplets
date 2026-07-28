@@ -1,0 +1,138 @@
+# GPGPU Chiplets — Package Stack Budget (SYS-040)
+# Machine-readable package contract. Model-level boundary planning only.
+# Idea source: idea/05 §3D package co-design closure contract.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+
+package_stack:
+  topology: "bottom ASAP7 logic die + one base/interface die + four 256 MiB DRAM data dies"
+  vertical_die_count_total: 6
+  memory_stack_die_count_excluding_logic: 5
+  data_die_count: 4
+  base_interface_die_count: 1
+  user_capacity_mib: 1024
+  stack_order_bottom_to_top:
+    - logic_die
+    - base_interface_die
+    - dram_data_die0
+    - dram_data_die1
+    - dram_data_die2
+    - dram_data_die3
+  owner_role: package_architect
+  close_by_gate: product_physical_profile_gate
+
+  # All physical fields are TBD-blocking OI-PKG-001..010; no auto-fill.
+  orientation_and_die_rotation:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: die stack orientation + rotation analysis
+    fail_criterion: "signoff claim without orientation evidence"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-001
+    proof_of_no_rtl_impact: "orientation is package-internal; logic-die RTL ports unchanged"
+
+  die_outline_um:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: per-die outline drawing
+    fail_criterion: "signoff claim without outline"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-002
+    proof_of_no_rtl_impact: "outline is package-internal"
+
+  die_to_die_coordinate_origin:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: coordinate system definition
+    fail_criterion: "ambiguous coordinate origin"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-003
+
+  tsv_and_bump_map:
+    logical_data_payload_bits: 1024
+    logical_byte_mask_bits: 128
+    logical_ecc_bits: 72
+    physical_data_and_repair_map:
+      value: not_selected
+      owner_role: package_architect
+      close_by_gate: product_physical_profile_gate
+      required_input: physical TSV/bump map
+      fail_criterion: "physical realization claim without map"
+      evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+      open_item_ref: OI-PKG-004
+    clock: { ref: OI-PKG-004 }
+    sideband: { ref: OI-PKG-004 }
+    test_debug: "JTAG/SCM + 16-bit project FPP + TSV BIST; physical map TBD-blocking OI-PKG-004"
+    power_ground: { ref: OI-PKG-004 }
+    spare_repair: { ref: OI-PKG-004 }
+
+  keepout_and_macro_regions:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: keepout drawing
+    fail_criterion: "missing keepout causes DRC/routing risk"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-005
+
+  package_parasitic_model_status: absent
+  inter_die_timing_budget_ps:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: inter-die STA budget
+    fail_criterion: "no timing budget before package implementation"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-006
+
+  signal_integrity_budget:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: SI analysis
+    fail_criterion: "no SI budget"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-007
+
+  power_delivery_budget:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: PI analysis + PDN design
+    fail_criterion: "no PI budget"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-008
+
+  thermal_boundary_conditions:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: thermal analysis boundary
+    fail_criterion: "no thermal boundary"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-009
+
+  mechanical_reliability_assumptions:
+    value: not_selected
+    owner_role: package_architect
+    close_by_gate: product_physical_profile_gate
+    required_input: mechanical/reliability analysis
+    fail_criterion: "no mechanical assumption"
+    evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md
+    open_item_ref: OI-PKG-010
+
+analysis_evidence:
+  inter_die_sta: not_run
+  power_integrity: not_run
+  thermal: not_run
+  physical_verification: not_run
+
+claim_boundary: >-
+  Model-level boundary planning only. No 3D package/TSV/SI/PI/thermal/inter-die-timing
+  signoff claim without selected technology and analyses.
+
+evidence_status: model_only

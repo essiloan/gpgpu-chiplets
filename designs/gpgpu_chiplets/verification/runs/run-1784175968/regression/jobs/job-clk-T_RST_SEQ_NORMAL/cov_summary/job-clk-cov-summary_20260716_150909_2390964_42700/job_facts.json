@@ -1,0 +1,13 @@
+{
+  "failure_class": "none",
+  "retry": {
+    "auto_retry": false,
+    "handling": "no failure"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/cov_summary/job-clk-cov-summary_20260716_150909_2390964_42700",
+  "replay_script": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/cov_summary/job-clk-cov-summary_20260716_150909_2390964_42700/replay.sh"
+}

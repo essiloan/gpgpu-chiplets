@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0.0",
+  "design_name": "gpgpu_chiplets",
+  "top_module": "gpgpu_chiplet_top",
+  "modules": [
+    {
+      "name": "gpgpu_chiplet_top",
+      "file": "gpgpu_chiplet_top.sv"
+    }
+  ],
+  "file_list": "designs/gpgpu_chiplets/rtl/file_list.f",
+  "lint_clean": true,
+  "rtl_candidate_id": "RTL-C-0031",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "source_sets": [
+    {
+      "set_id": "frozen_gpgpu_core",
+      "digest": "0d0d72526b14d180c3ac72c05cd172af9b2506d55c70edad9d778e8514edb799"
+    }
+  ],
+  "clock_reset_domains": [
+    {
+      "name": "clk_sys",
+      "freq_mhz": 500,
+      "group": null,
+      "async_group": "clk_sys",
+      "reset": "rst_sys_n",
+      "polarity": "active_low"
+    },
+    {
+      "name": "clk_gpgpu",
+      "freq_mhz": 500,
+      "group": null,
+      "async_group": "clk_gpgpu",
+      "reset": "rst_gpgpu_n",
+      "polarity": "active_low"
+    },
+    {
+      "name": "clk_mem",
+      "freq_mhz": 500,
+      "group": null,
+      "async_group": "clk_mem",
+      "reset": "rst_mem_n",
+      "polarity": "active_low"
+    },
+    {
+      "name": "clk_hipi",
+      "freq_mhz": 500,
+      "group": null,
+      "async_group": "clk_hipi",
+      "reset": "rst_hipi_n",
+      "polarity": "active_low"
+    }
+  ],
+  "compile_profile_id": "profile-gpgpu-no-uvm",
+  "elaborated_top": "gpgpu_chiplet_top",
+  "static_status": {
+    "compile_elab": "pass",
+    "superlint": "not_run",
+    "blocking_findings": 0,
+    "tool_verdict_ok": true
+  },
+  "review_status": {
+    "blocking_findings": 0,
+    "status": "pass"
+  },
+  "frozen_integrity": {
+    "match": false,
+    "expected_digest": null,
+    "actual_digest": null
+  },
+  "iteration_count": 0,
+  "downstream_claim_boundary": "evidence_grade=compile-elaborated; superlint gate mode is STRUCTURAL; no formal proof unless superlint-formal",
+  "outputs": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/source_manifest.json",
+      "sha256": "5846d8632749bc20ef05b4e519bcbc14a62fc2fb3b70fa561e0a13f35890b120"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/file_list.f",
+      "sha256": "db3346d8fa734c73c413e7c034eab6dea4ca27340cf06029bd584f90ff990feb"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0031/manifest.json",
+      "sha256": "7fdedcb7141190aa206ed774c85417a8d41848765b6b49c55ac18bf373720f38"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "designs/gpgpu_chiplets/mas/mas.json",
+      "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json",
+      "sha256": "036537cb3164bbc32ef2d1a119809fffaea7cbaef3d767cbd81d65a8b49b5783"
+    }
+  ],
+  "lessons": [
+    {
+      "path": "wiki/lessons/rtl/sv-braced-concatenation-is-msb-first-pack-unpack-identity-proof.md",
+      "slug": "sv-braced-concatenation-is-msb-first-pack-unpack-identity-proof",
+      "title": "SV braced concatenation is MSB-first: pack/unpack identity proof over ALL fields is the discriminating test",
+      "stage": "rtl",
+      "kind": "pitfall",
+      "design": "gpgpu_chiplets"
+    }
+  ]
+}

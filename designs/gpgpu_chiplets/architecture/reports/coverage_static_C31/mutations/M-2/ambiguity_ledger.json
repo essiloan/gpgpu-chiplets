@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_ambiguity_ledger",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0031",
+  "items": [
+    {
+      "id": "AMB-C31-001",
+      "ambiguity": "Two C31 denominator bases coexist in run-1784950932: perWP sum (1329/1588/58496) vs merged/dedup (1310/1584/58496).",
+      "source": "canonical_WP_builds/*/logs/coverage_summary.txt (perWP) vs coverage_denominator_authority_finding_C31.json (merged)",
+      "classification": "downstream_obligation_RECONCILED",
+      "routed_to": "this contract (coverage_scope_contract.json denominator_basis.alternative_recorded)",
+      "resolution": "RECONCILED — per ARCH-DEC-0007 COV-Q2 generation_B_perWP_sum is canonical; the 19-line/4-branch delta is the cross-WP shared-file dedup delta (gpgpu_subsystem_wrapper.sv in WP-COMPUTE+WP-SYS; dram_stack_controller.sv in WP-DRAM+WP-SYS); toggle invariant; DOES NOT change verdict"
+    },
+    {
+      "id": "AMB-C31-002",
+      "ambiguity": "Is 70% toggle a mathematical ceiling or observed-with-current-stimulus under RTL-C-0031?",
+      "source": "ceiling_analysis.json (C9 evidence; carried read-only)",
+      "classification": "user_decision_or_obligation_CARRIED",
+      "routed_to": "unreachability_claims.json (downgrade carried from C9)",
+      "resolution": "Downgrade CARRIED — NO mathematical-ceiling claim accepted without formal/elab-const/controllability proof. C31 toggle 43.9% is observed-with-current-stimulus."
+    },
+    {
+      "id": "AMB-C31-003",
+      "ambiguity": "Does the C31 successor require a new INTERPRET/REVISE/REPLACE user decision, or is it continuation under ARCH-DEC-0007?",
+      "source": "C9 v2.0 established the coverage_scope_contract fact-class under UD-COV-001=REVISE (resolved)",
+      "classification": "continuation_under_prior_authority",
+      "routed_to": "ARCH-DEC-0007 COV-Q4 (authorize-followon-publish-and-resume)",
+      "resolution": "NO new user decision required — ARCH-DEC-0007 COV-Q4 authorized the coverage-policy-successor release path; the active arch-needs-fix handoff for RTL-C-0031 continues that authorization. Thresholds preserved exactly; no new authority fact-class created."
+    },
+    {
+      "id": "AMB-C31-004",
+      "ambiguity": "M15 naming: verif evidence 'M14_product_control' (DRAM ctrl) vs 'M15_behavioral_model' (blackbox) vs contract class d 'M15 product control' / class e 'non-synth behavioral'.",
+      "source": "coverage/denominator_audit.json (C9) toggle_by_class keys — CARRIED",
+      "classification": "knowledge_lookup/mapping_CARRIED",
+      "routed_to": "per_point_partition.json class_descriptions",
+      "resolution": "MAPPING FIXED (C9, carried): dram_stack_controller.sv (audit M14)=class a project-synth; dram_stack_blackbox.sv (audit M15)=class d product control; store_q.data/.check scaffolding=class e concept but 0 toggle pts; TB files=class e"
+    },
+    {
+      "id": "AMB-C31-005",
+      "ambiguity": "Is the EXC-FROZEN-GPGPU-CORE-C31 waiver a NEW exclusion or a re-issue of the C9 EXC-FROZEN-GPGPU-CORE?",
+      "source": "exc_frozen_gpgpu_core_machine_check_C31.json (4-condition machine check for RTL-C-0031)",
+      "classification": "reissue_under_continuation",
+      "routed_to": "coverage_scope_contract.json tiers[TIER_F].c31_machine_check_evidence",
+      "resolution": "REISSUE — same 4-condition machine predicate, re-bound to RTL-C-0031 digest. Action stays REMOVE_FROM_INTEGRATION_DENOMINATOR (signoff-accounting only); obligation_type stays TYPED_DEFERRED; counted_verified=false (invariant); raw and eligible unchanged."
+    }
+  ]
+}

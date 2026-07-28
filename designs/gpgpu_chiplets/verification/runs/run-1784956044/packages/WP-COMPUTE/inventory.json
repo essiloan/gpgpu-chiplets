@@ -1,0 +1,37 @@
+{
+  "package_id": "WP-COMPUTE",
+  "run_tag": "run-1784956044",
+  "verif_candidate_id": "RTL-C-0031@d-463c2bdeef690e42ff2d7719",
+  "tests": [
+    { "test_id": "WP_COMPUTE_COV_CARRIER", "kind": "directed", "tb": "tb_wp_compute_cov.sv", "seed_policy": "fixed", "status": "pass", "markers": "31 PASS / 0 FAIL", "sim_rc": 0 },
+    { "test_id": "WP_COMPUTE_SYS079_T5_WGID", "kind": "directed", "tb": "tb_wp_compute.sv", "seed_policy": "fixed", "status": "compile_fail", "reason": "stale dut.u_gpu.accepted_q" },
+    { "test_id": "WP_COMPUTE_WIDE_STIM_GOLD", "kind": "directed", "tb": "tb_wp_compute_wide_stimulus.sv", "seed_policy": "fixed", "status": "fail", "markers": "7 PASS / 1 FAIL (WIDE_PATTERN_DIVERSITY bins=1/8)", "sim_rc": 0 },
+    { "test_id": "WP_COMPUTE_WIDE_STIM_MUT42", "kind": "directed", "tb": "tb_wp_compute_wide_stimulus.sv", "seed_policy": "fixed", "status": "fail-by-design", "markers": "mutation_caught=true", "sim_rc": 0 }
+  ],
+  "checkers": [
+    "BB_TEST_BEGIN/CHECK/END marker protocol",
+    "scoreboard_src_id_wr / scoreboard_src_id_rd",
+    "SVA a_doorbell_exactly_once / a_busy_cdc_structural / a_launch_gate_fence / a_cycle_cnt_increments",
+    "directed BB_CHECK: WIDE_RESET_STATUS_ZERO / WIDE_FIRST_FIRE / WIDE_RID_PRESERVATION / WIDE_BURST_FIRES / WIDE_WSTRB_BYTELANE_SWEEP / WIDE_BUS_PATTERN_ORACLE / WIDE_PATTERN_DIVERSITY",
+    "negative-mutation BB_CHECK: MUTATE_WDATA_BIT=42 -> oracle FAIL"
+  ],
+  "coverpoints": [
+    "cg_launch_fsm.cp_lfsm (6 bins)",
+    "cg_doorbell_resp.cp_fire_resp (3 bins)",
+    "cg_doorbell_resp.cp_gate (2 bins)",
+    "cg_doorbell_resp.cp_busy (2 bins)",
+    "cg_src_id.cp_awid / cp_bid / cp_arid / cp_rid (wildcard ranges)",
+    "cg_wide_pattern.cp_wdata_pattern (8 bins, 1/8 hit)"
+  ],
+  "properties": [
+    "SVA a_doorbell_exactly_once (RTL-C-0009 fix-B heritage)",
+    "SVA a_busy_cdc_structural (RTL-C-0009 fix-C heritage)",
+    "SVA a_launch_gate_fence (SYS-078)",
+    "SVA a_cycle_cnt_increments (SYS-079)"
+  ],
+  "coverage_witness": {
+    "coverage_dat": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-COMPUTE/run/coverage.dat",
+    "sha256": "88232f783152769f1734eb8183656c8911a8f9c47f51f9519be2c0d079cf5143",
+    "measured": { "line_pct": 83.1, "toggle_pct": 54.8, "branch_pct": 68.3, "expr_pct": 81.9 }
+  }
+}

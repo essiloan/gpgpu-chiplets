@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "authority_key": "cdc_rdc_matrix",
+  "fact_class": "cdc_rdc",
+  "owner_package": "wp-system-arch",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "content": {
+    "relationship_default": "asynchronous (even though all 500 MHz; same frequency does NOT imply phase coherence)",
+    "formal_verification_required": "JasperGold CDC/RDC (structural + functional + reconvergence + waiver validation)",
+    "crossings": [
+      {
+        "id": "CDC-01",
+        "source_domain": "clk_sys",
+        "destination_domain": "clk_gpgpu",
+        "bridge_module": "M08 (gpgpu_subsystem_wrapper) + M01 helpers",
+        "payload": "launch descriptor/doorbell, completion, fault, counter snapshot",
+        "crossing_primitive": "bounded async command/response FIFO or req/ack mailbox",
+        "direction": "bidirectional",
+        "preserves": ["atomic doorbell", "one active launch", "launch sequence", "exactly-once side effect"],
+        "constraints": ["multi-bit bus must NOT use per-bit synchronizer", "bounded depth", "epoch flush on reset"]
+      },
+      {
+        "id": "CDC-02",
+        "source_domain": "clk_gpgpu",
+        "destination_domain": "clk_mem",
+        "bridge_module": "M09 (gpgpu_mem_cdc_bridge)",
+        "payload": "frozen 1024-bit AXI4 request/response (A/D channels mapped to AXI AW/W/B/AR/R)",
+        "crossing_primitive": "5x cbb_async_fifo_gray (one per AXI channel)",
+        "direction": "bidirectional (request gpgpu->mem, response mem->gpgpu)",
+        "fifo_params": {
+          "AW": {"width": 126, "depth": 32, "sync_stages": 2},
+          "W": {"width": 1178, "depth": 32, "sync_stages": 2},
+          "B": {"width": 35, "depth": 32, "sync_stages": 2},
+          "AR": {"width": 126, "depth": 32, "sync_stages": 2},
+          "R": {"width": 1060, "depth": 32, "sync_stages": 2}
+        },
+        "preserves": ["source_id", "ordering", "request_backpressure", "wrapper_fault_state", "reset_epoch"],
+        "reset_relation": "asynchronous assert / synchronous release on respective domains",
+        "constraints": ["full source/tag preservation", "AXI error -> wrapper fail-stop (no fabricated raw success D)", "drain + epoch bump on reset"]
+      },
+      {
+        "id": "CDC-03",
+        "source_domain": "clk_hipi",
+        "destination_domain": "clk_mem",
+        "bridge_module": "M12 (hipi_mem_cdc_bridge)",
+        "payload": "HIPI bulk AXI4 AW/W/B/AR/R (1024-bit)",
+        "crossing_primitive": "5x cbb_async_fifo_gray (per AXI channel)",
+        "direction": "bidirectional",
+        "fifo_params": {
+          "AW": {"width": 126, "depth": 16, "sync_stages": 2},
+          "W": {"width": 1178, "depth": 128, "sync_stages": 2},
+          "B": {"width": 35, "depth": 16, "sync_stages": 2},
+          "AR": {"width": 126, "depth": 16, "sync_stages": 2},
+          "R": {"width": 1060, "depth": 128, "sync_stages": 2}
+        },
+        "preserves": ["channel order", "payload stability", "ID", "beat count", "AW/W association", "epoch"],
+        "constraints": ["W can appear before AW with arbitrary skew", "destination owner FSM handles AW/W any-order", "BID/RID routing", "burst/4KiB boundary check on destination side"]
+      },
+      {
+        "id": "CDC-04",
+        "source_domain": "clk_hipi",
+        "destination_domain": "clk_sys",
+        "bridge_module": "M13 (hipi_ctrl_cdc_bridge)",
+        "payload": "HIPI in-band control AXI4-Lite + link-local sideband events + link/status snapshot",
+        "crossing_primitive": "2x cbb_req_ack_sync (request mailbox 120-bit clk_hipi->clk_sys + response mailbox 51-bit clk_sys->clk_hipi)",
+        "direction": "bidirectional (full-duplex request/response)",
+        "mailbox_params": {
+          "request": {"width": 120, "sync_stages": 2, "packing": "epoch[15:0]+is_write[0]+addr[63:0]+prot[2:0]+wdata[31:0]+wstrb[3:0]"},
+          "response": {"width": 51, "sync_stages": 2, "packing": "epoch[15:0]+is_read[0]+resp[1:0]+rdata[31:0]"}
+        },
+        "preserves": ["lifecycle/access policy", "quiescent HIPI/JTAG ingress handover", "read response correlation", "sticky event no-loss"],
+        "constraints": ["single outstanding", "event pulse stretcher/handshake", "coherent snapshot"]
+      },
+      {
+        "id": "CDC-05",
+        "source_domain": "clk_mem",
+        "destination_domain": "clk_sys",
+        "bridge_module": "M01 helpers + M14 status interface",
+        "payload": "DRAM init/refresh/RAS/thermal/first-fault status",
+        "crossing_primitive": "synchronized level + sticky event handshake or request-captured snapshot",
+        "direction": "mem -> sys (status), sys -> mem (control)",
+        "preserves": ["status bundle coherency", "first-fault retention", "64-bit saturating counter overflow sticky"],
+        "constraints": ["multi-bit free-running bus requires request-captured snapshot, not raw 2FF"]
+      },
+      {
+        "id": "CDC-06",
+        "source_domain": "TCK",
+        "destination_domain": "clk_sys",
+        "bridge_module": "M16 (jtag_tap_debug_gateway)",
+        "payload": "1-OS AXI-Lite command/response from TAP to ctrl_ingress_mux",
+        "crossing_primitive": "cbb_async_fifo_gray (Width=32, Depth=4) + cbb_sync_2ff (TAP reset sync)",
+        "direction": "bidirectional",
+        "preserves": ["one-outstanding request/response bridge semantics"],
+        "constraints": ["LOCKED state: no bus ownership granted", "TEST/DEV only authorization via M04"]
+      },
+      {
+        "id": "CDC-07",
+        "source_domain": "clk_gpgpu",
+        "destination_domain": "clk_sys",
+        "bridge_module": "M01 (m01_first_fault_aggregator, leg u_ff_cdc_gpgpu)",
+        "payload": "first-fault event 168-bit envelope from GPGPU-side producers (M08, M09_gpgpu)",
+        "crossing_primitive": "cbb_req_ack_sync (DataWidth=168, SyncStages=2)",
+        "direction": "gpgpu -> sys",
+        "preserves": ["hold-until-ack", "event_epoch check", "selected-source-only-ack"]
+      },
+      {
+        "id": "CDC-08",
+        "source_domain": "clk_mem",
+        "destination_domain": "clk_sys",
+        "bridge_module": "M01 (m01_first_fault_aggregator, leg u_ff_cdc_mem)",
+        "payload": "first-fault event 168-bit envelope from MEM-side producers (M14, M10, M09_mem, M12_mem)",
+        "crossing_primitive": "cbb_req_ack_sync (DataWidth=168, SyncStages=2)",
+        "direction": "mem -> sys",
+        "preserves": ["hold-until-ack", "event_epoch check"]
+      },
+      {
+        "id": "CDC-09",
+        "source_domain": "clk_hipi",
+        "destination_domain": "clk_sys",
+        "bridge_module": "M01 (m01_first_fault_aggregator, leg u_ff_cdc_hipi)",
+        "payload": "first-fault event 168-bit envelope from HIPI-side producers (M11, M12_hipi)",
+        "crossing_primitive": "cbb_req_ack_sync (DataWidth=168, SyncStages=2)",
+        "direction": "hipi -> sys",
+        "preserves": ["hold-until-ack", "event_epoch check", "DEDICATED first-fault CDC (NOT the M13 ctrl mailbox)"]
+      },
+      {
+        "id": "CDC-10",
+        "source_domain": "ref_clk",
+        "destination_domain": "clk_sys",
+        "bridge_module": "M01/M02 (clock_health_monitor_ref -> sys snapshot)",
+        "payload": "clock health status / recovery indication",
+        "crossing_primitive": "cbb_req_ack_sync or 2FF on recovery signal (modeled)",
+        "direction": "ref -> sys",
+        "preserves": ["clock-loss event"],
+        "constraints": ["ref_clk cannot self-prove its own loss", "modeled only until AON evidence"]
+      }
+    ],
+    "rdc_reset_domains": [
+      {"reset": "por_n", "type": "external asynchronous", "scope": "all domains (assertion source)"},
+      {"reset": "rst_sys_n", "type": "internal, async assert / clk_sys sync release", "scope": "M01-M07, M16"},
+      {"reset": "rst_gpgpu_n", "type": "internal, async assert / clk_gpgpu sync release", "scope": "M08, M09 gpgpu-side"},
+      {"reset": "rst_mem_n", "type": "internal, async assert / clk_mem sync release", "scope": "M09 mem-side, M10, M12 mem-side, M14, M15"},
+      {"reset": "rst_hipi_n", "type": "internal, async assert / clk_hipi sync release", "scope": "M11, M12 hipi-side, M13 hipi-side"}
+    ],
+    "rdc_rules": [
+      "reset synchronizer minimum 2 stages on destination clock",
+      "POR/assertion priority over software/fault assertion",
+      "glitch-free reset-source aggregation",
+      "recovery/removal STA check required",
+      "clock gate closed during release must not block wake FSM",
+      "each domain uses monotonic reset_epoch to detect stale cross-domain completion"
+    ],
+    "general_cdc_rules": [
+      "all async FIFO: registered Gray pointer, per-bit single-transition, Gray-bus skew/max-delay constraint",
+      "all handshake: source stability, destination ack, system-watchdog policy, requester retry/error/fail-stop",
+      "AXI has no protocol timeout: watchdog cannot produce early B or short R",
+      "multi-bit free-running bus: use request-captured snapshot (NOT direct 2FF sampling)",
+      "pulse/event: toggle, stretch+ack, or mailbox (NOT raw short pulse as quasi-static level)",
+      "single-bit synchronizer 2-stage is structural minimum, not MTBF closure (no calibrated ASAP7 tau/T0)",
+      "first stage: no fanout to logic, no retime/duplication, check reconvergence/glitch",
+      "set_clock_groups -asynchronous: STA relationship only, does NOT validate data transfer"
+    ],
+    "blockers_from_ambiguity_ledger": [
+      "AMB-005: PLL/clock-conditioner macro (OI-CLK-001..006)",
+      "AMB-006: ref_clk measurement windows (OI-CLK)",
+      "AMB-016: HIPI sideband clock derivation (OI-HIPI-004)",
+      "AMB-017: total clk_sys loss retention/readout",
+      "AMB-019: quantitative ASAP7 MTBF (no calibrated tau/T0)"
+    ]
+  }
+}

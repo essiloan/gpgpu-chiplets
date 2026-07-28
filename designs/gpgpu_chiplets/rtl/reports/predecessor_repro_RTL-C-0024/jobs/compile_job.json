@@ -1,0 +1,18 @@
+{
+  "job_id": "PREDECESSOR-REPRO-RTL-C-0024-COMPILE",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable && exec /home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator --binary --timing -CFLAGS -fcoroutines -Wno-fatal --coverage-line --coverage-toggle --coverage-user -j 4 -Mdir /home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0024/build --top-module tb_wp_sys_e2e -f /home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0024/src/file_list.f -o vsys"
+  ],
+  "shell": false,
+  "timeout_s": 1800,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0024/job_logs",
+  "expect_rc": 0,
+  "_provenance": {
+    "derived_from": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-SYS/jobs/compile_job.json",
+    "orig_command_digest": null,
+    "candidate_id": "RTL-C-0024"
+  }
+}

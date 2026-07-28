@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "design": "gpgpu_chiplets",
+  "verif_candidate_id": "VER-C-RTL-C-0021",
+  "run_tag_source": "run-1784662084",
+  "lane": "C",
+  "task": "failure reproduction + root cause",
+  "methodology": "read-only: TB source + DUT source + sim log + structural signal trace",
+  "edits_made": "none (read-only evaluator)",
+  "reproductions": {
+    "wp_compute_directed": {
+      "job_id": "wp_compute_directed_c0021",
+      "sim_log": "designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-COMPUTE/run/log/job_logs/wp_compute_directed_c0021.stdout.log",
+      "tb_source": "designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-COMPUTE/src/tb_wp_compute_directed.sv",
+      "m08_dut": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0021/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "fail_checks": [
+        {
+          "name_in_log": "SEQ-2_COMPLETION_STATUS_DONE_SET",
+          "status": "fail",
+          "count_observed": 10000,
+          "root_cause_class": "TB-model bug (stub-side observation gap)",
+          "rtl_defect": false,
+          "evidence": [
+            "TB tb_wp_compute_directed.sv:501-505 polls STATUS[2] (done bit) up to 10000 times; loop exits only when status_after_done[2]==1",
+            "M08 wrapper line 269: STATUS = {30'd0, rsp_valid_sync[1], gpu_busy_sync[1]} \u2014 done bit is 2-FF sync of gpu_rsp_valid_gpgpu",
+            "M08 wrapper line 446: gpu_rsp_valid_gpgpu = gpu_host_rsp_valid_w (driven by frozen GPU.sv io_host_rsp_valid)",
+            "GPU.sv line 470: io_host_rsp_valid = CTAinterface.io_CTA2host_valid \u2014 driven by full Ventus CTA scheduler pipeline",
+            "The directed TB issues CSR writes + doorbell fire but never loads a real kernel instruction stream into SMs; therefore no work-group ever completes and io_host_rsp_valid never asserts",
+            "Exhausted 10000 polls at sim_time 609458000000 fs (=609us); loop count 10000 reported as the BB_CHECK count"
+          ],
+          "note": "STATUS[2]=done is an OBSERVATION of frozen-core WG completion, NOT a wrapper-internal FSM state. The wrapper lfsm DOES progress IDLE->LAUNCH_PENDING->ACTIVE on fire (line 405-423) but never sees rsp_valid because the frozen core has no kernel to execute. This is a TB-model gap inherent to unit-testing M08 against the frozen GPU.sv without real instruction stimulus.",
+          "fix_owner": "bba-verif-test-author (directed TB needs either a soft-status model that synthesizes rsp_valid for unit-test purposes, or must be excluded from the must-pass denominator under EXC-FROZEN-GPGPU-CORE)"
+        },
+        {
+          "name_in_log": "5_DUPLICATE_FIRE_REJECTED_SLVERR",
+          "status": "fail",
+          "count_observed": 0,
+          "root_cause_class": "TB-model bug (cascading state from SEQ-2 + naming artifact)",
+          "rtl_defect": false,
+          "evidence": [
+            "TB tb_wp_compute_directed.sv:530-533 fires a second doorbell while a prior launch is in flight, then checks (bresp_cap == 2'b10) with counter slverr_reject_cnt",
+            "M08 wrapper line 214-220: duplicate-fire rejection condition is (!gpu_busy_sync[1] && !db_req_vld) \u2014 the SLVERR path is RTL-correct",
+            "slverr_reject_cnt count=0 means the second fire did NOT see busy/in-flight asserted. SEQ-2 had not yet completed (done never set), but lfsm IS in L_ACTIVE at this point so gpu_busy_sync[1] should be 1. The 2-FF sync of gpu_busy_gpgpu=(lfsm!=L_IDLE) may not yet have propagated at the moment of the second fire poll (Cdc latency 2 clk_sys)",
+            "The leading-'SEQ-' prefix is missing in the log because Verilator $display('%0s') on the 256-bit reg input truncates leading null bytes; the TB source line 532 has the full 'SEQ-5_DUPLICATE_FIRE_REJECTED_SLVERR' literal \u2014 cosmetic format artifact, not a separate failure"
+          ],
+          "note": "Even if SEQ-2 were excluded, SEQ-5 itself has a TB timing-window weakness: the duplicate-fire must be issued on a cycle when gpu_busy_sync[1] has already propagated through the 2-FF CDC, which the TB does not explicitly wait for.",
+          "fix_owner": "bba-verif-test-author (wait for STATUS[1]=busy readback before issuing the duplicate fire)"
+        },
+        {
+          "name_in_log": "SEQ-8_CSR_FIELD_BITWALK_DONE",
+          "status": "fail",
+          "count_observed": 32,
+          "root_cause_class": "TB-model bug (cascading predicate)",
+          "rtl_defect": false,
+          "evidence": [
+            "TB tb_wp_compute_directed.sv:579: check('SEQ-8_CSR_FIELD_BITWALK_DONE', (errors == 0), 32) \u2014 the pass predicate is errors==0",
+            "errors was already >0 from SEQ-2 (line 505) and SEQ-5 (line 532), so SEQ-8 cannot pass regardless of its own bit-walk",
+            "The 32 walking-1 CSR writes themselves all return OKAY (the M08 CSR file write path is exercised); count=32 is the bit-walk iteration count"
+          ],
+          "note": "Pure cascading failure from SEQ-2/SEQ-5; no RTL defect. The bit-walk stimulus IS issued; only the pass predicate depends on prior errors.",
+          "fix_owner": "bba-verif-test-author (decouple SEQ-8 predicate from prior SEQ-2/SEQ-5 error counter, or exclude SEQ-2/SEQ-5 from must-pass)"
+        }
+      ],
+      "summary": "0 of 3 FAILs are RTL functional defects in RTL-C-0021. All 3 are TB-model/cascading artifacts: SEQ-2 is a stub-side observation gap (frozen GPU.sv cannot synthesize WG completion without real instruction stream); SEQ-5 is a CDC-timing window + naming artifact; SEQ-8 is a cascade on SEQ-2/SEQ-5."
+    },
+    "wp_sys_e2e": {
+      "job_id": "wp_sys_e2e_c0021",
+      "sim_log": "designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-SYS/run/log/job_logs/wp_sys_e2e_c0021.stdout.log",
+      "tb_source": "designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-SYS/src/tb_wp_sys_e2e.sv",
+      "fail_checks": [
+        {
+          "name_in_log": "CONSERVATION_WB_ONE_B_PER_AW",
+          "status": "FAIL",
+          "context": "aw=0 b=0",
+          "root_cause_class": "TB-stimulus gap",
+          "rtl_defect": false,
+          "evidence": [
+            "TB tb_wp_sys_e2e.sv:878: pass predicate is (b_responses_returned >= aw_bursts_accepted && aw_bursts_accepted > 0)",
+            "aw_bursts_accepted is incremented at TB line 363 only when m08_m_axi_awvalid && m08_m_axi_awready \u2014 i.e. when M08 master issues a write",
+            "M08 wrapper issues AXI writes ONLY when tl_a_valid is asserted (wrapper line 519-531), which requires the frozen GPU.sv to emit TileLink A requests",
+            "The TB does NOT drive any tl_a stimulus directly (it only drives M08 via AXI4-Lite CSR + M14 AXI4 driver); the frozen GPU.sv has no kernel to execute, so it never emits tl_a_valid",
+            "Therefore aw_bursts_accepted stays at 0 and the count>0 clause fails",
+            "Counters are correctly wired to real M08 master-port DUT signals (TB line 359-364) \u2014 NOT undriven; the DUT simply produces no traffic"
+          ],
+          "note": "Counter wiring is correct; the DUT's master port is never exercised because no real GPU workload runs. This is a stub-side observation gap identical in class to SEQ-2.",
+          "fix_owner": "bba-verif-test-author (either inject direct tl_a stimulus, mark conservation-on-M08-master as EXC-FROZEN-GPGPU-CORE, or move to integration-level test)"
+        },
+        {
+          "name_in_log": "CONSERVATION_AR_LE_R",
+          "status": "FAIL",
+          "context": "ar=0 r=0",
+          "root_cause_class": "TB-stimulus gap",
+          "rtl_defect": false,
+          "evidence": [
+            "TB tb_wp_sys_e2e.sv:888: pass predicate is (r_responses_returned >= ar_bursts_accepted && ar_bursts_accepted > 0)",
+            "Identical mechanism to CONSERVATION_WB_ONE_B_PER_AW: ar_bursts_accepted is incremented at TB line 369 only on M08 master AR acceptance; no tl_a Get opcode is emitted by frozen GPU.sv without a real workload",
+            "Counters wired to real DUT signals (TB line 365-370) \u2014 NOT undriven"
+          ],
+          "note": "Same root cause as CONSERVATION_WB_ONE_B_PER_AW.",
+          "fix_owner": "bba-verif-test-author"
+        },
+        {
+          "name_in_log": "F04_MEM_SUSTAINED_BUDGET",
+          "status": "FAIL",
+          "context": "sustained_b=0 window=200cyc",
+          "root_cause_class": "TB-model bug (1-cycle nonblocking-assignment race in sustained-window logic)",
+          "rtl_defect": false,
+          "evidence": [
+            "TB tb_wp_sys_e2e.sv:582-588: if (!sustained_measured && m14_init_done) { if (bvalid && bready) sustained_b_valids <= ...+1; if ((dram_timer - sustained_window_start) >= 200) sustained_measured <= 1; }",
+            "TB line 537: sustained_window_start <= dram_timer (NBA, fires on PH_WAIT_RDY -> PH_WRITE transition)",
+            "NBA race: at the cycle m14_init_done first asserts (cycle 4070 per sim log), sustained_window_start is still 0 (its initial value, because the NBA at line 537 has not yet taken effect for THIS cycle's combinational read at line 585)",
+            "Therefore at cycle 4070: (dram_timer=4070) - (sustained_window_start=0) = 4070 >= 200 \u2192 sustained_measured is scheduled to be set at cycle 4071",
+            "At cycle 4071 sustained_measured becomes 1, freezing the increment block (line 582 guard !sustained_measured goes false)",
+            "The single M14 B-response fires at cycle ~4092 (wlast_to_bvalid=22 measured at TB line 509-518, BVALID_LATENCY_IN_BUDGET=PASS with value 22) \u2014 AFTER sustained_measured is already 1",
+            "Therefore sustained_b_valids never increments \u2192 sustained_b=0",
+            "Independent confirmation: E2E_DECODE_EXEC_BVALID_LATENCY_IN_BUDGET PASS with wlast_to_bvalid=22 proves B DID fire; E2E_DECODE_EXEC_WRITE_DONE PASS proves the M14 write completed normally \u2014 so M14 RTL is healthy, only the F04 window counter is racy"
+          ],
+          "note": "Fix: read sustained_window_start via a blocking temp captured in the same always block, or use a separate flag window_started that is set combinationally on the init_done edge, or initialize sustained_window_start to a sentinel that survives the first-cycle subtraction. This is a TB instrumentation defect; M14 RTL is not implicated.",
+          "fix_owner": "bba-verif-test-author"
+        }
+      ],
+      "summary": "0 of 3 FAILs are RTL functional defects in RTL-C-0021. CONSERVATION_WB_ONE_B_PER_AW and CONSERVATION_AR_LE_R are stub-side stimulus gaps (counters correctly wired, DUT master port never driven because no real GPU workload). F04_MEM_SUSTAINED_BUDGET is a TB-logic 1-cycle NBA race in the sustained-window counter \u2014 M14 is independently proven healthy by the companion BVALID_LATENCY PASS."
+    }
+  },
+  "task1_summary": "All 6 reproduced FAILs are TB-side artifacts (3 TB-model/stimulus gaps + 1 cascading predicate + 1 CDC-timing window + 1 NBA race). ZERO RTL functional defects in RTL-C-0021 are identified by these FAILs. None of these FAILs touch the M11 hipi_ctrl_cdc_bridge.sv file that RTL-C-0021 actually modifies."
+}

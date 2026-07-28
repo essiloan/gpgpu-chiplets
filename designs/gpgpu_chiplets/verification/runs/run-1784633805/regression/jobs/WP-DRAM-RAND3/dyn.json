@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "error": "VERILATOR_NO_COMPLETION",
+  "backend": "verilator",
+  "test_verdict": "fail",
+  "process_return_code": 0,
+  "completed": false,
+  "verdict_markers": {
+    "positive_verdict": true,
+    "run_complete": false,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "M14_M15_dram_ctrl_blackbox",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "M14_M15_dram_ctrl_blackbox"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "M14_M15_dram_ctrl_blackbox"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": null,
+        "denominator": null,
+        "pct": null,
+        "backend": "verilator",
+        "scope": "M14_M15_dram_ctrl_blackbox"
+      }
+    }
+  },
+  "log_path": "designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-DRAM/run/vobj_RAND3/sim_RAND3.log",
+  "summary_path": "/tmp/_nosum_x.txt"
+}

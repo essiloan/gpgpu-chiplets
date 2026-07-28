@@ -1,0 +1,22 @@
+[submodule "llama2.c"]
+	path = llama2.c
+	url = https://github.com/karpathy/llama2.c.git
+[submodule "ventus-gpgpu"]
+	path = ventus-gpgpu
+	url = https://github.com/essiloan/ventus-gpgpu.git
+	branch = develop
+[submodule "ventus-gpgpu-doc"]
+	path = ventus-gpgpu-doc
+	url = https://github.com/THU-DSP-LAB/ventus-gpgpu-doc.git
+	branch = main
+[submodule "ventus-gpgpu-isa-sim"]
+	path = ventus-gpgpu-isa-sim
+	url = https://github.com/THU-DSP-LAB/ventus-gpgpu-isa-simulator.git
+	branch = develop
+[submodule "ventus-env"]
+	path = ventus-env
+	url = https://github.com/THU-DSP-LAB/ventus-env.git
+	branch = develop
+[submodule "llvm-project"]
+	path = llvm-project
+	url = https://github.com/THU-DSP-LAB/llvm-project.git

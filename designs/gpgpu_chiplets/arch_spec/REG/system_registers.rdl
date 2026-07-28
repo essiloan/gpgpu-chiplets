@@ -1,0 +1,401 @@
+// GPGPU Chiplets — System Registers (standard SystemRDL 2.0, generatable single-source)
+// SYS-018/027/036/048/056: register map single-source for RTL + SW header + RAL + doc.
+// Authority for: rtl/generated/csr/*, verif/ral/*, reports/registers.md, ID/address_map.yaml.
+// The architect never hand-writes a second register definition in RTL.
+//
+// G3 Round C3A 2026-07-12 (RM-01): rewritten to standard SystemRDL 2.0; elaborates
+// clean under systemrdl-compiler 1.32.2. brace-count is NOT validity evidence — the
+// main agent runs the real elaboration + flattened-manifest export.
+//   - Removed the `package/endpackage` wrapper.
+//   - Replaced all `addrmap NAME @ ADDR {}` and `reg NAME @ ADDR { field {} }`
+//     one-name-with-offset forms with `TYPE_t` definitions + `TYPE_t name @offset;`
+//     instances (verified-1.32.2 syntax).
+//   - `reset=<value>;` lives on the FIELD, not the reg.
+//   - RB-02 access-type fixes: every HW-driven field now has a real HW write path
+//     (NO `hw=r` on HW-driven fields).
+//   - COMPLETION_ACK @0x040 added to completion_fault_window (NEW this round).
+//   - ABI_MINOR reset 0x00 -> 0x01 -> 0x02 (C3F); REGMAP_VERSION reset 0x01 -> 0x02 -> 0x03 (C3F)
+//     (control-plane ownership + COMPLETION_ACK; C3F added FIRST_FAULT_RESET_CAUSE — see the
+//     per-register reset comments at ABI_MINOR_t/REGMAP_VERSION_t for the authoritative values).
+//   - DOORBELL.commit / FIRST_FAULT_CLEAR.clear / COMPLETION_ACK.commit are
+//     SW write-pulse fields (`sw=w; hw=r;`). They are NOT RDL outputs; the 1-cycle
+//     strobes are M05/M08 write-decode-internal.
+//
+// Preserved invariants (do NOT regress):
+//   - C2 19/19 GPU.sv<->CSR bijection @0x004..0x04C (exact widths per GPU.sv 87-105).
+//   - 349-bit launch-shadow snapshot width UNCHANGED.
+//   - 5-window address layout UNCHANGED (id@0x0, launch@0x1000, completion@0x2000,
+//     status@0x3000, ras_perf@0x4000 — relative to the 0x4000_0000 CSR base).
+//   - C-13 reset=0x0 on every write-pulse / W1C / commit field (POR inert).
+//   - C-14 authorized-clear predicate (FIRST_FAULT_CLEAR): clear_authorized is an
+//     INPUT to M05 (exported by M04 security_policy_agent) — NOT an RDL output.
+//   - C-14/B.4 IRQ equation: irq_o = IRQ_MASK[0] && (completion_pending ||
+//     FIRST_FAULT_VALID || ras_alert_pending). Kept as a documented generatable
+//     comment block (systemrdl-compiler does not export a native combinational
+//     output cleanly); every SIGNAL it references is a real elaborated field with
+//     the correct hw access.
+//
+// M05 canonical name = `system_csr` (slave of axil_ctrl_fabric_1m2s).
+
+// ===========================================================================
+// G3 Round C3C 2026-07-12 (M-01): field-update-mode classification.
+// systemrdl-compiler 1.32.2 classifies every field's write-enable. HW-driven
+// fields fall into distinct update modes; only continuous live-combinational
+// status keeps we=False.
+//
+//   MODE                | hw access | we           | fields
+//   --------------------|-----------|--------------|--------------------------
+//   constant (strapped) | hw=w      | we=False OK  | 16 ID/capability regs
+//                        | (POR-set) |              | (VENDOR_ID..CAPABILITY)
+//   live-combinational   | hw=rw/w   | we=False OK  | 55 live status regs
+//     (continuous status)|           | (continuous  | (ACTIVITY_STATE,
+//                        |           |  drive)      |  SECURITY_LIFECYCLE,
+//                        |           |              |  HIP_LINK_STATE, TEMP,
+//                        |           |              |  LANE, ECC/ALERT/RAS
+//                        |           |              |  counters, IRQ_STATUS ...)
+//   sw-strobe            | sw=w hw=r | n/a          | DOORBELL, FIRST_FAULT_CLEAR,
+//                        |           |              | COMPLETION_ACK
+//   host-managed         | sw=rw hw=r| n/a (no HW   | RESULT_BYTES
+//                        |           |  write path) |
+//   strobe-latched /     | hw=w/rw   | we=TRUE      | the 15 event/sticky/fsm
+//     sticky / fsm-state  |           | (M-01 REQ)   | fields below (§completion)
+//
+//   The 14 strobe-latched/sticky/fsm fields MUST carry a generatable write-
+//   enable (`we`) so the HW write happens ONLY on the M05 ownership-FSM strobe,
+//   NOT as a continuous combinational drive. They are: COMPLETION_VALID (sticky,
+//   set-by-fsm/clear-on-ACK), COMPLETION_SEQUENCE, COMPLETION_CODE, INST_CNT_0,
+//   INST_CNT_1, CYCLE_CNT (all strobe-latched at completion_event), BUFFER_OWNERSHIP
+//   (fsm-state, hw=rw), FIRST_FAULT_VALID, FIRST_FAULT_SEQ, FIRST_FAULT_CODE,
+//   FIRST_FAULT_REQID, FIRST_FAULT_ADDR_LO, FIRST_FAULT_ADDR_HI, FIRST_FAULT_SYNDROME
+//   (all strobe-latched at first_fault capture), and FIRST_FAULT_RESET_CAUSE
+//   (C3F H-01: sticky reset-cause snapshot, strobe-latched at first_fault capture).
+//   The `we` property (SystemRDL 2.0
+//   boolean field property) makes systemrdl-compiler emit a per-field HW write-
+//   enable port; the field's data input is the next-value, latched only when we=1.
+//   Field access (sw=r/rw; hw=w/rw) is UNCHANGED — only the we/next-value plumbing
+//   is added. Continuous live status fields correctly keep we=False (implicit).
+// ===========================================================================
+
+// ===========================================================================
+// Address map freeze (64-bit system PA; AXI4-Lite 32-bit data)
+// Base offsets are FROZEN here. ID/address_map.yaml MUST be regenerated from this.
+// ===========================================================================
+//   0x0000_0000_0000_0000 .. 0x0000_0000_3FFF_FFFF : DRAM aperture (1 GiB)
+//   0x0000_0000_4000_0000 .. 0x0000_0000_4000_0FFF : ID/capability window (4 KiB)
+//   0x0000_0000_4000_1000 .. 0x0000_0000_4000_1FFF : launch shadow window (4 KiB)
+//   0x0000_0000_4000_2000 .. 0x0000_0000_4000_2FFF : completion/fault window (4 KiB)
+//   0x0000_0000_4000_3000 .. 0x0000_0000_4000_3FFF : status window (4 KiB)
+//   0x0000_0000_4000_4000 .. 0x0000_0000_4000_4FFF : RAS/perf counter window (4 KiB)
+//   0x0000_0000_4000_5000 .. 0x0000_0000_FFFF_FFFF : reserved/default-deny
+
+// ===========================================================================
+// reg TYPE definitions (top level; before the root addrmap)
+// Generic RO/RW 32-bit types + per-width types for the exact-width GPU fields.
+// systemrdl-compiler 1.32.2 places `reset` on the FIELD, not the reg.
+// ===========================================================================
+
+// --- ID/capability window (SYS-036): HW-strapped, SW read-only ---
+reg VENDOR_ID_t      { field { sw=r; hw=w; reset=0x0001;     } data[15:0]; };
+reg DEVICE_ID_t      { field { sw=r; hw=w; reset=0x0001;     } data[15:0]; };
+reg INSTANCE_ID_t    { field { sw=r; hw=w; reset=0x00;       } data[7:0];  };
+reg REVISION_ID_t    { field { sw=r; hw=w; reset=0x0100;     } data[15:0]; };
+reg ARCH_VERSION_t   { field { sw=r; hw=w; reset=0x47434356; } data[31:0]; }; // 'GCCV'
+reg HIPI_PROFILE_ID_t{ field { sw=r; hw=w; reset=0x48415032; } data[31:0]; }; // 'HAP2'
+reg PACKAGE_PROFILE_t{ field { sw=r; hw=w; reset=0x32535436; } data[31:0]; }; // '2ST6'
+reg PAIF_PROFILE_t   { field { sw=r; hw=w; reset=0x768;      } data[15:0]; }; // 768-bit PAIF
+reg CPIF_PROFILE_t   { field { sw=r; hw=w; reset=0x0000;     } data[15:0]; }; // 0=UNFROZEN
+reg ABI_MAJOR_t      { field { sw=r; hw=w; reset=0x01;       } data[7:0];  };
+reg ABI_MINOR_t      { field { sw=r; hw=w; reset=0x02;       } data[7:0];  }; // C3A: 0x00->0x01; C3F(H-01): 0x01->0x02 (FIRST_FAULT_RESET_CAUSE added)
+reg REGMAP_VERSION_t { field { sw=r; hw=w; reset=0x03;       } data[7:0];  }; // C3A: 0x01->0x02; C3F(H-01): 0x02->0x03 (regmap grew one field)
+reg DESCRIPTOR_VER_t { field { sw=r; hw=w; reset=0x01;       } data[7:0];  };
+reg BUILD_ID_LO_t    { field { sw=r; hw=w; reset=0x00000000; } data[31:0]; }; // populated from frozen filelist digest
+reg BUILD_ID_HI_t    { field { sw=r; hw=w; reset=0x00000000; } data[31:0]; };
+reg CAPABILITY_t     { field { sw=r; hw=w; reset=0x00000007; } data[31:0]; };
+   // CAPABILITY bit0=SINGLE_GPGPU=1, bit1=NON_COHERENT=1, bit2=POLLING_OR_SINGLE_IRQ=1;
+   // bits3..31 reserved=0 (no DVFS, no coherent, no multi-queue, no U1/U2).
+
+// --- Launch shadow window — RW host-writable descriptor fields ---
+// Generic RW32 for full-width fields + per-width types for the exact GPU widths.
+reg RW32_t           { field { sw=rw; hw=r; reset=0x00000000; } data[31:0]; };
+reg LAUNCH_SEQ_t     { field { sw=rw; hw=r; reset=0x00000000; } data[31:0]; }; // monotonic u32 (not a GPU field)
+
+// 19/19 GPU.sv bijection (widths EXACT per GPU.sv 87-105). Upper bits reserved=0;
+// WAR ignored, reads 0. Adapter zero-extends CSR->GPU on snapshot.
+reg WG_ID_t          { field { sw=rw; hw=r; reset=0x00000000; } data[31:0]; }; // host_wg_id [32]
+reg NUM_WF_t         { field { sw=rw; hw=r; reset=0x0;        } data[3:0];  }; // host_num_wf [4]
+reg WF_SIZE_t        { field { sw=rw; hw=r; reset=0x00;       } data[5:0];  }; // host_wf_size [6]
+reg START_PC_t       { field { sw=rw; hw=r; reset=0x00000000; } data[31:0]; }; // host_start_pc [32]
+reg KERNEL_ASID_t    { field { sw=rw; hw=r; reset=0x0000;     } data[15:0]; }; // host_kernel_asid [16]
+reg KERNEL_SIZE_3D_t { field { sw=rw; hw=r; reset=0x000;      } data[10:0]; }; // host_kernel_size_3d_* [11]
+reg KERNEL_CSR_t     { field { sw=rw; hw=r; reset=0x00000000; } data[31:0]; }; // host_csr_knl [32]
+reg VGPR_SIZE_TOTAL_t{ field { sw=rw; hw=r; reset=0x000;      } data[10:0]; }; // host_vgpr_size_total [11]
+reg SGPR_SIZE_TOTAL_t{ field { sw=rw; hw=r; reset=0x000;      } data[11:0]; }; // host_sgpr_size_total [12]
+reg LDS_SIZE_TOTAL_t { field { sw=rw; hw=r; reset=0x00000;    } data[17:0]; }; // host_lds_size_total [18]
+reg VGPR_SIZE_PER_WF_t{field{ sw=rw; hw=r; reset=0x000;       } data[10:0]; }; // host_vgpr_size_per_wf [11]
+reg SGPR_SIZE_PER_WF_t{field{ sw=rw; hw=r; reset=0x000;       } data[11:0]; }; // host_sgpr_size_per_wf [12]
+reg PDS_SIZE_PER_WF_t{ field { sw=rw; hw=r; reset=0x00000;    } data[17:0]; }; // host_pds_size_per_wf [18]
+reg PDS_BASEADDR_t   { field { sw=rw; hw=r; reset=0x00000000; } data[31:0]; }; // host_pds_baseaddr [32]
+reg GDS_BASEADDR_t   { field { sw=rw; hw=r; reset=0x00000000; } data[31:0]; }; // host_gds_baseaddr [32]
+reg GDS_SIZE_TOTAL_t { field { sw=rw; hw=r; reset=0x00000000; } data[31:0]; }; // host_gds_size_total [32]
+reg ASID_t           { field { sw=rw; hw=r; reset=0x0000;     } data[15:0]; }; // host_asid [16]
+
+// Write-pulse (commit/clear/ack) types: SW write-only strobe; M05/M08 write-decode
+// derives the 1-cycle internal strobe. reset=0x0 (POR inert, per C-13).
+reg DOORBELL_t            { field { sw=w; hw=r; reset=0x0; } commit[0:0]; }; // M08 launch strobe
+reg FIRST_FAULT_CLEAR_t   { field { sw=w; hw=r; reset=0x0; } clear[0:0];  }; // M05 authorized-clear strobe
+reg COMPLETION_ACK_t      { field { sw=w; hw=r; reset=0x0; } commit[0:0]; }; // NEW C3A: M05 ownership handoff strobe
+
+// --- Completion/fault window: HW-written event/value fields, SW read ---
+// M-01 (C3C): each field below is strobe-latched / sticky / fsm-state, so it
+// carries a generatable `we` (HW write-enable). The M05 ownership-FSM asserts
+// `we` for exactly the cycle it drives the next-value; the field is NOT a
+// continuous combinational drive. Access (sw/hw) is unchanged.
+reg COMPLETION_VALID_t    { field { sw=r; hw=w;  we; reset=0x0; } data[0:0];  }; // C3C M-01: generatable we (strobe-latched / sticky / fsm) — set-by-fsm on completion_event, cleared on host-ACK
+reg COMPLETION_SEQUENCE_t{ field { sw=r; hw=w;  we; reset=0x0; } data[31:0]; }; // C3C M-01: generatable we (strobe-latched / sticky / fsm)
+reg COMPLETION_CODE_t     { field { sw=r; hw=w;  we; reset=0x0; } data[7:0];  }; // C3C M-01: generatable we (strobe-latched / sticky / fsm)
+reg RESULT_BYTES_t        { field { sw=rw; hw=r; reset=0x0; } data[31:0]; }; // host-managed pre-set metadata (buffer size), NOT device-produced completion; device never writes it
+reg INST_CNT_t           { field { sw=r; hw=w;  we; reset=0x0; } data[31:0]; };  // C3C M-01: generatable we (strobe-latched / sticky / fsm) — INST_CNT_0 + INST_CNT_1
+reg CYCLE_CNT_t          { field { sw=r; hw=w;  we; reset=0x0; } data[31:0]; }; // C3C M-01: generatable we (strobe-latched / sticky / fsm)
+reg BUFFER_OWNERSHIP_t   { field { sw=r; hw=rw; we; reset=0x0; } data[1:0]; }; // C3C M-01: generatable we (strobe-latched / sticky / fsm) — fsm-state, hw=rw
+   // BUFFER_OWNERSHIP: 0=HOST_OWNED, 1=DEVICE_OWNED, 2=RESULT_READY.
+   // M05 ownership-FSM is the named HW writer; SW read-only.
+reg FIRST_FAULT_VALID_t   { field { sw=r; hw=w;  we; reset=0x0; } data[0:0];  }; // C3C M-01: generatable we (strobe-latched / sticky / fsm)
+reg FIRST_FAULT_SEQ_t     { field { sw=r; hw=w;  we; reset=0x0; } data[31:0]; }; // C3C M-01: generatable we (strobe-latched / sticky / fsm)
+reg FIRST_FAULT_CODE_t    { field { sw=r; hw=w;  we; reset=0x0; } data[7:0];  }; // C3C M-01: generatable we (strobe-latched / sticky / fsm)
+reg FIRST_FAULT_REQID_t   { field { sw=r; hw=w;  we; reset=0x0; } data[7:0];  }; // C3C M-01: generatable we (strobe-latched / sticky / fsm)
+reg FIRST_FAULT_ADDR_t    { field { sw=r; hw=w;  we; reset=0x0; } data[31:0]; }; // C3C M-01: generatable we (strobe-latched / sticky / fsm) — ADDR_LO + ADDR_HI
+reg FIRST_FAULT_SYNDROME_t{ field { sw=r; hw=w;  we; reset=0x0; } data[31:0]; }; // C3C M-01: generatable we (strobe-latched / sticky / fsm)
+reg FIRST_FAULT_RESET_CAUSE_t{ field { sw=r; hw=w;  we; reset=0x0; } data[7:0]; }; // C3F H-01: sticky reset-cause snapshot latched at first-fault capture (distinct from the LIVE status_window.RESET_CAUSE); generatable we
+
+// --- Status window: HW-driven status (live state = hw=rw; latched/event = hw=w) ---
+reg BOOT_STATUS_t         { field { sw=r; hw=w;  reset=0x0; } data[31:0]; };
+reg RESET_CAUSE_t         { field { sw=r; hw=w;  reset=0x0; } data[7:0];  };
+reg ACTIVITY_STATE_t      { field { sw=r; hw=rw; reset=0x0; } data[2:0];  };
+   // ACTIVITY_STATE: RESET=0,EARLY_MGMT=1,INITIALIZING=2,OPERATIONAL=3,DEGRADED=4,RECOVERY=5 (live FSM)
+reg SECURITY_LIFECYCLE_t  { field { sw=r; hw=rw; reset=0x0; } data[1:0];  }; // TEST=0,DEV=1,LOCKED=2 (live)
+reg HIP_LINK_STATE_t      { field { sw=r; hw=rw; reset=0x0; } data[2:0];  }; // live link FSM
+reg DRAM_INIT_STATUS_t    { field { sw=r; hw=rw; reset=0x0; } data[31:0]; }; // live init state
+reg ECC_STATUS_t          { field { sw=r; hw=w;  reset=0x0; } data[31:0]; }; // latched
+reg TEMP_STATUS_t         { field { sw=r; hw=rw; reset=0x0; } data[15:0]; }; // live sensor
+reg LANE_STATUS_t         { field { sw=r; hw=rw; reset=0x0; } data[31:0]; }; // live lane state
+reg TRAIN_FAIL_CODE_t     { field { sw=r; hw=w;  reset=0x0; } data[31:0]; }; // latched
+reg WATCHDOG_STATUS_t     { field { sw=r; hw=w;  reset=0x0; } data[31:0]; }; // latched
+reg FABRIC_TIMEOUT_LOG_t  { field { sw=r; hw=w;  reset=0x0; } data[31:0]; }; // latched
+reg LC_STATE_t            { field { sw=r; hw=rw; reset=0x0; } data[1:0];  }; // live lifecycle state
+reg DEBUG_POLICY_t        { field { sw=r; hw=rw; reset=0x0; } data[31:0]; }; // live policy fuse
+reg ALERT_CAUSE_t         { field { sw=r; hw=w;  reset=0x0; } data[31:0]; }; // latched alert source
+reg IRQ_MASK_t            { field { sw=rw; hw=r; reset=0x0; } data[0:0];  }; // 0=masked (polling default), 1=enabled
+reg IRQ_STATUS_t          { field { sw=r;  hw=r; reset=0x0; } data[0:0];  };
+   // IRQ_STATUS: combinational computed read-only. The value is a LIVE function of
+   // the latched sources (COMPLETION_VALID pending, FIRST_FAULT_VALID, RAS alert),
+   // NOT a stored flip-flop. `hw=r` is correct because no HW process writes the
+   // storage — there is no storage. See the top-level irq_o equation block below.
+
+// --- RAS / perf counter window: HW event counters (hw=w) ---
+reg RAS_CNT_t             { field { sw=r; hw=w; reset=0x0; } data[31:0]; };
+   // Used for ECC_CORRECTABLE_CNT, ECC_UNCORRECTABLE_CNT, POISON_GENERATED_CNT,
+   // POISON_CONSUMED_CNT, FIREWALL_DENY_CNT, RESERVED_HOLE_CNT,
+   // THERMAL_THROTTLE_CYCLES, ARQ_RETRY_CNT.
+reg LANE_REPAIR_MASK_t    { field { sw=rw; hw=r; reset=0x0; } data[7:0]; };
+
+// ===========================================================================
+// regfile TYPE definitions — one per window. Instances are at RELATIVE offsets
+// within the 4 KiB window. systemrdl-compiler 1.32.2 requires `regfile NAME_t { ... };`
+// as the type form and `TYPE_t name @offset;` as the instance form.
+// ===========================================================================
+
+// --- ID / capability window (relative offsets within 0x4000_0000..0x4000_0FFF) ---
+regfile gpgpu_chiplets_id_t {
+    VENDOR_ID_t       VENDOR_ID       @0x000;
+    DEVICE_ID_t       DEVICE_ID       @0x004;
+    INSTANCE_ID_t     INSTANCE_ID     @0x008;
+    REVISION_ID_t     REVISION_ID     @0x00C;
+    ARCH_VERSION_t    ARCH_VERSION    @0x010;
+    HIPI_PROFILE_ID_t HIPI_PROFILE_ID @0x014;
+    PACKAGE_PROFILE_t PACKAGE_PROFILE @0x018;
+    PAIF_PROFILE_t    PAIF_PROFILE    @0x01C;
+    CPIF_PROFILE_t    CPIF_PROFILE    @0x020;
+    ABI_MAJOR_t       ABI_MAJOR       @0x024;
+    ABI_MINOR_t       ABI_MINOR       @0x028;
+    REGMAP_VERSION_t  REGMAP_VERSION  @0x02C;
+    DESCRIPTOR_VER_t  DESCRIPTOR_VER  @0x030;
+    BUILD_ID_LO_t     BUILD_ID_LO     @0x034;
+    BUILD_ID_HI_t     BUILD_ID_HI     @0x038;
+    CAPABILITY_t      CAPABILITY      @0x03C;
+};
+
+// --- Launch shadow window (relative offsets within 0x4000_1000..0x4000_1FFF) ---
+// Doorbell acceptance is the ONLY commit point. Shadow descriptor is writable
+// while no active launch; doorbell atomically snapshots shadow -> active.
+// Post-accept shadow writes are rejected or deferred WITHOUT mutating active.
+//
+// Layout groups:
+//   0x000         LAUNCH_SEQUENCE (not a GPU field; monotonic u32)
+//   0x004..0x04C  19/19 GPU.sv bijection (exact widths)
+//   0x050         DOORBELL (write-pulse)
+//   0x054..0x07F  reserved hole (default-deny; writes DECERR)
+//   0x080..0x09C  wrapper-metadata CSRs (M08 wrapper-internal; NOT GPU fields)
+regfile launch_shadow_t {
+    LAUNCH_SEQ_t       LAUNCH_SEQUENCE   @0x000;
+    // ---- 19/19 GPU.sv bijection @0x004..0x04C (widths EXACT per GPU.sv 87-105) ----
+    WG_ID_t            WG_ID             @0x004;
+    NUM_WF_t           NUM_WF            @0x008;
+    WF_SIZE_t          WF_SIZE           @0x00C;
+    START_PC_t         START_PC          @0x010;
+    KERNEL_ASID_t      KERNEL_ASID       @0x014;
+    KERNEL_SIZE_3D_t   KERNEL_SIZE_3D_0  @0x018;
+    KERNEL_SIZE_3D_t   KERNEL_SIZE_3D_1  @0x01C;
+    KERNEL_SIZE_3D_t   KERNEL_SIZE_3D_2  @0x020;
+    KERNEL_CSR_t       KERNEL_CSR        @0x024;
+    VGPR_SIZE_TOTAL_t  VGPR_SIZE_TOTAL   @0x028;
+    SGPR_SIZE_TOTAL_t  SGPR_SIZE_TOTAL   @0x02C;
+    LDS_SIZE_TOTAL_t   LDS_SIZE_TOTAL    @0x030;
+    VGPR_SIZE_PER_WF_t VGPR_SIZE_PER_WF  @0x034;
+    SGPR_SIZE_PER_WF_t SGPR_SIZE_PER_WF  @0x038;
+    PDS_SIZE_PER_WF_t  PDS_SIZE_PER_WF   @0x03C;
+    PDS_BASEADDR_t     PDS_BASEADDR      @0x040;
+    GDS_BASEADDR_t     GDS_BASEADDR      @0x044;
+    GDS_SIZE_TOTAL_t   GDS_SIZE_TOTAL    @0x048;
+    ASID_t             ASID              @0x04C;
+    DOORBELL_t         DOORBELL          @0x050;
+       // DOORBELL.commit: SW write-pulse (sw=w; hw=r). The 1-cycle
+       // `doorbell_commit_req` strobe is M08 write-decode-internal (NOT an RDL output).
+       // accept_when : descriptor_complete AND system_operational AND no_active_launch
+       //               AND launch_sequence_valid
+       // reject_when  : busy OR profile_mismatch OR firewall_closed OR illegal_field
+       //               OR duplicate_sequence
+       // side_effect  : exactly-once launch; duplicate doorbell returns cached completion
+       //               or duplicate error; never a second GPU.io_host_req (SYS-053).
+    // ---- 0x054..0x07F reserved hole (default-deny) ----
+    // ---- wrapper-metadata CSRs (M08 wrapper-internal; preserved per Round C2) ----
+    RW32_t             KERNEL_DPA_LO     @0x080; // DRAM aperture kernel base lo
+    RW32_t             KERNEL_DPA_HI     @0x084; // DRAM aperture kernel base hi
+    RW32_t             KERNEL_SIZE_BYTES @0x088; // kernel image size in bytes
+    RW32_t             KV_DPA_LO         @0x08C; // KV buffer base lo
+    RW32_t             KV_DPA_HI         @0x090; // KV buffer base hi
+    RW32_t             RESULT_DPA_LO     @0x094; // result buffer base lo
+    RW32_t             RESULT_DPA_HI     @0x098; // result buffer base hi
+    RW32_t             FLAGS             @0x09C; // baseline_allowlist_only flags
+};
+
+// --- Completion + first-fault window (relative offsets within 0x4000_2000..0x4000_2FFF) ---
+// First-fault is sticky until authorized clear; completion correlated by launch_sequence.
+// HW is M05 for the CSR register, sourced from the M08->M05 completion bundle via
+// M05's write-enable.
+regfile completion_fault_t {
+    COMPLETION_VALID_t     COMPLETION_VALID     @0x000;
+    COMPLETION_SEQUENCE_t  COMPLETION_SEQUENCE  @0x004;
+    COMPLETION_CODE_t      COMPLETION_CODE      @0x008;
+    RESULT_BYTES_t         RESULT_BYTES         @0x00C;  // host-managed pre-set metadata (buffer size), NOT device-produced completion; device never writes it
+    INST_CNT_t             INST_CNT_0           @0x010;
+    INST_CNT_t             INST_CNT_1           @0x014;
+    CYCLE_CNT_t            CYCLE_CNT            @0x018;
+    BUFFER_OWNERSHIP_t     BUFFER_OWNERSHIP     @0x01C;
+    FIRST_FAULT_VALID_t    FIRST_FAULT_VALID    @0x020;
+    FIRST_FAULT_SEQ_t      FIRST_FAULT_SEQ      @0x024;
+    FIRST_FAULT_CODE_t     FIRST_FAULT_CODE     @0x028;
+    FIRST_FAULT_REQID_t    FIRST_FAULT_REQID    @0x02C;
+    FIRST_FAULT_ADDR_t     FIRST_FAULT_ADDR_LO  @0x030;
+    FIRST_FAULT_ADDR_t     FIRST_FAULT_ADDR_HI  @0x034;
+    FIRST_FAULT_SYNDROME_t FIRST_FAULT_SYNDROME @0x038;
+    FIRST_FAULT_CLEAR_t    FIRST_FAULT_CLEAR    @0x03C;
+       // FIRST_FAULT_CLEAR.clear: SW write-pulse (sw=w; hw=r). The 1-cycle
+       // `first_fault_clear_req` strobe is M05 write-decode-internal (NOT an RDL output),
+       // AND is gated by clear_authorized.
+       // C-14 authorized-clear predicate:
+       //   clear_authorized = (SECURITY_LIFECYCLE != LOCKED) AND DEBUG_POLICY.grant
+       //   accept_clear     = clear_write_pulse AND clear_authorized
+       //   In LOCKED: accept_clear false -> M05 returns SLVERR, NO clear side effect.
+       //   clear_authorized is an INPUT to M05 (exported by M04 security_policy_agent).
+       // Authorized W1C: clears VALID + latched fields; audit event generated.
+    COMPLETION_ACK_t       COMPLETION_ACK       @0x040;
+       // NEW C3A: COMPLETION_ACK.commit — SW write-pulse (sw=w; hw=r). The 1-cycle
+       // ownership-handoff strobe is M05 write-decode-internal (NOT an RDL output).
+       // M05 transitions BUFFER_OWNERSHIP RESULT_READY -> HOST_OWNED on the accepted
+       // ack write, deasserting the completion IRQ source (RVD-03 fix preserved).
+    FIRST_FAULT_RESET_CAUSE_t FIRST_FAULT_RESET_CAUSE @0x044;
+       // C3F H-01: sticky reset-cause SNAPSHOT of the fault-time reset epoch/cause,
+       // latched by M05 at first-fault capture (we-gated), NOT the LIVE
+       // status_window.RESET_CAUSE @0x3004. Completes the 7-field first_fault_record
+       // (error_code.yaml first_fault_record_fields). Sourced from the M05
+       // first_fault_event mailbox payload (arch_spec/SYS/ras_fault_containment.md
+       // #first_fault_event). Placed at 0x044 (first free slot; 0x03C=CLEAR, 0x040=ACK)
+       // — 0x03C was already occupied so relocation was user-authorized, not silent.
+};
+
+// --- Status window (relative offsets within 0x4000_3000..0x4000_3FFF) ---
+// Early-fault + bring-up registers. HW-driven status.
+regfile status_window_t {
+    BOOT_STATUS_t        BOOT_STATUS        @0x000;
+    RESET_CAUSE_t        RESET_CAUSE        @0x004;
+    ACTIVITY_STATE_t     ACTIVITY_STATE     @0x008;
+    SECURITY_LIFECYCLE_t SECURITY_LIFECYCLE @0x00C;
+    HIP_LINK_STATE_t     HIP_LINK_STATE     @0x010;
+    DRAM_INIT_STATUS_t   DRAM_INIT_STATUS   @0x014;
+    ECC_STATUS_t         ECC_STATUS         @0x018;
+    TEMP_STATUS_t        TEMP_STATUS        @0x01C;
+    LANE_STATUS_t        LANE_STATUS        @0x020;
+    TRAIN_FAIL_CODE_t    TRAIN_FAIL_CODE    @0x024;
+    WATCHDOG_STATUS_t    WATCHDOG_STATUS    @0x028;
+    FABRIC_TIMEOUT_LOG_t FABRIC_TIMEOUT_LOG @0x02C;
+    LC_STATE_t           LC_STATE           @0x030;
+    DEBUG_POLICY_t       DEBUG_POLICY       @0x034;
+    ALERT_CAUSE_t        ALERT_CAUSE        @0x038;
+    IRQ_MASK_t           IRQ_MASK           @0x03C;
+    IRQ_STATUS_t         IRQ_STATUS         @0x040;
+       // IRQ_STATUS.data[0] = level = pending. Combinational computed read-only
+       // (see the irq_o equation block below). NOT a stored FF — `hw=r` is correct.
+};
+
+// --- RAS / perf counter window (relative offsets within 0x4000_4000..0x4000_4FFF) ---
+regfile ras_perf_window_t {
+    RAS_CNT_t         ECC_CORRECTABLE_CNT     @0x000;
+    RAS_CNT_t         ECC_UNCORRECTABLE_CNT   @0x004;
+    RAS_CNT_t         POISON_GENERATED_CNT    @0x008;
+    RAS_CNT_t         POISON_CONSUMED_CNT     @0x00C;
+    RAS_CNT_t         FIREWALL_DENY_CNT       @0x010;
+    RAS_CNT_t         RESERVED_HOLE_CNT       @0x014;
+    RAS_CNT_t         THERMAL_THROTTLE_CYCLES @0x018;
+    RAS_CNT_t         ARQ_RETRY_CNT           @0x01C;
+    LANE_REPAIR_MASK_t LANE_REPAIR_MASK       @0x020; // sw=rw (host-settable repair mask)
+    // per-requester read/write byte counters may be added in sub-windows; baseline freeze here
+};
+
+// ===========================================================================
+// Top-level addrmap — binds the five windows at FROZEN absolute aperture offsets
+// (system PA, 64-bit). rtl/generated/csr/* and verif/ral/* MUST be derived from
+// this file only. systemrdl-compiler 1.32.2 syntax: `TYPE_t name @offset;`.
+// ===========================================================================
+addrmap gpgpu_chiplets_top_csr {
+    gpgpu_chiplets_id_t gpgpu_chiplets_id   @0x40000000;
+    launch_shadow_t     launch_shadow       @0x40001000;
+    completion_fault_t  completion_fault    @0x40002000;
+    status_window_t     status_window       @0x40003000;
+    ras_perf_window_t   ras_perf_window     @0x40004000;
+};
+
+// ===========================================================================
+// Top-level irq_o equation (C-14/B.4) — documented generatable.
+// systemrdl-compiler 1.32.2 does not export a native combinational output that
+// references multiple register fields cleanly; this block is the authority for
+// the RTL/MAS implementation of irq_o. Every signal it references is a REAL
+// elaborated field above with the correct hw access.
+// ===========================================================================
+//
+//   completion_pending    = COMPLETION_VALID.data[0] && (BUFFER_OWNERSHIP.data[1:0] == 2'b10)
+//                                                       // 2'b10 = RESULT_READY (RVD-03)
+//   ras_alert_pending     = (ECC_STATUS.data[31:0] != 0)
+//                         || (ALERT_CAUSE.data[31:0] != 0)
+//                         || (POISON_GENERATED_CNT.data[31:0] != 0)
+//   irq_pending           = completion_pending
+//                         || FIRST_FAULT_VALID.data[0]
+//                         || ras_alert_pending
+//   irq_o                 = IRQ_MASK.data[0] && irq_pending
+//
+// Semantics:
+//   - irq_o is LEVEL-active and HELD until an authorized clear
+//     (FIRST_FAULT_CLEAR) and/or completion acknowledge (COMPLETION_ACK).
+//   - It does NOT self-deassert on a transient condition; the host must W1C the
+//     latched source AND acknowledge completion (COMPLETION_ACK transitions
+//     BUFFER_OWNERSHIP RESULT_READY -> HOST_OWNED, deasserting completion_pending).
+//   - IRQ_MASK[0]=0 -> irq_o forced low (polling default at POR).

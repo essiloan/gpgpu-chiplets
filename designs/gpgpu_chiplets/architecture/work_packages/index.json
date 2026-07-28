@@ -1,0 +1,33 @@
+{
+  "design_name": "gpgpu_chiplets",
+  "count": 12,
+  "topo_order": [
+    "wp-contract",
+    "wp-coverage-scope",
+    "wp-coverage-static-gate",
+    "wp-coverage-review",
+    "wp-prd",
+    "wp-system-arch",
+    "wp-module-contracts-core",
+    "wp-module-contracts-dft",
+    "wp-module-contracts-io",
+    "wp-module-contracts-memory",
+    "wp-module-contracts-mgmt",
+    "wp-integration"
+  ],
+  "leasable": [],
+  "package_ids": [
+    "wp-contract",
+    "wp-coverage-review",
+    "wp-coverage-scope",
+    "wp-coverage-static-gate",
+    "wp-integration",
+    "wp-module-contracts-core",
+    "wp-module-contracts-dft",
+    "wp-module-contracts-io",
+    "wp-module-contracts-memory",
+    "wp-module-contracts-mgmt",
+    "wp-prd",
+    "wp-system-arch"
+  ]
+}

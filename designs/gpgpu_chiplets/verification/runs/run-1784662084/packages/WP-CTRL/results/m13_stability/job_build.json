@@ -1,0 +1,13 @@
+{
+  "job_id": "m13_stability_build",
+  "command": [
+    "bash", "-c",
+    "source /opt/rh/gcc-toolset-13/enable >/dev/null 2>&1; verilator --cc --exe --build --timing --public-flat-rw --coverage-line --coverage-toggle -Wno-fatal --top-module hipi_ctrl_cdc_bridge -Mdir obj_dir /home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/src/m13_stability/tb_m13_stability.cpp --build-jobs 1 -CFLAGS -O1 -CFLAGS -std=c++17"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/results/m13_stability",
+  "timeout_s": 600,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/results/m13_stability/logs",
+  "expect_rc": 0
+}

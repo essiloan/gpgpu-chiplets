@@ -1,0 +1,150 @@
+# GPGPU Chiplets — AXI4-Lite 32-bit / 64-bit-addr Interface Manifest
+# Machine-readable, signal-level contract for the 32-bit data control fabric.
+# Consumed by: M06 ctrl_ingress_mux, M07 axil_ctrl_fabric_1m2s, M13
+# hipi_ctrl_cdc_bridge (TWO cbb_req_ack_sync mailboxes: request DataWidth=120
+# clk_hipi->clk_sys, response DataWidth=51 clk_sys->clk_hipi — see the
+# request_mailbox / response_mailbox blocks below), M16 jtag_tap_debug_gateway
+# AXI-Lite master, M05 system_csr slave, M08 gpgpu_cmd_csr_adapter slave.
+
+schema_version: 2
+manifest_id: axi4_lite_32
+profile_name: "AXI4-Lite project profile — 32-bit data, 64-bit addr"
+status: authoritative
+revision: "g3-round-c3e-2026-07-12-m13-bidirectional-req120-rsp51"
+owner: interconnect_owner
+
+axi4_lite_standard_field_widths:
+  data_width_bits: 32
+  addr_width_bits: 64       # 64-bit addr to cover full DRAM aperture decode space
+  prot_width_bits: 3
+  resp_width_bits: 2
+
+# ======================================================================
+# M13 CDC-04 — FULL BIDIRECTIONAL AXI4-Lite CDC bridge (Round C3E 2026-07-12)
+# ======================================================================
+# The ACTIVE contract is TWO SEPARATE mailboxes (NOT a single packed word,
+# NOT a WIDER-of / MAX-sizes-the-CDC scheme). Each mailbox is its own
+# cbb_req_ack_sync bundled-data instance:
+#   - REQUEST  mailbox: clk_hipi -> clk_sys, DataWidth = 120 bits
+#   - RESPONSE mailbox: clk_sys -> clk_hipi, DataWidth =  51 bits
+# The bridge is STRICTLY single-outstanding: exactly one response per accepted
+# request; while a transaction is pending no second transaction is accepted.
+# See mas/M13_hipi_ctrl_cdc_bridge/{MAS,FSM,datapath,tasks,verification,DFT}.md.
+# ----------------------------------------------------------------------
+
+# --- ACTIVE: forward REQUEST mailbox (clk_hipi -> clk_sys) --------------
+request_mailbox:
+  direction: clk_hipi_to_clk_sys
+  cbb_instance: "cbb_req_ack_sync (DataWidth=120, SyncStages=2)"
+  # Write command is assembled ONLY when BOTH AW and W are present (latched
+  # separately, either order). Read command is assembled from AR independently.
+  fields: {epoch: 16, is_write: 1, addr: 64, prot: 3, wdata: 32, wstrb: 4}
+  # bit-order (MSB..LSB): { epoch[15:0], is_write, addr[63:0], prot[2:0], wdata[31:0], wstrb[3:0] }
+  field_sum: 120   # 16 + 1 + 64 + 3 + 32 + 4 = 120
+  notes: >-
+    WSTRB[3:0] is preserved bit-for-bit (M-A Round C3E: the withdrawn 107-bit
+    word replaced WSTRB with a WR+rsv[6:0] scheme, destroying byte-lane info and
+    making M05's sub-word-write DECERR rule unenforceable for HIPI/JTAG masters;
+    WSTRB is now transported so the rule is enforceable). `is_write` (1 bit) is
+    the request direction flag (1=write AW+W, 0=read AR); it REPLACES the prior
+    opaque `WR[0]+rsv[6:0]` filler — there is no reserved/rsv field in the active
+    word. epoch[15:0] is stamped from current_epoch_hipi_i at request allocation.
+
+# --- ACTIVE: reverse RESPONSE mailbox (clk_sys -> clk_hipi) -------------
+response_mailbox:
+  direction: clk_sys_to_clk_hipi
+  cbb_instance: "cbb_req_ack_sync (DataWidth=51, SyncStages=2)"
+  fields: {epoch: 16, is_read: 1, resp: 2, rdata: 32}
+  # bit-order (MSB..LSB): { epoch[15:0], is_read, resp[1:0], rdata[31:0] }
+  field_sum: 51   # 16 + 1 + 2 + 32 = 51
+  notes: >-
+    Write response: resp=BRESP, rdata=0. Read response: rdata=RDATA[31:0],
+    resp=RRESP. `is_read` (1 bit) distinguishes an R-response (drive M11 R
+    channel) from a B-response (drive M11 B channel). epoch[15:0] MUST equal the
+    epoch stamped on the correlated request; on mismatch the stale response is
+    dropped + first-fault + EPOCH_FATAL (never delivered to M11). This closes
+    H-A Round C3E: control-plane READs now have a real RDATA[31:0] return path
+    (the withdrawn design returned only a 1-bit ack, so RDATA could not get back
+    to the requesting HIPI/JTAG master).
+
+active_contract_widths: {request: 120, response: 51}
+
+# --- TOMBSTONE: withdrawn single-packed-word contracts (never delete) ---
+_withdrawn_single_packed_word_provenance:
+  status: withdrawn
+  reason: >-
+    Superseded by the Round C3E two-mailbox contract above (request=120,
+    response=51). The prior single bundled-data word (sized "at the WIDER of
+    request-vs-response") was a broken half-duplex bridge: it carried a FORWARD
+    request one way and returned only a 1-bit ack, so control-plane READs had no
+    RDATA[31:0] return path (H-A), and it dropped WSTRB[3:0] (M-A). ALL of the
+    following are historical only; the ACTIVE contract contains ONLY 120 and 51.
+  withdrawn_AW_request_107:
+    fields: {AWADDR: 64, AWPROT: 3, WDATA: 32, WR: 1, rsv: 7}
+    field_sum: 107
+    note: >-
+      WITHDRAWN Round C3E. 64+3+32+1+7=107. The 1-bit WR + 7-bit rsv scheme
+      dropped WSTRB[3:0] (M-A) and there was no response-direction payload (H-A).
+  withdrawn_AW_request_103_and_75:
+    fields: {AWADDR: 64, AWPROT: 3, WDATA: 32, WSTRB: 4}
+    field_sum: 103
+    note: >-
+      WITHDRAWN (was superseded by 107 in C3D, now both withdrawn). The even
+      older "73" (addr[31:0]+prot+data+wr+rsv, sized for a 32-bit addr) was
+      arithmetically wrong (32+3+32+1+7=75≠73) — 73/75/103 are ALL tombstones.
+  withdrawn_status_return_8bit:
+    note: >-
+      WITHDRAWN Round C3E. The prior "status return 8-bit (bresp/rresp)" could
+      not hold RDATA[31:0]; and the single instantiated primitive returned only
+      1 bit, so even the 8-bit status was not actually transported. Replaced by
+      the 51-bit response mailbox (rdata[31:0]+resp[1:0]+is_read+epoch).
+  withdrawn_no_return_data_path:
+    note: >-
+      WITHDRAWN Round C3E (H-A). The prior design had NO return-data path across
+      CDC-04 (bundled-data forward payload + 1-bit ack only). Replaced by the
+      dedicated 51-bit response mailbox with response-correlation (1:1).
+  withdrawn_sized_at_wider_direction:
+    note: >-
+      WITHDRAWN Round C3E. The prior "Sized at DataWidth=107/103 (the WIDER of
+      request-vs-response) for a single cbb_req_ack_sync" scheme is replaced by
+      TWO independent mailboxes (request 120 clk_hipi->clk_sys; response 51
+      clk_sys->clk_hipi). There is no longer a single "MAX packed width".
+
+# ----------------------------------------------------------------------
+# Full signal manifest (AXI4-Lite — 5 channels, no burst fields)
+# ----------------------------------------------------------------------
+signal_manifest:
+  AW:
+    - {name: awaddr,   dir: master->slave, width_bits: 64, required: true,  owner: interconnect_owner}
+    - {name: awprot,   dir: master->slave, width_bits: 3,  required: true,  owner: interconnect_owner}
+    - {name: awvalid,  dir: master->slave, width_bits: 1,  required: true,  owner: interconnect_owner}
+    - {name: awready,  dir: slave->master, width_bits: 1,  required: true,  owner: interconnect_owner}
+  W:
+    - {name: wdata,    dir: master->slave, width_bits: 32, required: true,  owner: interconnect_owner}
+    - {name: wstrb,    dir: master->slave, width_bits: 4,  required: true,  owner: interconnect_owner}
+    - {name: wvalid,   dir: master->slave, width_bits: 1,  required: true,  owner: interconnect_owner}
+    - {name: wready,   dir: slave->master, width_bits: 1,  required: true,  owner: interconnect_owner}
+  B:
+    - {name: bresp,    dir: slave->master, width_bits: 2,  required: true,  owner: interconnect_owner}
+    - {name: bvalid,   dir: slave->master, width_bits: 1,  required: true,  owner: interconnect_owner}
+    - {name: bready,   dir: master->slave, width_bits: 1,  required: true,  owner: interconnect_owner}
+  AR:
+    - {name: araddr,   dir: master->slave, width_bits: 64, required: true,  owner: interconnect_owner}
+    - {name: arprot,   dir: master->slave, width_bits: 3,  required: true,  owner: interconnect_owner}
+    - {name: arvalid,  dir: master->slave, width_bits: 1,  required: true,  owner: interconnect_owner}
+    - {name: arready,  dir: slave->master, width_bits: 1,  required: true,  owner: interconnect_owner}
+  R:
+    - {name: rdata,    dir: slave->master, width_bits: 32, required: true,  owner: interconnect_owner}
+    - {name: rresp,    dir: slave->master, width_bits: 2,  required: true,  owner: interconnect_owner}
+    - {name: rvalid,   dir: slave->master, width_bits: 1,  required: true,  owner: interconnect_owner}
+    - {name: rready,   dir: master->slave, width_bits: 1,  required: true,  owner: interconnect_owner}
+
+consumers:
+  - M05_system_csr_slave
+  - M06_ctrl_ingress_mux_master
+  - M07_axil_ctrl_fabric_1m2s_master_slave
+  - M08_gpgpu_cmd_csr_adapter_slave
+  - M13_hipi_ctrl_cdc_bridge_master_to_req_ack_sync
+  - M16_jtag_tap_debug_gateway_master
+
+evidence_status: authoritative

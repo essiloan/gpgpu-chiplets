@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "expected_partitions": [
+    "P-COMPUTE",
+    "P-DRAM"
+  ],
+  "observed_partitions": [
+    "P-COMPUTE",
+    "P-DRAM"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicates": [],
+  "stale": [],
+  "must_prove_unproven": [
+    "P_DRAM_INIT_PROGRESS",
+    "P_READY_STABLE"
+  ],
+  "valid": false
+}

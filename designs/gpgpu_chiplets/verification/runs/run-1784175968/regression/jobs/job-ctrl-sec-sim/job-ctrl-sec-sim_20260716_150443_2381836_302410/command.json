@@ -1,0 +1,15 @@
+{
+  "job_id": "job-ctrl-sec-sim",
+  "test_id": "WP-CTRL-SEC-SIM",
+  "backend": "icarus-verilog",
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/job_logs/sim_sec"
+  ],
+  "command_digest": "3b26690e903d83b250f0902005edfe4a7267160b7e3b9240cac6a7f25ac25df5",
+  "timeout_s": 120,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

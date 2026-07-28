@@ -1,0 +1,14 @@
+{
+  "job_id": "run_mem",
+  "test_id": "laneA_run_mem",
+  "backend": "verilator",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/_laneA_probe_1784644561/sim_mem/Vtb_hipi_mem_cdc_bridge"
+  ],
+  "command_digest": "e022d4b1b1d88b09d1cc54b6f7d551a6f24632875731c5f1cd47c34410009fb6",
+  "timeout_s": 60,
+  "candidate_id": "VER-C-RTL-C-0020",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

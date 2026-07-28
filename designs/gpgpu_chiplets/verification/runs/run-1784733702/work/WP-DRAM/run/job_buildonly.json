@@ -1,0 +1,12 @@
+{
+  "job_id": "wpdram-rtlc0024-buildonly",
+  "test_id": "WP_DRAM_BUILD",
+  "backend": "verilator",
+  "candidate_id": "RTL-C-0024",
+  "timeout_s": 900,
+  "command": [
+    "bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/wp_dram_build.sh",
+    "buildonly"
+  ]
+}

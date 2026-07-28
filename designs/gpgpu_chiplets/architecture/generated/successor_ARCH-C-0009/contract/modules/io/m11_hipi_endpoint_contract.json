@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "module_id": "M11",
+  "module_name": "hipi_endpoint",
+  "package_id": "wp-module-contracts-io",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "description": "HIPI protocol engine: flit pack/unpack, CRC9 (poly 0x119), ARQ pointer-based replay, CN mapping (1=AW,2=AR,3=WDATA,4=RDATA,5=WRSP), AXI width conversion 8:1 (128-bit standard to 1024-bit internal), endpoint lifecycle FSM (9-state), TC classification (CTRL/WR/RD/RAS), PAIF 768-bit interface",
+  "clock_domain": "clk_hipi",
+  "reset": "rst_hipi_n (async assert, clk_hipi sync release)",
+  "frequency_mhz": 500,
+  "binding_decisions": [
+    "UD-001: HIPI physical params normative with blocker-annotation",
+    "UD-005: incremental migration, reuse stable names"
+  ],
+  "hipi_profile": {
+    "standard": "GB/T 46280.1-.5-2025 AXI profile",
+    "paif_width_bits": 768,
+    "paif_ready_semantics": "1=backpressure/pause, 0=no-backpressure",
+    "flit_size_bytes": 48,
+    "flit_structure": "5-bit Header + 48-byte Payload + 11-bit Tail = 53 bytes total",
+    "packet_size_bits": 256,
+    "cn_mapping": {
+      "1": "AW",
+      "2": "AR",
+      "3": "WDATA",
+      "4": "RDATA",
+      "5": "WRSP"
+    },
+    "lanes": 4,
+    "io_rate_gbps_per_io": 8,
+    "data_io_per_lane": 32,
+    "repair_io_per_lane": 1,
+    "sideband_mode": "serial 250 MHz SDR",
+    "signaling": "NRZ 2.5D behavioral target",
+    "link_digital_clock_mhz": 500,
+    "status": "normative per UD-001 with blocker-annotation (OI-HIPI-001..004)"
+  },
+  "crc9": {
+    "polynomial_hex": "0x119",
+    "polynomial": "x^9 + x^5 + x^4 + x + 1",
+    "seed": "all-ones (provisional P3 draft; final clause evidence required)",
+    "coverage": "Flit Tail field",
+    "golden_vector_evidence": "required before G4_READY_FOR_RTL"
+  },
+  "arq": {
+    "mode": "pointer-based window replay",
+    "replay_semantics": "on CRC/TYPE error receiver enters discard, sends Request with pointer; sender replays from pointer through write frontier, ends with Done; PAIF sees exactly-once ordered delivery",
+    "max_negotiations": 3,
+    "max_negotiations_semantics": "max consecutive negotiations in one ARQ process, NOT per-Flit retry count",
+    "timeout_max_ns": 500,
+    "timeout_cycles_at_500mhz": 250,
+    "replay_buffer_depth_flits": 512,
+    "sequence_width_bits": 16,
+    "tx_num": "TBD-blocking: OI-HIPI-003",
+    "det_num": "TBD-blocking: OI-HIPI-003",
+    "buffer_depth_close_condition": "must cover link processing latency and selected bandwidth; both endpoints must match",
+    "retrain_escalation": "exceed max negotiations -> link retrain"
+  },
+  "width_conversion": {
+    "ratio": "8:1",
+    "standard_side_data_bits": 128,
+    "standard_side_beat_bytes": 16,
+    "internal_side_data_bits": 1024,
+    "internal_side_beat_bytes": 128,
+    "standard_axsize": "4'b0100 (16 bytes)",
+    "standard_axlen_range": "7,15,23,...,127 (8 to 128 beats, multiples of 8)",
+    "internal_axsize": "3'b111 (128 bytes)",
+    "internal_axlen_range": "0..15 (1..16 beats)",
+    "alignment": "128-byte aligned (AxADDR[6:0]==0)",
+    "max_burst_bytes": 2048,
+    "write_pack": "8 source WDATA[127:0] + WSTRB[15:0] -> 1 internal WDATA[1023:0] + WSTRB[127:0] by byte-lane, low-address-first",
+    "read_unpack": "1 internal R beat -> 8 source R beats by byte-lane, low-address-first",
+    "wstrb_policy": "baseline full strobe only (16'hFFFF per source beat); partial strobe rejected with SLVERR after absorbing full W burst",
+    "last_policy": "source WLAST only at final source beat; internal WLAST at final internal beat; error read not truncated",
+    "b_policy": "B only after source WLAST + internal B; no early success",
+    "rejected_shapes": [
+      "non-128B alignment",
+      "non-8x beat count",
+      "partial host strobe",
+      ">2 KiB total"
+    ]
+  },
+  "endpoint_lifecycle_fsm": {
+    "states": [
+      "RESET",
+      "SIDEBAND_ALIVE",
+      "LINK_PROFILE_CHECK",
+      "TRAINING",
+      "U0_MGMT_SERVICE",
+      "SW_COMPAT_CHECK",
+      "READY",
+      "RETRAIN",
+      "FATAL"
+    ],
+    "initial": "RESET",
+    "data_plane_off_states": [
+      "RESET",
+      "SIDEBAND_ALIVE",
+      "LINK_PROFILE_CHECK",
+      "TRAINING",
+      "FATAL"
+    ],
+    "management_only_states": [
+      "U0_MGMT_SERVICE",
+      "SW_COMPAT_CHECK"
+    ],
+    "full_traffic_state": "READY (U0 only)",
+    "retrain_behavior": "block new data, drain/fail outstanding, preserve management/status",
+    "fatal_behavior": "latch cause, block data, request scoped recovery",
+    "link_power": "U0-only baseline; U1/U2 disabled/unadvertised"
+  },
+  "tc_classification": {
+    "tc_ctrl": {
+      "cn_used": [
+        1,
+        3,
+        5,
+        2,
+        4
+      ],
+      "ordering": "strict per control sequence",
+      "queue": "independent small, highest priority"
+    },
+    "tc_wr": {
+      "cn_used": [
+        1,
+        3,
+        5
+      ],
+      "ordering": "AXI ID/channel",
+      "queue": "shared with tc_rd"
+    },
+    "tc_rd": {
+      "cn_used": [
+        2,
+        4
+      ],
+      "ordering": "AXI ID/channel",
+      "queue": "shared with tc_wr"
+    },
+    "tc_ras": {
+      "cn_used": "sideband link-local",
+      "ordering": "independent event queue",
+      "queue": "independent, cannot be starved by TC_WR/TC_RD"
+    },
+    "tc_queues": "4 TC queues x 8 entries",
+    "isolation_rule": "TC_CTRL/TC_RAS must have independent queue/reserved progress, cannot be exhausted by TC_WR/TC_RD"
+  },
+  "ports": [
+    {
+      "name": "clk_hipi",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_hipi_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "async_reset_active_low"
+    },
+    {
+      "name": "paif_tx_data",
+      "direction": "output",
+      "width": 768,
+      "domain": "clk_hipi",
+      "protocol": "PAIF TX"
+    },
+    {
+      "name": "paif_tx_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "PAIF TX"
+    },
+    {
+      "name": "paif_tx_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "PAIF TX (1=backpressure)"
+    },
+    {
+      "name": "paif_rx_data",
+      "direction": "input",
+      "width": 768,
+      "domain": "clk_hipi",
+      "protocol": "PAIF RX"
+    },
+    {
+      "name": "paif_rx_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "PAIF RX"
+    },
+    {
+      "name": "paif_rx_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "PAIF RX (1=backpressure)"
+    },
+    {
+      "name": "sideband_tx",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "serial sideband 250 MHz SDR"
+    },
+    {
+      "name": "sideband_rx",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "serial sideband 250 MHz SDR"
+    },
+    {
+      "name": "m_axi_mem_aw",
+      "direction": "output",
+      "width": 126,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 AW channel (to M12 CDC bridge)"
+    },
+    {
+      "name": "m_axi_mem_w",
+      "direction": "output",
+      "width": 1178,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 W channel (1024d+128s+1l+25pad)"
+    },
+    {
+      "name": "m_axi_mem_b",
+      "direction": "input",
+      "width": 35,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 B channel"
+    },
+    {
+      "name": "m_axi_mem_ar",
+      "direction": "output",
+      "width": 126,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 AR channel"
+    },
+    {
+      "name": "m_axi_mem_r",
+      "direction": "input",
+      "width": 1060,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 R channel (1024d+2r+8id+1l+25pad)"
+    },
+    {
+      "name": "m_axil_ctrl_aw",
+      "direction": "output",
+      "width": 67,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AW (to M13 CDC bridge)"
+    },
+    {
+      "name": "m_axil_ctrl_w",
+      "direction": "output",
+      "width": 36,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite W (32d+4s)"
+    },
+    {
+      "name": "m_axil_ctrl_b",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite B"
+    },
+    {
+      "name": "m_axil_ctrl_ar",
+      "direction": "output",
+      "width": 67,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite AR"
+    },
+    {
+      "name": "m_axil_ctrl_r",
+      "direction": "input",
+      "width": 34,
+      "domain": "clk_hipi",
+      "protocol": "AXI4-Lite R (32d+2r)"
+    },
+    {
+      "name": "first_fault_evt_payload_o",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_hipi",
+      "protocol": "first-fault 168-bit envelope to M01 aggregator via CDC-09 (dedicated leg u_ff_cdc_hipi)"
+    },
+    {
+      "name": "first_fault_evt_valid_o",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "first-fault req (hold-until-ack)"
+    },
+    {
+      "name": "first_fault_evt_ack_i",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "first-fault ack from M01 aggregator"
+    },
+    {
+      "name": "event_epoch_i",
+      "direction": "input",
+      "width": 16,
+      "domain": "clk_hipi",
+      "protocol": "epoch broadcast from M02 (synchronized to clk_hipi)"
+    },
+    {
+      "name": "link_state_o",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_hipi",
+      "protocol": "encoded endpoint lifecycle state (9 states)"
+    },
+    {
+      "name": "link_status_snapshot_o",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_hipi",
+      "protocol": "link health/counter snapshot for M13 ctrl path"
+    },
+    {
+      "name": "hipi_profile_match",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "status",
+      "note": "C4: HIPI profile-match status to M03 (SYS-036 s1)"
+    },
+    {
+      "name": "hipi_u0_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "status",
+      "note": "C4: HIPI U0-ready status to M03"
+    }
+  ],
+  "counters": [
+    {
+      "name": "crc_error_count",
+      "width_bits": 14,
+      "threshold": 8192,
+      "compare": ">=",
+      "compare_note": "counter[13:0] >= 14'd8192; rule: width > log2(threshold), compare must be >=",
+      "action": "escalate to retrain + first-fault event",
+      "c3l_fix": "M11 [12:0]==8192 dead counter fixed to [13:0]>=8192 per counter-bug rule"
+    },
+    {
+      "name": "arq_replay_count",
+      "width_bits": 10,
+      "threshold": 512,
+      "compare": ">=",
+      "action": "telemetry + potential degrade"
+    },
+    {
+      "name": "arq_timeout_count",
+      "width_bits": 8,
+      "threshold": 128,
+      "compare": ">=",
+      "action": "retrain escalation"
+    },
+    {
+      "name": "retrain_count",
+      "width_bits": 6,
+      "threshold": 32,
+      "compare": ">=",
+      "action": "FATAL + first-fault event"
+    },
+    {
+      "name": "flit_rx_count",
+      "width_bits": 64,
+      "threshold": "saturating",
+      "compare": "N/A",
+      "action": "telemetry, 64-bit saturating with overflow sticky"
+    },
+    {
+      "name": "flit_tx_count",
+      "width_bits": 64,
+      "threshold": "saturating",
+      "compare": "N/A",
+      "action": "telemetry, 64-bit saturating with overflow sticky"
+    }
+  ],
+  "first_fault_production": {
+    "envelope_width_bits": 168,
+    "destination": "M01 m01_first_fault_aggregator via dedicated CDC-09 leg (u_ff_cdc_hipi, cbb_req_ack_sync DataWidth=168 SyncStages=2)",
+    "dual_domain_leg": "clk_hipi -> clk_sys (C3H requirement: HIPI domain has dedicated first-fault CDC, NOT shared with M13 ctrl mailbox)",
+    "payload_fields": {
+      "event_epoch": 16,
+      "event_code": 8,
+      "requester_id": 8,
+      "system_pa": 64,
+      "syndrome": 32,
+      "reset_epoch": 8,
+      "reset_cause": 8,
+      "reserved": 24,
+      "total": 168
+    },
+    "event_sources": [
+      "CRC threshold exceeded",
+      "ARQ exhausted",
+      "link FATAL",
+      "retrain threshold",
+      "protocol violation"
+    ],
+    "hold_until_ack": true,
+    "event_epoch_check": true
+  },
+  "blockers": [
+    {
+      "id": "OI-HIPI-001",
+      "parameter": "authorized final P2/P3/P5 clause and table text",
+      "owner": "architecture",
+      "close_by_gate": "G2_ARCH",
+      "evidence_needed": "obtain official GB/T 46280.1-.5-2025 final text; validate selected profile",
+      "impact": "cannot validate CRC9/ARQ/Flit/PAIF against formal standard"
+    },
+    {
+      "id": "OI-HIPI-002",
+      "parameter": "PAIF width implementation detail (768-bit selected but field layout TBD), Flit field layout, CPIF serialization",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "final-clause PAIF/Flit/CPIF spec derivation with golden-vector evidence",
+      "impact": "cannot implement HIPI datapath RTL signal-level detail"
+    },
+    {
+      "id": "OI-HIPI-003",
+      "parameter": "ARQ TX_NUM, DET_NUM, replay buffer depth",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "final P3 clause + implementation budget; both endpoints must match",
+      "impact": "cannot size HIPI replay buffer or implement ARQ FSM parameters"
+    },
+    {
+      "id": "OI-HIPI-004",
+      "parameter": "lane/macro/IO/rate/bump/package/SI/PI, sideband clock derivation",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "selected P5 physical profile with package evidence",
+      "impact": "cannot implement PHY behavioral model or validate bandwidth"
+    }
+  ],
+  "dual_domain_per_leg_bundle": {
+    "requirement": "C3H: HIPI-domain first-fault uses dedicated CDC leg (CDC-09), NOT the M13 control mailbox",
+    "justification": "first-fault events must not be blocked by control-path congestion or single-outstanding ctrl limitation",
+    "implementation": "M11 first_fault_evt_payload_o[167:0] -> cbb_req_ack_sync -> M01 u_ff_cdc_hipi leg",
+    "cdc_crossing_id": "CDC-09"
+  },
+  "prohibited": [
+    "HIPI for logic-die to DRAM TSV path",
+    "HAI/UDI/custom baseline path",
+    "UCIe/BoW/AIB/CHI-C2C/CXL as candidate",
+    "project transport sequence in standard Packet/Flit payload",
+    "ECC10/FEC capability (disabled/unadvertised)",
+    "U1/U2 link power (disabled/unadvertised)",
+    "protocol/remote loopback (disabled/unadvertised in baseline)"
+  ],
+  "requirement_refs": [
+    "SYS-064",
+    "SYS-065",
+    "SYS-076"
+  ],
+  "upstream_contracts": [
+    "interconnect_contract.json (hipi_transport section)",
+    "cdc_rdc_matrix.json (CDC-03, CDC-04, CDC-09)",
+    "clock_reset_contract.json"
+  ],
+  "bundle_aliases": {
+    "axi4_mem_master": [
+      "m_axi_mem_ar",
+      "m_axi_mem_aw",
+      "m_axi_mem_b",
+      "m_axi_mem_r",
+      "m_axi_mem_w"
+    ],
+    "ctrl_axil_master": [
+      "m_axil_ctrl_ar",
+      "m_axil_ctrl_aw",
+      "m_axil_ctrl_b",
+      "m_axil_ctrl_r",
+      "m_axil_ctrl_w"
+    ],
+    "first_fault_evt": [
+      "first_fault_evt_payload_o",
+      "first_fault_evt_valid_o"
+    ],
+    "epoch_in": [
+      "event_epoch_i"
+    ],
+    "hipi_link_state": [
+      "link_state_o"
+    ]
+  }
+}

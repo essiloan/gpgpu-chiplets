@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "expected_partitions": [
+    "P-COMPUTE",
+    "P-CTRL",
+    "P-LINK"
+  ],
+  "observed_partitions": [
+    "P-COMPUTE",
+    "P-CTRL",
+    "P-LINK"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicates": [],
+  "stale": [],
+  "must_prove_unproven": [
+    "P_BID_MATCHES_AWID",
+    "P_BUSY_BOUNDED",
+    "P_FIRE_RESP_OKAY",
+    "P_RID_MATCHES_ARID"
+  ],
+  "valid": false
+}

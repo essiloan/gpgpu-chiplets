@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": null,
+  "profiles": {
+    "syntax_style": "required",
+    "compile_elab": "required",
+    "superlint": "structural",
+    "cdc_intent": "inventory",
+    "release_claim": "structural-lint"
+  },
+  "status": "HANDED_OFF",
+  "active_rtl_candidate_id": "RTL-C-0031",
+  "accepted_rtl_candidate_id": "RTL-C-0031",
+  "design_iteration_count": 9,
+  "design_iteration_limit": 3,
+  "global_feedback_count": 0,
+  "tool_retries": {
+    "contract": 0,
+    "implementation": 0,
+    "integration": 0,
+    "static": 6,
+    "review": 0,
+    "release": 0
+  },
+  "stages": {
+    "contract": {
+      "status": "passed",
+      "report": "designs/gpgpu_chiplets/rtl/reports/rtl_contract_report.json"
+    },
+    "implementation": {
+      "status": "passed",
+      "report": "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_report.WP-generated_ctrl.json"
+    },
+    "integration": {
+      "status": "passed",
+      "rtl_candidate_id": "RTL-C-0030",
+      "report": "designs/gpgpu_chiplets/rtl/reports/rtl_integration_report.json"
+    },
+    "static": {
+      "status": "passed",
+      "report": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/rtl_static_report.json",
+      "rtl_candidate_id": "RTL-C-0030"
+    },
+    "review": {
+      "status": "passed",
+      "rtl_candidate_id": "RTL-C-0030",
+      "report": "designs/gpgpu_chiplets/rtl/reports/rtl_review_report.json"
+    },
+    "release": {
+      "status": "passed",
+      "rtl_candidate_id": "RTL-C-0031",
+      "report": "designs/gpgpu_chiplets/rtl_artifact.json"
+    }
+  },
+  "invalidated": [
+    {
+      "stage": "static",
+      "design_iteration": 0,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "review",
+      "design_iteration": 0,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "release",
+      "design_iteration": 0,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "static",
+      "design_iteration": 1,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "static",
+      "design_iteration": 2,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "review",
+      "design_iteration": 2,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "static",
+      "design_iteration": 3,
+      "reason": "rtl-needs-fix RTL-C-0013-FIND-TXN-VALID-LEAK authorized by user 2026-07-18 — DRAM lat_id_q AXI-ID capture race (CRITICAL deadlock); resume round not fresh MAS rebuild"
+    },
+    {
+      "stage": "review",
+      "design_iteration": 3,
+      "reason": "rtl-needs-fix RTL-C-0013-FIND-TXN-VALID-LEAK authorized by user 2026-07-18 — DRAM lat_id_q AXI-ID capture race (CRITICAL deadlock); resume round not fresh MAS rebuild"
+    },
+    {
+      "stage": "release",
+      "design_iteration": 3,
+      "reason": "rtl-needs-fix RTL-C-0013-FIND-TXN-VALID-LEAK authorized by user 2026-07-18 — DRAM lat_id_q AXI-ID capture race (CRITICAL deadlock); resume round not fresh MAS rebuild"
+    },
+    {
+      "stage": "static",
+      "design_iteration": 4,
+      "reason": "rtl-needs-fix RTL-C-0015-FIND-WRITE-DISPATCH-DEAD — CRITICAL write-path dispatch deadlock; authorized resume round; predecessor RTL-C-0014 (13/13 PASS invalidated as false positive due to b_valid_q oscillation on M15 autonomous traffic undercounting the TB-side occupancy proxy)"
+    },
+    {
+      "stage": "review",
+      "design_iteration": 4,
+      "reason": "rtl-needs-fix RTL-C-0015-FIND-WRITE-DISPATCH-DEAD — CRITICAL write-path dispatch deadlock; authorized resume round; predecessor RTL-C-0014 (13/13 PASS invalidated as false positive due to b_valid_q oscillation on M15 autonomous traffic undercounting the TB-side occupancy proxy)"
+    },
+    {
+      "stage": "release",
+      "design_iteration": 4,
+      "reason": "rtl-needs-fix RTL-C-0015-FIND-WRITE-DISPATCH-DEAD — CRITICAL write-path dispatch deadlock; authorized resume round; predecessor RTL-C-0014 (13/13 PASS invalidated as false positive due to b_valid_q oscillation on M15 autonomous traffic undercounting the TB-side occupancy proxy)"
+    },
+    {
+      "stage": "integration",
+      "changed_input": "rtl_source",
+      "reason": "RTL-C-0014 failed independent verification (CRITICAL write-dispatch deadlock RTL-C-0015-FIND-WRITE-DISPATCH-DEAD); WT restored to RTL-C-0014 baseline 19ddc9b4; RTL-C-0015 FUNCTIONAL_VOID; building successor RTL-C-0016 (Option B main-agent controlled recovery)"
+    },
+    {
+      "stage": "static",
+      "changed_input": "rtl_source",
+      "reason": "RTL-C-0014 failed independent verification (CRITICAL write-dispatch deadlock RTL-C-0015-FIND-WRITE-DISPATCH-DEAD); WT restored to RTL-C-0014 baseline 19ddc9b4; RTL-C-0015 FUNCTIONAL_VOID; building successor RTL-C-0016 (Option B main-agent controlled recovery)"
+    },
+    {
+      "stage": "integration",
+      "changed_input": "rtl_source",
+      "reason": "rtl-needs-fix FF_ARB_SEC_PRIORITY (RTL-C-0026-REV-004) authorized user Path B 2026-07-23 — M01 first-fault arbiter SEC-leg undriven-net defect; successor RTL-C-0027"
+    },
+    {
+      "stage": "static",
+      "changed_input": "rtl_source",
+      "reason": "rtl-needs-fix FF_ARB_SEC_PRIORITY (RTL-C-0026-REV-004) authorized user Path B 2026-07-23 — M01 first-fault arbiter SEC-leg undriven-net defect; successor RTL-C-0027"
+    },
+    {
+      "stage": "review",
+      "changed_input": "rtl_source",
+      "reason": "rtl-needs-fix FF_ARB_SEC_PRIORITY (RTL-C-0026-REV-004) authorized user Path B 2026-07-23 — M01 first-fault arbiter SEC-leg undriven-net defect; successor RTL-C-0027"
+    },
+    {
+      "stage": "static",
+      "design_iteration": 8,
+      "reason": "design-fix"
+    }
+  ],
+  "capability_manifest": null,
+  "work_packages": [],
+  "event_journal": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/events.jsonl",
+  "last_updated": "2026-07-24T13:47:21.451934+00:00"
+}

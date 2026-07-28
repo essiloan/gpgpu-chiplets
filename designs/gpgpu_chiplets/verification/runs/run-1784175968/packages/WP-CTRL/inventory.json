@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "tests": [
+    {"test_id": "T-CSR-001", "kind": "directed", "dut": "system_csr", "req_ids": ["SYS-008","SYS-037"]},
+    {"test_id": "T-CSR-002", "kind": "directed", "dut": "system_csr", "req_ids": ["SYS-009","SYS-037"], "finding": "TB_BUG: IRQ_MASK address offset 0x40002010 should be 0x40003010"},
+    {"test_id": "T-CSR-003", "kind": "directed", "dut": "system_csr", "req_ids": ["SYS-009"]},
+    {"test_id": "T-CSR-004", "kind": "directed", "dut": "system_csr", "req_ids": ["SYS-009"]},
+    {"test_id": "T-CSR-005", "kind": "directed", "dut": "system_csr", "req_ids": ["SYS-008"]},
+    {"test_id": "T-CSR-006", "kind": "directed", "dut": "system_csr", "req_ids": ["SYS-009","SYS-010"]},
+    {"test_id": "T-SEC-001", "kind": "directed", "dut": "security_policy_agent", "req_ids": ["SYS-002","SYS-013","SYS-014","SYS-037"]},
+    {"test_id": "T-SEC-002", "kind": "directed", "dut": "security_policy_agent", "req_ids": ["SYS-002","SYS-013","SYS-037"]},
+    {"test_id": "T-SEC-003", "kind": "directed", "dut": "security_policy_agent", "req_ids": ["SYS-002","SYS-013","SYS-014","SYS-037"], "critical": "LOCKED-blocks-scan REV-F-001/002"},
+    {"test_id": "T-SEC-004", "kind": "directed", "dut": "security_policy_agent", "req_ids": ["SYS-009","SYS-019"]},
+    {"test_id": "T-SEC-005", "kind": "directed", "dut": "security_policy_agent", "req_ids": ["SYS-037","SYS-039"], "finding": "TB_BUG: audit_valid sampling 1 cycle off"},
+    {"test_id": "T-SEC-006", "kind": "directed", "dut": "security_policy_agent", "req_ids": ["SYS-009"]},
+    {"test_id": "T-TAP-001", "kind": "directed", "dut": "jtag_tap_debug_gateway", "req_ids": ["SYS-057"]},
+    {"test_id": "T-TAP-002", "kind": "directed", "dut": "jtag_tap_debug_gateway", "req_ids": ["SYS-057"]},
+    {"test_id": "T-TAP-003", "kind": "directed", "dut": "jtag_tap_debug_gateway", "req_ids": ["SYS-013","SYS-057"], "critical": "LOCKED blocks SYSDBG_ACCESS REV-F-001/002"},
+    {"test_id": "T-TAP-004", "kind": "directed", "dut": "jtag_tap_debug_gateway", "req_ids": ["SYS-057"]},
+    {"test_id": "T-TAP-005", "kind": "directed", "dut": "jtag_tap_debug_gateway", "req_ids": ["SYS-013","SYS-057"]},
+    {"test_id": "T-TAP-006", "kind": "directed", "dut": "jtag_tap_debug_gateway", "req_ids": ["SYS-057"]},
+    {"test_id": "T-DFT-001", "kind": "directed", "dut": "dft_scan_mbist_controller", "req_ids": ["SYS-014","SYS-043","SYS-057"], "critical": "LOCKED blocks scan_enable/mbist_start WIDTH=1+2"},
+    {"test_id": "T-DFT-002", "kind": "directed", "dut": "dft_scan_mbist_controller", "req_ids": ["SYS-014","SYS-043"]},
+    {"test_id": "T-DFT-003", "kind": "directed", "dut": "dft_scan_mbist_controller", "req_ids": ["SYS-014","SYS-057"]},
+    {"test_id": "T-DFT-004", "kind": "directed", "dut": "dft_scan_mbist_controller", "req_ids": ["SYS-014"]},
+    {"test_id": "T-DFT-005", "kind": "directed", "dut": "dft_scan_mbist_controller", "req_ids": ["SYS-014","SYS-058","SYS-059"]}
+  ],
+  "checkers": [
+    {"id": "scoreboard_system_csr",      "marker_protocol": true, "file": "tb_system_csr.sv"},
+    {"id": "scoreboard_security_policy", "marker_protocol": true, "file": "tb_security_policy.sv"},
+    {"id": "scoreboard_jtag_tap",        "marker_protocol": true, "file": "tb_jtag_tap.sv"},
+    {"id": "scoreboard_dft_lifecycle",   "marker_protocol": true, "file": "tb_dft_lifecycle.sv"},
+    {"id": "sva_system_csr",             "marker_protocol": false, "file": "wp_ctrl_sva.sv", "note": "SVA properties; wired as concurrent assertions"},
+    {"id": "sva_security_policy",        "marker_protocol": false, "file": "wp_ctrl_sva.sv", "note": "SVA properties; wired as concurrent assertions"}
+  ],
+  "properties": [
+    {"id": "A_AW_STABLE",        "module": "sva_system_csr",     "kind": "assert", "req": "AXI4-Lite protocol"},
+    {"id": "A_W_STABLE",         "module": "sva_system_csr",     "kind": "assert", "req": "AXI4-Lite protocol"},
+    {"id": "A_AR_STABLE",        "module": "sva_system_csr",     "kind": "assert", "req": "AXI4-Lite protocol"},
+    {"id": "C_UNMAPPED_WR",      "module": "sva_system_csr",     "kind": "cover",  "req": "SYS-009"},
+    {"id": "A_IRQ_EQUATION",     "module": "sva_system_csr",     "kind": "assert", "req": "SYS-009"},
+    {"id": "A_RESET_BVALID",     "module": "sva_system_csr",     "kind": "assert", "req": "SYS-009"},
+    {"id": "A_DFT_ONLY_TEST",    "module": "sva_security_policy","kind": "assert", "req": "SYS-014 REV-F-001/002"},
+    {"id": "A_JTAG_NOT_LOCKED",  "module": "sva_security_policy","kind": "assert", "req": "SYS-013"},
+    {"id": "A_SYSDBG_NOT_LOCKED","module": "sva_security_policy","kind": "assert", "req": "SYS-013"},
+    {"id": "A_FW_DENY_CONSTANT", "module": "sva_security_policy","kind": "assert", "req": "SYS-009"},
+    {"id": "A_LC_STICKY",        "module": "sva_security_policy","kind": "assert", "req": "SYS-037"}
+  ],
+  "coverage_summary": {
+    "coverpoints": 8,
+    "total_bins": 30,
+    "exclusion_candidates": 4
+  }
+}

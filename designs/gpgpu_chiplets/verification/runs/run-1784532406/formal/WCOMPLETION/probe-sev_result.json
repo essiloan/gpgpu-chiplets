@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "probe-sev",
+    "test_id": "probe-sev-RTL-C-0018",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0018",
+    "command_digest": "cd083fc35a4e38bfff94cb8ca7278aea541f06adacc7b84c17fee21d70a78c75",
+    "started_at": "2026-07-20T10:35:42.797242+00:00",
+    "ended_at": "2026-07-20T10:36:16.273076+00:00",
+    "timeout_s": 280,
+    "process_return_code": 1,
+    "signal": null,
+    "compile_status": "pass",
+    "elaboration_status": "fail",
+    "simulation_status": "not_run",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/formal/WCOMPLETION/jg_probe_job_logs/probe-sev_20260720_183542_3669652_862283",
+  "failure_class": "elaboration_error",
+  "retry": {
+    "auto_retry": false,
+    "handling": "return to test author / RTL owner"
+  },
+  "missing_outputs": []
+}

@@ -1,0 +1,55 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2026.03 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: Practical_Training
+    User Name: s8
+    Printed on: Saturday, Jul25, 2026 04:55:06 PM CST
+    Working Directory: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIRST_FAULT
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 11
+          assumptions     : 0                   
+           - approved     : 0                   
+           - temporary    : 0                   
+          assertions      : 4                   
+           - proven       : 4                   ( 100.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 7                   
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 7                   ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+--------------------------------------------------------------------------------------------------------------------------------------
+       Name                                                                          |    Result    |  Engine  |  Bound  |  Time    
+--------------------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]---------------------------------------------------------------------------------------------------------------------
+[1]   wp_first_fault_fpv_top.FIRST_FAULT_EXACTLY_ONCE_WINNER_ACK                          proven          N      Infinite    0.010 s      
+[2]   wp_first_fault_fpv_top.FIRST_FAULT_ACK_TARGETS_WINNER                               proven          N      Infinite    0.008 s      
+[3]   wp_first_fault_fpv_top.FIRST_FAULT_ACK_TARGETS_WINNER:precondition1                 covered         N             2    0.003 s      
+[4]   wp_first_fault_fpv_top.FIRST_FAULT_STALE_ACK_TARGETS_WINNER                         proven          N      Infinite    0.001 s      
+[5]   wp_first_fault_fpv_top.FIRST_FAULT_STALE_ACK_TARGETS_WINNER:precondition1           covered         N             1    0.001 s      
+[6]   wp_first_fault_fpv_top.FIRST_FAULT_FIRST_EVENT_WINS                                 proven          Hp     Infinite    0.033 s      
+[7]   wp_first_fault_fpv_top.FIRST_FAULT_FIRST_EVENT_WINS:precondition1                   covered         Hp            2    0.035 s      
+[8]   wp_first_fault_fpv_top.COV_LIVE_EVENT                                               covered         PRE           1    0.000 s      
+[9]   wp_first_fault_fpv_top.COV_STALE_EVENT                                              covered         N             1    0.001 s      
+[10]  wp_first_fault_fpv_top.COV_LIVE_CLEAR                                               covered         N             2    0.003 s      
+[11]  wp_first_fault_fpv_top.COV_TWO_LEGS_PRESENT                                         covered         PRE           1    0.000 s      

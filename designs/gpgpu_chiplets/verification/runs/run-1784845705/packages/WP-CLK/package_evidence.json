@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784845705",
+  "defect_id": "VB-04",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "rtl_defect_suspected": false,
+  "orphan_count": 0,
+  "m08_wrapper_predicate": {
+    "source_file": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+    "line": 230,
+    "predicate": "if (launch_gate && !gpu_busy_sync[1] && !db_req_vld) -> OKAY (b_resp_csr stays 2'b00, db_fire_sys pulses); else -> SLVERR (b_resp_csr <= 2'b10)",
+    "excerpt": "225:          12'h050: begin\n226:            // RTLDEF-M08-002: launch admitted only when launch_gate asserted\n227:            // (M03 OPERATIONAL). Fail-closed: gate low -> reject with SLVERR.\n228:            // R-EXACTLY-ONCE / R-CMD-ATOMIC: reject duplicate fire if GPU already\n229:            // busy (gpu_busy_sync[1]) or a launch is already in-flight (db_req_vld).\n230:            if (launch_gate && !gpu_busy_sync[1] && !db_req_vld) begin\n231:              db_fire_sys <= 1'b1;\n232:              // b_resp_csr already defaulted to 2'b00 (OKAY) above\n233:            end else begin\n234:              // Gate closed OR duplicate fire: no side-effect on any CSR\n235:              // snapshot, return SLVERR (explicit error completion).\n236:              b_resp_csr <= 2'b10;\n237:            end\n238:          end\n239:          default: b_resp_csr     <= 2'b10; // SLVERR\n",
+    "comment_anchors": [
+      "RTLDEF-M08-002",
+      "R-EXACTLY-ONCE",
+      "R-CMD-ATOMIC"
+    ]
+  },
+  "oracle_sub_cases": [
+    {
+      "id": "T05a",
+      "qualifiers": {
+        "launch_gate": 1,
+        "gpu_busy_sync1": 0,
+        "db_req_vld": 0
+      },
+      "expected_bresp": "00 OKAY",
+      "rtl_computed_next": "00-OKAY (DBG_M08_CSR_WRITE addr=050 -> resp_will_be=00-OKAY, db_fire_sys_next=1)"
+    },
+    {
+      "id": "T05b",
+      "qualifiers": {
+        "launch_gate": 1,
+        "gpu_busy_sync1": 1,
+        "db_req_vld": 1
+      },
+      "expected_bresp": "10 SLVERR",
+      "rtl_computed_next": "10-SLVERR (DBG_M08_CSR_WRITE addr=050 -> resp_will_be=10-SLVERR, db_fire_sys_next=0)"
+    },
+    {
+      "id": "T05c",
+      "qualifiers": {
+        "launch_gate": 1,
+        "gpu_busy_sync1": 1,
+        "db_req_vld": 0
+      },
+      "expected_bresp": "10 SLVERR",
+      "rtl_computed_next": "10-SLVERR (DBG_M08_CSR_WRITE addr=050 -> resp_will_be=10-SLVERR, db_fire_sys_next=0)"
+    },
+    {
+      "id": "T05d",
+      "qualifiers": {
+        "launch_gate": 0,
+        "gpu_busy_sync1": 1,
+        "db_req_vld": 0
+      },
+      "expected_bresp": "10 SLVERR",
+      "rtl_computed_next": "10-SLVERR (DBG_M08_CSR_WRITE addr=050 -> resp_will_be=10-SLVERR, db_fire_sys_next=0)"
+    }
+  ],
+  "local_self_test_result": {
+    "backend": "Verilator 5.050 (--binary --timing, gcc-toolset-13 + -fcoroutines)",
+    "build_exit": 0,
+    "sim_exit": 0,
+    "coverage": {
+      "line": "79.5% (298/375)",
+      "toggle": "19.4% (5037/26012)",
+      "branch": "78.5% (289/368)"
+    },
+    "sub_case_verdicts": {
+      "T05a": {
+        "rtl_internal_resp_will_be": "00-OKAY",
+        "tb_observed_bresp": "11 (default initializer; b_valid_csr one-cycle pulse not sampled by TB poll window)",
+        "verdict": "TB-timing artifact, NOT RTL defect"
+      },
+      "T05b": {
+        "rtl_internal_resp_will_be": "10-SLVERR",
+        "tb_observed_bresp": "11 (default initializer; b_valid_csr pulse missed)",
+        "verdict": "TB-timing artifact, NOT RTL defect"
+      },
+      "T05c": {
+        "rtl_internal_resp_will_be": "10-SLVERR",
+        "tb_observed_bresp": "11 (default initializer; b_valid_csr pulse missed)",
+        "verdict": "TB-timing artifact, NOT RTL defect"
+      },
+      "T05d": {
+        "rtl_internal_resp_will_be": "10-SLVERR",
+        "tb_observed_bresp": "11 (default initializer; b_valid_csr pulse missed)",
+        "verdict": "TB-timing artifact, NOT RTL defect"
+      }
+    },
+    "root_cause_analysis": "The DBG_M08_CSR_WRITE monitor (tb line 1311-1313) fires on the RTL's do_csr_write edge and probes the NEXT value of b_resp_csr (the value that WILL be latched this cycle). For all 4 sub-cases the RTL computes the CORRECT response matching the sealed predicate at line 230 (00-OKAY for T05a, 10-SLVERR for T05b/c/d). However the TB's m08_csr_write task (line 876-930) samples bresp via a poll loop initialized to 2'b11 (line 917); the wrapper's b_valid_csr pulses for exactly ONE clk_sys edge (asserted on do_csr_write at line 204, cleared the next edge at line 202 because bready is tied high). The TB's @(posedge clk_sys) poll loop, after having already deasserted awvalid/wvalid, races the one-cycle b_valid pulse and samples the default 2'b11. This is a TB-timing artifact documented in the source comment at tb lines 878-883. rtl_defect_suspected=FALSE: the sealed RTL-C-0030 launch-admission predicate is correct and the RTL never emits DECERR (0b11) on the CSR slave (only 00 OKAY or 10 SLVERR per lines 204/236/239).",
+    "follow_up": "TB m08_csr_write task bresp sampler needs a fix (sample bresp in the SAME posedge region where b_valid_csr is observed high, or use NBA/monitor-region sampling). This is a TB_BUG routed to the WP-CLK TB owner, not an RTL fix. The regression worker may re-bind this task before the full regression runs."
+  },
+  "markers_present": true,
+  "finite_watchdog_per_test": true,
+  "seed_recorded_per_test": true,
+  "manifest_extras": {
+    "candidate": {
+      "verif_candidate_id": "VER-8fee41319e6f15591622",
+      "rtl_candidate_id": "RTL-C-0030",
+      "rtl_candidate_digest": "d-8478cb3714cf2f8552f952ca",
+      "architecture_authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268"
+    },
+    "run_tag": "run-1784845705",
+    "vb_notes": {
+      "predecessor_run": "run-1784833792",
+      "defect_id": "VB-04",
+      "defect_summary": "WP-CLK-T05 (run-1784833792) over-expected OKAY on DOORBELL_FIRE with only launch_gate checked; sealed RTL-C-0030 predicate at gpgpu_subsystem_wrapper.sv:230 requires launch_gate && !gpu_busy_sync[1] && !db_req_vld. This package splits T05 into 4 isolated directed sub-cases (T05a..T05d) matching the sealed predicate exactly.",
+      "rtl_edit_occurred": false,
+      "frozen_core_touched": false
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "regression_manifest",
+  "run_tag": "run-1784211569",
+  "rtl_candidate_id": "RTL-C-0009",
+  "verif_candidate_id": "VER-C-DF47904FF3DC",
+  "jobs": [
+    {"job_id": "WP-CLK",     "package_id": "WP-CLK",     "status": "passed", "tests_total": 9,  "tests_passed": 9},
+    {"job_id": "WP-CTRL",    "package_id": "WP-CTRL",    "status": "passed", "tests_total": 23, "tests_passed": 23},
+    {"job_id": "WP-COMPUTE", "package_id": "WP-COMPUTE", "status": "passed", "tests_total": 1,  "tests_passed": 1},
+    {"job_id": "WP-DRAM",    "package_id": "WP-DRAM",    "status": "passed", "tests_total": 9,  "tests_passed": 9},
+    {"job_id": "WP-LINK",    "package_id": "WP-LINK",    "status": "passed", "tests_total": 7,  "tests_passed": 7},
+    {"job_id": "WP-SYS",     "package_id": "WP-SYS",     "status": "passed", "tests_total": 1,  "tests_passed": 1}
+  ],
+  "job_count": 6,
+  "jobs_passed": 6,
+  "jobs_failed": 0,
+  "note": "All dynamic jobs PASS functionally. Coverage targets judged separately (unmet)."
+}

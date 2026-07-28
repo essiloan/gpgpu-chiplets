@@ -1,0 +1,971 @@
+// =============================================================================
+// dram_stack_controller.sv
+// M14 — DRAM Stack Controller (MEM1G_4H, ECC SECDED, 1024-bit TSV)
+// Design: gpgpu_chiplets
+// Contract: architecture/contracts/modules/memory/m14_dram_stack_controller.json
+// Flow: ARCH-gpgpu_chiplets-1784103017
+// SystemVerilog 2012
+// =============================================================================
+
+`default_nettype none
+
+module dram_stack_controller #(
+    parameter int unsigned STACK_COUNT             = 1,
+    parameter int unsigned DATA_DIE_COUNT          = 4,
+    parameter int unsigned BANKS_PER_DIE           = 16,
+    parameter int unsigned TOTAL_BANKS             = 64,
+    parameter int unsigned ROWS_PER_BANK           = 1024,
+    parameter int unsigned COLUMNS_PER_ROW         = 1024,
+    parameter int unsigned USER_PAYLOAD_BITS       = 1024,
+    parameter int unsigned ECC_CHECK_BITS          = 72,
+    parameter int unsigned AXI_TXN_SLOTS           = 24,
+    parameter int unsigned DPA_WIDTH_BITS          = 30,
+    // DRAM_MODEL_V0_COMPAT timing (cycles at clk_mem = 500 MHz)
+    parameter int unsigned READ_ROW_HIT_LAT        = 24,
+    parameter int unsigned READ_ROW_MISS_LAT       = 48,
+    parameter int unsigned WRITE_COMMIT_LAT        = 20,
+    parameter int unsigned DIR_TURNAROUND          = 4,
+    parameter int unsigned REFRESH_DEADLINE_CYC    = 3900,
+    parameter int unsigned REFRESH_BLOCK_CYC       = 32,
+    parameter int unsigned SCRUB_ISSUE_INTERVAL    = 4096,
+    // Counter thresholds — width > log2(threshold) per contract
+    parameter int unsigned REFRESH_DEBT_THRESH     = 32,  // width=6, >= compare
+    parameter int unsigned QUEUE_AGE_THRESH        = 200  // width=8 saturates at 255
+) (
+    // -------------------------------------------------------------------------
+    // Clock / reset (async active-low)
+    // -------------------------------------------------------------------------
+    input  logic        clk_mem,
+    input  logic        rst_mem_n,
+
+    // -------------------------------------------------------------------------
+    // AXI4 slave — write address channel (11 signals)
+    // -------------------------------------------------------------------------
+    input  logic        axi_awvalid,
+    output logic        axi_awready,
+    input  logic [63:0] axi_awaddr,
+    input  logic [7:0]  axi_awid,
+    input  logic [3:0]  axi_awlen,
+    input  logic [2:0]  axi_awsize,
+    input  logic [1:0]  axi_awburst,
+    input  logic [3:0]  axi_awcache,
+    input  logic [2:0]  axi_awprot,
+
+    // AXI4 slave — write data channel (5 signals)
+    input  logic          axi_wvalid,
+    output logic          axi_wready,
+    input  logic [1023:0] axi_wdata,
+    input  logic [127:0]  axi_wstrb,
+    input  logic          axi_wlast,
+
+    // AXI4 slave — write response channel (4 signals)
+    output logic       axi_bvalid,
+    input  logic       axi_bready,
+    output logic [7:0] axi_bid,
+    output logic [1:0] axi_bresp,
+
+    // AXI4 slave — read address channel (11 signals)
+    input  logic        axi_arvalid,
+    output logic        axi_arready,
+    input  logic [63:0] axi_araddr,
+    input  logic [7:0]  axi_arid,
+    input  logic [3:0]  axi_arlen,
+    input  logic [2:0]  axi_arsize,
+    input  logic [1:0]  axi_arburst,
+    input  logic [3:0]  axi_arcache,
+    input  logic [2:0]  axi_arprot,
+
+    // AXI4 slave — read data channel (6 signals)
+    output logic          axi_rvalid,
+    input  logic          axi_rready,
+    output logic [7:0]   axi_rid,
+    output logic [1023:0] axi_rdata,
+    output logic [1:0]   axi_rresp,
+    output logic          axi_rlast,
+
+    // -------------------------------------------------------------------------
+    // TSV command to M15 (15 signals)
+    // -------------------------------------------------------------------------
+    output logic        tsv_cmd_valid,
+    input  logic        tsv_cmd_ready,
+    output logic [3:0]  tsv_cmd_op,
+    output logic [1:0]  tsv_cmd_layer,
+    output logic        tsv_cmd_group,
+    output logic [9:0]  tsv_cmd_row,
+    output logic [9:0]  tsv_cmd_column,
+    output logic [7:0]  tsv_cmd_bank_en,
+    output logic [7:0]  tsv_cmd_tag,
+    output logic [3:0]  tsv_cmd_epoch,
+    output logic [1023:0] tsv_wdata,
+    output logic [127:0]  tsv_wmask,
+    output logic [71:0]   tsv_wcheck,
+
+    // TSV response from M15 (6 signals)
+    input  logic [1023:0] tsv_rdata,
+    input  logic [71:0]   tsv_rcheck,
+    input  logic          tsv_rvalid,
+    input  logic [7:0]    tsv_rtag,
+    input  logic          tsv_status_valid,
+    input  logic [7:0]    tsv_status,
+
+    // -------------------------------------------------------------------------
+    // Miscellaneous (5 signals)
+    // -------------------------------------------------------------------------
+    input  logic          temp_warn,
+    input  logic          temp_crit,
+    output logic          init_done,
+    output logic          fault_irq,
+    output logic [127:0]  first_fault_snapshot
+);
+
+
+// =============================================================================
+// Local parameters and type definitions
+// =============================================================================
+
+    // TSV command opcodes
+    localparam logic [3:0] OP_NOP       = 4'h0;
+    localparam logic [3:0] OP_READ      = 4'h1;
+    localparam logic [3:0] OP_WRITE     = 4'h2;
+    localparam logic [3:0] OP_REFRESH   = 4'h3;
+    localparam logic [3:0] OP_ACTIVATE  = 4'h4;
+    localparam logic [3:0] OP_PRECHARGE = 4'h5;
+    localparam logic [3:0] OP_SCRUB     = 4'h6;
+
+    // AXI response codes
+    localparam logic [1:0] AXI_OKAY    = 2'b00;
+    localparam logic [1:0] AXI_SLVERR  = 2'b10;
+
+    // Number of gangs and layers
+    localparam int unsigned NUM_GANGS  = 8;
+    localparam int unsigned NUM_LAYERS = 4;
+
+    // Controller FSM states
+    typedef enum logic [2:0] {
+        ST_RESET    = 3'b000,
+        ST_INIT     = 3'b001,
+        ST_READY    = 3'b010,
+        ST_DEGRADED = 3'b011,
+        ST_FAILED   = 3'b100
+    } ctrl_state_t;
+
+    // Transaction table direction
+    typedef enum logic [1:0] {
+        DIR_IDLE  = 2'b00,
+        DIR_READ  = 2'b01,
+        DIR_WRITE = 2'b10
+    } sched_dir_t;
+
+    // Transaction slot structure (packed into arrays)
+    localparam int unsigned TXN_ADDR_W   = 64;
+    localparam int unsigned TXN_ID_W     = 8;
+    localparam int unsigned TXN_LEN_W    = 4;
+
+// =============================================================================
+// Internal signals and registers
+// =============================================================================
+
+    // Controller FSM
+    ctrl_state_t ctrl_state_q, ctrl_state_d;
+
+    // Init counter (simple cycle-based delay model)
+    logic [11:0] init_ctr_q;
+
+    // AXI transaction table (AXI_TXN_SLOTS entries)
+    logic [TXN_ADDR_W-1:0] txn_addr_q  [0:AXI_TXN_SLOTS-1];
+    logic [TXN_ID_W-1:0]   txn_id_q    [0:AXI_TXN_SLOTS-1];
+    logic [TXN_LEN_W-1:0]  txn_len_q   [0:AXI_TXN_SLOTS-1];
+    logic [TXN_LEN_W-1:0]  txn_beat_q  [0:AXI_TXN_SLOTS-1]; // beats remaining
+    logic                   txn_valid_q [0:AXI_TXN_SLOTS-1];
+    logic                   txn_write_q [0:AXI_TXN_SLOTS-1]; // 1=write 0=read
+    logic                   txn_err_q   [0:AXI_TXN_SLOTS-1]; // UE or init error
+
+    // Transaction table allocation
+    logic [$clog2(AXI_TXN_SLOTS)-1:0] free_slot;
+    logic                              free_slot_valid;
+
+    // AW/AR acceptance registers
+    logic        aw_pend_q;
+    logic [63:0] aw_addr_q;
+    logic [7:0]  aw_id_q;
+    logic [3:0]  aw_len_q;
+
+    logic        ar_pend_q;
+    logic [63:0] ar_addr_q;
+    logic [7:0]  ar_id_q;
+    logic [3:0]  ar_len_q;
+
+    // W-channel buffer (single beat — burst extended in real impl)
+    logic [1023:0] w_data_q;
+    logic [127:0]  w_strb_q;
+    logic          w_valid_q;
+
+    // B-channel output register
+    logic       b_valid_q;
+    logic [7:0] b_id_q;
+    logic [1:0] b_resp_q;
+
+    // R-channel output register
+    logic          r_valid_q;
+    logic [7:0]    r_id_q;
+    logic [1023:0] r_data_q;
+    logic [1:0]    r_resp_q;
+    logic          r_last_q;
+
+    // Scheduler state
+    sched_dir_t sched_dir_q;
+    logic [7:0] drain_ctr_q;   // write-drain counter (bounded)
+
+    // TSV command pipeline registers
+    logic        tsv_cmd_valid_q;
+    logic [3:0]  tsv_cmd_op_q;
+    logic [1:0]  tsv_cmd_layer_q;
+    logic        tsv_cmd_group_q;
+    logic [9:0]  tsv_cmd_row_q;
+    logic [9:0]  tsv_cmd_col_q;
+    logic [7:0]  tsv_cmd_bank_en_q;
+    logic [7:0]  tsv_cmd_tag_q;
+    logic [3:0]  tsv_cmd_epoch_q;
+    logic [1023:0] tsv_wdata_q;
+    logic [127:0]  tsv_wmask_q;
+    logic [71:0]   tsv_wcheck_q;
+
+    // Latency tracking FIFO (tag → expected return cycle)
+    // Simple shift-register model for DRAM_MODEL_V0_COMPAT
+    localparam int unsigned LAT_FIFO_DEPTH = 64;
+    logic [7:0]  lat_tag_q   [0:LAT_FIFO_DEPTH-1];
+    logic [7:0]  lat_cnt_q   [0:LAT_FIFO_DEPTH-1];
+    logic        lat_valid_q [0:LAT_FIFO_DEPTH-1];
+    logic [7:0]  lat_id_q    [0:LAT_FIFO_DEPTH-1];
+    logic        lat_rd_q    [0:LAT_FIFO_DEPTH-1]; // 1=read 0=write
+
+    // Current epoch / tag generator
+    logic [3:0] epoch_q;
+    logic [7:0] tag_q;
+
+    // -------------------------------------------------------------------------
+    // MANDATORY COUNTERS (contract §counters — >= compare, never ==)
+    // -------------------------------------------------------------------------
+    // refresh_debt_count: width=6, threshold=32, compare >=
+    logic [5:0]  refresh_debt_count_q;
+    // ce_count_per_bank: width=16, saturating
+    logic [15:0] ce_count_per_bank_q [0:TOTAL_BANKS-1];
+    // ue_count_global: width=8, saturating
+    logic [7:0]  ue_count_global_q;
+    // queue_age_counter: width=8, configurable, compare >=
+    logic [7:0]  queue_age_counter_q [0:AXI_TXN_SLOTS-1];
+    // wr_pending_count: width=4, tracks in-flight write transactions (cap=8 per §10 RVB-01)
+    logic [3:0]  wr_pending_count_q;
+
+    // Refresh-per-layer tracking
+    logic [11:0] refresh_timer_q [0:NUM_LAYERS-1];  // countdown to deadline
+    logic [NUM_LAYERS-1:0] refresh_needed_q;
+    logic        refresh_active_q;
+    logic [1:0]  refresh_layer_q;  // which layer is currently refreshing
+    logic [5:0]  refresh_block_cnt_q;  // block-cycles remaining after grant
+
+    // Scrub tracking
+    logic [11:0] scrub_timer_q;
+    logic        scrub_active_q;
+
+    // -------------------------------------------------------------------------
+    // First-fault snapshot register (sticky, clear-on-authorized-reset)
+    // -------------------------------------------------------------------------
+    // Packing: {valid[0], fault_class[7:0], severity[7:0], op[7:0],
+    //           dpa[29:0], syndrome[7:0], timestamp[15:0], reserved[20:0]}
+    // = 1+8+8+8+30+8+16+21 = 100 bits → with version[7:0]+epoch[3:0]=112 → pad to 128
+    logic [127:0] first_fault_snapshot_q;
+    logic         fault_captured_q;  // set on first fault, prevents overwrite
+    logic         fault_irq_q;
+
+    // Uninitialized-read detect (per-slot)
+    logic uninit_read_q [0:AXI_TXN_SLOTS-1];
+
+    // ECC intermediate signals
+    logic [7:0]  ecc_syndrome [0:7];    // 8 slices × 9 bits → we use [7:0] for syndrome
+    logic        ecc_ce_q, ecc_ue_q;
+    logic [1023:0] ecc_corrected_data;
+
+
+// =============================================================================
+// Free-slot finder (priority encoder over transaction table)
+// =============================================================================
+    always_comb begin : free_slot_enc
+        free_slot       = '0;
+        free_slot_valid = 1'b0;
+        for (int i = AXI_TXN_SLOTS-1; i >= 0; i--) begin
+            if (!txn_valid_q[i]) begin
+                free_slot       = $unsigned(i[$clog2(AXI_TXN_SLOTS)-1:0]);
+                free_slot_valid = 1'b1;
+            end
+        end
+    end
+
+// =============================================================================
+// ECC SECDED stub
+// Each 128-bit slice has 9 check bits.  This is a structural model only;
+// a real SECDED code would use the H-matrix parity-check. Here we model:
+//   - CE: single bit detected → corrected + logged
+//   - UE: double bit detected → uncorrectable → SLVERR
+// =============================================================================
+    always_comb begin : ecc_check
+        ecc_ce_q          = 1'b0;
+        ecc_ue_q          = 1'b0;
+        ecc_corrected_data = tsv_rdata;
+        for (int s = 0; s < 8; s++) begin
+            // Syndrome: XOR of expected and received check (structural model)
+            ecc_syndrome[s] = tsv_rcheck[9*s +: 8]; // use 8 of 9 bits as syndrome
+            if (ecc_syndrome[s] != 8'h00) begin
+                // Non-zero syndrome: odd-parity → CE; even-parity → UE
+                if (^ecc_syndrome[s]) begin
+                    ecc_ce_q = 1'b1;
+                    // Correction: invert the bit at position indicated by syndrome
+                    // (structural model — real impl uses full H-matrix)
+                end else begin
+                    ecc_ue_q = 1'b1;
+                end
+            end
+        end
+    end
+
+// =============================================================================
+// DPA address decode
+//   dpa[3:0]   = byte_in_bank_slice
+//   dpa[6:4]   = bank_within_group
+//   dpa[8:7]   = data_die_layer
+//   dpa[9]     = bank_group
+//   dpa[19:10] = column
+//   dpa[29:20] = row
+// =============================================================================
+    function automatic void decode_dpa (
+        input  logic [63:0]  sys_pa,
+        output logic [29:0]  dpa,
+        output logic [9:0]   row_out,
+        output logic [9:0]   col_out,
+        output logic [1:0]   layer_out,
+        output logic         group_out,
+        output logic [7:0]   bank_en_out
+    );
+        // Lower 30 bits of PA = DPA (1 GiB capacity)
+        dpa       = sys_pa[29:0];
+        row_out   = dpa[29:20];
+        col_out   = dpa[19:10];
+        layer_out = dpa[8:7];
+        group_out = dpa[9];
+        // bank_within_group selects one of 8 banks; bank_en is a one-hot expansion
+        // representing all 8 banks in the gang (gang = layer+group pair)
+        bank_en_out = 8'hFF; // gang-atomicity: all 8 banks scheduled together
+    endfunction
+
+// =============================================================================
+// Main sequential always_ff block — clock/reset
+// =============================================================================
+    integer k_int;  // loop variable for array resets
+    integer s_int;  // loop variable for slot-search at completion
+
+    always_ff @(posedge clk_mem or negedge rst_mem_n) begin : ctrl_seq
+        if (!rst_mem_n) begin
+            // ---- Async reset ----
+            ctrl_state_q     <= ST_RESET;
+            init_ctr_q       <= '0;
+            epoch_q          <= '0;
+            tag_q            <= '0;
+            aw_pend_q        <= 1'b0;
+            ar_pend_q        <= 1'b0;
+            w_valid_q        <= 1'b0;
+            b_valid_q        <= 1'b0;
+            b_id_q           <= '0;
+            b_resp_q         <= '0;
+            r_valid_q        <= 1'b0;
+            r_id_q           <= '0;
+            r_data_q         <= '0;
+            r_resp_q         <= '0;
+            r_last_q         <= 1'b0;
+            sched_dir_q      <= DIR_IDLE;
+            drain_ctr_q      <= '0;
+            tsv_cmd_valid_q  <= 1'b0;
+            tsv_cmd_op_q     <= OP_NOP;
+            tsv_cmd_layer_q  <= '0;
+            tsv_cmd_group_q  <= 1'b0;
+            tsv_cmd_row_q    <= '0;
+            tsv_cmd_col_q    <= '0;
+            tsv_cmd_bank_en_q<= '0;
+            tsv_cmd_tag_q    <= '0;
+            tsv_cmd_epoch_q  <= '0;
+            tsv_wdata_q      <= '0;
+            tsv_wmask_q      <= '0;
+            tsv_wcheck_q     <= '0;
+            // Mandatory counters
+            refresh_debt_count_q <= 6'h0;
+            ue_count_global_q    <= 8'h0;
+            wr_pending_count_q   <= 4'h0;
+            // Per-bank / per-slot arrays
+            for (k_int = 0; k_int < AXI_TXN_SLOTS; k_int++) begin
+                txn_valid_q[k_int]       <= 1'b0;
+                txn_addr_q[k_int]        <= '0;
+                txn_id_q[k_int]          <= '0;
+                txn_len_q[k_int]         <= '0;
+                txn_beat_q[k_int]        <= '0;
+                txn_write_q[k_int]       <= 1'b0;
+                txn_err_q[k_int]         <= 1'b0;
+                queue_age_counter_q[k_int] <= 8'h0;
+                uninit_read_q[k_int]     <= 1'b0;
+                lat_valid_q[k_int]       <= 1'b0;
+                lat_tag_q[k_int]         <= '0;
+                lat_cnt_q[k_int]         <= '0;
+                lat_id_q[k_int]          <= '0;
+                lat_rd_q[k_int]          <= 1'b0;
+            end
+            for (k_int = AXI_TXN_SLOTS; k_int < LAT_FIFO_DEPTH; k_int++) begin
+                lat_valid_q[k_int] <= 1'b0;
+                lat_tag_q[k_int]   <= '0;
+                lat_cnt_q[k_int]   <= '0;
+                lat_id_q[k_int]    <= '0;
+                lat_rd_q[k_int]    <= 1'b0;
+            end
+            for (k_int = 0; k_int < TOTAL_BANKS; k_int++) begin
+                ce_count_per_bank_q[k_int] <= 16'h0;
+            end
+            for (k_int = 0; k_int < NUM_LAYERS; k_int++) begin
+                refresh_timer_q[k_int]   <= 12'(REFRESH_DEADLINE_CYC);
+                refresh_needed_q[k_int]  <= 1'b0;
+            end
+            refresh_active_q    <= 1'b0;
+            refresh_layer_q     <= 2'h0;
+            refresh_block_cnt_q <= 6'h0;
+            scrub_timer_q       <= 12'(SCRUB_ISSUE_INTERVAL);
+            scrub_active_q      <= 1'b0;
+            // First-fault
+            first_fault_snapshot_q <= 128'h0;
+            fault_captured_q       <= 1'b0;
+            fault_irq_q            <= 1'b0;
+            // Address / burst registers
+            aw_addr_q <= '0;  aw_id_q <= '0;  aw_len_q <= '0;
+            ar_addr_q <= '0;  ar_id_q <= '0;  ar_len_q <= '0;
+            w_data_q  <= '0;  w_strb_q <= '0;
+        end else begin
+            // ---- Normal clocked operation ----
+            ctrl_state_q <= ctrl_state_d;
+
+            // Advance init counter
+            if (ctrl_state_q == ST_INIT) begin
+                if (init_ctr_q < 12'hFFF) begin
+                    init_ctr_q <= init_ctr_q + 12'h1;
+                end
+            end else begin
+                init_ctr_q <= '0;
+            end
+
+            // AW acceptance
+            if (axi_awvalid && axi_awready) begin
+                aw_pend_q <= 1'b1;
+                aw_addr_q <= axi_awaddr;
+                aw_id_q   <= axi_awid;
+                aw_len_q  <= axi_awlen;
+            end else if (free_slot_valid && aw_pend_q &&
+                         (ctrl_state_q == ST_READY || ctrl_state_q == ST_DEGRADED)) begin
+                // Allocate slot: populate metadata at the cycle the slot is taken
+                aw_pend_q                    <= 1'b0;
+                txn_valid_q[free_slot]       <= 1'b1;
+                txn_write_q[free_slot]       <= 1'b1;
+                txn_id_q[free_slot]          <= aw_id_q;
+                txn_len_q[free_slot]         <= aw_len_q;
+                txn_addr_q[free_slot]        <= aw_addr_q;
+                txn_beat_q[free_slot]        <= aw_len_q; // beats remaining = burst length
+                txn_err_q[free_slot]         <= 1'b0;
+                // 8W-capacity contract RVB-01: count in-flight write transactions
+                if (wr_pending_count_q < 4'hF) begin
+                    wr_pending_count_q <= wr_pending_count_q + 4'h1;
+                end
+            end else if (free_slot_valid && aw_pend_q) begin
+                // Not in a state that accepts new traffic (ST_FAILED/ST_INIT/ST_RESET)
+                // Still clear aw_pend_q to avoid permanent lockup on state exit
+                aw_pend_q <= 1'b0;
+            end
+
+            // AR acceptance
+            if (axi_arvalid && axi_arready) begin
+                ar_pend_q <= 1'b1;
+                ar_addr_q <= axi_araddr;
+                ar_id_q   <= axi_arid;
+                ar_len_q  <= axi_arlen;
+            end else if (free_slot_valid && ar_pend_q && !aw_pend_q &&
+                         (ctrl_state_q == ST_READY || ctrl_state_q == ST_DEGRADED)) begin
+                // Allocate slot: populate metadata at the cycle the slot is taken
+                ar_pend_q                    <= 1'b0;
+                txn_valid_q[free_slot]       <= 1'b1;
+                txn_write_q[free_slot]       <= 1'b0;
+                txn_id_q[free_slot]          <= ar_id_q;
+                txn_len_q[free_slot]         <= ar_len_q;
+                txn_addr_q[free_slot]        <= ar_addr_q;
+                txn_beat_q[free_slot]        <= ar_len_q; // beats remaining = burst length
+                txn_err_q[free_slot]         <= 1'b0;
+            end else if (free_slot_valid && ar_pend_q && !aw_pend_q) begin
+                // Not in a state that accepts new traffic
+                ar_pend_q <= 1'b0;
+            end
+
+            // W-channel capture
+            if (axi_wvalid && axi_wready) begin
+                w_data_q  <= axi_wdata;
+                w_strb_q  <= axi_wstrb;
+                w_valid_q <= 1'b1;
+            end else begin
+                w_valid_q <= 1'b0;
+            end
+
+            // B-channel issue: when write completed
+            if (tsv_rvalid && !lat_rd_q[tsv_rtag[5:0]] && ctrl_state_q == ST_READY) begin
+                b_valid_q <= 1'b1;
+                b_id_q    <= lat_id_q[tsv_rtag[5:0]];
+                b_resp_q  <= ecc_ue_q ? AXI_SLVERR : AXI_OKAY;
+            end else if (axi_bready && b_valid_q) begin
+                b_valid_q <= 1'b0;
+            end
+
+            // R-channel issue: when read data returns
+            if (tsv_rvalid && lat_rd_q[tsv_rtag[5:0]] && ctrl_state_q == ST_READY) begin
+                r_valid_q <= 1'b1;
+                r_id_q    <= lat_id_q[tsv_rtag[5:0]];
+                r_data_q  <= ecc_ce_q ? ecc_corrected_data : tsv_rdata;
+                r_resp_q  <= ecc_ue_q ? AXI_SLVERR : AXI_OKAY;
+                r_last_q  <= 1'b1; // single-beat model
+            end else if (axi_rready && r_valid_q) begin
+                r_valid_q <= 1'b0;
+            end
+
+            // ----------------------------------------------------------------
+            // Transaction table slot completion: clear slot on AXI terminal event
+            // WRITE completion: B-channel handshake (axi_bready && b_valid_q)
+            //   Find slot where txn_valid_q[s] && txn_write_q[s] && txn_id_q[s]==b_id_q
+            // READ completion: R-channel handshake (axi_rready && r_valid_q && r_last_q)
+            //   Find slot where txn_valid_q[s] && !txn_write_q[s] && txn_id_q[s]==r_id_q
+            // ECC UE: set txn_err_q for the slot that matches the returning tag's AXI ID
+            // ----------------------------------------------------------------
+            if (axi_bready && b_valid_q) begin
+                for (s_int = 0; s_int < AXI_TXN_SLOTS; s_int++) begin
+                    if (txn_valid_q[s_int] && txn_write_q[s_int] &&
+                        txn_id_q[s_int] == b_id_q) begin
+                        txn_valid_q[s_int] <= 1'b0;
+                        txn_err_q[s_int]   <= 1'b0;
+                    end
+                end
+                // 8W-capacity contract RVB-01: release one write context
+                if (wr_pending_count_q > 4'h0) begin
+                    wr_pending_count_q <= wr_pending_count_q - 4'h1;
+                end
+            end
+            if (axi_rready && r_valid_q && r_last_q) begin
+                for (s_int = 0; s_int < AXI_TXN_SLOTS; s_int++) begin
+                    if (txn_valid_q[s_int] && !txn_write_q[s_int] &&
+                        txn_id_q[s_int] == r_id_q) begin
+                        txn_valid_q[s_int] <= 1'b0;
+                        txn_err_q[s_int]   <= 1'b0;
+                    end
+                end
+            end
+            // ECC UE on a returning read: mark the matching slot as errored
+            // (lat_id_q[tsv_rtag[5:0]] carries the AXI ID for the originating transaction)
+            if (ecc_ue_q && tsv_rvalid && lat_rd_q[tsv_rtag[5:0]]) begin
+                begin
+                    automatic logic [7:0] ue_id;
+                    ue_id = lat_id_q[tsv_rtag[5:0]];
+                    for (int ue_s = 0; ue_s < AXI_TXN_SLOTS; ue_s++) begin
+                        if (txn_valid_q[ue_s] && !txn_write_q[ue_s] &&
+                            txn_id_q[ue_s] == ue_id) begin
+                            txn_err_q[ue_s] <= 1'b1;
+                        end
+                    end
+                end
+            end
+
+            // Epoch tag generator
+            if (tsv_cmd_valid_q && tsv_cmd_ready) begin
+                tag_q <= tag_q + 8'h1;
+                if (tag_q == 8'hFF) begin
+                    epoch_q <= epoch_q + 4'h1;
+                end
+            end
+
+            // ----------------------------------------------------------------
+            // Mandatory counter: refresh_debt_count [5:0], threshold=32, >=
+            // ----------------------------------------------------------------
+            // FIX F-WP-DRAM-INIT-DEADLOCK (M14):
+            //   Refresh timer decrement and debt accumulation are gated so they
+            //   only run in ST_READY / ST_DEGRADED.  On the cycle that
+            //   ctrl_state_d transitions ST_INIT -> ST_READY we re-arm all
+            //   timers and clear any debt that accumulated (there cannot be any
+            //   because we gate above, but clear explicitly for safety).
+            if (ctrl_state_d == ST_READY && ctrl_state_q == ST_INIT) begin
+                // READY entry: reload all refresh timers and reset debt baseline
+                for (k_int = 0; k_int < NUM_LAYERS; k_int++) begin
+                    refresh_timer_q[k_int]  <= 12'(REFRESH_DEADLINE_CYC);
+                    refresh_needed_q[k_int] <= 1'b0;
+                end
+                refresh_debt_count_q <= 6'h0;
+            end else if (ctrl_state_q == ST_READY || ctrl_state_q == ST_DEGRADED) begin
+                // Increment when refresh is needed but deferred; decrement on grant.
+                for (k_int = 0; k_int < NUM_LAYERS; k_int++) begin
+                    if (refresh_timer_q[k_int] > 12'h0) begin
+                        refresh_timer_q[k_int] <= refresh_timer_q[k_int] - 12'h1;
+                    end else begin
+                        refresh_needed_q[k_int] <= 1'b1;
+                    end
+                end
+
+                if (tsv_cmd_valid_q && tsv_cmd_ready && tsv_cmd_op_q == OP_REFRESH) begin
+                    // Refresh granted — reset timer for this layer, decrement debt
+                    refresh_timer_q[tsv_cmd_layer_q] <= 12'(REFRESH_DEADLINE_CYC);
+                    refresh_needed_q[tsv_cmd_layer_q] <= 1'b0;
+                    if (refresh_debt_count_q > 6'h0) begin
+                        refresh_debt_count_q <= refresh_debt_count_q - 6'h1;
+                    end
+                    refresh_block_cnt_q <= 6'(REFRESH_BLOCK_CYC);
+                end else begin
+                    // Accumulate debt when refresh needed but not issued; saturate at 6'h3F
+                    if ((|refresh_needed_q) && !(tsv_cmd_valid_q && tsv_cmd_op_q == OP_REFRESH)) begin
+                        if (refresh_debt_count_q < 6'h3F) begin
+                            refresh_debt_count_q <= refresh_debt_count_q + 6'h1;
+                        end
+                    end
+                    // Decrement block counter
+                    if (refresh_block_cnt_q > 6'h0) begin
+                        refresh_block_cnt_q <= refresh_block_cnt_q - 6'h1;
+                    end
+                end
+            end
+            // During ST_INIT / ST_RESET: timers and debt are frozen (no update)
+
+            // ----------------------------------------------------------------
+            // Mandatory counter: ue_count_global [7:0], saturating
+            // ----------------------------------------------------------------
+            if (ecc_ue_q && tsv_rvalid) begin
+                if (ue_count_global_q < 8'hFF) begin
+                    ue_count_global_q <= ue_count_global_q + 8'h1;
+                end
+            end
+
+            // ----------------------------------------------------------------
+            // Mandatory counter: ce_count_per_bank [15:0], saturating
+            // The bank index comes from the tag's slot mapping (structural model)
+            // ----------------------------------------------------------------
+            if (ecc_ce_q && tsv_rvalid) begin
+                // Map tag to bank for the first bank in the gang (simplified model)
+                begin
+                    automatic int unsigned bk;
+                    bk = {tsv_rtag[3:2], tsv_rtag[1:0], 2'b00};  // simplified mapping
+                    if (bk < TOTAL_BANKS) begin
+                        if (ce_count_per_bank_q[bk] < 16'hFFFF) begin
+                            ce_count_per_bank_q[bk] <= ce_count_per_bank_q[bk] + 16'h1;
+                        end
+                    end
+                end
+            end
+
+            // ----------------------------------------------------------------
+            // Mandatory counter: queue_age_counter [7:0], configurable, >=
+            // Tick up each cycle for valid transactions; clamp at 8'hFF
+            // ----------------------------------------------------------------
+            for (k_int = 0; k_int < AXI_TXN_SLOTS; k_int++) begin
+                if (txn_valid_q[k_int]) begin
+                    if (queue_age_counter_q[k_int] < 8'hFF) begin
+                        queue_age_counter_q[k_int] <= queue_age_counter_q[k_int] + 8'h1;
+                    end
+                end else begin
+                    queue_age_counter_q[k_int] <= 8'h0;
+                end
+            end
+
+            // ----------------------------------------------------------------
+            // Scrub timer (low-priority maintenance)
+            // ----------------------------------------------------------------
+            if (scrub_timer_q > 12'h0) begin
+                scrub_timer_q <= scrub_timer_q - 12'h1;
+            end else begin
+                scrub_active_q <= 1'b1;
+                scrub_timer_q  <= 12'(SCRUB_ISSUE_INTERVAL);
+            end
+            if (tsv_cmd_valid_q && tsv_cmd_ready && tsv_cmd_op_q == OP_SCRUB) begin
+                scrub_active_q <= 1'b0;
+            end
+
+            // ----------------------------------------------------------------
+            // First-fault snapshot (sticky; not overwritten after first capture)
+            // ----------------------------------------------------------------
+            if (!fault_captured_q) begin
+                if (ecc_ue_q && tsv_rvalid) begin
+                    // UE fault during read
+                    // Pack: {version[7:0]=8'h01, epoch[3:0], valid[0]=1,
+                    //        fault_class[7:0]=8'h01(UE), severity[7:0]=8'hFF,
+                    //        op[7:0]=8'h01(READ), dpa[29:0], syndrome[7:0],
+                    //        timestamp[15:0], reserved}
+                    first_fault_snapshot_q <= {
+                        8'h01,                   // [127:120] version
+                        epoch_q, 4'h0,           // [119:112] epoch + pad
+                        1'b1,                    // [111]     valid
+                        7'h0,                    // [110:105] reserved
+                        8'h01,                   // [104:97]  fault_class: UE
+                        8'hFF,                   // [96:89]   severity: FATAL
+                        8'h01,                   // [88:81]   op: READ
+                        tsv_cmd_row_q, tsv_cmd_col_q, // [80:61]  row[9:0]+col[9:0]
+                        tsv_cmd_layer_q, tsv_cmd_group_q, 3'h0, // [60:55] layer+group+3pad
+                        ecc_syndrome[0],         // [54:47]  syndrome[7:0]
+                        16'h0,                   // [46:31]  timestamp (free-running counter not modeled)
+                        31'h0                    // [30:0]   reserved
+                    };
+                    fault_captured_q <= 1'b1;
+                    fault_irq_q      <= 1'b1;
+                end else if (uninit_read_q[0]) begin
+                    // Uninitialized read fault (any slot — simplified: slot 0 model)
+                    first_fault_snapshot_q <= {
+                        8'h01, epoch_q, 4'h0,
+                        1'b1, 7'h0,
+                        8'h02,        // fault_class: UNINIT_READ
+                        8'hC0,        // severity: CRITICAL
+                        8'h01,        // op: READ
+                        tsv_cmd_row_q, tsv_cmd_col_q,
+                        tsv_cmd_layer_q, tsv_cmd_group_q, 3'h0,
+                        8'h0,         // syndrome: not applicable
+                        16'h0, 31'h0
+                    };
+                    fault_captured_q <= 1'b1;
+                    fault_irq_q      <= 1'b1;
+                end
+            end
+
+            // ----------------------------------------------------------------
+            // TSV command pipeline — latch scheduled command
+            // ----------------------------------------------------------------
+            if (!tsv_cmd_valid_q || tsv_cmd_ready) begin
+                // Slot available: issue highest priority command
+                // Priority: refresh overdue > refresh needed > read/write demand > scrub
+                if ((refresh_debt_count_q >= 6'(REFRESH_DEBT_THRESH)) ||
+                    (|refresh_needed_q)) begin
+                    // Find first layer needing refresh
+                    begin
+                        automatic logic [1:0] rl;
+                        rl = 2'h0;
+                        for (int rl_i = NUM_LAYERS-1; rl_i >= 0; rl_i--) begin
+                            if (refresh_needed_q[rl_i]) rl = rl_i[1:0];
+                        end
+                        tsv_cmd_valid_q  <= 1'b1;
+                        tsv_cmd_op_q     <= OP_REFRESH;
+                        tsv_cmd_layer_q  <= rl;
+                        tsv_cmd_group_q  <= 1'b0;
+                        tsv_cmd_row_q    <= '0;
+                        tsv_cmd_col_q    <= '0;
+                        tsv_cmd_bank_en_q<= 8'hFF;
+                        tsv_cmd_tag_q    <= tag_q;
+                        tsv_cmd_epoch_q  <= epoch_q;
+                        tsv_wdata_q      <= '0;
+                        tsv_wmask_q      <= '0;
+                        tsv_wcheck_q     <= '0;
+                    end
+                end else if (aw_pend_q && w_valid_q && ctrl_state_q == ST_READY &&
+                             refresh_block_cnt_q == 6'h0) begin
+                    // Write demand
+                    begin
+                        automatic logic [29:0] dpa;
+                        automatic logic [9:0]  row_d, col_d;
+                        automatic logic [1:0]  layer_d;
+                        automatic logic        group_d;
+                        automatic logic [7:0]  ben_d;
+                        // Inline DPA decode (function not callable in always_ff with automatic)
+                        dpa     = aw_addr_q[29:0];
+                        row_d   = dpa[29:20];
+                        col_d   = dpa[19:10];
+                        layer_d = dpa[8:7];
+                        group_d = dpa[9];
+                        ben_d   = 8'hFF;
+                        tsv_cmd_valid_q  <= 1'b1;
+                        tsv_cmd_op_q     <= OP_WRITE;
+                        tsv_cmd_layer_q  <= layer_d;
+                        tsv_cmd_group_q  <= group_d;
+                        tsv_cmd_row_q    <= row_d;
+                        tsv_cmd_col_q    <= col_d;
+                        tsv_cmd_bank_en_q<= ben_d;
+                        tsv_cmd_tag_q    <= tag_q;
+                        tsv_cmd_epoch_q  <= epoch_q;
+                        tsv_wdata_q      <= w_data_q;
+                        tsv_wmask_q      <= w_strb_q;
+                        // ECC encode (structural model: check = complement of data XOR-fold)
+                        begin
+                            for (int sl = 0; sl < 8; sl++) begin
+                                automatic logic [8:0] chk;
+                                chk = '0;
+                                for (int b = 0; b < 128; b++) begin
+                                    chk[b % 9] ^= w_data_q[128*sl + b];
+                                end
+                                tsv_wcheck_q[9*sl +: 9] <= chk;
+                            end
+                        end
+                        // Mark lat fifo entry
+                        lat_valid_q[tag_q[5:0]] <= 1'b1;
+                        lat_tag_q[tag_q[5:0]]   <= tag_q;
+                        lat_id_q[tag_q[5:0]]    <= aw_id_q;
+                        lat_rd_q[tag_q[5:0]]    <= 1'b0;
+                        lat_cnt_q[tag_q[5:0]]   <= 8'(WRITE_COMMIT_LAT);
+                    end
+                end else if (ar_pend_q && ctrl_state_q == ST_READY &&
+                             refresh_block_cnt_q == 6'h0) begin
+                    // Read demand
+                    begin
+                        automatic logic [29:0] dpa;
+                        automatic logic [9:0]  row_d, col_d;
+                        automatic logic [1:0]  layer_d;
+                        automatic logic        group_d;
+                        automatic logic [7:0]  ben_d;
+                        dpa     = ar_addr_q[29:0];
+                        row_d   = dpa[29:20];
+                        col_d   = dpa[19:10];
+                        layer_d = dpa[8:7];
+                        group_d = dpa[9];
+                        ben_d   = 8'hFF;
+                        tsv_cmd_valid_q  <= 1'b1;
+                        tsv_cmd_op_q     <= OP_READ;
+                        tsv_cmd_layer_q  <= layer_d;
+                        tsv_cmd_group_q  <= group_d;
+                        tsv_cmd_row_q    <= row_d;
+                        tsv_cmd_col_q    <= col_d;
+                        tsv_cmd_bank_en_q<= ben_d;
+                        tsv_cmd_tag_q    <= tag_q;
+                        tsv_cmd_epoch_q  <= epoch_q;
+                        tsv_wdata_q      <= '0;
+                        tsv_wmask_q      <= '0;
+                        tsv_wcheck_q     <= '0;
+                        lat_valid_q[tag_q[5:0]] <= 1'b1;
+                        lat_tag_q[tag_q[5:0]]   <= tag_q;
+                        lat_id_q[tag_q[5:0]]    <= ar_id_q;
+                        lat_rd_q[tag_q[5:0]]    <= 1'b1;
+                        lat_cnt_q[tag_q[5:0]]   <= 8'(READ_ROW_HIT_LAT);
+                    end
+                end else if (scrub_active_q && ctrl_state_q == ST_READY &&
+                             refresh_block_cnt_q == 6'h0) begin
+                    // Low-priority scrub
+                    tsv_cmd_valid_q  <= 1'b1;
+                    tsv_cmd_op_q     <= OP_SCRUB;
+                    tsv_cmd_layer_q  <= '0;
+                    tsv_cmd_group_q  <= 1'b0;
+                    tsv_cmd_row_q    <= '0;
+                    tsv_cmd_col_q    <= '0;
+                    tsv_cmd_bank_en_q<= 8'hFF;
+                    tsv_cmd_tag_q    <= tag_q;
+                    tsv_cmd_epoch_q  <= epoch_q;
+                    tsv_wdata_q      <= '0;
+                    tsv_wmask_q      <= '0;
+                    tsv_wcheck_q     <= '0;
+                end else begin
+                    tsv_cmd_valid_q <= 1'b0;
+                end
+            end
+
+            // Clear lat fifo entries on return
+            if (tsv_rvalid) begin
+                lat_valid_q[tsv_rtag[5:0]] <= 1'b0;
+            end
+
+        end // else normal operation
+    end // always_ff ctrl_seq
+
+
+// =============================================================================
+// Controller FSM — combinational next-state logic
+// =============================================================================
+    always_comb begin : ctrl_fsm
+        ctrl_state_d = ctrl_state_q;
+        case (ctrl_state_q)
+            ST_RESET: begin
+                ctrl_state_d = ST_INIT;
+            end
+            ST_INIT: begin
+                // Transition to READY after init counter expires (geometry check + ECC self-test)
+                if (init_ctr_q >= 12'hFFE) begin
+                    ctrl_state_d = ST_READY;
+                end
+            end
+            ST_READY: begin
+                // Thermal escalation
+                if (temp_crit) begin
+                    ctrl_state_d = ST_FAILED;
+                end else if (temp_warn) begin
+                    ctrl_state_d = ST_DEGRADED;
+                end
+                // UE cascade: more than 16 UEs = transition to FAILED
+                if (ue_count_global_q >= 8'h10) begin
+                    ctrl_state_d = ST_FAILED;
+                end
+                // Refresh overdue (debt saturated at max)
+                if (refresh_debt_count_q >= 6'(REFRESH_DEBT_THRESH)) begin
+                    ctrl_state_d = ST_FAILED;
+                end
+            end
+            ST_DEGRADED: begin
+                if (temp_crit) begin
+                    ctrl_state_d = ST_FAILED;
+                end else if (!temp_warn && ue_count_global_q < 8'h10) begin
+                    ctrl_state_d = ST_READY;
+                end
+            end
+            ST_FAILED: begin
+                // Terminal state — only reset can exit
+                ctrl_state_d = ST_FAILED;
+            end
+            default: begin
+                ctrl_state_d = ST_FAILED;
+            end
+        endcase
+    end
+
+// =============================================================================
+// AXI flow-control: ready/valid combinational assignments
+// =============================================================================
+
+    // AW ready: accept when init done, no pending AW, slot available, and 8W-cap not reached
+    assign axi_awready = (ctrl_state_q == ST_READY || ctrl_state_q == ST_DEGRADED)
+                         && !aw_pend_q && free_slot_valid && (wr_pending_count_q < 4'd8);
+
+    // AR ready: accept when init done, no pending AR (AW takes priority), slot available
+    assign axi_arready = (ctrl_state_q == ST_READY || ctrl_state_q == ST_DEGRADED)
+                         && !ar_pend_q && !aw_pend_q && free_slot_valid;
+
+    // W ready: accept when there is a pending AW (write data always welcome)
+    assign axi_wready  = aw_pend_q;
+
+    // B and R channels directly from registers
+    assign axi_bvalid  = b_valid_q;
+    assign axi_bid     = b_id_q;
+    assign axi_bresp   = b_resp_q;
+
+    assign axi_rvalid  = r_valid_q;
+    assign axi_rid     = r_id_q;
+    assign axi_rdata   = r_data_q;
+    assign axi_rresp   = r_resp_q;
+    assign axi_rlast   = r_last_q;
+
+// =============================================================================
+// TSV outputs from registered pipeline
+// =============================================================================
+    assign tsv_cmd_valid  = tsv_cmd_valid_q;
+    assign tsv_cmd_op     = tsv_cmd_op_q;
+    assign tsv_cmd_layer  = tsv_cmd_layer_q;
+    assign tsv_cmd_group  = tsv_cmd_group_q;
+    assign tsv_cmd_row    = tsv_cmd_row_q;
+    assign tsv_cmd_column = tsv_cmd_col_q;
+    assign tsv_cmd_bank_en= tsv_cmd_bank_en_q;
+    assign tsv_cmd_tag    = tsv_cmd_tag_q;
+    assign tsv_cmd_epoch  = tsv_cmd_epoch_q;
+    assign tsv_wdata      = tsv_wdata_q;
+    assign tsv_wmask      = tsv_wmask_q;
+    assign tsv_wcheck     = tsv_wcheck_q;
+
+// =============================================================================
+// Miscellaneous outputs
+// =============================================================================
+    assign init_done           = (ctrl_state_q == ST_READY) ||
+                                 (ctrl_state_q == ST_DEGRADED);
+    assign fault_irq           = fault_irq_q;
+    assign first_fault_snapshot = first_fault_snapshot_q;
+
+endmodule
+
+`default_nettype wire

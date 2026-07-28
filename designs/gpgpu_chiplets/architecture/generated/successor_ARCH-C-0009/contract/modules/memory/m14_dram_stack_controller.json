@@ -1,0 +1,800 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "work_package_id": "wp-module-contracts-memory",
+  "module_id": "M14",
+  "module_name": "dram_stack_controller",
+  "package_id": "wp-module-contracts-memory",
+  "description": "DRAM controller for MEM1G_4H: 4 dies, 64 banks, 1 GiB, 1024-bit TSV, ECC SECDED, refresh/scrub/RAS",
+  "clock_domain": "clk_mem",
+  "reset": "rst_mem_n",
+  "ports": [
+    {
+      "name": "clk_mem",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_mem_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "async_reset_n"
+    },
+    {
+      "name": "axi_awvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_awready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_awaddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_awid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_awlen",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_awsize",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_awburst",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_awcache",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_awprot",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_wvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_wready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_wdata",
+      "direction": "input",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_wstrb",
+      "direction": "input",
+      "width": 128,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_wlast",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_bvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_bready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_bid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_bresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_arvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_arready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_araddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_arid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_arlen",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_arsize",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_arburst",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_arcache",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_arprot",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_rvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_rready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_rid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_rdata",
+      "direction": "output",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_rresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "axi_rlast",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "tsv_cmd_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_op",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_layer",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_group",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_row",
+      "direction": "output",
+      "width": 10,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_column",
+      "direction": "output",
+      "width": 10,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_bank_en",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_tag",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_cmd_epoch",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_wdata",
+      "direction": "output",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_wmask",
+      "direction": "output",
+      "width": 128,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_wcheck",
+      "direction": "output",
+      "width": 72,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_rdata",
+      "direction": "input",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_rcheck",
+      "direction": "input",
+      "width": 72,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_rvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_rtag",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_status_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "tsv_status",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "temp_warn",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "level"
+    },
+    {
+      "name": "temp_crit",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "level"
+    },
+    {
+      "name": "init_done",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "level"
+    },
+    {
+      "name": "fault_irq",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "level"
+    },
+    {
+      "name": "first_fault_snapshot",
+      "direction": "output",
+      "width": 128,
+      "domain": "clk_mem",
+      "protocol": "register_bus"
+    },
+    {
+      "name": "first_fault_evt_payload_o",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_mem",
+      "protocol": "first-fault",
+      "note": "C3: authority-required 168b first-fault envelope (MAS first_fault_network); producer had no 168b first-fault output"
+    },
+    {
+      "name": "first_fault_evt_valid_o",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "first-fault",
+      "note": "C3: first-fault event valid strobe"
+    },
+    {
+      "name": "epoch_in",
+      "direction": "input",
+      "width": 16,
+      "domain": "clk_sys",
+      "protocol": "epoch",
+      "note": "C5: system reset-epoch consumer (M02 epoch_broadcast, 14-consumer set); stale-completion detection tag"
+    },
+    {
+      "name": "dram_ras_fault",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "status",
+      "note": "C4: DRAM RAS fault event to M03"
+    }
+  ],
+  "parameters": {
+    "STACK_COUNT": 1,
+    "BASE_INTERFACE_DIE_COUNT": 1,
+    "DATA_DIE_COUNT": 4,
+    "BANK_GROUPS_PER_DIE": 2,
+    "BANKS_PER_GROUP": 8,
+    "BANKS_PER_DIE": 16,
+    "TOTAL_BANKS": 64,
+    "ROWS_PER_BANK": 1024,
+    "COLUMNS_PER_ROW": 1024,
+    "USER_BYTES_PER_COLUMN": 16,
+    "USER_CAPACITY_PER_BANK_BYTES": 16777216,
+    "USER_CAPACITY_BYTES": 1073741824,
+    "BEAT_BANK_COUNT": 8,
+    "BANK_SLICE_DATA_BITS": 128,
+    "USER_PAYLOAD_BITS": 1024,
+    "BYTE_MASK_BITS": 128,
+    "ECC_CHECK_BITS": 72,
+    "ECC_BITS_PER_SLICE": 9,
+    "ECC_SLICES": 8,
+    "AXI_TXN_SLOTS": 24,
+    "MEM_OP_QUEUE_DEPTH_SEED": 32,
+    "DPA_WIDTH_BITS": 30
+  },
+  "dpa_mapping": {
+    "description": "Canonical DPA bit-field mapping for MEM1G_4H geometry",
+    "fields": {
+      "byte_in_bank_slice": {
+        "bits": "dpa[3:0]",
+        "width": 4,
+        "description": "16-byte chunk within one bank slice"
+      },
+      "bank_within_group": {
+        "bits": "dpa[6:4]",
+        "width": 3,
+        "description": "bank-within-group AND 16-byte chunk index within 128-byte beat"
+      },
+      "data_die_layer": {
+        "bits": "dpa[8:7]",
+        "width": 2,
+        "description": "selects 1 of 4 data dies"
+      },
+      "bank_group": {
+        "bits": "dpa[9]",
+        "width": 1,
+        "description": "selects 1 of 2 bank groups per die"
+      },
+      "column": {
+        "bits": "dpa[19:10]",
+        "width": 10,
+        "description": "1024 columns per bank"
+      },
+      "row": {
+        "bits": "dpa[29:20]",
+        "width": 10,
+        "description": "1024 rows per bank"
+      }
+    },
+    "bank_identity": "{data_die_layer, bank_group, bank_within_group}",
+    "aligned_line_tuple": "{row, column, bank_group, data_die_layer}; one line spans all 8 bank_within_group values",
+    "capacity_proof": "4 layers x 2 groups x 8 banks x 1024 rows x 1024 cols x 16 bytes = 1,073,741,824 = 1 GiB"
+  },
+  "timing_model": {
+    "profile_name": "DRAM_MODEL_V0_COMPAT",
+    "profile_type": "deterministic smoke/regression seed ONLY (not product timing)",
+    "clock": "clk_mem = 500 MHz",
+    "parameters": [
+      {
+        "name": "READ_ROW_HIT_LATENCY",
+        "value_cycles": 24,
+        "measurement": "scheduler issue -> first read beat available"
+      },
+      {
+        "name": "READ_ROW_MISS_LATENCY",
+        "value_cycles": 48,
+        "measurement": "scheduler issue -> first read beat available"
+      },
+      {
+        "name": "WRITE_FULL_COMMIT_LATENCY",
+        "value_cycles": 20,
+        "measurement": "final W beat accepted -> data/check committed (no partial RMW)"
+      },
+      {
+        "name": "DIRECTION_TURNAROUND",
+        "value_cycles": 4,
+        "measurement": "last data beat in old direction -> first in new direction"
+      },
+      {
+        "name": "REFRESH_DEADLINE_PER_LAYER",
+        "value_cycles": 3900,
+        "measurement": "maximum model cycles between required layer refresh grants"
+      },
+      {
+        "name": "REFRESH_BLOCK",
+        "value_cycles": 32,
+        "measurement": "selected layer unavailable after refresh grant"
+      },
+      {
+        "name": "SCRUB_ISSUE_INTERVAL_IDLE",
+        "value_cycles": 4096,
+        "measurement": "deterministic regression issue seed only; does not define full-pass reliability target"
+      }
+    ]
+  },
+  "ecc": {
+    "type": "SECDED (Single Error Correct, Double Error Detect)",
+    "slice_data_bits": 128,
+    "slice_check_bits": 9,
+    "slice_count": 8,
+    "total_check_bits": 72,
+    "guarantees": [
+      "Single-bit data/check error corrected and logged as CE",
+      "Double-bit error detected as UE",
+      ">=3-bit: detection NOT guaranteed; must not claim multi-bit protection"
+    ],
+    "rmw_policy": {
+      "trigger": "any non-full-write slice (partial WSTRB within 128-bit slice)",
+      "atomicity": "line-locked read-modify-write: read old data/check, decode, merge bytes, re-encode, commit",
+      "ue_on_old_data": "write fails, no partial commit, line marked invalid",
+      "all_zero_strobe": "legal AXI no-op; still returns B; no RMW triggered"
+    },
+    "initialization": {
+      "requirement": "ECC-enabled memory requires valid check bits before read",
+      "reset_behavior": "data plane closed until init complete (geometry check, repair manifest, ECC self-test)",
+      "uninitialized_read": "UNINITIALIZED_READ fault; never silent zero return",
+      "zero_init_profile": "must explicitly generate zero data + valid ECC and record init cost"
+    }
+  },
+  "refresh": {
+    "per_layer_state": [
+      "deadline",
+      "debt",
+      "in_progress",
+      "forced",
+      "overdue"
+    ],
+    "stagger_policy": "4 layers staggered (model policy, not fixed phase)",
+    "overdue_is_fatal": true,
+    "demand_cannot_block_refresh": true,
+    "max_debt": "TBD-blocking: OI-MEM-004 (memory technology not selected)"
+  },
+  "scheduler": {
+    "gangs": 8,
+    "banks_per_gang": 8,
+    "gang_description": "layer/group pair; 8 banks contribute 128-bit each to form 1024-bit beat",
+    "invariants": [
+      "same-gang 8 banks scheduled atomically with same row/column",
+      "row-hit preference with age-limit override",
+      "read/write direction batching with bounded drain (neither starves the other)",
+      "refresh deadline > demand priority",
+      "scrub/BIST/repair = low priority maintenance (unless correction fails)"
+    ]
+  },
+  "ras": {
+    "first_fault_fields": [
+      "valid",
+      "version",
+      "epoch",
+      "severity",
+      "class",
+      "op",
+      "requester",
+      "id",
+      "dpa",
+      "layer",
+      "bg",
+      "bank",
+      "row",
+      "column",
+      "slice",
+      "syndrome",
+      "timestamp"
+    ],
+    "first_fault_sticky": true,
+    "clear_policy": "only after containment, context drain, snapshot ack, and authorized reset",
+    "counter_set": [
+      "per-requester bytes/transactions/stall",
+      "read/write/turnaround",
+      "row hit/miss",
+      "bank/group occupancy",
+      "queue high-water/age-limit",
+      "refresh blocked/debt/forced/overdue",
+      "RMW count",
+      "scrub progress",
+      "CE/UE",
+      "thermal throttle",
+      "fault class"
+    ],
+    "counter_storage": "NOT in DRAM; controller-local protected state"
+  },
+  "counters": [
+    {
+      "name": "refresh_debt_count",
+      "width": 6,
+      "threshold": 32,
+      "compare": ">=",
+      "rationale": "width 6 > log2(32)=5; prevents dead-counter [N:0]==THRESHOLD bug"
+    },
+    {
+      "name": "ce_count_per_bank",
+      "width": 16,
+      "threshold": "saturating",
+      "compare": "N/A (saturating counter)",
+      "rationale": "16-bit saturating; wide enough for long-duration scrub without overflow"
+    },
+    {
+      "name": "ue_count_global",
+      "width": 8,
+      "threshold": "saturating",
+      "compare": "N/A (saturating counter)",
+      "rationale": "8-bit saturating; UE is fatal/near-fatal so large count unlikely"
+    },
+    {
+      "name": "queue_age_counter",
+      "width": 8,
+      "threshold": "configurable",
+      "compare": ">=",
+      "rationale": "width 8 allows up to 255-cycle age tracking before override"
+    }
+  ],
+  "transactions": {
+    "read_flow": [
+      "1. AXI AR accepted, transaction table entry allocated",
+      "2. Address decoded: system_pa -> DPA -> {row, column, bank_group, layer, bank_within_group}",
+      "3. Memory op enqueued in scheduler",
+      "4. Bank scheduler issues to selected gang (row open/activate as needed)",
+      "5. 8 banks contribute 128-bit slices -> 1024-bit beat + 72-bit check",
+      "6. ECC decode: CE corrected + logged, UE -> SLVERR on all remaining beats",
+      "7. R beats returned in order; RLAST on final beat",
+      "8. Transaction slot released after final R handshake"
+    ],
+    "write_flow": [
+      "1. AXI AW accepted, transaction table entry allocated, address decoded",
+      "2. W beats collected (full burst)",
+      "3. Per-slice WSTRB check: full-write -> ECC encode; partial -> RMW sequence",
+      "4. RMW: read old data/check, decode (UE -> abort), merge, re-encode, write",
+      "5. Bank scheduler issues write to selected gang",
+      "6. Data + check committed to blackbox",
+      "7. B returned after logical commit/failure"
+    ]
+  },
+  "blockers": [
+    {
+      "id": "AMB-015",
+      "parameter": "read-return and maintenance reserve queue sizing",
+      "severity": "blocking",
+      "close_condition": "traffic analysis + worst-case buffering (OI-MEM-002)"
+    },
+    {
+      "id": "AMB-022",
+      "parameter": "physical DRAM timing/signaling/TSV electrical",
+      "severity": "non-blocking (blackbox model only)",
+      "close_condition": "technology profile (out of ASAP7 scope)"
+    },
+    {
+      "id": "AMB-023",
+      "parameter": "repair spare/delivery evidence",
+      "severity": "non-blocking",
+      "close_condition": "spare row/column availability + delivery mechanism"
+    }
+  ],
+  "requirement_refs": [
+    "SYS-036: MEM1G_4H geometry (1 GiB, 4 dies, 64 banks)",
+    "SYS-037: DPA mapping [3:0]/[6:4]/[8:7]/[9]/[19:10]/[29:20]",
+    "SYS-038: ECC SECDED 9-bit per 128-bit slice",
+    "SYS-039: Refresh per-layer deadline",
+    "SYS-040: First-fault controller-local protected state",
+    "SYS-041: Uninitialized read = fault (never silent zero)",
+    "SYS-042: Partial-write atomic RMW with line lock",
+    "SYS-043: DRAM_MODEL_V0_COMPAT smoke seed timing",
+    "OI-MEM-001: Authority/schema/profile migration",
+    "OI-MEM-002: Queue sizing (read-return, maintenance reserve)",
+    "OI-MEM-003: Geometry/mapping/regions/bijection",
+    "OI-MEM-004: Timing profile/refresh/init/physical",
+    "OI-MEM-005: ECC/RMW/validity/scrub/first-fault/repair"
+  ],
+  "bundle_aliases": {
+    "axi4_slave": [
+      "axi_araddr",
+      "axi_arburst",
+      "axi_arcache",
+      "axi_arid",
+      "axi_arlen",
+      "axi_arprot",
+      "axi_arready",
+      "axi_arsize",
+      "axi_arvalid",
+      "axi_awaddr",
+      "axi_awburst",
+      "axi_awcache",
+      "axi_awid",
+      "axi_awlen",
+      "axi_awprot",
+      "axi_awready",
+      "axi_awsize",
+      "axi_awvalid",
+      "axi_bid",
+      "axi_bready",
+      "axi_bresp",
+      "axi_bvalid",
+      "axi_rdata",
+      "axi_rid",
+      "axi_rlast",
+      "axi_rready",
+      "axi_rresp",
+      "axi_rvalid",
+      "axi_wdata",
+      "axi_wlast",
+      "axi_wready",
+      "axi_wstrb",
+      "axi_wvalid"
+    ],
+    "mem_interface": [
+      "tsv_cmd_bank_en",
+      "tsv_cmd_column",
+      "tsv_cmd_epoch",
+      "tsv_cmd_group",
+      "tsv_cmd_layer",
+      "tsv_cmd_op",
+      "tsv_cmd_ready",
+      "tsv_cmd_row",
+      "tsv_cmd_tag",
+      "tsv_cmd_valid",
+      "tsv_rcheck",
+      "tsv_rdata",
+      "tsv_rtag",
+      "tsv_rvalid",
+      "tsv_status",
+      "tsv_status_valid",
+      "tsv_wcheck",
+      "tsv_wdata",
+      "tsv_wmask"
+    ],
+    "first_fault_evt": [
+      "first_fault_evt_payload_o",
+      "first_fault_evt_valid_o"
+    ],
+    "dram_init_valid": [
+      "init_done"
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M04",
+  "module_name": "security_policy_agent",
+  "package_id": "wp-module-contracts-mgmt",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "role": "3-state lifecycle (TEST/DEV/LOCKED), address firewall policy, modeled auth-result input, no RoT/crypto",
+  "parent": "M01",
+  "domain": "clk_sys",
+  "ports": [
+    {
+      "name": "clk_sys",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_sys_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "reset"
+    },
+    {
+      "name": "lifecycle_strap",
+      "direction": "input",
+      "width": 2,
+      "domain": "async",
+      "protocol": "strap",
+      "note": "POR-sampled, sticky; selects TEST/DEV/LOCKED"
+    },
+    {
+      "name": "auth_result_inject",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "test-inject",
+      "note": "C10: TEST-only modeled auth-result injection (not a real RoT, not a driven security edge). Excluded from required-security-input driver sweep.",
+      "test_injection": true
+    },
+    {
+      "name": "lifecycle_state",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "encoded",
+      "note": "2'b00=TEST, 2'b01=DEV, 2'b10=LOCKED"
+    },
+    {
+      "name": "debug_auth_ok",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "jtag_bus_grant",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "gate",
+      "note": "LOCKED=never; DEV=requires auth; TEST=allowed",
+      "disposition": "fail_closed_terminated",
+      "obligation": "OBL-M04-OUT-jtag_bus_grant"
+    },
+    {
+      "name": "sysdbg_access_grant",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "gate"
+    },
+    {
+      "name": "firewall_default_deny",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status",
+      "note": "always 1 from POR; software cannot clear"
+    },
+    {
+      "name": "firewall_aperture_enable",
+      "direction": "output",
+      "width": 6,
+      "domain": "clk_sys",
+      "protocol": "gate",
+      "note": "per-aperture fixed enable bits; opened only after compat pass"
+    },
+    {
+      "name": "dft_enable",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "gate",
+      "note": "TEST only",
+      "disposition": "fail_closed_terminated",
+      "obligation": "OBL-M04-OUT-dft_enable"
+    },
+    {
+      "name": "alert_escalation",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "event"
+    },
+    {
+      "name": "audit_log_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "event",
+      "disposition": "evidence_deferred",
+      "obligation": "OBL-AUDIT-LOG"
+    },
+    {
+      "name": "audit_log_data",
+      "direction": "output",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "data",
+      "disposition": "evidence_deferred",
+      "obligation": "OBL-AUDIT-LOG"
+    },
+    {
+      "name": "manifest_version_match",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "manifest_build_match",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "first_fault_evt_payload_o",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_sys",
+      "protocol": "first-fault"
+    },
+    {
+      "name": "epoch_in",
+      "direction": "input",
+      "width": 16,
+      "domain": "clk_sys",
+      "protocol": "epoch",
+      "note": "C5: system reset-epoch consumer (M02 epoch_broadcast, 14-consumer set); stale-completion detection tag"
+    }
+  ],
+  "instances": [],
+  "fsm": {
+    "name": "lifecycle_fsm",
+    "states": [
+      {
+        "name": "TEST",
+        "encoding": "2'b00",
+        "description": "debug enabled, DFT enabled, test policy model, restricted static test windows"
+      },
+      {
+        "name": "DEV",
+        "encoding": "2'b01",
+        "description": "debug gated by modeled auth result, limited DFT, development policy model"
+      },
+      {
+        "name": "LOCKED",
+        "encoding": "2'b10",
+        "description": "debug locked by default (safe status only), DFT disabled, mission-mode behavioral state"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "any",
+        "to": "selected_by_strap",
+        "guard": "POR samples lifecycle_strap; state sticky until next POR",
+        "note": "no runtime transition between lifecycle states"
+      }
+    ],
+    "reset_state": "determined by lifecycle_strap at POR",
+    "note": "Baseline only: RAW/PROD/RMA/SCRAP not encoded; no OTP/eFuse/credential verifier"
+  },
+  "counters": [
+    {
+      "name": "debug_unlock_attempt_count",
+      "width": 8,
+      "description": "Counts debug unlock attempts for audit; saturating",
+      "threshold": null,
+      "compare": null
+    }
+  ],
+  "access_matrix": {
+    "TEST": {
+      "tap_fsm": "allow",
+      "boundary_ops": "allow",
+      "safe_status": "if implemented",
+      "sysdbg": "policy allow",
+      "instrument": "policy allow after quiesce",
+      "dft": "allow"
+    },
+    "DEV_no_auth": {
+      "tap_fsm": "allow",
+      "boundary_ops": "deny",
+      "safe_status": "if implemented",
+      "sysdbg": "deny",
+      "instrument": "deny",
+      "dft": "limited"
+    },
+    "DEV_authorized": {
+      "tap_fsm": "allow",
+      "boundary_ops": "deny",
+      "safe_status": "if implemented",
+      "sysdbg": "fixed allowlist + state guards",
+      "instrument": "deny",
+      "dft": "limited"
+    },
+    "LOCKED": {
+      "tap_fsm": "allow (BYPASS/IDCODE only)",
+      "boundary_ops": "deny",
+      "safe_status": "fixed minimal RO if implemented",
+      "sysdbg": "deny",
+      "instrument": "deny",
+      "dft": "deny"
+    }
+  },
+  "transactions": [
+    {
+      "name": "alert_escalation",
+      "description": "Security violation -> alert -> data-plane lockout + first-fault + scoped reset request",
+      "protocol": "pulse event to M03"
+    },
+    {
+      "name": "audit_log",
+      "description": "Log lifecycle transitions, unlock attempts, manifest mismatches",
+      "protocol": "valid/data pair to M05 CSR"
+    }
+  ],
+  "verification_obligations": [
+    "Lifecycle state determined solely by POR-sampled strap; no runtime SW transition",
+    "LOCKED: no JTAG bus ownership (jtag_bus_grant always 0)",
+    "LOCKED: denied instruction produces no functional mutation, no hidden TDR, no bus request",
+    "Firewall default-deny from POR: software cannot clear firewall_default_deny",
+    "Alert escalation produces first-fault event + data-plane lockout",
+    "No RoT, no crypto, no OTP/eFuse: only modeled auth-result input",
+    "Access matrix one-hot: exactly one lifecycle state active at any time"
+  ],
+  "blockers": [],
+  "requirement_refs": [
+    "SYS-010",
+    "SYS-011",
+    "SYS-012",
+    "SYS-050",
+    "SYS-051",
+    "SYS-052"
+  ],
+  "bundle_aliases": {
+    "first_fault_evt": [
+      "first_fault_evt_payload_o"
+    ]
+  },
+  "firewall_policy_authority": {
+    "role": "sole owner of the static address-firewall policy (SYS-009)",
+    "outputs": {
+      "firewall_default_deny": "1 from POR, SW cannot clear",
+      "firewall_aperture_enable[6]": "per-aperture enable; opened only after SYS-036 compat"
+    },
+    "consumer": "M10 axi_mem_fabric_2m1s (clk_mem enforcement) via CDC-20",
+    "apertures": "6 (DRAM + CSR_PAGE_0..4 per address_map); DEFAULT_DENY_HOLE never enabled"
+  }
+}

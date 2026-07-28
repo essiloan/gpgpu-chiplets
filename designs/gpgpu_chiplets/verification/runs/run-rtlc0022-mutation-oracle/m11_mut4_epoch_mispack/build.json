@@ -1,0 +1,16 @@
+{
+  "job_id": "rtlc0022-m11-mut4_epoch_mispack-build",
+  "command": ["/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+              "--binary", "--timing",
+              "-Wno-fatal", "-Wno-WIDTH", "-Wno-UNOPTFLAT", "-Wno-UNUSED", "-Wno-UNDRIVEN", "-Wno-MULTIDRIVEN",
+              "-CFLAGS", "-fcoroutines",
+              "-DMUT4",
+              "--top-module", "tb_mutation_m11",
+              "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/mutations/hipi_endpoint_mut4_EPOCH_MISPACK.sv",
+              "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/src/tb_mutation_m11.sv",
+              "-Mdir", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m11_mut4_epoch_mispack"],
+  "shell": false, "cwd": "/home/s8/Babel", "timeout_s": 180,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m11_mut4_epoch_mispack/build_log",
+  "expect_rc": 0
+}

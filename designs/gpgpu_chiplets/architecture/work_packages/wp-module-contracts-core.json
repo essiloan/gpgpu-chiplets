@@ -1,0 +1,59 @@
+{
+  "package_id": "wp-module-contracts-core",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Module contracts for compute/wrapper/adapter: M08 gpgpu_subsystem_wrapper, M09 AXI CDC, source/ID scoreboard",
+  "fact_classes": [
+    "compute_module",
+    "adapter_module",
+    "source_id_mapping"
+  ],
+  "assigned_modules": [
+    "gpgpu_subsystem_wrapper",
+    "axi_cdc_gpgpu_to_mem",
+    "gpgpu_memory_adapter"
+  ],
+  "canonical_authority_ownership": [
+    "m08_contract",
+    "m09_contract",
+    "source_id_scoreboard_contract"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/modules/core/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/idea/",
+    "designs/gpgpu_chiplets/rtl/gpgpu/top/GPU.sv",
+    "architecture/contracts/system/"
+  ],
+  "retrieval_slice": [
+    "wiki/cbb/interconnect/",
+    "wiki/protocols/axi4/"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "M08 ports match frozen GPU.sv exactly (19 host_req + mem A/D)",
+      "type": "port_match"
+    },
+    {
+      "check": "source/ID scoreboard 16-entry mapping documented",
+      "type": "completeness"
+    },
+    {
+      "check": "CDC bridge primitive and depth specified",
+      "type": "completeness"
+    }
+  ],
+  "output_schemas": [
+    "module_contract"
+  ],
+  "concurrency_group": "module-parallel",
+  "depends_on": [
+    "wp-system-arch"
+  ],
+  "invalidation_deps": [
+    "system_architecture",
+    "topology_contract"
+  ],
+  "owner_worker": "bba-arch-module-core",
+  "status": "completed"
+}

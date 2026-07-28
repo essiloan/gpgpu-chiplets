@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-sys-sim",
+  "test_id": "WP-SYS-SIM",
+  "seed": null,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": null,
+  "started_at": null,
+  "ended_at": null,
+  "timeout_s": 300,
+  "process_return_code": null,
+  "signal": null,
+  "compile_status": "not_run",
+  "elaboration_status": "not_run",
+  "simulation_status": "not_run",
+  "test_verdict": "not_run",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": null,
+  "blocked_by": "job-sys-build",
+  "blocked_reason": "BLOCKED_BY_BUILD_FAILURE: job-sys-build compile_error (file_list.f path resolution in unique workdir)"
+}

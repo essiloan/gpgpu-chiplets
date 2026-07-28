@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WP-CTRL-dft",
+  "test_id": "T-CSR-DFT",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-RTL-C-0020",
+  "command_digest": "deedaffbccebbcec8ef320d6b2e630fbe74e03388ad54b921e26e0c3c64250f2",
+  "started_at": "2026-07-21T14:00:00+00:00",
+  "ended_at": "2026-07-21T14:00:00+00:00",
+  "timeout_s": null,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "pass",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

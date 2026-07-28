@@ -1,0 +1,76 @@
+{
+  "built_at": "2026-07-25T12:00:22",
+  "verilator_pin": "5.050",
+  "results": {
+    "WP-CLK": {
+      "wp": "WP-CLK",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "cov_dat_sha256": "57637c47da3ee834058f37cb5906576ab2c7d5cae241868df2fe4502826c2c7a",
+      "build_wall_s": 0.0504317581653595
+    },
+    "WP-CTRL": {
+      "wp": "WP-CTRL",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "cov_dat_sha256": "59f902a56f2de35dfcb32892685ce1c8697eaa1736f36dfffb4b4ee7bb979275",
+      "per_suite": [
+        {
+          "suite": "csr",
+          "build_rc": 0,
+          "sim_rc": 0
+        },
+        {
+          "suite": "sec",
+          "build_rc": 0,
+          "sim_rc": 0
+        },
+        {
+          "suite": "tap",
+          "build_rc": 0,
+          "sim_rc": 0
+        },
+        {
+          "suite": "dft",
+          "build_rc": 0,
+          "sim_rc": 0
+        },
+        {
+          "suite": "fifo",
+          "build_rc": 0,
+          "sim_rc": 0
+        }
+      ],
+      "build_wall_s": 0.3784251231700182
+    },
+    "WP-COMPUTE": {
+      "wp": "WP-COMPUTE",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "cov_dat_sha256": "88232f783152769f1734eb8183656c8911a8f9c47f51f9519be2c0d079cf5143",
+      "cov_dat_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-COMPUTE/run/coverage.dat",
+      "build_wall_s": 0.0541026471182704
+    },
+    "WP-DRAM": {
+      "wp": "WP-DRAM",
+      "build_rc": 0,
+      "sim_rc": 1,
+      "cov_dat_sha256": "abc88a2cbf0ddb47588df88b6086108e29b954b114e6eb1b7815a6e3c02d55c5",
+      "build_wall_s": 0.0526633458212018
+    },
+    "WP-LINK": {
+      "wp": "WP-LINK",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "cov_dat_sha256": "78f9ef4420cf0037db64a38b13933e2cfe04e21579b3e3bc86176b5fb4257781",
+      "build_wall_s": 0.04919020552188158
+    },
+    "WP-SYS": {
+      "wp": "WP-SYS",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "cov_dat_sha256": "b9204e9991118e5d7890cdd034c786a1667593a18e53d38501ddb5f79c77e8c3",
+      "build_wall_s": 0.05436111893504858
+    }
+  }
+}

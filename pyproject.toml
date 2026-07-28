@@ -1,0 +1,72 @@
+[project]
+name = "gpgpu-chiplets"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "aiohttp>=3.13.5",
+    "backoff>=2.2.1",
+    "beautifulsoup4>=4.15.0",
+    "click>=8.1.8",
+    "httpx>=0.28.1",
+    "jsonschema>=4.25.1",
+    "loguru>=0.7.3",
+    "lxml>=6.1.1",
+    "markdown>=3.9",
+    "matplotlib>=3.9.4",
+    "numpy>=2.0.2",
+    "openpyxl>=3.1.5",
+    "orjson>=3.11.5",
+    "pandas>=2.3.3",
+    "pdfplumber>=0.11.8",
+    "polars>=1.36.1",
+    "pyarrow>=21.0.0",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.11.0",
+    "pymupdf>=1.26.5",
+    "pypandoc>=1.17",
+    "pypdf>=6.14.2",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.1",
+    "reportlab>=5.0.0",
+    "requests>=2.32.5",
+    "rich>=15.0.0",
+    "selectolax>=0.4.10",
+    "structlog>=25.5.0",
+    "tenacity>=9.1.2",
+    "typer>=0.23.2",
+    "xlsxwriter>=3.2.9",
+]
+
+[tool.pytest.ini_options]
+# Never recurse into trash / generated / worktree trees. A stale scratch file under
+# .claude/tests/deleted/ (an ad-hoc "rejected_reapply" module with a dotted filename)
+# raised a collection ImportError that aborted the ENTIRE harness suite before any
+# test ran — a single piece of trash could silently disable every regression guard.
+# Keep this list in sync with lint_harness._TRASH_PARTS / audit_harness_layout's skip
+# set (HV-HARNESS-SWEEP-01). Trash goes to .trash/ via `mv`, never `rm` (recoverability).
+norecursedirs = [
+    ".trash", "deleted", "worktrees", "run_artifacts",
+    "__pycache__", ".git", ".venv", "node_modules",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.11.0",
+    "cocotb>=2.0.1",
+    "hypothesis>=6.141.1",
+    "ipython>=8.18.1",
+    "isort>=6.1.0",
+    "mypy>=1.19.1",
+    "pre-commit>=4.3.0",
+    "pyright>=1.1.411",
+    "pytest>=8.4.2",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.15.1",
+    "pytest-xdist>=3.8.0",
+    "python-dotenv>=1.2.1",
+    "rich>=15.0.0",
+    "ruff>=0.15.20",
+    "tqdm>=4.68.3",
+]

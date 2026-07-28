@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784833792",
+  "rtl_candidate_id": "RTL-C-0030",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "generated_at": "2026-07-23T20:42:03.450189+00:00",
+  "clusters": [
+    {
+      "category": "TB_ORACLE_MISMATCH",
+      "classification": "tb_oracle_mismatch",
+      "jobs": [
+        "JOB-wpclk-tb",
+        "JOB-wplink-m10"
+      ],
+      "failed_checks": [
+        {
+          "test_id": "WP-CLK-T05-m08-launch-gate-bypass-prevention",
+          "check": "m08_fire_admitted_okay_when_gate_open"
+        },
+        {
+          "test_id": "WPLINK-M10-AXI4-OWNER",
+          "check": "M10_FF_IDLE_ON_LEGAL"
+        }
+      ],
+      "evidence": {
+        "pre_declared_finding": "WP-CLK-F02",
+        "test": "WP-CLK-T05-m08-launch-gate-bypass-prevention",
+        "check": "m08_fire_admitted_okay_when_gate_open",
+        "symptom": "DOORBELL_FIRE CSR write returned BRESP=0b10 (SLVERR) with launch_gate=1 instead of expected OKAY. Gate-closed SLVERR path passed.",
+        "manifest_routing": "rtl-needs-fix OR tb-oracle-needs-fix (coordinator to adjudicate)",
+        "note": "F01 (M09 B-id mismatch) did NOT reproduce in regression (T03 PASS bid=a5 bresp=00). Only F02 reproduced."
+      }
+    },
+    {
+      "category": "TB_MODEL_BUG",
+      "classification": "tb_model_bug",
+      "jobs": [
+        "JOB-wpctrl-tb-top"
+      ],
+      "failed_checks": [
+        {
+          "test_id": "WP-CTRL-AXIL-01",
+          "check": "axil_readback_irqmask"
+        },
+        {
+          "test_id": "WP-CTRL-AXIL-02",
+          "check": "axil_wstrb_write"
+        },
+        {
+          "test_id": "WP-CTRL-AXIL-02",
+          "check": "axil_wstrb_byte_enable"
+        },
+        {
+          "test_id": "WP-CTRL-AXIL-05",
+          "check": "axil_slave1_read_route"
+        }
+      ],
+      "evidence": {
+        "pre_declared_finding": null,
+        "tests": "WP-CTRL-AXIL-01/02/05",
+        "checks": "axil_readback_irqmask, axil_wstrb_write, axil_wstrb_byte_enable, axil_slave1_read_route",
+        "symptom": "AXIL CSR write succeeds but readback mismatches; WSTRB byte-enable path fails; slave1 read route count=1073745924 (0x40000004 32-bit overflow).",
+        "note": "NEW finding (not pre-declared in WP-CTRL manifest). Counter-overflow signature suggests TB-side bug, but CSR readback mismatch could indicate real register-file defect. Coordinator must read RTL.",
+        "route": "coordinator_adjudicate"
+      }
+    },
+    {
+      "category": "RTL_FUNCTIONAL_BUG_CANDIDATE",
+      "classification": "rtl_functional_bug_candidate",
+      "jobs": [
+        "JOB-wpctrl-tb-top"
+      ],
+      "failed_checks": [
+        {
+          "test_id": "WP-CTRL-DFT-01",
+          "check": "dft_test_mode_active"
+        },
+        {
+          "test_id": "WP-CTRL-DFT-01",
+          "check": "dft_functional_clamp"
+        },
+        {
+          "test_id": "WP-CTRL-FF-01",
+          "check": "ff_m07_watchdog_fired"
+        },
+        {
+          "test_id": "WP-CTRL-FF-03",
+          "check": "ff_priority_unknown_code"
+        },
+        {
+          "test_id": "WP-CTRL-AGGREGATE",
+          "check": "aggregate"
+        }
+      ],
+      "evidence": {
+        "pre_declared_finding": null,
+        "tests": "WP-CTRL-DFT-01, WP-CTRL-FF-01, WP-CTRL-FF-03, WP-CTRL-AGGREGATE",
+        "checks": "dft_test_mode_active, dft_functional_clamp (count=0), ff_m07_watchdog_fired (count=102), ff_priority_unknown_code (count=102), aggregate errors=8",
+        "symptom": "DFT test mode never active (count=0). FF watchdog fired 102x; priority-unknown-code 102x.",
+        "note": "NEW finding (not pre-declared). PROPOSED RTL_FUNCTIONAL_BUG \u2014 coordinator MUST read M16 dft_scan_mbist_controller, M07 watchdog, M01 first_fault_aggregator RTL before confirming. Per dont-dismiss-failing-assertions-as-tb-timing lesson.",
+        "route": "coordinator_adjudicate_then_rtl_read"
+      }
+    },
+    {
+      "category": "TOOL_ENV",
+      "classification": "parser_defect",
+      "jobs": [
+        "JOB-wpclk-tb",
+        "JOB-wpctrl-srcid",
+        "JOB-wpctrl-tb-top",
+        "JOB-wplink-m10",
+        "JOB-wplink-m11-fc",
+        "JOB-wplink-m11-ff"
+      ],
+      "failed_checks": [
+        {
+          "test_id": "ALL",
+          "check": "parse_verilator._verdict case-sensitive regex"
+        }
+      ],
+      "evidence": {
+        "defect": "parse_verilator.py L68/71 literal verdict=fail/pass lowercase; TBs emit uppercase.",
+        "impact": "Prior worker reported all 4 completed jobs as test_verdict=unknown (parser gap, not real unknown).",
+        "workaround_applied": "Case-normalized sim.log view fed to parser. Original sim.log preserved. Parser-retry per escalation policy.",
+        "route": "harness-needs-fix (verification/parser). NOT rtl-needs-fix, NOT a re-spawn."
+      }
+    }
+  ],
+  "note": "Classifications are PROPOSALS on top of the parser's raw typed status (preserved in each job_result.json). Coordinator routes each cluster."
+}

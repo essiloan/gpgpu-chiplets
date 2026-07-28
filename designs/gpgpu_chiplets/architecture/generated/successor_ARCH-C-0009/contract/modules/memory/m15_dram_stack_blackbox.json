@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "work_package_id": "wp-module-contracts-memory",
+  "module_id": "M15",
+  "module_name": "dram_stack_blackbox",
+  "package_id": "wp-module-contracts-memory",
+  "description": "Behavioral DRAM model (no real array/PHY): 1 base die + 4 data dies, 1024-bit TSV interface, sparse storage, configurable latency, fault injection",
+  "clock_domain": "clk_mem",
+  "reset": "rst_mem_n",
+  "ports": [
+    {
+      "name": "clk_mem",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_mem_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "async_reset_n"
+    },
+    {
+      "name": "cmd_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_op",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_layer",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_group",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_row",
+      "direction": "input",
+      "width": 10,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_column",
+      "direction": "input",
+      "width": 10,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_bank_en",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_tag",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "cmd_epoch",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "wdata",
+      "direction": "input",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "wmask",
+      "direction": "input",
+      "width": 128,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "wcheck",
+      "direction": "input",
+      "width": 72,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "rdata",
+      "direction": "output",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "rcheck",
+      "direction": "output",
+      "width": 72,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "rvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "rtag",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "status_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "status",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "native_tsv"
+    },
+    {
+      "name": "temp_warn",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "level"
+    },
+    {
+      "name": "temp_crit",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "level"
+    }
+  ],
+  "parameters": {
+    "DATA_DIE_COUNT": 4,
+    "BANK_GROUPS_PER_DIE": 2,
+    "BANKS_PER_GROUP": 8,
+    "TOTAL_BANKS": 64,
+    "ROWS_PER_BANK": 1024,
+    "COLUMNS_PER_ROW": 1024,
+    "USER_BYTES_PER_COLUMN": 16,
+    "USER_PAYLOAD_BITS": 1024,
+    "BYTE_MASK_BITS": 128,
+    "ECC_CHECK_BITS": 72,
+    "USER_CAPACITY_BYTES": 1073741824
+  },
+  "behavioral_model": {
+    "storage": "sparse associative (host memory efficient; no full 1 GiB allocation)",
+    "per_line_metadata": [
+      "data[1023:0]",
+      "check[71:0]",
+      "valid",
+      "fault_injection_state"
+    ],
+    "no_real_array": true,
+    "no_real_phy": true,
+    "no_real_tsv_electrical": true,
+    "configurable_latency": {
+      "description": "Latency injected per DRAM_MODEL_V0_COMPAT profile; configurable per run",
+      "read_row_hit_cycles": 24,
+      "read_row_miss_cycles": 48,
+      "write_commit_cycles": 20,
+      "direction_turnaround_cycles": 4,
+      "refresh_block_cycles": 32
+    },
+    "row_state_tracking": "per-bank open-row tracker; activate/precharge modeled",
+    "refresh_model": {
+      "per_layer_deadline_cycles": 3900,
+      "per_layer_state": [
+        "deadline",
+        "debt",
+        "in_progress",
+        "forced",
+        "overdue"
+      ],
+      "overdue_is_fatal": true
+    },
+    "validity_model": {
+      "reset_clears_all_valid": true,
+      "write_sets_valid": true,
+      "uninitialized_read": "returns UNINITIALIZED_READ fault status (never silent zero)"
+    },
+    "fault_injection": {
+      "single_bit_flip": "per-slice, per-bit position selectable",
+      "double_bit_flip": "per-slice for UE testing",
+      "stuck_at": "per-bit for repair/exhaustion testing",
+      "thermal_injection": "temp_warn / temp_crit output control"
+    },
+    "prohibited_claims": [
+      "Not a product DRAM implementation",
+      "Not HBM/Wide I/O/DFI compliant",
+      "Not silicon timing evidence",
+      "Not physical TSV/package evidence",
+      "Not manufacturing test/yield evidence"
+    ]
+  },
+  "state_machine": {
+    "states": [
+      "RESET",
+      "INIT",
+      "READY",
+      "QUIESCED",
+      "DEGRADED",
+      "FAILED"
+    ],
+    "transitions": [
+      "RESET -> INIT: on rst_mem_n deassert",
+      "INIT -> READY: geometry check pass, ECC self-test pass, repair manifest OK",
+      "INIT -> FAILED: geometry mismatch, self-test fail, or init timeout",
+      "READY -> QUIESCED: all transactions drained, refresh maintained",
+      "READY -> DEGRADED: temp_warn, or CE threshold exceeded",
+      "READY -> FAILED: temp_crit, UE cascade, refresh overdue, or unrecoverable",
+      "DEGRADED -> READY: condition cleared",
+      "DEGRADED -> FAILED: escalation",
+      "QUIESCED -> READY: resume command",
+      "any -> RESET: rst_mem_n assert"
+    ]
+  },
+  "counters": [
+    {
+      "name": "refresh_overdue_count",
+      "width": 6,
+      "threshold": 32,
+      "compare": ">=",
+      "rationale": "width 6 > log2(32)=5; >= compare prevents dead-counter bug"
+    },
+    {
+      "name": "fault_inject_count",
+      "width": 8,
+      "threshold": "saturating",
+      "compare": "N/A",
+      "rationale": "tracks injected faults for test manifest"
+    }
+  ],
+  "dft_boundary": {
+    "logic_die_testable": false,
+    "model_level_bist": "behavioral fault regression: per-layer/group/bank address uniqueness, walking, checkerboard, ECC/RMW, fault injection",
+    "not_product_mbist": true,
+    "ieee_1838": "planning only; no die-wrapper, FPP, or provider collateral available"
+  },
+  "blockers": [
+    {
+      "id": "AMB-022",
+      "parameter": "physical DRAM timing/signaling/TSV electrical",
+      "severity": "non-blocking (blackbox model only)",
+      "close_condition": "technology profile (out of ASAP7 scope)"
+    },
+    {
+      "id": "AMB-023",
+      "parameter": "repair spare/delivery evidence",
+      "severity": "non-blocking",
+      "close_condition": "spare row/column availability + delivery mechanism"
+    }
+  ],
+  "requirement_refs": [
+    "SYS-036: MEM1G_4H geometry (1 GiB, 4 dies, 64 banks)",
+    "SYS-044: Behavioral model with sparse storage",
+    "SYS-045: Configurable latency per DRAM_MODEL_V0_COMPAT",
+    "SYS-046: Fault injection (SE/DE/stuck-at/thermal)",
+    "SYS-047: Validity tracking (no silent uninitialized read)",
+    "SYS-048: Per-layer refresh model with deadline/overdue",
+    "OI-MEM-004: Physical timing/refresh/init (model seed only)",
+    "OI-MEM-006: Verification regression/BIST model"
+  ],
+  "bundle_aliases": {
+    "dram_interface": [
+      "cmd_bank_en",
+      "cmd_column",
+      "cmd_epoch",
+      "cmd_group",
+      "cmd_layer",
+      "cmd_op",
+      "cmd_ready",
+      "cmd_row",
+      "cmd_tag",
+      "cmd_valid",
+      "status_valid"
+    ]
+  }
+}

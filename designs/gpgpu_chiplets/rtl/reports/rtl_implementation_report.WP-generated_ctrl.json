@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T00:00:00Z",
+  "rtl_candidate_id": null,
+  "input_ids": {
+    "work_package_id": "WP-generated_ctrl",
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c"
+  },
+  "work_package_id": "WP-generated_ctrl",
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+    "designs/gpgpu_chiplets/rtl/ctrl/local_system_controller.sv",
+    "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+    "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_mem_cdc_bridge.sv"
+  ],
+  "changed_files": [
+    { "path": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" },
+    { "path": "designs/gpgpu_chiplets/rtl/ctrl/local_system_controller.sv", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" },
+    { "path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" },
+    { "path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_mem_cdc_bridge.sv", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" }
+  ],
+  "module_trace": [
+    {"module": "security_policy_agent", "requirement_id": "RTLDEF-M04-002"},
+    {"module": "security_policy_agent", "requirement_id": "RTLDEF-M04-006"},
+    {"module": "security_policy_agent", "requirement_id": "RTLDEF-M04-004"},
+    {"module": "security_policy_agent", "requirement_id": "RTL-C-0029-REV-001"},
+    {"module": "security_policy_agent", "requirement_id": "SYS-009"},
+    {"module": "local_system_controller", "requirement_id": "RTLDEF-M03-008"},
+    {"module": "local_system_controller", "requirement_id": "RTLDEF-M03-007"},
+    {"module": "local_system_controller", "requirement_id": "RTLDEF-M03-001"},
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "RTLDEF-M08-002"},
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "RTLDEF-M08-004"},
+    {"module": "gpgpu_mem_cdc_bridge", "requirement_id": "RTLDEF-M09-004"}
+  ],
+  "outputs": [],
+  "inputs": [],
+  "tool_evidence": [],
+  "findings": [
+    {
+      "severity": "critical",
+      "category": "impl-M04-RTL-C-0029-REV-001-firewall-polarity",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+      "line": 147,
+      "evidence": "RTL-C-0029-REV-001 (CRITICAL firewall polarity contradiction M04<->M10). WHAT: replaced the hardwired `assign firewall_default_deny = 1'b1;` (old line 133) with a registered master-gate signal fw_default_deny_r driven under the SAME reset/priority structure as aperture_r, and `assign firewall_default_deny = fw_default_deny_r;`. Priority: reset->1'b1; !lifecycle_valid->1'b1; LOCKED(2'b10)->1'b1; compat_pass_w->1'b0 (master gate released); else->1'b1. WHY: M10 axi_mem_fabric_2m1s:281 fw_allow=(!firewall_default_deny)&&aperture_hit(addr) is the ONLY allow path; with firewall_default_deny hardwired 1, fw_allow was ALWAYS 0, so after a normal boot (lifecycle valid, compat_pass -> aperture_r=6'b111111) every legal in-aperture host/GPGPU DRAM access returned SLVERR -> permanent memory-datapath deadlock. M04 must CLEAR the master gate once policy qualifies. Signal is registered on clk_sys/rst_sys_n (glitch-free, CDC-20 clean), single-driver, no combinational loop. Kept exactly consistent with aperture_r (deny iff aperture_r==6'b0 for a policy reason); does not open earlier than aperture_r (both qualify on compat_pass_w). ASSERTIONS: a_default_deny_always REMOVED (was `firewall_default_deny` always-true, now false by design); ADDED a_default_deny_tracks_aperture (firewall_default_deny == (aperture_enable==6'b0)); UPDATED a_por_default_deny to also require firewall_default_deny when !lifecycle_valid; ADDED a_locked_default_deny (LOCKED |-> firewall_default_deny). aperture_r logic, debug/DFT/jtag grants, and M04-002/004/006 fixes UNCHANGED. Stale comment 'firewall_default_deny is hardwired 1 from POR (SW cannot clear)' replaced by master-gate-release semantics.",
+      "rationale": "RTL-C-0029-REV-001 review finding: firewall polarity contradiction between M04 (producer) and M10 (sole consumer/allow-path). M10 treats firewall_default_deny as the master allow gate that M04 must release once policy qualifies.",
+      "suggested_action": "static: slang + Verilator top elaboration (single driver, no comb loop). verif: post-boot in-aperture DRAM access must be ALLOWED (fw_allow=1) not SLVERR; POR/!lifecycle_valid/LOCKED must still deny (fw_allow=0); negative mutation (open before compat_pass) must FAIL.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "impl-M04-security_policy_agent",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+      "line": null,
+      "evidence": "M04-002: aperture_r reordered so POR-deny (!lifecycle_valid) + LOCKED-close dominate the compat-open branch (was: compat_pass set all apertures=1 first, making the LOCKED else-if unreachable). M04-006: lifecycle_valid=strap_latched gates jtag_bus_grant/sysdbg_access_grant/dft_enable/debug_auth + aperture -> fail-closed before latch (no test-mode default-open). M04-004: removed the 4-cycle bounded-ack auto-clear timer (ff_ack_timer_r); ff_valid_r held until m04_first_fault_ack_i. Assertions a_locked_aperture_closed / a_por_default_deny / a_default_deny_always added under `ifndef SYNTHESIS`.",
+      "rationale": "ARCH-C-0009 m04 contract: firewall default-deny from POR, LOCKED never bypassable, POR default-deny until lifecycle valid, first-fault hold-until-ack.",
+      "suggested_action": "None; verify assertions in sim/formal.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "impl-M03-local_system_controller",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/local_system_controller.sv",
+      "line": null,
+      "evidence": "M03-008: RESET->EARLY_MGMT guard now = clk_qualified[0] AND lifecycle_decoded (lifecycle_state!=2'b11). M03-007: reset-release sequencer milestone-gated — step0->1 on ack[0]&lifecycle_decoded; step1(hipi) advances on ack[1]&hipi_train_done(hipi_profile_match&hipi_u0_ready)&compat_pass; step2(mem) on ack[2]&dram_init_valid; step3(gpgpu) LAST. M03-001 RTL-C-0027 bootstrap preserved: step0 does NOT drive reset_release_req[0] (M02 self-releases rst_sys_n). Withdrawn acks (dram_init_ack/gpgpu_scoped_reset_ack/hipi_retrain_ack) kept withdrawn — not declared as ports, not invented.",
+      "rationale": "clock_reset_contract.release_sequence_detail + m03 FSM guards (ARCH-C-0009).",
+      "suggested_action": "Cold-boot no-force sim: rst_gpgpu_n held until dram_init_valid; negative mutation (release before memory ready) must FAIL.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "impl-M08-gpgpu_subsystem_wrapper",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": null,
+      "evidence": "M08-002: added `input wire launch_gate` (CONN-019 M03.launch_gate->M08.launch_gate); doorbell FIRE (0x050) admitted only when launch_gate && !gpu_busy_sync[1] && !db_req_vld, else SLVERR (fail-closed). M08-004: TL->AXI adapter rewritten to a 16-entry source_id_scoreboard (per-read + per-write); TL size honored via ax_size_of/ax_len_of driving m_axi_awsize/awlen + arsize/arlen (was hardwired SIZE=128B/LEN=0, 1-outstanding); full 16-bit TL source preserved per-slot (8-bit AXI id carries slot index; source recovered on B/R); INCR-only; multi-beat W streaming (one active burst) with up to 16 outstanding B; R up to 16 outstanding; B/R->TL-D priority mux (read wins).",
+      "rationale": "m08 contract: source_id_scoreboard outstanding=16, honor TL io_out_a_0_bits_size, no source truncation, INCR; connection_graph CONN-019 + m03 launch-gate semantics.",
+      "suggested_action": "static: slang + Verilator top elaboration. verif: 16-outstanding, LEN>0 burst, TL-size end-to-end, launch_gate fail-closed, scoreboard<=16 + no ID reuse before terminal response (m08 formal obligations).",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "impl-M09-gpgpu_mem_cdc_bridge",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "line": null,
+      "evidence": "M09-004: drain CRITERION changed from a fixed 32-cycle window to all_fifos_empty (aw_empty&w_empty&b_empty&ar_empty&r_empty) = outstanding fully drained, no stale leak. epoch_drain_count[5:0] demoted to a WATCHDOG that only bounds the wait: at >=6'd32 it holds (ff_trigger_gpgpu fires the first-fault) and does NOT advance the epoch. Counter-bug rule preserved (width 6 > log2(32)=5, compare >=). cbb_async_fifo_gray (5 instances) instantiate-only, unchanged.",
+      "rationale": "m09 contract + cdc_inventory CDC-02 drain_semantics: backpressure until empty, epoch_drain_count is a watchdog not the criterion.",
+      "suggested_action": "Epoch-boundary sim: FIFOs empty + B/R complete before epoch advances; watchdog only bounds the wait.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "reused-cbb",
+      "file": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "line": null,
+      "evidence": "cbb_async_fifo_gray (clk_w_i/rst_w_ni/w_valid_i/w_ready_o/w_data_i/clk_r_i/rst_r_ni/r_valid_o/r_ready_i/r_data_o; params Width/Depth/SyncStages) — M09 5 channel FIFOs (u_aw/u_w/u_b/u_ar/u_r). Pre-existing instantiation, unchanged, instantiate-only.",
+      "rationale": "CBB_REUSE_FIRST: matched CBB instantiated, not re-authored.",
+      "suggested_action": "None.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "preserved-out-of-scope",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/clock_reset_manager.sv",
+      "line": null,
+      "evidence": "M02 clock_reset_manager (RTLDEF-M02-001 reset-release/epoch) NOT edited; RTLDEF-M02-005 epoch policy NOT implemented (REVISE/DEFERRED, needs normative successor). Frozen rtl/gpgpu/** + rtl/dram/** untouched; MAS/arch_spec untouched; top/file_list untouched; M05/M06/M07/M13 not touched (no in-scope finding).",
+      "rationale": "PACKAGE_SCOPE + brief PRESERVE list.",
+      "suggested_action": "None.",
+      "blocking": false
+    },
+    {
+      "severity": "medium",
+      "category": "report-digest-tooling-limit",
+      "file": "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_report.WP-generated_ctrl.json",
+      "line": "changed_files[].sha256",
+      "evidence": "Implementer runtime has only Read/Grep/Glob/Write/Edit — no Bash/hashing tool; a real sha256 cannot be computed in-process. changed_files use the 64-zero sentinel (project convention).",
+      "rationale": "Honest fail-closed: a fabricated hex could be mis-reconciled as byte-tamper. Bash-capable integrator/static must recompute before fan-in.",
+      "suggested_action": "Recompute sha256 for the 4 rtl/ctrl files; static worker reconciles bytes against canonical sha.",
+      "blocking": false
+    },
+    {
+      "severity": "medium",
+      "category": "verification-needed-datapath-rewrite",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": "TL->AXI adapter",
+      "evidence": "M08-004 substantially rewrote the TL->AXI adapter (16-slot scoreboard, multi-beat W streaming, B/R->TL-D priority mux). No slang/xrun lint or Verilator top elaboration was run in-worker (no Bash).",
+      "rationale": "Central GPU memory datapath; needs integrated-top elaboration + lint + m08 formal obligations before trust.",
+      "suggested_action": "bba-rtl-static elaboration + lint; bba-verif exercise the outstanding/burst/size/gate paths.",
+      "blocking": false
+    }
+  ],
+  "unresolved_assumptions": [
+    {
+      "item": "M08-004 TL burst shape / max size (frozen GPU is a black box, rtl/gpgpu/** read-only).",
+      "assumption": "TL bursts are same-source consecutive A beats and TL size<=15 (<=32KiB); 8-bit AXI id carries the 0..15 scoreboard slot, full 16-bit TL source stored per-slot. Grounded in m08 transaction_shape + verification_obligations, not invented.",
+      "impact": "If the GPU emits a wider size or interleaved-source bursts, the scoreboard mapping must widen; adapter is otherwise shape-general.",
+      "blocking": false
+    },
+    {
+      "item": "M03-008 'default-deny active' guard conjunct has no M03 input port.",
+      "assumption": "Enforced as a system invariant (M04.firewall_default_deny is the master deny gate: 1 at POR/!lifecycle_valid/LOCKED, released to 0 only after compat_pass per RTL-C-0029-REV-001), not a local gate; only clk_qualified + lifecycle_decoded enforced locally. Adding an input would be a REVISE (out of RTL_FIX scope).",
+      "impact": "Guard uses clk_qualified + lifecycle_decoded only; no port added.",
+      "blocking": false
+    },
+    {
+      "item": "flow_id / rtl_candidate_id / source-set lineage were not literal values in the brief.",
+      "assumption": "Coordinator echoes leased flow_id + candidate IDs at fan-in; ARCH-C-0009 (d-f4b8275d8e6d468d752dc268) is the authority; baseline RTL-C-0027.",
+      "impact": "Envelope identity only; no effect on the RTL delta.",
+      "blocking": false
+    }
+  ]
+}

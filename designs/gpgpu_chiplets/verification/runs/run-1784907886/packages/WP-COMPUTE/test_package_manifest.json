@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0031/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+      "role": "DUT (M08 wrapper), C31-bound exact bytes; sha matches RTL-C-0031 manifest",
+      "binding": { "verif_candidate_id": "RTL-C-0031", "candidate_digest": "d-463c2bdeef690e42ff2d7719", "run_tag": "run-1784907886" }
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-COMPUTE/src/gpgpu_stub.sv",
+      "sha256": "9fdec15d81d2649f8766e021b33d797d2023514a2cf3603a6d44af9cc1d46621",
+      "role": "TB-only behavioral stub of frozen GPU.sv (46-port contract); frozen core (rtl/gpgpu/**) is stubbed, not edited"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-COMPUTE/src/tb_wp_compute.sv",
+      "sha256": "46db0a9724b4f8b3809a6fac40b17cd84405287aff2c603e469c34009948595c",
+      "role": "directed TB; 8 directed tests + suite terminator; emits BB_TEST_BEGIN/CHECK/END markers"
+    }
+  ],
+  "tests": [
+    { "test_id": "WP_COMPUTE_SYS078_FENCE_CLOSED", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_SYS078_FENCE_OPEN", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_RTL_C0009_FIXB_EXACTLY_ONCE", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_RTL_C0009_FIXC_BUSY_CDC_2FF", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_SYS079_HOST_RSP_WGID", "kind": "directed", "seed_policy": "fixed",
+      "_seed_hex": "0xC001D0DE",
+      "_sub_tests": [
+        "sys079_t5_clean_reset_state",
+        "sys079_doorbell_bresp_okay",
+        "sys079_m1_db_req_vld_observed",
+        "sys079_m2_db_req_gpgpu_r_pulse",
+        "sys079_m3_host_req_valid_r_asserted",
+        "sys079_m4_host_req_handshake_accept"
+      ]
+    },
+    { "test_id": "WP_COMPUTE_SRC_ID_REMAP_AXI4", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_SYS079_ICACHE_CYCLECNT", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_FINAL_DRAIN", "kind": "directed", "seed_policy": "fixed" }
+  ],
+  "checkers": [
+    "scoreboard_src_id_wr (AXI AW->B source-ID conservation, 16-slot, clk_gpgpu)",
+    "scoreboard_src_id_rd (AXI AR->R-last source-ID conservation, 16-slot, clk_gpgpu)",
+    "SVA a_doorbell_exactly_once (RTL-C-0009 fix-B: fire accepts iff gate&&!busy&&!in-flight else SLVERR)",
+    "SVA a_busy_cdc_structural (RTL-C-0009 fix-C: gpu_busy_sync[1] === gpu_busy_sync[0] delayed, 2-FF no glitch)",
+    "SVA a_launch_gate_fence (SYS-078: db_fire_sys |-> launch_gate)",
+    "SVA a_cycle_cnt_increments (SYS-079: cycle_cnt_20 increments per clk_gpgpu)",
+    "directed BB_CHECK: sys079 wg_id == doorbell at host_req handshake (0xA005 / 0xB006)",
+    "directed BB_CHECK: sys079 rsp wg_id preserved + payload stability across rsp_valid cycles",
+    "directed BB_CHECK: sys079 back-to-back mailbox re-arm (second legal launch)",
+    "directed BB_CHECK: sys079 doorbell BRESP==OKAY at FIRE",
+    "directed BB_CHECK: rtl_c0009_fixb exactly-once guard exercised (2nd fire lands in-flight)",
+    "directed BB_CHECK: src_id wr/rd scoreboards drained (no outstanding slots)"
+  ],
+  "coverage_model": {
+    "backend": "verilator 5.050 + verilator_coverage (IMC-free path; IMC not installed)",
+    "profile": "system-gpgpu-no-uvm",
+    "thresholds_pct": { "line": 80, "toggle": 70, "branch": 90, "scope": "frozen-core-excluded" },
+    "frozen_core_excluded": "rtl/gpgpu/** (285 files) stubbed by gpgpu_stub.sv; outside the coverage denominator per profile",
+    "measured": {
+      "gpgpu_subsystem_wrapper.sv": { "lines_hit": 344, "lines_total": 415, "line_pct": 82.9, "branches_hit": 1044, "branches_total": 6337, "branch_pct": 16.5 },
+      "gpgpu_stub.sv": { "lines_hit": 82, "lines_total": 86, "line_pct": 95.3 },
+      "tb_wp_compute.sv": { "lines_hit": 514, "lines_total": 584, "line_pct": 88.0 }
+    },
+    "bins": [
+      { "covergroup": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bins": ["idle(000)", "launch_pending(001)", "active(010)", "drain(011)", "fault(100)", "reset_recovery(101)"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_doorbell_resp", "coverpoint": "cp_fire_resp", "bins": ["fire_okay(00)", "fire_slverr(10)", "no_fire(11)"], "domain": "clk_sys" },
+      { "covergroup": "cg_doorbell_resp", "coverpoint": "cp_gate", "bins": ["closed(0)", "open(1)"], "domain": "clk_sys" },
+      { "covergroup": "cg_doorbell_resp", "coverpoint": "cp_busy", "bins": ["not_busy(0)", "busy(1)"], "domain": "clk_sys" },
+      { "covergroup": "cg_src_id", "coverpoint": "cp_awid", "bins": ["range[0:15] wildcard"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_src_id", "coverpoint": "cp_bid", "bins": ["range[0:15] wildcard iff B valid"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_src_id", "coverpoint": "cp_arid", "bins": ["range[0:15] wildcard"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_src_id", "coverpoint": "cp_rid", "bins": ["range[0:15] wildcard iff R valid+last"], "domain": "clk_gpgpu" }
+    ],
+    "exclusions": [
+      { "scope": "rtl/gpgpu/** (frozen core, 285 files)", "rationale": "stubbed by gpgpu_stub.sv; frozen-core internals are outside the WP-COMPUTE coverage denominator per profile system-gpgpu-no-uvm + FROZEN_CORE_READ_ONLY. Exclusion approval belongs to bba-verif-coverage + external ledger, not this package." },
+      { "scope": "M08 wrapper uncovered branches (~5293 of 6337)", "rationale": "stimulus gap - directed tests cover doorbell/CDC/launch/src-id paths but do not exercise fault/reset_recovery FSM legs, partial-mask TileLink writes, or every asid/ksz combination. Reported, not closed (NO_SELF_CLOSURE)." }
+    ],
+    "note": "Bins are enumerable above; no target-only %. Closure is NOT signed here."
+  },
+  "watchdog_timeout_s": 200
+}

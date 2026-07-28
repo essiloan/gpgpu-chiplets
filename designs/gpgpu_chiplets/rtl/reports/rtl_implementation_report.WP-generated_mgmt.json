@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "pass",
+  "evidence_grade": "regex-advisory",
+  "started_at": "2026-07-22T00:00:00+00:00",
+  "ended_at": "2026-07-22T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0027",
+  "work_package_id": "WP-generated_mgmt",
+  "input_ids": {
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "work_package_id": "WP-generated_mgmt"
+  },
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv"
+  ],
+  "changed_files": [],
+  "module_trace": [
+    {"module": "jtag_tap_debug_gateway", "requirement_id": "SYS-057"},
+    {"module": "jtag_tap_debug_gateway", "requirement_id": "SYS-078"},
+    {"module": "jtag_tap_debug_gateway", "requirement_id": "SYS-079"},
+    {"module": "jtag_tap_debug_gateway", "requirement_id": "CONN-077"},
+    {"module": "jtag_tap_debug_gateway", "requirement_id": "CDC-06"},
+    {"module": "jtag_tap_debug_gateway", "requirement_id": "CONN-046-removed"}
+  ],
+  "outputs": [],
+  "inputs": [
+    {"path": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv", "sha256": "6d3d74989f574410787a19124724308e339f9d3953f50fd20c9902428c9d5668"}
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "conformance-verified",
+      "check": "auth_result_LOCKED_deny",
+      "file": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "status": "ALREADY_CONFORMING",
+      "blocking": false,
+      "evidence": {
+        "port_decl": "sv:82  input logic auth_result;  (authorization result, not real RoT)",
+        "lifecycle_port_decl": "sv:81  input logic [1:0] lifecycle_state;  2'b10=LOCKED (M04)",
+        "cdc06_sync": "sv:237-246 u_lc_sync_tck + sv:248-257 u_auth_sync_tck (cbb_sync_2ff clk_sys->TCK)",
+        "tck_deny": "sv:266-267  else if (lc_tck_sync == LC_LOCKED) instr_permitted = 1'b0;  // LOCKED denies all except BYPASS/IDCODE/SAFE_STATUS",
+        "clk_sys_recheck_deny": "sv:603-604  if (lc_sys_q == LC_LOCKED) sysdbg_sys_allowed = 1'b0;  (independent clk_sys re-check before AXI issue)",
+        "ingress_deny": "sv:734  assign ingress_owner_jtag = owner_jtag_q && (lc_sys_q != LC_LOCKED);",
+        "fail_closed": "auth_result only grants in DEV (sv:273); LC_LOCKED branch is evaluated first in both TCK and clk_sys domains so auth can never override LOCKED"
+      },
+      "rationale": "M16 consumes auth_result such that LOCKED lifecycle denies debug/DFT access in both TCK and clk_sys domains; dual-domain fail-closed. Conforms to CONN-077/CDC-06.",
+      "suggested_action": "none (leave byte-unchanged)"
+    },
+    {
+      "severity": "info",
+      "category": "conformance-verified",
+      "check": "epoch_in_ghost_sink_absent",
+      "file": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "status": "CONFIRMED_ABSENT",
+      "blocking": false,
+      "evidence": {
+        "grep_epoch_in": "0 matches for 'epoch_in' in rtl/mgmt/jtag_tap_debug_gateway.sv",
+        "live_consumers": "event_epoch_i (sv:95) -> ff_payload_q[167:152] (sv:883); epoch_stable_i (sv:96) -> epoch_stale_evt (sv:836); both are legitimate first-fault-leg inputs, not ghost sinks",
+        "conn_046": "removed at top level and no residual sink in M16"
+      },
+      "rationale": "CONN-046 epoch ghost sink is absent; no dangling/unread epoch port exists.",
+      "suggested_action": "none"
+    },
+    {
+      "severity": "info",
+      "category": "no-bypass-guard",
+      "check": "no_auth_bypass_added",
+      "file": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "status": "VERIFIED",
+      "blocking": false,
+      "evidence": "No debug/DFT access path added; no deferred blocker (OI-DFT-001/004/006) implemented; file byte-identical to sealed RTL-C-0027 baseline (sha256 6d3d7498...d5668).",
+      "rationale": "Byte-identity preserved; no scope creep.",
+      "suggested_action": "none"
+    }
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-1",
+      "topic": "contract-path",
+      "evidence": "Brief referenced ARCH-C-0009/contract/modules/mgmt/; the M16 contract actually resides at ARCH-C-0009/contract/modules/dft/M16_jtag_tap_debug_gateway.json (M16 is DFT-domain, parent M01). Read from dft/ path.",
+      "impact": "none (content read successfully)"
+    },
+    {
+      "id": "UA-2",
+      "topic": "sha256-source",
+      "evidence": "No change performed; sha256 for the unchanged file taken from the sealed RTL-C-0027 manifest (stated byte-identical baseline). No hashing tool available in this worker to recompute in place.",
+      "impact": "low"
+    }
+  ]
+}

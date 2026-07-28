@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WP-CLK-smoke-run",
+  "test_id": "T_RST_SEQ_NORMAL",
+  "seed": null,
+  "backend": "verilator",
+  "tool_version": null,
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "a77ce53610b9c4e3629543f3d166e5ea5b0e273c4399e7cc7702a1484b9c4515",
+  "started_at": "2026-07-16T05:48:01.131250+00:00",
+  "ended_at": "2026-07-16T05:48:01.141237+00:00",
+  "timeout_s": 60,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

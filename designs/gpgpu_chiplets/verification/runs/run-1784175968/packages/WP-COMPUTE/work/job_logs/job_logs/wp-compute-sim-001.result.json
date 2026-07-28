@@ -1,0 +1,20 @@
+{
+  "runner_status": "fail",
+  "job_id": "wp-compute-sim-001",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-COMPUTE/work/verilator_obj/Vwp_compute_tb_top"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-COMPUTE/work",
+  "rc": null,
+  "expect_rc": null,
+  "timed_out": true,
+  "timeout_s": 120,
+  "terminating_signal": null,
+  "duration_s": 120.109,
+  "declared_typed_status": "unknown",
+  "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-COMPUTE/work/job_logs/job_logs/wp-compute-sim-001.stdout.log",
+  "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-COMPUTE/work/job_logs/job_logs/wp-compute-sim-001.stderr.log",
+  "stdout_bytes": 0,
+  "stderr_bytes": 0
+}

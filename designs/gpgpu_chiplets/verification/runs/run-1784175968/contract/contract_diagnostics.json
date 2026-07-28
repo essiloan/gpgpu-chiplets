@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784175968",
+  "profile_id": "system-gpgpu-no-uvm",
+  "req_count": 75,
+  "req_count_note": "75 SYS requirements from arch_spec/SYS/requirement_traceability.yaml (entries[]); seed enumerates SYS-001..075; run-spec '81' was approximate. Denominator=75.",
+  "verification_eligible_denominator": 53,
+  "verification_eligible_owners": [
+    "coverage",
+    "dynamic",
+    "formal"
+  ],
+  "architecture_external_owned": 16,
+  "owner_distribution": {
+    "dynamic": 47,
+    "review": 6,
+    "architecture": 16,
+    "coverage": 1,
+    "formal": 5
+  },
+  "domain_distribution": {
+    "SYS": 5,
+    "SEC": 6,
+    "IO": 20,
+    "MEM": 12,
+    "DFT": 6,
+    "CLK": 9,
+    "PERF": 2,
+    "COMPUTE": 7,
+    "PERF-MODEL": 5,
+    "PKG": 1,
+    "PPA": 2
+  },
+  "e2e_scenario_ids": [
+    "E2E-COLD-BOOT",
+    "E2E-MODEL-PROVISION",
+    "E2E-KERNEL-LAUNCH",
+    "E2E-DECODE-EXEC",
+    "E2E-COMPLETION-READBACK",
+    "E2E-DRAIN-CANCEL-RESET"
+  ],
+  "work_package_ids": [
+    "WP-CLK",
+    "WP-CTRL",
+    "WP-COMPUTE",
+    "WP-DRAM",
+    "WP-LINK",
+    "WP-SYS"
+  ],
+  "disjoint_write_sets": true,
+  "threshold_conflicts": [],
+  "unresolved_contradictions": [],
+  "boundary_notes": {
+    "M11": "PARTIAL-FAIL-CLOSED: only frozen 9-state lifecycle, CRC9, replay(>=512 sat), 768-bit PAIF alloc, fail-closed behavior verifiable. OI-HIPI-002/003/004 (Flit/PAIF layout, ARQ, PHY) owner=architecture (downstream), NOT dynamic. Business traffic must not reach OPERATIONAL.",
+    "M17_M18": "PARAMETERIZED-EVIDENCE-PENDING (DFT_PROFILE_EVIDENCE_VALID=0): verify WIDTH=1 + representative non-1 param + LOCKED-lifecycle scan/MBIST blocking. DFT-chain-width / multi-die topology owner=architecture. Defaults are NOT DFT closure.",
+    "frozen_gpgpu": "EXC-FROZEN-GPGPU-CORE: excluded from coverage denominator (integration boundary only).",
+    "dram_mem1g_4h": "DRAM MEM1G_4H behavioral blackbox; geometry/TSV/capacity frozen; TB-only edits."
+  },
+  "external_evidence_owners": {
+    "DFT": "architecture/dft_signoff",
+    "PPA": "synthesis/pd_signoff",
+    "PKG": "architecture/pkg_signoff",
+    "PERF-MODEL": "architecture/perf_model",
+    "PHY_SI_PI": "pd_signoff"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_note": "ARCH-C-0009 closure register for the 10 GAP-GRAPH findings (new_findings_register denominator). Dispositions: ARCH_CLOSED (materialized in the successor contracts/graph), ARCH_CLOSED_RTL_FIX (contract correct, RTL owes a fix), EVIDENCE_DEFERRED (named external authority), OPEN (unresolved — forbidden for P0). Evidence-only; ARCH-C-0009 immutable; canonical MAS not projected.",
+  "bound_candidate": "ARCH-C-0009",
+  "candidate_digest": "d-f4b8275d8e6d468d752dc268",
+  "predecessor_candidate": "ARCH-C-0008 (immutable)",
+  "denominator": 10,
+  "findings": [
+    {
+      "id": "GAP-GRAPH-05-SECURITY-GATE-GHOST",
+      "sev": "P0",
+      "disposition": "ARCH_CLOSED",
+      "correction": "C2",
+      "detail": "CONN-020 bulk_gate + CONN-021 firewall_enable ghost edges REMOVED; firewall authority materialized as M04->M10 policy edges + M10 clk_mem AW/AR enforcement ports (firewall_aperture_enable[6]/default_deny/decision) + CDC-20 + reset-default-deny + SYS-036 aperture opening + DECERR/SLVERR. CONN-019 launch_gate resolved (M08.launch_gate consumer added)."
+    },
+    {
+      "id": "GAP-GRAPH-06-M04-FIREWALL-DANGLING",
+      "sev": "P0",
+      "disposition": "ARCH_CLOSED",
+      "correction": "C2",
+      "detail": "M04.firewall_default_deny + firewall_aperture_enable[6] now wired to M10 via CONN-071/072 (CDC-20). Firewall policy delivered to the enforcement fabric."
+    },
+    {
+      "id": "GAP-GRAPH-02-FF-NETWORK-PORTSURFACE",
+      "sev": "HIGH",
+      "disposition": "ARCH_CLOSED",
+      "correction": "C3",
+      "detail": "168b first-fault: M05/M06/M07/M09/M10/M14 gained first_fault_evt_payload_o[168]+valid; M08 payload aliased to canonical name; M01 gained 7 ff_leg inputs; edges marked protocol=first-fault (arbitrated). 14 producers, 7 legs preserved."
+    },
+    {
+      "id": "GAP-GRAPH-03-STATUS-ALIAS-M03",
+      "sev": "HIGH",
+      "disposition": "ARCH_CLOSED",
+      "correction": "C4",
+      "detail": "Backed statuses aliased (M14.init_done=dram_init_valid, M11.link_state_o=hipi_link_state, M02.clk_*_qualified=clk_qualified, M05.irq=irq_pending); genuinely-absent statuses added as real outputs (M08 wrapper_ready/wg_done/fault, M11 profile_match/u0_ready, M14 dram_ras_fault)."
+    },
+    {
+      "id": "GAP-GRAPH-04-EPOCH-SINK-ABSENT",
+      "sev": "HIGH",
+      "disposition": "ARCH_CLOSED",
+      "correction": "C5",
+      "detail": "DFT ghost epoch sinks (M16/M18) REMOVED per M02 obligation (exclude M01/M15/M17/M18); remaining consumers reconciled (epoch_in port added or aliased to existing event_epoch_i/epoch_reset). 14-consumer authority honored."
+    },
+    {
+      "id": "GAP-GRAPH-07-M04-DEBUG-DFT-DANGLING",
+      "sev": "HIGH",
+      "disposition": "EVIDENCE_DEFERRED",
+      "correction": "C6/C9",
+      "detail": "dft_enable/jtag_bus_grant marked disposition=fail_closed_terminated (replacement authority lifecycle_state->M16/M17/M18 + debug_auth_ok->M16 now WIRED in C6, LOCKED-deny machine-checkable); audit_log_* disposition=evidence_deferred (M05 RDL, OBL-AUDIT-LOG). Residual = audit only."
+    },
+    {
+      "id": "GAP-GRAPH-08-LIFECYCLE-EDGE-ABSENT",
+      "sev": "HIGH",
+      "disposition": "ARCH_CLOSED",
+      "correction": "C6",
+      "detail": "Added M04.lifecycle_state -> M05/M16/M17/M18 + M04.debug_auth_ok -> M16.auth_result (with CDC). All declared consumer inputs now driven."
+    },
+    {
+      "id": "GAP-GRAPH-01-AXI-BUNDLE-ALIAS",
+      "sev": "MEDIUM",
+      "disposition": "ARCH_CLOSED",
+      "correction": "C7",
+      "detail": "24 AXI/AXIL/DRAM bundle aliases declared with EXACT scalar-member maps (verified prefixes); the endpoint gate now resolves CONN-001..012 as ALIAS-backed."
+    },
+    {
+      "id": "GAP-GRAPH-09-JTAG-DIECHAIN-GHOST",
+      "sev": "MEDIUM",
+      "disposition": "EVIDENCE_DEFERRED",
+      "correction": "C8",
+      "detail": "CONN-059 die_chain_tdi (absent both ends) REMOVED; real inter-die serial (M18.stack_tdi/tdo + instrument_tdr net) deferred to a DFT round (OBL-DIE-CHAIN)."
+    },
+    {
+      "id": "GAP-GRAPH-10-DIRECTION-ERRORS",
+      "sev": "MEDIUM",
+      "disposition": "ARCH_CLOSED",
+      "correction": "C8",
+      "detail": "M01 top_boundary_ports convention declared (irq output-as-dest, lifecycle_strap input-as-source are legal chip-boundary pass-throughs). Gate reports these as non-fatal TOP_BOUNDARY_DIRECTION (medium)."
+    }
+  ],
+  "tally": {
+    "ARCH_CLOSED": 8,
+    "EVIDENCE_DEFERRED": 2
+  },
+  "p0_invariant": "0 P0 OPEN (all P0 = ARCH_CLOSED)",
+  "no_rtl_fix_this_round": "no GAP-GRAPH finding required an RTL fix (all contract/graph-level); ARCH_CLOSED_RTL_FIX count = 0"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract_summary",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "work_package_id": "wp-module-contracts-memory",
+  "modules": [
+    {
+      "module_id": "M10",
+      "module_name": "axi_mem_fabric_2m1s",
+      "file": "m10_axi_mem_fabric_2m1s.json",
+      "summary": "2M x 1S AXI4 data fabric, 1024-bit, write-channel single-owner, 24 shared ID slots, bounded 2-grant arbitration, no R-beat interleave"
+    },
+    {
+      "module_id": "M14",
+      "module_name": "dram_stack_controller",
+      "file": "m14_dram_stack_controller.json",
+      "summary": "DRAM controller for MEM1G_4H: 4 dies, 64 banks, 1 GiB, 1024-bit TSV, ECC SECDED (9-bit/128-bit slice), DPA mapping, refresh/scrub/RAS, DRAM_MODEL_V0_COMPAT timing seed"
+    },
+    {
+      "module_id": "M15",
+      "module_name": "dram_stack_blackbox",
+      "file": "m15_dram_stack_blackbox.json",
+      "summary": "Behavioral DRAM model: sparse storage, configurable latency, per-layer refresh, fault injection, validity tracking; no real array/PHY/TSV"
+    }
+  ],
+  "dram_parameters_frozen": {
+    "geometry": "MEM1G_4H: 1 stack, 4 data dies, 2 BG/die, 8 banks/BG, 64 total banks, 1024 rows, 1024 cols, 16 B/col, 1 GiB",
+    "dpa_mapping": {
+      "dpa_3_0": "byte_in_bank_slice",
+      "dpa_6_4": "bank_within_group (also 16B chunk in 128B beat)",
+      "dpa_8_7": "data_die_layer",
+      "dpa_9": "bank_group",
+      "dpa_19_10": "column",
+      "dpa_29_20": "row"
+    },
+    "timing_seed": "DRAM_MODEL_V0_COMPAT (24/48/20/4/3900/32/4096 cycles @ 500 MHz — regression only, not product)",
+    "ecc": "SECDED 9 check bits per 128-bit slice, 8 slices = 72 bits total"
+  },
+  "blockers": [
+    {"id": "AMB-015", "description": "Read-return and maintenance reserve queue sizing (blocking, OI-MEM-002)"},
+    {"id": "AMB-022", "description": "Physical DRAM timing/signaling/TSV electrical (non-blocking, blackbox model)"},
+    {"id": "AMB-023", "description": "Repair spare/delivery evidence (non-blocking)"}
+  ],
+  "acceptance_checks": {
+    "data_fabric_2m1s_write_ownership": "PASS — global one-active-W-burst documented with AW/WLAST/B lifecycle",
+    "dram_geometry_mem1g4h": "PASS — 64 banks, 4 dies, 1 GiB, capacity proof included",
+    "dpa_mapping_documented": "PASS — [3:0]/[6:4]/[8:7]/[9]/[19:10]/[29:20] fully specified",
+    "timing_model_v0_compat": "PASS — all 7 values correct with measurement points"
+  }
+}

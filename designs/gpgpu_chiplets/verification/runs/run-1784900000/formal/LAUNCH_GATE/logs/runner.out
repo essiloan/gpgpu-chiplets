@@ -1,0 +1,13 @@
+[run_partition] name=LAUNCH_GATE wall=1200s proj=/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/LAUNCH_GATE/fpv_proj_c30r2
+[run_partition] argv=/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/run_jg_clean_proxy.py /data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg -fpv -batch -no_wait -proj /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/LAUNCH_GATE/fpv_proj_c30r2 -tcl /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/LAUNCH_GATE/fpv.tcl
+[run_partition] name=LAUNCH_GATE rc=1 elapsed=124.3s timed_out=False orphan_count=0
+{
+  "partition": "LAUNCH_GATE",
+  "rc": 1,
+  "elapsed_s": 124.27,
+  "timed_out": false,
+  "orphan_count": 0,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/LAUNCH_GATE/fpv_proj_c30r2/jg.log",
+  "proj_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/LAUNCH_GATE/fpv_proj_c30r2",
+  "wall_s_budget": 1200
+}

@@ -1,0 +1,409 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_artifact.schema.json",
+  "title": "RTLArtifact (cadence_harness)",
+  "description": "RTL stage artifact emitted by bba-guru-rtl — the external gate/handoff target verification consumes. Stage-0 bump to schema_version 2.0.0 (bba-guru-rtl split refactor): additionalProperties is now false and the artifact carries candidate identity, source-set provenance, clock/reset domains, the static/review claim boundary, frozen-source integrity, and the release-report pointer. The existing external-compat fields (design_name, top_module, modules, file_list, outputs, inputs) stay REQUIRED so downstream consumers keep validating; the new provenance/status fields are added alongside. lint_clean stays a boolean but is now a DETERMINISTIC DERIVED field (see its description) — the LLM must NOT set it directly.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "design_name",
+    "top_module",
+    "modules",
+    "file_list",
+    "outputs",
+    "inputs",
+    "lint_clean"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0",
+      "description": "Stage-0 split-refactor artifact version. Legacy (pre-2.0.0) artifacts used a permissive additionalProperties:true shape without this field."
+    },
+    "design_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"
+    },
+    "top_module": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "file"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_/.,+-]+$"
+          }
+        }
+      }
+    },
+    "file_list": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_/.,+-]+$"
+    },
+    "lint_clean": {
+      "type": "boolean",
+      "description": "DETERMINISTIC DERIVED field — the LLM must NOT set it directly. lint_clean = (static_status.compile_elab == pass) AND (the required superlint profile axis == pass) AND (review_status.blocking_findings == 0) AND (no stage reported tool_error/partial/unknown). Computed by the release/assembler script from the per-stage reports; a hand-set value is a defect."
+    },
+    "rtl_candidate_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "RTL-Cxxxx the accepted candidate promoted by rtl_release."
+    },
+    "mas_set_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "MAS input-set id this artifact was built against."
+    },
+    "source_sets": {
+      "type": "array",
+      "description": "The source-set partitions and their resolved digests that composed this artifact.",
+      "items": {
+        "type": "object",
+        "required": [
+          "set_id",
+          "digest"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "set_id": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clock_reset_domains": {
+      "type": "array",
+      "description": "Clock/reset domain map carried from the contract stage.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "compile_profile_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "elaborated_top": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The top actually elaborated during static analysis (integrated-top elaboration, not per-module lint)."
+    },
+    "static_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Static-stage claim boundary consumed by lint_clean derivation.",
+      "properties": {
+        "compile_elab": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "tool_error",
+            "not_run",
+            "partial",
+            "unknown"
+          ]
+        },
+        "superlint": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "tool_error",
+            "not_run",
+            "partial",
+            "unknown"
+          ]
+        },
+        "blocking_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_verdict_ok": {
+          "type": "boolean",
+          "description": "HV-MIRROR-01: typed tool-exit verdict. False when any gating tool_evidence entry exited rc != expect_rc (or declared a non-pass verdict) with no externally-authorized waiver. Feeds lint_clean (a runner success with rc mismatch must NOT yield lint_clean=true)."
+        }
+      }
+    },
+    "review_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Review-stage claim boundary consumed by lint_clean derivation.",
+      "properties": {
+        "blocking_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "tool_error",
+            "not_run",
+            "partial",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "frozen_integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Digest integrity of the read-only-exact-digest partitions (frozen GPU boundary). A mismatch is a hard release block.",
+      "properties": {
+        "match": {
+          "type": "boolean"
+        },
+        "expected_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actual_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "cbb_bindings": {
+      "type": "array",
+      "description": "CBB reuse bindings resolved for this artifact (supersedes/complements reused_cbb provenance).",
+      "items": {
+        "type": "object"
+      }
+    },
+    "waiver_summary": {
+      "type": "object",
+      "description": "Summary of lint/CDC waivers applied and their justifications."
+    },
+    "release_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Pointer to the rtl_release_report that produced this artifact.",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "downstream_claim_boundary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The explicit caliber this artifact hands downstream (e.g. 'compile-elaborated, structural-lint clean; no formal proof') so verification/synthesis do not over-trust it."
+    },
+    "reused_cbb": {
+      "type": "array",
+      "description": "Optional. CBBs instantiated from wiki/cbb/ instead of re-authored, per the reuse scan (bb-search-cbb). Provenance so a reviewer knows a module is a reuse, not new code.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "wiki path the CBB was taken from"
+          },
+          "interface": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "iteration_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "description": "Optional. Reusable lessons captured from this RTL run, written via /bb-capture-lesson into wiki/lessons/rtl/. Enforced by the gate predicate lesson_captured and the PreToolUse hook bb-hook-handoff-lesson-check: at least one entry with a non-empty path, OR lessons_declined.reason. The item field set is the STABLE producer vocabulary emitted by bb-capture-lesson (wiki frontmatter + slim handoff record) so the RTL release worker can compose a lesson entry from capture-lesson output without every legitimate provenance field (correlation_id/confidence/design/topic_tags/…) tripping additionalProperties:false. Only `path` is required; the rest are optional provenance mirrors of the wiki file. If capture-lesson gains a NEW field, add it here too — this enum must stay aligned with the producer (kept strict intentionally; do NOT switch to additionalProperties:true).",
+      "items": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "reuse-promotion",
+              "pitfall",
+              "pattern",
+              "tool-recipe"
+            ]
+          },
+          "stage": {
+            "type": "string"
+          },
+          "design": {
+            "type": "string"
+          },
+          "correlation_id": {
+            "type": "string",
+            "description": "The candidate/finding id this lesson relates to (e.g. RTL-C-0024). Emitted conditionally by bb-capture-lesson."
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "source_links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "topic_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "flow_stages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "captured_at": {
+            "type": "string"
+          },
+          "last_verified": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "source_quality": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lessons_declined": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional. Explicit justified opt-out of lesson capture for this run (modeled on test_report.coverage_waiver). Required by the lesson_captured predicate when lessons[] is empty — a trivial stage is not forced to emit noise, but the decision must be explicit and auditable.",
+      "required": [
+        "reason"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declined_by": {
+          "type": "string"
+        },
+        "declined_at": {
+          "type": "string"
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

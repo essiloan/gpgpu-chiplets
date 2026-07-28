@@ -1,0 +1,43 @@
+{
+  "partition_id": "WCOMPLETION",
+  "rtl_candidate_id": "RTL-C-0021",
+  "run_tag": "run-1784662084",
+  "dut": {
+    "M14_dram_stack_controller": {
+      "source_path": "src/rtl/dram/dram_stack_controller.sv",
+      "sha256": "abbb8ad60423f569495ee33e315523cf8e1d45fa1c016ff4fabadb1d6dfe126d",
+      "byte_identical_to_rtl_c_0020": true
+    },
+    "M15_dram_stack_blackbox": {
+      "source_path": "src/rtl/dram/dram_stack_blackbox.sv",
+      "sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f",
+      "byte_identical_to_rtl_c_0020": true
+    },
+    "M15_abstraction": {
+      "source_path": "src/dram_stack_blackbox_abs.sv",
+      "note": "AUTHORIZED control-equivalent storage-data cut (cut store_q data/check only); same as RTL-C-0019/0020"
+    }
+  },
+  "fpv_top_sha256": "(byte-identical to RTL-C-0020 wp_wcompletion_fpv_top.sv -- hierarchical refs to M14 internal arrays unchanged)",
+  "engine": {
+    "name": "jaspergold",
+    "version": "2026.03",
+    "resolved_path": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "license": "jasper_papp",
+    "modes": ["Hp", "N", "Tri"]
+  },
+  "clocks": ["clk_mem"],
+  "resets": ["!rst_mem_n"],
+  "per_property_time_limit_s": 120,
+  "normalization": "default_nettype none -> wire (1-line; same precedent as RTL-C-0009 round run-1784211569)",
+  "proxy_sanitized_in_subprocess": true,
+  "fresh_project_dir": "jgproject/",
+  "tcl_path": "fpv.tcl",
+  "expected_status_set": {
+    "proven": ["P1_WRITE_COMPLETION_SOURCE", "P3_COMMIT_BOUNDARY", "P_ALLOC_GHOST_BIND", "P_ALLOC_NO_LIVE_REUSE", "P_SCHED_BOUND", "P_SCHED_DUE_PRESERVE_0"],
+    "falsified_harness_cex": ["P_ALLOC_SINGLE_ARM (depth 4099; property-bug class, NOT rtl-defect)", "g_gbind[0].genblk1.GBIND_LEMMA_0 (depth 4099; per-index bit<->ghost membership lemma; OPEN carried debt)"],
+    "undetermined_open_debt": ["P_SCHED_SINGLE_EMIT", "P4_CREDIT_CONSERVATION", "A_NO_MW2_COLLISION", "A_NO_MW4_DUEFULL"]
+  },
+  "attempt1_outcome": "SIGTERM at 3523s (external signal, not runner timeout; jg sessions proved 460 properties + 2 cex found before kill)",
+  "attempt2_status": "(in flight via nohup)"
+}

@@ -1,0 +1,72 @@
+# GPGPU Chiplets — Model Memory Region Map (SYS-068)
+# 1 GiB MEM1G_4H aperture; 7 regions; non-overlapping; 128-byte aligned.
+# Authority for ID/address_map.yaml + dram_stack_geometry_and_address_map.yaml.
+# Idea source: idea/03 §冻结 device-memory region map, parameter annex §7.3.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+dram_profile_id: MEM1G_4H
+system_pa_base: "0x0000_0000_0000_0000"
+dpa_base: "0x0000_0000"
+dpa_bits: 30
+aperture_end_exclusive: "0x4000_0000"
+total_mib: 1024
+
+regions:
+  - name: weight_image
+    dpa_offset: "0x0000_0000"
+    size_mib: 416
+    end_exclusive: "0x1A00_0000"
+    contents: "P1 384,618,240-byte W8 image + 49.20 MiB metadata/alignment margin"
+    p1_required_bytes: 384618240
+    fit_check: "384618240 < 416 × 1048576 = 436207616"
+  - name: fp32_kv
+    dpa_offset: "0x1A00_0000"
+    size_mib: 96
+    end_exclusive: "0x2000_0000"
+    contents: "P1 83,886,080-byte FP32 KV + 16 MiB guard"
+    p1_required_bytes: 83886080
+    fit_check: "83886080 < 96 × 1048576 = 100663296"
+  - name: activation_workspace
+    dpa_offset: "0x2000_0000"
+    size_mib: 192
+    end_exclusive: "0x2C00_0000"
+    contents: "dequant tiles, attention/logits scratch, GEMM workspace"
+  - name: token_input_output
+    dpa_offset: "0x2C00_0000"
+    size_mib: 16
+    end_exclusive: "0x2D00_0000"
+    contents: "prompt, token IDs, completion, sampling state"
+  - name: runtime_metadata
+    dpa_offset: "0x2D00_0000"
+    size_mib: 16
+    end_exclusive: "0x2E00_0000"
+    contents: "descriptors, tensor table, RoPE table, revision/size manifest"
+  - name: trace_fault_test
+    dpa_offset: "0x2E00_0000"
+    size_mib: 32
+    end_exclusive: "0x3000_0000"
+    contents: "counters, fault injection, BIST/repair scratch, DFT/model evidence"
+  - name: reserved_guard
+    dpa_offset: "0x3000_0000"
+    size_mib: 256
+    end_exclusive: "0x4000_0000"
+    contents: "fragmentation guard; MUST NOT silently become second model slot"
+
+invariants:
+  - "all regions non-overlapping"
+  - "all regions 128-byte aligned"
+  - "sum of sizes == 1024 MiB"
+  - "end_exclusive == 0x4000_0000"
+  - "P1 W8 image + KV fit their assigned regions"
+  - "full FP32 mirror forbidden (1380.24 MiB > 1024 MiB)"
+  - "reserved_guard not silently executable as second model slot"
+
+verification:
+  - "generated address-map equality across RTL/header/RAL/doc"
+  - "overlap/alignment/range assertions"
+  - "boundary tests"
+  - "capacity tests"
+  - "P1 image + KV fit fail-fast check"
+
+evidence_status: authoritative_frozen

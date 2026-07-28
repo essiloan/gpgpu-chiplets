@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_unreachability_claims",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "2.0-successor-ARCH-DEC-0007 (RTL-C-0009-bound)",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0031",
+  "policy": "NO 'mathematical ceiling' accepted without formal / elaboration-constant / controllability proof; else 'unproven-needs-obligation'.",
+  "existing_claim_downgraded": {
+    "source": "designs/gpgpu_chiplets/verification/runs/run-1784211569/coverage/ceiling_analysis.json (C9 evidence; retained read-only)",
+    "original": "70% toggle mathematically unreachable",
+    "downgraded_to": "observed-with-current-stimulus toggle (43.9% on RTL-C-0031 with the 6-WP TB port-tie repair; 28.9% on RTL-C-0009)",
+    "reason": "the ceiling_analysis math only subtracts an UNAUTHORIZED whole-M15 removal; it is an arithmetic bound on ONE hypothetical exclusion, NOT a controllability/formal proof that the remaining toggle space cannot reach 70% under legal stimulus."
+  },
+  "per_class_h_points_C31": 0,
+  "claims": [
+    {
+      "class": "d_m15_product_control",
+      "points": "store_q.data/.check",
+      "proof_basis": "formal",
+      "evidence": "formal/P-DRAM/coi/ + miter 72/0-CEX (carried UNCHANGED from C9) — proven outside both DRAM must-prove COI; but emits 0 toggle points so not a denominator mover",
+      "status": "proven-non-synth-scaffolding"
+    },
+    {
+      "class": "b_frozen_gpgpu_internals",
+      "points": "gpu_stub 1024-bit datapath low-toggle",
+      "proof_basis": "none",
+      "status": "unproven-needs-obligation",
+      "note": "observed 1337/3176=42.1% toggle (UNCHANGED from C9); no controllability proof that the wide frozen datapath cannot reach both edges under legal traffic"
+    },
+    {
+      "class": "c_project_integration_wrappers",
+      "points": "1024-bit AXI wdata/rdata, HIPI flit/CRC9",
+      "proof_basis": "none",
+      "status": "unproven-needs-obligation",
+      "note": "C31 6628/13850=47.9% toggle (lifted from C9 34.4% via TB port-tie repair) — still below 70, genuine stimulus gap not proven-unreachable"
+    },
+    {
+      "class": "f_m11_partial_failclosed",
+      "points": "HIPI endpoint wide buses",
+      "proof_basis": "partial-structural",
+      "status": "unproven-needs-obligation",
+      "note": "M11 datapath fail-closed until OI-HIPI-002/003/004 profile decided; low toggle is scope-gated not proven-unreachable"
+    },
+    {
+      "class": "g_m17_m18_evidence_pending",
+      "points": "M17 scan/mbist",
+      "proof_basis": "none",
+      "status": "unproven-needs-obligation",
+      "note": "DFT ports evidence-sized post-synthesis (UD-003); coverage pending"
+    }
+  ],
+  "conclusion": "Zero points qualify for class (h) genuinely-unreachable at merged-DB granularity for RTL-C-0031. Any target relief must come from an AUTHORIZED tiered-signoff DECISION (user), not from an unreachability claim."
+}

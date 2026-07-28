@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "HIPI-PROFILE-gpgpu_chiplets-v1",
+  "design": "gpgpu_chiplets",
+  "standard_ref": "GB/T 46280.1-.5-2025 (text not available; profile selected from idea v3)",
+  "status": "PARTIAL_FROZEN",
+  "frozen_digital_contract": {
+    "paif_width_bits": 768,
+    "paif_direction": "bidirectional (TX + RX)",
+    "flit_payload_bytes": 48,
+    "packet_data_unit_bytes": 128,
+    "cn_mapping": "CN=1/2/3/4/5 for AW/AR/WDATA/RDATA/WRSP",
+    "lane_count": 4,
+    "frequency_mhz": 500,
+    "clock_domain": "clk_hipi",
+    "arq_model": "pointer_window",
+    "arq_replay_counter_threshold": 512,
+    "arq_replay_counter_width_bits": 10,
+    "arq_replay_counter_compare": ">=",
+    "crc_polynomial": "CRC9",
+    "ecc10_fec": "disabled",
+    "u0_only": true,
+    "u1_u2": "disabled",
+    "baseline_loopback": "disabled",
+    "udi_hai_custom": "disabled",
+    "lifecycle_fsm": {
+      "states": 9,
+      "transitions": 16,
+      "names": [
+        "RESET",
+        "LINK_INIT",
+        "TRAINING",
+        "ACTIVE",
+        "RETRAIN",
+        "DEGRADE",
+        "ERROR",
+        "SHUTDOWN",
+        "TEST"
+      ]
+    }
+  },
+  "blocked_physical_contract": {
+    "paif_field_layout": null,
+    "flit_field_boundaries": null,
+    "cpif_serialization_order": null,
+    "arq_tx_num": null,
+    "arq_det_num": null,
+    "arq_buffer_depth_entries": null,
+    "lane_macro_type": null,
+    "io_rate_gbps": null,
+    "bump_count": null,
+    "package_si_pi": null,
+    "sideband_mode": null,
+    "sideband_frequency": null,
+    "forwarded_recovered_clock": null
+  },
+  "replay_depth_clarification": {
+    "counter_threshold_512": "arq_replay_count counter fires assertion at >=512 outstanding replays (architectural limit, frozen)",
+    "buffer_depth_tbd": "physical SRAM/register-file depth for replay buffer storage (implementation, TBD per P3 clause)",
+    "note": "These are DIFFERENT parameters. No contradiction exists. threshold=max_outstanding_before_fatal, depth=storage_capacity."
+  }
+}

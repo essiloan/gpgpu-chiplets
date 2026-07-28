@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -o pipefail
+# replay for job WP-COMPUTE-smoke-selftest
+cd designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/run/smoke_wd/WP-COMPUTE-smoke-selftest_20260721_115234_1375003_104819
+bash -c 'source /opt/rh/gcc-toolset-13/enable 2>/dev/null; /home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator --binary --timing -CFLAGS -fcoroutines -CFLAGS -std=c++20 -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/src/file_list.f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/src/tb_wp_compute_smoke.sv --top-module tb_wp_compute_smoke -Mdir /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/run/obj_smoke --build-jobs 4 && /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-COMPUTE/run/obj_smoke/Vtb_wp_compute_smoke'
+rc=$?
+echo "exit:$rc"
+exit "$rc"

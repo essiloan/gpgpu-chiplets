@@ -1,0 +1,30 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2026.03 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: Practical_Training
+    User Name: s8
+    Printed on: Saturday, Jul25, 2026 04:54:07 PM CST
+    Working Directory: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/LAUNCH_GATE
+
+
+==============================================================
+RESULTS
+==============================================================
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+       Name                                                                                       |    Result    |  Engine  |  Bound  |  Time    
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]----------------------------------------------------------------------------------------------------------------------------------
+[1]   wp_launch_gate_fpv_top.LAUNCH_GATE_ENFORCEMENT_FWD                                               proven          N      Infinite    0.001 s      
+[2]   wp_launch_gate_fpv_top.LAUNCH_GATE_ENFORCEMENT_FWD:precondition1                                 covered         N             3    0.001 s      
+[3]   wp_launch_gate_fpv_top.LAUNCH_GATE_ENFORCEMENT                                                   proven          N      Infinite    0.001 s      
+[4]   wp_launch_gate_fpv_top.LAUNCH_GATE_ENFORCEMENT:precondition1                                     covered         PRE           1    0.000 s      
+[5]   wp_launch_gate_fpv_top.COV_LAUNCH_GATE_NON_VACUOUS                                               covered         N             3    0.001 s      
+[6]   wp_launch_gate_fpv_top.LAUNCH_GATE_NEGATIVE_MUTATION_FIRE_WITHOUT_GATING                         proven          N      Infinite    0.001 s      
+[7]   wp_launch_gate_fpv_top.LAUNCH_GATE_NEGATIVE_MUTATION_FIRE_WITHOUT_GATING:precondition1           covered         N             3    0.001 s      
+[8]   wp_launch_gate_fpv_top.COV_LAUNCH_GATE_ASSERTED                                                  covered         PRE           1    0.000 s      
+[9]   wp_launch_gate_fpv_top.COV_LAUNCH_GATE_DEASSERTED                                                covered         PRE           1    0.000 s      
+[10]  wp_launch_gate_fpv_top.COV_DB_FIRE                                                               covered         N             3    0.001 s      

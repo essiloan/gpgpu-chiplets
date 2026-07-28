@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtlc0023_phase1_partial_completion_status",
+  "design": "gpgpu_chiplets",
+  "predecessor": "RTL-C-0022 (d-ca50f23a6d466242c2add562)",
+  "target": "RTL-C-0023 (NOT YET SEALED - integration incomplete)",
+  "ownership_adjudication": {
+    "rtl_gpgpu": "frozen/read-only-exact-digest (285 files)",
+    "rtl_dram": "AUTHORIZED-WRITE (not frozen; M14 mutable)",
+    "rtl_ctrl_io_mem_mgmt_dft_top": "scoped-write",
+    "escalate_user_needed_for_M14": false,
+    "phase0_authority_sources": [
+      "arch_spec/rtl_authority_pointer.json semantic_corrections.dram: 'authorized-write (project-owned); NOT frozen'",
+      "rtl/rtl_ownership_manifest.json source_set authorized_dram glob=rtl/dram/** permission=authorized-write"
+    ]
+  },
+  "producer_implementations": {
+    "completed_6_wps": [
+      {
+        "wp": "WP-FF-M02-CLK",
+        "modules": [
+          "M02"
+        ],
+        "codes": [
+          "0x64",
+          "0x65",
+          "0x6B"
+        ],
+        "leg": "LEG_CLK"
+      },
+      {
+        "wp": "WP-FF-M06M07M16-CTRL",
+        "modules": [
+          "M06",
+          "M07",
+          "M16"
+        ],
+        "codes": [
+          "0x36",
+          "0x66",
+          "0x67",
+          "0x45",
+          "0x35"
+        ],
+        "leg": "LEG_CTRL"
+      },
+      {
+        "wp": "WP-FF-M17M18-DFT",
+        "modules": [
+          "M17",
+          "M18"
+        ],
+        "codes": [
+          "0x68",
+          "0x69"
+        ],
+        "leg": "LEG_DFT"
+      },
+      {
+        "wp": "WP-FF-M0408-ENRICH",
+        "modules": [
+          "M04",
+          "M08"
+        ],
+        "closes": "RTL-C-0022 REV-002/004"
+      },
+      {
+        "wp": "WP-FF-M09-GPGPU-MEM",
+        "modules": [
+          "M09"
+        ],
+        "codes": [
+          "0x35 dual-domain"
+        ],
+        "legs": [
+          "LEG_GPGPU",
+          "LEG_MEM"
+        ]
+      },
+      {
+        "wp": "WP-FF-M10-M14-MEM",
+        "modules": [
+          "M10",
+          "M14"
+        ],
+        "codes": [
+          "0x32",
+          "0x40",
+          "0x6A",
+          "0x10",
+          "0x20",
+          "0x37",
+          "0x50",
+          "0x51",
+          "0x52",
+          "0x63"
+        ],
+        "leg": "LEG_MEM"
+      }
+    ],
+    "all_9_producers_have_real_ports_on_disk": true,
+    "per_file_sha256": {
+      "M02": "42b1c00c26534bba563f2a467ffad90ca17285f0f47fa599009dc7b29f250a68",
+      "M06": "73c6a0604ee5271fccb32dd6efdf182d05bb16fcc15d03fd870b12f992725a99",
+      "M07": "1c12a3e1faa5e7cb0811581dc1d5f8fd8e05f319eb30786adbc6db9d4acce38b",
+      "M16": "6d3d74989f574410787a19124724308e339f9d3953f50fd20c9902428c9d5668",
+      "M09": "6cd4468cbc8915b91791679ab5b14b62b4c39239903bde072d7dc9a4c5c362b1",
+      "M10": "d0848cb639de8a7e11869d3a6e34e5f99d6e800676671e1c0b5f0d574f06a91f",
+      "M14": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+      "M17": "3ad0c67c538125f18388a479eb2e997fdef0a48bbb9dc75cea703aaf9dca4e75",
+      "M18": "8af7ef24238a529a55f83bc590c06547c6cced232b9015e29b3655c4bb6e899f",
+      "M04_enriched": "cfadae3435be32327710737b44201c5a079dcf32505bbe194d91033335e9a312",
+      "M08_enriched": "c068d9dc6ac605089c939bf76bb7f867a65641390a5c2c47bd4f6f4a6bd3b3d6"
+    }
+  },
+  "integration_status": {
+    "m01_aggregator_rewire": "INCOMPLETE (integrator worker still running; M01 still 1845 lines)",
+    "synthetic_stub_removal": "NOT DONE",
+    "cdc_instance_instantiation": "NOT DONE",
+    "stale_epoch_drop_comparator": "NOT DONE",
+    "priority_arbitration_update": "NOT DONE",
+    "candidate_seal": "NOT DONE (RTL-C-0023 directory does not exist yet)"
+  },
+  "phase3_machine_acceptance": {
+    "matrix_14_of_14_closed": false,
+    "matrix_status": "9_of_14_producers_have_RTL_ports (5 from RTL-C-0022 + 9 from RTL-C-0023 producer WPs); 0_of_14_M01_wired",
+    "m05_bit_exact_evidence": "BLOCKED on M01 integration",
+    "mutation_suite": "BLOCKED on M01 integration + TB authoring",
+    "sv_lint_clean": "BLOCKED on M01 integration"
+  },
+  "release_gate": {
+    "candidate_sealed": false,
+    "ready_for_verification_created": false,
+    "stop_reason": "RTL-C-0023 integration incomplete. Per Section-4 do NOT release partial integration. No ready-for-verification created. No ready-for-synth created."
+  },
+  "remaining_work_for_next_session": [
+    "1. M01 aggregator rewire: 5 CDC instances + 9 producer bundles + stale_epoch_drop + priority arb update + M14 synthetic stub removal",
+    "2. Rebuild source_manifest + seal RTL-C-0023 candidate",
+    "3. license-free SV-lint + license-free SV-elaboration rc=0",
+    "4. semantic_contract_gate PASS",
+    "5. ff_layout_check.py conservation regex extended to 14 producers",
+    "6. Per-producer canonical TB + 2 mutations each",
+    "7. Recurrence mutation suite",
+    "8. RTL-C-0022 oracle regression",
+    "9. M13 13/13 directed regression",
+    "10. M14/M15 real integration S14-S23 regression",
+    "11. assemble_rtl_report.py + promote_rtl_candidate.py + bb-gate + bb-capture-lesson + ready-for-verification"
+  ],
+  "frozen_boundary_verified": {
+    "rtl_gpgpu_285_files": "unchanged",
+    "M15_dram_stack_blackbox": "unchanged (frozen per authority invariant M15=via-M14)",
+    "MAS_arch_spec_PRD": "unchanged",
+    "rtl_candidate_RTL_C_0022_dir": "unchanged (immutable predecessor)"
+  },
+  "carried_open_debt_unchanged": [
+    "G_BIND, P4_CREDIT, A_NO_MW2, A_NO_MW4 (formal debt)",
+    "MR1 (mutation response)",
+    "Coverage thresholds 90/80/70",
+    "Verification-owned TB debt (4 WP TB-compile fails; VERI-1216 dead-code)"
+  ]
+}

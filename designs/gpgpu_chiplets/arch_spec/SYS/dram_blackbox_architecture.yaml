@@ -1,0 +1,103 @@
+# GPGPU Chiplets — DRAM Blackbox Architecture (frozen geometry, MEM1G_4H)
+# Authority for mas.json modules M14/M15 + dram_stack_controller + dram_stack_blackbox.
+
+schema_version: 1
+profile_id: MEM1G_4H
+design_name: gpgpu_chiplets
+modification_authority: full project-owned RTL/behavioral blackbox refactor allowed
+legacy_authority: none  # old DRAM_AXI_VIP / two-bank wrapper are migration inputs only
+
+stack_geometry:
+  stack_count: 1
+  vertical_die_count_including_logic: 6
+  memory_stack_die_count: 5
+  base_interface_die_count: 1
+  data_die_count: 4
+  capacity_target_mib: 1024
+  capacity_per_data_die_mib: 256
+  channel_slice_count: 8
+  slice_width_bits: 128
+  banks_per_data_die: 16
+  total_bank_count: 64
+  capacity_per_bank_mib: 16
+  bank_groups_per_data_die: 2
+  logical_tsv_payload_bits: 1024
+  logical_byte_mask_bits: 128
+  logical_ecc_bits: 72
+  axi_beat_bytes: 128
+
+vertical_stack_order_bottom_to_top:
+  - asap7_logic_die
+  - base_interface_die
+  - dram_data_die_0_256mib
+  - dram_data_die_1_256mib
+  - dram_data_die_2_256mib
+  - dram_data_die_3_256mib
+
+synthesis_boundary:
+  included_in_asap7_synthesis:
+    - dram_stack_controller
+    - digital ECC/RAS/DFT shells
+  excluded_blackboxes:
+    - storage_arrays
+    - base_data_die_physical_behavior
+    - tsv_package_models
+
+technology_selection_status: TBD-blocking  # OI-MEM-003 product physical claim
+
+explicit_non_claims:
+  - JEDEC HBM compliance
+  - JEDEC Wide I/O compliance
+  - real TSV PHY implementation
+  - real DRAM cell / retention / TSV electrical margin
+
+hierarchy:
+  dram_stack_controller:  # synthesizable on logic die
+    role: AXI4 1024-bit slave + 32-context scheduler + layer/bank decode + open-row tracker + refresh/scrub/ECC/poison/repair + thermal throttle + stack-test instrument ports
+    clock: clk_mem
+    upstream: axi_mem_fabric_2m1s
+    downstream: wide_tsv_native_if
+  wide_tsv_native_if:  # project-defined logical boundary
+    semantics: [command, write_data, read_data, status, refresh_power_ras_abstraction]
+    wdata_bits: 1024
+    wmask_bits: 128
+    rdata_bits: 1024
+    ecc_status_bits: 16
+    cmd_tag_status: project_defined
+  dram_base_interface_blackbox:  # no user capacity
+    role: slice fanout/reassembly + TSV loopback/repair/status
+  dram_data_die_blackbox_array:  # 4 instances
+    count: 4
+    capacity_each_mib: 256
+    banks_per_die: 16
+    bank_groups_per_die: 2
+    slices_per_die: 8
+
+behavioral_timing:
+  clock_mhz: 500
+  active_clock_plan_id: CLKPLAN_F0_500
+  read_row_hit_cycles: 24
+  read_row_miss_cycles: 48
+  write_commit_cycles: 20
+  read_write_turnaround_cycles: 4
+  refresh_interval_cycles_per_layer: 3900
+  refresh_block_cycles: 32
+  scrub_interval_idle_cycles: 4096
+  max_total_contexts: 32
+  max_read_contexts: 24
+  max_write_contexts: 8
+  max_axi_burst_beats: 16
+  max_axi_burst_bytes: 2048
+  axi_boundary_bytes: 4096
+  sustained_payload_gb_per_second_min: 38.4
+  ideal_peak_payload_gb_per_second: 64
+  claim_boundary: deterministic regression behavior only; not product DRAM / retention / TSV / post-route timing
+
+ras_and_repair:
+  ecc: SECDED per 128-bit slice, 9 check bits each, 72 check bits per 1024-bit payload
+  scrub: idle-priority background scrub with shared first-fault taxonomy
+  poison: uncorrectable returns error/poison; cannot become valid inference output
+  spare_rows_per_bank: 2
+  modeled_spare_tsv_paths_per_slice: 1
+  repair_manifest: BIRA output loaded by BISR at memory init; modeled only without fuse/NVM
+  thermal: temp_warn throttles issue rate; temp_crit blocks new alloc + drain/poison while management/JTAG readable

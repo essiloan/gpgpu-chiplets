@@ -1,0 +1,517 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_static_report.schema.json",
+  "title": "RTL Static Report (cadence_harness)",
+  "description": "Static-analysis-stage report emitted by bba-rtl-static: compile/elaboration + superlint (slang/JasperGold/xrun) + CDC-intent inventory over the integrated candidate. Each entry in tool_evidence records one tool invocation with its resolved realpath, version, command-profile digest, exit/timeout/signal, file accounting, and typed counts. CRITICAL: a tool_error (crash/timeout/license/parser failure) MUST NEVER aggregate to a pass — a missing or errored tool run is NOT a clean lint. The overall status must be tool_error/partial/unknown (never pass) whenever any required tool did not produce a trustworthy verdict, and evidence_grade drops to the MIN achievable rung. Inlines the rtl_stage_envelope shape (fields copied, not $ref'd).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_type",
+    "design_name",
+    "flow_id",
+    "stage",
+    "worker",
+    "status",
+    "evidence_grade",
+    "started_at",
+    "ended_at",
+    "tool_evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "default": "1.0"
+    },
+    "artifact_type": {
+      "const": "rtl_static_report"
+    },
+    "design_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"
+    },
+    "flow_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_tag": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stage": {
+      "const": "static"
+    },
+    "worker": {
+      "type": "string",
+      "enum": [
+        "bba-rtl-static"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "tool_error",
+        "not_run",
+        "partial",
+        "unknown"
+      ],
+      "description": "tool_error/partial/unknown MUST NEVER aggregate to a release pass. A required tool that crashed/timed out/was unlicensed forces a non-pass status here."
+    },
+    "evidence_grade": {
+      "type": "string",
+      "enum": [
+        "regex-advisory",
+        "syntax-style",
+        "compile-elaborated",
+        "superlint-structural",
+        "superlint-formal"
+      ]
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "ended_at": {
+      "type": "string"
+    },
+    "rtl_candidate_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage_attempt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "design_iteration": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "input_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mas_set_id": {
+          "type": "string"
+        },
+        "ownership_manifest_id": {
+          "type": "string"
+        },
+        "frozen_source_set_id": {
+          "type": "string"
+        },
+        "generated_source_set_id": {
+          "type": "string"
+        },
+        "authorized_dram_source_set_id": {
+          "type": "string"
+        },
+        "cbb_source_set_id": {
+          "type": "string"
+        },
+        "compile_profile_id": {
+          "type": "string"
+        },
+        "lint_profile_id": {
+          "type": "string"
+        },
+        "work_package_id": {
+          "type": "string"
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "decision_trace_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "change_request": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "target_owner": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "lesson_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "reuse-promotion",
+              "pitfall",
+              "pattern",
+              "tool-recipe"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "evidence_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "static_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Rolled-up typed axes read by assemble_rtl_report.py to derive lint_clean. Each axis carries the same typed status vocabulary as the stage status; a tool_error/partial/unknown here must never aggregate to a release pass.",
+      "properties": {
+        "compile_elab": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "tool_error",
+            "not_run",
+            "partial",
+            "unknown"
+          ]
+        },
+        "superlint": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "tool_error",
+            "not_run",
+            "partial",
+            "unknown"
+          ]
+        },
+        "blocking_findings": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "elaborated_top": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Top module name confirmed elaborated by the compile/elaboration tool."
+    },
+    "tool_evidence": {
+      "type": "array",
+      "description": "One entry per tool invocation (compile/elaborate + each superlint/CDC engine). A tool_error entry must be surfaced, never dropped, and must force a non-pass overall status.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool",
+          "executable_realpath",
+          "exit_code",
+          "status"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "description": "slang | jaspergold | xrun | iverilog | verilator | ..."
+          },
+          "executable_realpath": {
+            "type": "string",
+            "description": "Resolved realpath of the binary that ran (defeats basename spoofing)."
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "command_profile_digest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Digest of the exact argv/profile used, for reproducibility."
+          },
+          "exit_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "timeout": {
+            "type": "boolean",
+            "default": false
+          },
+          "signal": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ]
+          },
+          "expected_files": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "analyzed_files": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "top": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "native_report_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "errors": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "warnings": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "violations": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "proven": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "falsified": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unprocessed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "waived": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "tool_error",
+              "not_run",
+              "partial",
+              "unknown"
+            ]
+          },
+          "setup_diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expect_rc": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "HV-MIRROR-01: the exit code this tool was expected to return (default 0). exit_code != expect_rc with no external waiver is a tool-verdict FAIL — status must not be hand-set to pass."
+          },
+          "waiver": {
+            "type": "object",
+            "description": "HV-MIRROR-01: OPTIONAL externally-authorized waiver that discharges an rc-mismatch / non-pass verdict for THIS tool entry. Must be ledger-backed (non-self-grantable): waiver_id + approver (not the report author) + expires_at + scope. A bare {authorized:true} or a prose 'waived' count does NOT discharge.",
+            "additionalProperties": true,
+            "properties": {
+              "authorized": {
+                "type": "boolean"
+              },
+              "waiver_id": {
+                "type": "string"
+              },
+              "approver": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "crossing_inventory": {
+      "type": "array",
+      "description": "CDC/RDC crossing intent inventory over the integrated candidate.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "signal",
+          "from_clk",
+          "to_clk"
+        ],
+        "properties": {
+          "signal": {
+            "type": "string"
+          },
+          "from_clk": {
+            "type": "string"
+          },
+          "to_clk": {
+            "type": "string"
+          },
+          "crossing_class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "primitive": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Synchronizer primitive detected/expected (2ff, handshake, async_fifo, gray, ...)."
+          }
+        }
+      }
+    }
+  }
+}

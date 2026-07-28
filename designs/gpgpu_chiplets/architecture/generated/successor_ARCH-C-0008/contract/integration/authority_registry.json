@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "entry_count": 27,
+  "entries": [
+    {
+      "authority_key": "m08_contract",
+      "owner_package": "wp-module-contracts-core",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/core/m08_gpgpu_subsystem_wrapper.json"
+    },
+    {
+      "authority_key": "m09_contract",
+      "owner_package": "wp-module-contracts-core",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/core/m09_gpgpu_mem_cdc_bridge.json"
+    },
+    {
+      "authority_key": "m08-sub-01_contract",
+      "owner_package": "wp-module-contracts-core",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/core/source_id_scoreboard.json"
+    },
+    {
+      "authority_key": "m16_contract",
+      "owner_package": "wp-module-contracts-dft",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M16_jtag_tap_debug_gateway.json"
+    },
+    {
+      "authority_key": "m17_contract",
+      "owner_package": "wp-module-contracts-dft",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M17_dft_scan_mbist_controller.json"
+    },
+    {
+      "authority_key": "m18_contract",
+      "owner_package": "wp-module-contracts-dft",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M18_multidie_stack_test_wrapper.json"
+    },
+    {
+      "authority_key": "m11_contract",
+      "owner_package": "wp-module-contracts-io",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m11_hipi_endpoint_contract.json"
+    },
+    {
+      "authority_key": "m12_contract",
+      "owner_package": "wp-module-contracts-io",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m12_hipi_mem_cdc_bridge_contract.json"
+    },
+    {
+      "authority_key": "m13_contract",
+      "owner_package": "wp-module-contracts-io",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json"
+    },
+    {
+      "authority_key": "m10_contract",
+      "owner_package": "wp-module-contracts-memory",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m10_axi_mem_fabric_2m1s.json"
+    },
+    {
+      "authority_key": "m14_contract",
+      "owner_package": "wp-module-contracts-memory",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m14_dram_stack_controller.json"
+    },
+    {
+      "authority_key": "m15_contract",
+      "owner_package": "wp-module-contracts-memory",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m15_dram_stack_blackbox.json"
+    },
+    {
+      "authority_key": "m01_contract",
+      "owner_package": "wp-module-contracts-mgmt",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m01_gpgpu_chiplet_top.json"
+    },
+    {
+      "authority_key": "m02_contract",
+      "owner_package": "wp-module-contracts-mgmt",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m02_clock_reset_manager.json"
+    },
+    {
+      "authority_key": "m03_contract",
+      "owner_package": "wp-module-contracts-mgmt",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m03_local_system_controller.json"
+    },
+    {
+      "authority_key": "m04_contract",
+      "owner_package": "wp-module-contracts-mgmt",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m04_security_policy_agent.json"
+    },
+    {
+      "authority_key": "m05_contract",
+      "owner_package": "wp-module-contracts-mgmt",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m05_system_csr.json"
+    },
+    {
+      "authority_key": "m06_contract",
+      "owner_package": "wp-module-contracts-mgmt",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m06_ctrl_ingress_mux.json"
+    },
+    {
+      "authority_key": "m07_contract",
+      "owner_package": "wp-module-contracts-mgmt",
+      "fact_class": "module_contract",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m07_axil_ctrl_fabric_1m2s.json"
+    },
+    {
+      "authority_key": "address_map_contract",
+      "owner_package": "wp-system-arch",
+      "fact_class": "address_map",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/system/address_map_contract.json"
+    },
+    {
+      "authority_key": "cdc_rdc_matrix",
+      "owner_package": "wp-system-arch",
+      "fact_class": "cdc_rdc",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/system/cdc_rdc_matrix.json"
+    },
+    {
+      "authority_key": "clock_reset_contract",
+      "owner_package": "wp-system-arch",
+      "fact_class": "clock_reset",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/system/clock_reset_contract.json"
+    },
+    {
+      "authority_key": "interconnect_contract",
+      "owner_package": "wp-system-arch",
+      "fact_class": "interconnect",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/system/interconnect_contract.json"
+    },
+    {
+      "authority_key": "mmmc_scenarios",
+      "owner_package": "wp-system-arch",
+      "fact_class": "mmmc",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/system/mmmc_scenarios.json"
+    },
+    {
+      "authority_key": "system_arch_summary",
+      "owner_package": "wp-system-arch",
+      "fact_class": "system_arch_summary",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/system/system_arch_summary.json"
+    },
+    {
+      "authority_key": "topology_contract",
+      "owner_package": "wp-system-arch",
+      "fact_class": "topology",
+      "source_file": "designs/gpgpu_chiplets/architecture/contracts/system/topology_contract.json"
+    },
+    {
+      "authority_key": "cbb_library",
+      "owner_package": "wp-cbb-library",
+      "fact_class": "cbb_catalog_and_governance",
+      "source_file": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "governs": [
+        "catalog",
+        "compile_order",
+        "shared_cdc_constraints",
+        "shared_waivers",
+        "formal_ownership"
+      ],
+      "note": "CBB-002 REVISE: single authority for the CBB catalog + compile order + shared CDC constraints/waivers + formal ownership. Implementation is read-only-reuse (instantiate-only); closes the M12-001 private-FIFO governance gap."
+    }
+  ]
+}

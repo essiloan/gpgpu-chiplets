@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "decision": "blocked",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "rtl_candidate_id": "RTL-C-0008",
+  "run_tag": "run-1784175968",
+  "flow_id": "VERIF-gpgpu_chiplets-1784175968",
+  "design_name": "gpgpu_chiplets",
+  "decided_at": "2026-07-16T08:00:00+00:00",
+  "report_path": "designs/gpgpu_chiplets/verification_release_report.json",
+  "report_sha256": "f657878eba9f61fb31f6b07d5284d127edbeb1b59ef932865c0223d405994f98",
+  "gate_result": "FAIL",
+  "gate_checks_passed": 2,
+  "gate_checks_total": 5,
+  "routing": "rtl-needs-fix",
+  "blockers": [
+    {
+      "dimension": "evidence_integrity",
+      "detail": "all_stages_passed_no_partial: non-passed: test_package=partial, dynamic=failed, formal=failed, coverage=failed, release=not_run",
+      "owner": "rtl",
+      "refs": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/verif_dynamic_report.json",
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/formal/verif_formal_report.json",
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/coverage/verif_coverage_report.json"
+      ]
+    },
+    {
+      "dimension": "dynamic_quality",
+      "detail": "3 RTL bugs confirmed: F-WP-DRAM-INIT-DEADLOCK (CRITICAL, job-dram-sim rc=1), F-COMPUTE-STATUS-CDC (HIGH, TC-002), F-COMPUTE-DUP-FIRE-NO-REJECT (HIGH, TC-003). 6 jobs with non-pass verdicts.",
+      "owner": "rtl",
+      "refs": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/verif_dynamic_report.json"
+      ]
+    },
+    {
+      "dimension": "formal_quality",
+      "detail": "0/4 must-prove properties proven. 9 assertions falsified with counterexamples. Unproven: P_FIRE_RESP_OKAY (R-CMD-ATOMIC), P_BID_MATCHES_AWID+P_RID_MATCHES_ARID (R-SRC-ID-REMAP), P_BUSY_BOUNDED (R-EXACTLY-ONCE).",
+      "owner": "rtl",
+      "refs": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/formal/verif_formal_report.json"
+      ]
+    },
+    {
+      "dimension": "coverage_quality",
+      "detail": "Coverage below target: line=69.8% (target 90%), branch=62.7% (target 80%), toggle=45.7% (target 70%). 12 critical holes. 0 authorized waivers (ledger absent).",
+      "owner": "rtl",
+      "refs": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/coverage/verif_coverage_report.json"
+      ]
+    },
+    {
+      "dimension": "requirement_closure",
+      "detail": "0/75 requirements closed. No requirement has passed_or_proven=true.",
+      "owner": "rtl",
+      "refs": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/coverage/requirement_closure.json"
+      ]
+    }
+  ],
+  "secondary_findings_not_rtl": [
+    {
+      "id": "FIND-CTRL-001",
+      "class": "TB_BUG",
+      "detail": "T-CSR-002 wrong IRQ_MASK address 0x40002010 vs correct 0x40003010 in TB",
+      "owner": "verification",
+      "route": "bba-verif-test-author"
+    },
+    {
+      "id": "FIND-CTRL-002",
+      "class": "TB_BUG",
+      "detail": "T-SEC-005 audit_valid off-by-one in TB sampling",
+      "owner": "verification",
+      "route": "bba-verif-test-author"
+    },
+    {
+      "id": "F-TB-INSTRUMENTATION-GAP",
+      "class": "TB_BUG",
+      "detail": "Missing VERILATOR_RUN_COMPLETE + exit:<rc> tokens in all 7 TBs",
+      "owner": "verification",
+      "route": "bba-verif-test-author"
+    },
+    {
+      "id": "F-WP-SYS-BUILD-INFRA",
+      "class": "ENV_TOOL",
+      "detail": "file_list.f relative-path resolution fails in unique workdir",
+      "owner": "verification",
+      "route": "bba-verif-env"
+    },
+    {
+      "id": "P-CTRL-P-LINK-FPV-INCOMPAT",
+      "class": "SVA_COMPAT",
+      "detail": "wp_ctrl_sva.sv and wp_link_sva.sv use input logic under default_nettype none (VERI-1906); not JasperGold FPV compatible",
+      "owner": "verification",
+      "route": "bba-verif-svagen"
+    },
+    {
+      "id": "R-AXI-CHANNEL-NO-SVA",
+      "class": "SVA_MISSING",
+      "detail": "R-AXI-CHANNEL (SYS-051) has no authored SVA; M10 axi_mem_fabric_2m1s not targeted",
+      "owner": "verification",
+      "route": "bba-verif-svagen"
+    }
+  ],
+  "handoff_opened": false,
+  "ready_for_synth_opened": false
+}

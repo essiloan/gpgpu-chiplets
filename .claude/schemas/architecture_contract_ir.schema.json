@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_contract_ir.schema.json",
+  "title": "Architecture Contract IR (ACIR) Index (cadence_harness)",
+  "description": "The integrated, executable Architecture Contract IR index (plan §8.2). ACIR is deliberately NOT one giant JSON: it is an INDEX over the per-fact-class contract packages (authorities, requirements, modules/*, connections, transactions, clocks_resets, fsm_counters, ras_security, scenarios, obligations, traceability) plus the content-addressed acir_id that binds them. Assembled SOLELY by bba-arch-integrator via architecture_contract_ir.py build into designs/<name>/architecture/generated/architecture_contract_ir.json. Every section records its canonical source path + digest + the object ids it contributes, so downstream (static gate H4, review H5, release H6) can resolve any object to its authority and detect drift. The DERIVED views (module_tree.md, port_tables.md, system_graph.md, interface_skeleton/, sva_templates/) are generated FROM this index and marked derived. acir_id enters the candidate digest (plan §4.5): any contract byte change mints a new acir_id and therefore a new candidate. H3 assembles + validates + resolves cross-references (fail-closed on a dangling ref); the conservation/counter/transaction PROOFS are H4.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_name", "acir_id", "generator_version", "sections"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "acir_id": {"type": "string", "pattern": "^acir-[a-f0-9]{24}$", "description": "Content-addressed id over the sorted (section_kind, source_path, source_digest, sorted object_ids) tuples + authority_set_id + generator_version. Deterministic + order-independent: byte-identical contracts against the same authority set produce the same acir_id. Enters input_ids.acir_id and the candidate digest."},
+    "generator_version": {"type": "string", "description": "architecture_contract_ir.py version. Part of the acir_id so a generator change is a new candidate (plan §4.5)."},
+    "authority_set_id": {"type": ["string", "null"], "description": "The authority_registry set id this ACIR was assembled against (binds ACIR to its authority spine)."},
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per contract package the ACIR indexes. section_kind MUST be unique per (kind, source_path) — a section resolves a set of object ids to their canonical authority file.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["section_kind", "source_path", "source_digest", "object_ids"],
+        "properties": {
+          "section_kind": {"type": "string", "enum": ["authorities", "requirements", "modules", "connections", "transactions", "clocks_resets", "fsm_counters", "ras_security", "scenarios", "obligations", "traceability"], "description": "The fact-class package this section indexes (plan §8.2 contract layout)."},
+          "source_path": {"type": "string", "description": "Canonical authority source path relative to root (e.g. designs/<name>/architecture/contracts/modules/M11.yaml). Must be an authored authority, never a derived path."},
+          "source_kind": {"type": "string", "enum": ["yaml", "json", "rdl", "csv"], "description": "Physical form of the source (drives the parser)."},
+          "source_digest": {"type": ["string", "null"], "description": "sha256 over the source bytes at assembly. Drift is detected against this."},
+          "object_ids": {"type": "array", "items": {"type": "string"}, "description": "The stable ids this section contributes (module_ids, connection_ids, requirement_ids, obligation_ids, ...). Cross-references (module.requirements -> requirement_id, connection endpoint -> module_id, requirement.obligation_refs -> obligation_id) are resolved against the union of all sections' object_ids; an unresolved reference is an ACIR_DANGLING_REF fail."},
+          "schema_name": {"type": ["string", "null"], "description": "The schema this section's source validates against (e.g. architecture_module_contract.schema.json)."}
+        }
+      }
+    },
+    "derived_views": {
+      "type": "array",
+      "description": "The generated (derived) views produced from this ACIR. Every entry is marked derived=true and carries its generator + the acir_id it was rendered from, so the static gate can re-derive and diff for drift (plan §4.2). These are NEVER canonical authorities.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["view_path", "derived", "acir_id"],
+        "properties": {
+          "view_path": {"type": "string", "description": "Path of the generated view (e.g. designs/<name>/architecture/generated/module_tree.md)."},
+          "kind": {"type": "string", "enum": ["module_tree", "port_tables", "system_graph", "interface_skeleton", "sva_templates"]},
+          "derived": {"type": "boolean", "enum": [true], "description": "Always true — a generated view is derived by construction and must be regenerable from the ACIR."},
+          "generator": {"type": ["string", "null"], "description": "The generator function/version that produced it."},
+          "acir_id": {"type": "string", "description": "The acir_id this view was rendered from. A view whose acir_id != the current ACIR is stale."},
+          "content_digest": {"type": ["string", "null"], "description": "sha256 of the rendered bytes (drift detection)."}
+        }
+      }
+    },
+    "cross_reference_summary": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Summary of the H3 reference-resolution pass (informational; the authoritative fail is a non-zero build exit on any dangling ref).",
+      "properties": {
+        "total_references": {"type": "integer", "minimum": 0},
+        "resolved": {"type": "integer", "minimum": 0},
+        "dangling": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

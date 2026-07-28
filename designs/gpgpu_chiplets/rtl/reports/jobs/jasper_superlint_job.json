@@ -1,0 +1,17 @@
+{
+  "job_id": "jasper-superlint-RTL-C-0007",
+  "tool": "jaspergold",
+  "tool_version": "2026.03",
+  "command": [
+    "jaspergold",
+    "-batch",
+    "-tcl",
+    "designs/gpgpu_chiplets/rtl/jobs/jasper_superlint.tcl"
+  ],
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 1800,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/jasper_superlint",
+  "expect_rc": 0,
+  "notes": "JasperGold Superlint STRUCTURAL gate. License unavailable on this box — expect tool_error (FileNotFoundError). RTL-C-0007."
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "authority_key": "topology_contract",
+  "fact_class": "topology",
+  "owner_package": "wp-system-arch",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "content": {
+    "die_count": 2,
+    "topology_summary": "1 ASAP7 logic die + 1 MEM1G_4H 3D DRAM stack (1 base/interface die + 4 data dies)",
+    "stack_order_bottom_to_top": ["logic_die", "base_interface_die", "dram_data_die0", "dram_data_die1", "dram_data_die2", "dram_data_die3"],
+    "logic_die": {
+      "process": "ASAP7 7nm predictive",
+      "top_module": "gpgpu_chiplet_top",
+      "module_count": 18,
+      "frozen_boundaries": {
+        "GPU": {"module_id": "M08", "source": "rtl/gpgpu/**", "file_count": 285, "policy": "READ-ONLY BLACKBOX"},
+        "DRAM_stack": {"module_id": "M15", "source": "rtl/dram/**", "policy": "model-only behavioral blackbox"}
+      }
+    },
+    "dram_stack": {
+      "topology": "4-high data + 1 base/interface die",
+      "total_capacity_mib": 1024,
+      "data_die_count": 4,
+      "per_data_die_mib": 256,
+      "gangs": 8,
+      "banks_per_gang": 8,
+      "total_banks": 64,
+      "bits_per_bank_contribution": 128,
+      "user_payload_bits": 1024,
+      "technology": "TBD-blocking: OI-PKG-004"
+    },
+    "module_tree": [
+      {"id": "M01", "name": "gpgpu_chiplet_top", "domain": "clk_sys", "role": "top integration + first-fault aggregator", "parent": null},
+      {"id": "M02", "name": "clock_reset_manager", "domain": "clk_sys", "role": "clock/reset distribution, 4 internal 500 MHz roots", "parent": "M01"},
+      {"id": "M03", "name": "local_system_controller", "domain": "clk_sys", "role": "boot FSM, telemetry, reset cause", "parent": "M01"},
+      {"id": "M04", "name": "security_policy_agent", "domain": "clk_sys", "role": "lifecycle/auth-result/firewall policy (modeled, not RoT)", "parent": "M01"},
+      {"id": "M05", "name": "system_csr", "domain": "clk_sys", "role": "AXI4-Lite slave; identity/capability/status/fault CSR", "parent": "M01"},
+      {"id": "M06", "name": "ctrl_ingress_mux", "domain": "clk_sys", "role": "AXI-Lite quiescent-switch (HIPI or JTAG owner)", "parent": "M01"},
+      {"id": "M07", "name": "axil_ctrl_fabric_1m2s", "domain": "clk_sys", "role": "32-bit AXI4-Lite 1M x 2S control fabric", "parent": "M01"},
+      {"id": "M08", "name": "gpgpu_subsystem_wrapper", "domain": "clk_gpgpu", "role": "frozen GPU + AXI4 master + AXI-Lite slave", "parent": "M01"},
+      {"id": "M09", "name": "gpgpu_mem_cdc_bridge", "domain": "clk_gpgpu/clk_mem", "role": "dual-clock AXI4 protocol FIFO (5 channels)", "parent": "M01"},
+      {"id": "M10", "name": "axi_mem_fabric_2m1s", "domain": "clk_mem", "role": "AXI4 2M x 1S data fabric, 1024-bit", "parent": "M01"},
+      {"id": "M11", "name": "hipi_endpoint", "domain": "clk_hipi", "role": "HIPI D2D: width converter, Packet/CN, PAIF, Flit/CRC9/ARQ", "parent": "M01"},
+      {"id": "M12", "name": "hipi_mem_cdc_bridge", "domain": "clk_hipi/clk_mem", "role": "channel-complete AXI async bridge (HIPI to memory)", "parent": "M01"},
+      {"id": "M13", "name": "hipi_ctrl_cdc_bridge", "domain": "clk_hipi/clk_sys", "role": "full-duplex 1-outstanding AXI-Lite async", "parent": "M01"},
+      {"id": "M14", "name": "dram_stack_controller", "domain": "clk_mem", "role": "AXI4 slave, scheduling, refresh, ECC/RMW, thermal", "parent": "M01"},
+      {"id": "M15", "name": "dram_stack_blackbox", "domain": "model-only", "role": "behavioral 3D DRAM storage (not synthesized)", "parent": "M01"},
+      {"id": "M16", "name": "jtag_tap_debug_gateway", "domain": "TCK/clk_sys", "role": "IEEE 1149.1 TAP + AXI-Lite gateway", "parent": "M01"},
+      {"id": "M17", "name": "dft_scan_mbist_controller", "domain": "scan_clk/functional", "role": "scan/ATPG/OCC/MBIST", "parent": "M01"},
+      {"id": "M18", "name": "multidie_stack_test_wrapper", "domain": "scan_clk/functional", "role": "IEEE 1838-like DWR/SCM/FPP for 6-die chain", "parent": "M01"}
+    ],
+    "user_decisions_applied": ["UD-004: M01 is sole first-fault aggregator (168-bit envelope)", "UD-005: stable IDs M01..M18 reused"]
+  }
+}

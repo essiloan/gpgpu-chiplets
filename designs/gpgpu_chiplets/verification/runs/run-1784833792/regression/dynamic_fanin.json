@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "total_tests": 6,
+  "passed": 3,
+  "failed": 3,
+  "unknown": 0,
+  "not_run": 0,
+  "blocked_wp_count": 3,
+  "coverage_db_count": 6,
+  "expected_job_set": [
+    "JOB-wpclk-tb",
+    "JOB-wpctrl-srcid",
+    "JOB-wpctrl-tb-top",
+    "JOB-wplink-m10",
+    "JOB-wplink-m11-fc",
+    "JOB-wplink-m11-ff"
+  ],
+  "observed_job_set": [
+    "JOB-wpclk-tb",
+    "JOB-wpctrl-srcid",
+    "JOB-wpctrl-tb-top",
+    "JOB-wplink-m10",
+    "JOB-wplink-m11-fc",
+    "JOB-wplink-m11-ff"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "verif_candidate_bound": true,
+  "exact_terminal_match": true,
+  "all_jobs_terminal": true,
+  "all_jobs_have_coverage": true,
+  "valid": true,
+  "wp_breakdown": {
+    "WP-CLK": {
+      "jobs": [
+        "JOB-wpclk-tb"
+      ],
+      "passed": 0,
+      "failed": 1,
+      "coverage_db_count": 1
+    },
+    "WP-CTRL": {
+      "jobs": [
+        "JOB-wpctrl-srcid",
+        "JOB-wpctrl-tb-top"
+      ],
+      "passed": 1,
+      "failed": 1,
+      "coverage_db_count": 2
+    },
+    "WP-LINK": {
+      "jobs": [
+        "JOB-wplink-m10",
+        "JOB-wplink-m11-fc",
+        "JOB-wplink-m11-ff"
+      ],
+      "passed": 2,
+      "failed": 1,
+      "coverage_db_count": 3
+    },
+    "WP-COMPUTE": {
+      "jobs": [],
+      "passed": 0,
+      "failed": 0,
+      "coverage_db_count": 0,
+      "blocked": true,
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE"
+    },
+    "WP-DRAM": {
+      "jobs": [],
+      "passed": 0,
+      "failed": 0,
+      "coverage_db_count": 0,
+      "blocked": true,
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE (WP-DRAM-F02 bb_test_end $finish-on-PASS)"
+    },
+    "WP-SYS": {
+      "jobs": [],
+      "passed": 0,
+      "failed": 0,
+      "coverage_db_count": 0,
+      "blocked": true,
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE (no executable TB; full-system Xcelium-authoritative)"
+    }
+  },
+  "validity_note": "valid=true requires the 6-job runnable set to all reach terminal PASS/FAIL with fresh coverage DBs on the exact verif_candidate; the 3 TB-blocked WPs are recorded as blocked in wp_breakdown (not as jobs). Lane status is PARTIAL not PASS because 3/6 WPs are TB-blocked (verification-owned) and 3/6 runnable jobs FAILed.",
+  "generated_at": "2026-07-23T20:42:47.370590+00:00"
+}

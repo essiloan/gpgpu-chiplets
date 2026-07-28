@@ -1,0 +1,440 @@
+# GPGPU Chiplets — PPA Budget (SYS-045/050, hierarchical)
+# Authority for downstream synthesis (Genus) + PD (Innovus) + power (rail-analysis).
+
+schema_version: 1
+design_name: gpgpu_chiplets
+target_pdk: asap7
+flow: cadence
+
+hard_envelope:
+  area_mm2: 80
+  power_w: 20
+
+implementation_target:
+  area_mm2: 72
+  power_w: 18
+  minimum_margin_percent: 10
+
+margin_check:
+  area: hard_80_over_target_72 = 11.1 percent >= 10 percent OK
+  power: hard_20_over_target_18 = 11.1 percent >= 10 percent OK
+
+analysis_context:
+  pdk: asap7
+  owner_role: physical_design_owner
+  close_by_gate: synthesis_entry
+  open_item_ledger_ref: OI-PPA-001..003
+  corner: tbd_OI-PPA-001  # named MMMC corner required for any closure claim
+  voltage: tbd_OI-PPA-002
+  activity_source: tbd_OI-PPA-003
+  clock_plan_id: CLKPLAN_F0_500
+  clock_domains_mhz:
+    clk_sys: 500
+    clk_gpgpu: 500
+    clk_mem: 500
+    clk_hipi: 500
+  ancillary_clocks_mhz:
+    ref_clk: 25
+    clk_hipi_sb: 250
+    hipi_phy_forwarded_ddr: 4000
+    jtag_tck_nominal: 25
+    scan_shift_max: 50
+  evaluated_not_selected_clock_plans: [CLKPLAN_F1_1000, CLKPLAN_F2_2000]
+
+blocks:
+  - name: frozen_gpgpu
+    status: estimated_back_of_envelope
+    owner: frozen_ventus_core (rtl/gpgpu/** is read-only)
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area of rtl/gpgpu/** + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source (back-of-envelope values here are NOT closure evidence and MUST be replaced by measurement at synthesis_entry)"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only (rtl/gpgpu/** is frozen read-only; the measurement replaces est_area_mm2/est_power_w, never the RTL)"
+    synthesis_dependent: true
+    provenance: |
+      Back-of-envelope from frozen Ventus 2-SM profile (SYS-021: 287 Chisel modules,
+      2 SM × 8 warps × 32 threads = 512 threads, with FPU + TensorCore + L1/L2 caches)
+      scaled to ASAP7 7nm. NOT a Genus/Innovus measurement — real closure deferred to
+      synthesis stage under OI-PPA-001..003.
+    est_area_mm2: 6.5
+    est_area_range_mm2: [5.0, 9.0]
+    est_area_method: |
+      2-SM-class GPU compute (FPU+TensorCore+caches) ≈ 4–6M standard cells post-synthesis
+      (order-of-magnitude from comparable small-research-GPU scaling; 2 SM out of ~80 SM
+      class GPU scaled by SM count with a 1.4× floor for fixed-function/cache/networking).
+      ASAP7sc7p5t_28 7.5-track @ post-P&R density ≈ 90 Mcells/mm² (conservative, accounts
+      for routing/congestion/TSV keepout). 5.5M cells / 90 Mcells/mm² ≈ 6.1 mm² → 6.5 mm²
+      with placement utility derate. Range [5.0, 9.0] mm² captures the SM-scaling
+      uncertainty (Caches/FPUs dominate area, not SM-linear).
+    est_power_w: 2.6
+    est_power_range_w: [1.8, 4.0]
+    est_power_method: |
+      ASAP7 @ 500 MHz, Vdd 0.7 V, logic activity factor 0.10–0.20 typical for GPU compute
+      at this frequency tier. Back-of-envelope power density ≈ 0.4 mW/(MHz·mm²) for ASAP7
+      logic at this corner → 0.4 × 500 × 6.5 mm² ≈ 1.3 W average; 2× for caches/SRAM +
+      clock-tree + FPU switching peaks → 2.6 W. Range [1.8, 4.0] W.
+    notes: "ANCHOR BLOCK — back-of-envelope only (SYS-050 requires measure/estimate first). Genus synthesis of rtl/gpgpu/** at synthesis_entry will replace these with measured values."
+
+  - name: gpgpu_wrapper_and_id_scoreboard
+    status: unknown
+    owner: M08
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only"
+    synthesis_dependent: true
+    notes: "wrapper + 16-entry source_id_remap scoreboard + tl_to_axi_mem_adapter + cmd_csr_adapter + status_perf_adapter"
+    round_c1_c3b_structures_booked: |
+      NO closure fabrication -- status stays unknown. Bookkeeping only for the C1/C2/C3A/C3B
+      structural deltas so the post-synth anchor has a complete inventory.
+      - C3A launch snapshot register: 349-bit launch snapshot of the host_req_descriptor
+        (the bijection of all 19 fields; see mas/interfaces/gpu_host_req_descriptor.yaml
+        m08_snapshot_width_bits=349) captured at launch_accept_event.
+      - C3A launch-watchdog FSM + dupdb (duplicate-detect) FSM driven by the snapshot +
+        launch_sequence namespace (rejects re-launch of an active/duplicate descriptor;
+        SLVERR + no side-effect on reject).
+      - C3A completion-event mailbox SENDER side (M08 -> M05): req/ack pulse-stretch
+        handshake across clk_gpgpu -> clk_sys; one-deep payload bundle (seq/done_id/code/
+        inst_cnt_0/1/cycle_cnt). M08 is the SENDER (M05 is the consumer; the consumer
+        side is booked under the M05 csr_controller block).
+      - Source-id scoreboard count unchanged at 16 entries (no C1/C3A delta to that part).
+    round_c3b_bookkeeping_audit: |
+      C3B Domain D audit 2026-07-12: the above structures are booked into the notes here
+      so the synthesis-stage anchor has a complete C1/C2/C3A/C3B inventory; the block
+      status is STILL unknown and the open OI-PPA-001..003 (named corner + voltage +
+      activity source) still gates any closure claim. This note is NOT closure evidence.
+
+  - name: axi4_data_fabric_2m1s
+    status: unknown
+    owner: M10
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only"
+    synthesis_dependent: true
+    notes: "1024-bit 2Mx1S fabric + RR arbiter + AW/W owner lock; epoch-stamped 24-entry scoreboard + synthetic-terminal timeout (Round A 2026-07-12). Round C1 2026-07-12: fairness = Q_HIGH=4 forced-grant + RR same-class, bounded in eligible-grant-opportunities (<=5 / <=2); 24583/AGE_MAX/8-cycle-orphan-W WITHDRAWN (no fabricated-BID, no B-without-AW); fatal cause = mutex fabric_fatal_cause_o[2:0] enum. CDC FIFO storage itself belongs to M09/M12 (see gpgpu_mem_cdc_bridge block below), NOT this fabric block (M-09 attribution corrected 2026-07-12). confidence: order_of_magnitude_only -- re-anchor post-synth under OI-PPA-001."
+    round_c1_c3b_structures_booked: |
+      NO closure fabrication -- status stays unknown. Bookkeeping only for the C1/C2/C3A/C3B
+      structural deltas so the post-synth anchor has a complete inventory.
+      - Scoreboard entry width = 28 bits (G3 Round C3B RA-01 2026-07-12: owner[0] +
+        axi_id[5:0] + epoch[15:0] + state[2:0] + kind[0] + terminal_latched[0] = 1+6+16+
+        3+1+1 = 28). 24 entries x 28 bits total. The earlier '25 bits' / '26 bits' counts
+        are WITHDRAWN (miscounts of the same field set; see M10 MAS withdrawn_round_c3b
+        _scoreboard_width_provenance).
+      - C3B per-requester `lost_opp[N]` opportunity counters (the safety state variable
+        of the inductive-safety fairness property `assert_m10_opportunity_bound_safety`
+        merging the Round-C1 duplicate IDs, RA-10/11/12) + `forced_grant_pending[N]`.
+      - C1 Q_HIGH=4 single-HIGH consecutive-handshake quota + forced-slot reservation for
+        the forced winner (RVA-04); quota re-arms ONLY on the forced-grant handshake
+        (RVA-05); aw_boost_req[N] W-before-AW AW priority-boost (RVA-07/08/09 — progress
+        path, not a terminal); NO cbb_fixed_priority + cbb_aging_override (WITHDRAWN).
+      - M10 service window used as input to the M09/M12 drain re-derivation: the M10
+        scoreboard caps outstanding at 24 draining in parallel, so drain timeout is
+        frozen at 1088 cycles for BOTH M09 and M12 (Round C3D H-03; = 1055 modeled
+        worst case [1024 + 23 serial B/R egress + 4 + 4] + 33 implementation margin;
+        supersedes the withdrawn 1032 and 1056; see CDC FIFO storage block for the
+        drain-counter constant change — M10 itself contributes the 24-deep cap, not
+        the drain counter).
+    round_c3b_bookkeeping_audit: |
+      C3B Domain D audit 2026-07-12: the above structures are booked into the notes here
+      so the synthesis-stage anchor has a complete C1/C2/C3A/C3B inventory; the block
+      status is STILL unknown and the open OI-PPA-001..003 (named corner + voltage +
+      activity source) still gates any closure claim. This note is NOT closure evidence.
+
+  - name: gpgpu_mem_cdc_bridge_cdc_fifo_storage
+    status: unknown
+    owner: M09
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only (Width/Depth are FROZEN in mas/interfaces/axi4_1024_project.yaml)"
+    synthesis_dependent: true
+    notes: "M09 CDC FIFO storage (5 x cbb_async_fifo_gray, depth 32 each, WIDTHS 2026-07-12 from frozen field manifest 25b sideband: AW 126, W 1178, B 35, AR 126, R 1060). Re-attributed HERE from the M10 fabric block 2026-07-12 (M-09 correction). +~17b/channel vs prior 8b-sideband (AW/AR +15.6%, W +1.5%, B +94% small-absolute, R +1.6%) on top of Option A depth for M12. confidence: order_of_magnitude_only -- re-anchor post-synth under OI-PPA-001."
+    round_c1_c3b_structures_booked: |
+      NO closure fabrication -- status stays unknown. Bookkeeping only for the C1/C2/C3A/C3B
+      structural deltas so the post-synth anchor has a complete inventory.
+      - reset_epoch_handoff FSM per side (RVC-01): states SRC_RESET / EPOCH_OK /
+        EPOCH_DRAIN / EPOCH_FATAL; 16-bit `epoch_drain_count_q[15:0]` progress counter
+        saturating at the drain-timeout value on EPOCH_FATAL entry; EPOCH_FATAL is
+        cold-POR-only exit (no warm clear).
+      - C3D H-03 drain-timeout CONSTANT freeze (NOT a storage-width change): the
+        Round-C1/RVC-01 value M09_DRAIN_TIMEOUT_CYCLES = 1860 (32 x 58 + 4) was withdrawn
+        as dimensionally wrong (FIFO beats treated as serial transactions; M10 drains ≤24
+        outstanding in PARALLEL); Round C3B re-derived 1032 (1024 + 4 + 4) which omitted the
+        +23 serial B/R egress term; Round C3C re-froze 1055→1056; Round C3D H-03 FREEZES the
+        value at 1088 (= 1055 modeled worst case [1024 + 23 + 4 + 4] + 33 implementation
+        margin, counter-from-0 / drain_empty-evaluated-before-compare / >= compare). This is
+        the same constant applied to BOTH M09 and M12. The change is in the comparison bound
+        of `epoch_drain_count_q` and the assertion ID; the
+        16-bit register width is unchanged.
+      - CDC FIFO storage depth/width UNCHANGED from the Round A 25b-sideband FROZEN
+        manifest (the drain re-derivation does NOT revisit depth/width; those stay at
+        5 x cbb_async_fifo_gray, depth 32, widths {126/1178/35/126/1060}).
+    round_c3b_bookkeeping_audit: |
+      C3B Domain D audit 2026-07-12: booked into the notes here so the synthesis-stage
+      anchor has a complete C1/C2/C3A/C3B inventory; block status is STILL unknown and
+      OI-PPA-001..003 still gates any closure claim. This note is NOT closure evidence.
+
+  - name: axil_control_fabric_1m2s
+    status: unknown
+    owner: M10
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only"
+    synthesis_dependent: true
+
+  - name: hipi_endpoint_behavioral_logic
+    status: unknown
+    owner: M11
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only (replay/credit profile FROZEN under OI-HIPI-002)"
+    synthesis_dependent: true
+    notes: "excludes PHY blackbox from area/power; width converter + Packet/CN + PAIF/Flit/CRC9/ARQ + 512×400-bit replay buffer + RX dedup/completion cache (>=512 entries, Round A 2026-07-12, SYS-053 exactly-once). CDC-03 (M12 hipi_mem_cdc_bridge) FROZEN 2026-07-11 Option A (basis corrected 2026-07-12): per-channel depth 128 (W/R, = 8 OS x 16-beat live count) + 16 (AW/B/AR), WIDTHS RECOMPUTED 2026-07-12 to {126/1178/35/126/1060} (25b sideband); NO admission-credit shaper. Effective user payload = 46 GB/s (48 GB/s PAIF ideal x 46/48; 2 B transport seq per 48 B Flit payload field). Adds order-of-magnitude ~2x W/R FIFO storage vs prior 64 = +0.36 mm^2 / +180 mW at ASAP7; dedup cache adds ~=4 KiB min. OI-HIPI-002 replay/credit profile FROZEN/CLOSED 2026-07-11 (Packet/Flit credit DISABLED; ARQ_TIMEOUT=500ns=250 clk_hipi cycles; retry=3 retransmit attempts; replay window=512 full-Flit entries; seq width=16 on-wire; 4 TC queues x 8 entries each; TC scheduler strict-priority TC_RAS + RR). Option B WITHDRAWN. confidence: order_of_magnitude_only -- re-anchor post-synth under OI-PPA-001."
+    round_c1_c3b_structures_booked: |
+      NO closure fabrication -- status stays unknown. Bookkeeping only for the C1/C2/C3A/C3B
+      structural deltas so the post-synth anchor has a complete inventory. Values are
+      architectural constants, not measured PPA.
+      - RX dedup cache depth = 528 entries (DERIVED, RVB-02/03 + RC-01 FROZEN 2026-07-12;
+        = 512 replay window + 16 ack_lag_guard); NOT the prior '>=512 minimum'. At ~64 b
+        per entry (32-bit key {link_epoch[15:0],sequence[15:0]} + metadata) ~= 33.8 Kbit ~= 4.2 KiB.
+      - RX dedup cache storage primitive = 1R1W dual-port / register-file, read-before-write
+        (RC-02 FROZEN 2026-07-12; single-port-SRAM-with-same-cycle-claim PROHIBITED).
+      - LINK_DOWN recovery counter `link_down_recovery_count_q[12:0]` now clocked by clk_hipi
+        (RC-04 FROZEN 2026-07-12; was clk_sb); timeout 8192 clk_hipi = 16.384 us. No multi-bit
+        CDC crossing without handshake; clk_sb -> clk_hipi sideband crosses via 2FF (CDC-11).
+      - arq_drain_complete internal pulse (RVC-04; M11-internal only, not a top-level port)
+        + link_down_recovery logic (RC-05 global FATAL priority over RETRAIN).
+      - C3B port additions `phy_lanes_trained_i[L-1:0]` + `phy_retrain_done_i` (RC-06) are
+        OI-HIPI-001 PHY-abstraction inputs on the M11 boundary; the retrain_success formula
+        (&trained && done_pulse) lives in clk_hipi with no synchronizer (already in clk_hipi).
+        Storage delta = nil (input-only ports); reflected here for completeness.
+    round_c3b_bookkeeping_audit: |
+      C3B Domain D audit 2026-07-12: the above structures are booked into the notes here so
+      the synthesis-stage anchor has a complete C1/C2/C3A/C3B inventory; the block status
+      is STILL unknown and the open OI-PPA-001..003 (named corner + voltage + activity
+      source) still gates any closure claim. This note is NOT closure evidence.
+
+  - name: hipi_mem_cdc_bridge_cdc_fifo_storage
+    status: unknown
+    owner: M12
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only (CDC-03 Option A FROZEN; depth/width are RTL-binding constants)"
+    synthesis_dependent: true
+    notes: "M12 hipi_mem_cdc_bridge CDC FIFO storage (5 x cbb_async_fifo_gray; Option A FROZEN 2026-07-11, basis corrected 2026-07-12: per-channel depth 128 (W/R) + 16 (AW/B/AR), WIDTHS {126/1178/35/126/1060} per the 25b sideband). NO admission-credit shaper. Separated from the M11 hipi_endpoint_behavioral_logic block so each module's CDC FIFO storage is attributed to its own owner. confidence: order_of_magnitude_only -- re-anchor post-synth under OI-PPA-001."
+    round_c1_c3b_structures_booked: |
+      NO closure fabrication -- status stays unknown. Bookkeeping only for the C1/C2/C3A/C3B
+      structural deltas so the post-synth anchor has a complete inventory.
+      - reset_epoch_handoff FSM per side (RVC-02): states SRC_RESET / EPOCH_OK /
+        EPOCH_DRAIN / EPOCH_FATAL; 16-bit `epoch_drain_count_q[15:0]` progress counter
+        saturating at the drain-timeout value on EPOCH_FATAL entry; EPOCH_FATAL is
+        cold-POR-only exit. M12 MAS.md already reflects the C3D H-03 constant.
+      - C3D H-03 drain-timeout CONSTANT freeze (NOT a storage-width change): the
+        Round-C1/RVC-02 value M12_DRAIN_TIMEOUT_CYCLES = 7428 was withdrawn as dimensionally
+        wrong (it over-counted the depth-128 W/R FIFOs as if drained serially with no
+        parallel M10-service window; the M10 scoreboard caps outstanding at 24 draining in
+        parallel); Round C3B re-derived 1032 (1024 + 4 + 4) which omitted the +23 serial B/R
+        egress term; Round C3C re-froze 1055→1056; Round C3D H-03 FREEZES the value at 1088
+        (= 1055 modeled worst case [1024 + 23 + 4 + 4] + 33 implementation margin), IDENTICAL
+        to M09 because both drain into the same M10 scoreboard). 16-bit register width is
+        unchanged.
+      - CDC FIFO storage depth/width UNCHANGED from the Round A 25b-sideband Option A
+        FROZEN manifest (5 x cbb_async_fifo_gray; per-channel depth 128 W/R + 16
+        AW/B/AR; widths {126/1178/35/126/1060}); NO admission-credit shaper.
+    round_c3b_bookkeeping_audit: |
+      C3B Domain D audit 2026-07-12: booked into the notes here so the synthesis-stage
+      anchor has a complete C1/C2/C3A/C3B inventory; block status is STILL unknown and
+      OI-PPA-001..003 still gates any closure claim. This note is NOT closure evidence.
+
+  - name: dram_stack_controller_and_tsv_digital_shell
+    status: unknown
+    owner: M14
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only (wide-TSV bundle width FROZEN at 2342b; refresh/scrub/repair/throttle constants frozen under OI-MEM-005)"
+    synthesis_dependent: true
+    notes: "excludes dram_stack_blackbox storage array from ASAP7 synthesis; 32-context scheduler + ECC/RAS + write-completion FSM (B only on matching wr_rsp_tag) + ecc/thermal FSMs. Wide-TSV bundle = 2342b (1228 ctrl->bb + 1114 bb->ctrl) crosses clk_mem boundary -> ~2342 register-slice FFs + ~2.3k cells buffering booked HERE (M-10, Round A 2026-07-12)."
+    round_c1_c3b_structures_booked: |
+      NO closure fabrication -- status stays unknown. Bookkeeping only for the C2/C3A/C3B
+      structural deltas so the post-synth anchor has a complete inventory.
+      - C2 thermal split (RVC-08): thermal_state encoding WIDENS 2 bit -> 3 bit (the
+        split of overloaded THROTTLE_L2_FATAL into THROTTLE_L2_ACTIVE + THERMAL_FATAL_
+        LATCHED requires a third bit to distinguish recoverable throttle from latched
+        fatal). NEW output `thermal_fatal_o` (1-bit latched) to M05; cold-POR-only clear.
+      - C3B cumulative L2-residency counter (RC-11): NEW `l2_residency_accum_q[31:0]`
+        accumulates each cycle in THROTTLE_L2_ACTIVE; does NOT reset on the
+        THROTTLE_L2_ACTIVE -> WARN_L1 recovery edge (closes the 94-96 C oscillation
+        hole). When it reaches THERMAL_FATAL_L2_RESIDENCY_BUDGET = 100_000 the FSM
+        transitions to THERMAL_FATAL_LATCHED regardless of intermediate recoveries.
+        The Round C2 consecutive-persist path (THERMAL_FATAL_PERSIST_CYCLES = 10_000)
+        REMAINS as a SECONDARY trigger; either trigger firing is sufficient.
+      - C3B write-completion refresh-collision (RC-13): on refresh-collision during a
+        write, M14 returns SLVERR (wr_rsp_poison / wr_rsp_code == SLVERR propagated to
+        AXI B SLVERR + first_fault). NO storage delta (the existing write_completion
+        FSM + wr_rsp tag matching already produce the response-code path; RC-13 only
+        clarifies the refresh-collision -> SLVERR mapping).
+    round_c3b_bookkeeping_audit: |
+      C3B Domain D audit 2026-07-12: booked into the notes here so the synthesis-stage
+      anchor has a complete C1/C2/C3A/C3B inventory; block status is STILL unknown and
+      OI-PPA-001..003 still gates any closure claim. This note is NOT closure evidence.
+
+  - name: csr_controller_security_ras_dfx
+    status: unknown
+    owner: M05
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only"
+    synthesis_dependent: true
+    notes: "system_csr (CSR bank for identity / capability / fault / status); AXI4-Lite slave on clk_sys."
+    round_c1_c3b_structures_booked: |
+      NO closure fabrication -- status stays unknown. Bookkeeping only for the C2/C3A/C3B
+      structural deltas so the post-synth anchor has a complete inventory.
+      - C3A BUFFER_OWNERSHIP ownership FSM (RB-03): 2-bit `BUFFER_OWNERSHIP[1:0]` with
+        states HOST_OWNED / DEVICE_OWNED / RESULT_READY; M05 is the SOLE HW writer; the
+        IRQ completion source fires ONLY at RESULT_READY (RVD-03 gate-direction carried
+        forward).
+      - C3A M08 -> M05 completion mailbox CONSUMER side (RB-02 / RB-05): req/ack
+        pulse-stretch handshake across clk_gpgpu -> clk_sys; two 1-deep mailbox slots
+        (launch_accept_event + completion_event); payload bundle seq/done_id/code/
+        inst_cnt_0/1/cycle_cnt. M05 is the CONSUMER (M08 is the sender; the sender side
+        is booked under the M08 gpgpu_wrapper_and_id_scoreboard block).
+      - C3A COMPLETION_ACK write-decode (RB-03 / RB-05): a host write to
+        COMPLETION_ACK.commit while BUFFER_OWNERSHIP == RESULT_READY transitions
+        ownership back to HOST_OWNED and clears COMPLETION_VALID (the deassertion path
+        for the completion IRQ source).
+      - C2 first_fault_clear_req write-decode strobe (RVD-02): M05 write-decode of
+        FIRST_FAULT_CLEAR.clear produces the 1-cycle `first_fault_clear_req_o` strobe
+        (NOT an RDL output); AND-gated with M04 clear_authorized before the actual clear.
+    round_c3b_bookkeeping_audit: |
+      C3B Domain D audit 2026-07-12: booked into the notes here so the synthesis-stage
+      anchor has a complete C1/C2/C3A/C3B inventory; block status is STILL unknown and
+      OI-PPA-001..003 still gates any closure claim. This note is NOT closure evidence.
+
+  - name: jtag_tap_scan_mbist_and_multidie_test_logic
+    status: unknown
+    owner: M16+M17+M18
+    open_item: OI-PPA-001..003
+    evidence_required: "Genus post-synth area + Innovus post-P&R area + rail-analysis power under named MMMC corner + activity source"
+    closure_gate: synthesis_entry
+    rtl_impact: "none — measurement only (DFT insertion adds test logic post-RTL per OI-DFT-001..004; M16/M17/M18 RTL contracts frozen)"
+    synthesis_dependent: true
+
+block_counts:
+  total_blocks: 10
+  anchor_blocks: 1        # frozen_gpgpu (status: estimated_back_of_envelope)
+  unknown_blocks: 9       # the 9 per-owner status=unknown blocks enumerated below
+
+residual_budget_reallocation:
+  basis: |
+    Residual implementation target after anchored frozen_gpgpu estimate.
+    impl_target_area_mm2 = 72; anchored frozen_gpgpu est = 6.5 mm² (midpoint).
+    area_residual_for_9_unknown_blocks = 72 − 6.5 = 65.5 mm² (status unknown, to be
+      closed per-block at synthesis_entry; the 9 unknowns are
+      gpgpu_wrapper_and_id_scoreboard (M08), axi4_data_fabric_2m1s (M10),
+      gpgpu_mem_cdc_bridge_cdc_fifo_storage (M09), axil_control_fabric_1m2s (M10),
+      hipi_endpoint_behavioral_logic (M11), hipi_mem_cdc_bridge_cdc_fifo_storage (M12),
+      dram_stack_controller_and_tsv_digital_shell (M14),
+      csr_controller_security_ras_dfx (M05), jtag_tap_scan_mbist_and_multidie_test_logic
+      (M16/M17/M18) — note the M12 CDC FIFO storage is split out as its own per-owner
+      unknown block as of G3 Round B 2026-07-12 so each CDC FIFO is attributed to its
+      own owner, hence the count is now 9 rather than the prior 8).
+    impl_target_power_w = 18; anchored frozen_gpgpu est = 2.6 W (midpoint).
+    power_residual_for_9_unknown_blocks = 18 − 2.6 = 15.4 W (status unknown).
+    All residual blocks remain status: unknown until Genus/Innovus/rail-analysis reports
+    are produced under a named corner + activity source (OI-PPA-001..003). The anchor
+    bounds the residual but does NOT close it.
+  area_residual_mm2: 65.5
+  area_residual_status: unknown_per_block
+  power_residual_w: 15.4
+  power_residual_status: unknown_per_block
+  hard_envelope_headroom: |
+    hard_envelope_area 80 mm² − impl_target 72 mm² − anchored_estimate 6.5 mm² = 1.5 mm²
+    margin beyond the 10% implementation target if all unknowns were zero (they are not).
+    The anchor demonstrates the 72 mm² target is at least order-of-magnitude feasible
+    (a 6.5 mm² 2-SM core leaves ~65 mm² for fabrics/HIPI/controller/storage-shell/DFx),
+    but is NOT a closure claim.
+
+reconciliation:
+  sum_area_le_implementation_target: partially_anchored  # frozen_gpgpu back-of-envelope only; 9 unknown blocks pending (M12 CDC storage split out Round B 2026-07-12)
+  sum_power_le_implementation_target: partially_anchored  # frozen_gpgpu back-of-envelope only; 9 unknown blocks pending
+  residual_margin_to_hard_envelope: partially_anchored
+  missing_evidence_policy: unknown; never zero and never closed. frozen_gpgpu is `estimated_back_of_envelope`, NOT `measured` — promotion to measured requires Genus synthesis of rtl/gpgpu/** at synthesis_entry (OI-PPA-001..003).
+
+unimplemented_power_features:
+  - power_shutoff
+  - retention
+  - isolation_domains
+  - runtime_DVFS
+  - live_frequency_switching
+
+baseline_power_states:
+  - state: ON
+    clock_domains: [clk_sys, clk_gpgpu, clk_mem, clk_hipi]
+    clock_gates: [all_open]
+    interfaces: [management, command, bulk, debug_if_authorized]
+  - state: IDLE_CLOCK_GATED
+    clock_domains: [clk_sys, clk_gpgpu, clk_mem, clk_hipi]
+    clock_gates: [gpgpu_closed, hipi_data_closed, mem_data_closed, sys_management_open]
+    interfaces: [management_status, wake_event]
+    entry: no_outstanding_or_explicit_drain
+    exit: synchronized_wake_then_profile_recheck
+
+claim_boundary: |
+  Planning envelope + one back-of-envelope anchor (frozen_gpgpu), NOT closure. No PPA
+  closure claim without synthesis/P&R/power reports reconciled under one named corner +
+  activity source (OI-PPA-001..003 TBD-blocking). The frozen_gpgpu estimate here is an
+  order-of-magnitude sanity check that bounds the residual budget; it must NOT be cited
+  as closure evidence.
+  G3 Round B 2026-07-12 (L-03 + spec-review directive bullet 5 closure): every block
+  now carries explicit (owner / open_item / evidence_required / closure_gate /
+  rtl_impact / synthesis_dependent) metadata so no unknown block can be misread as
+  closed-by-fabrication. The count of unknown blocks is 9 (the M12 CDC FIFO storage was
+  split out as its own per-owner block so M09 and M12 FIFO storage are attributed
+  separately). Every `status: unknown` stays `unknown`; no `est_area_mm2`/`est_power_w`
+  was promoted to a measured value. The frozen_gpgpu anchor stays
+  `estimated_back_of_envelope`.
+
+block_count_audit_round_c2_2026_07_12:
+  total_blocks: 10
+  anchor: 1
+  unknown: 9
+  method: |
+    Machine-counted by reading the actual `blocks:` array in THIS file and classifying
+    each `  - name:` entry by its `status:` field — NOT by trusting any label elsewhere.
+    Result: 10 `- name:` entries; 1 with status=estimated_back_of_envelope (frozen_gpgpu,
+    the anchor); 9 with status=unknown (gpgpu_wrapper_and_id_scoreboard M08,
+    axi4_data_fabric_2m1s M10, gpgpu_mem_cdc_bridge_cdc_fifo_storage M09,
+    axil_control_fabric_1m2s M10, hipi_endpoint_behavioral_logic M11,
+    hipi_mem_cdc_bridge_cdc_fifo_storage M12, dram_stack_controller_and_tsv_digital_shell
+    M14, csr_controller_security_ras_dfx M05, jtag_tap_scan_mbist_and_multidie_test_logic
+    M16+M17+M18). The prior label "8 unknown blocks" was a stale count left over from
+    before the M12 CDC FIFO storage was split out as its own per-owner block in Round B
+    2026-07-12; the split added one unknown block but the count label was not updated.
+    RVD-05 closed 2026-07-12 by this audit.
+
+block_counts_round_c3b_2026_07_12:
+  total_blocks: 10
+  anchor_blocks: 1
+  unknown_blocks: 9
+  round_c3b_bookkeeping_audit: |
+    C3B Domain D 2026-07-12 re-audit: the block_counts are UNCHANGED from C2
+    (total: 10, anchor: 1, unknown: 9). No new blocks were added or split in C1/C3A/C3B.
+    The C1/C2/C3A/C3B structural deltas (28-bit scoreboard, 528-entry 1R1W dedup cache,
+    349-bit launch snapshot, M08->M05 completion mailbox CONSUMER side + BUFFER_OWNERSHIP
+    FSM, 1088-cycle CDC drain timeout for BOTH M09+M12 (Round C3D H-03; supersedes 1032/1056), 3-bit thermal_state +
+    l2_residency_accum_q[31:0] + thermal_fatal_o, write-completion refresh-collision
+    -> SLVERR) are booked into the per-block `round_c1_c3b_structures_booked` NOTES on
+    the affected blocks so the synthesis-stage anchor has a complete inventory. ALL
+    blocks REMAIN `status: unknown` (or `estimated_back_of_envelope` for the anchor) —
+    NO closure is fabricated. OI-PPA-001..003 (named MMMC corner + voltage + activity
+    source) still gates any closure claim. The mas.json `closure_metadata_round_b_2026_
+    07_12.ppa_unknown_block_count: 8` value is PROVENANCE-ONLY (it was the Round-B
+    pre-M12-split count; C2's 9 supersedes it) — flagged for the main agent to annotate
+    in mas.json; this file does not carry the stale 8 anywhere live (see RD-08).
+
+sdc_ownership_note: Synthesis owns SDC. Power intent generation gated by physical_design_owner.

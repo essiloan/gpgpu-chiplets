@@ -1,0 +1,757 @@
+{
+  "module_id": "M08",
+  "module_name": "gpgpu_subsystem_wrapper",
+  "package_id": "wp-module-contracts-core",
+  "description": "Wraps frozen GPU.sv (46 ports, 19 io_host_req_bits fields); adapts TileLink A/D to AXI4 master via source_id_scoreboard; exposes AXI4-Lite CSR slave for host dispatch; generates 168-bit first-fault event payload to M01 aggregator",
+  "clock_domain": "clk_gpgpu",
+  "reset": {
+    "signal": "rst_gpgpu_n",
+    "polarity": "active_low",
+    "style": "async_assert_sync_release",
+    "note": "Internally inverted to active-high synchronous for GPU.reset"
+  },
+  "ports": [
+    {
+      "name": "clk_gpgpu",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_gpgpu_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "reset"
+    },
+    {
+      "name": "clk_sys",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_sys_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "reset"
+    },
+    {
+      "name": "s_axil_awaddr",
+      "direction": "input",
+      "width": 12,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_awvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_awready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_wdata",
+      "direction": "input",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_wstrb",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_wvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_wready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_bresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_bvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_bready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_araddr",
+      "direction": "input",
+      "width": 12,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_arvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_arready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_rdata",
+      "direction": "output",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_rresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_rvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "s_axil_rready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "AXI4-Lite"
+    },
+    {
+      "name": "m_axi_awid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_awaddr",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_awlen",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_awsize",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_awburst",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_awvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_awready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_wdata",
+      "direction": "output",
+      "width": 1024,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_wstrb",
+      "direction": "output",
+      "width": 128,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_wlast",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_wvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_wready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_bid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_bresp",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_bvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_bready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_arid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_araddr",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_arlen",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_arsize",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_arburst",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_arvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_arready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_rid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_rdata",
+      "direction": "input",
+      "width": 1024,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_rresp",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_rlast",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_rvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m_axi_rready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "first_fault_evt_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "valid-only"
+    },
+    {
+      "name": "first_fault_evt_payload",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_gpgpu",
+      "protocol": "valid-only"
+    },
+    {
+      "name": "gpu_inst_cnt",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_gpgpu",
+      "protocol": "status"
+    },
+    {
+      "name": "gpu_busy",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "status"
+    },
+    {
+      "name": "icache_invalidate",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "control"
+    },
+    {
+      "name": "epoch_in",
+      "direction": "input",
+      "width": 16,
+      "domain": "clk_sys",
+      "protocol": "epoch",
+      "note": "C5: system reset-epoch consumer (M02 epoch_broadcast, 14-consumer set); stale-completion detection tag"
+    },
+    {
+      "name": "gpgpu_wrapper_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "status",
+      "note": "C4: wrapper-ready status to M03 (boot gating)"
+    },
+    {
+      "name": "gpgpu_wg_done",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "status",
+      "note": "C4: workgroup-done event to M03"
+    },
+    {
+      "name": "gpgpu_fault",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "status",
+      "note": "C4: gpgpu fault event to M03"
+    },
+    {
+      "name": "launch_gate",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "gate",
+      "note": "C10: launch-gate qualifier from M03 (SYS-001 launch gating); GPU launch admitted only when asserted (fail-closed: deasserted blocks launch)"
+    }
+  ],
+  "instances": [
+    {
+      "instance_name": "u_gpu",
+      "module": "GPU",
+      "source": "designs/gpgpu_chiplets/rtl/gpgpu/top/GPU.sv",
+      "frozen": true,
+      "ports_count": 46,
+      "note": "Black-box frozen; generated by CIRCT firtool-1.62.0 from ventus/src/top/GPGPU_top.scala"
+    },
+    {
+      "instance_name": "u_cmd_csr_adapter",
+      "module": "gpgpu_cmd_csr_adapter",
+      "frozen": false,
+      "role": "AXI4-Lite doorbell to GPU.io_host_req; captures io_host_rsp into completion CSR and first-fault record"
+    },
+    {
+      "instance_name": "u_tl_to_axi_mem",
+      "module": "gpgpu_tl_to_axi_mem_adapter",
+      "frozen": false,
+      "role": "TileLink A/D to AXI4 master conversion; embeds source_id_scoreboard"
+    },
+    {
+      "instance_name": "u_status_perf",
+      "module": "gpgpu_status_perf_adapter",
+      "frozen": false,
+      "role": "64-bit cycle/transaction counters; icache invalidate control; launch gate; drain/reset"
+    }
+  ],
+  "frozen_gpu_port_map": {
+    "note": "All 46 GPU.sv ports mapped exactly as extracted from frozen RTL",
+    "host_req_channel": {
+      "valid_ready": [
+        "io_host_req_valid",
+        "io_host_req_ready"
+      ],
+      "payload_fields_19": [
+        "io_host_req_bits_host_wg_id[31:0]",
+        "io_host_req_bits_host_num_wf[3:0]",
+        "io_host_req_bits_host_wf_size[5:0]",
+        "io_host_req_bits_host_start_pc[31:0]",
+        "io_host_req_bits_host_kernel_asid[15:0]",
+        "io_host_req_bits_host_kernel_size_3d_0[10:0]",
+        "io_host_req_bits_host_kernel_size_3d_1[10:0]",
+        "io_host_req_bits_host_kernel_size_3d_2[10:0]",
+        "io_host_req_bits_host_csr_knl[31:0]",
+        "io_host_req_bits_host_vgpr_size_total[10:0]",
+        "io_host_req_bits_host_sgpr_size_total[11:0]",
+        "io_host_req_bits_host_lds_size_total[17:0]",
+        "io_host_req_bits_host_vgpr_size_per_wf[10:0]",
+        "io_host_req_bits_host_sgpr_size_per_wf[11:0]",
+        "io_host_req_bits_host_pds_size_per_wf[17:0]",
+        "io_host_req_bits_host_pds_baseaddr[31:0]",
+        "io_host_req_bits_host_gds_baseaddr[31:0]",
+        "io_host_req_bits_host_gds_size_total[31:0]",
+        "io_host_req_bits_host_asid[15:0]"
+      ]
+    },
+    "host_rsp_channel": {
+      "valid_ready": [
+        "io_host_rsp_valid",
+        "io_host_rsp_ready"
+      ],
+      "payload_fields": [
+        "io_host_rsp_bits_inflight_wg_buffer_host_wf_done_wg_id[31:0]"
+      ]
+    },
+    "tilelink_a_channel": {
+      "valid_ready": [
+        "io_out_a_0_valid",
+        "io_out_a_0_ready"
+      ],
+      "fields": [
+        "io_out_a_0_bits_opcode[2:0]",
+        "io_out_a_0_bits_size[6:0]",
+        "io_out_a_0_bits_source[15:0]",
+        "io_out_a_0_bits_address[31:0]",
+        "io_out_a_0_bits_mask[127:0]",
+        "io_out_a_0_bits_data[1023:0]",
+        "io_out_a_0_bits_param[2:0]"
+      ]
+    },
+    "tilelink_d_channel": {
+      "valid_ready": [
+        "io_out_d_0_valid",
+        "io_out_d_0_ready"
+      ],
+      "fields": [
+        "io_out_d_0_bits_opcode[2:0]",
+        "io_out_d_0_bits_size[6:0]",
+        "io_out_d_0_bits_source[15:0]",
+        "io_out_d_0_bits_data[1023:0]",
+        "io_out_d_0_bits_param[2:0]"
+      ]
+    },
+    "misc": [
+      "io_inst_cnt_0[31:0] (output)",
+      "io_inst_cnt_1[31:0] (output)",
+      "io_cycle_cnt[19:0] (input)",
+      "io_icache_invalidate (input)"
+    ]
+  },
+  "fsm": {
+    "name": "wrapper_ctrl_fsm",
+    "states": [
+      "IDLE",
+      "LAUNCH_PENDING",
+      "ACTIVE",
+      "DRAIN",
+      "FAULT",
+      "RESET_RECOVERY"
+    ],
+    "reset_state": "IDLE",
+    "transitions": [
+      {
+        "from": "IDLE",
+        "to": "LAUNCH_PENDING",
+        "trigger": "doorbell write via CSR adapter"
+      },
+      {
+        "from": "LAUNCH_PENDING",
+        "to": "ACTIVE",
+        "trigger": "GPU.io_host_req handshake accepted"
+      },
+      {
+        "from": "ACTIVE",
+        "to": "IDLE",
+        "trigger": "GPU.io_host_rsp valid (wg_done)"
+      },
+      {
+        "from": "ACTIVE",
+        "to": "FAULT",
+        "trigger": "AXI error response or timeout"
+      },
+      {
+        "from": "ACTIVE",
+        "to": "DRAIN",
+        "trigger": "soft reset request while GPU active"
+      },
+      {
+        "from": "DRAIN",
+        "to": "RESET_RECOVERY",
+        "trigger": "drain_complete (scoreboard empty)"
+      },
+      {
+        "from": "FAULT",
+        "to": "RESET_RECOVERY",
+        "trigger": "fault acknowledged via CSR"
+      },
+      {
+        "from": "RESET_RECOVERY",
+        "to": "IDLE",
+        "trigger": "reset sequence complete"
+      }
+    ]
+  },
+  "counters": [
+    {
+      "name": "cycle_count",
+      "width": 64,
+      "threshold": null,
+      "compare_op": null,
+      "note": "Free-running 64-bit cycle counter; no threshold comparison"
+    },
+    {
+      "name": "transaction_count",
+      "width": 64,
+      "threshold": null,
+      "compare_op": null,
+      "note": "Cumulative AXI transactions issued; no threshold comparison"
+    },
+    {
+      "name": "drain_timeout_count",
+      "width": 6,
+      "threshold": 32,
+      "compare_op": ">=",
+      "note": "Drain watchdog; width 6 > log2(32)=5; uses >= per counter-bug rule"
+    }
+  ],
+  "cdc_interfaces": [
+    {
+      "crossing_id": "CDC-01",
+      "source_domain": "clk_sys",
+      "dest_domain": "clk_gpgpu",
+      "primitive": "async_command_response_fifo",
+      "depth": 4,
+      "direction": "bidirectional",
+      "data_width": 256,
+      "preserves": [
+        "atomic_doorbell",
+        "one_active_launch",
+        "launch_sequence",
+        "exactly_once_side_effect"
+      ]
+    },
+    {
+      "crossing_id": "CDC-07",
+      "source_domain": "clk_gpgpu",
+      "dest_domain": "clk_sys",
+      "primitive": "req_ack_mailbox",
+      "depth": 1,
+      "direction": "gpgpu_to_sys",
+      "data_width": 168,
+      "note": "First-fault event envelope to M01 aggregator"
+    }
+  ],
+  "transactions": [
+    {
+      "name": "kernel_launch",
+      "type": "request_response",
+      "request_path": "M07 ctrl fabric -> s_axil -> gpgpu_cmd_csr_adapter -> GPU.io_host_req",
+      "response_path": "GPU.io_host_rsp -> gpgpu_cmd_csr_adapter -> completion CSR (polled via s_axil)",
+      "atomicity": "one launch active at a time; doorbell rejected if ACTIVE/DRAIN/FAULT"
+    },
+    {
+      "name": "memory_access",
+      "type": "request_response",
+      "request_path": "GPU.io_out_a_0 -> gpgpu_tl_to_axi_mem_adapter -> m_axi (AW/W or AR) -> M09",
+      "response_path": "M09 -> m_axi (R or B) -> gpgpu_tl_to_axi_mem_adapter -> GPU.io_out_d_0",
+      "outstanding": 16,
+      "note": "Bounded by source_id_scoreboard 16 entries"
+    }
+  ],
+  "dft_hooks": {
+    "scan": true,
+    "scan_note": "Full scan insertion on wrapper logic; GPU blackbox scan managed externally",
+    "bist": false,
+    "jtag": false
+  },
+  "verification_obligations": [
+    "Formal: prove source_id_scoreboard never allocates >16 entries",
+    "Formal: prove no AXI ID reuse before terminal response",
+    "Formal: prove launch FSM mutual exclusion (one active kernel)",
+    "Formal: prove drain_timeout_count comparison uses >= 32 (counter-bug rule)",
+    "CDC: prove CDC-01 launch/completion mailbox stability (req/ack protocol)",
+    "CDC: prove CDC-07 first-fault event delivery (no loss under backpressure)",
+    "Functional: kernel launch round-trip through CSR adapter matches GPU port map exactly",
+    "Functional: AXI error maps to FAULT state (fail-stop)",
+    "Functional: full 16-bit source preserved end-to-end (no truncation)"
+  ],
+  "blockers": [
+    {
+      "id": "B-M08-01",
+      "severity": "MEDIUM",
+      "description": "gpgpu_cmd_csr_adapter register map not yet finalized (offset assignments pending)",
+      "owner": "bba-arch-module/core",
+      "close_by_gate": "G3-rtl"
+    }
+  ],
+  "requirement_refs": [
+    "SYS-015",
+    "SYS-022",
+    "SYS-028",
+    "SYS-046",
+    "SYS-047",
+    "SYS-051",
+    "SYS-052",
+    "SYS-055"
+  ],
+  "bundle_aliases": {
+    "axi4_mem_master": [
+      "m_axi_araddr",
+      "m_axi_arburst",
+      "m_axi_arid",
+      "m_axi_arlen",
+      "m_axi_arready",
+      "m_axi_arsize",
+      "m_axi_arvalid",
+      "m_axi_awaddr",
+      "m_axi_awburst",
+      "m_axi_awid",
+      "m_axi_awlen",
+      "m_axi_awready",
+      "m_axi_awsize",
+      "m_axi_awvalid",
+      "m_axi_bid",
+      "m_axi_bready",
+      "m_axi_bresp",
+      "m_axi_bvalid",
+      "m_axi_rdata",
+      "m_axi_rid",
+      "m_axi_rlast",
+      "m_axi_rready",
+      "m_axi_rresp",
+      "m_axi_rvalid",
+      "m_axi_wdata",
+      "m_axi_wlast",
+      "m_axi_wready",
+      "m_axi_wstrb",
+      "m_axi_wvalid"
+    ],
+    "gpgpu_cmd_csr_adapter": [
+      "s_axil_araddr",
+      "s_axil_arready",
+      "s_axil_arvalid",
+      "s_axil_awaddr",
+      "s_axil_awready",
+      "s_axil_awvalid",
+      "s_axil_bready",
+      "s_axil_bresp",
+      "s_axil_bvalid",
+      "s_axil_rdata",
+      "s_axil_rready",
+      "s_axil_rresp",
+      "s_axil_rvalid",
+      "s_axil_wdata",
+      "s_axil_wready",
+      "s_axil_wstrb",
+      "s_axil_wvalid"
+    ],
+    "first_fault_evt": [
+      "first_fault_evt_payload",
+      "first_fault_evt_valid"
+    ],
+    "first_fault_evt_payload_o": [
+      "first_fault_evt_payload"
+    ]
+  }
+}

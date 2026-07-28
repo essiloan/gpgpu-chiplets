@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WP-COMPUTE-directed-compile",
+  "test_id": "WP-COMPUTE-DIRECTED-001",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": null,
+  "candidate_id": "VER-C-RTL-C-0020",
+  "command_digest": "d259608f38930e49132ae4efeec96d17448f60880211ba54e48189a661f46a92",
+  "started_at": "2026-07-21T13:20:13.054969+00:00",
+  "ended_at": "2026-07-21T13:20:17.097579+00:00",
+  "timeout_s": 900,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

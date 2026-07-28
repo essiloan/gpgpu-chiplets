@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract_package_summary",
+  "package_id": "wp-module-contracts-io",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "modules_authored": [
+    {
+      "module_id": "M11",
+      "module_name": "hipi_endpoint",
+      "contract_file": "m11_hipi_endpoint_contract.json",
+      "clock_domain": "clk_hipi",
+      "role": "HIPI protocol engine: PAIF 768-bit, flit 48B pack/unpack, CRC9 (0x119), ARQ pointer replay, CN 1-5 mapping, 8:1 width conversion, 9-state lifecycle FSM, 4 TC queues"
+    },
+    {
+      "module_id": "M12",
+      "module_name": "hipi_mem_cdc_bridge",
+      "contract_file": "m12_hipi_mem_cdc_bridge_contract.json",
+      "clock_domain": "clk_hipi <-> clk_mem",
+      "role": "CDC bridge for HIPI bulk AXI4 memory path; 5x cbb_async_fifo_gray (AW/W/B/AR/R); 1024-bit datapath"
+    },
+    {
+      "module_id": "M13",
+      "module_name": "hipi_ctrl_cdc_bridge",
+      "contract_file": "m13_hipi_ctrl_cdc_bridge_contract.json",
+      "clock_domain": "clk_hipi <-> clk_sys",
+      "role": "CDC bridge for HIPI control AXI4-Lite path; 2x cbb_req_ack_sync mailbox (120b req + 51b rsp); single-outstanding; link event/status relay"
+    }
+  ],
+  "hipi_params_captured": {
+    "paif_width_bits": 768,
+    "flit_size_bytes": 48,
+    "packet_bits": 256,
+    "cn_mapping": "1=AW, 2=AR, 3=WDATA, 4=RDATA, 5=WRSP",
+    "crc9_poly": "0x119 (x^9+x^5+x^4+x+1)",
+    "arq_mode": "pointer-based window replay",
+    "arq_max_negotiations": 3,
+    "arq_timeout_max_ns": 500,
+    "width_conversion_ratio": "8:1 (128-bit standard to 1024-bit internal)",
+    "lanes": "4 TX + 4 RX",
+    "io_rate_gbps": 8,
+    "sideband": "serial 250 MHz SDR",
+    "paif_ready": "1=backpressure"
+  },
+  "cdc_crossings_documented": [
+    {"id": "CDC-03", "path": "clk_hipi -> clk_mem", "module": "M12", "type": "5x async FIFO Gray"},
+    {"id": "CDC-04", "path": "clk_hipi -> clk_sys", "module": "M13", "type": "2x req/ack mailbox"},
+    {"id": "CDC-09", "path": "clk_hipi -> clk_sys", "module": "M11/M12 first-fault", "type": "cbb_req_ack_sync 168-bit dedicated leg"}
+  ],
+  "blockers_annotated": {
+    "OI-HIPI-001": "authorized final P2/P3/P5 clause text (all 3 modules)",
+    "OI-HIPI-002": "PAIF field layout, Flit detail, CPIF (M11 primary, M12/M13 indirect)",
+    "OI-HIPI-003": "ARQ TX_NUM/DET_NUM/buffer depth (M11 primary, M12 W-FIFO sizing)",
+    "OI-HIPI-004": "lane/macro/IO/rate/package/SI/PI/sideband clock (all 3 modules)"
+  },
+  "counter_bug_rule_enforced": {
+    "rule": "count[N:0]==THRESHOLD is a bug unless 2^(N+1)>THRESHOLD and compare is >=",
+    "fixes_applied": [
+      "M11 crc_error_count: [12:0]==8192 DEAD -> [13:0]>=8192 (C3L fix)",
+      "M12 drain_count: [4:0]==32 DEAD -> [5:0]>=32 (C3F fix)",
+      "M13 drain_abort_count: [4:0]==32 DEAD -> [5:0]>=32 (C3F fix)"
+    ]
+  },
+  "dual_domain_c3h_documented": {
+    "requirement": "HIPI first-fault uses dedicated CDC leg (CDC-09), NOT the M13 ctrl mailbox",
+    "producers_on_hipi_leg": ["M11 (hipi_endpoint)", "M12_hipi (hipi-side of mem bridge)"],
+    "ctrl_mailbox_separation": "M13 ctrl mailbox (CDC-04) carries AXI-Lite only, never first-fault events"
+  }
+}

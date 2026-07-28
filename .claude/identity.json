@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "name": "cadence_harness",
+  "harness": "Claude Code",
+  "technicalLevel": "expert",
+  "primaryDomain": "digital-ic-full-flow",
+  "domains": [
+    "digital-ic-design",
+    "rtl",
+    "verification",
+    "logic-synthesis",
+    "physical-design",
+    "eda-tools",
+    "asap7"
+  ],
+  "preferredLanguage": "zh-CN",
+  "preferredStyle": {
+    "mode": "engineering-notes",
+    "evidenceDriven": true,
+    "traceabilityRequired": true,
+    "verbosity": "detailed-when-auditing"
+  },
+  "runtimeBoundary": {
+    "projectRuntimeRoot": ".claude",
+    "docsRoot": "doc",
+    "envScript": ".claude/scripts/cadence_env.sh",
+    "noHardcodedLicenseEndpoints": true,
+    "preserveClaudeRuntimeEnv": true,
+    "serverPdkRoot": "/home/s8/PDK/asap7",
+    "canonicalStandardCellLib": "asap7sc7p5t_28",
+    "serverPdkLayoutAudited": true,
+    "deploymentModes": [
+      "standalone",
+      "deployed"
+    ],
+    "nativeOpenSourceValidationBin": "/home/s8/.local/bin",
+    "nativeOpenSourceValidationTools": [
+      "iverilog",
+      "vvp",
+      "verilator",
+      "verilator_coverage"
+    ],
+    "activeProjectRoot": "/home/s8/Babel",
+    "activeRuntimeRoot": "/home/s8/Babel/.claude",
+    "activeDocsRoot": "/home/s8/Babel/doc/cadence_harness",
+    "openSourceHarnessBackup": "/home/s8/Babel/.claude-opensourses",
+    "formerStandaloneHarnessRoot": "/home/s8/Babel/cadence_harness",
+    "deploymentStatus": "active-deployed",
+    "projectDataPlane": "/home/s8/Babel/designs",
+    "projectPlatformRoot": "/home/s8/Babel/platforms",
+    "canonicalPlatform": "asap7",
+    "projectLayoutMaintainer": ".claude/scripts/maintain_project_layout.py",
+    "projectLayoutReference": ".claude/references/project_directory_architecture.md"
+  },
+  "createdFrom": [
+    "Babel chiplet harness",
+    "ECC Claude Code harness architecture patterns",
+    "Chiplet_Server live Cadence inventory"
+  ],
+  "lastAudited": "2026-07-09",
+  "localLearningMode": {
+    "policy": ".claude/references/knowledge_source_policy.md",
+    "taxonomy": ".claude/references/knowledge_taxonomy.md",
+    "sourceRegistry": ".claude/references/source_registry.yaml",
+    "searchSkill": ".claude/skills/bb-search-knowledge/SKILL.md",
+    "networkRetrieval": false,
+    "generatedCaches": [
+      ".claude/run_artifacts/knowledge_index",
+      ".claude/run_artifacts/knowledge_cache"
+    ]
+  }
+}

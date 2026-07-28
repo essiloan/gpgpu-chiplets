@@ -1,0 +1,11 @@
+{
+  "job_id": "WCOMPLETION-fpv-RTL-C-0021-run-1784662084",
+  "command": "env -u http_proxy -u https_proxy -u all_proxy -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY /data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg -fpv -batch -no_wait -proj /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCOMPLETION/jgproject -tcl /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCOMPLETION/fpv.tcl",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCOMPLETION",
+  "timeout_s": 5400,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCOMPLETION/logs",
+  "expect_rc": 0
+}

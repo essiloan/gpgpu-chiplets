@@ -1,0 +1,10 @@
+{
+  "job_id": "rtlc0022-m11-sim",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/vlt_m11/Vtb_m11_canonical"
+  ],
+  "shell": false, "cwd": "/home/s8/Babel", "timeout_s": 30,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/job_logs",
+  "expect_rc": 0
+}

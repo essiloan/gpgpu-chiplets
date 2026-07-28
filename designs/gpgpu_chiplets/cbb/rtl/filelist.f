@@ -1,0 +1,10 @@
+designs/gpgpu_chiplets/cbb/rtl/memory/cbb_ecc_pkg.sv
+designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv
+designs/gpgpu_chiplets/cbb/rtl/cdc/cbb_req_ack_sync.sv
+designs/gpgpu_chiplets/cbb/rtl/clock_reset/cbb_reset_domain_controller.sv
+designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_stream_mux.sv
+designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_stream_demux.sv
+designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_axi_lite_register_slice.sv
+designs/gpgpu_chiplets/cbb/rtl/memory/cbb_sram_1p.sv
+designs/gpgpu_chiplets/cbb/rtl/memory/cbb_secded_codec.sv
+designs/gpgpu_chiplets/cbb/rtl/memory/cbb_parity_codec.sv

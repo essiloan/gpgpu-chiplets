@@ -1,0 +1,813 @@
+// =============================================================================
+// Module:      axi_mem_fabric_2m1s
+// Design:      gpgpu_chiplets
+// Module ID:   M10
+// Contract:    architecture/contracts/modules/memory/m10_axi_mem_fabric_2m1s.json
+// Req Trace:   SYS-030 SYS-031 SYS-032 SYS-033 SYS-034 SYS-035
+//
+// Description: 2-master x 1-slave AXI4 data fabric, 1024-bit data bus.
+//   Masters: M0 = GPGPU subsystem (via M09), M1 = HIPI endpoint (via M12)
+//   Slave:   S0 = DRAM stack controller (M14)
+//   Arbitration: round-robin with bounded 2-grant priority override
+//   Write channel: global one-active-W-burst ownership
+//   ID policy: one live txn per numeric ID, 24 dynamically shared slots
+//   BURST: INCR only, 128-byte aligned, axsize=3'b111, axlen 0..15
+//
+// Clock/Reset: clk_mem / rst_mem_n (async assert, sync release implied)
+// Synthesis:   Genus-synthesizable (no latches, no blocking in ff)
+// =============================================================================
+
+`default_nettype none
+`timescale 1ns/1ps
+
+module axi_mem_fabric_2m1s #(
+    parameter int unsigned DATA_WIDTH       = 1024,
+    parameter int unsigned ADDR_WIDTH       = 64,
+    parameter int unsigned ID_WIDTH         = 8,
+    parameter int unsigned WSTRB_WIDTH      = 128,
+    parameter int unsigned MASTER_COUNT     = 2,
+    parameter int unsigned TOTAL_ID_SLOTS   = 24,
+    // M0: GPGPU IDs 0x00..0x0F
+    parameter int unsigned M0_ID_LO         = 8'h00,
+    parameter int unsigned M0_ID_HI         = 8'h0F,
+    parameter int unsigned M0_MAX_OUTSTANDING = 16,
+    // M1: HIPI IDs 0x10..0x17
+    parameter int unsigned M1_ID_LO         = 8'h10,
+    parameter int unsigned M1_ID_HI         = 8'h17,
+    parameter int unsigned M1_MAX_OUTSTANDING = 8,
+    // Slave aperture
+    parameter logic [63:0] S0_APERTURE_BASE = 64'h0000_0000_0000_0000,
+    parameter logic [63:0] S0_APERTURE_END  = 64'h0000_0000_4000_0000  // exclusive
+) (
+    // ------------------------------------------------------------------
+    // Clock / Reset
+    // ------------------------------------------------------------------
+    input  logic                    clk_mem,
+    input  logic                    rst_mem_n,
+
+    // ------------------------------------------------------------------
+    // Master 0 (GPGPU via M09) — slave port facing fabric
+    // ------------------------------------------------------------------
+    input  logic                    m0_awvalid,
+    output logic                    m0_awready,
+    input  logic [63:0]             m0_awaddr,
+    input  logic [7:0]              m0_awid,
+    input  logic [3:0]              m0_awlen,
+    input  logic [2:0]              m0_awsize,
+    input  logic [1:0]              m0_awburst,
+    input  logic [3:0]              m0_awcache,
+    input  logic [2:0]              m0_awprot,
+    input  logic                    m0_wvalid,
+    output logic                    m0_wready,
+    input  logic [1023:0]           m0_wdata,
+    input  logic [127:0]            m0_wstrb,
+    input  logic                    m0_wlast,
+    output logic                    m0_bvalid,
+    input  logic                    m0_bready,
+    output logic [7:0]              m0_bid,
+    output logic [1:0]              m0_bresp,
+    input  logic                    m0_arvalid,
+    output logic                    m0_arready,
+    input  logic [63:0]             m0_araddr,
+    input  logic [7:0]              m0_arid,
+    input  logic [3:0]              m0_arlen,
+    input  logic [2:0]              m0_arsize,
+    input  logic [1:0]              m0_arburst,
+    input  logic [3:0]              m0_arcache,
+    input  logic [2:0]              m0_arprot,
+    output logic                    m0_rvalid,
+    input  logic                    m0_rready,
+    output logic [7:0]              m0_rid,
+    output logic [1023:0]           m0_rdata,
+    output logic [1:0]              m0_rresp,
+    output logic                    m0_rlast,
+
+    // ------------------------------------------------------------------
+    // Master 1 (HIPI via M12) — slave port facing fabric
+    // ------------------------------------------------------------------
+    input  logic                    m1_awvalid,
+    output logic                    m1_awready,
+    input  logic [63:0]             m1_awaddr,
+    input  logic [7:0]              m1_awid,
+    input  logic [3:0]              m1_awlen,
+    input  logic [2:0]              m1_awsize,
+    input  logic [1:0]              m1_awburst,
+    input  logic [3:0]              m1_awcache,
+    input  logic [2:0]              m1_awprot,
+    input  logic                    m1_wvalid,
+    output logic                    m1_wready,
+    input  logic [1023:0]           m1_wdata,
+    input  logic [127:0]            m1_wstrb,
+    input  logic                    m1_wlast,
+    output logic                    m1_bvalid,
+    input  logic                    m1_bready,
+    output logic [7:0]              m1_bid,
+    output logic [1:0]              m1_bresp,
+    input  logic                    m1_arvalid,
+    output logic                    m1_arready,
+    input  logic [63:0]             m1_araddr,
+    input  logic [7:0]              m1_arid,
+    input  logic [3:0]              m1_arlen,
+    input  logic [2:0]              m1_arsize,
+    input  logic [1:0]              m1_arburst,
+    input  logic [3:0]              m1_arcache,
+    input  logic [2:0]              m1_arprot,
+    output logic                    m1_rvalid,
+    input  logic                    m1_rready,
+    output logic [7:0]              m1_rid,
+    output logic [1023:0]           m1_rdata,
+    output logic [1:0]              m1_rresp,
+    output logic                    m1_rlast,
+
+    // ------------------------------------------------------------------
+    // Slave 0 (DRAM stack controller M14) — master port facing slave
+    // ------------------------------------------------------------------
+    output logic                    s0_awvalid,
+    input  logic                    s0_awready,
+    output logic [63:0]             s0_awaddr,
+    output logic [7:0]              s0_awid,
+    output logic [3:0]              s0_awlen,
+    output logic [2:0]              s0_awsize,
+    output logic [1:0]              s0_awburst,
+    output logic [3:0]              s0_awcache,
+    output logic [2:0]              s0_awprot,
+    output logic                    s0_wvalid,
+    input  logic                    s0_wready,
+    output logic [1023:0]           s0_wdata,
+    output logic [127:0]            s0_wstrb,
+    output logic                    s0_wlast,
+    input  logic                    s0_bvalid,
+    output logic                    s0_bready,
+    input  logic [7:0]              s0_bid,
+    input  logic [1:0]              s0_bresp,
+    output logic                    s0_arvalid,
+    input  logic                    s0_arready,
+    output logic [63:0]             s0_araddr,
+    output logic [7:0]              s0_arid,
+    output logic [3:0]              s0_arlen,
+    output logic [2:0]              s0_arsize,
+    output logic [1:0]              s0_arburst,
+    output logic [3:0]              s0_arcache,
+    output logic [2:0]              s0_arprot,
+    input  logic                    s0_rvalid,
+    output logic                    s0_rready,
+    input  logic [7:0]              s0_rid,
+    input  logic [1023:0]           s0_rdata,
+    input  logic [1:0]              s0_rresp,
+    input  logic                    s0_rlast
+);
+
+    // =========================================================================
+    // Local types and constants
+    // =========================================================================
+
+    localparam logic [1:0] OKAY   = 2'b00;
+    localparam logic [1:0] SLVERR = 2'b10;
+    localparam logic [1:0] DECERR = 2'b11;
+
+    // Owner encoding
+    localparam logic [1:0] OWNER_NONE = 2'b00;
+    localparam logic [1:0] OWNER_M0   = 2'b01;
+    localparam logic [1:0] OWNER_M1   = 2'b10;
+
+    // BRESP/RRESP sink: DECERR
+    localparam logic [1:0] DECERR_RESP = DECERR;
+
+    // =========================================================================
+    // Internal wires — muxed AW/AR selection
+    // =========================================================================
+
+    // AW arbitration grant
+    logic aw_grant_m0, aw_grant_m1;
+    logic aw_arb_valid;   // a grant is available this cycle
+
+    // AR arbitration grant
+    logic ar_grant_m0, ar_grant_m1;
+    logic ar_arb_valid;
+
+    // =========================================================================
+    // Address decode helper
+    // =========================================================================
+    function automatic logic addr_in_s0(input logic [63:0] addr);
+        addr_in_s0 = (addr >= S0_APERTURE_BASE) && (addr < S0_APERTURE_END);
+    endfunction
+
+    // =========================================================================
+    // AXI shape legality check (INCR, 128B aligned, axsize==3'b111, axlen<=15)
+    // =========================================================================
+    function automatic logic aw_legal(
+        input logic [1:0] burst,
+        input logic [2:0] size,
+        input logic [3:0] len,
+        input logic [63:0] addr
+    );
+        aw_legal = (burst == 2'b01)          &&  // INCR only
+                   (size  == 3'b111)          &&  // 128 bytes/beat
+                   (addr[6:0] == 7'h00)       &&  // 128-byte aligned
+                   (len <= 4'd15);                // max 16 beats
+    endfunction
+
+    function automatic logic ar_legal(
+        input logic [1:0] burst,
+        input logic [2:0] size,
+        input logic [3:0] len,
+        input logic [63:0] addr
+    );
+        ar_legal = (burst == 2'b01)          &&
+                   (size  == 3'b111)          &&
+                   (addr[6:0] == 7'h00)       &&
+                   (len <= 4'd15);
+    endfunction
+
+    // =========================================================================
+    // ID slot tracking — 24 dynamic slots, one per numeric ID
+    // Bit i = 1 means ID i is live (read or write combined)
+    // =========================================================================
+    logic [23:0] id_slot_used_q;   // IDs 0..23 in use
+
+    function automatic logic id_slot_free(input logic [7:0] id);
+        if (id <= 8'd23)
+            id_slot_free = ~id_slot_used_q[id[4:0]];
+        else
+            id_slot_free = 1'b0;   // illegal ID range -> reject
+    endfunction
+
+    // =========================================================================
+    // Write channel ownership
+    // =========================================================================
+    logic [1:0]  w_owner_q;           // current W channel owner
+    logic [7:0]  w_owner_id_q;        // AW ID that owns W channel
+    logic [3:0]  w_expected_beats_q;  // AWLEN (0..15) = beat count minus 1
+    logic [3:0]  w_beat_count_q;      // beats received so far (0-indexed)
+    logic        w_owner_idle;        // W channel is available for new AW
+
+    assign w_owner_idle = (w_owner_q == OWNER_NONE);
+
+    // epoch / overflow epoch counter for W ownership
+    logic [5:0]  w_owner_epoch_count_q;
+    // threshold=32, width=6 > log2(32)=5, compare >=
+    logic        w_epoch_overflow;
+    assign w_epoch_overflow = (w_owner_epoch_count_q >= 6'd32);
+
+    // =========================================================================
+    // AW arbitration: round-robin with bounded 2-grant override
+    // =========================================================================
+    logic        aw_last_grant_m0_q;  // track who got last grant
+    logic [2:0]  arb_grant_count_aw_q; // bounded priority grant count, threshold=4
+
+    // AR arbitration state
+    logic        ar_last_grant_m0_q;
+    logic [2:0]  arb_grant_count_ar_q;
+
+    // =========================================================================
+    // AW decode+legality pre-check wires
+    // =========================================================================
+    logic m0_aw_in_s0, m0_aw_legal_shape, m0_aw_id_ok, m0_aw_id_slot_free;
+    logic m1_aw_in_s0, m1_aw_legal_shape, m1_aw_id_ok, m1_aw_id_slot_free;
+
+    assign m0_aw_in_s0       = addr_in_s0(m0_awaddr);
+    assign m0_aw_legal_shape = aw_legal(m0_awburst, m0_awsize, m0_awlen, m0_awaddr);
+    assign m0_aw_id_ok       = (m0_awid >= M0_ID_LO[7:0]) && (m0_awid <= M0_ID_HI[7:0]);
+    assign m0_aw_id_slot_free= id_slot_free(m0_awid);
+
+    assign m1_aw_in_s0       = addr_in_s0(m1_awaddr);
+    assign m1_aw_legal_shape = aw_legal(m1_awburst, m1_awsize, m1_awlen, m1_awaddr);
+    assign m1_aw_id_ok       = (m1_awid >= M1_ID_LO[7:0]) && (m1_awid <= M1_ID_HI[7:0]);
+    assign m1_aw_id_slot_free= id_slot_free(m1_awid);
+
+    // AW can be accepted when: W owner idle + id slot free + valid
+    logic m0_aw_can_accept, m1_aw_can_accept;
+    assign m0_aw_can_accept = m0_awvalid && w_owner_idle && m0_aw_id_slot_free && m0_aw_id_ok;
+    assign m1_aw_can_accept = m1_awvalid && w_owner_idle && m1_aw_id_slot_free && m1_aw_id_ok;
+
+    // =========================================================================
+    // AW arbitration logic (combinational)
+    // =========================================================================
+    always_comb begin : proc_aw_arb
+        aw_grant_m0   = 1'b0;
+        aw_grant_m1   = 1'b0;
+        aw_arb_valid  = 1'b0;
+
+        if (m0_aw_can_accept && m1_aw_can_accept) begin
+            // Both want the bus — round-robin with bounded override
+            if (!aw_last_grant_m0_q || (arb_grant_count_aw_q >= 3'd4)) begin
+                // Grant M1 (or forced switch)
+                aw_grant_m1  = 1'b1;
+                aw_arb_valid = 1'b1;
+            end else begin
+                // Grant M0 continuing run
+                aw_grant_m0  = 1'b1;
+                aw_arb_valid = 1'b1;
+            end
+        end else if (m0_aw_can_accept) begin
+            aw_grant_m0  = 1'b1;
+            aw_arb_valid = 1'b1;
+        end else if (m1_aw_can_accept) begin
+            aw_grant_m1  = 1'b1;
+            aw_arb_valid = 1'b1;
+        end
+    end
+
+    // =========================================================================
+    // AW/W decode miss sink — absorb W beats, return DECERR on B
+    // =========================================================================
+    // We track a "sink write" when AW is illegal decode or illegal shape
+    logic        w_sink_active_q;     // absorbing W beats for a decode-miss AW
+    logic [3:0]  w_sink_beats_q;      // beats remaining (counted down)
+    logic [7:0]  w_sink_id_q;
+    logic [1:0]  w_sink_src_q;        // OWNER_M0 or OWNER_M1
+
+    logic        w_sink_last;         // sink consumes WLAST
+    assign w_sink_last = w_sink_active_q &&
+                         ((w_sink_src_q == OWNER_M0) ? (m0_wvalid && m0_wlast) :
+                                                        (m1_wvalid && m1_wlast));
+
+    // DECERR B response queue (single-entry; max one outstanding decode-miss write)
+    logic        b_decerr_pending_q;
+    logic [1:0]  b_decerr_src_q;
+    logic [7:0]  b_decerr_id_q;
+
+    // =========================================================================
+    // AR decode+legality
+    // =========================================================================
+    logic m0_ar_in_s0, m0_ar_legal_shape, m0_ar_id_ok, m0_ar_id_slot_free;
+    logic m1_ar_in_s0, m1_ar_legal_shape, m1_ar_id_ok, m1_ar_id_slot_free;
+
+    assign m0_ar_in_s0        = addr_in_s0(m0_araddr);
+    assign m0_ar_legal_shape  = ar_legal(m0_arburst, m0_arsize, m0_arlen, m0_araddr);
+    assign m0_ar_id_ok        = (m0_arid >= M0_ID_LO[7:0]) && (m0_arid <= M0_ID_HI[7:0]);
+    assign m0_ar_id_slot_free = id_slot_free(m0_arid);
+
+    assign m1_ar_in_s0        = addr_in_s0(m1_araddr);
+    assign m1_ar_legal_shape  = ar_legal(m1_arburst, m1_arsize, m1_arlen, m1_araddr);
+    assign m1_ar_id_ok        = (m1_arid >= M1_ID_LO[7:0]) && (m1_arid <= M1_ID_HI[7:0]);
+    assign m1_ar_id_slot_free = id_slot_free(m1_arid);
+
+    logic m0_ar_can_accept, m1_ar_can_accept;
+    assign m0_ar_can_accept = m0_arvalid && m0_ar_id_slot_free && m0_ar_id_ok;
+    assign m1_ar_can_accept = m1_arvalid && m1_ar_id_slot_free && m1_ar_id_ok;
+
+    // =========================================================================
+    // AR arbitration (combinational)
+    // =========================================================================
+    always_comb begin : proc_ar_arb
+        ar_grant_m0   = 1'b0;
+        ar_grant_m1   = 1'b0;
+        ar_arb_valid  = 1'b0;
+
+        if (m0_ar_can_accept && m1_ar_can_accept) begin
+            if (!ar_last_grant_m0_q || (arb_grant_count_ar_q >= 3'd4)) begin
+                ar_grant_m1  = 1'b1;
+                ar_arb_valid = 1'b1;
+            end else begin
+                ar_grant_m0  = 1'b1;
+                ar_arb_valid = 1'b1;
+            end
+        end else if (m0_ar_can_accept) begin
+            ar_grant_m0  = 1'b1;
+            ar_arb_valid = 1'b1;
+        end else if (m1_ar_can_accept) begin
+            ar_grant_m1  = 1'b1;
+            ar_arb_valid = 1'b1;
+        end
+    end
+
+    // =========================================================================
+    // DECERR read response sink: return ARLEN+1 DECERR R beats
+    // =========================================================================
+    logic        r_decerr_active_q;
+    logic [3:0]  r_decerr_beats_q;   // remaining beats (incl. current)
+    logic [7:0]  r_decerr_id_q;
+    logic [1:0]  r_decerr_src_q;     // OWNER_M0 or OWNER_M1
+
+    // =========================================================================
+    // AW forwarding register to S0
+    // =========================================================================
+    logic        s0_aw_pending_q;
+    logic [63:0] s0_aw_addr_q;
+    logic [7:0]  s0_aw_id_q;
+    logic [3:0]  s0_aw_len_q;
+    logic [2:0]  s0_aw_size_q;
+    logic [1:0]  s0_aw_burst_q;
+    logic [3:0]  s0_aw_cache_q;
+    logic [2:0]  s0_aw_prot_q;
+    logic [1:0]  s0_aw_src_q;        // which master owns this forwarded AW
+
+    // AR forwarding register to S0
+    logic        s0_ar_pending_q;
+    logic [63:0] s0_ar_addr_q;
+    logic [7:0]  s0_ar_id_q;
+    logic [3:0]  s0_ar_len_q;
+    logic [2:0]  s0_ar_size_q;
+    logic [1:0]  s0_ar_burst_q;
+    logic [3:0]  s0_ar_cache_q;
+    logic [2:0]  s0_ar_prot_q;
+    logic [1:0]  s0_ar_src_q;
+
+    // =========================================================================
+    // Sequential: W channel ownership FSM
+    // =========================================================================
+    always_ff @(posedge clk_mem or negedge rst_mem_n) begin
+        if (!rst_mem_n) begin
+            w_owner_q           <= OWNER_NONE;
+            w_owner_id_q        <= 8'h00;
+            w_expected_beats_q  <= 4'd0;
+            w_beat_count_q      <= 4'd0;
+            w_owner_epoch_count_q <= 6'd0;
+            aw_last_grant_m0_q  <= 1'b0;
+            arb_grant_count_aw_q<= 3'd0;
+        end else begin
+            // Accept an AW and take ownership
+            if (aw_arb_valid && w_owner_idle) begin
+                if (aw_grant_m0) begin
+                    w_owner_q          <= m0_aw_in_s0 && m0_aw_legal_shape ? OWNER_M0 : OWNER_NONE;
+                    w_owner_id_q       <= m0_awid;
+                    w_expected_beats_q <= m0_awlen;
+                    w_beat_count_q     <= 4'd0;
+                    aw_last_grant_m0_q <= 1'b1;
+                    // Epoch counter tracking consecutive grants
+                    if (aw_last_grant_m0_q)
+                        arb_grant_count_aw_q <= (arb_grant_count_aw_q >= 3'd7) ? 3'd7 :
+                                                 arb_grant_count_aw_q + 3'd1;
+                    else
+                        arb_grant_count_aw_q <= 3'd1;
+                end else begin
+                    w_owner_q          <= m1_aw_in_s0 && m1_aw_legal_shape ? OWNER_M1 : OWNER_NONE;
+                    w_owner_id_q       <= m1_awid;
+                    w_expected_beats_q <= m1_awlen;
+                    w_beat_count_q     <= 4'd0;
+                    aw_last_grant_m0_q <= 1'b0;
+                    if (!aw_last_grant_m0_q)
+                        arb_grant_count_aw_q <= (arb_grant_count_aw_q >= 3'd7) ? 3'd7 :
+                                                 arb_grant_count_aw_q + 3'd1;
+                    else
+                        arb_grant_count_aw_q <= 3'd1;
+                end
+            end
+
+            // Absorb W beats; release ownership on WLAST
+            if (w_owner_q == OWNER_M0 && m0_wvalid && m0_wready) begin
+                if (m0_wlast) begin
+                    w_owner_q             <= OWNER_NONE;
+                    w_beat_count_q        <= 4'd0;
+                    w_owner_epoch_count_q <= (w_owner_epoch_count_q >= 6'd63) ? 6'd63 :
+                                             w_owner_epoch_count_q + 6'd1;
+                end else begin
+                    w_beat_count_q <= w_beat_count_q + 4'd1;
+                end
+            end else if (w_owner_q == OWNER_M1 && m1_wvalid && m1_wready) begin
+                if (m1_wlast) begin
+                    w_owner_q             <= OWNER_NONE;
+                    w_beat_count_q        <= 4'd0;
+                    w_owner_epoch_count_q <= (w_owner_epoch_count_q >= 6'd63) ? 6'd63 :
+                                             w_owner_epoch_count_q + 6'd1;
+                end else begin
+                    w_beat_count_q <= w_beat_count_q + 4'd1;
+                end
+            end
+        end
+    end
+
+    // =========================================================================
+    // Sequential: AR arbitration state
+    // =========================================================================
+    always_ff @(posedge clk_mem or negedge rst_mem_n) begin
+        if (!rst_mem_n) begin
+            ar_last_grant_m0_q   <= 1'b0;
+            arb_grant_count_ar_q <= 3'd0;
+        end else begin
+            if (ar_arb_valid) begin
+                if (ar_grant_m0) begin
+                    ar_last_grant_m0_q   <= 1'b1;
+                    arb_grant_count_ar_q <= ar_last_grant_m0_q ?
+                        ((arb_grant_count_ar_q >= 3'd7) ? 3'd7 : arb_grant_count_ar_q + 3'd1) :
+                        3'd1;
+                end else begin
+                    ar_last_grant_m0_q   <= 1'b0;
+                    arb_grant_count_ar_q <= !ar_last_grant_m0_q ?
+                        ((arb_grant_count_ar_q >= 3'd7) ? 3'd7 : arb_grant_count_ar_q + 3'd1) :
+                        3'd1;
+                end
+            end
+        end
+    end
+
+    // =========================================================================
+    // Sequential: ID slot management
+    // =========================================================================
+    always_ff @(posedge clk_mem or negedge rst_mem_n) begin
+        if (!rst_mem_n) begin
+            id_slot_used_q <= 24'h0;
+        end else begin
+            // Allocate on AW accept (or AR accept for reads)
+            if (aw_arb_valid) begin
+                if (aw_grant_m0 && m0_awid <= 8'd23)
+                    id_slot_used_q[m0_awid[4:0]] <= 1'b1;
+                if (aw_grant_m1 && m1_awid <= 8'd23)
+                    id_slot_used_q[m1_awid[4:0]] <= 1'b1;
+            end
+            if (ar_arb_valid) begin
+                if (ar_grant_m0 && m0_arid <= 8'd23)
+                    id_slot_used_q[m0_arid[4:0]] <= 1'b1;
+                if (ar_grant_m1 && m1_arid <= 8'd23)
+                    id_slot_used_q[m1_arid[4:0]] <= 1'b1;
+            end
+            // Release on B handshake
+            if (s0_bvalid && s0_bready && s0_bid <= 8'd23)
+                id_slot_used_q[s0_bid[4:0]] <= 1'b0;
+            if (b_decerr_pending_q &&
+                ((b_decerr_src_q == OWNER_M0 && m0_bvalid && m0_bready) ||
+                 (b_decerr_src_q == OWNER_M1 && m1_bvalid && m1_bready)))
+                if (b_decerr_id_q <= 8'd23)
+                    id_slot_used_q[b_decerr_id_q[4:0]] <= 1'b0;
+            // Release on final R beat handshake (RLAST from slave)
+            if (s0_rvalid && s0_rready && s0_rlast && s0_rid <= 8'd23)
+                id_slot_used_q[s0_rid[4:0]] <= 1'b0;
+            if (r_decerr_active_q && r_decerr_beats_q == 4'd0 &&
+                ((r_decerr_src_q == OWNER_M0 && m0_rvalid && m0_rready) ||
+                 (r_decerr_src_q == OWNER_M1 && m1_rvalid && m1_rready)))
+                if (r_decerr_id_q <= 8'd23)
+                    id_slot_used_q[r_decerr_id_q[4:0]] <= 1'b0;
+        end
+    end
+
+    // =========================================================================
+    // Sequential: AW forwarding to S0
+    // =========================================================================
+    always_ff @(posedge clk_mem or negedge rst_mem_n) begin
+        if (!rst_mem_n) begin
+            s0_aw_pending_q <= 1'b0;
+            s0_aw_addr_q    <= '0;
+            s0_aw_id_q      <= '0;
+            s0_aw_len_q     <= '0;
+            s0_aw_size_q    <= '0;
+            s0_aw_burst_q   <= '0;
+            s0_aw_cache_q   <= '0;
+            s0_aw_prot_q    <= '0;
+            s0_aw_src_q     <= OWNER_NONE;
+        end else begin
+            if (s0_aw_pending_q && s0_awvalid && s0_awready)
+                s0_aw_pending_q <= 1'b0;
+
+            if (!s0_aw_pending_q && aw_arb_valid) begin
+                if (aw_grant_m0 && m0_aw_in_s0 && m0_aw_legal_shape) begin
+                    s0_aw_pending_q <= 1'b1;
+                    s0_aw_addr_q    <= m0_awaddr;
+                    s0_aw_id_q      <= m0_awid;
+                    s0_aw_len_q     <= m0_awlen;
+                    s0_aw_size_q    <= m0_awsize;
+                    s0_aw_burst_q   <= m0_awburst;
+                    s0_aw_cache_q   <= m0_awcache;
+                    s0_aw_prot_q    <= m0_awprot;
+                    s0_aw_src_q     <= OWNER_M0;
+                end else if (aw_grant_m1 && m1_aw_in_s0 && m1_aw_legal_shape) begin
+                    s0_aw_pending_q <= 1'b1;
+                    s0_aw_addr_q    <= m1_awaddr;
+                    s0_aw_id_q      <= m1_awid;
+                    s0_aw_len_q     <= m1_awlen;
+                    s0_aw_size_q    <= m1_awsize;
+                    s0_aw_burst_q   <= m1_awburst;
+                    s0_aw_cache_q   <= m1_awcache;
+                    s0_aw_prot_q    <= m1_awprot;
+                    s0_aw_src_q     <= OWNER_M1;
+                end
+                // Decode miss: arm DECERR sink
+            end
+        end
+    end
+
+    // =========================================================================
+    // Sequential: DECERR write sink
+    // =========================================================================
+    always_ff @(posedge clk_mem or negedge rst_mem_n) begin
+        if (!rst_mem_n) begin
+            w_sink_active_q   <= 1'b0;
+            w_sink_beats_q    <= 4'd0;
+            w_sink_id_q       <= 8'h00;
+            w_sink_src_q      <= OWNER_NONE;
+            b_decerr_pending_q<= 1'b0;
+            b_decerr_src_q    <= OWNER_NONE;
+            b_decerr_id_q     <= 8'h00;
+        end else begin
+            // Arm DECERR sink on decode-miss AW
+            if (aw_arb_valid && !w_sink_active_q) begin
+                if (aw_grant_m0 && (!m0_aw_in_s0 || !m0_aw_legal_shape)) begin
+                    w_sink_active_q <= 1'b1;
+                    w_sink_beats_q  <= m0_awlen;
+                    w_sink_id_q     <= m0_awid;
+                    w_sink_src_q    <= OWNER_M0;
+                end else if (aw_grant_m1 && (!m1_aw_in_s0 || !m1_aw_legal_shape)) begin
+                    w_sink_active_q <= 1'b1;
+                    w_sink_beats_q  <= m1_awlen;
+                    w_sink_id_q     <= m1_awid;
+                    w_sink_src_q    <= OWNER_M1;
+                end
+            end
+
+            // Drain W beats
+            if (w_sink_active_q) begin
+                if ((w_sink_src_q == OWNER_M0 ? (m0_wvalid && !m0_wlast) :
+                                                 (m1_wvalid && !m1_wlast))
+                    && w_sink_beats_q > 4'd0)
+                    w_sink_beats_q <= w_sink_beats_q - 4'd1;
+                if (w_sink_src_q == OWNER_M0 ? (m0_wvalid && m0_wlast) :
+                                                (m1_wvalid && m1_wlast)) begin
+                    w_sink_active_q    <= 1'b0;
+                    b_decerr_pending_q <= 1'b1;
+                    b_decerr_src_q     <= w_sink_src_q;
+                    b_decerr_id_q      <= w_sink_id_q;
+                end
+            end
+
+            // Clear DECERR B after handshake
+            if (b_decerr_pending_q) begin
+                if ((b_decerr_src_q == OWNER_M0 && m0_bvalid && m0_bready) ||
+                    (b_decerr_src_q == OWNER_M1 && m1_bvalid && m1_bready))
+                    b_decerr_pending_q <= 1'b0;
+            end
+        end
+    end
+
+    // =========================================================================
+    // Sequential: AR forwarding to S0
+    // =========================================================================
+    always_ff @(posedge clk_mem or negedge rst_mem_n) begin
+        if (!rst_mem_n) begin
+            s0_ar_pending_q <= 1'b0;
+            s0_ar_addr_q    <= '0;
+            s0_ar_id_q      <= '0;
+            s0_ar_len_q     <= '0;
+            s0_ar_size_q    <= '0;
+            s0_ar_burst_q   <= '0;
+            s0_ar_cache_q   <= '0;
+            s0_ar_prot_q    <= '0;
+            s0_ar_src_q     <= OWNER_NONE;
+        end else begin
+            if (s0_ar_pending_q && s0_arvalid && s0_arready)
+                s0_ar_pending_q <= 1'b0;
+
+            if (!s0_ar_pending_q && ar_arb_valid) begin
+                if (ar_grant_m0 && m0_ar_in_s0 && m0_ar_legal_shape) begin
+                    s0_ar_pending_q <= 1'b1;
+                    s0_ar_addr_q    <= m0_araddr;
+                    s0_ar_id_q      <= m0_arid;
+                    s0_ar_len_q     <= m0_arlen;
+                    s0_ar_size_q    <= m0_arsize;
+                    s0_ar_burst_q   <= m0_arburst;
+                    s0_ar_cache_q   <= m0_arcache;
+                    s0_ar_prot_q    <= m0_arprot;
+                    s0_ar_src_q     <= OWNER_M0;
+                end else if (ar_grant_m1 && m1_ar_in_s0 && m1_ar_legal_shape) begin
+                    s0_ar_pending_q <= 1'b1;
+                    s0_ar_addr_q    <= m1_araddr;
+                    s0_ar_id_q      <= m1_arid;
+                    s0_ar_len_q     <= m1_arlen;
+                    s0_ar_size_q    <= m1_arsize;
+                    s0_ar_burst_q   <= m1_arburst;
+                    s0_ar_cache_q   <= m1_arcache;
+                    s0_ar_prot_q    <= m1_arprot;
+                    s0_ar_src_q     <= OWNER_M1;
+                end
+            end
+        end
+    end
+
+    // =========================================================================
+    // Sequential: DECERR read response generator
+    // Contract: return ARLEN+1 beats, each with DECERR RRESP, last = RLAST
+    // =========================================================================
+    always_ff @(posedge clk_mem or negedge rst_mem_n) begin
+        if (!rst_mem_n) begin
+            r_decerr_active_q <= 1'b0;
+            r_decerr_beats_q  <= 4'd0;
+            r_decerr_id_q     <= 8'h00;
+            r_decerr_src_q    <= OWNER_NONE;
+        end else begin
+            if (!r_decerr_active_q && ar_arb_valid) begin
+                if (ar_grant_m0 && (!m0_ar_in_s0 || !m0_ar_legal_shape)) begin
+                    r_decerr_active_q <= 1'b1;
+                    r_decerr_beats_q  <= m0_arlen;
+                    r_decerr_id_q     <= m0_arid;
+                    r_decerr_src_q    <= OWNER_M0;
+                end else if (ar_grant_m1 && (!m1_ar_in_s0 || !m1_ar_legal_shape)) begin
+                    r_decerr_active_q <= 1'b1;
+                    r_decerr_beats_q  <= m1_arlen;
+                    r_decerr_id_q     <= m1_arid;
+                    r_decerr_src_q    <= OWNER_M1;
+                end
+            end
+            if (r_decerr_active_q) begin
+                if ((r_decerr_src_q == OWNER_M0 ? (m0_rvalid && m0_rready) :
+                                                   (m1_rvalid && m1_rready))) begin
+                    if (r_decerr_beats_q == 4'd0)
+                        r_decerr_active_q <= 1'b0;
+                    else
+                        r_decerr_beats_q <= r_decerr_beats_q - 4'd1;
+                end
+            end
+        end
+    end
+
+    // =========================================================================
+    // Output assignments: S0 AW channel
+    // =========================================================================
+    assign s0_awvalid = s0_aw_pending_q;
+    assign s0_awaddr  = s0_aw_addr_q;
+    assign s0_awid    = s0_aw_id_q;
+    assign s0_awlen   = s0_aw_len_q;
+    assign s0_awsize  = s0_aw_size_q;
+    assign s0_awburst = s0_aw_burst_q;
+    assign s0_awcache = s0_aw_cache_q;
+    assign s0_awprot  = s0_aw_prot_q;
+
+    // =========================================================================
+    // Output assignments: M0/M1 AW ready
+    // =========================================================================
+    assign m0_awready = w_owner_idle && aw_grant_m0;
+    assign m1_awready = w_owner_idle && aw_grant_m1;
+
+    // =========================================================================
+    // W channel routing: mux from owner to S0, or accept into sink
+    // =========================================================================
+    assign s0_wvalid = (w_owner_q == OWNER_M0) ? m0_wvalid :
+                       (w_owner_q == OWNER_M1) ? m1_wvalid : 1'b0;
+    assign s0_wdata  = (w_owner_q == OWNER_M0) ? m0_wdata  : m1_wdata;
+    assign s0_wstrb  = (w_owner_q == OWNER_M0) ? m0_wstrb  : m1_wstrb;
+    assign s0_wlast  = (w_owner_q == OWNER_M0) ? m0_wlast  : m1_wlast;
+
+    // WREADY back to masters: from slave when forwarding, or 1 when draining
+    assign m0_wready = (w_owner_q == OWNER_M0) ? s0_wready :
+                       (w_sink_active_q && w_sink_src_q == OWNER_M0) ? 1'b1 : 1'b0;
+    assign m1_wready = (w_owner_q == OWNER_M1) ? s0_wready :
+                       (w_sink_active_q && w_sink_src_q == OWNER_M1) ? 1'b1 : 1'b0;
+
+    // =========================================================================
+    // B channel routing: from S0 to originating master, or DECERR
+    // =========================================================================
+    // Route S0 B response to correct master based on s0_aw_src_q
+    assign s0_bready = (s0_aw_src_q == OWNER_M0) ? m0_bready :
+                       (s0_aw_src_q == OWNER_M1) ? m1_bready : 1'b1;
+
+    assign m0_bvalid = (s0_aw_src_q == OWNER_M0 && s0_bvalid) ||
+                       (b_decerr_pending_q && b_decerr_src_q == OWNER_M0);
+    assign m0_bid    = (b_decerr_pending_q && b_decerr_src_q == OWNER_M0) ? b_decerr_id_q : s0_bid;
+    assign m0_bresp  = (b_decerr_pending_q && b_decerr_src_q == OWNER_M0) ? DECERR : s0_bresp;
+
+    assign m1_bvalid = (s0_aw_src_q == OWNER_M1 && s0_bvalid) ||
+                       (b_decerr_pending_q && b_decerr_src_q == OWNER_M1);
+    assign m1_bid    = (b_decerr_pending_q && b_decerr_src_q == OWNER_M1) ? b_decerr_id_q : s0_bid;
+    assign m1_bresp  = (b_decerr_pending_q && b_decerr_src_q == OWNER_M1) ? DECERR : s0_bresp;
+
+    // =========================================================================
+    // Output assignments: S0 AR channel
+    // =========================================================================
+    assign s0_arvalid = s0_ar_pending_q;
+    assign s0_araddr  = s0_ar_addr_q;
+    assign s0_arid    = s0_ar_id_q;
+    assign s0_arlen   = s0_ar_len_q;
+    assign s0_arsize  = s0_ar_size_q;
+    assign s0_arburst = s0_ar_burst_q;
+    assign s0_arcache = s0_ar_cache_q;
+    assign s0_arprot  = s0_ar_prot_q;
+
+    // M0/M1 AR ready
+    assign m0_arready = ar_grant_m0;
+    assign m1_arready = ar_grant_m1;
+
+    // =========================================================================
+    // R channel routing: from S0 to originating master, or DECERR
+    // =========================================================================
+    assign s0_rready = (s0_ar_src_q == OWNER_M0) ? m0_rready :
+                       (s0_ar_src_q == OWNER_M1) ? m1_rready : 1'b0;
+
+    // DECERR R beats
+    assign m0_rvalid = (s0_ar_src_q == OWNER_M0 && s0_rvalid) ||
+                       (r_decerr_active_q && r_decerr_src_q == OWNER_M0);
+    assign m0_rid    = r_decerr_active_q && r_decerr_src_q == OWNER_M0 ? r_decerr_id_q : s0_rid;
+    assign m0_rdata  = r_decerr_active_q && r_decerr_src_q == OWNER_M0 ? '0 : s0_rdata;
+    assign m0_rresp  = r_decerr_active_q && r_decerr_src_q == OWNER_M0 ? DECERR : s0_rresp;
+    assign m0_rlast  = r_decerr_active_q && r_decerr_src_q == OWNER_M0 ?
+                       (r_decerr_beats_q == 4'd0) : s0_rlast;
+
+    assign m1_rvalid = (s0_ar_src_q == OWNER_M1 && s0_rvalid) ||
+                       (r_decerr_active_q && r_decerr_src_q == OWNER_M1);
+    assign m1_rid    = r_decerr_active_q && r_decerr_src_q == OWNER_M1 ? r_decerr_id_q : s0_rid;
+    assign m1_rdata  = r_decerr_active_q && r_decerr_src_q == OWNER_M1 ? '0 : s0_rdata;
+    assign m1_rresp  = r_decerr_active_q && r_decerr_src_q == OWNER_M1 ? DECERR : s0_rresp;
+    assign m1_rlast  = r_decerr_active_q && r_decerr_src_q == OWNER_M1 ?
+                       (r_decerr_beats_q == 4'd0) : s0_rlast;
+
+    // =========================================================================
+    // Unused outputs tied off
+    // =========================================================================
+    // w_epoch_overflow is a status signal; tie to prevent lint warning
+    // pragma synthesis_off
+    // synthesis translate_off
+    wire _unused_epoch = w_epoch_overflow;
+    // synthesis translate_on
+    // pragma synthesis_on
+
+endmodule
+
+`default_nettype wire
+// End of axi_mem_fabric_2m1s.sv

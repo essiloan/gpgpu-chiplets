@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_release_decision",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784833792",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+  "profile_id": "system-gpgpu-no-uvm",
+  "release_decision": "blocked",
+  "assembled_at": "2026-07-23T22:05:29.817862+00:00",
+  "release_report_ref": {
+    "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/release/verification_release_report.json",
+    "sha256": "6905873c30bb134cc790eea368626f67b6c4ceab94bb9f29a73627156415fcb2"
+  },
+  "gate": {
+    "pass": false,
+    "gate_type": "verif",
+    "summary": "2/5 checks passed",
+    "gate_report": "designs/gpgpu_chiplets/verification/runs/run-1784833792/release/quality_gate.json"
+  },
+  "fanin": {
+    "valid": false,
+    "checks_passed": "6/14",
+    "reasons_head": [
+      "all_stages_passed_no_partial: non-passed: test_package=partial, dynamic=partial, formal=blocked, coverage=blocked, release=running",
+      "coverage_targets_met_per_backend: coverage ledger not clean",
+      "requirement_closure_complete: requirement closure incomplete"
+    ]
+  },
+  "dimensions": {
+    "evidence_integrity": "fail",
+    "dynamic_quality": "pass",
+    "formal_quality": "pass",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail",
+    "knowledge_hygiene": "pass"
+  },
+  "formal_denominator": {
+    "must_prove_total": 13,
+    "must_prove_proven": 0,
+    "must_prove_not_run": 13,
+    "must_prove_falsified": 0,
+    "report_status": "blocked",
+    "report_sha256": "2c1bfd5fcff5ba4f34221c4b0da6a6efe4f5d62fc518aea4d8e22aa29b381dfd"
+  },
+  "coverage_vs_profile": {
+    "profile": "system-gpgpu-no-uvm (TIER_P)",
+    "line": {
+      "pct": 68.54,
+      "target": 90,
+      "status": "below_target"
+    },
+    "branch": {
+      "pct": 67.82,
+      "target": 80,
+      "status": "below_target"
+    },
+    "toggle": {
+      "pct": 16.17,
+      "target": 70,
+      "status": "below_target"
+    },
+    "report_sha256": "7b82ad6d025931ff7a73029d732ba451dfa68f2216ab457dacdb91551235a12c",
+    "ledger_sha256": "39b22d0d68f93b7696584a0b3293006ff3c7967a2282c393bae36ed03e4f44e5"
+  },
+  "requirement_closure": {
+    "total": 81,
+    "closed": 0,
+    "executed_passed_or_proven": 14,
+    "executed_not_passed": 9,
+    "mapped_not_executed": 58,
+    "report_sha256": "847ee90a0571f3b08cdd195e79fab2c053f3fef60b2e1ad994cb71b8dd87d93a"
+  },
+  "dynamic": {
+    "job_count": 6,
+    "jobs_passed": 3,
+    "jobs_failed": 3,
+    "jobs_not_run": 0,
+    "tb_blocked_wp_count": 3,
+    "report_sha256": "6e5d1d467d88c8d17099e75aaadcce427d35d664380855c21d2bab2b34e0104c"
+  },
+  "typed_blockers": [
+    {
+      "id": "VB-01",
+      "class": "TB_MODEL_BUG",
+      "dimension": "evidence_integrity",
+      "owner": "verification",
+      "detail": "WP-COMPUTE BB_TEST_END verdict aggregates only sb_errors SVA failures (does not count bb_check FAIL lines) AND Verilator compile did not enable --coverage so coverage.dat was never produced; local_smoke_no_BB_CHECK_FAIL=false, coverage_dat_produced=false, local_smoke_verdict_consistent=false. SYS-079 wg_id preservation cannot close until M08->stub host_req_valid contract is clarified.",
+      "evidence_ref": {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-COMPUTE/package_evidence.json",
+        "sha256": "bd1236148a2d932bd4438622da2f57edf36189e1f2658cb2bf7f0758b05cd76a",
+        "finding": "failure.code=MARKER_VERDICT_CONTRADICTION_AND_COVERAGE_NOT_MEASURED"
+      },
+      "route": "verification tb-author: fix bb_check aggregation in BB_TEST_END + enable Verilator --coverage; raise WP-COMPUTE-Q1 (M08 host_req_valid contract) with architecture."
+    },
+    {
+      "id": "VB-02",
+      "class": "TB_ORCHESTRATION_DEFECT",
+      "dimension": "evidence_integrity",
+      "owner": "verification",
+      "detail": "WP-DRAM bb_test_end() in src/tb_wp_dram_pkg.sv:42 unconditionally $finish on PASS; T_COLD_BOOT terminated sim at 8us, 6/7 declared tests (T_WRITE_DISPATCH, T_READ_BACK, T_BID_RID_CONSERVE, T_REFRESH_NO_STARVE, T_LAT_NO_ALIAS, T_RANDOM_TRAFFIC) never executed. all_declared_tests_executed=false.",
+      "evidence_ref": {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-DRAM/package_evidence.json",
+        "sha256": "e656065b2b4ce35af704b8c3570e87dc09612301e6bd86e785df5e3c416531a2",
+        "finding": "WP-DRAM-F02 tb_orchestration_defect high"
+      },
+      "route": "verification tb-author: remove $finish from bb_test_end PASS branch; the per-test marker must record not steer."
+    },
+    {
+      "id": "VB-03",
+      "class": "TB_SIM_NO_MARKERS",
+      "dimension": "evidence_integrity",
+      "owner": "verification",
+      "detail": "WP-SYS: 6 E2E TBs compile clean but no simulation produced BB_TEST_BEGIN..BB_TEST_END marker trace; cold-boot sim timed out at 300s wall. simulation_markers_observed=false, all_tests_marker_verified=false.",
+      "evidence_ref": {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-SYS/package_evidence.json",
+        "sha256": "f46ab84e2636bd83ea97762e5f0aa2b765363af95c4c8eec2a458bbca7fbb6e0",
+        "finding": "failure.code=WPSYS-SIM-NO-MARKERS / TIMEOUT owner=verification"
+      },
+      "route": "verification regression: produce marker-verified run per E2E TB OR block on a genuine RTL-C-0030 boot hang (read M02/M03 reset bootstrap first)."
+    },
+    {
+      "id": "VB-04",
+      "class": "TB_ORACLE_MISMATCH",
+      "dimension": "dynamic_quality",
+      "owner": "verification",
+      "detail": "WP-CLK-T05 m08_fire_admitted_okay_when_gate_open: DOORBELL_FIRE CSR write returned BRESP=0b10 (SLVERR) with launch_gate=1 instead of expected OKAY. Gate-closed SLVERR path passed. RTL correctly requires !gpu_busy && !db_req_vld for OKAY (verified against MAS); oracle too strong. WPLINK-M10 M10_FF_IDLE_ON_LEGAL early-abort at 79fs.",
+      "evidence_ref": {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/failure_clusters.json",
+        "sha256": "2f81e8155dda85fa9e4ec83be229fd6dcf28e759e55d29b2af51824bb90810d0",
+        "cluster": "TB_ORACLE_MISMATCH"
+      },
+      "route": "verification tb-oracle: weaken WP-CLK-T05 oracle to match MAS admission predicate; investigate WPLINK-M10 79fs early-abort (TB timing, not RTL)."
+    },
+    {
+      "id": "VB-05",
+      "class": "FORMAL_HARNESS_REAUTHORIZATION_REQUIRED",
+      "dimension": "formal_quality",
+      "owner": "verification",
+      "detail": "G_BIND depth-4099 CEX supersedes prior ~85 typed-formal-debt authorization (deeper CEX invalidates shallower clean-to-depth). P_ALLOC_SINGLE_ARM + P_SCHED_SINGLE_EMIT + M13 P1 (hipi cross-domain, recurring) all classified verification-owned ghost-harness CEX. rtl_needs_fix=false.",
+      "evidence_ref": {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/verif_formal_report.json",
+        "sha256": "2c1bfd5fcff5ba4f34221c4b0da6a6efe4f5d62fc518aea4d8e22aa29b381dfd",
+        "change_request.escalate_user_for_typed_debt_reauthorization": [
+          "G_BIND",
+          "P_ALLOC_SINGLE_ARM",
+          "P_SCHED_SINGLE_EMIT"
+        ]
+      },
+      "route": "escalate-user: re-authorize G_BIND typed-debt at depth>=4099 OR re-prove/withdraw; re-adjudicate the 3 ghost-harness CEX (fix SVA/binding or formally retire with documented reason)."
+    },
+    {
+      "id": "VB-06",
+      "class": "FORMAL_PARTITION_MISSING",
+      "dimension": "formal_quality",
+      "owner": "verification",
+      "detail": "0/13 canonical must_prove properties proven; all 13 not_run. Missing canonical partitions: FIREWALL, LAUNCH_GATE, FIRST_FAULT, M11_FAIL_CLOSED. WCMR1 not_run (prior WCMR1 hit JasperGold per-property time-limit wall; needs external wall-clock watchdog).",
+      "evidence_ref": {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/verif_formal_report.json",
+        "sha256": "2c1bfd5fcff5ba4f34221c4b0da6a6efe4f5d62fc518aea4d8e22aa29b381dfd",
+        "run_missing_canonical_partitions": [
+          "FIREWALL",
+          "LAUNCH_GATE",
+          "FIRST_FAULT",
+          "M11_FAIL_CLOSED"
+        ],
+        "rerun_wcmr1_with_external_watchdog": true
+      },
+      "route": "verification formal: run the 4 missing canonical partitions; rerun WCMR1 behind an external wall-clock watchdog."
+    },
+    {
+      "id": "VB-07",
+      "class": "COVERAGE_BELOW_TARGET",
+      "dimension": "coverage_quality",
+      "owner": "verification",
+      "detail": "TIER_P (dut-eligible rtl/{ctrl,io,dft,mgmt,top}) line 68.54% < 90, branch 67.82% < 80, toggle 16.17% < 70. 8 critical holes. closure_proposal_ref=coverage/coverage_closure_proposal.json.",
+      "evidence_ref": {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/coverage/verif_coverage_report.json",
+        "sha256": "7b82ad6d025931ff7a73029d732ba451dfa68f2216ab457dacdb91551235a12c",
+        "ledger": "designs/gpgpu_chiplets/verification/runs/run-1784833792/coverage/coverage_metric_ledger.json",
+        "ledger_sha256": "39b22d0d68f93b7696584a0b3293006ff3c7967a2282c393bae36ed03e4f44e5"
+      },
+      "route": "verification coverage: execute coverage_closure_proposal; TB blocks (VB-01..03) must be cleared first so the 3 TB-blocked WPs can contribute coverage."
+    },
+    {
+      "id": "VB-08",
+      "class": "HARNESS_PARSER_DEFECT",
+      "dimension": "evidence_integrity",
+      "owner": "harness",
+      "detail": "parse_verilator.py::_verdict BB_TEST_END verdict regex is case-sensitive (literal lowercase verdict=pass/verdict=fail); TBs that emit VERDICT=PASS / Verdict=Pass parse as not_run/unknown. 6 regression jobs recorded test_verdict=unknown as a result.",
+      "evidence_ref": {
+        "path": "designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/failure_clusters.json",
+        "sha256": "2f81e8155dda85fa9e4ec83be229fd6dcf28e759e55d29b2af51824bb90810d0",
+        "cluster": "TOOL_ENV / parser_defect"
+      },
+      "route": "harness-needs-fix: add re.IGNORECASE to BB_TEST_END verdict regexes in .claude/scripts/verification/parse_verilator.py; NOT rtl-needs-fix, NOT a re-spawn."
+    }
+  ],
+  "rtl_defect_confirmed": false,
+  "rtl_bytes_unchanged_from_prior_rounds": true,
+  "ready_for_synth": false,
+  "ready_for_synth_refused_reason": "release_decision=blocked; promotion refused NOT_ACCEPTED",
+  "handoff_not_created": [
+    "ready-for-synth",
+    "rtl-needs-fix"
+  ],
+  "handoff_not_created_reason": "BLOCKED release (no confirmed RTL defect; all blockers route to verification-owned TB/harness + escalate-user for formal-debt re-auth). No ready-for-synth (not accepted). No rtl-needs-fix (formal change_request.rtl_needs_fix=false; no RTL byte delta this round).",
+  "lessons_captured": [
+    "wiki/lessons/verification/parse-verilator-bb-test-end-verdict-regex-is-case-sensitive-tbs.md",
+    "wiki/lessons/verification/bb-test-end-that-unconditionally-finishes-on-pass-silently-termi.md",
+    "wiki/lessons/verification/a-deeper-fpv-cex-depth-4099-on-a-previously-authorized-typed-for.md"
+  ]
+}

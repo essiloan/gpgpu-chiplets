@@ -1,0 +1,9 @@
+{
+  "job_id": "RTL-C-0025-LINT-CHANGED2",
+  "command": ["bash","-c","exec /home/s8/.local/bin/slang --lint-only /home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0025/src/rtl/ctrl/clock_reset_manager.sv /home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0025/src/rtl/ctrl/local_system_controller.sv"],
+  "shell": false,
+  "timeout_s": 120,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0025/job_logs",
+  "expect_rc": 0
+}

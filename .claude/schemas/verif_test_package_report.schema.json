@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verif_test_package_report.schema.json",
+  "title": "Verif Test Package Report (cadence_harness)",
+  "description": "Test-package-stage report: proves a compiled, lint-clean, checker-bearing test package exists with an enumerated coverage model before any job runs. requirement_delta names requirements the package still fails to exercise. Inlines verif_stage_envelope via allOf. bba-guru-verification refactor plan §8.2/§9.2.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "verif_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "verif_test_package_report"},
+    "stage": {"const": "test_package"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["package_id", "checkers_present", "coverage_model_enumerated", "compile_status", "lint_status"],
+      "properties": {
+        "package_id": {"type": "string", "description": "Points at the verification_test_package manifest this report validates."},
+        "tests": {"type": "array", "description": "Enumerated tests in the package.", "items": {"type": "object", "required": ["test_id"], "properties": {"test_id": {"type": "string"}, "kind": {"type": "string", "enum": ["directed", "random"]}}}},
+        "checkers_present": {"type": "boolean", "description": "False = no scoreboard/checker found; a package with no checker cannot produce a verdict and fails the gate."},
+        "coverage_model_enumerated": {"type": "boolean", "description": "True = coverage bins + exclusions are explicitly declared (not implicit)."},
+        "compile_status": {"type": "string", "enum": ["pass", "fail", "not_run"]},
+        "lint_status": {"type": "string", "enum": ["pass", "fail", "not_run"]},
+        "requirement_delta": {"type": "array", "description": "Requirements not yet exercised by any test in this package (must resolve before dynamic/formal can close them).", "items": {"type": "object", "properties": {"req_id": {"type": "string"}, "reason": {"type": "string"}}}}
+      }
+    }
+  }
+}

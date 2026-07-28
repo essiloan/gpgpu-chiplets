@@ -1,0 +1,21 @@
+{
+  "name": "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0",
+  "partition": "WCOMPLETION",
+  "status": "falsified",
+  "engine": "Tri",
+  "runtime_s": 61.6,
+  "depth_or_bound": 4099,
+  "cex_ref": {
+    "bound_cycles": 4099,
+    "engine": "Tri",
+    "found_by_incidental_trace": "wp_wcompletion_fpv_top.g_wprop[22].P7_SAT:precondition1",
+    "source": "WCOMPLETION/fpv_proj/jg.log IPF055 line 5446",
+    "classification": "verification-owned FPV ghost-harness property (per-index bit-ghost membership lemma GBIND_LEMMA_0); prior status 'open, 0 CEX to depth ~85' SUPERSEDED \u2014 new CEX at depth 4099 invalidates prior authorization; CEX is on worker-authored ghost model, NOT confirmed RTL defect; RTL bytes (dram_stack_controller sha 27c5fe93) unchanged; routes to verification re-author the GBIND ghost OR escalate-user for typed-debt re-authorization"
+  },
+  "assumptions_count": 5,
+  "must_prove": false,
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "prior_debt_adjudication": "G_BIND per-index bit-ghost membership lemma (carried debt SUPERSEDED by new depth-4099 CEX)."
+}

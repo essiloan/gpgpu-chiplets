@@ -1,0 +1,62 @@
+{
+  "package_id": "wp-module-contracts-memory",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Module contracts for memory path: M13 data fabric, M14 DRAM controller, M15 DRAM blackbox",
+  "fact_classes": [
+    "memory_module",
+    "dram_controller",
+    "dram_model"
+  ],
+  "assigned_modules": [
+    "axi_mem_fabric_2m1s",
+    "dram_stack_controller",
+    "dram_stack_blackbox"
+  ],
+  "canonical_authority_ownership": [
+    "m13_contract",
+    "m14_contract",
+    "m15_contract"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/modules/memory/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/idea/",
+    "architecture/contracts/system/"
+  ],
+  "retrieval_slice": [
+    "wiki/cbb/interconnect/",
+    "wiki/protocols/axi4/"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "data fabric 2M x 1S write-channel ownership contract",
+      "type": "completeness"
+    },
+    {
+      "check": "DRAM geometry matches MEM1G_4H (64 banks, 4 dies, 1 GiB)",
+      "type": "consistency"
+    },
+    {
+      "check": "DPA mapping [3:0]/[6:4]/[8:7]/[9]/[19:10]/[29:20] documented",
+      "type": "consistency"
+    },
+    {
+      "check": "timing model DRAM_MODEL_V0_COMPAT values correct",
+      "type": "consistency"
+    }
+  ],
+  "output_schemas": [
+    "module_contract"
+  ],
+  "concurrency_group": "module-parallel",
+  "depends_on": [
+    "wp-system-arch"
+  ],
+  "invalidation_deps": [
+    "system_architecture",
+    "address_map_contract"
+  ],
+  "owner_worker": "bba-arch-module-memory",
+  "status": "completed"
+}

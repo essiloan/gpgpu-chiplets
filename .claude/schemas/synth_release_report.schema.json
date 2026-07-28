@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_release_report.schema.json",
+  "title": "Synth Release Report (cadence_harness)",
+  "description": "The release worker output: deterministic fan-in + exact-byte canonical promotion + schema/gate + handoff (synthesis refactor plan §9.8). The release worker NEVER generates or repairs a candidate — it only validates, aggregates, and promotes. The final synth_report.json is assembled by assemble_synth_report.py (deterministic), NOT hand-written by an LLM. Promotion copies the accepted release candidate's netlist/SDC/SDF as exact bytes to designs/<name>/synth/ + designs/<name>/constraints/ and sha256-verifies them; a tampered candidate is refused.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "synth_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "synth_release_report"},
+    "stage": {"const": "release"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["fanin_valid", "candidate_sha256", "promoted", "canonical_outputs"],
+      "properties": {
+        "fanin_valid": {"type": "boolean", "description": "synth_fanin.py verdict over the 8 stage reports + release-candidate provenance vector (refactor plan §11.5)."},
+        "fanin_result_path": {"type": ["string", "null"]},
+        "candidate_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "The accepted release candidate netlist bytes."},
+        "promoted": {"type": "boolean", "description": "True only after exact-byte canonical promotion succeeded."},
+        "promoted_netlist_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "Must equal candidate_sha256 (exact-byte). A mismatch = PROMOTION_COPY_HASH_MISMATCH → refuse."},
+        "canonical_outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}, "description": "designs/<name>/synth/netlist.v, <top>.sdf, constraints/<name>.sdc, synth_report.json, .handoff/ready-for-pd.md — the stable external contract paths."},
+        "gate_passed": {"type": "boolean", "description": "bb-gate domain=synth result."},
+        "evidence_grade": {"type": "string", "enum": ["research-qualified", "production-qualified"], "description": "Overall = MIN over required domains (computed by assemble_synth_report)."}
+      }
+    }
+  }
+}

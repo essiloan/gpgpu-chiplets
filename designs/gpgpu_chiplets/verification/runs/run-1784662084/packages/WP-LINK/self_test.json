@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-LINK",
+  "verif_candidate_id": "VER-C-RTL-C-0021",
+  "run_tag": "run-1784662084",
+  "backend": "verilator-5.050",
+  "tests": [
+    {
+      "test_id": "T-LINK-001-TO-007",
+      "top": "tb_hipi_endpoint",
+      "build_status": "PASS",
+      "build_rc": 0,
+      "sim_status": "PASS",
+      "sim_rc": 0,
+      "markers": {
+        "test_begin_count": 7,
+        "test_begin_ids": [
+          "T-LINK-001",
+          "T-LINK-002",
+          "T-LINK-003",
+          "T-LINK-004",
+          "T-LINK-005",
+          "T-LINK-006",
+          "T-LINK-007"
+        ],
+        "check_count": 34,
+        "check_pass": 34,
+        "check_fail": 0,
+        "check_warn": 0,
+        "end_count": 1,
+        "final_verdict": "PASS",
+        "final_errors": 0,
+        "final_warnings": 0
+      },
+      "coverage": {
+        "cov_data_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/sim_work/tb_hipi_endpoint/coverage.dat",
+        "aggregate_rc": 1,
+        "aggregate_tail": "\n---STDERR---\n%Error: Invalid option: --json\n        ... See the manual at https://verilator.org/verilator_doc.html?v=5.050 for more assistance.\n\n[runner proc rc=0 result_rc=1]"
+      },
+      "sim_log_tail": "ame=005_snapshot_crc_thresh_mirror_matches_internal status=PASS count=22\nBB_CHECK name=005_snapshot_state_field_encodes_FSM status=PASS count=23\nBB_CHECK name=005_snapshot_no_bogus_state status=PASS count=24\nBB_TEST_BEGIN test_id=T-LINK-006 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=006_axi_mem_aw_valid_low status=PASS count=25\nBB_CHECK name=006_axi_mem_w_valid_low status=PASS count=26\nBB_CHECK name=006_axi_mem_ar_valid_low status=PASS count=27\nBB_CHECK name=006_axil_ctrl_aw_valid_low status=PASS count=28\nBB_CHECK name=006_axil_ctrl_ar_valid_low status=PASS count=29\nBB_CHECK name=006_paif_tx_data_zero status=PASS count=30\nBB_CHECK name=006_paif_rx_ready_low status=PASS count=31\nBB_TEST_BEGIN test_id=T-LINK-007 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=007_retrain_thresh_hit_mirror_set status=PASS count=32\nBB_CHECK name=007_retrain_count_width_6_holds_thresh status=PASS count=33\nBB_CHECK name=007_retrain_count_max_within_width status=PASS count=34\nBB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=481000\n- /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/src/tb_hipi_endpoint.sv:464: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 481ns; walltime 0.017 s; speed 28.192 us/s\n- Verilator: cpu 0.017 s on 1 threads; allocated 19 MB\n\n---STDERR---\n\n[runner proc rc=0 result_rc=0]"
+    },
+    {
+      "test_id": "T-LINK-100-TO-105",
+      "top": "tb_hipi_mem_cdc_bridge",
+      "build_status": "PASS",
+      "build_rc": 0,
+      "sim_status": "PASS",
+      "sim_rc": 0,
+      "markers": {
+        "test_begin_count": 6,
+        "test_begin_ids": [
+          "T-LINK-100",
+          "T-LINK-101",
+          "T-LINK-102",
+          "T-LINK-103",
+          "T-LINK-104",
+          "T-LINK-105"
+        ],
+        "check_count": 13,
+        "check_pass": 13,
+        "check_fail": 0,
+        "check_warn": 0,
+        "end_count": 1,
+        "final_verdict": "PASS",
+        "final_errors": 0,
+        "final_warnings": 0
+      },
+      "coverage": {
+        "cov_data_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/sim_work/tb_hipi_mem_cdc_bridge/coverage.dat",
+        "aggregate_rc": 1,
+        "aggregate_tail": "\n---STDERR---\n%Error: Invalid option: --json\n        ... See the manual at https://verilator.org/verilator_doc.html?v=5.050 for more assistance.\n\n[runner proc rc=0 result_rc=1]"
+      },
+      "sim_log_tail": "tatus=PASS count=4\nBB_CHECK name=101_ff_was_high_at_ack status=PASS count=5\nBB_CHECK name=101_ff_idle_after_ack status=PASS count=6\nBB_TEST_BEGIN test_id=T-LINK-102 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=102_drain_completes_idle status=PASS count=7\nBB_TEST_BEGIN test_id=T-LINK-103 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=103_drain_timeout_fault_state status=PASS count=8\nBB_CHECK name=103_drain_fault_ff_event_code_0x05 status=PASS count=9\nBB_CHECK name=103_canonical_fault_code_field_observation status=PASS count=10\nBB_TEST_BEGIN test_id=T-LINK-104 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=104_ar_valid_holds_under_bp status=PASS count=11\nBB_CHECK name=104_ar_drains_after_bp_release status=PASS count=12\nBB_TEST_BEGIN test_id=T-LINK-105 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=105_b_response_surfaces_hipi_side status=PASS count=13\nBB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=786000\n- /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/src/tb_hipi_mem_cdc_bridge.sv:395: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 786ns; walltime 0.029 s; speed 27.128 us/s\n- Verilator: cpu 0.029 s on 1 threads; allocated 21 MB\n\n---STDERR---\n\n[runner proc rc=0 result_rc=0]"
+    },
+    {
+      "test_id": "T-LINK-200-TO-205",
+      "top": "tb_hipi_ctrl_cdc_bridge",
+      "build_status": "PASS",
+      "build_rc": 0,
+      "sim_status": "PASS",
+      "sim_rc": 0,
+      "markers": {
+        "test_begin_count": 6,
+        "test_begin_ids": [
+          "T-LINK-200",
+          "T-LINK-201",
+          "T-LINK-202",
+          "T-LINK-203",
+          "T-LINK-204",
+          "T-LINK-205"
+        ],
+        "check_count": 11,
+        "check_pass": 11,
+        "check_fail": 0,
+        "check_warn": 0,
+        "end_count": 1,
+        "final_verdict": "PASS",
+        "final_errors": 0,
+        "final_warnings": 0
+      },
+      "coverage": {
+        "cov_data_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/sim_work/tb_hipi_ctrl_cdc_bridge/coverage.dat",
+        "aggregate_rc": 1,
+        "aggregate_tail": "\n---STDERR---\n%Error: Invalid option: --json\n        ... See the manual at https://verilator.org/verilator_doc.html?v=5.050 for more assistance.\n\n[runner proc rc=0 result_rc=1]"
+      },
+      "sim_log_tail": "returns_defined_data status=PASS count=3\nBB_TEST_BEGIN test_id=T-LINK-202 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=202_three_serial_writes_complete_no_hang status=PASS count=4\nBB_TEST_BEGIN test_id=T-LINK-203 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=203_ff_code_zero_below_threshold status=PASS count=5\nBB_CHECK name=203_ff_payload_event_code_0xEF_at_119_112 status=PASS count=6\nBB_CHECK name=203_ff_seq_0xDEAD0013_at_151_120 status=PASS count=7\nBB_CHECK name=203_ff_reqid_0x0D_at_111_104 status=PASS count=8\nBB_CHECK name=203_old_check_151_144_was_wrong_field status=PASS count=9\nBB_TEST_BEGIN test_id=T-LINK-204 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=204_link_event_propagates_sys status=PASS count=10\nBB_TEST_BEGIN test_id=T-LINK-205 kind=directed seed=0 candidate=VER-C-RTL-C-0021 run=run-1784662084 package=WP-LINK\nBB_CHECK name=205_snapshot_captured_on_link_event status=PASS count=11\nBB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=10602000\n- /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-LINK/src/tb_hipi_ctrl_cdc_bridge.sv:388: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 11us; walltime 0.033 s; speed 320.478 us/s\n- Verilator: cpu 0.033 s on 1 threads; allocated 21 MB\n\n---STDERR---\n\n[runner proc rc=0 result_rc=0]"
+    }
+  ],
+  "all_builds_pass": true,
+  "all_sims_pass": true,
+  "all_markers_emitted": true,
+  "rtl_candidate_id": "RTL-C-0021",
+  "adjudication": {
+    "FFEVENT_status": "M11 fail-closed functionality per SYS-076 \u2014 RAS authority permits set_dominates_clear (RB-08); not must-pass; STAB PASS for LEG_HIPI fail-closed side effects.",
+    "BRESP_status": "105_b_response_surfaces_hipi_side PASS on RTL-C-0021 (clean DRAM write-completion carries through M12 to M11)",
+    "WATCHDOG_status": "M13 hipi_ctrl_cdc_bridge hang CLOSED on RTL-C-0021 (the M13 fix in 9a62db73 \u2014 mailbox toggles every accepted txn, MS_INFLIGHT exits normally). T-LINK-200..205 ALL PASS.",
+    "CRC9_status": "T-LINK-003 CRC9 reference-model step PASS on RTL-C-0021.",
+    "UAQ-LINK-01": "M12 ff_payload_q writes event code at [151:144] not canonical [119:112] \u2014 architectural deviation from first_fault_event.yaml envelope layout. Byte-identical in RTL-C-0020/0021 (pre-existing latent; NOT introduced by RTL-C-0021). Typed as arch-needs-fix candidate for RTL-C-0022."
+  }
+}

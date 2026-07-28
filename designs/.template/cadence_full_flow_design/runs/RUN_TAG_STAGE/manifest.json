@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "design": "example_design",
+  "stage": "example_stage",
+  "runTag": "<YYYYMMDD_HHMMSS_stage>",
+  "status": "planned",
+  "tool": {
+    "name": "example_cadence_tool",
+    "version": "<version>",
+    "binary": "<path>"
+  },
+  "platform": "asap7",
+  "pdkManifest": "platforms/asap7/platform_manifest.json",
+  "inputs": [
+    {
+      "path": "example/path",
+      "sha256": null
+    }
+  ],
+  "outputs": [
+    {
+      "path": "example/path",
+      "sha256": null
+    }
+  ],
+  "command": "<sanitized command; no license endpoints>",
+  "startedAt": "<UTC timestamp>",
+  "endedAt": "<UTC timestamp>",
+  "exitCode": null,
+  "notes": []
+}

@@ -1,0 +1,20 @@
+{
+  "rtl_candidate_id": "RTL-C-0005",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-2f5481ebb4d59861683ac1c0",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "design_iteration": null,
+  "work_package_ids": [
+    "integration"
+  ],
+  "files": [
+    {
+      "path": "src/rtl/rtl_source_manifest.json",
+      "sha256": "861a4e02bd350ec6b66a874a9c914f8bb158a7ef194ae8853631eaff4c5df6a0",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/rtl_source_manifest.json"
+    }
+  ],
+  "file_count": 1,
+  "immutable": true,
+  "sealed_at": "2026-07-15T16:07:45.087570+00:00"
+}

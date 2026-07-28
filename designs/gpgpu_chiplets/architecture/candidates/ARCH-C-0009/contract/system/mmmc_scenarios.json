@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "authority_key": "mmmc_scenarios",
+  "fact_class": "mmmc",
+  "owner_package": "wp-system-arch",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "content": {
+    "selected_plan_id": "CLKPLAN_F0_500",
+    "pdk": "ASAP7 7nm predictive (asap7sc7p5t_28)",
+    "timing_corners": [
+      {
+        "name": "ss_0p72v_100c",
+        "process": "SS",
+        "voltage_v": 0.72,
+        "temperature_c": 100,
+        "timing_role": "setup worst-case",
+        "liberty_glob": "$SC7P5T_28/LIB/NLDM/*SS*.lib",
+        "qrc_binding": "typ03 scaled default (BB_ASAP7_QRC_SS)"
+      },
+      {
+        "name": "tt_0p77v_25c",
+        "process": "TT",
+        "voltage_v": 0.77,
+        "temperature_c": 25,
+        "timing_role": "typical",
+        "liberty_glob": "$SC7P5T_28/LIB/NLDM/*TT*.lib",
+        "qrc_binding": "typ03 scaled default (BB_ASAP7_QRC_TT)"
+      },
+      {
+        "name": "ff_0p88v_m40c",
+        "process": "FF",
+        "voltage_v": 0.88,
+        "temperature_c": -40,
+        "timing_role": "hold best-case",
+        "liberty_glob": "$SC7P5T_28/LIB/NLDM/*FF*.lib",
+        "qrc_binding": "typ03 scaled default (BB_ASAP7_QRC_FF)"
+      }
+    ],
+    "rc_policy": "typ03 QRC reused across all timing corners (no corner-specific RC variation claim)",
+    "qrc_tech_file": "$BB_ASAP7_QRC_TECH_FILE (qrcTechFile_typ03_scaled4xV06)",
+    "modes": [
+      {
+        "name": "functional_setup",
+        "description": "normal operation, setup timing check",
+        "corners": ["ss_0p72v_100c"],
+        "clocks": ["clk_sys@500MHz", "clk_gpgpu@500MHz", "clk_mem@500MHz", "clk_hipi@500MHz", "ref_clk@25MHz"],
+        "clock_groups": "all functional clocks asynchronous to each other"
+      },
+      {
+        "name": "functional_hold",
+        "description": "normal operation, hold timing check",
+        "corners": ["ff_0p88v_m40c"],
+        "clocks": ["clk_sys@500MHz", "clk_gpgpu@500MHz", "clk_mem@500MHz", "clk_hipi@500MHz", "ref_clk@25MHz"],
+        "clock_groups": "all functional clocks asynchronous to each other"
+      },
+      {
+        "name": "functional_typical",
+        "description": "normal operation, power/area analysis",
+        "corners": ["tt_0p77v_25c"],
+        "clocks": ["clk_sys@500MHz", "clk_gpgpu@500MHz", "clk_mem@500MHz", "clk_hipi@500MHz", "ref_clk@25MHz"],
+        "clock_groups": "all functional clocks asynchronous to each other"
+      },
+      {
+        "name": "reset_bringup_recovery",
+        "description": "reset release sequence timing",
+        "corners": ["ss_0p72v_100c", "ff_0p88v_m40c"],
+        "clocks": ["clk_sys@500MHz (first active)", "others sequenced per release order"],
+        "notes": "recovery/removal timing on reset synchronizers"
+      },
+      {
+        "name": "clock_gated_idle",
+        "description": "bulk leaves gated, control leaves active",
+        "corners": ["ss_0p72v_100c", "ff_0p88v_m40c"],
+        "clocks": ["roots at 500MHz", "ICG generated leaves stopped/active per gate state"],
+        "notes": "wake/request timing, clock-gating check arcs"
+      },
+      {
+        "name": "scan_shift",
+        "description": "DFT compressed scan shift mode",
+        "corners": ["tt_0p77v_25c"],
+        "clocks": ["scan_clk@50MHz (planning ceiling)", "TCK@25MHz"],
+        "notes": "SCANPLAN_S0; target-not-demonstrated; post-insertion only"
+      },
+      {
+        "name": "occ_at_speed_capture",
+        "description": "OCC launch/capture at functional speed per domain",
+        "corners": ["ss_0p72v_100c"],
+        "clocks": ["per-domain OCC using 500 MHz functional source for launch/capture"],
+        "notes": "async scan_clk must NOT be used as capture clock"
+      },
+      {
+        "name": "jtag_boundary",
+        "description": "JTAG TAP access timing",
+        "corners": ["ss_0p72v_100c", "ff_0p88v_m40c"],
+        "clocks": ["TCK@25MHz (nominal)", "clk_sys@500MHz for internal bridge"],
+        "notes": "TCK-to-clk_sys one-outstanding bridge; async"
+      }
+    ],
+    "sdc_requirements": {
+      "primary_clocks": [
+        "create_clock -name clk_sys -period 2.0 [get_ports clk_sys]",
+        "create_clock -name clk_gpgpu -period 2.0 [get_ports clk_gpgpu]",
+        "create_clock -name clk_mem -period 2.0 [get_ports clk_mem]",
+        "create_clock -name clk_hipi -period 2.0 [get_ports clk_hipi]",
+        "create_clock -name ref_clk -period 40.0 [get_ports ref_clk]"
+      ],
+      "clock_groups": "set_clock_groups -asynchronous -group {clk_sys} -group {clk_gpgpu} -group {clk_mem} -group {clk_hipi} -group {ref_clk}",
+      "icg_generated_clocks": "tool inference or reviewed create_generated_clock for characterized ICG leaves",
+      "constraints_coverage": [
+        "four primary roots",
+        "ref_clk",
+        "ICG generated leaves",
+        "clock uncertainty decomposition",
+        "transition constraints",
+        "async clock groups",
+        "reviewed false-path/multicycle exceptions",
+        "I/O delays",
+        "CDC cell constraints",
+        "OCC launch/capture",
+        "mode/case analysis",
+        "disabled timing arcs"
+      ],
+      "exception_tracking": "each exception must be traceable, counted, hash/diff, with owner; wildcard exceptions block closure"
+    },
+    "required_evidence_for_closure": [
+      "sdc_lint (no unconstrained endpoints)",
+      "cdc_static (JasperGold)",
+      "rdc_static (JasperGold)",
+      "mtbf_inputs (library metastability data - currently TBD-blocking AMB-019)",
+      "exception_diff (baseline vs modified)",
+      "no_unconstrained_paths",
+      "pre_cts_ideal_sta",
+      "post_cts_propagated_sta",
+      "post_route_sta",
+      "clock_gating_and_min_pulse_check",
+      "area_report",
+      "power_report (with CLKPLAN_F0_500 annotation)",
+      "thermal_estimate"
+    ],
+    "tool_flow": {
+      "synthesis": {"tool": "Genus 25.12", "default_corner": "tt_0p77v_25c"},
+      "post_synth_sta": {"tool": "Innovus integrated timing", "corners": "TT or requested subset"},
+      "post_route_sta": {"tool": "Innovus integrated timing", "corners": "SS/TT/FF"},
+      "qrc_extraction": {"tool": "Innovus extractRC (IQuantus/TQuantus 24.1.0)", "binding": "typ03 default"},
+      "power_analysis": {"tool": "Innovus rail-analysis", "default_corner": "tt_0p77v_25c"},
+      "cdc_rdc": {"tool": "JasperGold CDC/RDC", "version": "2026.03"},
+      "sta_signoff_path": {"tool": "Innovus integrated timing (Tempus upgrade path)"}
+    },
+    "blockers": [
+      "AMB-011: named MMMC corner for area/timing closure (OI-PPA-001)",
+      "AMB-012: activity/workload assumptions for power (OI-PPA-002)",
+      "AMB-019: quantitative ASAP7 MTBF (no calibrated tau/T0)"
+    ]
+  }
+}

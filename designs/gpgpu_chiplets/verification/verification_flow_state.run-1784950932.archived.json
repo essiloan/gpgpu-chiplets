@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "VERIF-gpgpu_chiplets-1784950932",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784950932",
+  "verif_candidate_id": "VER-c31cov-run-1784950932",
+  "rtl_candidate_id": "RTL-C-0031",
+  "status": "BLOCKED_INPUT",
+  "stages": {
+    "contract": {
+      "status": "passed",
+      "updated_at": "2026-07-25T03:44:05.708465+00:00"
+    },
+    "env": {
+      "status": "passed",
+      "updated_at": "2026-07-25T03:44:05.786434+00:00"
+    },
+    "test_package": {
+      "status": "not_run",
+      "updated_at": null
+    },
+    "dynamic": {
+      "status": "not_run",
+      "updated_at": null
+    },
+    "formal": {
+      "status": "not_run",
+      "updated_at": null
+    },
+    "coverage": {
+      "status": "blocked",
+      "updated_at": "2026-07-25T04:03:43.351309+00:00"
+    },
+    "release": {
+      "status": "not_run",
+      "updated_at": null
+    }
+  },
+  "revision": 7,
+  "event_journal": "designs/gpgpu_chiplets/verification/events.jsonl",
+  "last_updated": "2026-07-25T04:03:43.397317+00:00"
+}

@@ -1,0 +1,57 @@
+# GPGPU Chiplets — Chiplet ID & Compatibility Map (SYS-036/049/054)
+# Values frozen from SYS/chiplet_identity_and_compatibility.yaml. No project-assigned-tbd/rev-A-tbd.
+
+schema_version: 2
+design_name: gpgpu_chiplets
+revision: "arch-v2-g2-strict-rebuild-frozen-identity"
+
+chiplet_identity:
+  VENDOR_ID: 0x0001          # project_baseline; see user-arbitration table in chiplet_identity_and_compatibility.yaml
+  DEVICE_ID: 0x0001          # project_baseline; see user-arbitration table
+  INSTANCE_ID: 0             # single logic die
+  REVISION_ID: 0x0100        # major=1 minor=0 BCD
+
+architecture_profile:
+  ARCH_VERSION: GPGPU_CHIPLETS_V2
+  HIPI_PROFILE_ID: HIPI_AXI_ONLY_2P5D_8G
+  PACKAGE_PROFILE: 2P5D_STACKED_6DIE
+  PAIF_PROFILE: PAIF_768BIT_3x256
+  CPIF_PROFILE: CPIF_UNFROZEN_OI_HIPI_001   # resolved to UNFROZEN string until OI-HIPI-001..003 closes
+
+software_abi:
+  ABI_MAJOR: 1
+  ABI_MINOR: 0
+  DESCRIPTOR_VERSION: 1
+  REGMAP_VERSION: 1
+
+build_provenance:
+  BUILD_ID: generated_from_build_manifest   # populated at build from frozen filelist digest + DRAM blackbox revision
+  frozen_gpgpu_filelist_digest: computed_from_rtl_gpgpu_filelist_at_build
+  dram_blackbox_architecture_revision: MEM1G_4H-v1
+
+capability_status:
+  single_gpgpu: true
+  non_coherent_memory: true
+  polling_first: true
+  single_irq_output_pad: true       # frozen top-level output pad (NOT optional)
+  debug_policy: lifecycle_gated
+  link_state: hipi_link_state_machine
+  coherent_shared_memory: false
+  full_iommu: false
+  runtime_dvfs: false
+  power_off_retention: false
+  live_clock_switching: false
+  multi_queue_serving: false
+  hipi_u1_u2_power: false           # U0 only
+
+mismatch_policy: fail_closed; data plane stays disabled; mismatch cause exposed via management status
+dynamic_protocol_or_topology_negotiation: false
+
+verification:
+  - generated CSR / SystemRDL consistency check
+  - mismatch matrix exhaustive coverage
+  - elaborated build-ID evidence
+  - fail-closed negative regression
+  - capability-claim scan (no unimplemented feature advertised)
+
+evidence_status: authoritative_project_baseline

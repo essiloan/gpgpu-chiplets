@@ -1,0 +1,19 @@
+{
+  "failure_class": "none",
+  "retry": {
+    "auto_retry": false,
+    "handling": "no failure"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {
+    "sim.log": "921e3f4db1c39953371f3c2fac8b65b55ddf91678ca34f734e2448fc1ab651e2",
+    "coverage.dat": "e071375d3d90d5f58fa372bdbc9d3353bbde215ef8e1ada215f49502ef07f2bc"
+  },
+  "recorded_env": {
+    "BB_CAD_PYTHON": "/home/s8/Babel/.venv/bin/python",
+    "BB_VERILATOR": "/home/s8/.local/bin/verilator"
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/replay.sh"
+}

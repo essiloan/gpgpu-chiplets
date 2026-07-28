@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "profile_id": "gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v3",
+  "top_module": "GPU",
+  "module_count": 285,
+  "result": "pass",
+  "verification_policy": {
+    "rtl_frontend": "Verilator",
+    "cpp_model_backend_compiled": true,
+    "cocotb_used": false,
+    "icarus_is_signoff_tool": false
+  },
+  "tool_versions": {
+    "verilator": "Verilator 5.050 2026-07-01 rev v5.050",
+    "make": "GNU Make 4.2.1",
+    "cxx": "g++ (GCC) 8.5.0 20210514 (Red Hat 8.5.0-21)"
+  },
+  "tool_artifacts": [
+    {
+      "role": "verilator",
+      "path": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+      "bytes": 32093,
+      "sha256": "fb2cc573b1055cf096c90e1efc9966fe56bdb4b265c83590cf2a49f7a0defcdf"
+    },
+    {
+      "role": "make",
+      "path": "/usr/bin/make",
+      "bytes": 240768,
+      "sha256": "59500268a8db282fda9caba109a52e9a4d894b908e605a9a44d06f39d474c2a5"
+    },
+    {
+      "role": "cxx",
+      "path": "/usr/bin/g++",
+      "bytes": 1270720,
+      "sha256": "32b17b611aa01bbda08e405f860c7d1e33664d1674ef6b01cd8a99f9b041fca2"
+    }
+  ],
+  "checks": {
+    "manifest_integrity": "pass",
+    "source_and_generation_tool_hash_revalidation": "pass",
+    "generation_manifest_internal_hashes": "pass",
+    "all_modules_listed_unique_nonempty_and_hash_matched": "pass",
+    "verilator_full_filelist_lint_and_elaboration": "pass",
+    "verilator_cpp_model_generation_and_compile": "pass"
+  },
+  "commands": {
+    "lint": "verilator --lint-only --top-module GPU -f filelist.f",
+    "cpp_generate": "verilator --cc --top-module GPU -f filelist.f --Mdir <temporary-obj-dir>",
+    "cpp_compile": "make -C <temporary-obj-dir> -f VGPU.mk -j2"
+  },
+  "sha256": {
+    "filelist": "6413c4980c874408cc2e7b6ac6e12e3b7bf7780ecb449363bfe4ef8ddac850e7",
+    "top_systemverilog": "553a79a841816f8876e39c266f092a8d80bb34c9732184a91bda7202e8971322",
+    "module_manifest": "13f6f2c69669cf36601e43893a2582719554807ec6aca26d8f334e7855c6f70f",
+    "parameter_manifest": "24306a9d377f086e223bb4c2a21688303983976eb6c4697e7b912811e24c16e8",
+    "source_manifest": "e2740cd48a3b2a641d2621ebd2814f6b229c66c2a55e0f5df28c7147b77f93a1",
+    "generation_manifest": "ffa92243e21e107cea6ff3b37bb7986b6aece44429600255076ad5fcbaff8cdc",
+    "verilator_lint_log": "7a2342ff763b4fe1d9cbdca75d4bdcb58385aa9ad8ed6273e6fb5e3f00e0ac4b",
+    "verilator_cpp_model_build_log": "26acfe408abf916261f86c9e4f06432475e449b58d901c18df38b3bbdd732370"
+  }
+}

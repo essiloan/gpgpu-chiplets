@@ -1,0 +1,16 @@
+{
+  "job_id": "job-clk-cov-text",
+  "test_id": "WP-CLK-COV-TEXT",
+  "backend": "verilator_coverage",
+  "command": [
+    "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator_coverage",
+    "--write-info-source-var",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/coverage.dat"
+  ],
+  "command_digest": "fc6dd9557fbbdf4ff1fcda7bac356fb3d8284710c60fd3a08ccc1c7812e777d0",
+  "timeout_s": 60,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

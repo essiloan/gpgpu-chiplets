@@ -1,0 +1,17 @@
+==================== CLEAN ====================
+BB_CHECK S1_write1_completed 1
+BB_CHECK S2_drain_abort_fired 1
+BB_CHECK S2a_src_idle_after_abort_is_0 0
+BB_CHECK S3_m5_passthrough_m_aw_pulsed 1
+BB_CHECK S3_m5_passthrough_addr_is_0x3333 1
+BB_TEST_END tb_m13_abort_observable FAIL passes=4 fails=1
+RUN CLEAN: FAIL
+==================== M5_MUTANT ====================
+BB_CHECK S1_write1_completed 1
+BB_CHECK S2_drain_abort_fired 0
+BB_CHECK S2a_src_idle_after_abort_is_0 0
+BB_CHECK S3_m5_passthrough_m_aw_pulsed 1
+BB_CHECK S3_m5_passthrough_addr_is_0x3333 1
+BB_TEST_END tb_m13_abort_observable FAIL passes=3 fails=2
+RUN M5_MUTANT: FAIL
+==================== SUMMARY ====================

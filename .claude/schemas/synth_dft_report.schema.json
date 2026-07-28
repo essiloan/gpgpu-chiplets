@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_dft_report.schema.json",
+  "title": "Synth DFT Report (cadence_harness)",
+  "description": "DFT/JTAG/test-access evidence, profile-gated (synthesis refactor plan §9.4/§16). architecture-readiness profile = audit only (spec consistency, JTAG/TAP/test-mode reachability, scan-enable/test-clk/rst/ICG-bypass intent, memory/DRAM blackbox test boundary, IEEE 1838 die/stack access planning) with manufacturing_test_claim=prohibited; it MUST NOT rewrite the logic candidate (netlist_transform=none, release candidate = same bytes). production-test profile = scan insertion/DRC/ATPG/MBIST/LBIST/JTAG/IJTAG/IEEE 1500 collateral; on this server (modus not on PATH) the worker MUST fail-closed DFT_ENGINE_UNAVAILABLE rather than fake evidence. A research-profile report must never be promoted as a production DFT pass.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "synth_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "synth_dft_report"},
+    "stage": {"const": "dft"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["mode", "insertion_status", "atpg_status", "engine_status", "manufacturing_test_claim", "netlist_transform"],
+      "properties": {
+        "mode": {"type": "string", "enum": ["architecture-readiness", "production-test"]},
+        "insertion_status": {"type": "string", "enum": ["not_executed", "executed", "failed"]},
+        "atpg_status": {"type": "string", "enum": ["not_executed", "executed", "failed"]},
+        "engine_status": {"type": "string", "enum": ["MODUS_NOT_ON_PATH", "MODUS_AVAILABLE", "MODUS_LICENSE_UNVERIFIED"], "description": "From capability_manifest. Current server: MODUS_NOT_ON_PATH."},
+        "architecture_intent_complete": {"type": ["boolean", "null"], "description": "Research profile: DFT spec frozen + scan/test-mode/ICG/memory-boundary/IEEE-1838 planning audited."},
+        "jtag_reachability_reviewed": {"type": ["boolean", "null"]},
+        "manufacturing_test_claim": {"type": "string", "enum": ["prohibited", "not_claimed", "claimed"], "description": "architecture-readiness MUST be 'prohibited'. Only a production-test run with full Modus evidence may approach 'claimed'."},
+        "netlist_transform": {"type": "string", "enum": ["none", "dft_insertion"], "description": "none = release candidate bytes identical to logic candidate (research audit); dft_insertion = the worker produced an immutable post-DFT child release candidate (parent_logic_candidate_id set in the envelope)."},
+        "scan_chains": {"type": ["integer", "null"], "minimum": 0},
+        "dft_drc_violations": {"type": ["integer", "null"], "minimum": 0},
+        "atpg_fault_coverage_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "production_gap_reasons": {"type": "array", "items": {"type": "string"}, "description": "Explicit list of missing production DFT evidence (insertion/ATPG/test-mode STA/IR). Required to be non-empty under architecture-readiness."}
+      }
+    }
+  }
+}

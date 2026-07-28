@@ -1,0 +1,8 @@
+MUT BASELINE_real_DUT: PASS(TB-missed) | fails=0 | BB_TEST_END tb_m13_mailbox_fsm PASS passes=13 fails=0 txns=124
+MUT M1_frozen_src_toggle: FAIL(caught) | fails=1 | BB_TEST_END tb_m13_mailbox_fsm FAIL watchdog_timeout
+MUT M2_no_ack_rearm: FAIL(caught) | fails=5880 | BB_TEST_END tb_m13_mailbox_fsm FAIL watchdog_timeout
+MUT M3_dup_dst_consume: FAIL(caught) | fails=0 | BB_TEST_END tb_m13_mailbox_fsm FAIL watchdog_timeout
+MUT M4_no_fsm_exit: FAIL(caught) | fails=124 | BB_TEST_END tb_m13_mailbox_fsm FAIL passes=12 fails=2 txns=124
+MUT M5_overwrite_outstanding: FAIL(caught) | fails=2 | BB_TEST_END tb_m13_mailbox_fsm FAIL passes=12 fails=1 txns=124
+MUT M6_rsp_toggle_oneshot: FAIL(caught) | fails=1 | BB_TEST_END tb_m13_mailbox_fsm FAIL watchdog_timeout
+MUT M7_replacement_single_outstanding_admission: FAIL(caught) | fails=1 | BB_TEST_END tb_m13_admission_interlock FAIL passes=3 fails=1

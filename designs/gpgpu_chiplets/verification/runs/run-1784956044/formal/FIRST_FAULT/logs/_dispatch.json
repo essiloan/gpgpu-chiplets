@@ -1,0 +1,9 @@
+{
+  "partition": "FIRST_FAULT",
+  "process_rc": 0,
+  "elapsed_s": 99.6,
+  "watchdog_s": 1800,
+  "watchdog_fired": false,
+  "jg_proj": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/FIRST_FAULT/fpv_proj_c31r3_first_fault",
+  "log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/FIRST_FAULT/logs/FIRST_FAULT.jg.log"
+}

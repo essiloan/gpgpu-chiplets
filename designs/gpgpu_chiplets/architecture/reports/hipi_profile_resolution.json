@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "report_type": "hipi_profile_resolution",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "timestamp": "2026-07-15T12:00:00Z",
+  "status": "ESCALATED_FAIL_CLOSED",
+  "summary": "HIPI datapath RTL cannot proceed — 3 G4_READY_FOR_RTL blockers unclosed",
+  "contradictions_found": [
+    {
+      "id": "HIPI-CONTRA-001",
+      "description": "arq_replay_count counter threshold=512 in MAS, but OI-HIPI-003 says replay buffer depth is TBD",
+      "values": {
+        "mas_counter_threshold": 512,
+        "blocker_status": "TBD per OI-HIPI-003"
+      },
+      "resolution": "The 512 is a COUNTER THRESHOLD (max outstanding), not the buffer depth. Buffer depth parameter itself is TBD. These are distinct: threshold is architectural (frozen in counter spec), buffer_depth is implementation (needs P3 clause). No actual contradiction — but buffer depth remains unresolved.",
+      "severity": "HIGH",
+      "blocking_rtl": true
+    },
+    {
+      "id": "HIPI-CONTRA-002",
+      "description": "PAIF 768-bit width frozen in profile but field layout TBD per OI-HIPI-002",
+      "values": {
+        "paif_total_width": "768-bit (frozen)",
+        "field_layout": "TBD"
+      },
+      "resolution": "Width is frozen for interface/area sizing. Exact field boundaries within the 768 bits require GB/T 46280 clause text. RTL can allocate 768-bit wire but cannot implement packing/unpacking.",
+      "severity": "HIGH",
+      "blocking_rtl": true
+    },
+    {
+      "id": "HIPI-CONTRA-003",
+      "description": "ARQ TX_NUM and DET_NUM unresolved; these size the sequence counter and detection window",
+      "values": {
+        "frozen": "pointer/window model",
+        "unfrozen": "TX_NUM, DET_NUM numeric values"
+      },
+      "resolution": "The ARQ FSM structure (pointer/window) is frozen. The actual numeric parameters that configure it are blocked on clause evidence.",
+      "severity": "HIGH",
+      "blocking_rtl": true
+    }
+  ],
+  "frozen_parameters": {
+    "note": "These ARE decidable and frozen for RTL",
+    "paif_width_bits": 768,
+    "flit_payload_bytes": 48,
+    "lane_count": 4,
+    "freq_mhz": 500,
+    "arq_model": "pointer_window",
+    "arq_replay_threshold": 512,
+    "crc_polynomial": "CRC9",
+    "lifecycle_fsm_states": 9,
+    "lifecycle_fsm_transitions": 16
+  },
+  "blocked_parameters": {
+    "note": "These are NOT decidable — RTL is FAIL-CLOSED on these",
+    "paif_field_layout": "TBD (needs GB/T 46280.1-.5 clause text)",
+    "flit_field_layout": "TBD",
+    "cpif_serialization": "TBD",
+    "arq_tx_num": "TBD (needs P3 clause)",
+    "arq_det_num": "TBD",
+    "arq_buffer_depth": "TBD",
+    "phy_lane_rate": "TBD (needs P5 profile + package)",
+    "sideband_clock_derivation": "TBD"
+  },
+  "rtl_dispatch_policy": {
+    "m11_lifecycle_fsm": "IMPLEMENTABLE (9 states, 16 transitions, all frozen)",
+    "m11_crc9_checker": "IMPLEMENTABLE (polynomial frozen, seed frozen)",
+    "m11_arq_replay_counter": "IMPLEMENTABLE (threshold=512, width=10, compare >=)",
+    "m11_paif_wire_allocation": "IMPLEMENTABLE (768-bit bus, direction frozen)",
+    "m11_paif_field_packing": "BLOCKED (field layout TBD)",
+    "m11_flit_assembly": "BLOCKED (field layout TBD)",
+    "m11_arq_fsm_parameters": "BLOCKED (TX_NUM, DET_NUM TBD)",
+    "m11_phy_interface": "BLOCKED (rate, macro TBD)"
+  },
+  "dft_tbd_ports": {
+    "M17_count": 8,
+    "M18_count": 4,
+    "total": 12,
+    "policy": "evidence-sized post-synthesis; RTL creates parameterized stubs with compile-time width override",
+    "blocking_rtl": false,
+    "note": "DFT TBD ports use parameterized widths (default=1) that are resized after synthesis evidence. This is standard DFT flow, not a design defect."
+  },
+  "escalation": {
+    "required_user_decisions": [
+      {
+        "id": "HIPI-ESC-001",
+        "question": "Accept M11 HIPI partial implementation (lifecycle FSM + CRC + counter + wire allocation) with datapath/ARQ/PHY fail-closed until clause evidence?",
+        "options": [
+          "accept-partial-implement-frozen-only",
+          "block-entire-m11-until-resolved",
+          "provide-provisional-field-layout"
+        ],
+        "recommended": "accept-partial-implement-frozen-only",
+        "impact": "RTL implements ~40% of M11 (the decidable parts); remaining ~60% stays as interface stubs"
+      },
+      {
+        "id": "HIPI-ESC-002",
+        "question": "For M17/M18 DFT TBD ports, accept parameterized compile-time width (default=1, overridden post-synthesis)?",
+        "options": [
+          "accept-parameterized-default-1",
+          "block-m17-m18-entirely"
+        ],
+        "recommended": "accept-parameterized-default-1",
+        "impact": "M17/M18 RTL compiles and elaborates; actual widths set after synthesis scan insertion"
+      }
+    ]
+  }
+}

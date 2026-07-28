@@ -1,0 +1,125 @@
+# GPGPU Chiplets — System Activity × Interface Availability Matrix (SYS-037)
+# Authority for bb-mas FSM gates, bb-check-cdc reset-domain checks, lifecycle authorization.
+# Three distinct state models: security_lifecycle, system_activity, hipi_link.
+# Idea source: idea/02 §Chiplet identity/profile compatibility, idea/04 §Lifecycle states.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+
+state_models:
+  security_lifecycle: [TEST, DEV, LOCKED]  # SYS-002; RAW/PROD/RMA/SCRAP not implemented
+  system_activity: [RESET, EARLY_MGMT, INITIALIZING, OPERATIONAL, DEGRADED, RECOVERY]  # SYS-037
+  hipi_link: [RESET, SIDEBAND_ALIVE, PROFILE_CHECK, TRAINING, READY, RETRAIN, FATAL]  # SYS-034
+  hipi_link_power: [U0]  # baseline U0 only; U1/U2 recognized-but-not-implemented, not advertised (SYS-034)
+  separation_rule: >-
+    Security lifecycle, system activity, HIPI link state and GB/T 46280 U0/U1/U2 link-power state
+    are distinct and have separate interface-availability rules. Link READY does not imply
+    profile/ABI compatibility; profile compatibility does not imply security policy pass.
+
+# Interface availability per system activity state.
+# Columns: management/status, security/lifecycle, host command/MMIO, bulk memory, debug/DFT.
+# Values: available | restricted | off | lifecycle-limited | lifecycle-gated | drain-only | policy-dependent
+availability_matrix:
+  - activity_state: RESET
+    management_status: reset-cause pins / JTAG only
+    security_lifecycle: hardware defaults
+    host_command_mmio: off
+    bulk_memory: off
+    debug_dft: lifecycle-limited
+  - activity_state: EARLY_MGMT
+    management_status: read identity/version/link status
+    security_lifecycle: minimal handshake
+    host_command_mmio: off
+    bulk_memory: off
+    debug_dft: lifecycle-limited
+  - activity_state: INITIALIZING
+    management_status: read/write init controls
+    security_lifecycle: available
+    host_command_mmio: configuration only
+    bulk_memory: off
+    debug_dft: lifecycle-limited
+  - activity_state: OPERATIONAL
+    management_status: available
+    security_lifecycle: available
+    host_command_mmio: available
+    bulk_memory: available
+    debug_dft: lifecycle-gated
+  - activity_state: DEGRADED
+    management_status: must remain available where possible
+    security_lifecycle: available
+    host_command_mmio: restricted
+    bulk_memory: drain/throttle/block by fault policy
+    debug_dft: lifecycle-gated diagnostics
+  - activity_state: RECOVERY
+    management_status: recovery command + first-fault log
+    security_lifecycle: available
+    host_command_mmio: new work blocked
+    bulk_memory: outstanding drain/cancel/poison
+    debug_dft: controlled diagnostics
+
+# Security lifecycle authorization matrix (SYS-002, SYS-013, SYS-052)
+security_lifecycle_policy:
+  TEST:
+    debug_enabled: true
+    dft_enabled: true
+    policy_model: test policy model
+    data_plane: restricted static test windows
+  DEV:
+    debug_enabled: gated by modeled auth-result
+    dft_enabled: limited
+    policy_model: development policy model
+    data_plane: default-deny then fixed apertures
+  LOCKED:
+    debug_enabled: locked by default; safe status only
+    dft_enabled: disabled except safe monitors
+    policy_model: locked policy model
+    data_plane: default-deny then explicitly allowed fixed apertures
+  unimplemented_states: [RAW, PROD, RMA, SCRAP]  # productization deferred; not in capability CSR
+
+# Data-plane enable preconditions (SYS-036, SYS-073); all must be true simultaneously
+data_plane_enable_preconditions:
+  - clock_alive_per_domain
+  - measured_frequency_matches_CLKPLAN_F0_500
+  - local_reset_released
+  - adjacent_cdc_bridges_initialized
+  - hipi_link_state_READY
+  - identity_profile_abi_build_compatibility_pass
+  - security_policy_pass
+  - dram_init_repair_complete
+  - no_fatal_fault
+
+# HIPI link state machine transitions (SYS-034)
+hipi_link_transitions:
+  RESET: { on_sideband_alive: SIDEBAND_ALIVE }
+  SIDEBAND_ALIVE: { on_identity_latch_and_remote_presence: PROFILE_CHECK }
+  PROFILE_CHECK: { on_match: TRAINING, on_mismatch: FATAL }
+  TRAINING: { on_success: READY, on_fail: FATAL }
+  READY: { on_retrain_request: RETRAIN, on_fatal: FATAL }
+  RETRAIN: { on_success: READY, on_profile_change: PROFILE_CHECK, on_fail: FATAL }
+  FATAL: { on_scoped_reset: RESET }
+
+# Observable early-fault registers per idea/04 bring-up access matrix
+early_visibility_registers:
+  - BOOT_STATUS
+  - RESET_CAUSE
+  - CHIPLET_ID
+  - LINK_STATE
+  - LANE_STATUS
+  - TRAIN_FAIL_CODE
+  - MEM_INIT_STATUS
+  - ECC_STATUS
+  - TEMP_STATUS
+  - WATCHDOG_STATUS
+  - FABRIC_TIMEOUT_LOG
+  - LC_STATE
+  - DEBUG_POLICY
+  - ALERT_CAUSE
+
+verification:
+  - per-state access assertions (each state enforces its column)
+  - reset/degrade directed tests
+  - lifecycle illegal-transition negative tests
+  - TCK-CDC and ingress ownership tests
+  - LOCKED safe-status-allowlist-only negative test
+
+evidence_status: architecture-target

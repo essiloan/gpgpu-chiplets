@@ -1,0 +1,23 @@
+{
+  "job_id": "fpv-miter",
+  "test_id": "fpv-miter-RTL-C-0018-miter",
+  "backend": "jaspergold",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/formal/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/formal/miter/jg_proj_miter",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/formal/miter/fpv_miter.tcl"
+  ],
+  "command_digest": "29dc369f00bc70c0305fcab401067e3c98956bb592a0a99e235aa47321f357e9",
+  "timeout_s": 900,
+  "candidate_id": "RTL-C-0018",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

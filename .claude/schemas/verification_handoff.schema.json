@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_handoff.schema.json",
+  "title": "Verification Handoff (cadence_harness)",
+  "description": "The synthesis-handoff contract produced only when the release report promotes (promotion=accepted). Binds the certified verif_candidate_id + rtl_candidate_id to the release-report digest, the governing profile, a blockers_zero assertion, and the snapshot of approved waivers in force at signoff. bba-guru-synthesis consumes this as its ready-for-synth input. bba-guru-verification refactor plan §12.1/§20.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verif_candidate_id", "rtl_candidate_id", "release_report_digest", "profile_id", "blockers_zero"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "verif_candidate_id": {"type": "string"},
+    "rtl_candidate_id": {"type": "string"},
+    "release_report_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "sha256 of the verif_release_report.json this handoff certifies."},
+    "profile_id": {"type": "string"},
+    "blockers_zero": {"type": "boolean", "description": "Must be true — a handoff is only written when the release report had zero blockers."},
+    "approved_waiver_snapshot": {"type": "array", "items": {"type": "object"}, "description": "The approved waiver entries in force at signoff (frozen snapshot for audit)."}
+  }
+}

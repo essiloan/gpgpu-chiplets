@@ -1,0 +1,1535 @@
+{
+  "rtl_candidate_id": "RTL-C-0031",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "design_iteration": 9,
+  "work_package_ids": [
+    "WP-integration-RTL-C-0031"
+  ],
+  "files": [
+    {
+      "path": "src/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "sha256": "89af4cd877ab4cdf512ae43ffab6074ebf70698d3883f768401ad40e2fb66471",
+      "source_path": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "sha256": "1c12a3e1faa5e7cb0811581dc1d5f8fd8e05f319eb30786adbc6db9d4acce38b",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/axil_ctrl_fabric_1m2s.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/clock_reset_manager.sv",
+      "sha256": "b0a560aec588d9eb346b3ce64f41af311e23652c0fcd86ee50a234a01ffc422c",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/clock_reset_manager.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/ctrl_ingress_mux.sv",
+      "sha256": "73c6a0604ee5271fccb32dd6efdf182d05bb16fcc15d03fd870b12f992725a99",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/ctrl_ingress_mux.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/gpgpu_mem_cdc_bridge.sv",
+      "sha256": "ef222eb135d4dd115f4b1138f1d70f35d17dee88068b57cd01251bec47badbbd",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_mem_cdc_bridge.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "sha256": "dc4284d20dcd3f9d1d3ba4abdca3c0e62227a7f83257573e9fc6a6c3bda7d95e",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/local_system_controller.sv",
+      "sha256": "fe1f2964daa50dfb642ea3d0bd2f620b7a5a6c548308997d4bda8f744e624cc9",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/local_system_controller.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/security_policy_agent.sv",
+      "sha256": "54e122a039319c6d0ddc22312f9e759abf4befe4203c8b9890840b53a1a9e5f3",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv"
+    },
+    {
+      "path": "src/rtl/ctrl/system_csr.sv",
+      "sha256": "11438afd7d319dcc3c982fbe91c19111927614c95a7ca28746ab8b4c9e1da2b8",
+      "source_path": "designs/gpgpu_chiplets/rtl/ctrl/system_csr.sv"
+    },
+    {
+      "path": "src/rtl/dft/dft_scan_mbist_controller.sv",
+      "sha256": "342e3053b2b22e74456f0b3abd7395bd3f6f7014cb43157a0b6d91bc174eacee",
+      "source_path": "designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv"
+    },
+    {
+      "path": "src/rtl/dft/multidie_stack_test_wrapper.sv",
+      "sha256": "8af7ef24238a529a55f83bc590c06547c6cced232b9015e29b3655c4bb6e899f",
+      "source_path": "designs/gpgpu_chiplets/rtl/dft/multidie_stack_test_wrapper.sv"
+    },
+    {
+      "path": "src/rtl/dram/dram_stack_blackbox.sv",
+      "sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f",
+      "source_path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv"
+    },
+    {
+      "path": "src/rtl/dram/dram_stack_controller.sv",
+      "sha256": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+      "source_path": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/BankConflictArbiter.sv",
+      "sha256": "e0e3bf246f6f50c993d0bbdbd58fca3b7be380ac9c6ee908b8ca32a1bd3d42f4",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/BankConflictArbiter.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/DCacheWSHR.sv",
+      "sha256": "d7ebabe60b6491ece10de6f57fd7f2b2ecc8020a4b6198e9f13ca5c7786ef991",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/DCacheWSHR.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/DataCache.sv",
+      "sha256": "932f0552d81ad14926226bcce9120fe2f3dbfd5151755019402de4b001db75ba",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/DataCache.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/DataCrossbar.sv",
+      "sha256": "aeb7dd7f55397b6223e128329b88fe7e6870b61257adbfb74f74502ba5078636",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/DataCrossbar.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/InstructionCache.sv",
+      "sha256": "4210efa9afdab56f6d2e7149c5c393309b18a4f63ebc32cccc65528f2150ab6a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/InstructionCache.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/L1Cache2L2Arbiter.sv",
+      "sha256": "d6f2d5f07af60ba9c7c3cfaf4cbc84178760dbb9ff7e6a922853eb39ae65faaa",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/L1Cache2L2Arbiter.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/L1TagAccess.sv",
+      "sha256": "8c77809da008bec27817f05a715e545808a1eb3992613f6b61956cf962adabf4",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/L1TagAccess.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/L1TagAccess_ICache.sv",
+      "sha256": "271f81115eb43c862044f57ebbde4c98e08ba2ff3ef6ab247e71a2340d8873f0",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/L1TagAccess_ICache.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/MSHR.sv",
+      "sha256": "5bf557bb70e39fa3a9d7ce7873913a4d15202361be16bc5c0abac3942fb4946e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/MSHR.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/MSHR_1.sv",
+      "sha256": "5e8c176d21d6bbc5d36976e9265aa4c20faf15955ca2f3284e56655f8b5dcc6d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/MSHR_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/ReplacementUnit.sv",
+      "sha256": "b97ae96350c988ceea3d7abdf1932fcfcffe4756c072c5c1759e6d4543a3078b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/ReplacementUnit.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/ReplacementUnit_ICache.sv",
+      "sha256": "d0a43f2774fc377566d8f8f65d27ecf47b08e0a171972d2218da7700d4a8a9d2",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/ReplacementUnit_ICache.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/SharedMemory.sv",
+      "sha256": "3630437f545b444c21c6cdbe41d7bc25750048e8b6903faca4c4cc3970670d34",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/SharedMemory.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/genControl.sv",
+      "sha256": "f674f67b74277ef34b936eca5829fc22cc5e2e452985b3ec75ab78d53ba05fdf",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/genControl.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/genDataMapPerByte.sv",
+      "sha256": "2e94ae01330890da149d3b9dbdc1d25fabf527b06688927280240f3f6bcaf52d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/genDataMapPerByte.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/genDataMapSameWord.sv",
+      "sha256": "72996ef26206207d6c470257ea8312265bb3f9bb87a32939ea0aa7d07691dfb2",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/genDataMapSameWord.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/getDataAccessBankEn.sv",
+      "sha256": "2d232f0b6979f173de2376c727b328145c274768962618974d033757e772c376",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/getDataAccessBankEn.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/getEntryStatus.sv",
+      "sha256": "b0b3d70478f9b7a2b66577868c1b3103c16c0eb1fc39a570e9560a1fadfdee9b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/getEntryStatus.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/getEntryStatusReq.sv",
+      "sha256": "66be7c3bdea19c5aacf26a792df3001510fb7de9e9603f4525b5a02bd7ec3018",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/getEntryStatusReq.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/getEntryStatusReq_1.sv",
+      "sha256": "a48d55d58bb9c61093934b4755b864d896c0b6c69ad631835b2d322e21b01d42",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/getEntryStatusReq_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/getEntryStatusRsp.sv",
+      "sha256": "a24f62478bc4c89064c6e66d9ea9aab6a1f886c2043212aacaf16f6116f8be4c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/getEntryStatusRsp.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/minIdxTree.sv",
+      "sha256": "51e2dbfeaee69f37f7a02ef7b3b7f763b6c71ac5e6acc1b7ce62c63c6cec97b9",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/minIdxTree.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l1/tagChecker.sv",
+      "sha256": "05e4e1d80dd1e844391d2266fb78e4d0f8ccb82529a9b81d8fb3929f5538b4a4",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l1/tagChecker.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/BankedStore.sv",
+      "sha256": "510f464a619edb17b8df18b5feadd2d081362288a9ee4a7dddac155b3426d624",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/BankedStore.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/Directory_test.sv",
+      "sha256": "0f2d7804fda6a90e070eb3045827720d59ae25ffc0cc671998ec882cab5078a8",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/Directory_test.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/ListBuffer.sv",
+      "sha256": "fd43a145bc39ed5ee4c6d336277210fd05df9561a43cfab413766f868caf03c8",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/ListBuffer.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/ListBuffer_1.sv",
+      "sha256": "28a8892c65a6e7a709d41a685cb858a466bae01f0eb641e9d014e1995420fdee",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/ListBuffer_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/MSHR_4.sv",
+      "sha256": "cc792548747b182172be0186711029c2fc5d91c8dd631b5ca540c27d938341d3",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/MSHR_4.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/SRAMTemplate_138.sv",
+      "sha256": "4411a4e378067de651257e223b60a4228cf8d49a2712daf5f4003f6469b807f2",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/SRAMTemplate_138.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/SRAMTemplate_139.sv",
+      "sha256": "2f301eaffb0e9facc1c1960111bdcb6331e61cbbfeb73b09613ccb65c7609354",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/SRAMTemplate_139.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/Scheduler.sv",
+      "sha256": "02fad8fa47deda32181aca4f22b5e14af1a238577b0e41e831429467914bdcd1",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/Scheduler.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/SinkA.sv",
+      "sha256": "8bf489728d322d89f3677c4fb6a4aec3f20cf86c9d4cc226ce038528a597e29e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/SinkA.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/SinkD.sv",
+      "sha256": "32ff718ec985b63c2cfa3eee0231c8d8f99d7c38630f33c49c490456a929e03a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/SinkD.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/SourceA.sv",
+      "sha256": "57a590e0683dacfe2ea0d4ebdfc5c68532417eb66d77d891af4094ef5f348fef",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/SourceA.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/SourceD.sv",
+      "sha256": "a38d51e837d01badbd948a4d790d282259e46dc842fe871d46c6b724a8d77dbb",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/SourceD.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/array_1024x1024.sv",
+      "sha256": "7e331b56fbd33cd1def75a683d6ca731853f170c99b899196d22f67dfcd347bd",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/array_1024x1024.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/array_64x304.sv",
+      "sha256": "55d2bcd97d260f57a8bd8231574620df428dba94b52a539edcb055652ac79fef",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/array_64x304.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/data_32x1152.sv",
+      "sha256": "70a97330904c12b6e5cbab58909dbb1dd267a3ff246552a32035a86ac72baff0",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/data_32x1152.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/data_32x1176.sv",
+      "sha256": "38c90f2cf2fff89fe926acc83dc21185bbb8876e16b242423b9cdf497e146714",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/data_32x1176.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/head_32x5.sv",
+      "sha256": "7df5508665a141ee4442dad029a7cbb93b06001164e81dac91d518891166fb00",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/head_32x5.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/next_32x5.sv",
+      "sha256": "5f81e9391c6584c80ce2f7ca344dc9da286a0c85a3a2bccba0aac45d8523857a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/next_32x5.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/cache/l2/tail_32x5.sv",
+      "sha256": "53568bd215fa469bb32714fc32f4f90fcbef1eeeb90f1aa1e2e88d09fa7bef6a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/cache/l2/tail_32x5.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/CLZ.sv",
+      "sha256": "c0c0dbe1bdc3d75bd10d572210e7b296f49aec4f1fdc893ea027b577a6a45868",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/CLZ.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/CLZ_1.sv",
+      "sha256": "b2b71e8294feb3cb4e7da9c51f80307b7f5bb80aaae4666b7340f3d920a75e5a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/CLZ_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/CLZ_168.sv",
+      "sha256": "3e8820ff138b0f29bb2d3547301598af78ec74cff5d2a4d78ad3f7425d633cfa",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/CLZ_168.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/CLZ_3.sv",
+      "sha256": "a36af36fffd4f86c607a215929ab113a5508fc68e8f6c6d3e910ba63d0e9bd48",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/CLZ_3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FADDPipe.sv",
+      "sha256": "a9aee3f8b766726cec3353856d33211fdb28e95493b0614904c3ad40ab6f0eab",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FADDPipe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FADDPipe_1.sv",
+      "sha256": "d6ffbe944ab35a88f40029ac91c75fd05bcda4c795b82f1d6c518a917eaf2adf",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FADDPipe_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FCMA_ADD_s1.sv",
+      "sha256": "33c8d57ecd51a168b8fbb41e1403543763385f966b58a7b72092b07ce5c375bb",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FCMA_ADD_s1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FCMA_ADD_s1_32.sv",
+      "sha256": "0376bdb41f102dcb8b0421cf3c5584c0df85eed17d61fefd89280c1539ef3bdf",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FCMA_ADD_s1_32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FCMA_ADD_s2.sv",
+      "sha256": "78fe4fbfad620e3531b219ca9ff6695fe3a1fba850673fbb861f85304996288c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FCMA_ADD_s2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FCMA_ADD_s2_32.sv",
+      "sha256": "5e749b15867ecb97c39aabcb9724c414b11224142e0498ee9bb222c08a673146",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FCMA_ADD_s2_32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FCMP.sv",
+      "sha256": "9b83c5ec1ff35e9e4bb5902e974dcbe29d39969761257981e343c9be804cc627",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FCMP.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FCMP_1.sv",
+      "sha256": "571d97a1a2c16aaabd98c3f9f7c23795a3e6fa9a59be25e28efec8075fb622b5",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FCMP_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FCMP_3.sv",
+      "sha256": "4ce1ac003a2a5be8dbb6e6084b5931220c19e2e3a34fbc291d77d07e7d944eaa",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FCMP_3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FMA.sv",
+      "sha256": "32572951825c428e0dec279ea7ec91216fcc82e8920c56a84f250a646e9cc630",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FMA.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FMA_1.sv",
+      "sha256": "0a71d011e3360ebf71012f6842d1102a2b9edcb1f3aa32931cb9467cc2e14831",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FMA_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FMULPipe.sv",
+      "sha256": "0b65c01db3fa1ce317b74dd1dd1071f0769afc7d4c8bf1308614a5cbd0dbcdbd",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FMULPipe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FMULPipe_1.sv",
+      "sha256": "895bdb117f2e3f332bbe68ff1a2ba3352064d338e8258fb38a707ba981b71935",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FMULPipe_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FMUL_s1.sv",
+      "sha256": "655994ab53018a623895b6a0635460e68b59bbed2bc34fd55ab02fb3d6e49fcb",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FMUL_s1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FMUL_s2.sv",
+      "sha256": "e4d0d112a9c35fa4eeacf337d137404829e1c5c7ec64288a7f6aedc031f28cf6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FMUL_s2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FMUL_s3.sv",
+      "sha256": "706bbfb49a4267eba9f278e5df54aec28d4f58d821a4726cb4a65bbe350c406e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FMUL_s3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FPMV.sv",
+      "sha256": "fddb374d4032ba7c44773cf2e99f3780208aba9398a0eeff27f37dcdd33eb475",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FPMV.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FPMV_1.sv",
+      "sha256": "fce63c9ec7626a7330e486b017d50900e9a55aa6dc5300255ff5504231a901b4",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FPMV_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FPToInt.sv",
+      "sha256": "b31dd33e03c50f91b925c37198bebcfba35b204b1566d16e5047f96e822074ac",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FPToInt.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FPToInt_1.sv",
+      "sha256": "73b27b49635476ecfe3ce25cf480cddffc58abfb2c70fd4fdac485ea35774d70",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FPToInt_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FPToInt_3.sv",
+      "sha256": "7b1be05146c2c9ef2a4ba8a03f6b807c5cb3404d40ca191ca514a912e949efab",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FPToInt_3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FPToInt_s1.sv",
+      "sha256": "2ad17719235e2e6ecbdb8b14db7c50e17ee29081e0d58c1ec310c5a42d9faf5f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FPToInt_s1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FPToInt_s2.sv",
+      "sha256": "f1c6db29d5593f01c8c9a1918a94284419cf01cffca17b7e731809730aa35845",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FPToInt_s2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FarPath.sv",
+      "sha256": "112e5fb5b429cee198385fb1c406a8f82f024ea11d92500c0569f9aff9c375a7",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FarPath.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/FarPath_32.sv",
+      "sha256": "acb08dfbf6cdcb9cfd5193d0d11d78da7a5a9f9b9db67a6108b4f0b99cbd1cfc",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/FarPath_32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/IntToFP.sv",
+      "sha256": "94382c82ba67a9c1c47ba5d0d098f7b802c5722780f566a8c6ee9fee0c38d08b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/IntToFP.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/IntToFP_1.sv",
+      "sha256": "d6ff405f5a7c2cbb61919a8d411fd211fc1f77ed8d98a5c06e617b8ef96ebc65",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/IntToFP_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/IntToFP_postnorm.sv",
+      "sha256": "e1b7412c46747e86a981095c5789487eefdc56426b1fd06b6423680999695dff",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/IntToFP_postnorm.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/IntToFP_prenorm.sv",
+      "sha256": "cc1846d7362cdb7282b0adaec7767007cfcb62fe40a825f886c405a9b462ece2",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/IntToFP_prenorm.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/LZA.sv",
+      "sha256": "e4125bd9acca5407f21311791db8fb9f989f13b3909e922ddbbbf90afad55614",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/LZA.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/LZA_2.sv",
+      "sha256": "87f3093b34ca1b4c10c0eed5b54adcf944e54a2e2d883b4c24117d5f414cb7ba",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/LZA_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/LZA_96.sv",
+      "sha256": "f017340ed9ddc7b6e59a1fa860545cd187b1b51e7c67a5741ef5d56abe1a2061",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/LZA_96.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/NaiveMultiplier.sv",
+      "sha256": "865b921a5cf44c566786b6a48169d446e09c4bae5a9873b3a25a36a19057effb",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/NaiveMultiplier.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/NearPath.sv",
+      "sha256": "394dd0f3b7b014ae4678c7271b04f5f094dc1a9a77ee8733015173cd24b431ce",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/NearPath.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/NearPath_64.sv",
+      "sha256": "00fc2f919c6462ca6fa6b8bc72c1764cc585ef248ef21a1d0f79256399baf09f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/NearPath_64.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/RoundingUnit.sv",
+      "sha256": "b862cd4388817b143df187ed2ff60a945d4fc9322f85c6ecef7dc74f3e92ff54",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/RoundingUnit.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/RoundingUnit_6.sv",
+      "sha256": "3fbf25d744b5b6ba83d7a3fde5da26e572271841c33d20cc8a0d8b9bab76c432",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/RoundingUnit_6.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/ScalarFPU.sv",
+      "sha256": "12c44ba71180e4b874fba630ec2e60e6456630c8376f4401020151392b72d0e2",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/ScalarFPU.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/ScalarFPU_1.sv",
+      "sha256": "aa8d7a285cbb9988ded44f4cad5723685485f2aedd13bd82db96789380c6fc43",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/ScalarFPU_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/ShiftRightJam.sv",
+      "sha256": "aa21da1aa74852c6fc09b725260d4f5abf23aa26b5a7190adfaeb0997ee83530",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/ShiftRightJam.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/ShiftRightJam_1.sv",
+      "sha256": "51bfb26b72c88a60fa64a139e6dc56beb089e84871a3c3b600fd20dd4c108bff",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/ShiftRightJam_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/ShiftRightJam_64.sv",
+      "sha256": "0fde759c4076ff665ca408b82f5f00ced44cb3ca7c575c9df19dd1324dda2e26",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/ShiftRightJam_64.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TCAddPipe.sv",
+      "sha256": "292803ec8dd88cb94e5995ef3aba1216213a5bf857c770ab1f534b0df1331acd",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TCAddPipe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TCAddPipe_1.sv",
+      "sha256": "7f6dd65ce5319c063f10e32cac14df76f489776c66bab2c70db968f2aac25a63",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TCAddPipe_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TCAddPipe_8.sv",
+      "sha256": "4ec0aa79613de7eafd0710a7e4c7d2c4bd5d96422b3ad6a58ec2c4e4e81fe380",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TCAddPipe_8.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TCDotProduct.sv",
+      "sha256": "6790fd95c14fa97a41824df62e09d831966244b095b04f14e9cbe97bc704c6bd",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TCDotProduct.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TCDotProduct_1.sv",
+      "sha256": "0dc9bb951d9685ad76b0afef2ad347a6bf3e03d9fe3c79641926d7375590ae1b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TCDotProduct_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TCMulPipe.sv",
+      "sha256": "4f276c66afc8c9b3ba68d3d082d22bfbd0b736235bf560149905ed8de8ca4e21",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TCMulPipe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TCMulPipe_1.sv",
+      "sha256": "c0e423c5e6f6df81a137180007c0ac8f3fd3a86e61e46835c61b94b5fa06a5d1",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TCMulPipe_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TCMulPipe_8.sv",
+      "sha256": "9286c31a44d60007c536a1d576c546655c8e1deed87c8e5af51fd680a388a9da",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TCMulPipe_8.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TensorCoreFP32.sv",
+      "sha256": "2174b6b225a9a98de4456aa3cb83750e835ea7ed3d34b7885c12fb950dcf9503",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TensorCoreFP32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/TininessRounder.sv",
+      "sha256": "a274a2656afd1fa3b01ac01f0ad3d82ad940edc28b9c5dc0d45b236e92bed0bf",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/TininessRounder.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/compute/fpu/VectorFPU.sv",
+      "sha256": "1920661e08a0dae348de37b57e0d041c2769f21e77a472bbd4198e2b6bf71ddf",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/compute/fpu/VectorFPU.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/SRAMTemplate.sv",
+      "sha256": "b07bc9445184f99a31ca12deebbb807db7c1abe749436d669eaabcd1ba83155b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/SRAMTemplate.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/SRAMTemplate_1.sv",
+      "sha256": "d9dd00fabf9776d5791967d6caa857d9b9f849fc1886a793d8afc8eef56e5541",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/SRAMTemplate_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/SRAMTemplate_2.sv",
+      "sha256": "7bebe49aa69814f2d94cce4de490320c93d5e10a204543a8deed1be60bde12c8",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/SRAMTemplate_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/SRAMTemplate_3.sv",
+      "sha256": "c94845c7367e018aeac31d9877709298064220e8aef72b54e5498b5493d66b77",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/SRAMTemplate_3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/SRAMTemplate_37.sv",
+      "sha256": "8c33aef39f374426794c29caa31dbd8e28c91a53429db6199a4e295b389faabc",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/SRAMTemplate_37.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/SRAMTemplate_4.sv",
+      "sha256": "b66618229c25221a5f48876135b961b4f00d23c3bf3a95be72d4800f7de34622",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/SRAMTemplate_4.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/SRAMTemplate_5.sv",
+      "sha256": "6a295ae6baa81659d48407e4e7c2a1a0ceaa33f30e6775055b0d2db06f0df57e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/SRAMTemplate_5.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/array_1024x32.sv",
+      "sha256": "0e848465957115f6ed61ac46f71a0000d167766f302773ec530b9dc4030a30d3",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/array_1024x32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/array_256x20.sv",
+      "sha256": "22f7a1d2083f8f02409f08d14bf6d91937d62dab17b568443873ed08d7cbf959",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/array_256x20.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/array_256x2048.sv",
+      "sha256": "375674a0bbdc0ffeeca125c58f0f0c1922a02421d2994c78f4f1968154e8c4f0",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/array_256x2048.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/array_256x256.sv",
+      "sha256": "95c62a863c6ec4b60cc30497135210ee006277e430409b8a7b48614980620906",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/array_256x256.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/array_256x34.sv",
+      "sha256": "d6acf38ef1f7c02403a403fe17e9db7c836c261666cfd6bb56c21d0e9377c5fe",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/array_256x34.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/memory/sram/array_512x32.sv",
+      "sha256": "bc85ad90e426d234ed695515096d27570dd2f174bd2f45f904dbf350b671367e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/memory/sram/array_512x32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/ALUexe.sv",
+      "sha256": "b3c8b6d8426f23374b31266d929e6fafbf206fb96917148a408c9863d501dc23",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/ALUexe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/AddrCalculate.sv",
+      "sha256": "c64f1bd213320da68488a78a5bde32bd66ad4f23a029f5693f7be747ea7858ac",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/AddrCalculate.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/ArrayMulDataModule.sv",
+      "sha256": "bb8e75a7444f7e2fa5916cc40ca4adbff3a601f75d38d4ce6bd2891475ffc8ce",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/ArrayMulDataModule.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/ArrayMultiplier.sv",
+      "sha256": "fbefb255c4afcf685cc6697530baf2e3ea81bd507b505ab849e0f2ed2d7ec7ae",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/ArrayMultiplier.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/Branch_back.sv",
+      "sha256": "f5d48e20031406508991bc0dfeb437c0745c37b51ab1dc079d5c8bad6e8a8a0f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/Branch_back.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/C22.sv",
+      "sha256": "bff6d4e07602777e8b747b684ad03763d339a05d0d8b7e52d4412548aa083fc4",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/C22.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/C32.sv",
+      "sha256": "82b0b0a9aff0ae5a3aab707823fadd9526216bfdbaade17abd1fbf189d5220ee",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/C32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/C53.sv",
+      "sha256": "37facd1d92336e5047d7be6eb16769019c80ef25c41d5f5390d49535e736462d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/C53.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/CSA32.sv",
+      "sha256": "96c1e04b9dd889a223e62e78c6d0b505b39b9dba336f05048d5f34580c7cdde9",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/CSA32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/CSRFile.sv",
+      "sha256": "ccded0fd2cee3f4b1d246cb2f2aa4bb39c257169716b8eefc21d57dea8057c9d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/CSRFile.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/CSRexe.sv",
+      "sha256": "1ef527987108a117ad573e61d312227c5dd8be61ec9809bde15eb956b9b5d2e6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/CSRexe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/CTA2warp.sv",
+      "sha256": "24514e848aef4fca3f1976e3664852a81afdcf0c1fc10abfe891c31ad047814e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/CTA2warp.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/Classify.sv",
+      "sha256": "c242d344d1e9c062227d19f35e368d5d9955d7dfc8ee9aca3a466cdab27ade87",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/Classify.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/DualIssueIO.sv",
+      "sha256": "041dffb14230facf9078243fd907aabd9b517242473e8354b74f76ba3253fa1b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/DualIssueIO.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/FPUexe.sv",
+      "sha256": "807366dd2b04cf2e44e924c0e5d0ad5a965971056a8883d9354829a2ae892665",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/FPUexe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/FloatDivSqrt.sv",
+      "sha256": "4d0ebf0f24deccd8d92f006779bea32e959dfeeb187753440f19fb7275ea59b3",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/FloatDivSqrt.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/FloatRegFileBank.sv",
+      "sha256": "c836b75a65d43ffa9d1c5af3d65fd12ffd008b772e090f35e99dcb73d0a14712",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/FloatRegFileBank.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/FracDivSqrt.sv",
+      "sha256": "c5e9ad43c745faf07aaa897bd9845c7eacb2fffe58ae4c38ee3b0a0ad87cd80e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/FracDivSqrt.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/ImmGen.sv",
+      "sha256": "b1842f048457d842767c19e4980be3285536259b2dae696391e3a247a84011c7",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/ImmGen.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/InstrBufferV2.sv",
+      "sha256": "9d99d61e56808a41603500e0ec7ddd228953b3a333fcc1c041e74e51bf4af7ff",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/InstrBufferV2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/InstrDecodeV2.sv",
+      "sha256": "b8419dc9b9fd85bf2706747b7fea4fc6a5590d6a114cedb9dc79f9dbc8a5e0cb",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/InstrDecodeV2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/IntDivMod.sv",
+      "sha256": "5a0c60ae2ebbb0569decb3943b80cbe1fb1f4fa7a3c18d7959fa020244c470dd",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/IntDivMod.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/Issue.sv",
+      "sha256": "5ba9ee554c02fab4b5d8a9ee7c659653522b1e3d0f877ee0f3d28b28dbd2f49e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/Issue.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/LSU2WB.sv",
+      "sha256": "78b7072f35e5709bc57ae3cb2099d1e59803530d58cdb687bca9d3ac5de07622",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/LSU2WB.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/LSUexe.sv",
+      "sha256": "be7d44d1c70ce27876cec7eb484ba4d61f2ecd2d58379adea157597bad8a1dd4",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/LSUexe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/MSHRv2.sv",
+      "sha256": "68147e81a729cefbeba9969db0ad2276780e0c73297d2c8a90f9b01a54be95d8",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/MSHRv2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/OnTheFlyConv.sv",
+      "sha256": "8a746f64ca0ac8a26700fc4ad365e26e62d3342fdfd38a8094ea687020190075",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/OnTheFlyConv.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/PCcontrol.sv",
+      "sha256": "f0137ce8d247b4358b2d52496c9b46ee6928ebc24b5c5bad0159d4282a684302",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/PCcontrol.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/RegFileBank.sv",
+      "sha256": "d557e7456814f3b497bc7990566165a627dde6781748347307e5dc35d28efc84",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/RegFileBank.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/RoundingUnit_256.sv",
+      "sha256": "59191a86737bf14c729b4586ac74931b3f0c8fef0ff7e597043bd234b394f567",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/RoundingUnit_256.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/SFUexe.sv",
+      "sha256": "9c30e91caf17838e36266f38aad74db4ae361ba9dab6debb386717154eabd3ae",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/SFUexe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/ScalarALU.sv",
+      "sha256": "c63cec4a4ec6f36d982c7668d44f5dd4d4cf0582915aa4aaaa22b72a59337199",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/ScalarALU.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/Scoreboard.sv",
+      "sha256": "03d5b9efa38ed5216452dd57b47bbffd8ec1f17ad1824cea8a3fedf085cab6dc",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/Scoreboard.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/ShiftBoard.sv",
+      "sha256": "0d33cca2d6580fcbb1b42de831da9f6b86da7bbde3de37738ae96c622b5aaddc",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/ShiftBoard.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/SlowDown.sv",
+      "sha256": "c77094379fdcd2f29be86a9b2165afd127c84b9353ed2a4318370d8e4775c10c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/SlowDown.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/SrtTable.sv",
+      "sha256": "6d0638a10153bdaca3062f2f872e8c4008d38b5d79ada96700d17ae16b860b70",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/SrtTable.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/Writeback.sv",
+      "sha256": "745492720a27ba108364670e00e64d1dc7e6f0e39b9755fc474f8e2eb332b31a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/Writeback.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/branch_join.sv",
+      "sha256": "8b2e87ef345a016c38502ff828f52e13c139ff2cd153d9afb9236edc399ea353",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/branch_join.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/branch_join_stack.sv",
+      "sha256": "ec35261886b775aae60be2e7dbadaed0f5ec24ead41fdc2c97daaeeab6043327",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/branch_join_stack.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/collectorUnit.sv",
+      "sha256": "71edbcf0e61e4b66a51f3071b45fd4e6496958848714c2570d7ab353a07bcdce",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/collectorUnit.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/crossBar.sv",
+      "sha256": "c0690808db8aa24fa0215e0ba3cd882308050251a4f006d05b46fab5209449ff",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/crossBar.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/data_8x1024.sv",
+      "sha256": "fb14504876a2fb13cfe9dd2a24877b02476dce275654665c512d3449a97b0aa7",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/data_8x1024.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/ibuffer2issue.sv",
+      "sha256": "17ccd08d2386ecfbf082713764efa918a69a6a294e2c332354141e4250636066",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/ibuffer2issue.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/instDemux.sv",
+      "sha256": "ae1411443e731b4b05c3a61cbbb059e8b473253acdebb9b6a47bb03b7341eca0",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/instDemux.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/operandArbiter.sv",
+      "sha256": "2acc5b8388634b1e22f1be12a053b30ce65e01c7004a3cf3690faa4c6cd09314",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/operandArbiter.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/operandCollector.sv",
+      "sha256": "aa5cf783873836a902dab3c782e0522d23f73b0d4cf363d2f81ce813b1581293",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/operandCollector.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/pipe.sv",
+      "sha256": "ad05d554a7e66db489797309791c197b5e11b792579ee55b25b2d60bd627eb7f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/pipe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/pipe_1.sv",
+      "sha256": "6ef759698e6c9954c0e620e9fb01cdd0a6baa7e6a3887ae3a2bf36606297caea",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/pipe_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/pipe_Anon.sv",
+      "sha256": "7f6ab80c15fc4d209d401e68ebfa530791231acc2fdaacdf744ce43ef52af6cd",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/pipe_Anon.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/regs_1_512x32.sv",
+      "sha256": "93b9b302acb3902cfa10b24d1a268a24a9cc66777d75c69d49575264ef7b6e87",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/regs_1_512x32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/regs_256x1024.sv",
+      "sha256": "c1e6e3ccc878c6943ab9c52d221373fe23a68670dfc53dc35727c96317048af0",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/regs_256x1024.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/stack_mem_32x96.sv",
+      "sha256": "9b38ab943364cff30566953a25c01d0850fbf24cdc3ce7b02d7f333950293c9f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/stack_mem_32x96.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/tag_8x176.sv",
+      "sha256": "c9ce28ed499ec0b2fdea0b992f6e0ce53f47faec71c4f04cca32bad92a4d69e6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/tag_8x176.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/vALUv2.sv",
+      "sha256": "20a92c2bf3c4d2d798825f83694049adea576df5290b3928fb50e46783fb2709",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/vALUv2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/vMULv2.sv",
+      "sha256": "7108fadd8577b9b45c51640a70365b09e7916a09c015309f9ec316bedd734b17",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/vMULv2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/vTCexe.sv",
+      "sha256": "0da273791b80075412a59a27f2e44293d3f6fba7c7efc4bbf0c41c71f8cd93bb",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/vTCexe.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/pipeline/warp_scheduler.sv",
+      "sha256": "6c1f3d5af4aa68373b4ef051eab6fbc81024417d97704a7709116fc506d38375",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/pipeline/warp_scheduler.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/DecoupledIO_1_to_3.sv",
+      "sha256": "d28cc1783b1007a3333932ab4b55f8322c7f379b760f4531422bfe563cd7243d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/DecoupledIO_1_to_3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/DecoupledIO_1_to_3_1.sv",
+      "sha256": "1e97d8e7033d80bdda28e3334649a06ff58d19d62c9a7b07b1d569f8b1fb2038",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/DecoupledIO_1_to_3_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/RRPriorityEncoder.sv",
+      "sha256": "271641c4c1f677384c89bdc4a803d320f167784c227a59d6a0e6fa2529e92f03",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/RRPriorityEncoder.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/addr_8x10.sv",
+      "sha256": "3370a405bb56221b3afa025a24583517a19be54ffd3a6e12ef4351170a091d05",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/addr_8x10.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/addr_8x11.sv",
+      "sha256": "dde34ada1931984d6ee106f137379213dc330c38ca6fcf5254e66e3c4d98ca3a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/addr_8x11.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/addr_8x17.sv",
+      "sha256": "5e76cb32a0f2a7ec1d75d3b16b5490b06fa819d61eba5c893c2978f89ebb3c74",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/addr_8x17.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/allocator.sv",
+      "sha256": "63161eb9a5aecc413a3c711da3133415024cd53ebd1c2646908070f0cf9239e8",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/allocator.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/cta_scheduler_top.sv",
+      "sha256": "1075d25fc83f6f2a7e20e900f31a715423d4d30298bfc4f1bd9e6a01cf4a5b44",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/cta_scheduler_top.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/cu_interface.sv",
+      "sha256": "33e0ca17612673ef1c9d486aee53ac4e851b13aa506734735fcc39873d623210",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/cu_interface.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/mem_8x3.sv",
+      "sha256": "3a52e0f87a766fa6f5fb9878c8dc6bec35ad4f17472451da6c3f724a13a335ee",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/mem_8x3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/resource_table_handler.sv",
+      "sha256": "dba542147137f57292f44115302289045b07fa1062f60ee6f31f5f7fd5e108ba",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/resource_table_handler.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/resource_table_handler_2.sv",
+      "sha256": "0c768b0dc62c53e7daa6edc693c1daa2bad04bbb08a6b3434e4bf04236784b2e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/resource_table_handler_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/resource_table_handler_4.sv",
+      "sha256": "df5d89e2ee48131be30a25e71407f6cd73ac796d41ab62b89706f9a45c4fded6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/resource_table_handler_4.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/resource_table_ram.sv",
+      "sha256": "6ccf7f84cdd7f205b0794014b18a79efbe1b2037e7a2241b9f5c7604a4304c86",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/resource_table_ram.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/resource_table_ram_2.sv",
+      "sha256": "bbaac01ad4b338d6b0875e607722919a449f2cbd17aae2c1e9cc2348059b3ccc",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/resource_table_ram_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/resource_table_ram_4.sv",
+      "sha256": "32ad96da489443c1a0ce532757e90ca08429c972ac4ee653c4ed360e265a2145",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/resource_table_ram_4.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/resource_table_top.sv",
+      "sha256": "74fb71e3e885f655fa27ad1f5a9e7a2271ae150b27d683b6207321620e8265b4",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/resource_table_top.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/rtcache_writer.sv",
+      "sha256": "e108611d51dd630530ee92c133cb22cfe57881526eea01e04b9a83bafc1c668d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/rtcache_writer.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/rtcache_writer_1.sv",
+      "sha256": "e46e39641b254f28c4097104e3f1361b46bc8fa5a800e60f3a7b3d3495e5ef28",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/rtcache_writer_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/rtcache_writer_2.sv",
+      "sha256": "dd85fc83e76d85b2b6a466729d3758f3d0b040316606ce86802b01fdec706c76",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/rtcache_writer_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/sort3.sv",
+      "sha256": "0a6758023b62fc2bf0012ee68d3a099f276803555e8e4cb862ec8e73c4237af0",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/sort3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/sort3_2.sv",
+      "sha256": "f0a364e5aa769eb94b5b4025b00e5881e02dc9c062d83779dc52bcce720ad571",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/sort3_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/sort3_4.sv",
+      "sha256": "70a4f9a847c63f1c3da0f8e5b5de8725cebe29f60c00dccb0087c0aacac0a37c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/sort3_4.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/wf_gather_cnt_16x4.sv",
+      "sha256": "4320106c0b9997aa439f203427943f148cf9ea4191c9f8b9dfdc0d99bb38a041",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/wf_gather_cnt_16x4.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/wf_gather_ram_16x39.sv",
+      "sha256": "6b6d984adab038874842daf028fb7aeb89dd67904216677fa4db26550bb57669",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/wf_gather_ram_16x39.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/wg_buffer.sv",
+      "sha256": "7ce604a94df6744fd4b1ca92820db3e1d9d682c2e22ed14c1e8461bcce735522",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/wg_buffer.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/wgram1_8x45.sv",
+      "sha256": "6fda9040757b82af7442b3a55ec560c74159ee43ce4329305a17e955df8b433f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/wgram1_8x45.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/scheduler/cta/wgram2_8x241.sv",
+      "sha256": "275cd8c97e7fa422deebba65221c8641161ed7eee1ed591bae258d88490e183f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/scheduler/cta/wgram2_8x241.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter1_TLBundleA_lite.sv",
+      "sha256": "a7469acb98cc8a59ab5156442b93e079f67c2b9dee8cba4c0330234a58e77da1",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter1_TLBundleA_lite.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter1_TLBundleD_lite_plus.sv",
+      "sha256": "f57dcf9192a3990384f3251c47187a60924e0d39bf0b8e5d473a92c57c152b2a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter1_TLBundleD_lite_plus.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_ArbiterIO.sv",
+      "sha256": "2e9c779296a21211978beb382c0b5296aaf3022a562b5466d739183ff21d76a9",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_ArbiterIO.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_ArbiterIO_1.sv",
+      "sha256": "487e3f49238b6c0307b3002624829904a811e44f2d1f3203a4bd544481b78923",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_ArbiterIO_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_BranchCtrl.sv",
+      "sha256": "26ded70fc718e6043a392adcdece9f75bc30e18fdd4c7b865e0ea6b5d2f56017",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_BranchCtrl.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_DCacheCoreRsp_np.sv",
+      "sha256": "1f78df1c1d4110267954dc2ed98f8cb78dcfba04e63eeaccea6aa2b47a68e16d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_DCacheCoreRsp_np.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_FPUOutput.sv",
+      "sha256": "7266324912222871cc9a7ab670f3ad319317b4dc272b59b3dbf016ed6564066d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_FPUOutput.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_FPUOutput_1.sv",
+      "sha256": "e3aeee9b644ddba79c300f739cb1a75d1c8b775246614ce360e8f9eba7ae97f8",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_FPUOutput_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_L1CacheMemReq.sv",
+      "sha256": "ec5dd4e061ce76772c1d73ff8e6f033eb900479fa8398c96d086249422c9042c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_L1CacheMemReq.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_SRAMBundleAW.sv",
+      "sha256": "58e2ac7d64092abf49c5e2b798aaa0d98f779e0ae5dbf098ebf7aa164fea719f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_SRAMBundleAW.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_TLBundleA_lite.sv",
+      "sha256": "9158a2a89f9dd79ea476b79786432fa1e4fe21a90f9fa974534d2e1bb2a0e311",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_TLBundleA_lite.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter2_UInt32.sv",
+      "sha256": "ba88cd19378714153432e74bd5ca4d684187fc979865deeaf3d255f71b7ffa1c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter2_UInt32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter3_SRAMBundleA.sv",
+      "sha256": "cc59e52787a0bd54d917ce916f768ff8f3f559cb3b917a9945dcfbb8684e05a6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter3_SRAMBundleA.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter3_SRAMBundleAW.sv",
+      "sha256": "44e3e74d87c98ff2bc3d323b1bc3ec9484cfbd4e4c994ae3c6b9503676955604",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter3_SRAMBundleAW.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter3_WshrMemReq.sv",
+      "sha256": "ca9a75d039555119818d9a13e38f5badb539ae33b4a19640203f0f00334fa5e0",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter3_WshrMemReq.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter5_FPUOutput.sv",
+      "sha256": "0b1918c5526494aab50fa99d4be4b8356b253293c97b079659e8cfac66217389",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter5_FPUOutput.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter5_FPUOutput_1.sv",
+      "sha256": "fb4514123fbdf321809291e96a6630a165d89e7d35a100561028b9024e29a1c7",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter5_FPUOutput_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter6_WriteScalarCtrl.sv",
+      "sha256": "bf56fbabc19524acc53f07a502bc35cc48b7f24e1e5bf39185a4b7d5870d1963",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter6_WriteScalarCtrl.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Arbiter6_WriteVecCtrl.sv",
+      "sha256": "1ee6002462ddaedb1b93e6f9a85d34575252c925e3afe88e98b1df311ff432a7",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Arbiter6_WriteVecCtrl.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue16_warpRspData.sv",
+      "sha256": "9cc54d29c25e3d4832ecc89e62c2be34e96c7667addbe265159a0d2370809535",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue16_warpRspData.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_5_Anon.sv",
+      "sha256": "09e7b76220cf1382bd6e8eaa5c99c15ddc5c9f12c42e77436dc06e5fa2dbb6a0",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_5_Anon.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_5_Anon_1.sv",
+      "sha256": "bec93652816efe2e33cd98d07cad12df150161c4493bebd04ff0d8427cbe5c7e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_5_Anon_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_5_Anon_2.sv",
+      "sha256": "2e4feda7a3a000e596a5910e02f24ea7a80aa62011dbcb49af499cd56a088d39",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_5_Anon_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_ArbiterIO.sv",
+      "sha256": "164517bdad5f55f2ea406809f167aa770367dd03c0cf741a966183bb37c856cc",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_ArbiterIO.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_ArbiterIO_2.sv",
+      "sha256": "55c8d6bca3a8c0e2feb4d0ee39d42b33ba574dc3f5a6ccb0b92fba918b13f319",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_ArbiterIO_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_Bool.sv",
+      "sha256": "2ae4b68b0187a9226dc2c6a32ccfcb408639536d980a73cf13dee7cfd336a8d8",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_Bool.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_BranchCtrl.sv",
+      "sha256": "97fb502edd9c50cd9a5623e7b525fcdd3725820d06a57e773c82950a9836de2c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_BranchCtrl.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_BranchCtrl_1.sv",
+      "sha256": "7542f22492d7088a7efe88437022fc8ae1bd7e503ac00041ecbd1ed27e50e09f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_BranchCtrl_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_DCacheControl.sv",
+      "sha256": "306b247658511a6f7f2f7fdd166e52d0b531580751dfb433b150b0c02c6deb72",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_DCacheControl.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_DCacheCoreReq.sv",
+      "sha256": "10fcc4addfa6d99b36128e9991c0763e42047e47c71e8e357f742a5261c88a69",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_DCacheCoreReq.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_DCacheCoreRsp_d.sv",
+      "sha256": "bc33a73af66e4f0111b19fb134090a3461ea5871da78d7baa5cfc867b00f8260",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_DCacheCoreRsp_d.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_DirectoryResult_lite_victim.sv",
+      "sha256": "044e25e22e19710d3baff14bb48ec8f22c13c5e5a6025abfa09e26e506fd9108",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_DirectoryResult_lite_victim.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_FPUInput.sv",
+      "sha256": "3e5178545bbfbf94e3e830492da424f7595be228ffd849428b79ab3c11730d2b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_FPUInput.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_FPUInput_1.sv",
+      "sha256": "d17584e9a239dd7870a0577adddb96927feb4be2f4a4b6ce654d9da3b0cfef39",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_FPUInput_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_FPUOutput.sv",
+      "sha256": "65bc6b76478b5447791e5396a66851f48d2d6a693c78fe730a0dae36adb2dce8",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_FPUOutput.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_FPUOutput_2.sv",
+      "sha256": "b7e76c2e6f1b8c11891151e52f75591f3faccd9b7c60e0cc1167fc1c306d9b7f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_FPUOutput_2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_MSHRmissRspOut.sv",
+      "sha256": "fe95c7c933b7c233898fbc7da764ac557311f7e06aafc6c2754bef3088be07d6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_MSHRmissRspOut.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_MSHRpipe1Reg.sv",
+      "sha256": "31a40ecb1ec49109c1e9822dc5ca39d1891808129d650380a3ae402eba990402",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_MSHRpipe1Reg.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_MulToAddIO.sv",
+      "sha256": "4dfb99e117b3dfbd0fd5121ac6ca5670afe90b4273f0c78ca592fe198fe5fa98",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_MulToAddIO.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_MulToAddIO_1.sv",
+      "sha256": "ffc3045f32d7dcb74af249516df548219b8c860a0ec31838b98d01d42c40f5cd",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_MulToAddIO_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_SRAMBundleA.sv",
+      "sha256": "36d3a76d92bddae15fd3255a99c78641fa8b622c207c6507084c2e33d37aa90c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_SRAMBundleA.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_TCDotProductOutput.sv",
+      "sha256": "5fb6551b4bb24faa7dc4b6fa7a9ea283e29c24e3b99cb0e31d5b173c099ecd8b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_TCDotProductOutput.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_UInt32.sv",
+      "sha256": "54768bbac53ff8e120ffc1616fa7f299691b1593549f6396a1fa919c9ec3aaf1",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_UInt32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_Vec32_UInt32.sv",
+      "sha256": "d8bf6daf0f4aafcb68b92629353d1d8926f6ced5a1d5ee8a0db748197836cf77",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_Vec32_UInt32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_WriteScalarCtrl.sv",
+      "sha256": "721b5b3cec450b9c4f638cf36bdf980be81501eaa17e2cba09e6ac9aa63e324c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_WriteScalarCtrl.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_WriteVecCtrl.sv",
+      "sha256": "8edb6485c6fe38d825925a7a6b4a6f7d923e6cbd90bfbc0cba49fcaae9c48511",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_WriteVecCtrl.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_WriteVecCtrl2.sv",
+      "sha256": "5d81d63d5a1e7d5dc81031ad53a97aba0446763ea9eea2014de69332cd66bc1c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_WriteVecCtrl2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_io_alloc2cuinterface.sv",
+      "sha256": "91e5acc848dfc497ec9fae41de77b47739ac0b9e83f1aa2bdfe395de3e60d212",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_io_alloc2cuinterface.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_simtExeData.sv",
+      "sha256": "ee8063c54fb4b6a5765b4be83dba92d7132057c4b5fbf2acff86961723d222c5",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_simtExeData.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_tagCheckerResult.sv",
+      "sha256": "923b4fe88499b55b7cf5604bf0a3f3f3f3e3de57d3c1e13b03cc7508fbc76ac6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_tagCheckerResult.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_vExeData.sv",
+      "sha256": "2d78bd958749d98229248b6e4d77578ba3964d172ed3415513e9b83c9dbab1a6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_vExeData.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_vExeData_1.sv",
+      "sha256": "4b61481c2bede4de408f89ced6b8c68897e46d7a3a4d796803166a500bac3139",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_vExeData_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue1_vec_alu_bus2.sv",
+      "sha256": "673b9768a8b570c956d605cafdecaa80352ad8eda00496dfb33bd16211dd5f19",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue1_vec_alu_bus2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue2_DCacheMemRsp.sv",
+      "sha256": "f59e3d7025dacd3fda72d8698a2e3b9539fb714daef8b65fc404ec776fd79ba9",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue2_DCacheMemRsp.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue2_ICacheMemRsp.sv",
+      "sha256": "3d7d371a9c5d60109cd4d5d6adf0f3af9001c78dd49e6d912ad1806ebca355b1",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue2_ICacheMemRsp.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue2_TLBundleA_lite.sv",
+      "sha256": "92311473c8cc45931c9fcb5043f3d74127fa0c65780754b937426d9fc25761a7",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue2_TLBundleA_lite.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue2_Vec2_Bool.sv",
+      "sha256": "4f67b6f743a749f4c938208947dfd02bd890b0be2ac749657f1135d9538346da",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue2_Vec2_Bool.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue2_Vec2_CtrlSigs.sv",
+      "sha256": "0f6eba1f7b644fa41d9416b01d026d6ae74a4c9e66a99d04e610d73adb311b58",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue2_Vec2_CtrlSigs.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue2_cta_data.sv",
+      "sha256": "49276903a393d9e2f45e6857089837fa454007aebe568368ad69a6b0f3b1b981",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue2_cta_data.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue2_io_rt2dealloc.sv",
+      "sha256": "cc93fee06224dccc7a109d5154fa3c591cfa97fdc353f4ffd8e7b7b754ed0bf9",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue2_io_rt2dealloc.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue32_DCacheCoreRsp.sv",
+      "sha256": "812e147f48b0bb712978e6c2e5691ed6242088d046abe9501a185175f8c2502d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue32_DCacheCoreRsp.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue32_ShareMemCoreRsp.sv",
+      "sha256": "f0660c7caa8647bd19592ad826bdf2a09a63c3e82f4bc3815c2713e2c59e1608",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue32_ShareMemCoreRsp.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue8_FullRequest.sv",
+      "sha256": "4bd652545384b2e8a0ced0693e4e946af021f6aa9347472ff47ff1c6a12f35d6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue8_FullRequest.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue8_Vec32_Bool.sv",
+      "sha256": "9f419cc45a1eb1bde19c59f908f3c714318f52c864d9e06871396ad0ed27e058",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue8_Vec32_Bool.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/Queue8_WshrMemReq.sv",
+      "sha256": "4821db34661fe2410209f29506bffc086052ceb4cc310e74e646ca177b4576e6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/Queue8_WshrMemReq.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/RRArbiter.sv",
+      "sha256": "c1d6685878d24e373c73ebd1d95fc18a2b6cc1552b79281a64bd58527458c6d6",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/RRArbiter.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/RRArbiter_1.sv",
+      "sha256": "b07ccf740818470c3af206e4b262fee4fb2f1988c6d1e18f138b1b64e859f96d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/RRArbiter_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/RRArbiter_11.sv",
+      "sha256": "ce45c2f13691c2db89ef9d92b82d3c071269d856c712b531a9338edcbb3b40bf",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/RRArbiter_11.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/RRArbiter_9.sv",
+      "sha256": "afa698c1897c35ed66c3701008f5713a705bebdfc57279a304be812cf1640a65",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/RRArbiter_9.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_2x1029.sv",
+      "sha256": "9949370af17adec9691bbbfcfcb156a1c4bc5c984ad64216733d23b43ffdd6b4",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_2x1029.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_2x1040.sv",
+      "sha256": "71207f5b87d0d32fd5f4ce4fba8b2f1a43391d25d7386973e2b37d52a136c03d",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_2x1040.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_2x1206.sv",
+      "sha256": "b75375fb2bb6cc2fbf3595be4e584dc3dd116f46422fc0901a4a3fa69b0b56c7",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_2x1206.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_2x2.sv",
+      "sha256": "03fef11ccb859921d22f95ab0ff1ff0ffe680742eb2d205192330fccb5c1a1df",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_2x2.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_2x257.sv",
+      "sha256": "49b557703a2cd6aaacb4b58b2cfece88e11562b8ff144479a3c0175d03fa741f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_2x257.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_2x312.sv",
+      "sha256": "7e19163b6781e96c740b35d378136b7a311803133e9d3a85b6f7807a92b2351f",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_2x312.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_2x8.sv",
+      "sha256": "ce242dc85d69d170c1708f7b5b4f5ba10a7b0e42b6b667b2d115a7680e767988",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_2x8.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_32x1059.sv",
+      "sha256": "511c93146b3d992e9551e0e4fdc7e6064c724ed3cc011e7465ce787e94268a1a",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_32x1059.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_8x1210.sv",
+      "sha256": "766e05a1983d60b768b4d979e7d7c9280edff483d727f3f3ee71dae087c24bb7",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_8x1210.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_8x1236.sv",
+      "sha256": "c82803c9e65c4b40627b7ad264c325394f4108e6ca29446e03583f4100af9ba2",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_8x1236.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_8x32.sv",
+      "sha256": "c65778e3ddd0bed28e61abeca2da783e18d43fc6b52bad4be44bfc15d27fe5fe",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_8x32.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/support/chisel/ram_wid_16x3.sv",
+      "sha256": "33d445ddf26df749df307f2cc103ab4b4ab03c2ee3ca414dbb2cd318d1b29eca",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/support/chisel/ram_wid_16x3.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/top/CTAinterface.sv",
+      "sha256": "c00d472635e5abc048e1fde45e9a0bb621668700dbd096cd66026e95966db43c",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/top/CTAinterface.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/top/GPU.sv",
+      "sha256": "553a79a841816f8876e39c266f092a8d80bb34c9732184a91bda7202e8971322",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/top/GPU.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/top/SM2clusterArbiter.sv",
+      "sha256": "12f49e7e20f6f2f9393f25e0e4c3f5fac7d94eaa051a4bf291ae2b58970dca4e",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/top/SM2clusterArbiter.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/top/SM_wrapper.sv",
+      "sha256": "2e1ee47e2cf9742cf2005b443a3ed009877e7a06992c0865367861c41cd2bb57",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/top/SM_wrapper.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/top/SM_wrapper_1.sv",
+      "sha256": "aae54871df7aa4ca33504a62c53152e655602c0e18bf16c0102357c7fb55ea1b",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/top/SM_wrapper_1.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/top/cluster2L2Arbiter.sv",
+      "sha256": "0336bcfb8b8f7b5bca86b1cfe80bff9073964ad3e4179b1ccf9efe6c85ad95ab",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/top/cluster2L2Arbiter.sv"
+    },
+    {
+      "path": "src/rtl/gpgpu/top/l2Distribute.sv",
+      "sha256": "7a536af8a8c5864d6000a8fa5c4316ce1aa810b6a0a2b265d0516e7e99d56037",
+      "source_path": "designs/gpgpu_chiplets/rtl/gpgpu/top/l2Distribute.sv"
+    },
+    {
+      "path": "src/rtl/io/axi_mem_fabric_2m1s.sv",
+      "sha256": "52621734380fb799ff8653488546e2338b93a04bd8e81863c06ef3e259b50463",
+      "source_path": "designs/gpgpu_chiplets/rtl/io/axi_mem_fabric_2m1s.sv"
+    },
+    {
+      "path": "src/rtl/io/hipi_endpoint.sv",
+      "sha256": "7c2aabf1d568a8f336040f1f1a4b29361b34fc5fc6c7aa0aabbe9fb2c1d69fbf",
+      "source_path": "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv"
+    },
+    {
+      "path": "src/rtl/io/hipi_mem_cdc_bridge.sv",
+      "sha256": "8f280452ddb21b6d4d7ef756a4db66146c0266f0bbb9471669899710cf75ef24",
+      "source_path": "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv"
+    },
+    {
+      "path": "src/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "sha256": "6d3d74989f574410787a19124724308e339f9d3953f50fd20c9902428c9d5668",
+      "source_path": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv"
+    },
+    {
+      "path": "src/rtl/top/gpgpu_chiplet_top.sv",
+      "sha256": "15ebba751593185c65f9b91f2a879d444e3308d0e1ffe87d93b2e087a4fefe1a",
+      "source_path": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv"
+    }
+  ],
+  "file_count": 304,
+  "immutable": true,
+  "sealed_at": "2026-07-24T13:12:19.696507+00:00"
+}

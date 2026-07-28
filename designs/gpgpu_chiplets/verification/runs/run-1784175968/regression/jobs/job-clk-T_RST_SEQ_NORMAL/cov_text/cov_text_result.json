@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-clk-cov-text",
+  "test_id": "WP-CLK-COV-TEXT",
+  "seed": 0,
+  "backend": "verilator_coverage",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "fc6dd9557fbbdf4ff1fcda7bac356fb3d8284710c60fd3a08ccc1c7812e777d0",
+  "started_at": "2026-07-16T07:09:37.131908+00:00",
+  "ended_at": "2026-07-16T07:09:37.169388+00:00",
+  "timeout_s": 60,
+  "process_return_code": 1,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "fail",
+  "test_verdict": "fail",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

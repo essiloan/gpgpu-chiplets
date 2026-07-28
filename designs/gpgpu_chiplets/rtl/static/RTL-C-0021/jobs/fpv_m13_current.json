@@ -1,0 +1,18 @@
+{
+  "job_id": "fpv-m13-current-RTL-C-0021",
+  "tool": "jaspergold",
+  "tool_version": "2026.03",
+  "command": [
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/jg_proj_m13_rtlc0021",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/fpv_m13.tcl"
+  ],
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 900,
+  "declared_typed_status": "unknown",
+  "log_dir": "/tmp",
+  "expect_rc": 0
+}

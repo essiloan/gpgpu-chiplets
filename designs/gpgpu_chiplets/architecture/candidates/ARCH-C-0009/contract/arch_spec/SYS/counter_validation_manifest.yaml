@@ -1,0 +1,307 @@
+# counter_validation_manifest.yaml
+#
+# DERIVED cross-check list — NOT a new behavioral authority.
+# Each entry below is a reverse-verified snapshot of a safety-critical
+# timeout/retry counter whose authoritative definition lives in the owning
+# module's MAS/FSM/datapath files (listed per entry under `source_files`).
+# If this manifest and a module file ever disagree, the MODULE FILE WINS and
+# this manifest is stale and must be re-derived. This file exists only so a
+# deterministic gate (Worker C's check C23) can machine-verify the dead-counter
+# invariant across all modules from one place. Every width/threshold/comparator
+# here was grepped from the live MAS on disk (2026-07-13), NOT copied from
+# review prose.
+#
+# Round: C3K G1/G2 (2026-07-13). Produced by Worker A alongside the M03
+# recovery_drain_count_q [8:0] >= 9'd256 fix (G1 CRITICAL).
+# Round C3M (2026-07-14): added the M11 link_down_recovery_count_q entry
+# ([13:0] >= 14'd8192) alongside the G-C3L-1 CRITICAL fix (was [12:0]==8192,
+# a dead escape). C23 was generalized this round to live-cross-verify EVERY
+# entry against its module source_files (was M03/M07-only — the G-C3L-4 gap).
+
+schema_version: 1
+design_name: gpgpu_chiplets
+status: derived-validation-manifest
+round: C3K-G1-G2
+generated: "2026-07-13"
+
+# ---------------------------------------------------------------------------
+# INVARIANT (dead-counter class closure)
+# ---------------------------------------------------------------------------
+# For every UP-counter entry:
+#     2^width_bits > threshold  AND  comparator == '>='  AND
+#     saturating_no_wrap == true  AND  terminal_reachable == true.
+# A `count[N:0] == THRESHOLD` where 2^(N+1) <= THRESHOLD is a dead-counter bug
+# (the terminal value is not representable, so the escape can never fire and the
+# owning FSM can hang forever). This is the class fixed in M07, M13/M16, M02,
+# and — in this round — M03.
+#
+# DOWN-counters are a DISTINCT, inherently-safe class: they load the threshold
+# value N and decrement to 0, firing on `== 0`. 0 is ALWAYS representable and
+# ALWAYS reachable by decrement, so a down-counter is safe iff the LOAD value N
+# fits in the width (2^width_bits > N). Down-counters are recorded with
+# counter_direction: down and comparator: "==0"; the '>=' clause of the
+# invariant applies to UP-counters only.
+invariant:
+  up_counter: "2^width_bits > threshold AND comparator == '>=' AND saturating_no_wrap AND terminal_reachable"
+  down_counter: "loads threshold N, decrements to 0, fires on ==0; safe iff 2^width_bits > N (0 is always representable/reachable)"
+  dead_counter_bug: "count[N:0]==THRESHOLD where 2^(N+1)<=THRESHOLD"
+
+counters:
+  - module: M02
+    counter_reg: order_wait_count_q
+    counter_direction: up
+    width_bits: 7
+    width_msb_lsb: "[6:0]"
+    threshold: 64
+    threshold_expr: "ReleaseOrderTimeoutCycles (7'd64)"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: order_blocked_fatal_o[d] latched (StateAsserted hold; cold-POR-only clear)
+    terminal_reachable: true
+    representable: "2^7 = 128 > 64 -> PASS"
+    source_files:
+      - mas/M02_clock_reset_manager/FSM.md
+      - mas/M02_clock_reset_manager/datapath.md
+      - mas/M02_clock_reset_manager/DFT.md
+      - mas/M02_clock_reset_manager/tasks.md
+      - mas/M02_clock_reset_manager/verification.md
+      - mas/M02_clock_reset_manager/MAS.md
+
+  - module: M02
+    counter_reg: recover_retry_count_q
+    counter_direction: up
+    width_bits: 3
+    width_msb_lsb: "[2:0]"
+    threshold: 3
+    threshold_expr: "AliveRecoverMaxRetries (3'd3)"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: alive_unrecoverable_fatal_o[d] latched (fault_cause_o[1]; cold-POR-only clear)
+    terminal_reachable: true
+    representable: "2^3 = 8 > 3 -> PASS"
+    source_files:
+      - mas/M02_clock_reset_manager/FSM.md
+      - mas/M02_clock_reset_manager/datapath.md
+      - mas/M02_clock_reset_manager/DFT.md
+      - mas/M02_clock_reset_manager/tasks.md
+      - mas/M02_clock_reset_manager/verification.md
+      - mas/M02_clock_reset_manager/MAS.md
+
+  - module: M02
+    counter_reg: pll_lock_deadline_count_q
+    counter_direction: up
+    width_bits: 8
+    width_msb_lsb: "[7:0]"
+    threshold: 130
+    threshold_expr: "PLL_LOCK_MAX_REF_CYCLES (130)"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: PLL_LOCK_TIMEOUT_FATAL (pll_lock_timeout_fatal_ref_q latched); lock tested BEFORE deadline compare (lock-wins-at-exact-deadline)
+    terminal_reachable: true
+    representable: "2^8 = 256 > 130 -> PASS"
+    source_files:
+      - mas/M02_clock_reset_manager/FSM.md
+      - mas/M02_clock_reset_manager/datapath.md
+      - mas/M02_clock_reset_manager/MAS.md
+
+  - module: M02
+    counter_reg: hb_watchdog_count_q
+    counter_direction: down
+    width_bits: 5
+    width_msb_lsb: "[4:0]"
+    threshold: 16
+    threshold_expr: "reload=16 (5'b10000); fires at 0 = 16 consecutive no-toggle ref cycles"
+    comparator: "==0"
+    saturating_no_wrap: true
+    terminal_state: WD_FATAL (common_clock_loss_fatal_ref_q latched; ref_clk_i always-on domain)
+    terminal_reachable: true
+    representable: "down-counter: load 16 fits in [4:0] (2^5 = 32 > 16); fires on ==0 which is always representable/reachable -> PASS"
+    source_files:
+      - mas/M02_clock_reset_manager/FSM.md
+      - mas/M02_clock_reset_manager/datapath.md
+      - mas/M02_clock_reset_manager/MAS.md
+      - mas/M02_clock_reset_manager/verification.md
+
+  - module: M03
+    counter_reg: recovery_drain_count_q
+    counter_direction: up
+    width_bits: 9
+    width_msb_lsb: "[8:0]"
+    threshold: 256
+    threshold_expr: "RecoveryDrainTimeoutCycles (9'd256)"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: LOCKED_FAIL_STOP (fail_stop_locked_o; cold-POR-only exit); clean-drain success evaluated BEFORE timeout compare
+    terminal_reachable: true
+    representable: "2^9 = 512 > 256 -> PASS (fixed C3K G1: was [7:0]==256, a dead escape since 2^8=256 is not > 256)"
+    source_files:
+      - mas/M03_local_system_controller/MAS.md
+      - mas/M03_local_system_controller/FSM.md
+      - mas/M03_local_system_controller/datapath.md
+      - mas/M03_local_system_controller/tasks.md
+      - mas/M03_local_system_controller/verification.md
+
+  - module: M06
+    counter_reg: drain_count_q
+    counter_direction: down
+    width_bits: 7
+    width_msb_lsb: "[6:0]"
+    threshold: 64
+    threshold_expr: "DRAIN_TIMEOUT_CYCLES = 64 (reload); decrement-on-stay; fires at ==0 && !quiescent"
+    comparator: "==0"
+    saturating_no_wrap: true
+    terminal_state: FATAL_DRAIN_STUCK (fatal_drain_stuck_o; cold-POR-only exit)
+    terminal_reachable: true
+    representable: "down-counter: load 64 fits in [6:0] (2^7 = 128 > 64); fires on ==0 which is always representable/reachable -> PASS"
+    source_files:
+      - mas/M06_ctrl_ingress_mux/datapath.md
+      - mas/M06_ctrl_ingress_mux/tasks.md
+      - mas/M06_ctrl_ingress_mux/MAS.md
+      - mas/M06_ctrl_ingress_mux/verification.md
+
+  - module: M07
+    counter_reg: watchdog_count_q
+    counter_direction: up
+    width_bits: 9
+    width_msb_lsb: "[8:0]"
+    threshold: 256
+    threshold_expr: "WATCHDOG_TIMEOUT (9'd256), per-slave (2 instances)"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: TIMEOUT_FAULT (DECERR to master; first-fault 0x67 CTRL_FABRIC_WATCHDOG)
+    terminal_reachable: true
+    representable: "2^9 = 512 > 256 -> PASS (hardened C3H F-06: was [7:0]==256 dead escape)"
+    source_files:
+      - mas/M07_axil_ctrl_fabric_1m2s/FSM.md
+      - mas/M07_axil_ctrl_fabric_1m2s/datapath.md
+      - mas/M07_axil_ctrl_fabric_1m2s/tasks.md
+      - mas/M07_axil_ctrl_fabric_1m2s/verification.md
+      - mas/M07_axil_ctrl_fabric_1m2s/MAS.md
+      - mas/M07_axil_ctrl_fabric_1m2s/DFT.md
+
+  - module: M09
+    counter_reg: epoch_drain_count_q
+    counter_direction: up
+    width_bits: 16
+    width_msb_lsb: "[15:0]"
+    threshold: 1088
+    threshold_expr: "M09_DRAIN_TIMEOUT_CYCLES = 1088 (1055 modeled worst case + 33 impl margin); per-side; counter-from-0, drain_empty-before-compare"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: EPOCH_FATAL (epoch_handoff_fatal_o; poison in-flight + stale-drop; cold-POR-only exit)
+    terminal_reachable: true
+    representable: "2^16 = 65536 > 1088 -> PASS"
+    source_files:
+      - mas/M09_gpgpu_mem_cdc_bridge/FSM.md
+      - mas/M09_gpgpu_mem_cdc_bridge/MAS.md
+      - mas/M09_gpgpu_mem_cdc_bridge/tasks.md
+      - mas/M09_gpgpu_mem_cdc_bridge/verification.md
+      - mas/M09_gpgpu_mem_cdc_bridge/DFT.md
+
+  - module: M10
+    counter_reg: count_q
+    counter_direction: up
+    width_bits: 11
+    width_msb_lsb: "[10:0]"
+    threshold: 1024
+    threshold_expr: "FABRIC_TIMEOUT = 1024 (per-slot service-timeout watchdog); counter-from-0; freeze-on-first-terminal (RVA-10)"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: TIMEOUT/SYNTH_FROZEN (fabric_fatal_cause_o==3'b011 service-timeout; slot.frozen latched)
+    terminal_reachable: true
+    representable: "2^11 = 2048 > 1024 -> PASS (L-03 C3G: 11-bit min, >= compare)"
+    source_files:
+      - mas/M10_axi_mem_fabric_2m1s/FSM.md
+      - mas/M10_axi_mem_fabric_2m1s/tasks.md
+      - mas/M10_axi_mem_fabric_2m1s/verification.md
+      - mas/M10_axi_mem_fabric_2m1s/MAS.md
+
+  - module: M10
+    counter_reg: wstall_count_q
+    counter_direction: up
+    width_bits: 9
+    width_msb_lsb: "[8:0]"
+    threshold: 256
+    threshold_expr: "WLASTStallTimeout = 256 (per-slot WLAST-stall watchdog); counter-from-0; freeze-on-first-terminal (RVA-10)"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: SYNTH_FROZEN/WLAST_DONE force (fabric_fatal_cause_o==3'b011 WLAST-stall SLVERR; slot.frozen latched)
+    terminal_reachable: true
+    representable: "2^9 = 512 > 256 -> PASS (L-03 C3G: 9-bit min, >= compare)"
+    source_files:
+      - mas/M10_axi_mem_fabric_2m1s/FSM.md
+      - mas/M10_axi_mem_fabric_2m1s/verification.md
+
+  - module: M12
+    counter_reg: epoch_drain_count_q
+    counter_direction: up
+    width_bits: 16
+    width_msb_lsb: "[15:0]"
+    threshold: 1088
+    threshold_expr: "M12_DRAIN_TIMEOUT_CYCLES = 1088 (identical to M09; same M10 scoreboard bottleneck); per-side; counter-from-0, drain_empty-before-compare"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: EPOCH_FATAL (epoch_handoff_fatal_o; poison in-flight + stale-drop incl deep W/R FIFOs; cold-POR-only exit)
+    terminal_reachable: true
+    representable: "2^16 = 65536 > 1088 -> PASS"
+    source_files:
+      - mas/M12_hipi_mem_cdc_bridge/FSM.md
+      - mas/M12_hipi_mem_cdc_bridge/MAS.md
+      - mas/M12_hipi_mem_cdc_bridge/tasks.md
+
+  - module: M13
+    counter_reg: epoch_drain_count_q
+    counter_direction: up
+    width_bits: 6
+    width_msb_lsb: "[5:0]"
+    threshold: 32
+    threshold_expr: "EpochHandoffDrainTimeoutCycles (6'd32); AND mailbox NOT drained this cycle"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: EPOCH_FATAL (epoch_handoff_fatal_o pulse; first-fault drain_timeout)
+    terminal_reachable: true
+    representable: "2^6 = 64 > 32 -> PASS (hardened C3F: was [4:0]==32 dead escape)"
+    source_files:
+      - mas/M13_hipi_ctrl_cdc_bridge/FSM.md
+      - mas/M13_hipi_ctrl_cdc_bridge/verification.md
+      - mas/M13_hipi_ctrl_cdc_bridge/datapath.md
+      - mas/M13_hipi_ctrl_cdc_bridge/tasks.md
+      - mas/M13_hipi_ctrl_cdc_bridge/MAS.md
+
+  - module: M16
+    counter_reg: drain_abort_count_q
+    counter_direction: up
+    width_bits: 6
+    width_msb_lsb: "[5:0]"
+    threshold: 32
+    threshold_expr: "JtagEpochHandoffDrainTimeoutCycles (6'd32); AND NOT clean-abort this cycle"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: FATAL (epoch_handoff_fatal_o pulse; first-fault drain_timeout)
+    terminal_reachable: true
+    representable: "2^6 = 64 > 32 -> PASS (hardened C3F: was [4:0]==32 dead escape)"
+    source_files:
+      - mas/M16_jtag_tap_debug_gateway/FSM.md
+      - mas/M16_jtag_tap_debug_gateway/verification.md
+      - mas/M16_jtag_tap_debug_gateway/DFT.md
+      - mas/M16_jtag_tap_debug_gateway/tasks.md
+      - mas/M16_jtag_tap_debug_gateway/datapath.md
+      - mas/M16_jtag_tap_debug_gateway/MAS.md
+
+  - module: M11
+    counter_reg: link_down_recovery_count_q
+    counter_direction: up
+    width_bits: 14
+    width_msb_lsb: "[13:0]"
+    threshold: 8192
+    threshold_expr: "LINK_DOWN_RECOVERY_TIMEOUT (14'd8192 clk_hipi cycles = 16.384 us @ 500 MHz); starts at 0 on LINK_DOWN entry, +1 per clk_hipi w/o recovery"
+    comparator: ">="
+    saturating_no_wrap: true
+    terminal_state: FATAL (LINK_DOWN timeout -> first-fault; cold-POR-only clear); sideband re-alive + retrain success tested BEFORE timeout compare
+    terminal_reachable: true
+    representable: "2^14 = 16384 > 8192 -> PASS (fixed C3M G-C3L-1: was [12:0]==8192, a dead escape since 2^13=8192 is not > 8192 and == on an up-counter could never fire)"
+    source_files:
+      - mas/M11_hipi_endpoint/MAS.md
+      - mas/M11_hipi_endpoint/FSM.md
+      - mas/M11_hipi_endpoint/verification.md
+      - mas/M11_hipi_endpoint/tasks.md

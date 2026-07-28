@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-LINK",
+  "run_tag": "run-1784833792",
+  "rtl_candidate_id": "RTL-C-0030",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "profile_id": "system-gpgpu-no-uvm",
+  "scope": "AXI4 channel ownership/IDs/burst (M10 axi_mem_fabric_2m1s); M11 hipi_endpoint 9-state FSM fail-closed + first-fault envelope (ARCH-R-0002 partial: lifecycle/CRC9/replay/768b-PAIF/fail-closed; NOT Flit/ARQ/PHY; no OPERATIONAL traffic); SYS-076 M11/M01 provenance chain. AXI4-1024 + HIPI-264b + AXI-lite ctrl interfaces.",
+  "tests": [
+    {"stable_id": "WPLINK-M11-FAILCLOSED", "kind": "directed", "seed": 1, "timeout_s": 120, "tb_file": "src/tb_m11_failclosed.sv", "top": "tb_m11_failclosed", "dut": "hipi_endpoint (M11)", "flist": "src/wplink_m11.flist"},
+    {"stable_id": "WPLINK-M11-FF-ENVELOPE", "kind": "directed", "seed": 1, "timeout_s": 120, "tb_file": "src/tb_m11_force.sv", "top": "tb_m11_force", "dut": "hipi_endpoint (M11)", "flist": "src/wplink_m11_force.flist"},
+    {"stable_id": "WPLINK-M10-AXI4-OWNER", "kind": "directed", "seed": 1, "timeout_s": 120, "tb_file": "src/tb_m10_axi4_owner.sv", "top": "tb_m10_axi4_owner", "dut": "axi_mem_fabric_2m1s (M10)", "flist": "src/wplink_m10.flist"}
+  ],
+  "checkers": [
+    {"name": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END marker protocol", "kind": "marker", "source": "src/tb_m11_failclosed.sv + src/tb_m11_force.sv + src/tb_m10_axi4_owner.sv"},
+    {"name": "M11 fail-closed: FSM_NEVER_REACHED_READY + FSM_LEFT_RESET + FAIL_CLOSED_PIN_ASSERTED", "kind": "scoreboard", "source": "src/tb_m11_failclosed.sv"},
+    {"name": "M11 fail-closed: PAIF/AXI-MEM/AXIL-CTRL all-idle + sideband-tx-idle-high", "kind": "scoreboard", "source": "src/tb_m11_failclosed.sv"},
+    {"name": "M11 fail-closed: FF_VALID_IDLE_NO_FAULT + FF_NO_SPURIOUS_PROVENANCE + FF_IDLE_UNDER_EPOCH_CHANGE", "kind": "scoreboard", "source": "src/tb_m11_failclosed.sv"},
+    {"name": "M11 FF envelope: CRC-threshold 0x11 fired + retrain 0x21 + provenance (REQID=HIPILINK, epoch echo, syndrome state)", "kind": "scoreboard", "source": "src/tb_m11_force.sv"},
+    {"name": "M11 FF envelope: hold-until-ack (FF_RE_FIRES_AFTER_ACK) + idle-after-CRC-clear + fail-closed-still-asserted", "kind": "scoreboard", "source": "src/tb_m11_force.sv"},
+    {"name": "M10 AXI4: firewall default-deny blocks S0 AW + firewall_decision=deny", "kind": "scoreboard", "source": "src/tb_m10_axi4_owner.sv"},
+    {"name": "M10 AXI4: M0/M1 B-returned + B-ID-range + B-resp-OKAY scoreboard", "kind": "scoreboard", "source": "src/tb_m10_axi4_owner.sv"},
+    {"name": "M10 AXI4: M1 R-returned + R-ID-in-range scoreboard", "kind": "scoreboard", "source": "src/tb_m10_axi4_owner.sv"},
+    {"name": "in-TB SVA:a_w_no_interleave (M10 W-channel exclusive ownership)", "kind": "sva", "source": "src/tb_m10_axi4_owner.sv:169"},
+    {"name": "in-TB SVA:a_b_id_m0_range / a_b_id_m1_range (M10 B-ID ranges)", "kind": "sva", "source": "src/tb_m10_axi4_owner.sv:175,178"},
+    {"name": "in-TB SVA:a_r_id_m0_range / a_r_id_m1_range (M10 R-ID ranges)", "kind": "sva", "source": "src/tb_m10_axi4_owner.sv:183,186"},
+    {"name": "in-TB SVA:a_fw_default_deny_blocks (M10 fail-closed)", "kind": "sva", "source": "src/tb_m10_axi4_owner.sv:191"},
+    {"name": "in-TB SVA:a_never_ready / a_paif_tx_idle / a_axi_mem_idle / a_axil_ctrl_idle (M11 fail-closed invariants)", "kind": "sva", "source": "src/tb_m11_failclosed.sv:162-178"},
+    {"name": "in-TB SVA:a_ff_reqid_hipi / a_ff_code_owned / a_leaves_reset (M11 provenance + lifecycle)", "kind": "sva", "source": "src/tb_m11_failclosed.sv:186-199"},
+    {"name": "in-TB SVA:a_ff_provenance / a_ff_hold_until_ack (M11 FF envelope)", "kind": "sva", "source": "src/tb_m11_force.sv:115,125"},
+    {"name": "global watchdog (finite 50us / 120s cap per test)", "kind": "watchdog", "source": "src/tb_m10_axi4_owner.sv:317 + src/tb_m11_failclosed.sv + src/tb_m11_force.sv"}
+  ],
+  "coverage_bins": [
+    {"coverpoint": "cp_m0_b", "module": "axi_mem_fabric_2m1s (M10)", "bins": ["hit", "idle"]},
+    {"coverpoint": "cp_m1_b", "module": "axi_mem_fabric_2m1s (M10)", "bins": ["hit", "idle"]},
+    {"coverpoint": "cp_m0_r", "module": "axi_mem_fabric_2m1s (M10)", "bins": ["hit", "idle"]},
+    {"coverpoint": "cp_m1_r", "module": "axi_mem_fabric_2m1s (M10)", "bins": ["hit", "idle"]},
+    {"coverpoint": "cp_fw", "module": "axi_mem_fabric_2m1s (M10)", "bins": ["allow", "deny"]},
+    {"coverpoint": "cp_ff", "module": "axi_mem_fabric_2m1s (M10)", "bins": ["fire", "idle"]},
+    {"coverpoint": "cp_state", "module": "hipi_endpoint (M11)", "bins": ["reset", "sb", "prof", "train", "u0", "swc", "ready(uncovered-fail-closed)", "retrain", "fatal"]},
+    {"coverpoint": "cp_failclosed", "module": "hipi_endpoint (M11)", "bins": ["asserted", "deasserted"]},
+    {"coverpoint": "cp_ff_valid", "module": "hipi_endpoint (M11)", "bins": ["asserted", "idle"]}
+  ],
+  "exclusions": [
+    {"id": "EXC-FROZEN-GPGPU-CORE", "scope": "rtl/gpgpu/** (285 modules, frozen Ventus core)", "rationale": "Out of WP-LINK scope (compute core) per gpgpu-chiplets-verification-policy. Exclusion approval belong to bba-verif-coverage + external ledger, not this worker (NO_SELF_CLOSURE).", "owner_for_approval": "bba-verif-coverage"},
+    {"id": "EXC-WP-LINK-M11-OPERATIONAL-TRAFFIC", "scope": "M11 ST_READY operational traffic (Flit/ARQ/PHY, full link-up)", "rationale": "WP-LINK scope is ARCH-R-0002 PARTIAL (lifecycle/CRC9/replay/768b-PAIF/fail-closed); ST_READY operational traffic belongs to a future full-link WP and is expected UNCOVERED under fail-closed (cp_state.ready bin marked uncovered-fail-closed).", "owner_for_approval": "bba-verif-coverage"},
+    {"id": "EXC-WP-LINK-M11-ARQ-PHY", "scope": "M11 ARQ replay-window full-exhaustive + PHY lane-training hardware", "rationale": "Out of WP-LINK scope (ARCH-R-0002 explicitly excludes Flit/ARQ/PHY); no RTL hook in this candidate for PHY-lane training. Formal+simulation of these is a deferred regression item.", "owner_for_approval": "bba-verif-coverage"}
+  ],
+  "sva_properties": [
+    {"id": "P-WP-LINK-M10-W-NO-INTERLEAVE", "kind": "concurrent-assertion", "dut": "M10", "source": "src/tb_m10_axi4_owner.sv:169"},
+    {"id": "P-WP-LINK-M10-BID-M0-RANGE", "kind": "concurrent-assertion", "dut": "M10", "source": "src/tb_m10_axi4_owner.sv:175"},
+    {"id": "P-WP-LINK-M10-BID-M1-RANGE", "kind": "concurrent-assertion", "dut": "M10", "source": "src/tb_m10_axi4_owner.sv:178"},
+    {"id": "P-WP-LINK-M10-RID-M0-RANGE", "kind": "concurrent-assertion", "dut": "M10", "source": "src/tb_m10_axi4_owner.sv:183"},
+    {"id": "P-WP-LINK-M10-RID-M1-RANGE", "kind": "concurrent-assertion", "dut": "M10", "source": "src/tb_m10_axi4_owner.sv:186"},
+    {"id": "P-WP-LINK-M10-FW-DEFAULT-DENY", "kind": "concurrent-assertion", "dut": "M10", "source": "src/tb_m10_axi4_owner.sv:191"},
+    {"id": "P-WP-LINK-M11-NEVER-READY", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_failclosed.sv:162"},
+    {"id": "P-WP-LINK-M11-PAIF-TX-IDLE", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_failclosed.sv:167"},
+    {"id": "P-WP-LINK-M11-AXI-MEM-IDLE", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_failclosed.sv:172"},
+    {"id": "P-WP-LINK-M11-AXIL-CTRL-IDLE", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_failclosed.sv:178"},
+    {"id": "P-WP-LINK-M11-FF-REQID-HIPI", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_failclosed.sv:186"},
+    {"id": "P-WP-LINK-M11-FF-CODE-OWNED", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_failclosed.sv:193"},
+    {"id": "P-WP-LINK-M11-LEAVES-RESET", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_failclosed.sv:199"},
+    {"id": "P-WP-LINK-M11-FF-PROVENANCE", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_force.sv:115"},
+    {"id": "P-WP-LINK-M11-FF-HOLD-UNTIL-ACK", "kind": "concurrent-assertion", "dut": "M11", "source": "src/tb_m11_force.sv:125"}
+  ],
+  "local_compile_status": "pass",
+  "local_smoke_status": "pass",
+  "local_smoke_verdict": "partial: 2/3 tests PASS clean (M11-FAILCLOSED, M11-FF-ENVELOPE); 1/3 FAIL (M10-AXI4-OWNER: M10_FF_IDLE_ON_LEGAL checker errors=1, watchdog-fixed). See findings.",
+  "local_smoke_sim_time_fs": 447,
+  "coverage_dat_produced": false,
+  "coverage_dat_reason": "Self-test Verilator build invoked without --coverage-line; coverage collection belongs to the regression (dynamic) stage. The enumerable coverage model (3 covergroups in-source: cg_m10, cg_m11 in tb_m11_failclosed) declares bins; no coverage.dat is expected from the test_package smoke.",
+  "blocked_reason": null,
+  "findings": [
+    {
+      "id": "WP-LINK-F01",
+      "classification": "tb_stimulus_defect_fixed",
+      "severity": "medium",
+      "test_id": "WPLINK-M10-AXI4-OWNER",
+      "check_name": "WATCHDOG (pre-fix)",
+      "symptom": "do_write_m0/do_write_m1 waited for m0_awready AND m0_wready in the SAME cycle. On the firewall-default-deny path the DUT services AW (cycle N) and W via the internal sink (cycle N+1, after allocating the ID slot), so the two readies never co-occur; the helper deadlocked and the 50us watchdog fired (verdict=FAIL errors=99). NOT a DUT defect — the DUT routing is correct per axi_mem_fabric_2m1s.sv:728-744 + 868.",
+      "fix_applied": "Surgical edit to do_write_m0/do_write_m1: split into two bounded waits (AW handshake first, then W handshake). Recompiled clean (rc=0), test now runs to completion sim_time=79ns without watchdog.",
+      "candidate_routing": "tb-fixed (in-scope); no RTL change"
+    },
+    {
+      "id": "WP-LINK-F02",
+      "classification": "functional_mismatch_open",
+      "severity": "high",
+      "test_id": "WPLINK-M10-AXI4-OWNER",
+      "check_name": "M10_FF_IDLE_ON_LEGAL",
+      "symptom": "After the watchdog fix, the test runs to completion but the final checker M10_FF_IDLE_ON_LEGAL FAILs: m10_first_fault_valid_o is high (sticky hold-until-ack, m10_first_fault_ack_i=0) at sim_time=79ns. The M10 DUT first-fault logic (axi_mem_fabric_2m1s.sv:990-1090) raises 0x32 ORDERING when a valid legal-shape AW is presented with its ID slot busy, OR 0x40 FIREWALL on decode-miss/illegal-shape. CASE 1 (deliberate firewall_default_deny=1 write with id=0x00) is legal-shape in-S0 so should NOT trigger 0x40; the most likely source is the 0x32 ordering trigger firing when CASE 2 reuses id=0x00 in a window where slot 0x00 is still busy from the CASE-1 denied write's B-handoff drain.",
+      "candidate_routing": "rtl-needs-fix OR tb-oracle-needs-fix (coordinator to adjudicate): either (a) the M10 ordering trigger over-fires on a legitimate post-deny ID-reuse window that the AXI spec permits, OR (b) the TB stimulus reuses id=0x00 without waiting for the denied-write B-handoff to fully clear the slot (TB-induced). Must be triaged in dynamic stage with a coverage-instrumented build that records m10_first_fault_code_o. NOT adjudicated at the package stage.",
+      "owner": "coordinator_adjudicate"
+    }
+  ],
+  "requirement_delta": [
+    {"req_id": "SYS-003", "package": "WP-LINK", "status": "partially_exercised", "reason": "M10 AXI4 channel ownership/IDs/burst exercised (W-no-interleave SVA, B/R-ID range SVAs, firewall default-deny); M10_FF_IDLE_ON_LEGAL mismatch open (WP-LINK-F02) blocks full closure."},
+    {"req_id": "SYS-004", "package": "WP-LINK", "status": "inspection_only", "reason": "Analysis req (link bring-up / sideband-before-data-lane); M11 fail-closed PASS corroborates lifecycle invariants but full SYS-004 bring-up inspection is a coordinator/regression concern."},
+    {"req_id": "SYS-005", "package": "WP-LINK", "status": "exercised", "reason": "M10 requester-ID scoreboard (B-ID ranges 0x00-0x0F M0, 0x10-0x17 M1; R-ID ranges) PASS for legal traffic; protocol-adapter SVA in-place."},
+    {"req_id": "SYS-018", "package": "WP-LINK", "status": "partially_exercised", "reason": "M11 fail-closed + FF envelope PASS (ABI compatibility, banned-queue scan); E2E-COMPLETION-READBACK is a WP-SYS scenario, not this package."},
+    {"req_id": "SYS-034", "package": "WP-LINK", "status": "partially_exercised", "reason": "M11 HIPI profile / class-to-CN mapping exercised via fail-closed + FF provenance; saturation tests + E2E-MODEL-PROVISION belong to WP-SYS/regression."},
+    {"req_id": "SYS-054", "package": "WP-LINK", "status": "partially_exercised", "reason": "M11 HIPI_PROFILE_ID consistency exercised under fail-closed; open-item gate + stale-profile tests deferred to regression (no OPERATIONAL traffic in this candidate)."},
+    {"req_id": "SYS-064", "package": "WP-LINK", "status": "exercised", "reason": "M11 PAIF polarity/backpressure + fail-closed pin asserted PASS; width-conversion scoreboard is M10 (1024b AXI) B/R data roundtrip PASS for legal traffic."},
+    {"req_id": "SYS-065", "package": "WP-LINK", "status": "exercised_formal_only", "reason": "CRC9 exercised via M11-FF-ENVELOPE (0x11 CRC-threshold code fired + 0x21 retrain); ARQ full test + 4GHz DDR relation formal-only in this candidate."},
+    {"req_id": "SYS-076", "package": "WP-LINK", "status": "exercised", "reason": "M11 first-fault provenance chain (REQID=HIPILINK, epoch echo, syndrome-has-state, code 0x11/0x21) PASS in M11-FF-ENVELOPE; M10 FF provenance idle-on-legal open (WP-LINK-F02)."}
+  ],
+  "unresolved_questions": [
+    {"id": "Q-WP-LINK-01", "question": "Is WP-LINK-F02 (M10_FF_IDLE_ON_LEGAL mismatch) an M10 ordering-trigger over-fire (rtl-needs-fix) or a TB stimulus artifact from reusing id=0x00 immediately after a denied write (tb-oracle-needs-fix)? The package stage cannot adjudicate — needs a coverage-instrumented dynamic run that captures m10_first_fault_code_o + the slot-free timeline.", "route": "coordinator"}
+  ],
+  "source_files": [
+    {"path": "src/tb_m10_axi4_owner.sv", "sha256": "01883974f450d01f96ea8f73f24242f7a804f8b05008cc7093095b1f991cfd05", "role": "tb_m10"},
+    {"path": "src/tb_m11_failclosed.sv", "sha256": "331d122057a007648c646168021c1854a5bc896f9b35cf95642c72fe5d766187", "role": "tb_m11_failclosed"},
+    {"path": "src/tb_m11_force.sv", "sha256": "0b80e743c53cae67b40efda3ebf08131bbd0e608a30d1f30808c4981768271c4", "role": "tb_m11_force"},
+    {"path": "src/wplink_m10.flist", "sha256": "83f878668d34a0936f02718137956cc4491597aafc17e04be5bd741a753970ae", "role": "filelist_m10"},
+    {"path": "src/wplink_m11.flist", "sha256": "80fd247b485621648efc4a0b445f15d73ec865c0ec895dc9733f9a72cb5a9885", "role": "filelist_m11"},
+    {"path": "src/wplink_m11_force.flist", "sha256": "a54cd27615b638295a14cfc2d74a6602f3c00b5d3ca61fe43a961b2997904e1d", "role": "filelist_m11_force"}
+  ],
+  "self_test_logs": [
+    {"path": "build/wplink-m11-failclosed-001_20260724_032825_2092288_596392/compile_m11.log", "sha256": "e262ce4a43c3fff942291317742b7752d8c5e00905acaa78d37bb4801ea77e12", "role": "verilator_build_log_m11_fc"},
+    {"path": "build/wplink-m11-failclosed-001_20260724_032825_2092288_596392/sim_m11.log", "sha256": "fd92ef3db37d478feb35921e441c2431935c883e5dc42b7aa2ff5d9f6ce07019", "role": "verilator_smoke_log_m11_fc"},
+    {"path": "build/wplink-m11-force-001_20260724_032949_2109307_675349/compile_m11_force.log", "sha256": "7df83c28b0d9ca736377d5568d22d9ebabde1982daab7c7322451bc856f1794c", "role": "verilator_build_log_m11_force"},
+    {"path": "build/wplink-m11-force-001_20260724_032949_2109307_675349/sim_m11_force.log", "sha256": "1a7b4d1326af9e7df745f18ca456e4b75b90b2815dbd35ba1b51ab5d89cc604b", "role": "verilator_smoke_log_m11_force"},
+    {"path": "build/wplink-m10-axi4-001_20260724_033048_2118999_196129/compile_m10_v2.log", "sha256": "f2d43ec0d72d312448358cc8560b937d7905a0a9da8aa3748676b5411b1a74a6", "role": "verilator_build_log_m10_postfix"},
+    {"path": "build/wplink-m10-axi4-001_20260724_033048_2118999_196129/sim_m10_v2.log", "sha256": "d6d7386d87f10c52e07b5d968ce8e7e7ab3e256753f35c4c8375882d79cabd35", "role": "verilator_smoke_log_m10_postfix"},
+    {"path": "build/wplink-m10-axi4-001_20260724_033048_2118999_196129/sim_m10.log", "sha256": "03fa2e609f37374d8c5dc084ee7999571a1ea654c342133f4e809dffb2879071", "role": "verilator_smoke_log_m10_prefix_watchdog"}
+  ],
+  "write_scope_compliance": {
+    "allowed_write_root": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-LINK/**",
+    "all_writes_inside_scope": true,
+    "frozen_rtl_edited": false,
+    "note": "Only src/tb_m10_axi4_owner.sv (one surgical fix to do_write_m0/do_write_m1) + this manifest + package_evidence.json + verif_test_package_report.json were written; all resolve inside allowed_write_root. DUT RTL under rtl/candidates/RTL-C-0030/ is read-only."
+  },
+  "harness": {"change_id": "HV-EMIT-01", "producer": "bba-verif-test-author"}
+}

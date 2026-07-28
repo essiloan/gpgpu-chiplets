@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synthesis_flow_state.schema.json",
+  "title": "Synthesis Flow State (cadence_harness)",
+  "description": "The mutable snapshot of one synthesis run, written ONLY by synth_state.py (atomic: fcntl.flock + fsync + os.replace). Located at designs/<name>/synthesis/synthesis_flow_state.json (parallel to designs/<name>/pd/pd_flow_state.json so hooks can discover it — a deliberate, documented deviation from refactor plan §10.2's runs/<run_tag>/ layout, chosen for hook discoverability parity with PD). Agents/hooks never Edit this file directly; the event journal is the durable record and this snapshot is rebuilt from it. Synthesis refactor plan §11.2.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["flow_id", "design_name", "profiles", "status", "design_iteration_count", "stages", "event_journal"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "flow_id": {"type": "string", "minLength": 1, "description": "SYN-<design>-<timestamp>."},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "run_tag": {"type": ["string", "null"]},
+    "profiles": {
+      "type": "object",
+      "description": "Orthogonal claim axes (refactor plan §4.19). Each axis is gated independently — a DFT research status never substitutes for power/timing evidence.",
+      "required": ["functional", "timing", "power", "low_power", "dft", "release_claim"],
+      "properties": {
+        "functional": {"type": "string", "enum": ["research-functional"]},
+        "timing": {"type": "string", "enum": ["synth-tt-setup-hold", "synth-ss-tt-ff-setup-hold"]},
+        "power": {"type": "string", "enum": ["vectorless-estimate", "activity-driven"]},
+        "low_power": {"type": "string", "enum": ["clock-gating-only", "power-intent"]},
+        "dft": {"type": "string", "enum": ["architecture-readiness", "production-test"]},
+        "release_claim": {"type": "string", "enum": ["ready-for-pd-research", "synthesis-ppa-closed"]}
+      }
+    },
+    "status": {"type": "string", "enum": ["INIT", "PREFLIGHT_OK", "CONSTRAINTS_READY", "CDC_CLEAN", "CANDIDATE_RUNNING", "CANDIDATE_READY", "RELEASE_CANDIDATE_READY", "EVALUATION_RUNNING", "CANDIDATE_REJECTED", "CANDIDATE_ACCEPTED", "RELEASE_READY", "GATE_PASSED", "READY_FOR_PD", "ESCALATED", "running", "passed", "failed", "blocked"], "description": "FSM top-level status (refactor plan §11.1). The lifecycle states are INIT→PREFLIGHT_OK→CONSTRAINTS_READY→CDC_CLEAN→CANDIDATE_RUNNING→CANDIDATE_READY→RELEASE_CANDIDATE_READY→EVALUATION_RUNNING→{CANDIDATE_REJECTED|CANDIDATE_ACCEPTED}→RELEASE_READY→GATE_PASSED→READY_FOR_PD, with CANDIDATE_REJECTED→CANDIDATE_RUNNING (budget remains) or →ESCALATED. The legacy monolithic flow may carry the plain running/passed/failed/blocked aliases."},
+    "constraint_revision": {"type": ["string", "null"], "description": "sha256 of the accepted constraint package; a change invalidates candidates+DFT+LEC+STA+power (refactor plan §11.4)."},
+    "active_logic_candidate_id": {"type": ["string", "null"], "description": "SYN-LCxxxx under evaluation."},
+    "active_release_candidate_id": {"type": ["string", "null"], "description": "SYN-RCxxxx under evaluation."},
+    "accepted_release_candidate_id": {"type": ["string", "null"], "description": "SYN-RCxxxx that passed fan-in; promoted by release."},
+    "design_iteration_count": {"type": "integer", "minimum": 0, "description": "New candidates with a different strategy/input vector. Consumes the 6-candidate budget (refactor plan §13.2). Only the coordinator increments this."},
+    "design_iteration_limit": {"type": "integer", "minimum": 1, "default": 6, "description": "Total candidate budget. Explicitly the TOTAL candidate count, not 1+6 (refactor plan §13.2 resolves the prior contract ambiguity)."},
+    "global_feedback_count": {"type": "integer", "minimum": 0, "description": "Returns to architecture/RTL/verification. Uses the global budget (≤10)."},
+    "tool_retries": {
+      "type": "object",
+      "description": "Per-stage same-input tool/setup/parser retry counters (refactor plan §13.1). These do NOT consume the design-iteration budget.",
+      "properties": {
+        "constraints": {"type": "integer", "minimum": 0}, "cdc": {"type": "integer", "minimum": 0},
+        "implementation": {"type": "integer", "minimum": 0}, "dft": {"type": "integer", "minimum": 0},
+        "equivalence": {"type": "integer", "minimum": 0}, "timing": {"type": "integer", "minimum": 0},
+        "power": {"type": "integer", "minimum": 0}
+      }
+    },
+    "stages": {
+      "type": "object",
+      "description": "Per-stage status. Each value is {status, report?, logic_candidate_id?, release_candidate_id?, constraint_revision?}.",
+      "properties": {
+        "constraints": {"type": "object"}, "cdc": {"type": "object"}, "implementation": {"type": "object"},
+        "dft": {"type": "object"}, "equivalence": {"type": "object"}, "timing": {"type": "object"},
+        "power": {"type": "object"}, "release": {"type": "object"}
+      }
+    },
+    "invalidated": {"type": "array", "description": "Append-only invalidation records produced when an upstream input changes (refactor plan §11.4).", "items": {"type": "object"}},
+    "event_journal": {"type": "string", "description": "Path to the append-only events.jsonl (the durable truth; this snapshot is rebuilt from it)."},
+    "capability_manifest": {"type": ["string", "null"], "description": "Path to synthesis_capability_manifest.json frozen at preflight."},
+    "last_updated": {"type": ["string", "null"]}
+  }
+}

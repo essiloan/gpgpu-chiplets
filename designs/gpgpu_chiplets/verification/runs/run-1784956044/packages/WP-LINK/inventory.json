@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-LINK",
+  "run_tag": "run-1784956044",
+  "generated_at": "2026-07-25T05:40:00Z",
+  "tests": [
+    {"test_id": "WPLINK-M10-AXI4-OWNER",     "kind": "directed", "top": "tb_m10_axi4_owner",           "dut": "axi_mem_fabric_2m1s (M10)",      "is_mutation": false, "seed": 1, "checks": 19, "verdict": "pass"},
+    {"test_id": "WPLINK-M11-FAILCLOSED",     "kind": "directed", "top": "tb_m11_failclosed",           "dut": "hipi_endpoint (M11)",            "is_mutation": false, "seed": 1, "checks": 16, "verdict": "pass"},
+    {"test_id": "WPLINK-M11-FF-ENVELOPE",    "kind": "directed", "top": "tb_m11_force",                "dut": "hipi_endpoint (M11)",            "is_mutation": false, "seed": 1, "checks": 12, "verdict": "pass"},
+    {"test_id": "WPLINK-M13-CDC-B2B",        "kind": "directed", "top": "tb_m13_cdc_b2b",              "dut": "hipi_ctrl_cdc_bridge (M13)",     "is_mutation": false, "seed": 1, "checks": 12, "verdict": "pass"},
+    {"test_id": "WPLINK-HIPI-ENDPOINT",      "kind": "directed", "top": "tb_hipi_endpoint",            "dut": "hipi_endpoint (M11) C9-on-C31",  "is_mutation": false, "seed": 0, "checks": 60, "verdict": "pass"},
+    {"test_id": "WPLINK-M11-MUT-FLITCORRUPT","kind": "directed", "top": "tb_m11_mutation_flitcorrupt", "dut": "hipi_endpoint (M11)",            "is_mutation": true,  "seed": 1, "checks": 2,  "verdict": "pass", "mutation_caught": true},
+    {"test_id": "WPLINK-M13-MUT-SRCIDLE",    "kind": "directed", "top": "tb_m13_mutation_srcidle",     "dut": "hipi_ctrl_cdc_bridge (M13)",     "is_mutation": true,  "seed": 1, "checks": 3,  "verdict": "fail", "mutation_caught": false}
+  ],
+  "checkers": [
+    {"component": "tb_m10_axi4_owner:axi4_bchannel_scoreboard",      "checks": 19, "verdict": "pass"},
+    {"component": "tb_m11_failclosed:failclosed_fsm_scoreboard",     "checks": 16, "verdict": "pass"},
+    {"component": "tb_m11_force:ff_envelope_scoreboard",             "checks": 12, "verdict": "pass"},
+    {"component": "tb_m13_cdc_b2b:cdc_b2b_scoreboard",               "checks": 11, "verdict": "pass"},
+    {"component": "tb_m13_cdc_b2b:SVA a_no_spurious_ff_at_handshake","checks": 1,  "verdict": "pass", "note": "DID NOT FIRE FAIL on legal production traffic; scope-corrected to handshake-event form"},
+    {"component": "tb_m13_cdc_b2b:SVA a_b_resp_okay",                "checks": 1,  "verdict": "pass"},
+    {"component": "tb_m13_cdc_b2b:cover c_handshake_observed",       "checks": 1,  "verdict": "pass", "note": "non-vacuous proof"},
+    {"component": "tb_m13_cdc_b2b:WATCHDOG",                          "checks": 0,  "verdict": "pass"},
+    {"component": "tb_hipi_endpoint:hipi_endpoint_suite_scoreboard", "checks": 60, "verdict": "pass"},
+    {"component": "tb_m11_mutation_flitcorrupt:flit_scoreboard",     "checks": 2,  "verdict": "pass", "mutation_caught": true},
+    {"component": "tb_m13_mutation_srcidle:mutation_scoreboard",     "checks": 3,  "verdict": "fail", "mutation_caught": false, "finding": "WPLINK-MUT-SRCIDLE-ESCAPE"},
+    {"component": "tb_m13_mutation_srcidle:SVA a_no_spurious_ff_at_handshake_mut","checks": 1, "verdict": "pass", "note": "DID NOT FIRE under mutation - see finding"},
+    {"component": "tb_m13_mutation_srcidle:WATCHDOG",                "checks": 0,  "verdict": "pass"}
+  ],
+  "coverage_properties": [
+    {"id": "SVA a_no_spurious_ff_at_handshake (M13 production)", "form": "assert property (@(posedge clk_hipi) disable iff (sva_disable) (ff_handshake_active) |-> (first_fault_evt_payload_o[119:112] !== 8'h35))", "scope": "legal_phase only via sva_disable", "non_vacuous_cover": "c_handshake_observed", "result": "did-not-fire-fail (production traffic PASS)"},
+    {"id": "SVA a_b_resp_okay (M13 production)",                 "form": "assert property (@(posedge clk_sys) disable iff (sva_disable_sys) m_axil_b_valid |-> m_axil_b_resp == 2'b00)", "result": "did-not-fire-fail"}
+  ],
+  "coverage_covergroups": [
+    {"group": "cg_m10_ff",          "declared_bins": 6},
+    {"group": "cg_m10_axi4",        "declared_bins": 5},
+    {"group": "cg_m11_failclosed",  "declared_bins": 6},
+    {"group": "cg_m11_ff_envelope", "declared_bins": 7},
+    {"group": "cg_m13_cdc",         "declared_bins": 11, "measured_pct": 90.9, "non_vacuous_cover": "c_handshake_observed"},
+    {"group": "cg_hipi_endpoint",   "declared_bins": 18}
+  ],
+  "coverage_exclusions": ["EXC-FROZEN-GPGPU-CORE", "EXC-HIPI-OPERATIONAL-TRAFFIC", "EXC-WPLINK-TOGGLE-BELOW-TIER-P"],
+  "open_findings": ["WPLINK-MUT-SRCIDLE-ESCAPE (TB_BUG, verification, high, blocks_passage=true)"],
+  "summary_counts": {
+    "tests_total": 7,
+    "tests_directed": 7,
+    "tests_random": 0,
+    "tests_pass": 6,
+    "tests_fail": 1,
+    "mutations_total": 2,
+    "mutations_caught": 1,
+    "mutations_escaped": 1,
+    "checker_components": 13,
+    "coverpoints_declared": 53,
+    "coverage_exclusion_candidates": 3,
+    "requirement_delta_count": 4,
+    "open_findings_count": 1,
+    "unresolved_questions_count": 0
+  }
+}

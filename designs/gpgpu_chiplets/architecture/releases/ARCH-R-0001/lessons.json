@@ -1,0 +1,9 @@
+{
+  "release_id": "ARCH-R-0001",
+  "lessons_note": "Architecture release ARCH-R-0001 from sealed candidate ARCH-C-0004; lessons captured at design-iteration level in prior C3F-C3H review cycles, not repeated at promotion.",
+  "lesson_refs": [
+    "wiki/lessons/ (C3F-C3H review-cycle lessons)",
+    "designs/gpgpu_chiplets/spec_fix_g3_round_c3f*.md",
+    "designs/gpgpu_chiplets/spec_fix_g3_round_c3h*.md"
+  ]
+}

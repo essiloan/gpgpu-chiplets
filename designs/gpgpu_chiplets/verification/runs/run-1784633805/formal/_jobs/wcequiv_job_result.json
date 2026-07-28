@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "WCEQUIV_run",
+  "test_id": "c0019_c0020_fifo_equiv",
+  "seed": null,
+  "backend": "jaspergold",
+  "tool_version": null,
+  "candidate_id": "RTL-C-0020",
+  "command_digest": "21a4dad834ae4fce9ce7af0cac60c3e809af71f98562ef8db3e609562635ce68",
+  "started_at": "2026-07-21T12:47:03.327807+00:00",
+  "ended_at": "2026-07-21T12:47:30.292679+00:00",
+  "timeout_s": 3600,
+  "process_return_code": 1,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "fail",
+  "simulation_status": "not_run",
+  "test_verdict": "fail",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

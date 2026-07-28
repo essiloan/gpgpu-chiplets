@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784122203",
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "regex-advisory",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T00:00:00Z",
+  "work_package_id": "WP-generated_dft",
+  "rtl_candidate_id": "RTL-C-0027",
+  "input_ids": {
+    "work_package_id": "WP-generated_dft"
+  },
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv",
+    "designs/gpgpu_chiplets/rtl/dft/multidie_stack_test_wrapper.sv"
+  ],
+  "module_trace": [
+    {"module": "dft_scan_mbist_controller", "requirement_id": "RTLDEF-M17-005"},
+    {"module": "dft_scan_mbist_controller", "requirement_id": "SYS-057"},
+    {"module": "dft_scan_mbist_controller", "requirement_id": "SYS-078"},
+    {"module": "dft_scan_mbist_controller", "requirement_id": "CONN-075"},
+    {"module": "multidie_stack_test_wrapper", "requirement_id": "GAP-09"}
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "brief_contract_misalignment",
+      "file": "designs/gpgpu_chiplets/rtl/reports/audits/RTL-C-0027/phase1_adjudication.json",
+      "line": 602,
+      "evidence": "Brief prose describes M17-005 as 'LOCKED lifecycle => DFT/scan access denied, driven by lifecycle_state (CONN-074 M04->M17)'. Canonical RTL-C-0027 adjudication findings[] RTLDEF-M17-005 (P1, RTL_FIX) instead states: occ_capture_pulse[4] is a per-domain at-speed pulse (one per 500MHz root); RTL sources one clk_sys pulse for all four; RTL_FIX for the structure. Also CONN-074 is M04->M16; the M04->M17 lifecycle edge is CONN-075.",
+      "rationale": "Implementing the brief prose literally would re-author already-satisfied lifecycle gating and miss the real OCC-structure defect. Per 'do not invent semantics beyond the contract', the canonical M17-005 (per-domain OCC) was implemented.",
+      "suggested_action": "Coordinator reconcile brief text with canonical M17-005; confirm OCC-structure scope; fix CONN-074->CONN-075 reference.",
+      "blocking": false
+    },
+    {
+      "severity": "medium",
+      "category": "changed_file_digest_pending",
+      "file": "designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv",
+      "line": 341,
+      "evidence": "File modified on disk (per-domain OCC capture-pulse fix, old lines 341-350 replaced by generate loop lines 341-381; 471->512 lines). Implementer environment has NO Bash/hash tool, so a valid 64-hex sha256 could not be computed; schema rejects a placeholder. changed_files[] therefore omitted rather than emitted with an invalid digest.",
+      "rationale": "On-disk bytes are authoritative. Integrator/static/release workers must compute and reconcile the sha256.",
+      "suggested_action": "Coordinator/integrator: compute sha256 of dft_scan_mbist_controller.sv and populate changed_files[] at fan-in.",
+      "blocking": false
+    },
+    {
+      "severity": "low",
+      "category": "architecture_interface_gap",
+      "file": "designs/gpgpu_chiplets/architecture/candidates/ARCH-C-0009/contract/modules/dft/M17_dft_scan_mbist_controller.json",
+      "line": 23,
+      "evidence": "M17-005 closure_test requires 'four per-domain OCC capture pulses sourced from their own roots; no single-clk_sys fan-out.' The ARCH-C-0009 M17 contract port list declares NO per-root functional clock inputs (clk_gpgpu/clk_mem/clk_hipi); connection_graph routes no functional roots to M17 (only CONN-058 scan_enable out, CONN-075 lifecycle_state in). Finding is classed RTL_FIX / no-normative-change with an explicit 'quantitative at-speed timing remains post-insertion evidence' carve-out.",
+      "rationale": "Delivered the in-package STRUCTURAL fix (four independent per-domain generators, each qualified by that domain's own OCC bypass control occ_domain_ctrl, eliminating the single 4'hF fan-out). Registers clock on the declared functional clk because no per-root clock ports exist. Adding such ports is a contract/interface REVISE (integrator + normative) outside WP-generated_dft; would violate 'do not invent semantics'.",
+      "suggested_action": "If physically distinct per-root clocks into M17 are required for full closure, raise an architecture interface REVISE (add clk_gpgpu/clk_mem/clk_hipi inputs to M17 + connections + M01 wiring).",
+      "blocking": false
+    }
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-01-brief-vs-canonical",
+      "topic": "M17-005 scope",
+      "assumption": "Canonical RTL-C-0027 adjudication + ARCH-C-0009 M17 contract are authoritative over the brief prose; M17-005 = per-domain OCC capture-pulse structure (not a new lifecycle-deny requirement, which the baseline already satisfies fail-closed).",
+      "needs_confirmation_by": "coordinator/contract"
+    },
+    {
+      "id": "UA-02-per-root-clock-ports",
+      "topic": "OCC per-root clocking",
+      "assumption": "The RTL_FIX/no-normative-change classification means the fix is delivered within the declared M17 interface; per-root clock inputs are NOT added (that would be an interface REVISE). Structural per-domain independence + per-domain OCC qualification is the in-scope deliverable; physical per-root at-speed timing is post-insertion evidence (OI-DFT-001/003).",
+      "needs_confirmation_by": "architecture"
+    },
+    {
+      "id": "UA-03-changed-file-sha256",
+      "topic": "digest",
+      "assumption": "changed_files[] omitted (no hash tool; schema forbids non-hex placeholder). dft_scan_mbist_controller.sv is modified on disk (~512 lines); coordinator recomputes sha256 at fan-in.",
+      "needs_confirmation_by": "coordinator/integrator"
+    },
+    {
+      "id": "UA-04-M18-untouched",
+      "topic": "M18 defer",
+      "assumption": "multidie_stack_test_wrapper.sv (M18) left byte-unchanged from RTL-C-0027 baseline; die-chain topology deferred (GAP-09 EVIDENCE_DEFERRED); no non-deferred canonical fix in this slice required an M18 edit.",
+      "needs_confirmation_by": "coordinator"
+    }
+  ]
+}

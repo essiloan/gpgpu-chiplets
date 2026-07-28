@@ -1,0 +1,11 @@
+{
+  "job_id": "wp_dram_s18_c0021",
+  "command": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-DRAM/run/wp_dram_build.sh S18 none",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-DRAM/run",
+  "timeout_s": 1800,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-DRAM/run/log",
+  "expect_rc": 0
+}

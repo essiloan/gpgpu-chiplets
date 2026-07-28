@@ -1,0 +1,13 @@
+{
+  "failure_class": "timeout",
+  "retry": {
+    "auto_retry": false,
+    "handling": "preserve wave/seed, classify"
+  },
+  "timed_out": true,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/miter_proj_job_logs/fpv-P-DRAM-miter_20260717_091203_457644_922371",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/miter_proj_job_logs/fpv-P-DRAM-miter_20260717_091203_457644_922371/replay.sh"
+}

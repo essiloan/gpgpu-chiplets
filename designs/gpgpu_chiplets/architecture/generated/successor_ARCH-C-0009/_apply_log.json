@@ -1,0 +1,287 @@
+{
+  "corrections": {
+    "C7_axi_bundle_aliases": {
+      "declared": [
+        "M08.axi4_mem_master=29",
+        "M09.axi4_gpgpu_side=29",
+        "M09.axi4_mem_side=29",
+        "M10.M0_axi4_slave=33",
+        "M10.M1_axi4_slave=33",
+        "M10.S0_axi4_master=33",
+        "M14.axi4_slave=33",
+        "M11.axi4_mem_master=5",
+        "M12.axi4_hipi_side=15",
+        "M12.axi4_mem_side=15",
+        "M11.ctrl_axil_master=5",
+        "M13.axil_hipi_side=19",
+        "M13.axil_sys_side=19",
+        "M06.hipi_ctrl_in=17",
+        "M16.axil_sys_master=17",
+        "M06.jtag_ctrl_in=18",
+        "M06.axil_master_out=17",
+        "M07.M0_axil_slave=17",
+        "M07.S0_axil_master=17",
+        "M07.S1_axil_master=17",
+        "M08.gpgpu_cmd_csr_adapter=17",
+        "M05.axil_slave=17",
+        "M14.mem_interface=19",
+        "M15.dram_interface=11"
+      ],
+      "empty": []
+    },
+    "C3_first_fault": {
+      "producer_outputs_added": [
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M14"
+      ],
+      "producer_alias": [
+        "M03:['first_fault_evt_payload_o']",
+        "M04:['first_fault_evt_payload_o']",
+        "M05:['first_fault_evt_payload_o', 'first_fault_evt_valid_o']",
+        "M06:['first_fault_evt_payload_o', 'first_fault_evt_valid_o']",
+        "M07:['first_fault_evt_payload_o', 'first_fault_evt_valid_o']",
+        "M08:['first_fault_evt_payload', 'first_fault_evt_valid']",
+        "M09:['first_fault_evt_payload_o', 'first_fault_evt_valid_o']",
+        "M10:['first_fault_evt_payload_o', 'first_fault_evt_valid_o']",
+        "M11:['first_fault_evt_payload_o', 'first_fault_evt_valid_o']",
+        "M12:['first_fault_evt_payload_o', 'first_fault_evt_valid_o']",
+        "M13:['first_fault_evt_payload_o']",
+        "M14:['first_fault_evt_payload_o', 'first_fault_evt_valid_o']"
+      ],
+      "m01_legs_added": [
+        "ff_leg0",
+        "ff_leg1",
+        "ff_leg2",
+        "ff_leg3",
+        "ff_leg4",
+        "ff_leg5",
+        "ff_leg6"
+      ],
+      "edges": [
+        "CONN-022",
+        "CONN-023",
+        "CONN-024",
+        "CONN-025",
+        "CONN-026",
+        "CONN-027",
+        "CONN-028",
+        "CONN-029",
+        "CONN-030",
+        "CONN-031",
+        "CONN-032",
+        "CONN-033"
+      ]
+    },
+    "C2_firewall": {
+      "m10_inputs_added": [
+        "M10.firewall_aperture_enable[6]",
+        "M10.firewall_default_deny[1]",
+        "M10.firewall_decision[1]"
+      ],
+      "edges_added": [
+        "CONN-071 M04.firewall_aperture_enable->M10.firewall_aperture_enable",
+        "CONN-072 M04.firewall_default_deny->M10.firewall_default_deny"
+      ],
+      "edges_removed": [
+        "CONN-020 M03.bulk_gate->M10.bulk_gate",
+        "CONN-021 M03.firewall_enable->M04.firewall_enable"
+      ],
+      "cdc_added": "CDC-20"
+    },
+    "C5_epoch": {
+      "edges_removed": [
+        "CONN-046 ->M16.epoch_in",
+        "CONN-047 ->M18.epoch_in"
+      ],
+      "epoch_ports_added": [
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M10",
+        "M14"
+      ],
+      "epoch_alias": [
+        "M09.epoch_in->epoch_reset",
+        "M11.epoch_in->event_epoch_i",
+        "M12.epoch_in->event_epoch_i",
+        "M13.epoch_in->event_epoch_i"
+      ]
+    },
+    "C6_lifecycle_auth": {
+      "edges_added": [
+        "CONN-073 M04.lifecycle_state->M05.lifecycle_state",
+        "CONN-074 M04.lifecycle_state->M16.lifecycle_state",
+        "CONN-075 M04.lifecycle_state->M17.lifecycle_state",
+        "CONN-076 M04.lifecycle_state->M18.lifecycle_state",
+        "CONN-077 M04.debug_auth_ok->M16.auth_result"
+      ]
+    },
+    "C4_status_aliases": {
+      "source_alias": [
+        "M14.dram_init_valid->init_done",
+        "M11.hipi_link_state->link_state_o",
+        "M05.irq_pending->irq",
+        "M02.clk_qualified->['clk_gpgpu_qualified', 'clk_hipi_qualified', 'clk_mem_qualified', 'clk_sys_qualified']"
+      ],
+      "producer_outputs_added": [
+        "M08.gpgpu_wrapper_ready",
+        "M08.gpgpu_wg_done",
+        "M08.gpgpu_fault",
+        "M11.hipi_profile_match",
+        "M11.hipi_u0_ready",
+        "M14.dram_ras_fault"
+      ],
+      "typed_debt": []
+    },
+    "C8_top_boundary_diechain": {
+      "top_boundary_declared": [
+        "irq",
+        "lifecycle_strap"
+      ],
+      "die_chain": "CONN-059 removed (die_chain_tdi absent on M17+M18)"
+    },
+    "C1_m03_acks": {
+      "acks_withdrawn": [
+        "dram_init_ack",
+        "gpgpu_scoped_reset_ack",
+        "hipi_retrain_ack"
+      ],
+      "status_preserved": true
+    },
+    "C9_audit_log": {
+      "verdict": "EVIDENCE_DEFERRED",
+      "m04_dispositions": {
+        "jtag_bus_grant": "fail_closed_terminated",
+        "dft_enable": "fail_closed_terminated",
+        "audit_log_valid": "evidence_deferred",
+        "audit_log_data": "evidence_deferred"
+      }
+    },
+    "C10_residual": {
+      "m01_inputs": [
+        "rst_sys_n",
+        "scan_enable"
+      ],
+      "reclassified": [
+        "M10.firewall_decision->output(internal_result)",
+        "M04.auth_result_inject:test_injection"
+      ],
+      "deprecated": [
+        "M03.bulk_gate",
+        "M03.firewall_enable"
+      ],
+      "m08_inputs": [
+        "launch_gate"
+      ]
+    }
+  },
+  "edited": [
+    "modules/core/m08_gpgpu_subsystem_wrapper.json",
+    "modules/core/m09_gpgpu_mem_cdc_bridge.json",
+    "modules/memory/m10_axi_mem_fabric_2m1s.json",
+    "modules/memory/m14_dram_stack_controller.json",
+    "modules/io/m11_hipi_endpoint_contract.json",
+    "modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+    "modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+    "modules/mgmt/m06_ctrl_ingress_mux.json",
+    "modules/dft/M16_jtag_tap_debug_gateway.json",
+    "modules/mgmt/m07_axil_ctrl_fabric_1m2s.json",
+    "modules/mgmt/m05_system_csr.json",
+    "modules/memory/m15_dram_stack_blackbox.json",
+    "modules/mgmt/m03_local_system_controller.json",
+    "modules/mgmt/m04_security_policy_agent.json",
+    "modules/mgmt/m01_gpgpu_chiplet_top.json",
+    "integration/connection_graph.json",
+    "integration/cdc_inventory.json",
+    "modules/mgmt/m02_clock_reset_manager.json"
+  ],
+  "obligations": [
+    {
+      "id": "OBL-DIE-CHAIN",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "dft-interface-deferred",
+      "detail": "Inter-die JTAG scan chain (was CONN-059 die_chain_tdi, absent both ends). Real serial ports are M18.stack_tdi/stack_tdo + the M16/M17/M18 instrument_tdr network; declare the DFT chain graph against those declared ports in a DFT round. DEFERRED."
+    },
+    {
+      "id": "OBL-M03-ACK-dram_init_ack",
+      "severity": "high",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "req-ack-protocol-deferred",
+      "detail": "M03.dram_init_ack is a withdrawn speculative input; realizing the req/ack needs a producer ack OUTPUT on M14 + CDC + failure-timeout. EVIDENCE_DEFERRED."
+    },
+    {
+      "id": "OBL-M03-ACK-hipi_retrain_ack",
+      "severity": "high",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "req-ack-protocol-deferred",
+      "detail": "M03.hipi_retrain_ack is a withdrawn speculative input; realizing the req/ack needs a producer ack OUTPUT on M11 + CDC + failure-timeout. EVIDENCE_DEFERRED."
+    },
+    {
+      "id": "OBL-M03-ACK-gpgpu_scoped_reset_ack",
+      "severity": "high",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "req-ack-protocol-deferred",
+      "detail": "M03.gpgpu_scoped_reset_ack is a withdrawn speculative input; realizing the req/ack needs a producer ack OUTPUT on M08/M09 + CDC + failure-timeout. EVIDENCE_DEFERRED."
+    },
+    {
+      "id": "OBL-AUDIT-LOG",
+      "severity": "high",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "evidence-deferred",
+      "detail": "M04.audit_log_valid/audit_log_data have no M05 consumer; audit CSR ingress + overflow/loss policy require the sealed M05 RDL (RTLDEF-M05-004). EVIDENCE_DEFERRED pending sealed RDL. M04 audit outputs remain unconsumed (typed debt, not wired)."
+    },
+    {
+      "id": "OBL-M04-OUT-jtag_bus_grant",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "unconsumed-output-deferred",
+      "detail": "M04.jtag_bus_grant remains unconsumed. jtag_bus_grant/dft_enable are fail-closed (replacement authority = lifecycle_state->M16/M17/M18 now wired in C6; debug_auth_ok->M16 wired); audit_* is EVIDENCE_DEFERRED (OBL-AUDIT-LOG)."
+    },
+    {
+      "id": "OBL-M04-OUT-dft_enable",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "unconsumed-output-deferred",
+      "detail": "M04.dft_enable remains unconsumed. jtag_bus_grant/dft_enable are fail-closed (replacement authority = lifecycle_state->M16/M17/M18 now wired in C6; debug_auth_ok->M16 wired); audit_* is EVIDENCE_DEFERRED (OBL-AUDIT-LOG)."
+    },
+    {
+      "id": "OBL-M04-OUT-audit_log_valid",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "unconsumed-output-deferred",
+      "detail": "M04.audit_log_valid remains unconsumed. jtag_bus_grant/dft_enable are fail-closed (replacement authority = lifecycle_state->M16/M17/M18 now wired in C6; debug_auth_ok->M16 wired); audit_* is EVIDENCE_DEFERRED (OBL-AUDIT-LOG)."
+    },
+    {
+      "id": "OBL-M04-OUT-audit_log_data",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "unconsumed-output-deferred",
+      "detail": "M04.audit_log_data remains unconsumed. jtag_bus_grant/dft_enable are fail-closed (replacement authority = lifecycle_state->M16/M17/M18 now wired in C6; debug_auth_ok->M16 wired); audit_* is EVIDENCE_DEFERRED (OBL-AUDIT-LOG)."
+    },
+    {
+      "id": "OBL-M03-LEGACY-GATE",
+      "severity": "low",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "deprecated-output",
+      "detail": "M03.bulk_gate + M03.firewall_enable are deprecated (firewall authority moved to M04->M10). Unconsumed by design; remove in a future minor cleanup."
+    }
+  ]
+}

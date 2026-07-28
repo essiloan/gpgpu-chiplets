@@ -1,0 +1,13 @@
+{
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/formal/WCOMPLETION/jg_proj_core_job_logs/fpv-wc-core_20260721_124015_1579909_466714",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/formal/WCOMPLETION/jg_proj_core_job_logs/fpv-wc-core_20260721_124015_1579909_466714/replay.sh"
+}

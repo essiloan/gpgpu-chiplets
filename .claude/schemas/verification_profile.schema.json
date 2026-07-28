@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_profile.schema.json",
+  "title": "Verification Profile (cadence_harness)",
+  "description": "The SINGLE threshold/method authority for one verification run. Plan/gate/parser/runner never hardcode coverage targets, formal policy, or waiver rules — they read this profile (provenance.profile_id joins it). self_authorization_forbidden is const true: a report author can never approve its own waiver; the only waiver path is the external verification_waiver_ledger.json. additionalProperties:false — strict input contract. bba-guru-verification refactor plan §8.1/§10/§18.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "methodology", "primary_dynamic_backend", "coverage_targets", "formal_policy", "waiver_policy"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "profile_id": {"type": "string", "description": "Digest/id joined by every stage report's provenance.profile_id."},
+    "methodology": {"type": "string", "enum": ["directed_sva_scoreboard_no_uvm", "uvm", "mixed"], "description": "directed_sva_scoreboard_no_uvm = current research baseline (no UVM on this box)."},
+    "primary_dynamic_backend": {"type": "string", "enum": ["xcelium", "verilator", "icarus"]},
+    "secondary_dynamic_backend": {"type": ["string", "null"], "enum": ["xcelium", "verilator", "icarus", null]},
+    "coverage_targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-metric target percentages. A metric absent here is not gated.",
+      "properties": {
+        "line": {"type": "number", "minimum": 0, "maximum": 100},
+        "branch": {"type": "number", "minimum": 0, "maximum": 100},
+        "toggle": {"type": "number", "minimum": 0, "maximum": 100},
+        "functional": {"type": "number", "minimum": 0, "maximum": 100},
+        "expr": {"type": "number", "minimum": 0, "maximum": 100},
+        "fsm": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "formal_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required"],
+      "properties": {
+        "required": {"type": "boolean", "description": "True = formal must run and all must-prove sets must be proven for signoff."},
+        "must_prove_property_sets": {"type": "array", "items": {"type": "string"}, "description": "Named property sets that must be fully proven."}
+      }
+    },
+    "coverage_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "denominator_exclusions": {"type": "array", "items": {"type": "string"}, "description": "Declared exclusions applied to the coverage denominator (each must trace to an exclusion id/reason)."}
+      }
+    },
+    "waiver_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allow_external_ledger", "self_authorization_forbidden"],
+      "properties": {
+        "allow_external_ledger": {"type": "boolean", "description": "True = approved entries in verification_waiver_ledger.json may relax a gate."},
+        "self_authorization_forbidden": {"const": true, "description": "Invariant: a report author can never self-authorize a waiver. Only the external ledger, approved by a distinct authority, can relax a gate."}
+      }
+    },
+    "required_evidence": {"type": "array", "items": {"type": "string"}, "description": "Evidence artifacts that MUST be present for signoff (e.g. coverage_db, formal_report, requirement_closure)."}
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_package_evidence",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784845705",
+  "stage": "test_package",
+  "evidence_grade": "tool-executed",
+  "observed_status": "pass",
+  "observed_status_reason": "VB-03 (FINDING-WP-DRAM-VB02-01) RESOLVED — the S2 oracle bug is fixed (root cause = TB oracle, NOT RTL, per parent-coordinator adjudication). The corrected queue-based oracle (awid_fifo_q/arid_fifo_q, enqueued at AW/AR accept, dequeued at B/R retire) reports bid_mm=0 rid_mm=0 across all 8 tests. Suite verdict=PASS (8/8). The legacy live-signal comparison is retained as bid_mm_legacy_cnt/rid_mm_legacy_cnt for differential proof and matches the predecessor's FAIL counts on the same traffic, proving the bug was in the oracle not the RTL.",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+    "arch_candidate_id": "ARCH-C-0009",
+    "arch_candidate_build_id": "d-f4b8275d8e6d468d752dc268",
+    "testbench_revision": "tb_wp_dram_scoreboard.sv@12dcdf93 (VB-03 corrected queue oracle) + tb_wp_dram.sv@befff6f7 (+T_BID_RID_INORDER_FIFO differential test) + tb_wp_dram_pkg.sv@b2e187a4 (VB-02 corrected, unchanged)",
+    "candidate_digest": "d-8478cb3714cf2f8552f952ca"
+  },
+  "change_binding": {
+    "change_id": "VB-03",
+    "change_class": "TB_ORACLE_DEFECT_FIX",
+    "predecessor_change_id": "VB-02",
+    "predecessor_observed_status": "partial (suite FAIL: 3/7 tests flagged by the buggy S2 oracle)",
+    "predecessor_finding": "FINDING-WP-DRAM-VB02-01 — S2 checker reported bid_mm=3..4 and rid_mm=26 across T_BID_RID_CONSERVE / T_LAT_NO_ALIAS / T_RANDOM_TRAFFIC. Listed 3 candidate root causes: (a) RTL M14 BID/RID conservation defect, (b) scoreboard S2 oracle too strict, (c) directed-test ID-reuse pattern.",
+    "parent_coordinator_adjudication": "ROOT CAUSE = (b) TB oracle bug, NOT an RTL defect. The S2 checker at tb_wp_dram_scoreboard.sv:214 (predecessor) compared axi_bid != axi_awid at the cycle of bvalid && bready retire. But axi_awid is the LIVE bus signal, not the AWID of the transaction being retired. After do_write() completes, axi_awid is NOT reset; the B retire for that write happens later when the live axi_awid no longer corresponds to the retired transaction. AXI4 explicitly permits the bus to carry a different AWID at retire time. M14 RTL uses a true FIFO discipline (b_fifo_id_q[i] <= b_fifo_id_q[i+1] on pop at dram_stack_controller.sv:1042-1044) — BID returned is the ID of the oldest queued write, in-order retire. RTL is correct.",
+    "fix_applied": "Corrected S2 oracle: added awid_fifo_q[$] / arid_fifo_q[$] enqueued at AW/AR accept and dequeued at B/R retire. BID/RID compared against the popped FIFO head, not against the live axi_awid/axi_arid signal. Conservation invariant preserved (aw_b_retire_cnt and awid_fifo_q.size() move together); an explicit bid_retire_underflow_cnt / rid_retire_underflow_cnt witnesses any retire-on-empty-FIFO conservation break. The legacy live-signal mismatch is retained as bid_mm_legacy_cnt / rid_mm_legacy_cnt and reported in the S2 detail string for differential proof but does NOT drive the verdict. Added directed test T_BID_RID_INORDER_FIFO (3 distinct AWIDs 0xA1/0xA2/0xA3 + 3 distinct ARIDs 0xC1/0xC2/0xC3 back-to-back) which proves the differential: the OLD oracle would have flagged bid_mm>=1 on this exact in-order retire traffic, the corrected oracle reports bid_mm==0.",
+    "exact_predecessor_line": "                if (axi_bid != axi_awid) bid_mismatch_cnt <= bid_mismatch_cnt + 1;",
+    "predecessor_line_location": "src/tb_wp_dram_scoreboard.sv:214 (run-1784845705 VB-02 file sha256 ce9af602...)",
+    "corrected_replacement": "Queue-based: awid_fifo_q.push_back(axi_awid) at AW accept; bid_expected_q = awid_fifo_q.pop_front() at B retire; if (axi_bid != bid_expected_q) bid_mismatch_cnt++. Symmetric for ARID/RID. See src/tb_wp_dram_scoreboard.sv:230-280 (run-1784845705 VB-03 file sha256 12dcdf93...)."
+  },
+  "engine": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050 2026-07-01 rev v5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "coverage_tool": "/home/s8/.local/bin/verilator_coverage",
+    "coverage_tool_version_note": "verilator_coverage (OSS, license-free) per the IMC-free coverage path (CLAUDE.md).",
+    "cpp_compiler": "g++ 13.3.1 (gcc-toolset-13, required for Verilator --timing + -fcoroutines)",
+    "capability_probe_id": null
+  },
+  "provenance": {
+    "rtl_set_id": "RTL-C-0030@d-8478cb3714cf2f8552f952ca",
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "verification_plan.json@run-1784845705",
+    "testbench_set_id": "WP-DRAM-tb-set@VB-03-12dcdf93-befff6f7",
+    "property_set_id": "WP-DRAM-sva-2 (unchanged)",
+    "coverage_model_set_id": "WP-DRAM-cov-13cp (unchanged)",
+    "capability_manifest_id": null,
+    "waiver_ledger_id": null
+  },
+  "qualifications": {
+    "compiled_clean_under_timing": true,
+    "compiled_with_gcc_toolset_13_and_fcoroutines": true,
+    "checkers_emit_marker_protocol": true,
+    "per_test_marker_records_not_steers": true,
+    "coverage_model_enumerated": true,
+    "every_test_has_stable_id_and_seed": true,
+    "every_test_has_finite_watchdog": true,
+    "no_frozen_rtl_edit": true,
+    "no_uvm_class_hierarchy": true,
+    "write_scope_respected": true,
+    "self_test_fired_markers_with_real_rc": true,
+    "all_declared_tests_executed": true,
+    "all_declared_tests_executed_note": "VB-03: BB_TEST_BEGIN count=8 (was 7 in VB-02). BB_TEST_END count=9 (8 per-test + 1 suite terminator). self_test_rc=0 (clean $finish). All tests PASS under the corrected queue oracle."
+  },
+  "inputs": [
+    {"path": "packages/WP-DRAM/src/tb_wp_dram.sv",           "sha256": "befff6f744d8cfaf28fd456257a527e6e1149d80ff6f15ee44175b60732c92f1", "role": "tb_main_orchestrator",     "changed_vs_predecessor": true,  "change_note": "VB-03: +T_BID_RID_INORDER_FIFO differential test (8th test). VB-02 $finish-on-PASS removal preserved."},
+    {"path": "packages/WP-DRAM/src/tb_wp_dram_scoreboard.sv","sha256": "12dcdf93d398d1cac66f79b5f0cd816b7ed62b3c6c286a7a5a8e034d3ab39582", "role": "tb_scoreboard",            "changed_vs_predecessor": true,  "change_note": "VB-03: queue-based S2 oracle (awid_fifo_q/arid_fifo_q). Legacy live-signal comparison retained as bid_mm_legacy_cnt/rid_mm_legacy_cnt for differential proof."},
+    {"path": "packages/WP-DRAM/src/tb_wp_dram_pkg.sv",       "sha256": "b2e187a49c1ee8ba20b6e945b3ad407d5363e76c7a11452b2df31968a5b1c850", "role": "tb_pkg_marker_protocol",   "changed_vs_predecessor": false, "change_note": "Unchanged from VB-02 (VB-02 correction preserved)."},
+    {"path": "packages/WP-DRAM/src/tb_wp_dram_sva.sv",       "sha256": "6baaf9d27a1e09462283cbecbf44ced9636cbb36bdd627b92d555b1c2d5763b7", "role": "tb_sva_and_coverage_model","changed_vs_predecessor": false, "change_note": "Unchanged."},
+    {"path": "packages/WP-DRAM/src/file_list.f",            "sha256": "25a4f7e572ca522e9c5df38188051cb7f2c227b9cf04a3e648d6a49427085af2", "role": "filelist",                 "changed_vs_predecessor": false, "change_note": "Unchanged."},
+    {"path": "packages/WP-DRAM/run.sh",                     "sha256": "eb56253c24cf8822984b52c3646eb52dcb49be8e47a4f1a45b380aa5cf94e433", "role": "package_runner",           "changed_vs_predecessor": false, "change_note": "Unchanged."}
+  ],
+  "frozen_rtl_inputs_read_only": [
+    {"path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/dram/dram_stack_controller.sv", "role": "DUT_M14_frozen_unchanged", "evidence_role": "B-FIFO discipline proof (in-order B-retire) — see m14_b_fifo_discipline_excerpt below."},
+    {"path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/dram/dram_stack_blackbox.sv",   "role": "DUT_M15_frozen_unchanged"}
+  ],
+  "m14_b_fifo_discipline_excerpt": {
+    "source_file": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+    "rtl_candidate": "RTL-C-0030@d-8478cb3714cf2f8552f952ca",
+    "lines": "1020-1067",
+    "contract": "M14 B-response FIFO maintains in-order B-retire: on B-handshake pop (b_read), the FIFO shifts each occupied slot down by one (b_fifo_id_q[i] <= b_fifo_id_q[i+1]); the head (index 0) is the BID presented to the host. On enqueue (b_write), the originating txn_id (b_enq_id = txn_id_q[lat_slot_q[w_due_idx]]) is appended at the tail (slot b_fifo_cnt_q). b_fifo_cnt_q increments on push, decrements on pop. This is a true FIFO discipline — the BID returned is the ID of the OLDEST queued write, in retire order. The DUT does NOT present BID = live-axi_awid; it presents BID = head-of-queue. The corrected S2 oracle mirrors this exact discipline with awid_fifo_q.",
+    "pop_shift_excerpt": "for (int i = 0; i < B_FIFO_DEPTH-1; i++) begin if (b_read) begin if (i < int'(b_fifo_cnt_q) - 1) begin b_fifo_slot_q[i] <= b_fifo_slot_q[i+1]; b_fifo_id_q[i] <= b_fifo_id_q[i+1]; b_fifo_resp_q[i] <= b_fifo_resp_q[i+1]; end end end",
+    "push_append_excerpt": "for (int i = 0; i < B_FIFO_DEPTH; i++) begin if (b_write && (b_fifo_cnt_q < B_FIFO_DEPTH)) begin if (i == int'(b_fifo_cnt_q)) begin b_fifo_slot_q[i] <= b_enq_slot; b_fifo_id_q[i] <= b_enq_id; b_fifo_resp_q[i] <= b_enq_resp; end end end",
+    "count_update_excerpt": "if (b_write && !b_read && (b_fifo_cnt_q < B_FIFO_DEPTH)) b_fifo_cnt_q <= b_fifo_cnt_q + 1'b1; else if (!b_write && b_read) b_fifo_cnt_q <= b_fifo_cnt_q - 1'b1;"
+  },
+  "corrected_s2_oracle_logic": {
+    "old_predecessor_logic": "At B retire (axi_bvalid && axi_bready): if (axi_bid != axi_awid) bid_mismatch_cnt++. Symmetric for R. BUG: axi_awid is the LIVE bus signal, not the AWID of the transaction being retired.",
+    "new_corrected_logic": "awid_fifo_q[$] / arid_fifo_q[$]. At AW accept (axi_awvalid && axi_awready): awid_fifo_q.push_back(axi_awid). At B retire (axi_bvalid && axi_bready): if (awid_fifo_q.size()==0) bid_retire_underflow_cnt++ (conservation break witness); else { bid_expected_q = awid_fifo_q.pop_front(); if (axi_bid != bid_expected_q) bid_mismatch_cnt++; }. Symmetric for ARID/RID.",
+    "conservation_invariant": "aw_b_retire_cnt and awid_fifo_q.size() move together (each AW accept pushes 1, each B retire pops 1). A retire on an empty FIFO is a conservation break (phantom B) witnessed by bid_retire_underflow_cnt. In this run all 4 underflow counters are 0 across all 8 tests — no conservation break observed.",
+    "differential_legacy_counters": "bid_mm_legacy_cnt / rid_mm_legacy_cnt accumulate the OLD live-signal comparison (axi_bid != axi_awid) for differential proof. They are reported in the S2 detail string but do NOT drive the verdict."
+  },
+  "differential_proof": {
+    "method": "The corrected S2 oracle accumulates BOTH the new queue-based mismatch count (bid_mismatch_cnt / rid_mismatch_cnt, verdict-driving) AND the legacy live-signal mismatch count (bid_mm_legacy_cnt / rid_mm_legacy_cnt, not verdict-driving) on the SAME traffic. The BB_CHECK name=S2_axi_id_* detail string carries both, so the differential is machine-visible per test.",
+    "predecessor_vb02_observed": {
+      "T_BID_RID_CONSERVE": {"bid_mm_predecessor_oracle": 3, "rid_mm_predecessor_oracle": 0},
+      "T_LAT_NO_ALIAS":     {"bid_mm_predecessor_oracle": 4, "rid_mm_predecessor_oracle": 26},
+      "T_RANDOM_TRAFFIC":   {"bid_mm_predecessor_oracle": 4, "rid_mm_predecessor_oracle": 26}
+    },
+    "vb03_corrected_observed_per_test_detail_string": [
+      {"test_id": "T_WRITE_DISPATCH",        "S2_detail": "bid_mm=0 rid_mm=0 (legacy_live: bid_mm=0 rid_mm=0) (underflow: bid=0 rid=0) (fifo_depth: aw=0 ar=0)"},
+      {"test_id": "T_BID_RID_CONSERVE",       "S2_detail": "bid_mm=0 rid_mm=0 (legacy_live: bid_mm=3 rid_mm=0) (underflow: bid=0 rid=0) (fifo_depth: aw=1 ar=4)"},
+      {"test_id": "T_LAT_NO_ALIAS",           "S2_detail": "bid_mm=0 rid_mm=0 (legacy_live: bid_mm=4 rid_mm=26) (underflow: bid=0 rid=0) (fifo_depth: aw=0 ar=0)"},
+      {"test_id": "T_RANDOM_TRAFFIC",         "S2_detail": "bid_mm=0 rid_mm=0 (legacy_live: bid_mm=4 rid_mm=26) (underflow: bid=0 rid=0) (fifo_depth: aw=0 ar=0)"},
+      {"test_id": "T_BID_RID_INORDER_FIFO",   "S2_detail": "bid_mm=0 rid_mm=0 (legacy_live: bid_mm=6 rid_mm=28) (underflow: bid=0 rid=0) (fifo_depth: aw=0 ar=0)"}
+    ],
+    "interpretation": "On the SAME traffic, the corrected queue oracle reports bid_mm=0 rid_mm=0 (PASS), while the legacy live-signal oracle reports the SAME mismatch counts the predecessor (VB-02) flagged as suite-FAIL. This is direct machine-visible proof that the predecessor's suite-FAIL was a TB oracle bug (root cause b), NOT an RTL M14 BID/RID conservation defect (candidate a) and NOT a directed-test ID-reuse collision (candidate c). The RTL M14 B-FIFO discipline is intact; no rtl-needs-fix."
+  },
+  "outputs": [
+    {"path": "packages/WP-DRAM/report/verilator_compile.log", "sha256": "f59aa51e9059c3185e0007a73fa7a0961fe1a7594298edaf9fa9361537694e92", "role": "verilator_build_log",       "note": "front-end + C++ compile clean (rc=0). Pre-existing TIMESCALEMOD warnings on scoreboard/sva/coverage modules (only tb_wp_dram.sv carries a timescale); not introduced by VB-03."},
+    {"path": "packages/WP-DRAM/report/verilator_run.log",     "sha256": "884f783d25239231916a7b06c2f23bb22f9ba8d16c92dcc9e85d25a0dbae2126", "role": "verilator_smoke_log",     "note": "sim rc=0 (clean $finish on suite verdict=PASS)"},
+    {"path": "packages/WP-DRAM/data/markers.txt",             "sha256": "884f783d25239231916a7b06c2f23bb22f9ba8d16c92dcc9e85d25a0dbae2126", "role": "bb_marker_capture",       "note": "BB_TEST_BEGIN=8, BB_TEST_END=9, BB_CHECK=18 (0 FAIL), BB_PROGRESS=5, BB_SUITE_SUMMARY=1"},
+    {"path": "packages/WP-DRAM/report/coverage_summary.txt",  "sha256": "152daf1e6fbd08ccade74ca2fb99739db16132e0adde953ab23e2fb10b1102cb", "role": "verilator_coverage_summary","note": "real data-plane coverage from all 8 tests"},
+    {"path": "packages/WP-DRAM/build/obj_dir/coverage.dat",   "sha256": "2376e7900b5c9cf50a596dfddb41a0e33da72adea99b6a035e007b7fb6a64b91", "role": "verilator_coverage_dat",  "bytes": 2781132, "note": "2.78MB, reflects all 8 tests (predecessor VB-02 was 2.77MB / 7 tests)"}
+  ],
+  "metrics": {
+    "package_id": "WP-DRAM",
+    "test_count": 8,
+    "test_kinds": {"directed": 7, "random": 1},
+    "tests_executed_to_completion": 8,
+    "checker_count": 12,
+    "checker_count_note": "Was 11 in VB-02; +1 for inorder_fifo_legacy_diff WARN-only differential witness checker.",
+    "checkers_present": true,
+    "compile_status": "pass",
+    "lint_status": "pass",
+    "smoke_status": "pass",
+    "smoke_status_note": "pass = sim ran to completion (clean $finish, rc=0) and all 8 tests fired markers AND suite verdict=PASS (was FAIL in VB-02 predecessor).",
+    "coverage_model_enumerated": true,
+    "coverpoint_count": 13,
+    "exclusion_candidate_count": 2,
+    "sva_property_count": 2,
+    "coverage_dat_produced": true,
+    "coverage_dat_note": "coverage.dat produced (2.78MB) reflecting REAL data-plane traffic from all 8 tests. Toggle 51.7% vs VB-02 predecessor 50.1% (the new inorder-FIFO test added 6 writes + 6 reads of toggling stimulus).",
+    "self_test_rc": 0,
+    "self_test_compile_rc": 0,
+    "self_test_run_rc": 0,
+    "self_test_sim_time_fs": 13071,
+    "self_test_bb_test_begin_count": 8,
+    "self_test_bb_test_end_count": 9,
+    "self_test_bb_check_count": 18,
+    "self_test_bb_check_fail_count": 0,
+    "self_test_bb_progress_count": 5,
+    "self_test_bb_suite_summary_count": 1,
+    "self_test_smoke_verdict": "pass",
+    "self_test_smoke_verdict_reason": "Suite verdict=PASS (8/8 tests) under the corrected queue oracle. Predecessor VB-02 was FAIL (3/7) due to the buggy live-signal S2 oracle; VB-03 fixes the oracle and the same traffic now passes.",
+    "self_test_smoke_errors": 0,
+    "self_test_smoke_warnings": 0,
+    "per_test_verdicts_in_order": ["PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS"],
+    "per_test_ids_in_order": ["T_COLD_BOOT", "T_WRITE_DISPATCH", "T_READ_BACK", "T_BID_RID_CONSERVE", "T_REFRESH_NO_STARVE", "T_LAT_NO_ALIAS", "T_RANDOM_TRAFFIC", "T_BID_RID_INORDER_FIFO"],
+    "suite_verdict": "PASS",
+    "suite_tests_passed": 8,
+    "suite_tests_failed": 0,
+    "requirement_delta_count": 9,
+    "requirement_delta_exercised": 9,
+    "requirement_delta_not_exercised": 0
+  },
+  "coverage_measured": {
+    "tool": "verilator_coverage (OSS)",
+    "line":       {"pct": 68.5, "hit": 122, "total": 178},
+    "branch":     {"pct": 69.4, "hit": 218, "total": 314},
+    "toggle":     {"pct": 51.7, "hit": 6298, "total": 12178},
+    "expr":       {"pct": 65.8, "hit": 300, "total": 456},
+    "fsm_state":  {"pct": 0.0,  "hit": 0, "total": 0},
+    "fsm_arc":    {"pct": 0.0,  "hit": 0, "total": 0},
+    "covergroup": {"pct": 44.2, "hit": 38, "total": 86},
+    "user":       {"pct": 100.0,"hit": 1, "total": 1},
+    "vs_predecessor": "toggle 51.7% (was 50.1% in VB-02); line 68.5% (unchanged); branch 69.4% (was 70.1% — denominator grew with new test stimulus). Coverage closure belongs to bba-verif-coverage (NO_SELF_CLOSURE).",
+    "closure_route": "bba-verif-coverage"
+  },
+  "suite_orchestration_proof": {
+    "mode": "single_sim_sequential",
+    "driver": "tb_wp_dram.sv initial block (VB-02 corrected, VB-03 extended with 8th test)",
+    "test_order": ["T_COLD_BOOT", "T_WRITE_DISPATCH", "T_READ_BACK", "T_BID_RID_CONSERVE", "T_REFRESH_NO_STARVE", "T_LAT_NO_ALIAS", "T_RANDOM_TRAFFIC", "T_BID_RID_INORDER_FIFO"],
+    "per_test_BB_TEST_END_observed": 8,
+    "suite_terminator_BB_TEST_END_observed": 1,
+    "total_BB_TEST_END_observed": 9,
+    "single_finish_site": "bb_suite_end in tb_wp_dram_pkg.sv (both verdicts use $finish, not $fatal)",
+    "suite_verdict_rule": "FAIL if ANY per-test BB_TEST_END verdict=fail, else PASS",
+    "suite_verdict_observed": "PASS",
+    "boot_progress_markers_observed": ["pre_reset", "rst_deassert", "wait_init_done_enter", "wait_init_done_exit", "suite_end_enter"],
+    "all_declared_tests_executed": true,
+    "differential_negative_test_proof": "T_BID_RID_INORDER_FIFO issues 3 writes with DISTINCT AWIDs back-to-back, no wait_n_b_retire between them, so multiple AWIDs are in-flight when B retires fire. The OLD oracle would have flagged bid_mm>=1 on this exact traffic (observed legacy_live bid_mm_delta=2 in the inorder_fifo_legacy_diff WARN marker); the corrected queue oracle reports bid_mm=0 — proving the OLD oracle was the bug. If the RTL M14 B-FIFO discipline were actually broken (candidate root cause a), the corrected oracle would ALSO have flagged bid_mm>=1 here. It did not."
+  },
+  "requirement_delta": [
+    {"req_id": "SYS-078", "delta": "VB-03 RESOLVED. S2_axi_id_bid_rid_conserve now PASSES (bid_mm=0 rid_mm=0) under the corrected queue oracle. Was FAIL (bid_mm=3) in VB-02 predecessor due to the live-signal oracle bug. RTL M14 B-FIFO discipline intact — no rtl-needs-fix."},
+    {"req_id": "SYS-079", "delta": "VB-03 RESOLVED. S2_axi_id_lat_no_alias and S2_axi_id_random now PASS (rid_mm=0) under the corrected queue oracle. Was FAIL (rid_mm=26) in VB-02 predecessor. The same 26 rid_mm are still accumulated in rid_mm_legacy_cnt (differential proof) but do not drive the verdict."},
+    {"req_id": "SYS-011", "delta": "T_WRITE_DISPATCH S3 write-dispatch-landed PASS (tsv_wr>=b_retire, phantom=0). Unchanged from VB-02."},
+    {"req_id": "SYS-024", "delta": "T_READ_BACK 4-layer bijection S4 layer_bijection PASS (layer_mm=0 payload_mm=0 uninit=0). Unchanged from VB-02."},
+    {"req_id": "SYS-029", "delta": "TSV opcode coverage cp_op stimulated across write/read/refresh/scrub bins. Unchanged from VB-02."},
+    {"req_id": "SYS-030", "delta": "T_RANDOM_TRAFFIC PASS with recorded seed 0xC001D0DE (=3221344478). VB-03: now PASSES (was FAIL in VB-02)."},
+    {"req_id": "SYS-061", "delta": "Layer-bijection readback exercised by T_READ_BACK. Unchanged from VB-02."},
+    {"req_id": "SYS-062", "delta": "T_COLD_BOOT PASS (init_done post-init, RTL-C-0009 NOT reproduced). T_REFRESH_NO_STARVE PASS (100/100 writes retired under scrub traffic; RTL-C-0019 scrub_timer 13-bit width regression NOT reproduced). VB-03 adds T_BID_RID_INORDER_FIFO directed differential proof."},
+    {"req_id": "SYS-068", "delta": "T_LAT_NO_ALIAS PASSES under corrected oracle (was FAIL rid_mm=26 in VB-02). RTL-C-0018 read-path lat-index aliasing regression NOT reproduced."}
+  ],
+  "findings": [
+    {
+      "id": "FINDING-WP-DRAM-VB02-01",
+      "classification": "tb_oracle_defect_RESOLVED",
+      "severity": "info",
+      "owner": "verification (resolved)",
+      "test_ids": ["T_BID_RID_CONSERVE", "T_LAT_NO_ALIAS", "T_RANDOM_TRAFFIC", "T_BID_RID_INORDER_FIFO"],
+      "symptom": "VB-02 unmasked this: S2 checker flagged bid_mm=3..4 / rid_mm=26 on the ID-stress tests.",
+      "root_cause_adjudicated": "TB oracle bug (candidate b). The S2 checker compared axi_bid against the LIVE axi_awid signal at retire; AXI4 permits the bus to carry a different AWID at retire time. M14 RTL uses a true FIFO discipline (dram_stack_controller.sv:1042-1044 b_fifo_id_q[i] <= b_fifo_id_q[i+1] on pop) and returns BID = head-of-queue, in-order retire. RTL is correct.",
+      "resolution": "VB-03 corrected the S2 oracle to a queue-based comparison (awid_fifo_q/arid_fifo_q enqueued at AW/AR accept, dequeued at B/R retire). The legacy live-signal comparison is retained as bid_mm_legacy_cnt/rid_mm_legacy_cnt for differential proof. On the SAME traffic the corrected oracle reports bid_mm=0 rid_mm=0; the legacy counters reproduce the predecessor's FAIL counts.",
+      "rtl_defect_suspected": false,
+      "evidence": "differential_proof block above + data/markers.txt BB_CHECK name=S2_axi_id_* detail strings.",
+      "route": "closed (no rtl-needs-fix; no further coordinator action)"
+    },
+    {
+      "id": "FINDING-WP-DRAM-VB02-02",
+      "classification": "coverage_now_measurable",
+      "severity": "info",
+      "owner": "bba-verif-coverage",
+      "symptom": "With all 8 tests executing (VB-03 +1 vs VB-02), coverage.dat is 2.78MB reflecting real data-plane traffic. Measured (verilator_coverage): line 68.5%, branch 69.4%, toggle 51.7%, expr 65.8%, covergroup 44.2%. Toggle 51.7% < profile target 70 — coverage closure belongs to bba-verif-coverage (NO_SELF_CLOSURE).",
+      "route": "bba-verif-coverage"
+    }
+  ],
+  "unresolved_questions": [
+    {"id": "Q-WP-DRAM-VB02-02", "question": "SYS-010 ECC coverage has bins (cp_ecc_ce/cp_ecc_ue) but no directed ECC-injection test. Inherited from predecessor — is ECC error-injection in WP-DRAM scope or a separate DFT/RAS evidence owner?", "route": "coordinator"}
+  ],
+  "write_scope": {
+    "allowed_write_root": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-DRAM/",
+    "all_writes_inside_scope": true,
+    "files_written": [
+      "src/tb_wp_dram_scoreboard.sv (VB-03 corrected queue oracle — OVERWROTE the VB-02 file)",
+      "src/tb_wp_dram.sv (VB-03 +T_BID_RID_INORDER_FIFO 8th test)",
+      "package_evidence.json (this file, VB-03 refresh)",
+      "test_package_manifest.json (VB-03 refresh)",
+      "report/verilator_compile.log",
+      "report/verilator_run.log",
+      "report/coverage_summary.txt",
+      "data/markers.txt",
+      "build/obj_dir/* (compile artifacts + coverage.dat)"
+    ],
+    "forbidden_paths_touched": "none (no RTL/MAS/PRD/architecture/coverage-policy/.claude/**/prior-run edits). rtl/dram/** NOT touched — DRAM is authorized-write but no edit was needed for this oracle fix.",
+    "orphan_count": 0
+  },
+  "harness": {"change_id": "VB-03", "producer": "bba-verif-test-author", "parent_adjudication": "parent-coordinator adjudicated root cause = (b) TB oracle bug; this worker implemented the fix and proved it differentially. rtl_defect_suspected=false."}
+}

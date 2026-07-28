@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-sys-build",
+  "test_id": "WP-SYS-BUILD",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "dbc57271d1184837dbeda3c54858f86f70856d37e2a5bf1495f12cc751551896",
+  "started_at": "2026-07-16T06:52:53.831537+00:00",
+  "ended_at": "2026-07-16T06:52:53.881765+00:00",
+  "timeout_s": 2400,
+  "process_return_code": 1,
+  "signal": null,
+  "compile_status": "fail",
+  "elaboration_status": "not_run",
+  "simulation_status": "not_run",
+  "test_verdict": "fail",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": {
+    "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-sys-build",
+    "digest": null
+  }
+}

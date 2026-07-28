@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "run_tag": "run-1784956044",
+  "verif_candidate_id": "VER-C-RTL-C-0031-run-1784956044",
+  "rtl_candidate_id": "RTL-C-0031",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "backend": "verilator",
+  "phases": {
+    "compile": {
+      "rc": 0,
+      "walltime_s": 42.635,
+      "timeout_s": 900,
+      "terminating_signal": null,
+      "sim_binary_present": true,
+      "log": "build/compile.log"
+    },
+    "simulate": {
+      "rc": 0,
+      "rc_honest_note": "sim rc=0 is driven by the suite-verdict PASS marker after all 25 BB_CHECK markers reported PASS. terminating_signal=null, marker_protocol_conformant=true, no SIGSEGV/SIGABRT. The 6 prior-round STUB_LIMITATION checks are REPAIRED via C31 port-tie stimulus on M08.",
+      "walltime_s": 0.235,
+      "timeout_s": 600,
+      "terminating_signal": null,
+      "stdout_log": "build/sim_stdout.log",
+      "coverage_dat_in_build_dir": true,
+      "bb_test_begin_count": 1,
+      "bb_test_end_count": 1,
+      "bb_check_pass_count": 25,
+      "bb_check_fail_count": 0,
+      "final_verdict": "pass",
+      "per_check": [
+        {
+          "name": "SC1_DRAM_COLD_BOOT",
+          "status": "PASS"
+        },
+        {
+          "name": "SC1_STATUS_NOT_FAILED",
+          "status": "PASS"
+        },
+        {
+          "name": "SC2_MODEL_PROVISION",
+          "status": "PASS"
+        },
+        {
+          "name": "SC3_FIRE_ACCEPTED",
+          "status": "PASS"
+        },
+        {
+          "name": "SC3_BUSY_ASSERTED",
+          "status": "PASS"
+        },
+        {
+          "name": "SC4_IDLE_AFTER_COMPLETE",
+          "status": "PASS"
+        },
+        {
+          "name": "SC4_RSP_WG_ID_READ",
+          "status": "PASS"
+        },
+        {
+          "name": "SC5_STATUS_AFTER_RESET",
+          "status": "PASS"
+        },
+        {
+          "name": "SC5_FIRE_AFTER_RESET_OKAY",
+          "status": "PASS"
+        },
+        {
+          "name": "SC6_DRAM_WRITE_DONE",
+          "status": "PASS"
+        },
+        {
+          "name": "SC6_DRAM_READ_DONE",
+          "status": "PASS"
+        },
+        {
+          "name": "SC6_FINAL_FIRE_OKAY",
+          "status": "PASS"
+        },
+        {
+          "name": "SC6_ICACHE_INV_PULSED",
+          "status": "PASS"
+        },
+        {
+          "name": "SC7_INVALID_CSR_SLVERR",
+          "status": "PASS"
+        },
+        {
+          "name": "SC7_DUPFIRE_SLVERR",
+          "status": "PASS"
+        },
+        {
+          "name": "SC8_CONCURRENT_DRAM_WRITE",
+          "status": "PASS"
+        },
+        {
+          "name": "SC8_GPU_COMPLETED",
+          "status": "PASS"
+        },
+        {
+          "name": "SC9_POST_RESET_FIRE_OKAY",
+          "status": "PASS"
+        },
+        {
+          "name": "SC9_STATUS_READ_AFTER_RESET",
+          "status": "PASS"
+        },
+        {
+          "name": "SC10_CDC_HANDSHAKE_CYCLES",
+          "status": "PASS"
+        },
+        {
+          "name": "SC11_BACKPRESSURE_RELEASED",
+          "status": "PASS"
+        },
+        {
+          "name": "SC11_GPU_COMPLETED_AFTER_BP",
+          "status": "PASS"
+        },
+        {
+          "name": "SC12_FAULT_IRQ_ASSERTED",
+          "status": "PASS"
+        },
+        {
+          "name": "SC12_FIRST_FAULT_SNAPSHOT_NON_ZERO",
+          "status": "PASS"
+        },
+        {
+          "name": "TOTAL_CHECKS",
+          "status": "PASS"
+        }
+      ]
+    },
+    "coverage": {
+      "rc": 0,
+      "walltime_s": 0.062,
+      "coverage_dat_size_bytes": 4333746,
+      "coverage_dat_sha256": "022d9c9b2d2879419a81f38cbdceb449bd84b9b6f7c4114e65a6ad743de5eefa",
+      "coverage_summary_info": "build/coverage_summary.txt",
+      "log": "build/coverage_summary.txt",
+      "measured": {
+        "line": {
+          "pct": 78.9,
+          "hit": 261,
+          "total": 331
+        },
+        "branch": {
+          "pct": 68.0,
+          "hit": 329,
+          "total": 484
+        },
+        "toggle": {
+          "pct": 33.3,
+          "hit": 6873,
+          "total": 20652
+        },
+        "expr": {
+          "pct": 71.2,
+          "hit": 445,
+          "total": 625
+        }
+      }
+    }
+  },
+  "marker_protocol_conformant": true,
+  "no_bare_display_verdict": true,
+  "overall_status": "pass",
+  "overall_status_rationale": "compile_ok=True (rc=0); sim_pass=True (rc=0, verdict=pass, checks pass=25/fail=0); coverage_ok=True (rc=0).",
+  "frozen_rtl_edit_attempted": false,
+  "write_scope_respected": true
+}

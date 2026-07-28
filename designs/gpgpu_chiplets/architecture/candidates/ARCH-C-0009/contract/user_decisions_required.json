@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "user_decisions_required",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "total_decisions": 5,
+  "decisions": [
+    {
+      "id": "UD-001",
+      "domain": "hipi",
+      "question": "The idea now selects specific HIPI physical parameters (4 TX/RX lanes, 32+1 IO/lane, 8 Gbit/s/IO, 768-bit PAIF, 48-byte Flit, serial 250 MHz sideband, 4 GHz DDR PHY) not present in the legacy PRD. These are marked 'selected-with-clause-evidence-blocker'. Should the PRD regeneration include these selected values as normative requirements, or keep them as 'selected-pending-final-text-evidence'?",
+      "impact": "Determines whether HIPI physical parameters gate G1_PRD or can proceed to G2_ARCH with evidence-blocker annotation",
+      "options": ["include-as-normative-with-blocker-annotation", "defer-to-G2_ARCH"],
+      "recommendation": "include-as-normative-with-blocker-annotation (idea authority, profile v3 selects them)"
+    },
+    {
+      "id": "UD-002",
+      "domain": "requirements",
+      "question": "The idea expands requirements from SYS-001..SYS-075 (legacy PRD) to SYS-001..SYS-081 (6 new). The exact text of SYS-076..081 is in idea/07-requirements-artifacts-gates-and-risks.md. Should the new PRD include all 81 as normative, or flag the 6 new ones for separate user review before inclusion?",
+      "impact": "PRD regeneration scope",
+      "options": ["include-all-81-normative", "flag-6-new-for-review"],
+      "recommendation": "include-all-81-normative (idea is authoritative, profile v3 defines them)"
+    },
+    {
+      "id": "UD-003",
+      "domain": "dft",
+      "question": "The idea significantly tightens DFT claim boundary: scan width/partitions/coverage targets are no longer frozen (evidence-sized only), MODUS_NOT_ON_PATH means manufacturing_test_claim=prohibited. Legacy PRD had specific values (8-bit, 6 partitions, 99%/90%). Should architecture proceed with evidence-sized-only semantics (matching idea v3), effectively withdrawing the legacy frozen values?",
+      "impact": "DFT architecture specification approach",
+      "options": ["evidence-sized-only-per-idea-v3", "preserve-legacy-values-as-planning-seeds"],
+      "recommendation": "evidence-sized-only-per-idea-v3 (idea authority takes precedence; legacy values are unsupported)"
+    },
+    {
+      "id": "UD-004",
+      "domain": "architecture",
+      "question": "The idea identifies the first-fault aggregator relocation from M05 (internal) to M01 (top-level, C3H F-01) and the 168-bit envelope (was 152-bit). The legacy MAS still has M05 as the first-fault home. Should the architecture regeneration proceed directly with the C3H-relocated M01 aggregator, or model both configurations for comparison?",
+      "impact": "Module contract authoring for M01 vs M05",
+      "options": ["proceed-with-m01-aggregator-per-c3h", "model-both-for-comparison"],
+      "recommendation": "proceed-with-m01-aggregator-per-c3h (idea is authoritative; C3H is latest)"
+    },
+    {
+      "id": "UD-005",
+      "domain": "profile",
+      "question": "Legacy PRD profile is v2; idea is v3. The key v2->v3 changes include: selected HIPI physical parameters, expanded requirement count (75->81), tightened DFT claims, formalized CDC/MMMC contract, hierarchical PPA contract. Should architecture treat v2 as fully superseded (stale/non-authoritative per idea instruction) or maintain any v2 artifact compatibility?",
+      "impact": "Whether legacy PRD/arch_spec/MAS are treated as stale or partially-reusable",
+      "options": ["fully-superseded-regenerate-from-v3", "partially-reusable-diff-and-patch"],
+      "recommendation": "fully-superseded-regenerate-from-v3 (idea explicitly marks legacy as stale/non-authoritative)"
+    }
+  ]
+}

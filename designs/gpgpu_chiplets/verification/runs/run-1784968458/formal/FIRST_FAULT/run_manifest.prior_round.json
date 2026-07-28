@@ -1,0 +1,10 @@
+{
+  "partition": "FIRST_FAULT",
+  "rc": 0,
+  "elapsed_s": 100.17,
+  "timed_out": false,
+  "orphan_count": 0,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/formal/FIRST_FAULT/fpv_proj_c31/jg.log",
+  "proj_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784907886/formal/FIRST_FAULT/fpv_proj_c31",
+  "wall_s_budget": 1800
+}

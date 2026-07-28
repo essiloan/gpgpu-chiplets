@@ -1,0 +1,9 @@
+{
+  "job_id": "rtlc0017_mutation_suite",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram",
+  "timeout_s": 1800,
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/build_rtlc0017",
+  "declared_typed_status": "unknown",
+  "command": "set -e; source /opt/rh/gcc-toolset-13/enable; VL=/home/s8/.local/bin/verilator; FLAGS='-cc --exe --build --timing --public-flat-rw -Wno-fatal -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSEDPARAM -Wno-UNUSED -Wno-CASEINCOMPLETE -Wno-INITIALDLY -Wno-BLKANDNBLK -Wno-PINMISSING -Wno-IMPLICIT -Wno-LITENDIAN -Wno-MULTIDRIVEN -CFLAGS -fcoroutines --top-module dram_stack_controller'; for M in M1_AWPEND_GATE M2_NO_LATVALID_GATE M3_NO_DISP_GUARD M4_ACCEPT_TIME_TAG M5_BFIFO_DEPTH_1 M6_BFIFO_OVERWRITE_HEAD M7_EARLY_CREDIT_RETURN M8_RFIFO_DEPTH_1; do echo \"===== MUTATION $M =====\"; mkdir -p build_mut_$M; $VL $FLAGS -DMUTATION_$M=1 -Mdir build_mut_$M dram_stack_controller.sv tb/tb_rtlc0017_response_buffer.cpp >build_mut_$M/build.log 2>&1 || { echo \"BUILD_FAIL $M\"; tail -3 build_mut_$M/build.log; continue; }; build_mut_$M/Vdram_stack_controller 2>&1 | grep -E 'ALL_TESTS_PASS|SOME_TESTS_FAIL' | sed \"s/^/$M: /\"; done; echo '=== MUTATION SUITE DONE ==='"
+}

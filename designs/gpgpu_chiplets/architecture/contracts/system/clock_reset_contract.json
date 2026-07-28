@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "authority_key": "clock_reset_contract",
+  "fact_class": "clock_reset",
+  "owner_package": "wp-system-arch",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "content": {
+    "plan_id": "CLKPLAN_F0_500",
+    "plan_status": "authoritative / selected",
+    "functional_domains": [
+      {
+        "name": "clk_sys",
+        "reset": "rst_sys_n",
+        "frequency_mhz": 500,
+        "period_ns": 2.0,
+        "modules": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M16"],
+        "role": "management, lifecycle, system CSR, AXI4-Lite control fabric, clock/reset status",
+        "clock_source": "top-level primary input",
+        "gating": {
+          "root_running": true,
+          "must_run_leaves": "reset/clock-status, lifecycle, first-fault, safe-status path",
+          "gatable_leaves": "noncritical telemetry, inactive datapath extensions"
+        }
+      },
+      {
+        "name": "clk_gpgpu",
+        "reset": "rst_gpgpu_n",
+        "frequency_mhz": 500,
+        "period_ns": 2.0,
+        "modules": ["M08", "M09"],
+        "role": "frozen GPU core + wrapper + memory-side CDC source",
+        "clock_source": "top-level primary input",
+        "frozen_core_clock": "GPU.clock is single logic clock; R0_clk/W0_clk are memory primitive aliases tied to same clock",
+        "reset_adaptation": "rst_gpgpu_n (active-low async assert / sync release) -> wrapper generates active-high synchronous GPU.reset",
+        "gating": {
+          "root_running": true,
+          "must_run_leaves": "wrapper clock-control/reset adapter ungated island",
+          "gatable_leaves": "frozen GPU + raw-side bulk functional branch",
+          "entry_condition": "no launch; raw request/response + adapter + CDC FIFO + scoreboard + late-response quarantine all quiescent",
+          "wake_rule": "open clock -> assert GPU.reset -> restore FIFO epoch -> release for launch"
+        }
+      },
+      {
+        "name": "clk_mem",
+        "reset": "rst_mem_n",
+        "frequency_mhz": 500,
+        "period_ns": 2.0,
+        "modules": ["M10", "M12", "M14", "M15"],
+        "role": "1024-bit AXI4 data fabric, DRAM controller, memory-side CDC termination",
+        "clock_source": "top-level primary input",
+        "bandwidth_note": "1024-bit x 500 MHz / 8 = 64 GB/s logical peak; 38.4 GB/s is 60% synthetic verification target (not demonstrated)",
+        "gating": {
+          "root_running": true,
+          "must_run_leaves": "refresh/ECC/init/scrub/thermal, fault/status, gate controller",
+          "gatable_leaves": "1024-bit fabric/controller data leaf",
+          "entry_condition": "no outstanding; not in refresh/init/fault transition",
+          "wake_rule": "refresh deadline or requester wake opens data leaf first"
+        }
+      },
+      {
+        "name": "clk_hipi",
+        "reset": "rst_hipi_n",
+        "frequency_mhz": 500,
+        "period_ns": 2.0,
+        "modules": ["M11", "M12", "M13"],
+        "role": "HIPI digital endpoint: width converter, Packet/CN, PAIF, Flit/CRC9/ARQ, link digital logic",
+        "clock_source": "top-level primary input",
+        "gating": {
+          "root_running": true,
+          "must_run_leaves": "training/replay/timer/sideband/clock-control path for current link state",
+          "gatable_leaves": "bulk Packet/Flit/AXI datapath",
+          "entry_condition": "no packet/ARQ/AXI context; link profile allows",
+          "wake_rule": "recovered clock loss cannot block reset/isolation; retrain before bulk enable"
+        }
+      }
+    ],
+    "ancillary_clocks": [
+      {
+        "name": "ref_clk",
+        "frequency_mhz": 25,
+        "period_ns": 40.0,
+        "role": "ancillary package/reference input for clock_health_monitor_ref model",
+        "is_functional_domain": false,
+        "generates_500mhz": false,
+        "status": "modeled_ancillary_reference_and_monitor_input"
+      },
+      {
+        "name": "clk_hipi_sb",
+        "frequency_mhz": "TBD-blocking: OI-HIPI-004",
+        "role": "HIPI link-local sideband (serial/parallel mode TBD)",
+        "status": "profile_derived"
+      },
+      {
+        "name": "hipi_tx_fwd_clk",
+        "frequency_mhz": "TBD-blocking: OI-HIPI-004",
+        "role": "TX source-synchronous electrical PHY",
+        "status": "modeled_phy_blackbox"
+      },
+      {
+        "name": "hipi_rx_fwd_clk",
+        "frequency_mhz": "TBD-blocking: OI-HIPI-004",
+        "role": "RX recovered PHY (per-lane via CPIF gearbox into clk_hipi)",
+        "status": "modeled_phy_blackbox"
+      },
+      {
+        "name": "TCK",
+        "profile_id": "JTAG_TCK_S0",
+        "nominal_mhz": 25,
+        "planning_ceiling_mhz": 50,
+        "role": "package TAP, eligible boundary scan, SYSDBG/instrument access",
+        "status": "target-not-demonstrated"
+      },
+      {
+        "name": "scan_clk",
+        "profile_id": "SCANPLAN_S0",
+        "planning_ceiling_mhz": 50,
+        "role": "evidence-sized dedicated compressed-scan shift",
+        "status": "target-not-demonstrated"
+      }
+    ],
+    "clock_source_model": {
+      "integration_baseline": "four_top_level_primary_functional_clock_inputs",
+      "synthesizable_ref_to_500mhz": false,
+      "pll_macro_status": "TBD-blocking: OI-CLK-001..006",
+      "relationship_change_requires": "new architecture/profile revision"
+    },
+    "reset_architecture": {
+      "por_input": "por_n (external asynchronous, active-low)",
+      "internal_resets": ["rst_sys_n", "rst_gpgpu_n", "rst_mem_n", "rst_hipi_n"],
+      "reset_style": "asynchronous assert / local-clock synchronous release",
+      "synchronizer_depth": "minimum 2 stages; final depth by 500 MHz destination + MTBF budget",
+      "release_order": ["rst_sys_n (first)", "rst_hipi_n (sideband/link management)", "rst_mem_n (DRAM init)", "rst_gpgpu_n (last, after memory ready)"],
+      "release_sequence_detail": "clk_sys/rst_sys_n -> HIPI sideband + clk_hipi/rst_hipi_n -> link training -> software compat -> clk_mem/rst_mem_n + DRAM init -> clk_gpgpu/rst_gpgpu_n + wrapper + core reset deassert -> command/bulk enable",
+      "domain_isolation_rules": {
+        "rst_mem_n_assertion": "must isolate GPGPU/HIPI memory masters",
+        "rst_gpgpu_n_assertion": "must not clear DRAM/host-owned data",
+        "rst_hipi_n_assertion": "must not implicitly reset GPGPU/DRAM",
+        "rst_sys_n_assertion": "triggers full data-plane fail-closed"
+      },
+      "reset_epoch": "per-domain monotonic reset_epoch tag detects cross-reset stale completion",
+      "frozen_gpu_reset": "active-high synchronous input; wrapper generates on clk_gpgpu after clock re-enabled"
+    },
+    "evaluated_not_selected": {
+      "CLKPLAN_F1_1000": {"freqs": "500/1000/1000/1000 MHz", "status": "evaluated_not_selected"},
+      "CLKPLAN_F2_2000": {"freqs": "500/2000/2000/2000 MHz", "status": "evaluated_not_selected / rejected"}
+    },
+    "power_intent": {
+      "supply_domains": 1,
+      "power_shutoff": false,
+      "retention": false,
+      "level_shifters": false,
+      "dvfs": false,
+      "upf_required": false,
+      "power_states": [
+        {"name": "ON", "description": "all roots running, all gates open"},
+        {"name": "IDLE_CLOCK_GATED", "description": "roots running, bulk leaves gated, management alive"}
+      ],
+      "note": "ON and IDLE_CLOCK_GATED are clock activity states on same supply, not power domains"
+    },
+    "user_decisions_applied": ["UD-003: DFT evidence-sized-only (test clock values are targets, not claims)"]
+  }
+}

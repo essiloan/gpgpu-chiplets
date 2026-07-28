@@ -1,0 +1,15 @@
+{
+  "failure_class": "crash",
+  "retry": {
+    "auto_retry": false,
+    "handling": "technical triage"
+  },
+  "timed_out": false,
+  "missing_outputs": [
+    "MISSING_OR_EMPTY:/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-SYS/build/vsys"
+  ],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "designs/gpgpu_chiplets/verification/runs/run-1784733702/WP-SYS-COMPILE-RTL-C-0024_20260723_000258_1829378_455793",
+  "replay_script": "designs/gpgpu_chiplets/verification/runs/run-1784733702/WP-SYS-COMPILE-RTL-C-0024_20260723_000258_1829378_455793/replay.sh"
+}

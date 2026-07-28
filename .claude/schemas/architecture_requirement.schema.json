@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_requirement.schema.json",
+  "title": "Architecture Requirement Set (cadence_harness)",
+  "description": "The canonical machine form of the PRD normative-requirement layer (plan §4.2 'Product scope / KPI -> parsed_idea + PRD requirement objects', §5.3, §8). Authored by bba-arch-prd inside ONE work package, this is the authority for every normative requirement + KPI; PRD.md is a DERIVED render of it (never hand-authored beside it). Each requirement is traceable to a source (idea/user-decision/standard) — no invented, untraceable requirement — and every KPI carries a unit, corner and margin with an explicit source-status. The traceability graph (H3 traceability.yaml) and the static gate (H4 AC-G02 PRD, AC-G11 traceability) consume requirement_id -> contract -> evidence closure from here. Located at designs/<name>/architecture/contracts/requirements.yaml (canonical) + a validated JSON projection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_name", "requirement_set_id", "requirements"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "requirement_set_id": {"type": "string", "description": "Content-addressed id over the sorted requirement set (req- prefixed). Enters input_ids.requirement_set_id; fan-in requires agreement across the stages that consume it. Any byte change mints a new id (plan §4.5)."},
+    "owner_package_id": {"type": ["string", "null"], "description": "The SOLE work package permitted to author this set (the prd package). A second author is a fan-in AUTHORITY_OWNERSHIP_CONFLICT."},
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Normative requirement objects. requirement_id MUST be unique across the set.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement_id", "statement", "source", "verification_method", "evidence_class", "status"],
+        "properties": {
+          "requirement_id": {"type": "string", "pattern": "^(REQ|SYS|FUNC|PERF|RAS|SEC|DFT|PPA|IF)-[A-Za-z0-9_.-]+$", "description": "Stable normative id (e.g. SYS-053). Referenced by module_contract.requirements[] and the traceability graph."},
+          "statement": {"type": "string", "minLength": 1, "description": "The normative statement (shall/must)."},
+          "kind": {"type": "string", "enum": ["functional", "performance", "power", "area", "ras", "security", "dft", "interface", "interoperability", "physical_boundary", "governance"], "description": "Requirement family. Drives which gate lane owns its closure."},
+          "source": {"type": "string", "minLength": 1, "description": "Traceable provenance: an idea section, a recorded user decision id, a standard/protocol clause, or an upstream requirement. A requirement with no traceable source is a PROVENANCE_UNSOURCED fail (plan §5.3, no invented requirement)."},
+          "rationale": {"type": ["string", "null"]},
+          "owner": {"type": ["string", "null"], "description": "The fact-class/authority owner responsible for satisfying this requirement."},
+          "verification_method": {"type": "string", "enum": ["inspection", "analysis", "simulation", "formal", "measurement", "downstream_obligation"], "description": "How the requirement is verified. formal/simulation/measurement that architecture cannot yet close MUST be recorded as downstream_obligation with an obligation_ref, never asserted satisfied (plan §4.3)."},
+          "phase": {"type": ["string", "null"], "description": "Product phase this requirement is scoped to (assumptions bound coverage, plan §8.1)."},
+          "evidence_class": {"type": "string", "enum": ["declared", "structurally_checked", "model_checked", "mutation_demonstrated", "independently_reviewed", "downstream_obligation", "measured"], "description": "Current evidence class (plan §4.3). declared is the floor at PRD authoring; a gate/review raises it. A KPI target is declared/downstream_obligation, never measured, until real EDA/silicon evidence exists."},
+          "status": {"type": "string", "enum": ["draft", "accepted", "deferred", "withdrawn"], "description": "Lifecycle status. Only accepted requirements participate in the closure denominator."},
+          "kpi": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "description": "Quantified target when this requirement carries a KPI (plan §8, AC-G10 quantitative). A bare number with no unit/corner is rejected.",
+            "required": ["metric", "target", "comparator", "unit", "source_status"],
+            "properties": {
+              "metric": {"type": "string"},
+              "target": {"type": ["number", "string"]},
+              "comparator": {"type": "string", "enum": ["<=", ">=", "<", ">", "==", "range"]},
+              "unit": {"type": "string", "description": "Physical unit (ns, mW, um2, Gbps, ...). Mandatory — a unitless KPI is a QUANTITATIVE_NO_UNIT fail."},
+              "corner": {"type": ["string", "null"], "description": "The PVT/operating corner the target is stated at."},
+              "margin": {"type": ["number", "string", "null"]},
+              "source_status": {"type": "string", "enum": ["declared", "budgeted", "downstream_obligation", "measured"], "description": "Whether this KPI is an idea-declared aspiration, an allocated budget, deferred downstream, or actually measured. Never 'measured' pre-silicon/pre-EDA."}
+            }
+          },
+          "acceptance_scenarios": {"type": "array", "description": "Operational scenarios that demonstrate the requirement (plan §8 Operational Scenario axis).", "items": {"type": "string"}},
+          "traces_to": {"type": "array", "description": "Downstream contract object ids that satisfy this requirement (module_id/connection_id/authority fact_class/obligation_id). The traceability graph closes requirement -> contract -> evidence.", "items": {"type": "string"}},
+          "obligation_refs": {"type": "array", "description": "Obligation ids (architecture_obligation) this requirement defers to a downstream stage.", "items": {"type": "string"}},
+          "non_goal": {"type": "boolean", "default": false, "description": "Marks an explicit non-goal / frozen-boundary statement (still traceable, excluded from the positive closure denominator)."}
+        }
+      }
+    }
+  }
+}

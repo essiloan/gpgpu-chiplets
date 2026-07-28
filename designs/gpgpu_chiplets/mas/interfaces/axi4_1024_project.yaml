@@ -1,0 +1,313 @@
+# GPGPU Chiplets — AXI4 1024-bit Project Profile Interface Manifest
+# Machine-readable, signal-level contract for every AXI4 1024-bit channel
+# crossing a CDC boundary in this design (M09 CDC-02, M12 CDC-03) AND
+# every same-domain 1024-bit AXI port on the data fabric (M08 bulk master,
+# M10 fabric 2M×1S, M14 dram_stack_controller slave).
+#
+# Authority for: cbb_async_fifo_gray per-channel packed Width (M09/M12),
+#                mas.json M09/M12 per_channel_instances[].Width,
+#                clock_reset_crossing_matrix.yaml CDC-02/CDC-03 per_channel_proof,
+#                wide_datapath_pipeline_budget.yaml WPB-02/WPB-04.
+#
+# REVISED 2026-07-12 (G3 Directed Fix Round A — C-01): the project sideband is
+# widened from 8 bits to the FROZEN 25-bit attribution set
+# requester_tag[4:0] + aperture_id[2:0] + poison + epoch[15:0]. All five
+# per-channel packed Widths are recomputed against this 25-bit sideband:
+#   AW = 126, AR = 126, W = 1178, B = 35, R = 1060
+# (base AXI4 field-sum + 25). The prior G3-closure widths (AW/AR=109, W=1161,
+# B=18, R=1043) are SUPERSEDED 2026-07-12; those were computed against an
+# 8-bit sideband that lacked epoch and used a 4-bit source_tag. Every entry in
+# §3 is an explicit field-sum that the main agent can re-verify arithmetically.
+
+schema_version: 2
+manifest_id: axi4_1024_project
+profile_name: "AXI4 project profile — 1024-bit data, 64-bit addr, 8-bit ID"
+status: authoritative
+revision: "g3-fix-round-a-2026-07-12-sideband25-epoch"
+owner: interconnect_owner
+note_on_sideband: |
+  The project defines ONE frozen sideband set on every 1024-bit AXI beat so that
+  source/firewall/poison/epoch attribution survives width conversion (M11
+  1024↔128), CDC (M09/M12), and arbitration (M10). The sideband is the SAME on
+  every channel and rides in the same FIFO as the AXI payload (no separate
+  sideband FIFO). Sideband fields (FROZEN 2026-07-12 G3 Directed Fix Round A,
+  superseding the prior 8-bit source_tag+aperture_id+poison set):
+    requester_tag[4:0] — 5-bit requester tag. Disjoint pools: GPGPU bulk =
+                         0x00..0x0F (16 ids, mapped from the raw 16-bit GPGPU
+                         source via the M08 scoreboard); HIPI bulk = 0x10..0x17
+                         (8 ids). 24 values used out of 32 — collision-free.
+                         requester_tag is carried ALONGSIDE the standard AXI ID
+                         for end-to-end attribution; it does NOT replace AXI ID
+                         routing (AXI ID still drives M10 arbitration / BID-RID
+                         return). Frozen by SYS-046 / SYS-047 /
+                         ID/requester_id_map.yaml.
+    aperture_id[2:0]   — 3-bit decode/firewall aperture ID (which DRAM/CSR
+                         aperture this beat targets); frozen by the M10 fabric
+                         decode + minimal_address_firewall_contract.yaml.
+    poison             — 1-bit ECC/error poison (forwarded end-to-end so a
+                         corrected-or-uncorrectable error at DRAM is visible to
+                         the requestor). Frozen by SYS-062.
+    epoch[15:0]        — 16-bit current_epoch stamp. Monotonic within a reset
+                         epoch; wraps ONLY on cold POR (not on warm/fault
+                         reset). Stamped on the request/source side of every
+                         CDC payload and checked on the response/destination
+                         side (M09/M12); mismatch => drop beat + raise fatal +
+                         first-fault (never deliver a mismatched response to the
+                         master). Frozen by SYS-073 (reset-epoch invariant).
+  Total frozen sideband per channel = 5 + 3 + 1 + 16 = 25 bits, IDENTICAL on all
+  5 channels. This is a PROJECT-INTERNAL attribution set, not an AXI4 standard
+  extension and not an interoperability claim.
+
+# ----------------------------------------------------------------------
+# §1 AXI4 standard field widths (1014-based profile; 1024-bit data beat)
+# ----------------------------------------------------------------------
+axi4_standard_field_widths:
+  data_width_bits: 1024
+  addr_width_bits: 64
+  id_width_bits: 8         # covers GPGPU 0x00..0x0F + HIPI 0x10..0x17 disjoint pool
+  len_width_bits: 8        # AXI4 AWLEN/ARLEN is 8 bit (INCR up to 256 beats std; project caps at 16)
+  size_width_bits: 3       # AWSIZE/ARSIZE
+  burst_width_bits: 2      # AWBURST/ARBURST (project INCR-only)
+  lock_width_bits: 1       # AWLOCK/ARLOCK (project normal-only)
+  cache_width_bits: 4      # AWCACHE/ARCACHE
+  prot_width_bits: 3       # AWPROT/ARPROT
+  qos_width_bits: 4        # AWQOS/ARQOS
+  region_width_bits: 4     # AWREGION/ARREGION
+  resp_width_bits: 2       # BRESP/RRESP
+  last_width_bits: 1       # WLAST/RLAST
+  strb_width_bits: 128     # WSTRB (1 bit per byte of 1024-bit WDATA)
+
+# ----------------------------------------------------------------------
+# §2 Project sideband (FROZEN 2026-07-12 G3 Directed Fix Round A; identical on every channel)
+# ----------------------------------------------------------------------
+project_sideband:
+  requester_tag_width_bits: 5
+  aperture_id_width_bits: 3
+  poison_width_bits: 1
+  epoch_width_bits: 16
+  total_sideband_bits: 25   # 5 + 3 + 1 + 16
+
+# ----------------------------------------------------------------------
+# §3 Per-channel field-sum → cbb_async_fifo_gray Width
+# ----------------------------------------------------------------------
+# The cbb_async_fifo_gray packed payload width = sum of all payload fields
+# (AXI standard + project sideband). VALID/READY are NOT packed — they are
+# generated on each side by the wrapper and the FIFO carries only data.
+# Each entry below shows the explicit field table and the exact sum.
+# ----------------------------------------------------------------------
+per_channel_packed_width:
+  AW:
+    fields:
+      AWADDR:   64
+      AWID:      8
+      AWLEN:     8
+      AWSIZE:    3
+      AWBURST:   2
+      AWLOCK:    1
+      AWCACHE:   4
+      AWPROT:    3
+      AWQOS:     4
+      AWREGION:  4
+      requester_tag: 5
+      aperture_id:   3
+      poison:        1
+      epoch:        16
+    field_sum_axi_standard: 101   # 64+8+8+3+2+1+4+3+4+4
+    field_sum_sideband: 25        # 5+3+1+16
+    packed_width_bits: 126        # 101 + 25
+    superseded_prior_value: 109
+    superseded_note: "prior 109 used the 8-bit sideband (source_tag 4 + aperture_id 3 + poison 1); SUPERSEDED 2026-07-12 by the 25-bit sideband (requester_tag 5 + aperture_id 3 + poison 1 + epoch 16) = 101 standard + 25 sideband = 126"
+
+  W:
+    fields:
+      WDATA:    1024
+      WSTRB:     128
+      WLAST:       1
+      requester_tag: 5
+      aperture_id:   3
+      poison:        1
+      epoch:        16
+    field_sum_axi_standard: 1153  # 1024+128+1
+    field_sum_sideband: 25        # 5+3+1+16
+    packed_width_bits: 1178       # 1153 + 25
+    superseded_prior_value: 1161
+    superseded_note: "prior 1161 used the 8-bit sideband; SUPERSEDED 2026-07-12 by the 25-bit sideband (5+3+1+16) = 1153 standard + 25 sideband = 1178"
+
+  B:
+    fields:
+      BID:         8
+      BRESP:       2
+      requester_tag: 5
+      aperture_id:   3
+      poison:        1
+      epoch:        16
+    field_sum_axi_standard: 10    # 8 + 2
+    field_sum_sideband: 25        # 5+3+1+16
+    packed_width_bits: 35         # 10 + 25
+    superseded_prior_value: 18
+    superseded_note: "prior 18 used the 8-bit sideband; SUPERSEDED 2026-07-12 by the 25-bit sideband = 10 standard + 25 sideband = 35"
+
+  AR:
+    fields:
+      ARADDR:    64
+      ARID:       8
+      ARLEN:      8
+      ARSIZE:     3
+      ARBURST:    2
+      ARLOCK:     1
+      ARCACHE:    4
+      ARPROT:     3
+      ARQOS:      4
+      ARREGION:   4
+      requester_tag: 5
+      aperture_id:   3
+      poison:        1
+      epoch:        16
+    field_sum_axi_standard: 101   # same shape as AW
+    field_sum_sideband: 25        # 5+3+1+16
+    packed_width_bits: 126        # 101 + 25
+    superseded_prior_value: 109
+    superseded_note: "prior 109 used the 8-bit sideband; SUPERSEDED 2026-07-12 by the 25-bit sideband = 101 standard + 25 sideband = 126"
+
+  R:
+    fields:
+      RDATA:    1024
+      RID:        8
+      RRESP:      2
+      RLAST:      1
+      requester_tag: 5
+      aperture_id:   3
+      poison:        1
+      epoch:        16
+    field_sum_axi_standard: 1035  # 1024+8+2+1
+    field_sum_sideband: 25        # 5+3+1+16
+    packed_width_bits: 1060       # 1035 + 25
+    superseded_prior_value: 1043
+    superseded_note: "prior 1043 used the 8-bit sideband; SUPERSEDED 2026-07-12 by the 25-bit sideband = 1035 standard + 25 sideband = 1060"
+
+# ----------------------------------------------------------------------
+# §4 Per-channel Depth policy (DIFFERS by CDC bridge, NOT by width)
+# ----------------------------------------------------------------------
+# Width is identical for M09 and M12 (both consume the same 1024-bit project
+# profile, now with the 25-bit sideband). Depth DIFFERS:
+#   M09 (CDC-02, GPGPU single-beat): depth=32 (conservative capacity; see basis)
+#   M12 (CDC-03, HIPI bulk INCR<=16): Option A — AW/B/AR depth=16, W/R depth=128
+#                                     (FROZEN 2026-07-11; admission-credit OFF)
+# ----------------------------------------------------------------------
+depth_policy:
+  M09_CDC_02_gpgpu_single_beat:
+    AW: 32
+    W:  32
+    B:  32
+    AR: 32
+    R:  32
+    basis: |
+      CONSERVATIVE capacity choice, not a hard lower bound. Worst-case live
+      token count per channel = 16 outstanding x 1 beat = 16 (frozen GPGPU
+      single-beat policy). Depth 32 = pow2 capacity with margin over the 16
+      token bound. NOTE: the 2-stage Gray-code pointer synchronizer adds
+      LATENCY on the far-side pointer observation but does NOT consume FIFO
+      storage tokens (storage capacity is set by wptr/rptr counter range, not
+      by synchronizer stages); it is therefore NOT counted in the token bound.
+      The prior "16 OS x 1 + 2 Gray-skew = 18 -> pow2 = 32" derivation is
+      WITHDRAWN 2026-07-12 (G3 Directed Fix Round A) as an incoherent lower
+      bound (Gray latency was incorrectly folded into the token count). Depth
+      32 is retained as a conservative capacity choice with margin over 16.
+  M12_CDC_03_hipi_bulk_Option_A:
+    AW: 16
+    W:  128
+    B:  16
+    AR: 16
+    R:  128
+    basis: |
+      FROZEN Option A 2026-07-11 (depth values unchanged). Per-channel capacity:
+        W/R  = 128 = worst-case live beat count (8 outstanding x 16-beat INCR).
+        AW/B/AR = 16  = 8 outstanding x 1 beat + capacity margin (pow2).
+      The Gray-code pointer synchronizer adds latency but does NOT consume FIFO
+      storage tokens (see M09 note). The prior derivation
+      "8 x 16 + 2 Gray-skew = 130 -> pow2 = 128" is WITHDRAWN 2026-07-12 as
+      incoherent: ceil_pow2(130) = 256, not 128, so the derivation contradicted
+      its own arithmetic; Gray latency must not be folded into the token count.
+      Depth 128 on W/R is retained as exactly the worst-case live beat count
+      (8 OS x 16); Depth 16 on AW/B/AR is 8 OS x 1 beat + pow2 capacity margin.
+      NO admission-credit shaper; M11<->M12 uses standard AXI VALID/READY
+      backpressure only.
+
+# ----------------------------------------------------------------------
+# §5 Full signal manifest (every signal, direction, clock, reset, required)
+# ----------------------------------------------------------------------
+# This is the signal-level port list. Consumers (M08 master, M09/M12 CDC,
+# M10 fabric, M14 slave) instantiate this profile and bind their own clock/
+# reset. VALID/READY are listed because they ARE physical ports on every
+# channel even though they are not packed into the FIFO payload.
+# ----------------------------------------------------------------------
+signal_manifest:
+  clock: "<bound by consumer (clk_gpgpu on M09 src, clk_hipi on M12 src, clk_mem on M09/M12 dst)>"
+  reset: "<bound by consumer>"
+  channels:
+    AW:
+      - {name: awid,      dir: master->slave, width_bits: 8,   required: true,  owner: interconnect_owner}
+      - {name: awaddr,    dir: master->slave, width_bits: 64,  required: true,  owner: interconnect_owner}
+      - {name: awlen,     dir: master->slave, width_bits: 8,   required: true,  owner: interconnect_owner}
+      - {name: awsize,    dir: master->slave, width_bits: 3,   required: true,  owner: interconnect_owner}
+      - {name: awburst,   dir: master->slave, width_bits: 2,   required: true,  owner: interconnect_owner}
+      - {name: awlock,    dir: master->slave, width_bits: 1,   required: true,  owner: interconnect_owner}
+      - {name: awcache,   dir: master->slave, width_bits: 4,   required: true,  owner: interconnect_owner}
+      - {name: awprot,    dir: master->slave, width_bits: 3,   required: true,  owner: interconnect_owner}
+      - {name: awqos,     dir: master->slave, width_bits: 4,   required: true,  owner: interconnect_owner}
+      - {name: awregion,  dir: master->slave, width_bits: 4,   required: true,  owner: interconnect_owner}
+      - {name: awvalid,   dir: master->slave, width_bits: 1,   required: true,  owner: interconnect_owner, fifo_packed: false}
+      - {name: awready,   dir: slave->master, width_bits: 1,   required: true,  owner: interconnect_owner, fifo_packed: false}
+      - {name: aw_requester_tag, dir: master->slave, width_bits: 5, required: true, owner: interconnect_owner, sideband: true}
+      - {name: aw_aperture_id, dir: master->slave, width_bits: 3, required: true, owner: interconnect_owner, sideband: true}
+      - {name: aw_poison, dir: master->slave, width_bits: 1,   required: true, owner: interconnect_owner, sideband: true}
+      - {name: aw_epoch, dir: master->slave, width_bits: 16,  required: true, owner: interconnect_owner, sideband: true}
+    W:
+      - {name: wdata,     dir: master->slave, width_bits: 1024, required: true, owner: interconnect_owner}
+      - {name: wstrb,     dir: master->slave, width_bits: 128,  required: true, owner: interconnect_owner}
+      - {name: wlast,     dir: master->slave, width_bits: 1,    required: true, owner: interconnect_owner}
+      - {name: wvalid,    dir: master->slave, width_bits: 1,    required: true, owner: interconnect_owner, fifo_packed: false}
+      - {name: wready,    dir: slave->master, width_bits: 1,    required: true, owner: interconnect_owner, fifo_packed: false}
+      - {name: w_requester_tag,  dir: master->slave, width_bits: 5, required: true, owner: interconnect_owner, sideband: true}
+      - {name: w_aperture_id, dir: master->slave, width_bits: 3, required: true, owner: interconnect_owner, sideband: true}
+      - {name: w_poison,      dir: master->slave, width_bits: 1, required: true, owner: interconnect_owner, sideband: true}
+      - {name: w_epoch,       dir: master->slave, width_bits: 16, required: true, owner: interconnect_owner, sideband: true}
+    B:
+      - {name: bid,       dir: slave->master, width_bits: 8,   required: true,  owner: interconnect_owner}
+      - {name: bresp,     dir: slave->master, width_bits: 2,   required: true,  owner: interconnect_owner}
+      - {name: bvalid,    dir: slave->master, width_bits: 1,   required: true,  owner: interconnect_owner, fifo_packed: false}
+      - {name: bready,    dir: master->slave, width_bits: 1,   required: true,  owner: interconnect_owner, fifo_packed: false}
+      - {name: b_requester_tag,  dir: slave->master, width_bits: 5, required: true, owner: interconnect_owner, sideband: true}
+      - {name: b_aperture_id, dir: slave->master, width_bits: 3, required: true, owner: interconnect_owner, sideband: true}
+      - {name: b_poison,      dir: slave->master, width_bits: 1, required: true, owner: interconnect_owner, sideband: true}
+      - {name: b_epoch,       dir: slave->master, width_bits: 16, required: true, owner: interconnect_owner, sideband: true}
+    AR:
+      - {name: arid,      dir: master->slave, width_bits: 8,   required: true,  owner: interconnect_owner}
+      - {name: araddr,    dir: master->slave, width_bits: 64,  required: true,  owner: interconnect_owner}
+      - {name: arlen,     dir: master->slave, width_bits: 8,   required: true,  owner: interconnect_owner}
+      - {name: arsize,    dir: master->slave, width_bits: 3,   required: true,  owner: interconnect_owner}
+      - {name: arburst,   dir: master->slave, width_bits: 2,   required: true,  owner: interconnect_owner}
+      - {name: arlock,    dir: master->slave, width_bits: 1,   required: true,  owner: interconnect_owner}
+      - {name: arcache,   dir: master->slave, width_bits: 4,   required: true,  owner: interconnect_owner}
+      - {name: arprot,    dir: master->slave, width_bits: 3,   required: true,  owner: interconnect_owner}
+      - {name: arqos,     dir: master->slave, width_bits: 4,   required: true,  owner: interconnect_owner}
+      - {name: arregion,  dir: master->slave, width_bits: 4,   required: true,  owner: interconnect_owner}
+      - {name: arvalid,   dir: master->slave, width_bits: 1,   required: true,  owner: interconnect_owner, fifo_packed: false}
+      - {name: arready,   dir: slave->master, width_bits: 1,   required: true,  owner: interconnect_owner, fifo_packed: false}
+      - {name: ar_requester_tag, dir: master->slave, width_bits: 5, required: true, owner: interconnect_owner, sideband: true}
+      - {name: ar_aperture_id, dir: master->slave, width_bits: 3, required: true, owner: interconnect_owner, sideband: true}
+      - {name: ar_poison, dir: master->slave, width_bits: 1,   required: true,  owner: interconnect_owner, sideband: true}
+      - {name: ar_epoch, dir: master->slave, width_bits: 16,  required: true,  owner: interconnect_owner, sideband: true}
+    R:
+      - {name: rdata,     dir: slave->master, width_bits: 1024, required: true, owner: interconnect_owner}
+      - {name: rid,       dir: slave->master, width_bits: 8,    required: true, owner: interconnect_owner}
+      - {name: rresp,     dir: slave->master, width_bits: 2,    required: true, owner: interconnect_owner}
+      - {name: rlast,     dir: slave->master, width_bits: 1,    required: true, owner: interconnect_owner}
+      - {name: rvalid,    dir: slave->master, width_bits: 1,    required: true, owner: interconnect_owner, fifo_packed: false}
+      - {name: rready,    dir: master->slave, width_bits: 1,    required: true, owner: interconnect_owner, fifo_packed: false}
+      - {name: r_requester_tag,  dir: slave->master, width_bits: 5, required: true, owner: interconnect_owner, sideband: true}
+      - {name: r_aperture_id, dir: slave->master, width_bits: 3, required: true, owner: interconnect_owner, sideband: true}
+      - {name: r_poison,      dir: slave->master, width_bits: 1, required: true, owner: interconnect_owner, sideband: true}
+      - {name: r_epoch,       dir: slave->master, width_bits: 16, required: true, owner: interconnect_owner, sideband: true}
+
+evidence_status: authoritative_field_sum_2026_07_12_sideband25_epoch

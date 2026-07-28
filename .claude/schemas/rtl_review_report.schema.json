@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_review_report.schema.json",
+  "title": "RTL Review Report (cadence_harness)",
+  "description": "Review-stage report emitted by bba-rtl-review: the structured design-review verdict over the integrated candidate. Each finding is fully attributed (file/line/requirement/owner package) with an explicit blocking flag so the coordinator can route it to the sole owner. dimensions_checked records which review dimensions were actually exercised (so a shallow review cannot masquerade as complete). Inlines the rtl_stage_envelope shape (fields copied, not $ref'd). evidence_grade MIN rule and typed-status rule as documented in rtl_stage_envelope.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "worker", "status", "evidence_grade", "started_at", "ended_at", "findings"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "artifact_type": {"const": "rtl_review_report"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1},
+    "run_tag": {"type": ["string", "null"]},
+    "stage": {"const": "review"},
+    "worker": {"type": "string", "enum": ["bba-rtl-review"]},
+    "status": {"type": "string", "enum": ["pass", "fail", "tool_error", "not_run", "partial", "unknown"]},
+    "evidence_grade": {"type": "string", "enum": ["regex-advisory", "syntax-style", "compile-elaborated", "superlint-structural", "superlint-formal"]},
+    "started_at": {"type": "string"},
+    "ended_at": {"type": "string"},
+    "rtl_candidate_id": {"type": ["string", "null"]},
+    "attempt": {"type": "object", "additionalProperties": false, "properties": {"stage_attempt": {"type": "integer", "minimum": 0}, "design_iteration": {"type": "integer", "minimum": 0}}},
+    "input_ids": {"type": "object", "additionalProperties": false, "properties": {"mas_set_id": {"type": "string"}, "ownership_manifest_id": {"type": "string"}, "frozen_source_set_id": {"type": "string"}, "generated_source_set_id": {"type": "string"}, "authorized_dram_source_set_id": {"type": "string"}, "cbb_source_set_id": {"type": "string"}, "compile_profile_id": {"type": "string"}, "lint_profile_id": {"type": "string"}, "work_package_id": {"type": "string"}}},
+    "tool_evidence": {"type": "array", "items": {"type": "object"}},
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "decision_trace_id": {"type": ["string", "null"]},
+    "failure": {"type": "object", "additionalProperties": false, "properties": {"class": {"type": ["string", "null"]}, "code": {"type": ["string", "null"]}, "owner": {"type": ["string", "null"]}}},
+    "change_request": {"type": ["object", "null"], "additionalProperties": false, "properties": {"kind": {"type": "string"}, "target_owner": {"type": "string"}, "rationale": {"type": "string"}}},
+    "lesson_candidates": {"type": "array", "items": {"type": "object", "required": ["kind", "title"], "additionalProperties": false, "properties": {"kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "title": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}, "candidate_scope": {"type": ["string", "null"]}}}},
+
+    "findings": {
+      "type": "array",
+      "description": "Structured review findings. Every finding is fully attributed so the coordinator can route it to a sole owner; a blocking finding must gate the release.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "severity", "category", "owner_package", "file", "line", "requirement_id", "evidence", "rationale", "suggested_action", "blocking", "status"],
+        "properties": {
+          "finding_id": {"type": "string"},
+          "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+          "category": {"type": "string"},
+          "owner_package": {"type": "string", "description": "The rtl_work_package (or role) that owns the fix."},
+          "file": {"type": "string"},
+          "line": {"type": ["integer", "null"]},
+          "requirement_id": {"type": ["string", "null"]},
+          "evidence": {"type": "string"},
+          "rationale": {"type": "string"},
+          "suggested_action": {"type": "string"},
+          "blocking": {"type": "boolean"},
+          "status": {"type": "string"}
+        }
+      }
+    },
+    "dimensions_checked": {"type": "array", "description": "Which review dimensions were actually exercised (correctness, reset/CDC, interface/protocol conformance, reuse, style, testability, ...). Guards against a shallow review claiming completeness.", "items": {"type": "string"}}
+  }
+}

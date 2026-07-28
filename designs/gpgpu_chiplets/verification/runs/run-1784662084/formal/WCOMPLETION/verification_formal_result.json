@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "WCOMPLETION",
+  "properties": [
+    {
+      "property_id": "wp_wcompletion_fpv_top.P1_WRITE_COMPLETION_SOURCE",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.P3_COMMIT_BOUNDARY",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.P_ALLOC_GHOST_BIND",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.P_ALLOC_NO_LIVE_REUSE",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.P_SCHED_BOUND",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.P_SCHED_DUE_PRESERVE_0",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.A_NO_MW2_COLLISION",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

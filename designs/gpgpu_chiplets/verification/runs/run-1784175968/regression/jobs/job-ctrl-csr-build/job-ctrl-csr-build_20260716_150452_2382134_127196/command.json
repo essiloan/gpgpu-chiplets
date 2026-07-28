@@ -1,0 +1,15 @@
+{
+  "job_id": "job-ctrl-csr-build",
+  "test_id": "WP-CTRL-CSR-BUILD",
+  "backend": "icarus-verilog",
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/job_logs/sim_csr"
+  ],
+  "command_digest": "4d6dcc4ac0dbbf74d0061aa756276831f0f114b214d058492043bc2b0535198a",
+  "timeout_s": 120,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

@@ -1,0 +1,77 @@
+{
+  "probe_id": "cap-8976dab2d7753b0a",
+  "probed_at": "2026-07-23T14:23:32.461222+00:00",
+  "claude_code": {
+    "version": "2.1.195",
+    "nested_agents": 1,
+    "agent_spawn_matcher_verified": true
+  },
+  "eda": {
+    "jaspergold": {
+      "executable_realpath": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+      "version_raw": "2026.03",
+      "version_normalized": "2026.03",
+      "command_signature": "2026.03 FCS 64 bits",
+      "app_probe": "pass",
+      "license_probe": "unknown",
+      "headless_probe": "pass",
+      "probe_time": "2026-07-23T14:23:31.801767+00:00",
+      "probe_log_sha256": "44e77d6fc95eb4795aa5866f9ed12611efeb5f98595d6242a7b00ac22f0a014f",
+      "status": "partial"
+    },
+    "xrun": {
+      "executable_realpath": "/data/eda_tools/z_cadence/xcelium/grid/avs/install/xcelium/AGILE8/26.03.081/tools.lnx86/inca/bin/64bit/xrun",
+      "version_raw": "26.03-a081",
+      "version_normalized": "26.03-a081",
+      "command_signature": "TOOL:\txrun(64)\t26.03-a081",
+      "app_probe": "pass",
+      "license_probe": "unknown",
+      "headless_probe": "pass",
+      "probe_time": "2026-07-23T14:23:32.101297+00:00",
+      "probe_log_sha256": "7216d23418eac5a801f313f388d6c02e6181e05d3289712bb211ebacb0b2c441",
+      "status": "partial"
+    },
+    "slang": {
+      "executable_realpath": "/home/s8/.local/bin/slang",
+      "version_raw": "11.0.0",
+      "version_normalized": "11.0.0",
+      "command_signature": "slang version 11.0.0+7ddf4059f",
+      "app_probe": "pass",
+      "license_probe": "pass",
+      "headless_probe": "pass",
+      "probe_time": "2026-07-23T14:23:32.404121+00:00",
+      "probe_log_sha256": "3173560d336e77e7d8c0e190cf4265d8b29b9d21b1c0b1fc4f2da82086a71525",
+      "status": "pass"
+    },
+    "iverilog": {
+      "executable_realpath": "/home/s8/.local/eda-tools/install/iverilog/13.0/bin/iverilog",
+      "version_raw": "13.0",
+      "version_normalized": "13.0",
+      "command_signature": "Icarus Verilog version 13.0 (stable) (v13_0-dirty)",
+      "app_probe": "pass",
+      "license_probe": "pass",
+      "headless_probe": "pass",
+      "probe_time": "2026-07-23T14:23:32.407903+00:00",
+      "probe_log_sha256": "3adef901b030d47bf8160ed2b8fbb00f1b47ec8998dc35c1ddedc6debd4865d1",
+      "status": "pass"
+    },
+    "verilator": {
+      "executable_realpath": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+      "version_raw": "5.050",
+      "version_normalized": "5.050",
+      "command_signature": "Verilator 5.050 2026-07-01 rev v5.050",
+      "app_probe": "pass",
+      "license_probe": "pass",
+      "headless_probe": "pass",
+      "probe_time": "2026-07-23T14:23:32.416344+00:00",
+      "probe_log_sha256": "46aedd5b30efdd94426c9eebbcf4a6ae7a9680526cc90ce8fec95977c2d6b12d",
+      "status": "pass"
+    }
+  },
+  "pdk": {
+    "asap7_root": "/home/s8/PDK/asap7",
+    "sc7p5t_28": "/home/s8/PDK/asap7/asap7sc7p5t_28",
+    "note": "PDK facts for RTL elaboration sanity (blackbox/macro libs); RTL stage does not consume timing libs."
+  },
+  "flow_mode": "split"
+}

@@ -1,0 +1,12 @@
+{
+  "command": ["bash", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/src/m13_stability/build_and_sim.sh"],
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/src/m13_stability",
+  "timeout_s": 900,
+  "shell": false,
+  "declared_typed_status": "unknown",
+  "tool_id": "verilator-5.050",
+  "package_id": "WP-CTRL",
+  "verif_candidate_id": "RTL-C-0021",
+  "run_tag": "run-1784662084",
+  "notes": "M13 candidate-stability suite: 13 directed/random scenarios. Verilator --timing + --public-flat-rw + --coverage-*; gcc-toolset-13 for -fcoroutines."
+}

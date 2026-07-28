@@ -1,0 +1,77 @@
+# GPGPU Chiplets — Model Quantization & Image Contract (SYS-067)
+# Authority for checkpoint converter + image builder.
+# Idea source: idea/llm-workload-dram-ventus-fixed-profile.md §6.6, §15.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+profile_id: gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v2
+
+quantization:
+  target: matmul_and_tied_embedding_weights_only
+  format: symmetric_signed_int8_per_output_row_group64
+  int8_payload_range: [-127, 127]
+  zero_point: 0
+  group_size: 64
+  group_axis: input_dimension_per_output_row
+  scale_precision: fp32_per_group
+  rounding: round_to_nearest_even
+  all_zero_group_scale: 1.0
+  scale_layout: separate_64byte_aligned_fp32_plane
+  int8_layout: output_row_major
+  activation_precision: fp32
+  kv_cache_precision: fp32
+  accumulation_precision: fp32
+  non_matmul_parameters_precision: fp32
+  dequantization: tile_wise_before_fp32_execution
+  native_int8_execution: false
+  full_fp32_weight_mirror_in_device_dram: false
+
+p1_image_composition:
+  int8_matmul_payload_bytes: 361758720
+  fp32_scales_count: 5652480
+  fp32_scales_bytes: 22609920   # 5652480 × 4
+  fp32_non_matmul_count: 62400
+  fp32_non_matmul_bytes: 249600  # 62400 × 4
+  total_packed_image_bytes: 384618240
+  total_packed_image_mib: 366.80
+  weight_region_mib: 416
+  headroom_mib: 49.20
+  full_fp32_image_bytes: 1447284480
+  full_fp32_image_mib: 1380.24
+  note: "Full FP32 image exceeds 1 GiB aperture; full_fp32_weight_mirror_in_device_dram = false is enforced."
+
+kv_cache_p1:
+  bytes: 83886080
+  mib: 80
+  layout: layer_major_then_token_then_kv_head_then_head_dim
+  paging: disabled
+  eviction: disabled
+  overflow: reject_launch_before_execution
+  region_mib: 96
+  guard_mib: 16
+
+converter_requirements:
+  source: HuggingFaceTB/SmolLM2-360M-Instruct @ a10cc1512eabd3dde888204e902eca88bddb4951
+  output: deterministic_packed_image + metadata_manifest
+  arithmetic_invariants:
+    - "QuantizedMatmulWeightCount == 361758720"
+    - "Fp32ScaleCount == 5652480"
+    - "Fp32NonMatmulCount == 62400"
+    - "TotalParameterCount == 361821120"
+    - "PackedImageBytes == 384618240"
+    - "KVBytes == 83886080"
+  must_fail_fast_on:
+    - mismatched_parameter_count
+    - image_exceeds_weight_region
+    - full_fp32_mirror_attempted
+    - quantization_group_size_not_64
+    - zero_point_nonzero
+
+verification:
+  - "converter arithmetic validation"
+  - "image-layout validation"
+  - "parameter-object assertions"
+  - "CPU FP32 reference comparison (per-layer/per-token)"
+  - "Wikitext perplexity gate (≤1.00% relative increase)"
+
+evidence_status: profile_frozen_runtime_not_demonstrated

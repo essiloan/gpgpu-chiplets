@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "LAUNCH_GATE",
+  "properties": [
+    {
+      "property_id": "LAUNCH_GATE_ENFORCEMENT",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    },
+    {
+      "property_id": "LAUNCH_GATE_ENFORCEMENT_FWD",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

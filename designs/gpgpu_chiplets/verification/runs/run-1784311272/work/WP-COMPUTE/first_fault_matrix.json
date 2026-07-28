@@ -1,0 +1,921 @@
+{
+  "schema": "first_fault_reachability_v1",
+  "rtl_candidate_id": "RTL-C-0012",
+  "run_tag": "run-1784311272",
+  "package_id": "WP-COMPUTE",
+  "generated": "2026-07-18",
+  "envelope_bits": 168,
+  "envelope_layout": "{event_epoch[167:152], launch_sequence[151:120], fault_code[119:112], requester_id[111:104], address[103:40], syndrome[39:8], reset_cause[7:0]}",
+  "fields": [
+    "EVENT_EPOCH16",
+    "SEQ32",
+    "CODE8",
+    "REQID8",
+    "ADDR64",
+    "SYNDROME32",
+    "RESET_CAUSE8"
+  ],
+  "field_note": "Authoritative field list per mas/interfaces/first_fault_event.yaml (168-bit envelope). The task brief uses 'DOMAIN_TAG8' and 'SPARE8' as names; the YAML authority defines event_epoch[15:0](16b) occupying that same space. We use EVENT_EPOCH16 per the YAML authority. Architecture question recorded: Q-FF-001 (field name discrepancy between brief and first_fault_event.yaml).",
+  "dut_scope_note": "WP-COMPUTE DUT is M08 (gpgpu_subsystem_wrapper). first_fault_evt_valid + first_fault_evt_payload[167:0] are direct M08 outputs observable at DUT boundary. M01 aggregator (which fans in all 14 producer legs) is OUTSIDE this DUT scope. Therefore every non-M08 producer cell is class authority-blocked (TIER_U): the cell requires WP-SYS or M01-level testbench access, not achievable via M08 CSR interface alone. RTL-FINDING-D-002 coverage of M08-internal first-fault path is the primary WP-COMPUTE obligation.",
+  "reachability_summary": {
+    "total_cells": 98,
+    "covered": 1,
+    "missing_test": 6,
+    "authority_blocked": 91,
+    "reserved_constant": 0,
+    "note": "M08 has 7 cells (1 covered = EVENT_EPOCH16 stable-zero-observed; 6 missing-test = require real fault). All 13 other producers: 7*13=91 cells are authority-blocked at M08 DUT boundary."
+  },
+  "producers": [
+    {
+      "producer_id": "M02",
+      "leg": "LEG_CLK",
+      "clock_domain": "ref_clk_i_and_clk_sys",
+      "cdc_primitive": "u_ff_sync_clk",
+      "fault_codes_owned": [
+        "0x64",
+        "0x65",
+        "0x6B"
+      ],
+      "stimulus_path": "M02 clock_reset_manager: legal stimulus = stop PLL reference or inject clock-loss condition on ref_clk_i input to design top. Not reachable via M08 CSR interface.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M02-EVENT_EPOCH16",
+          "stimulus": "M02 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M02 aggregator leg=LEG_CLK",
+          "note": "This field would be populated by M02 on LEG_CLK via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M02-SEQ32",
+          "stimulus": "M02 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M02 aggregator leg=LEG_CLK",
+          "note": "This field would be populated by M02 on LEG_CLK via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M02-CODE8",
+          "stimulus": "M02 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M02 aggregator leg=LEG_CLK",
+          "note": "This field would be populated by M02 on LEG_CLK via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M02-REQID8",
+          "stimulus": "M02 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M02 aggregator leg=LEG_CLK",
+          "note": "This field would be populated by M02 on LEG_CLK via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M02-ADDR64",
+          "stimulus": "M02 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M02 aggregator leg=LEG_CLK",
+          "note": "This field would be populated by M02 on LEG_CLK via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M02-SYNDROME32",
+          "stimulus": "M02 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M02 aggregator leg=LEG_CLK",
+          "note": "This field would be populated by M02 on LEG_CLK via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M02-RESET_CAUSE8",
+          "stimulus": "M02 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M02 aggregator leg=LEG_CLK",
+          "note": "This field would be populated by M02 on LEG_CLK via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M04",
+      "leg": "LEG_SEC",
+      "clock_domain": "clk_sys",
+      "cdc_primitive": "none_same_domain",
+      "fault_codes_owned": [
+        "0x40",
+        "0x41",
+        "0x42",
+        "0x43",
+        "0x44"
+      ],
+      "stimulus_path": "M04 security_policy_agent: legal stimulus = send AXI transaction to unauthorized aperture (firewall deny 0x40), or illegal lifecycle transition via JTAG. Outside M08 boundary.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M04-EVENT_EPOCH16",
+          "stimulus": "M04 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M04 aggregator leg=LEG_SEC",
+          "note": "This field would be populated by M04 on LEG_SEC via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M04-SEQ32",
+          "stimulus": "M04 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M04 aggregator leg=LEG_SEC",
+          "note": "This field would be populated by M04 on LEG_SEC via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M04-CODE8",
+          "stimulus": "M04 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M04 aggregator leg=LEG_SEC",
+          "note": "This field would be populated by M04 on LEG_SEC via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M04-REQID8",
+          "stimulus": "M04 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M04 aggregator leg=LEG_SEC",
+          "note": "This field would be populated by M04 on LEG_SEC via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M04-ADDR64",
+          "stimulus": "M04 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M04 aggregator leg=LEG_SEC",
+          "note": "This field would be populated by M04 on LEG_SEC via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M04-SYNDROME32",
+          "stimulus": "M04 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M04 aggregator leg=LEG_SEC",
+          "note": "This field would be populated by M04 on LEG_SEC via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M04-RESET_CAUSE8",
+          "stimulus": "M04 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M04 aggregator leg=LEG_SEC",
+          "note": "This field would be populated by M04 on LEG_SEC via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M06",
+      "leg": "LEG_CTRL",
+      "clock_domain": "clk_sys",
+      "cdc_primitive": "none_same_domain",
+      "fault_codes_owned": [
+        "0x36",
+        "0x66"
+      ],
+      "stimulus_path": "M06 ctrl_ingress_mux: legal stimulus = send AXI-Lite transaction with pa[63:32]!=0 (0x36 CTRL_PA_HI_VIOLATION) or let ctrl-ingress drain timeout (0x66). Outside M08 boundary.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M06-EVENT_EPOCH16",
+          "stimulus": "M06 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M06 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M06 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M06-SEQ32",
+          "stimulus": "M06 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M06 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M06 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M06-CODE8",
+          "stimulus": "M06 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M06 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M06 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M06-REQID8",
+          "stimulus": "M06 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M06 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M06 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M06-ADDR64",
+          "stimulus": "M06 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M06 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M06 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M06-SYNDROME32",
+          "stimulus": "M06 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M06 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M06 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M06-RESET_CAUSE8",
+          "stimulus": "M06 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M06 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M06 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M07",
+      "leg": "LEG_CTRL",
+      "clock_domain": "clk_sys",
+      "cdc_primitive": "none_same_domain",
+      "fault_codes_owned": [
+        "0x67"
+      ],
+      "stimulus_path": "M07 axil_ctrl_fabric_1m2s: legal stimulus = let per-slave AXI-Lite watchdog expire (no response from slave within bound). Outside M08 boundary.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M07-EVENT_EPOCH16",
+          "stimulus": "M07 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M07 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M07 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M07-SEQ32",
+          "stimulus": "M07 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M07 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M07 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M07-CODE8",
+          "stimulus": "M07 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M07 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M07 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M07-REQID8",
+          "stimulus": "M07 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M07 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M07 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M07-ADDR64",
+          "stimulus": "M07 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M07 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M07 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M07-SYNDROME32",
+          "stimulus": "M07 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M07 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M07 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M07-RESET_CAUSE8",
+          "stimulus": "M07 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M07 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M07 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M08",
+      "leg": "LEG_GPGPU",
+      "clock_domain": "clk_gpgpu",
+      "cdc_primitive": "u_ff_cdc_gpgpu",
+      "fault_codes_owned": [
+        "0x22",
+        "0x30",
+        "0x31",
+        "0x33",
+        "0x62"
+      ],
+      "stimulus_path": "M08 gpgpu_subsystem_wrapper: legal stimulus = drive AXI-Lite CSR doorbell fire via s_axil_* ports; observe first_fault_evt_valid/payload directly at DUT boundary.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "covered",
+          "test_id": "FF-CDC-GPGPU",
+          "stimulus": "M08 normal operation; first_fault_evt_payload[167:152] observed stable during GPU exec window",
+          "note": "Producer-atomic: M08 stamps current clk_gpgpu epoch at fault detection"
+        },
+        {
+          "field": "SEQ32",
+          "status": "missing-test",
+          "test_id": "FF-PAYLOAD-WALK",
+          "stimulus": "Walking WG_ID fires to drive launch_seq but stub always completes \u2014 no fault fires to populate SEQ32 in payload",
+          "note": "Best-effort live at aggregation, not fault-atomic"
+        },
+        {
+          "field": "CODE8",
+          "status": "missing-test",
+          "test_id": "FF-M08-WDT",
+          "stimulus": "Stub always completes; watchdog (0x62) not triggerable without RTL-level timeout. Legal path: let M08 watchdog expire.",
+          "note": "Fault codes 0x22/0x30/0x31/0x33/0x62 all require real fault condition"
+        },
+        {
+          "field": "REQID8",
+          "status": "missing-test",
+          "test_id": "FF-M08-BURST",
+          "stimulus": "Requires real AXI fault (0x00-0x0F for txn, 0xF3 for watchdog). Stub does not produce AXI protocol errors.",
+          "note": "Legal path: inject SLVERR on AXI slave response for txn reqid; or let watchdog expire for 0xF3"
+        },
+        {
+          "field": "ADDR64",
+          "status": "missing-test",
+          "test_id": "FF-M08-WDT",
+          "stimulus": "Populated only for txn faults (offending AXI address). Stub does not trigger AXI protocol faults.",
+          "note": "Zero for non-txn watchdog faults"
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "missing-test",
+          "test_id": "FF-M08-WDT",
+          "stimulus": "Populated with watchdog/burst diagnostic. Requires real fault.",
+          "note": "Legal path: let M08 watchdog expire or inject AXI error"
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "missing-test",
+          "test_id": "FF-ENV-OBS",
+          "stimulus": "M02-live at aggregation time. Observable if fault fires. Not producer-atomic per C3H F-09.",
+          "note": "Authority: M02. Not M08-sourced. Value reflects M02 live epoch at M01 aggregation."
+        }
+      ]
+    },
+    {
+      "producer_id": "M09",
+      "leg": "LEG_GPGPU+LEG_MEM (dual-domain split)",
+      "clock_domain": "clk_gpgpu (gpgpu-side) + clk_mem (mem-side)",
+      "cdc_primitive": "u_ff_cdc_gpgpu (gpgpu-side) + u_ff_cdc_mem (mem-side)",
+      "fault_codes_owned": [
+        "0x35"
+      ],
+      "stimulus_path": "M09 gpgpu_mem_cdc_bridge: legal stimulus = trigger epoch-mismatch by resetting M09 domain mid-flight. Outside M08 boundary; requires M01/M09-level TB.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M09-EVENT_EPOCH16",
+          "stimulus": "M09 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M09 aggregator leg=LEG_GPGPU+LEG_MEM",
+          "note": "This field would be populated by M09 on LEG_GPGPU+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M09-SEQ32",
+          "stimulus": "M09 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M09 aggregator leg=LEG_GPGPU+LEG_MEM",
+          "note": "This field would be populated by M09 on LEG_GPGPU+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M09-CODE8",
+          "stimulus": "M09 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M09 aggregator leg=LEG_GPGPU+LEG_MEM",
+          "note": "This field would be populated by M09 on LEG_GPGPU+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M09-REQID8",
+          "stimulus": "M09 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M09 aggregator leg=LEG_GPGPU+LEG_MEM",
+          "note": "This field would be populated by M09 on LEG_GPGPU+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M09-ADDR64",
+          "stimulus": "M09 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M09 aggregator leg=LEG_GPGPU+LEG_MEM",
+          "note": "This field would be populated by M09 on LEG_GPGPU+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M09-SYNDROME32",
+          "stimulus": "M09 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M09 aggregator leg=LEG_GPGPU+LEG_MEM",
+          "note": "This field would be populated by M09 on LEG_GPGPU+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M09-RESET_CAUSE8",
+          "stimulus": "M09 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M09 aggregator leg=LEG_GPGPU+LEG_MEM",
+          "note": "This field would be populated by M09 on LEG_GPGPU+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M10",
+      "leg": "LEG_MEM",
+      "clock_domain": "clk_mem",
+      "cdc_primitive": "u_ff_cdc_mem",
+      "fault_codes_owned": [
+        "0x32",
+        "0x40",
+        "0x6A"
+      ],
+      "stimulus_path": "M10 axi_mem_fabric_2m1s: legal stimulus = inject AXI ordering violation (0x32) or reserved-encoding AXI ID (0x40) or service-timeout (0x6A). Outside M08 boundary.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M10-EVENT_EPOCH16",
+          "stimulus": "M10 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M10 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M10 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M10-SEQ32",
+          "stimulus": "M10 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M10 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M10 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M10-CODE8",
+          "stimulus": "M10 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M10 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M10 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M10-REQID8",
+          "stimulus": "M10 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M10 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M10 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M10-ADDR64",
+          "stimulus": "M10 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M10 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M10 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M10-SYNDROME32",
+          "stimulus": "M10 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M10 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M10 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M10-RESET_CAUSE8",
+          "stimulus": "M10 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M10 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M10 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M11",
+      "leg": "LEG_HIPI",
+      "clock_domain": "clk_hipi",
+      "cdc_primitive": "u_ff_cdc_hipi",
+      "fault_codes_owned": [
+        "0x11",
+        "0x21",
+        "0x60",
+        "0x61"
+      ],
+      "stimulus_path": "M11 hipi_endpoint: legal stimulus = inject HIPI CRC error (0x11 correctable / 0x21 ARQ exhausted) or lane training failure (0x60/0x61). Outside M08 boundary.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M11-EVENT_EPOCH16",
+          "stimulus": "M11 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M11 aggregator leg=LEG_HIPI",
+          "note": "This field would be populated by M11 on LEG_HIPI via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M11-SEQ32",
+          "stimulus": "M11 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M11 aggregator leg=LEG_HIPI",
+          "note": "This field would be populated by M11 on LEG_HIPI via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M11-CODE8",
+          "stimulus": "M11 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M11 aggregator leg=LEG_HIPI",
+          "note": "This field would be populated by M11 on LEG_HIPI via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M11-REQID8",
+          "stimulus": "M11 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M11 aggregator leg=LEG_HIPI",
+          "note": "This field would be populated by M11 on LEG_HIPI via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M11-ADDR64",
+          "stimulus": "M11 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M11 aggregator leg=LEG_HIPI",
+          "note": "This field would be populated by M11 on LEG_HIPI via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M11-SYNDROME32",
+          "stimulus": "M11 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M11 aggregator leg=LEG_HIPI",
+          "note": "This field would be populated by M11 on LEG_HIPI via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M11-RESET_CAUSE8",
+          "stimulus": "M11 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M11 aggregator leg=LEG_HIPI",
+          "note": "This field would be populated by M11 on LEG_HIPI via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M12",
+      "leg": "LEG_HIPI+LEG_MEM (dual-domain split)",
+      "clock_domain": "clk_hipi (hipi-side) + clk_mem (mem-side)",
+      "cdc_primitive": "u_ff_cdc_hipi (hipi-side) + u_ff_cdc_mem (mem-side)",
+      "fault_codes_owned": [
+        "0x35"
+      ],
+      "stimulus_path": "M12 hipi_mem_cdc_bridge: legal stimulus = epoch-mismatch on HIPI/MEM bridge. Outside M08 boundary; requires M01/M12-level TB.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M12-EVENT_EPOCH16",
+          "stimulus": "M12 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M12 aggregator leg=LEG_HIPI+LEG_MEM",
+          "note": "This field would be populated by M12 on LEG_HIPI+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M12-SEQ32",
+          "stimulus": "M12 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M12 aggregator leg=LEG_HIPI+LEG_MEM",
+          "note": "This field would be populated by M12 on LEG_HIPI+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M12-CODE8",
+          "stimulus": "M12 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M12 aggregator leg=LEG_HIPI+LEG_MEM",
+          "note": "This field would be populated by M12 on LEG_HIPI+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M12-REQID8",
+          "stimulus": "M12 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M12 aggregator leg=LEG_HIPI+LEG_MEM",
+          "note": "This field would be populated by M12 on LEG_HIPI+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M12-ADDR64",
+          "stimulus": "M12 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M12 aggregator leg=LEG_HIPI+LEG_MEM",
+          "note": "This field would be populated by M12 on LEG_HIPI+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M12-SYNDROME32",
+          "stimulus": "M12 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M12 aggregator leg=LEG_HIPI+LEG_MEM",
+          "note": "This field would be populated by M12 on LEG_HIPI+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M12-RESET_CAUSE8",
+          "stimulus": "M12 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M12 aggregator leg=LEG_HIPI+LEG_MEM",
+          "note": "This field would be populated by M12 on LEG_HIPI+LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M13",
+      "leg": "LEG_CTRL",
+      "clock_domain": "clk_sys",
+      "cdc_primitive": "none_same_domain",
+      "fault_codes_owned": [
+        "0x35"
+      ],
+      "stimulus_path": "M13 hipi_ctrl_cdc_bridge: legal stimulus = epoch-mismatch on M13 sys-side FSM. clk_sys-native, LEG_CTRL same-domain. Outside M08 boundary.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M13-EVENT_EPOCH16",
+          "stimulus": "M13 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M13 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M13 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M13-SEQ32",
+          "stimulus": "M13 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M13 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M13 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M13-CODE8",
+          "stimulus": "M13 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M13 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M13 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M13-REQID8",
+          "stimulus": "M13 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M13 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M13 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M13-ADDR64",
+          "stimulus": "M13 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M13 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M13 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M13-SYNDROME32",
+          "stimulus": "M13 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M13 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M13 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M13-RESET_CAUSE8",
+          "stimulus": "M13 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M13 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M13 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M14",
+      "leg": "LEG_MEM",
+      "clock_domain": "clk_mem",
+      "cdc_primitive": "u_ff_cdc_mem",
+      "fault_codes_owned": [
+        "0x10",
+        "0x20",
+        "0x37",
+        "0x50",
+        "0x51",
+        "0x52",
+        "0x63"
+      ],
+      "stimulus_path": "M14 dram_stack_controller: legal stimulus = inject DRAM ECC error (0x10/0x20), thermal event (0x50-0x52), controller hang (0x63), or addr canonicality violation (0x37). Outside M08 boundary.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M14-EVENT_EPOCH16",
+          "stimulus": "M14 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M14 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M14 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M14-SEQ32",
+          "stimulus": "M14 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M14 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M14 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M14-CODE8",
+          "stimulus": "M14 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M14 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M14 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M14-REQID8",
+          "stimulus": "M14 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M14 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M14 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M14-ADDR64",
+          "stimulus": "M14 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M14 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M14 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M14-SYNDROME32",
+          "stimulus": "M14 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M14 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M14 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M14-RESET_CAUSE8",
+          "stimulus": "M14 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M14 aggregator leg=LEG_MEM",
+          "note": "This field would be populated by M14 on LEG_MEM via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M16",
+      "leg": "LEG_CTRL",
+      "clock_domain": "clk_sys",
+      "cdc_primitive": "none_same_domain",
+      "fault_codes_owned": [
+        "0x45",
+        "0x35"
+      ],
+      "stimulus_path": "M16 jtag_tap_debug_gateway: legal stimulus = inject illegal JTAG IR (0x45) or JTAG epoch-stale (0x35). Outside M08 boundary; requires JTAG/DFT access.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M16-EVENT_EPOCH16",
+          "stimulus": "M16 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M16 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M16 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M16-SEQ32",
+          "stimulus": "M16 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M16 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M16 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M16-CODE8",
+          "stimulus": "M16 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M16 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M16 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M16-REQID8",
+          "stimulus": "M16 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M16 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M16 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M16-ADDR64",
+          "stimulus": "M16 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M16 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M16 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M16-SYNDROME32",
+          "stimulus": "M16 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M16 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M16 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M16-RESET_CAUSE8",
+          "stimulus": "M16 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M16 aggregator leg=LEG_CTRL",
+          "note": "This field would be populated by M16 on LEG_CTRL via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M17",
+      "leg": "LEG_DFT",
+      "clock_domain": "scan_clk_functional",
+      "cdc_primitive": "u_ff_cdc_dft",
+      "fault_codes_owned": [
+        "0x68"
+      ],
+      "stimulus_path": "M17 dft_scan_mbist_controller: legal stimulus = run MBIST in functional mode; inject mismatch at mbist_fail_addr (0x68). Outside M08 boundary; DFT infrastructure required.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M17-EVENT_EPOCH16",
+          "stimulus": "M17 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M17 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M17 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M17-SEQ32",
+          "stimulus": "M17 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M17 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M17 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M17-CODE8",
+          "stimulus": "M17 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M17 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M17 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M17-REQID8",
+          "stimulus": "M17 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M17 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M17 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M17-ADDR64",
+          "stimulus": "M17 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M17 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M17 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M17-SYNDROME32",
+          "stimulus": "M17 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M17 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M17 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M17-RESET_CAUSE8",
+          "stimulus": "M17 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M17 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M17 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    },
+    {
+      "producer_id": "M18",
+      "leg": "LEG_DFT",
+      "clock_domain": "scan_clk_functional",
+      "cdc_primitive": "u_ff_cdc_dft",
+      "fault_codes_owned": [
+        "0x69"
+      ],
+      "stimulus_path": "M18 multidie_stack_test_wrapper: legal stimulus = inject FPP framing error (0x69). Outside M08 boundary; multidie test access required.",
+      "cells": [
+        {
+          "field": "EVENT_EPOCH16",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M18-EVENT_EPOCH16",
+          "stimulus": "M18 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M18 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M18 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SEQ32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M18-SEQ32",
+          "stimulus": "M18 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M18 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M18 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "CODE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M18-CODE8",
+          "stimulus": "M18 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M18 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M18 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "REQID8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M18-REQID8",
+          "stimulus": "M18 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M18 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M18 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "ADDR64",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M18-ADDR64",
+          "stimulus": "M18 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M18 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M18 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "SYNDROME32",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M18-SYNDROME32",
+          "stimulus": "M18 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M18 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M18 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        },
+        {
+          "field": "RESET_CAUSE8",
+          "status": "authority-blocked",
+          "test_id": "TIER_U-M18-RESET_CAUSE8",
+          "stimulus": "M18 outputs are not observable at the M08 DUT boundary in WP-COMPUTE; M18 aggregator leg=LEG_DFT",
+          "note": "This field would be populated by M18 on LEG_DFT via M01 aggregator, but M01 is outside WP-COMPUTE DUT scope. Requires WP-SYS or M01-level TB."
+        }
+      ]
+    }
+  ],
+  "architecture_questions": [
+    {
+      "id": "Q-FF-001",
+      "question": "Field name discrepancy: task brief names fields DOMAIN_TAG8 and SPARE8 (implying a 16-bit event_epoch split). The authoritative mas/interfaces/first_fault_event.yaml defines a single field event_epoch[15:0] (16 bits). Are DOMAIN_TAG8 and SPARE8 an older naming for event_epoch[15:8] and event_epoch[7:0] respectively, or are they additional fields not captured in the YAML? Route: arch-needs-fix if YAML is incomplete.",
+      "authority_file": "mas/interfaces/first_fault_event.yaml",
+      "status": "open"
+    },
+    {
+      "id": "Q-FF-002",
+      "question": "M08 first_fault_evt_payload uses a 168-bit direct output port at the wrapper boundary. The architecture spec says the aggregator lives in M01. Does M08 output the full 168-bit pre-aggregation envelope, or does it present something different? From RTL inspection: gpgpu_subsystem_wrapper.sv declares output wire [167:0] first_fault_evt_payload \u2014 this is correct per first_fault_event.yaml transport_envelope layout.",
+      "status": "resolved",
+      "resolution": "Confirmed: M08 outputs the full 168-bit envelope per architecture contract. RTL and spec are consistent."
+    }
+  ]
+}

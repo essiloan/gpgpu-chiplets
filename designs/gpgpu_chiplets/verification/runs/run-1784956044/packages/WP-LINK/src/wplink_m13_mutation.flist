@@ -1,0 +1,4 @@
+// WP-LINK M13 src_idle mutation TB file list (run-1784956044, RTL-C-0031@d-463c2bdeef690e42ff2d7719)
+// DUT: hipi_ctrl_cdc_bridge (M13). TB top: tb_m13_mutation_srcidle (NEGATIVE CONTROL).
+/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0031/src/rtl/ctrl/hipi_ctrl_cdc_bridge.sv
+/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-LINK/src/tb_m13_mutation_srcidle.sv

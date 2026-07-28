@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/s8/.local/bin/vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m12_m2_bad_code/Vtb_M2_BAD_CODE.vvp"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m12_m2_bad_code",
+  "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "expect_rc": 0,
+  "job_id": "rtlc0022-M2_BAD_CODE-sim",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m12_m2_bad_code/M2_BAD_CODE_log/sim"
+}

@@ -1,0 +1,19 @@
+{
+  "job_id": "wp-sys-verilator-lint-rtlc0016",
+  "command": [
+    "verilator", "--lint-only", "--Wall", "-Wno-DECLFILENAME", "-Wno-UNUSED",
+    "-Wno-WIDTH", "-Wno-UNOPTFLAT", "-Wno-BLKANDNBLK", "-Wno-MULTIDRIVEN",
+    "-Wno-PINMISSING", "-Wno-UNDRIVEN", "-Wno-CASEINCOMPLETE",
+    "-Wno-PINCONNECTEMPTY", "-Wno-IMPLICIT", "-Wno-LITENDIAN",
+    "--top-module", "tb_wp_sys_e2e",
+    "-f", "designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-SYS/src/file_list_wp_sys.f",
+    "+define+WP_SYS_M08_STUB=1"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 600,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-SYS/logs",
+  "expect_rc": 0
+}

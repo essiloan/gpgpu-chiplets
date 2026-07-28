@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-21T00:00:00Z",
+  "ended_at": "2026-07-22T00:00:00Z",
+  "rtl_candidate_id": null,
+  "attempt": {"stage_attempt": 0, "design_iteration": 3},
+  "input_ids": {
+    "work_package_id": "WP-generated_io",
+    "mas_set_id": "mas/interfaces/first_fault_event.yaml",
+    "ownership_manifest_id": "rtl/work_packages/leases/WP-generated_io.json"
+  },
+  "tool_evidence": [
+    {
+      "tool": "bb-rtl-coder (Edit tool, exact-string replace)",
+      "verdict": "applied",
+      "note": "SCOPED first-fault 168-bit envelope packing fix ONLY. No OI-HIPI-002/003/004 enabled. No link FSM / ARQ / CRC9 / dedup / drain-FSM logic touched. Two deterministic text replacements applied: M12 hipi_mem_cdc_bridge.sv lines 261-276 (REMOVED non-canonical ff_payload_q[151:144] mux with unauthorised 0x05/0x06 codes; ADDED canonical ff_payload_q[119:112]=0x35, [111:104]=0xF5, [103:40]=0, [39:8]=0x0A00_0000, explicit [151:120]=0 and [7:0]=0; PRESERVED [167:152]=event_epoch_i, ff_trigger, ff_active_q handshake); M11 hipi_endpoint.sv lines 272-325 (RENAMED FF_CODE_CRC_THRESH 0x01->0x11 HIP_CRC_RETRY_SUCCESS, FF_CODE_RETRAIN_THRESH 0x04->0x21 HIP_ARQ_REPLAY_EXHAUSTED; REPLACED non-canonical concat with canonical {event_epoch_i, 32'h0, ff_code_sel, 8'hFB, 64'd0, {event_epoch_i, lc_state_q, 12'h0}, 8'h00}; PRESERVED ff_trigger logic, ff_pending_q handshake, ack clear path, both existing triggers; NO new 0x60/0x61 triggers added). M12 syndrome computed as {reserved=0, side=1, leg_id=010 (hipi-side), stuck/new/old_epoch=0} = 0x0A00_0000. Bit-width arithmetic self-checked: M11 concat = 16+32+8+8+64+32+8 = 168. M12 bit-selects cover all canonical positions with no overlap. Post-edit bytes verified by re-Read of edited regions."
+    },
+    {
+      "tool": "consumer-audit (rg over designs/gpgpu_chiplets/rtl)",
+      "verdict": "pass",
+      "note": "No internal consumer decodes the OLD non-canonical bit positions. m01_first_fault_aggregator (inline in gpgpu_chiplet_top.sv) forwards m11_ff_payload and m12_ff_payload at full 168-bit width into ff_agg_payload_q -> m05_ff_snapshot without bit-decoding M11/M12 positions. The only bit-decoding in the aggregator is m03_ff_payload[167:152] and m04_ff_payload[167:152] (epoch non-zero test); event_epoch[167:152] is preserved by both fixes so unaffected. Within M11/M12 the only reader of ff_payload_q is the output port assignment. blocking_consumer_found=false."
+    },
+    {
+      "tool": "rtl_ownership.py check-write (lease verification)",
+      "verdict": "pass",
+      "note": "Lease file designs/gpgpu_chiplets/rtl/work_packages/leases/WP-generated_io.json confirms worker=bba-rtl-implementer-M11-M12 (pid=1849724, flow_id=RTL-gpgpu_chiplets-1784195316). Both write paths match the allowed set. Frozen trees (rtl/gpgpu/**, rtl/dram/**) untouched. Top-level / file_list.f / mas / arch_spec untouched."
+    },
+    {
+      "tool": "slang --lint-only",
+      "verdict": "not_run",
+      "note": "Worker has NO Bash tool in this environment; cannot invoke slang/Verilator/sha256sum directly. Static worker (bba-rtl-static) MUST run slang --lint-only -Wno-DECLFILENAME on both files as the authoritative gate. evidence_grade therefore held at syntax-style (NOT superlint-structural)."
+    },
+    {
+      "tool": "sha256sum (pre/post digests)",
+      "verdict": "not_run",
+      "note": "Worker has no Bash tool; pre/post digests cannot be computed here. Schema's changed_files[].sha256 requires 64-hex pattern, so changed_files[] and outputs[] are left empty rather than emitting bogus placeholders. Integrator/static worker MUST run sha256sum on both files and reconcile. The edit was a deterministic exact-string replacement (Edit tool), so post-edit content is fully determined by the Edit tool's success confirmation and the re-Read verification."
+    }
+  ],
+  "outputs": [],
+  "inputs": [],
+  "findings": [],
+  "decision_trace_id": null,
+  "failure": {"class": null, "code": null, "owner": null},
+  "change_request": null,
+  "lesson_candidates": [
+    {
+      "kind": "pitfall",
+      "title": "First-fault 168-bit envelope non-canonical packing drifts silently past the M01 aggregator",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+        "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv",
+        "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv"
+      ],
+      "candidate_scope": "all M01 first-fault producer legs (semantic_contract_gate C11/C12 should bit-assert canonical slices per producer)"
+    }
+  ],
+  "work_package_id": "WP-generated_io",
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+    "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv"
+  ],
+  "module_trace": [
+    {"module": "hipi_mem_cdc_bridge (M12)", "requirement_id": "SYS-064"},
+    {"module": "hipi_mem_cdc_bridge (M12)", "requirement_id": "SYS-071"},
+    {"module": "hipi_mem_cdc_bridge (M12)", "requirement_id": "first_fault_event.yaml#producer_legs[M12]"},
+    {"module": "hipi_mem_cdc_bridge (M12)", "requirement_id": "CDC-09"},
+    {"module": "hipi_endpoint (M11)", "requirement_id": "SYS-064"},
+    {"module": "hipi_endpoint (M11)", "requirement_id": "SYS-065"},
+    {"module": "hipi_endpoint (M11)", "requirement_id": "SYS-076"},
+    {"module": "hipi_endpoint (M11)", "requirement_id": "first_fault_event.yaml#producer_legs[M11]"},
+    {"module": "hipi_endpoint (M11)", "requirement_id": "CDC-09"}
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-1",
+      "severity": "low",
+      "category": "interface_signal_absent",
+      "evidence": "Brief's M11 syndrome directive says 'Use existing link_epoch_q and link_state_q/lc_state_q registers (read the file for the actual names)'. hipi_endpoint.sv declares link_state_o[3:0] output and has lc_state_q[3:0] (4-bit enum reg) but NO link_epoch_q register and NO 16-bit link-state-epoch register.",
+      "assumption_made": "Used event_epoch_i as the link_epoch surrogate inside syndrome[31:16] (best-effort per brief's 'fall back to event_epoch_i' guidance for the event_epoch field; extended the same fallback to the link_epoch position in syndrome since no dedicated link_epoch register exists in this partial implementation). M11 syndrome layout used: {event_epoch_i[15:0], lc_state_q[3:0], 12'h0} = 32 bits. M12 syndrome used canonical {reserved=0, side=1, leg_id=010, stuck/new/old_epoch=0} = 0x0A00_0000. M11 reqid 0xFB (non-txn link event). M12 reqid 0xF5 (epoch_handoff non-txn). Both addresses 0.",
+      "impact": "syndrome[31:16] for M11 carries the SYSTEM current_epoch (event_epoch_i) instead of a HIPI-local link epoch. Because the M11 link layer is fail-closed STUB (DUT_PARTIAL_IMPLEMENTATION=1, no flit field layout, no actual link training), there is no behaviourally distinct link epoch to capture. The aggregator (M01) forwards the envelope; M05 CSR reads the canonical bit positions.",
+      "suggested_action": "When OI-HIPI-002 unblocks PAIF/flit field layout and a real link_epoch register is introduced, re-point M11 syndrome[31:16] at the HIPI-local link_epoch_q."
+    },
+    {
+      "id": "UA-2",
+      "severity": "medium",
+      "category": "tool_unavailable",
+      "evidence": "bba-rtl-implementer worker has NO Bash tool in this environment; cannot invoke slang/Verilator/sha256sum directly.",
+      "assumption_made": "Byte-level correctness confirmed by re-reading the edited regions (lines 252-280 of M12, lines 263-325 of M11). Bit-width arithmetic self-checked: M11 concat = 16+32+8+8+64+(16+4+12)+8 = 168. M12 bit-selects cover [167:152]/[151:120]/[119:112]/[111:104]/[103:40]/[39:8]/[7:0] with no overlap.",
+      "impact": "slang lint verdict is not_run; evidence_grade held at syntax-style (NOT superlint-structural). Pre/post sha256 unavailable; changed_files[] left empty rather than emitting non-64-hex placeholders. Static worker (bba-rtl-static) must run slang --lint-only on both files and compute digests; integrator must reconcile digests via outputs[].",
+      "suggested_action": "Coordinator routes these two files through bba-rtl-static for slang/Verilator lint before fan-in; integrator reconciles sha256."
+    },
+    {
+      "id": "UA-3",
+      "severity": "info",
+      "category": "scope_discipline",
+      "evidence": "M11 owns_fault_codes lists 0x60 (HIP_LANE_TRAINING_FAIL) and 0x61 (HIP_RETRAIN_LIMIT) but the existing FF logic has no trigger paths for them.",
+      "assumption_made": "Per brief: left 0x60/0x61 trigger paths UNMOLESTED (did not add new triggers). Only renamed the two EXISTING triggers: crc_err_thresh_hit->0x11, retrain_thresh_hit->0x21.",
+      "impact": "0x60/0x61 remain dormant. Adding them would expand OI-HIPI scope and is out of authorized scope for this fix round.",
+      "suggested_action": "Future OI-HIPI enablement round can add 0x60/0x61 triggers when lane-training and retrain-limit detection are implemented."
+    }
+  ]
+}

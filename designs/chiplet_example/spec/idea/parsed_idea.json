@@ -1,0 +1,26 @@
+{
+  "design_name": "chiplet",
+  "protocols": [
+    "hipi",
+    "axi4",
+    "tilelink-like",
+    "uct"
+  ],
+  "target_freq_mhz": 1000,
+  "target_pdk": "asap7",
+  "clock_domains": [
+    {"name": "core_clk",   "freq_mhz": 1000, "source": "internal PLL, GPGPU core fabric"},
+    {"name": "hipi_clk",   "freq_mhz": 2000, "source": "HIPI 2.5D PHY forwarded clock, divided down for MAC layer"},
+    {"name": "mem_clk",    "freq_mhz": 1000, "source": "memory-proxy / DRAM VIP clock domain"},
+    {"name": "csr_clk",    "freq_mhz": 500,  "source": "JTAG/control-plane always-on clock"}
+  ],
+  "reset_domains": [
+    "core_rst_n",
+    "hipi_rst_n",
+    "mem_rst_n",
+    "csr_rst_n"
+  ],
+  "area_budget_um2": 20000000,
+  "power_budget_mw": 30000,
+  "notes": "Chiplet AI inference acceleration system: GPGPU compute tile (frozen Ventus RTL, 2x SM, 32-entry L2 MSHR) connected through memory_d2d_bridge (TL-like -> AXI4 -> HIPI) to a stacked-DRAM memory proxy via HIPI/GB/T 46280 D2D link. Target freq 1 GHz core, 2 GHz HIPI logic-PHY. Stacked-DRAM address space >=48 bit via window remap (RTL native is 32 bit). Frozen RTL: designs/chiplet/rtl/gpgpu/top/GPU.sv (top module 'GPU'), designs/chiplet/rtl/dram/DRAM_AXI_VIP.sv. Memory proxy wraps DRAM_AXI_VIP. NPU is explicitly out-of-scope for this stage (Phase 4 candidate). Known VIP bugs (256 MB vs 250 GB, aw_size=5 encoding) are tracked in PRD risk register and not architectural blockers."
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-generated_top",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Author 1 module(s) into set 'generated_top' (scoped-write: rtl/top/**)",
+  "assigned_modules": [
+    "gpgpu_chiplet_top"
+  ],
+  "allowed_write_paths": [
+    "rtl/top/**"
+  ],
+  "read_only_deps": [
+    "rtl/gpgpu/**",
+    "cbb/rtl/gpgpu_chiplets_cbb.sv",
+    "architecture/**",
+    "mas/**"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "per_module_lint",
+      "target": "gpgpu_chiplet_top",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "gpgpu_chiplet_top",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "gpgpu_chiplet_top",
+      "must": "matches_mas"
+    }
+  ],
+  "concurrency_group": "generated_top",
+  "depends_on": [
+    "WP-authorized_dram",
+    "WP-generated_ctrl",
+    "WP-generated_dft",
+    "WP-generated_io",
+    "WP-generated_mgmt"
+  ],
+  "owner_worker": null,
+  "mas_excerpt_refs": [],
+  "status": "completed"
+}

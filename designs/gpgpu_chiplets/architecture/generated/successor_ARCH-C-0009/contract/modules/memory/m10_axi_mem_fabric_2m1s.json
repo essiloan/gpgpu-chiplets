@@ -1,0 +1,1033 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "work_package_id": "wp-module-contracts-memory",
+  "module_id": "M10",
+  "module_name": "axi_mem_fabric_2m1s",
+  "package_id": "wp-module-contracts-memory",
+  "description": "2-master x 1-slave AXI4 data fabric: 1024-bit, write-channel single-owner, 24 shared ID slots",
+  "clock_domain": "clk_mem",
+  "reset": "rst_mem_n",
+  "ports": [
+    {
+      "name": "clk_mem",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_mem_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "async_reset_n"
+    },
+    {
+      "name": "m0_awvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_awready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_awaddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_awid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_awlen",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_awsize",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_awburst",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_awcache",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_awprot",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_wvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_wready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_wdata",
+      "direction": "input",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_wstrb",
+      "direction": "input",
+      "width": 128,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_wlast",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_bvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_bready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_bid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_bresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_arvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_arready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_araddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_arid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_arlen",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_arsize",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_arburst",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_arcache",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_arprot",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_rvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_rready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_rid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_rdata",
+      "direction": "output",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_rresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m0_rlast",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awaddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awlen",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awsize",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awburst",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awcache",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_awprot",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_wvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_wready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_wdata",
+      "direction": "input",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_wstrb",
+      "direction": "input",
+      "width": 128,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_wlast",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_bvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_bready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_bid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_bresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_arvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_arready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_araddr",
+      "direction": "input",
+      "width": 64,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_arid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_arlen",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_arsize",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_arburst",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_arcache",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_arprot",
+      "direction": "input",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_rvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_rready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_rid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_rdata",
+      "direction": "output",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_rresp",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "m1_rlast",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awaddr",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awlen",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awsize",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awburst",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awcache",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_awprot",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_wvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_wready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_wdata",
+      "direction": "output",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_wstrb",
+      "direction": "output",
+      "width": 128,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_wlast",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_bvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_bready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_bid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_bresp",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_arvalid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_arready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_araddr",
+      "direction": "output",
+      "width": 64,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_arid",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_arlen",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_arsize",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_arburst",
+      "direction": "output",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_arcache",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_arprot",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_rvalid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_rready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_rid",
+      "direction": "input",
+      "width": 8,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_rdata",
+      "direction": "input",
+      "width": 1024,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_rresp",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "s0_rlast",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4"
+    },
+    {
+      "name": "first_fault_evt_payload_o",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_mem",
+      "protocol": "first-fault",
+      "note": "C3: authority-required 168b first-fault envelope (MAS first_fault_network); producer had no 168b first-fault output"
+    },
+    {
+      "name": "first_fault_evt_valid_o",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "first-fault",
+      "note": "C3: first-fault event valid strobe"
+    },
+    {
+      "name": "firewall_aperture_enable",
+      "direction": "input",
+      "width": 6,
+      "domain": "clk_mem",
+      "protocol": "gate",
+      "note": "C2: per-aperture enable (post-CDC from M04, clk_mem). RESET DEFAULT = 0 (deny-all); an aperture bit opens ONLY after the SYS-036 two-stage compat latch. Gates AW/AR acceptance."
+    },
+    {
+      "name": "firewall_default_deny",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "gate",
+      "note": "C2: default-deny (post-CDC from M04). RESET=1; SW cannot clear. When 1, non-enabled aperture access -> DECERR (decode) / SLVERR (policy deny) + first-fault."
+    },
+    {
+      "name": "firewall_decision",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "gate",
+      "note": "C10: internal per-transaction enforcement RESULT (allow/deny) produced by M10 from the M04 policy inputs; consumed internally at AW/AR-accept. Not an inter-module edge (internal_result).",
+      "internal_result": true
+    },
+    {
+      "name": "epoch_in",
+      "direction": "input",
+      "width": 16,
+      "domain": "clk_sys",
+      "protocol": "epoch",
+      "note": "C5: system reset-epoch consumer (M02 epoch_broadcast, 14-consumer set); stale-completion detection tag"
+    }
+  ],
+  "parameters": {
+    "DATA_WIDTH": 1024,
+    "ADDR_WIDTH": 64,
+    "ID_WIDTH": 8,
+    "WSTRB_WIDTH": 128,
+    "MASTER_COUNT": 2,
+    "SLAVE_COUNT": 1,
+    "TOTAL_ID_SLOTS": 24,
+    "M0_ID_RANGE_LO": "0x00",
+    "M0_ID_RANGE_HI": "0x0F",
+    "M0_MAX_OUTSTANDING": 16,
+    "M1_ID_RANGE_LO": "0x10",
+    "M1_ID_RANGE_HI": "0x17",
+    "M1_MAX_OUTSTANDING": 8,
+    "ILLEGAL_ID_RANGE": "0x18..0xFF"
+  },
+  "arbitration": {
+    "policy": "round-robin with bounded fixed-priority override",
+    "bounded_grant": "2-grant-opportunity maximum before yield",
+    "r_beat_interleave": false,
+    "write_channel_ownership": {
+      "policy": "global one-active-W-burst",
+      "aw_establishes": "owner, ID, address, expected beats, epoch",
+      "w_before_aw": "allowed; central ingress may backpressure (WREADY=0) until owner established",
+      "w_owner_release": "on expected WLAST handshake",
+      "id_slot_release": "on B handshake",
+      "next_aw_acceptance": "only after previous WLAST"
+    }
+  },
+  "transaction_shape": {
+    "burst_type": "INCR only (FIXED/WRAP/exclusive/locked/atomic/barrier/CMO unsupported)",
+    "axsize": "3'b111 (128 bytes per beat)",
+    "axlen_range": "0..15 (1..16 beats)",
+    "alignment": "128-byte aligned (AxADDR[6:0] == 0)",
+    "max_burst_bytes": 2048,
+    "boundary_rules": [
+      "no 4 KiB crossing",
+      "no aperture crossing",
+      "no ownership-buffer crossing"
+    ]
+  },
+  "attributes": {
+    "AxCACHE": "4'b0010 (Normal Non-cacheable Non-bufferable)",
+    "GPGPU_AxPROT": "3'b001 (Privileged/secure-label/data)",
+    "HIPI_AxPROT": "3'b010 (Unprivileged/nonsecure-label/data)",
+    "AxLOCK": "1'b0",
+    "AxQOS": "4'b0000",
+    "AxREGION": "4'b0000",
+    "AxUSER": "absent"
+  },
+  "ordering": {
+    "same_id": "strict request order for both read and write",
+    "cross_id": "burst-level completion reorder allowed",
+    "r_beat_interleave": false,
+    "read_vs_write": "no AXI implied order; consumer must use fence or terminal response"
+  },
+  "error_response": {
+    "decode_miss": "DECERR",
+    "policy_deny_or_service_fault": "SLVERR",
+    "read_error": "returns full ARLEN+1 beats with RRESP error on each",
+    "write_error": "absorbs all expected W beats, returns single B with BRESP error",
+    "EXOKAY": "never produced",
+    "protocol_timeout": "AXI has no timeout; watchdog cannot produce early B or short R"
+  },
+  "id_slot_policy": "one live transaction per numeric ID across read+write combined; 24 slots dynamically shared",
+  "masters": [
+    {
+      "port": "M0",
+      "source": "gpgpu_subsystem_wrapper (M08) via gpgpu_mem_cdc_bridge (M09)",
+      "id_range": "0x00..0x0F",
+      "max_outstanding": 16,
+      "scoreboard": "16-entry source-to-ID, preserves raw source[15:0]"
+    },
+    {
+      "port": "M1",
+      "source": "hipi_endpoint (M11) via hipi_mem_cdc_bridge (M12)",
+      "id_range": "0x10..0x17",
+      "max_outstanding": 8,
+      "scoreboard": "8-entry transaction-to-ID"
+    }
+  ],
+  "slaves": [
+    {
+      "port": "S0",
+      "target": "dram_stack_controller (M14)",
+      "aperture_base": "0x0000_0000_0000_0000",
+      "aperture_end_exclusive": "0x0000_0000_4000_0000",
+      "size_bytes": 1073741824
+    }
+  ],
+  "counters": [
+    {
+      "name": "w_owner_epoch_count",
+      "width": 6,
+      "threshold": 32,
+      "compare": ">=",
+      "rationale": "width 6 > log2(32)=5; compare >= prevents dead-counter bug"
+    },
+    {
+      "name": "arb_grant_count",
+      "width": 3,
+      "threshold": 4,
+      "compare": ">=",
+      "rationale": "width 3 > log2(4)=2; bounded priority grant tracking"
+    }
+  ],
+  "transactions": {
+    "read_burst_flow": [
+      "1. AR accepted: ID slot allocated, address decoded, legality checked",
+      "2. If decode miss: DECERR response queued (full ARLEN+1 beats)",
+      "3. If legal: forwarded to S0 (M14)",
+      "4. R beats returned in order, RLAST on final beat",
+      "5. After RLAST handshake: ID slot released"
+    ],
+    "write_burst_flow": [
+      "1. AW accepted only when W owner idle, ID slot available, deny sink and response resource available",
+      "2. AW handshake records owner/ID/address/AWLEN/attrs/epoch and expected beat count",
+      "3. W beats accepted only from owner; central WREADY=0 until owner established",
+      "4. Expected final beat must coincide with WLAST (early/late = protocol fault -> fail-stop)",
+      "5. W owner released on WLAST handshake; next AW can enter",
+      "6. If decode miss: sink absorbs all expected W beats, returns DECERR on B",
+      "7. If legal: forwarded to S0 (M14), B returned after commit/failure",
+      "8. After B handshake: ID slot released"
+    ]
+  },
+  "blockers": [],
+  "requirement_refs": [
+    "SYS-030: AXI4 data fabric topology",
+    "SYS-031: 1024-bit data width",
+    "SYS-032: 24 shared ID slots",
+    "SYS-033: write-channel single-owner",
+    "SYS-034: R-beat interleave disabled",
+    "SYS-035: INCR only, 128-byte aligned"
+  ],
+  "bundle_aliases": {
+    "M0_axi4_slave": [
+      "m0_araddr",
+      "m0_arburst",
+      "m0_arcache",
+      "m0_arid",
+      "m0_arlen",
+      "m0_arprot",
+      "m0_arready",
+      "m0_arsize",
+      "m0_arvalid",
+      "m0_awaddr",
+      "m0_awburst",
+      "m0_awcache",
+      "m0_awid",
+      "m0_awlen",
+      "m0_awprot",
+      "m0_awready",
+      "m0_awsize",
+      "m0_awvalid",
+      "m0_bid",
+      "m0_bready",
+      "m0_bresp",
+      "m0_bvalid",
+      "m0_rdata",
+      "m0_rid",
+      "m0_rlast",
+      "m0_rready",
+      "m0_rresp",
+      "m0_rvalid",
+      "m0_wdata",
+      "m0_wlast",
+      "m0_wready",
+      "m0_wstrb",
+      "m0_wvalid"
+    ],
+    "M1_axi4_slave": [
+      "m1_araddr",
+      "m1_arburst",
+      "m1_arcache",
+      "m1_arid",
+      "m1_arlen",
+      "m1_arprot",
+      "m1_arready",
+      "m1_arsize",
+      "m1_arvalid",
+      "m1_awaddr",
+      "m1_awburst",
+      "m1_awcache",
+      "m1_awid",
+      "m1_awlen",
+      "m1_awprot",
+      "m1_awready",
+      "m1_awsize",
+      "m1_awvalid",
+      "m1_bid",
+      "m1_bready",
+      "m1_bresp",
+      "m1_bvalid",
+      "m1_rdata",
+      "m1_rid",
+      "m1_rlast",
+      "m1_rready",
+      "m1_rresp",
+      "m1_rvalid",
+      "m1_wdata",
+      "m1_wlast",
+      "m1_wready",
+      "m1_wstrb",
+      "m1_wvalid"
+    ],
+    "S0_axi4_master": [
+      "s0_araddr",
+      "s0_arburst",
+      "s0_arcache",
+      "s0_arid",
+      "s0_arlen",
+      "s0_arprot",
+      "s0_arready",
+      "s0_arsize",
+      "s0_arvalid",
+      "s0_awaddr",
+      "s0_awburst",
+      "s0_awcache",
+      "s0_awid",
+      "s0_awlen",
+      "s0_awprot",
+      "s0_awready",
+      "s0_awsize",
+      "s0_awvalid",
+      "s0_bid",
+      "s0_bready",
+      "s0_bresp",
+      "s0_bvalid",
+      "s0_rdata",
+      "s0_rid",
+      "s0_rlast",
+      "s0_rready",
+      "s0_rresp",
+      "s0_rvalid",
+      "s0_wdata",
+      "s0_wlast",
+      "s0_wready",
+      "s0_wstrb",
+      "s0_wvalid"
+    ],
+    "first_fault_evt": [
+      "first_fault_evt_payload_o",
+      "first_fault_evt_valid_o"
+    ]
+  },
+  "firewall_enforcement": {
+    "authority": "M04 security_policy_agent (policy) -> M10 axi_mem_fabric_2m1s (enforcement)",
+    "enforcement_point": "AW/AR channel acceptance (before any beat is accepted)",
+    "reset_default": "deny-all (firewall_default_deny=1, firewall_aperture_enable=0 from POR)",
+    "aperture_opening": "SYS-036 two-stage fail-closed: (1) link-local sideband profile validated, (2) allowlisted identity page validates identity/ABI/capability/build, THEN firewall_aperture_enable[k] may open aperture k (launch page / DRAM bulk). No aperture opens before the compat latch.",
+    "error_behavior": {
+      "decode_miss": "DECERR",
+      "policy_deny": "SLVERR",
+      "fatal_cause": "SECURITY=001 (fabric_fatal_cause_o, no bit reuse)",
+      "first_fault": "raised on deny"
+    },
+    "cdc": "CDC-20 sys->mem (M04 clk_sys policy -> M10 clk_mem), cbb_req_ack_sync/2ff level",
+    "host_visible_paths_gated": [
+      "GPGPU mem adapter (M08->M09->M10->M14)",
+      "HIPI bulk adapter (M11->M12->M10->M14)"
+    ],
+    "sys_requirement": "SYS-009 (reset-default-deny static firewall on every host-visible path)"
+  }
+}

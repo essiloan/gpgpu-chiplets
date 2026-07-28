@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_stage_envelope.schema.json",
+  "title": "RTL Stage Envelope (cadence_harness)",
+  "description": "Common envelope shared by every per-stage RTL report (contract/implementation/integration/static/review/release) in the bba-guru-rtl split flow. Each per-stage report INLINES this shape (the harness validators use plain jsonschema.validate with NO cross-file resolver, and draft-07 additionalProperties:false forbids allOf $ref composition — a $ref'd envelope would reject the stage-specific keys — so the shared fields are copied into each report). Source of truth for: candidate identity (rtl_candidate_id), worker attribution, the input dependency vector (input_ids), evidence_grade, and typed failure/change_request routing. evidence_grade is an ORDERED ladder and the release aggregator takes the MIN over the contributing stages — never the average, never LLM-upgraded: regex-advisory < syntax-style < compile-elaborated < superlint-structural < superlint-formal (lowest to highest). A stage that only ran a regex pre-pass caps the whole flow at regex-advisory. A per-stage status of tool_error/partial/unknown MUST NOT aggregate to a release pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "worker", "status", "evidence_grade", "started_at", "ended_at"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "artifact_type": {"type": "string", "pattern": "^rtl_[a-z_]+_report$", "description": "rtl_<stage>_report."},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1, "description": "RTL-<design>-<timestamp>."},
+    "run_tag": {"type": ["string", "null"]},
+    "stage": {"type": "string", "enum": ["contract", "implementation", "integration", "static", "review", "release"]},
+    "worker": {"type": "string", "enum": ["bba-rtl-contract", "bba-rtl-implementer", "bba-rtl-integrator", "bba-rtl-static", "bba-rtl-review", "bba-rtl-release"], "description": "The subagent role that produced this report."},
+    "status": {"type": "string", "enum": ["pass", "fail", "tool_error", "not_run", "partial", "unknown"], "description": "Typed status. tool_error/partial/unknown are honest non-pass verdicts and MUST NEVER be aggregated to a release pass (see rtl_static_report / rtl_fanin)."},
+    "evidence_grade": {"type": "string", "enum": ["regex-advisory", "syntax-style", "compile-elaborated", "superlint-structural", "superlint-formal"], "description": "ORDERED grade ladder (lowest to highest): regex-advisory < syntax-style < compile-elaborated < superlint-structural < superlint-formal. The release aggregator takes the MIN over the contributing stages; never averaged, never LLM-upgraded. A slang/regex-only pass caps the flow at its own rung."},
+    "started_at": {"type": "string", "description": "ISO-8601 UTC start timestamp."},
+    "ended_at": {"type": "string", "description": "ISO-8601 UTC end timestamp."},
+    "rtl_candidate_id": {"type": ["string", "null"], "description": "RTL-Cxxxx — the integrated candidate this evidence corresponds to (set from integration onward)."},
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage_attempt": {"type": "integer", "minimum": 0, "description": "Same-input tool/setup retries (lint tool crash, timeout, parser). NOT a design iteration."},
+        "design_iteration": {"type": "integer", "minimum": 0, "description": "The design_iteration_count this evidence corresponds to. Only the coordinator increments design iteration."}
+      }
+    },
+    "input_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Dependency provenance vector. Fan-in requires the relevant *_set_id / *_id fields to agree across the stages that consume them (validate_rtl_fanin.py).",
+      "properties": {
+        "mas_set_id": {"type": "string"},
+        "ownership_manifest_id": {"type": "string"},
+        "frozen_source_set_id": {"type": "string"},
+        "generated_source_set_id": {"type": "string"},
+        "authorized_dram_source_set_id": {"type": "string"},
+        "cbb_source_set_id": {"type": "string"},
+        "compile_profile_id": {"type": "string"},
+        "lint_profile_id": {"type": "string"},
+        "work_package_id": {"type": "string"}
+      }
+    },
+    "tool_evidence": {"type": "array", "description": "Per-tool execution evidence. Generic here; rtl_static_report constrains the item shape.", "items": {"type": "object"}},
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "findings": {"type": "array", "description": "Findings raised by this stage. Generic here; rtl_review_report constrains the item shape.", "items": {"type": "object"}},
+    "decision_trace_id": {"type": ["string", "null"], "description": "Pointer into the decision-trace journal for this stage's accept/reject reasoning."},
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class": {"type": ["string", "null"], "description": "Typed failure taxonomy — determines the sole routing owner."},
+        "code": {"type": ["string", "null"]},
+        "owner": {"type": ["string", "null"], "description": "Sole return owner for this failure class (one class, one owner)."}
+      }
+    },
+    "change_request": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Typed request from a read-only stage (static/review) to the contract/implementation owner. Never mutates the candidate directly.",
+      "properties": {"kind": {"type": "string"}, "target_owner": {"type": "string"}, "rationale": {"type": "string"}}
+    },
+    "lesson_candidates": {
+      "type": "array",
+      "description": "Workers only propose; the release worker dedups + promotes via bb-capture-lesson. Avoids workers racing the wiki/catalog.",
+      "items": {"type": "object", "required": ["kind", "title"], "additionalProperties": false, "properties": {"kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "title": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}, "candidate_scope": {"type": ["string", "null"]}}}
+    }
+  }
+}

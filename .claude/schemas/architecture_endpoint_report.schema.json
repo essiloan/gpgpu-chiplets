@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_endpoint_report.schema.json",
+  "title": "Architecture Endpoint Report (AC-G8 connection-graph endpoint conservation)",
+  "description": "Candidate-bound exhaustive connection-graph endpoint validation (architecture_endpoint_check.py). Inspects EVERY edge (no CONN range excluded) + reverse sweeps for unconsumed normative outputs and undriven required security inputs. Endpoint conservation, NOT count conservation. Bundle aliases legal ONLY with an explicit exact scalar-member map. Consumed by validate_architecture_fanin.py + assemble_architecture_release.py; a non-pass status fails the release closed. INLINES the stage-envelope shared fields (no $ref; draft-07 additionalProperties:false forbids allOf composition).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "worker", "status", "evidence_grade", "started_at", "ended_at", "architecture_candidate_id", "endpoint_summary", "findings"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "artifact_type": {"const": "architecture_endpoint_report"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1},
+    "run_tag": {"type": ["string", "null"]},
+    "stage": {"const": "static"},
+    "worker": {"type": "string", "enum": ["bba-arch-static", "bba-arch-integrator", "bba-architect"]},
+    "status": {"type": "string", "enum": ["pass", "fail", "tool_error", "not_run", "partial", "unknown"]},
+    "evidence_grade": {"type": "string", "enum": ["inventory-only", "parsed-structural", "cross-authority-consistent", "model-executed", "mutation-demonstrated", "independently-reviewed"]},
+    "started_at": {"type": "string"},
+    "ended_at": {"type": "string"},
+    "architecture_candidate_id": {"type": ["string", "null"]},
+    "candidate_digest": {"type": ["string", "null"]},
+    "connections_inspected": {"type": "integer", "minimum": 0},
+    "endpoints_inspected": {"type": "integer", "minimum": 0},
+    "declared_alias_count": {"type": "integer", "minimum": 0},
+    "input_ids": {"type": "object"},
+    "endpoint_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["critical", "high", "gate_pass", "reverse_coverage_all_pass"],
+      "properties": {
+        "critical": {"type": "integer", "minimum": 0},
+        "high": {"type": "integer", "minimum": 0},
+        "medium": {"type": "integer", "minimum": 0},
+        "gate_pass": {"type": "boolean"},
+        "reverse_coverage_all_pass": {"type": "boolean"},
+        "by_code": {"type": "object"},
+        "text": {"type": "string"}
+      }
+    },
+    "check_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check_id", "gate", "status", "severity", "population_definition", "population_discovered", "population_checked", "reverse_coverage"],
+        "properties": {
+          "check_id": {"type": "string"},
+          "gate": {"type": "string", "enum": ["AC-G0", "AC-G1", "AC-G2", "AC-G3", "AC-G4", "AC-G5", "AC-G6", "AC-G7", "AC-G8", "AC-G9", "AC-G10", "AC-G11", "AC-G12", "AC-G13", "AC-G14"]},
+          "status": {"type": "string", "enum": ["pass", "fail", "tool_error", "not_run", "partial", "unknown"]},
+          "severity": {"type": "string", "enum": ["none", "low", "medium", "high", "critical"]},
+          "reverse_coverage": {"type": "string", "enum": ["pass", "fail", "not_applicable"]}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["object_id", "severity", "invariant", "detail"],
+        "properties": {
+          "object_id": {"type": "string"},
+          "severity": {"type": "string", "enum": ["none", "low", "medium", "high", "critical"]},
+          "invariant": {"type": "string", "enum": ["MISSING_MODULE", "MISSING_PORT", "UNDECLARED_ALIAS", "DIRECTION_MISMATCH", "WIDTH_MISMATCH", "DOMAIN_MISMATCH", "DUPLICATE_DRIVER", "UNCONSUMED_NORMATIVE_OUTPUT", "UNDRIVEN_REQUIRED_SECURITY_INPUT", "TOP_BOUNDARY_DIRECTION"]},
+          "detail": {"type": "string"},
+          "evidence_pointer": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

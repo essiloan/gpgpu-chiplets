@@ -1,0 +1,3 @@
+[M13HIPI] dispatch: /home/s8/Babel/.venv/bin/python /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/run_jg_clean_proxy.py /data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg -fpv -batch -no_wait... proj=/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/M13HIPI/fpv_proj_c31r3_m13hipi
+[M13HIPI] DONE rc=0 elapsed=100s watchdog_fired=False
+{"partition": "M13HIPI", "process_rc": 0, "elapsed_s": 99.7, "watchdog_s": 1800, "watchdog_fired": false, "jg_proj": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/M13HIPI/fpv_proj_c31r3_m13hipi", "log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/M13HIPI/logs/M13HIPI.jg.log"}

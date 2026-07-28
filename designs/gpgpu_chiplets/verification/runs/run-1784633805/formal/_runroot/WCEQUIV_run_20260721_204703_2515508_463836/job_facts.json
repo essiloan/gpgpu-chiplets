@@ -1,0 +1,16 @@
+{
+  "failure_class": "elaboration_error",
+  "retry": {
+    "auto_retry": false,
+    "handling": "return to test author / RTL owner"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {
+    "CDS_LIC_FILE": "5280@Practical_Training",
+    "JASPER_HOME": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03"
+  },
+  "workdir": "designs/gpgpu_chiplets/verification/runs/run-1784633805/formal/_runroot/WCEQUIV_run_20260721_204703_2515508_463836",
+  "replay_script": "designs/gpgpu_chiplets/verification/runs/run-1784633805/formal/_runroot/WCEQUIV_run_20260721_204703_2515508_463836/replay.sh"
+}

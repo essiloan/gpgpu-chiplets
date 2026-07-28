@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-wpctrl-srcid",
+  "test_id": "WP-CTRL-SRCID",
+  "backend": "verilator",
+  "command": [
+    "/bin/bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/wrappers/JOB-wpctrl-srcid.sh"
+  ],
+  "command_digest": "9d50b14f027a0cdb86aa7a46c596353d08d7cd89e995c001581d667bb7f73540",
+  "timeout_s": 400,
+  "candidate_id": "RTL-C-0030",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

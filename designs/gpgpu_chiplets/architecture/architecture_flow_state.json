@@ -1,0 +1,495 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": null,
+  "profiles": {
+    "prd_depth": "standard",
+    "authority_strictness": "strict",
+    "acir_coverage": "partial",
+    "review_lanes": [],
+    "release_claim": "structural"
+  },
+  "status": "HANDED_OFF",
+  "active_architecture_candidate_id": "ARCH-C-0005",
+  "accepted_architecture_candidate_id": "ARCH-C-0009",
+  "design_iteration_count": 3,
+  "design_iteration_limit": 3,
+  "global_feedback_count": 0,
+  "global_feedback_limit": 10,
+  "tool_retries": {
+    "contract": 0,
+    "prd": 0,
+    "system": 0,
+    "module": 0,
+    "integration": 0,
+    "static": 0,
+    "review": 0,
+    "release": 0
+  },
+  "stages": {
+    "contract": {
+      "status": "passed"
+    },
+    "prd": {
+      "status": "passed"
+    },
+    "system": {
+      "status": "passed"
+    },
+    "module": {
+      "status": "stale"
+    },
+    "integration": {
+      "status": "stale",
+      "architecture_candidate_id": "ARCH-C-0005"
+    },
+    "static": {
+      "status": "passed",
+      "report": "designs/gpgpu_chiplets/architecture/reports/coverage_static/architecture_static_report.json"
+    },
+    "review": {
+      "status": "passed"
+    },
+    "release": {
+      "status": "passed",
+      "architecture_candidate_id": "ARCH-C-0005"
+    }
+  },
+  "user_gates": [
+    {
+      "schema_version": "1.0",
+      "decision_id": "ARCH-DEC-0001",
+      "candidate_id": null,
+      "gate": "PRD",
+      "status": "resolved",
+      "required_before_stage": "system",
+      "questions": [
+        {
+          "id": "UD-001",
+          "prompt": "Should HIPI physical parameters (768-bit PAIF, 48-byte Flit, 4 lanes, 8 Gbit/s/IO) be included as normative with clause-evidence-blocker annotation, or deferred to G2_ARCH?",
+          "choices": [
+            "include-as-normative-with-blocker-annotation",
+            "defer-to-G2_ARCH"
+          ],
+          "recommended": "include-as-normative-with-blocker-annotation",
+          "impact": {
+            "include-as-normative-with-blocker-annotation": "HIPI physical params become PRD requirements; blocked fields annotated for G2",
+            "defer-to-G2_ARCH": "PRD stays protocol-level; physical params are ARCH-stage decisions only"
+          },
+          "answer": "include-as-normative-with-blocker-annotation"
+        },
+        {
+          "id": "UD-002",
+          "prompt": "Should all 81 requirements (including 6 new SYS-076..081) be included as normative?",
+          "choices": [
+            "include-all-81-normative",
+            "flag-6-new-for-review"
+          ],
+          "recommended": "include-all-81-normative",
+          "impact": {
+            "include-all-81-normative": "Full scope; 6 new reqs enter PRD directly",
+            "flag-6-new-for-review": "Only 75 normative now; 6 deferred"
+          },
+          "answer": "include-all-81-normative"
+        },
+        {
+          "id": "UD-003",
+          "prompt": "Should DFT proceed with evidence-sized-only semantics (withdrawing legacy frozen values)?",
+          "choices": [
+            "evidence-sized-only-per-idea-v3",
+            "preserve-legacy-values-as-planning-seeds"
+          ],
+          "recommended": "evidence-sized-only-per-idea-v3",
+          "impact": {
+            "evidence-sized-only-per-idea-v3": "DFT params sized by evidence only; no frozen 8-bit/6-part/99%",
+            "preserve-legacy-values-as-planning-seeds": "Legacy values kept as seeds; may conflict with idea v3"
+          },
+          "answer": "evidence-sized-only-per-idea-v3"
+        },
+        {
+          "id": "UD-004",
+          "prompt": "Should architecture proceed with C3H-relocated M01 first-fault aggregator (168-bit envelope)?",
+          "choices": [
+            "proceed-with-m01-aggregator-per-c3h",
+            "model-both-for-comparison"
+          ],
+          "recommended": "proceed-with-m01-aggregator-per-c3h",
+          "impact": {
+            "proceed-with-m01-aggregator-per-c3h": "M01 owns aggregator; M05 CSR-only; matches idea",
+            "model-both-for-comparison": "Extra work; delays ARCH; unlikely to change outcome"
+          },
+          "answer": "proceed-with-m01-aggregator-per-c3h"
+        },
+        {
+          "id": "UD-005",
+          "prompt": "Should legacy v2 profile be treated as fully superseded?",
+          "choices": [
+            "fully-superseded-regenerate-from-v3",
+            "partially-reusable-diff-and-patch"
+          ],
+          "recommended": "fully-superseded-regenerate-from-v3",
+          "impact": {
+            "fully-superseded-regenerate-from-v3": "Clean regeneration; legacy is migration reference only",
+            "partially-reusable-diff-and-patch": "Patch approach; risk of stale v2 leakage"
+          },
+          "answer": "fully-superseded-regenerate-from-v3"
+        }
+      ],
+      "created_at": "2026-07-15T08:47:23.027805+00:00",
+      "resolved_at": "2026-07-15T08:53:24.652673+00:00",
+      "resolved_by": "user"
+    },
+    {
+      "schema_version": "1.0",
+      "decision_id": "ARCH-DEC-0002",
+      "candidate_id": "ARCH-C-0001",
+      "gate": "ARCH",
+      "status": "waiting",
+      "required_before_stage": "review",
+      "questions": [
+        {
+          "id": "ARCH-Q1",
+          "prompt": "Architecture candidate ARCH-C-0001 has passed static gate (0C/0H, 2M). 18 modules integrated, 68 connections, 26 authority entries, 38 blockers tracked. Accept and proceed to MAS/review stage?",
+          "choices": [
+            "accept-proceed-to-mas",
+            "request-changes"
+          ],
+          "recommended": "accept-proceed-to-mas",
+          "impact": {
+            "accept-proceed-to-mas": "Candidate enters MAS integration and independent review; canonical paths still untouched until release",
+            "request-changes": "Route specific changes back to owning packages; new iteration"
+          },
+          "answer": null
+        }
+      ],
+      "created_at": "2026-07-15T09:42:37.227509+00:00",
+      "resolved_at": null,
+      "resolved_by": null
+    },
+    {
+      "schema_version": "1.0",
+      "decision_id": "ARCH-DEC-0003",
+      "candidate_id": "ARCH-C-0002",
+      "gate": "ARCH",
+      "status": "resolved",
+      "required_before_stage": "review",
+      "questions": [
+        {
+          "id": "ARCH-Q2",
+          "prompt": "Successor candidate ARCH-C-0002 passes full static gate (0C/0H/0M, 7/7 checks). All 5 structural closures verified: 81/81 requirement trace, 38/38 blocker completeness, 19/19 CDC inventory, 73/73 artifact audit, 68/68 connection consistency. Accept and proceed?",
+          "choices": [
+            "accept-proceed-to-mas",
+            "request-changes"
+          ],
+          "recommended": "accept-proceed-to-mas",
+          "impact": {
+            "accept-proceed-to-mas": "Candidate enters MAS integration and independent review",
+            "request-changes": "Route specific changes; new iteration (budget: 1 remaining)"
+          },
+          "answer": "accept-proceed-to-mas"
+        }
+      ],
+      "created_at": "2026-07-15T10:23:50.525846+00:00",
+      "resolved_at": "2026-07-15T10:32:38.363630+00:00",
+      "resolved_by": "user"
+    },
+    {
+      "schema_version": "1.0",
+      "decision_id": "ARCH-DEC-0004",
+      "candidate_id": "ARCH-C-0003",
+      "gate": "MAS",
+      "status": "waiting",
+      "required_before_stage": "release",
+      "questions": [
+        {
+          "id": "MAS-Q1",
+          "prompt": "MAS candidate MAS-C-0001 (sealed as ARCH-C-0003) passes static gate (0C/0H) and independent review (0C/0H/3M, recommendation=ACCEPT). 19 modules, 674 frozen ports, 41 FSM states, 68 connections, 19 CDC crossings, 24 counters, 35 assertions, 17 blockers frozen with digital boundaries, 81/81 requirement traceability. Accept MAS?",
+          "choices": [
+            "accept-mas",
+            "request-changes"
+          ],
+          "recommended": "accept-mas",
+          "impact": {
+            "accept-mas": "MAS enters release promotion pipeline (canonical path update)",
+            "request-changes": "Route changes; iteration budget at limit"
+          },
+          "answer": null
+        }
+      ],
+      "created_at": "2026-07-15T10:54:39.845483+00:00",
+      "resolved_at": null,
+      "resolved_by": null
+    },
+    {
+      "schema_version": "1.0",
+      "decision_id": "ARCH-DEC-0005",
+      "candidate_id": "ARCH-C-0004",
+      "gate": "MAS",
+      "status": "resolved",
+      "required_before_stage": "release",
+      "questions": [
+        {
+          "id": "MAS-Q2",
+          "prompt": "MAS-C-0002 (ARCH-C-0004, digest d-625e122685f31b91d13982f8) passes full 11-check gate: 0C/0H/0M-RTL-affecting. All prior findings closed. 18 modules, 678 ports, 69 connections, 19 CDC, 38/38 blockers, 81/81 traceability, honest 28/37/8 artifact classification. Accept MAS?",
+          "choices": [
+            "accept-mas",
+            "request-changes"
+          ],
+          "recommended": "accept-mas",
+          "impact": {
+            "accept-mas": "MAS complete; architecture stage done; awaits release promotion when authorized",
+            "request-changes": "Iteration budget exhausted (3/3); would require budget extension"
+          },
+          "answer": "accept-mas"
+        }
+      ],
+      "created_at": "2026-07-15T11:22:00.193869+00:00",
+      "resolved_at": "2026-07-15T11:29:02.155504+00:00",
+      "resolved_by": "user"
+    },
+    {
+      "schema_version": "1.0",
+      "decision_id": "ARCH-DEC-0006",
+      "candidate_id": "ARCH-C-0005",
+      "gate": "MAS",
+      "status": "resolved",
+      "required_before_stage": "release",
+      "questions": [
+        {
+          "id": "HIPI-ESC-001",
+          "prompt": "Accept M11 HIPI partial implementation (lifecycle FSM + CRC9 + replay counter + 768-bit wire allocation) with datapath/ARQ params/PHY fail-closed until GB/T 46280 clause evidence?",
+          "choices": [
+            "accept-partial-implement-frozen-only",
+            "block-entire-m11-until-resolved",
+            "provide-provisional-field-layout"
+          ],
+          "recommended": "accept-partial-implement-frozen-only",
+          "impact": {
+            "accept-partial-implement-frozen-only": "RTL implements ~40% of M11 (decidable parts: 9-state FSM, CRC9, counter, PAIF bus); remaining ~60% stays as interface stubs until clause evidence arrives",
+            "block-entire-m11-until-resolved": "No M11 RTL at all until GB/T 46280 text obtained; blocks HIPI integration testing",
+            "provide-provisional-field-layout": "User provides a provisional PAIF/Flit layout for prototyping; marked as provisional, may change"
+          },
+          "answer": "accept-partial-implement-frozen-only"
+        },
+        {
+          "id": "HIPI-ESC-002",
+          "prompt": "For M17/M18 DFT TBD ports (12 total: scan_in/out, mbist_*, fpp_*, wrapper_*), accept parameterized compile-time width (default=1, overridden post-synthesis when evidence is available)?",
+          "choices": [
+            "accept-parameterized-default-1",
+            "block-m17-m18-entirely"
+          ],
+          "recommended": "accept-parameterized-default-1",
+          "impact": {
+            "accept-parameterized-default-1": "M17/M18 RTL compiles and elaborates with width=1 stubs; actual widths set after synthesis scan insertion evidence",
+            "block-m17-m18-entirely": "No DFT controller RTL until post-synthesis; blocks DFT integration but no functional impact"
+          },
+          "answer": "accept-parameterized-default-1"
+        },
+        {
+          "id": "RELEASE-AUTH-001",
+          "prompt": "Authorize ARCH-R-0002 successor release? This archives ARCH-R-0001 (invalid), promotes sealed artifacts, and enables RTL dispatch for all modules EXCEPT fail-closed items (M11 datapath, M17/M18 TBD ports).",
+          "choices": [
+            "authorize-release",
+            "request-changes"
+          ],
+          "recommended": "authorize-release",
+          "impact": {
+            "authorize-release": "Successor release promoted; RTL can start on 15/18 fully-decidable modules immediately",
+            "request-changes": "Specify what needs fixing before release"
+          },
+          "answer": "authorize-release"
+        }
+      ],
+      "created_at": "2026-07-15T12:48:00Z",
+      "resolved_at": "2026-07-15T13:13:20.257683+00:00",
+      "resolved_by": "user"
+    },
+    {
+      "schema_version": "1.0",
+      "decision_id": "ARCH-DEC-0007",
+      "candidate_id": "ARCH-C-0005",
+      "gate": "ARCH",
+      "status": "resolved",
+      "required_before_stage": "release",
+      "questions": [
+        {
+          "id": "COV-Q1",
+          "prompt": "本轮针对冻结架构(ARCH-R-0002/RTL-C-0009)的覆盖率契约裁定：当前不存在架构层拥有的 coverage-scope 权威事实类(90/80/70 目标仅存在于 mas/verif_plan_seed.md + 验证 profile)。因此建立 coverage scope/eligibility 契约属于对 spec 含义的新增。请裁决其权威处置(authority_disposition)：INTERPRET / REVISE / REPLACE。推荐 REVISE：引入架构层拥有的分层(tiered)签核权威，但不删除 profile 的 90/80/70 产品层目标。已通过 static gate(8/8 检查, 5/5 负向变异全部捕获)与独立评审(0 CRITICAL / 0 HIGH)。",
+          "choices": [
+            "revise-introduce-tiered-arch-owned-targets",
+            "interpret-add-partition-only",
+            "replace-supersede-profile-targets",
+            "request-changes"
+          ],
+          "recommended": "revise-introduce-tiered-arch-owned-targets",
+          "impact": {
+            "revise-introduce-tiered-arch-owned-targets": "架构层新增分层签核权威(TIER_P 产品可综合层保持 90/80/70;TIER_F 冻结GPGPU条件移出集成分母且恒为 TYPED_DEFERRED;TIER_B 行为/TB 仅逐点证据排除;TIER_G M11/M17/M18 fail-closed 留在分母;TIER_U 常量/不可达仅逐点证据排除,当前为空)。不降低任何产品目标;可作为后续授权发布的基础。",
+            "interpret-add-partition-only": "仅登记 8 类分区与 raw/eligible 双报告,不引入分层签核权威;验证仍 BLOCKED,无签核路径变化。",
+            "replace-supersede-profile-targets": "以架构层目标完全取代 profile 的 90/80/70;影响面最大,需重新对齐所有下游验证 profile。",
+            "request-changes": "指出需修改项,回退给 owning package 重做一轮(受迭代预算约束)。"
+          },
+          "answer": "revise-introduce-tiered-arch-owned-targets"
+        },
+        {
+          "id": "COV-Q2",
+          "prompt": "规范签核分母基准(canonical denominator basis)：验证运行内存在两代分母——gen-A(line 888 / branch 1144)见于 system_coverage_summary.json + coverage_metric_ledger.json;gen-B(line 907 / branch 1148)见于 denominator_audit.json + ceiling_analysis.json + eligibility_manifest。分子恒定(706/789/13187),toggle 分母两代一致(45636)。79.5→77.8 与 69.0→68.7 纯属分母重计(RE-COUNT)而非覆盖率回退;binding toggle 门在两种基准下均为 28.9%。推荐采用 gen-B 为规范基准并将 gen-A 陈旧账目对齐。",
+          "choices": [
+            "adopt-gen-B-907-1148-canonical",
+            "adopt-gen-A-888-1144-canonical"
+          ],
+          "recommended": "adopt-gen-B-907-1148-canonical",
+          "impact": {
+            "adopt-gen-B-907-1148-canonical": "以去重前逐WP求和的 907/1148 为规范分母;对齐陈旧的 gen-A 账目;不改变任何门判定(三项目标在两基准下均未达)。",
+            "adopt-gen-A-888-1144-canonical": "以合并去重后的 888/1144 为规范分母;line/branch 呈现为 79.5/69.0;同样不改变门判定。"
+          },
+          "answer": "adopt-gen-B-907-1148-canonical"
+        },
+        {
+          "id": "COV-Q3",
+          "prompt": "接受将原 ceiling_analysis.json 中的 '70% toggle 数学上不可达(mathematically unreachable)' 主张降级为 'observed-with-current-stimulus 28.9%'？依据：class-h(常量/参数裁剪/真正不可达)当前为空(0 点),无 formal / 详细阐述常量 / 结构化可控性证明支撑'数学不可达'。更关键的诚实发现：即使隔离到产品可综合可达层(TIER_P, classes a/c/d),toggle 仍为 9032/31272=28.9% —— 说明这是真实的激励缺口(genuine stimulus gap),而非账务假象;闭合路径是授权后按 4 条 test obligation 在同一 RTL-C-0009 上做定向激励重跑,而非排除。",
+          "choices": [
+            "accept-downgrade-to-observed-with-stimulus",
+            "retain-mathematical-ceiling-claim"
+          ],
+          "recommended": "accept-downgrade-to-observed-with-stimulus",
+          "impact": {
+            "accept-downgrade-to-observed-with-stimulus": "不可达主张须由 formal/常量/可控性证明支撑;当前无此类证明的点不得计为排除或已验证;后续可通过定向激励尝试提升。",
+            "retain-mathematical-ceiling-claim": "保留未经证明的不可达主张(不推荐;缺乏证据基础,违反 point-level proof-backed 原则)。"
+          },
+          "answer": "accept-downgrade-to-observed-with-stimulus"
+        },
+        {
+          "id": "COV-Q4",
+          "prompt": "后续行动授权(follow-on)：本轮按指令停在架构 user gate,不 promote、不开任何 handoff。若你批准 COV-Q1(REVISE)且 proof_of_no_rtl_semantic_impact 成立(本轮已 PASS:未触碰 RTL-C-0009/mas/PRD 任何字节),后续动作为——发布覆盖率策略 successor(架构层持久化该 coverage 契约)并仅恢复同一 RTL-C-0009 的验证流程(按 4 条 test obligation 定向重跑)。本轮不执行该动作。",
+          "choices": [
+            "authorize-followon-publish-and-resume-same-rtl-verif",
+            "hold-do-not-authorize-followon"
+          ],
+          "recommended": "authorize-followon-publish-and-resume-same-rtl-verif",
+          "impact": {
+            "authorize-followon-publish-and-resume-same-rtl-verif": "授权后(单独一轮)发布 coverage-policy successor 并恢复 RTL-C-0009 验证流程做定向激励重跑;不改 RTL,不启动综合。",
+            "hold-do-not-authorize-followon": "维持 BLOCKED 现状;coverage 契约作为已评审候选留存,等待进一步决策。"
+          },
+          "answer": "authorize-followon-publish-and-resume-same-rtl-verif"
+        }
+      ],
+      "created_at": "2026-07-17T05:30:00Z",
+      "resolved_at": "2026-07-17T06:00:00Z",
+      "resolved_by": "user"
+    }
+  ],
+  "invalidated": [
+    {
+      "stage": "module",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "integration",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "module",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "integration",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "static",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "static",
+      "design_iteration": 1,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "module",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "integration",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "integration",
+      "changed_input": "acir",
+      "reason": "change"
+    },
+    {
+      "stage": "module",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "integration",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "static",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "review",
+      "changed_input": "module_contract",
+      "reason": "change"
+    },
+    {
+      "stage": "static",
+      "design_iteration": 2,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "review",
+      "design_iteration": 2,
+      "reason": "design-fix"
+    },
+    {
+      "stage": "system",
+      "changed_input": "authority_registry",
+      "reason": "ARCH-DEC-0007 REVISE resolved: version coverage-scope/eligibility successor (7 binding conditions bound); re-drive system->static->review->release"
+    },
+    {
+      "stage": "module",
+      "changed_input": "authority_registry",
+      "reason": "ARCH-DEC-0007 REVISE resolved: version coverage-scope/eligibility successor (7 binding conditions bound); re-drive system->static->review->release"
+    },
+    {
+      "stage": "integration",
+      "changed_input": "authority_registry",
+      "reason": "ARCH-DEC-0007 REVISE resolved: version coverage-scope/eligibility successor (7 binding conditions bound); re-drive system->static->review->release"
+    },
+    {
+      "stage": "static",
+      "changed_input": "authority_registry",
+      "reason": "ARCH-DEC-0007 REVISE resolved: version coverage-scope/eligibility successor (7 binding conditions bound); re-drive system->static->review->release"
+    },
+    {
+      "stage": "review",
+      "changed_input": "authority_registry",
+      "reason": "ARCH-DEC-0007 REVISE resolved: version coverage-scope/eligibility successor (7 binding conditions bound); re-drive system->static->review->release"
+    },
+    {
+      "stage": "release",
+      "changed_input": "authority_registry",
+      "reason": "ARCH-DEC-0007 REVISE resolved: version coverage-scope/eligibility successor (7 binding conditions bound); re-drive system->static->review->release"
+    }
+  ],
+  "capability_manifest": null,
+  "work_packages": [],
+  "event_journal": "designs/gpgpu_chiplets/architecture/events.jsonl",
+  "last_updated": "2026-07-25T04:57:56.726149+00:00",
+  "accepted_release_id": "ARCH-R-0005",
+  "released_at": "2026-07-25T04:57:56.726139+00:00"
+}

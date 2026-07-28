@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_report.schema.json",
+  "title": "SynthReport (cadence_harness)",
+  "description": "Synthesis stage final report — the external gate target PD consumes. Stage-0 bump (synthesis refactor plan §14.9/§4.17): the report now carries setup/hold separation, scoped power, DFT claim boundary, timing-unit normalization, candidate identity, and unconstrained-path accounting. The legacy monolithic flow's existing fields stay REQUIRED and the new fields are OPTIONAL so legacy artifacts still validate (gate predicates default-pass when a field is absent, mirroring how the PD gate's em_evidence_status defaults to 'parsed'). The Stage-0 split flow's assemble_synth_report.py always sets the new fields, so the gate can be strict on them. Sources: timing views from Innovus integrated timing (setup+hold separately parsed); area/cell from Genus QoR; cdc_clean+rdc_clean from JasperGold; lec_match from Conformal; power from bb-analyze-synth-power; dft from bb-audit-dft-readiness.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["design_name", "top_module", "wns_ns", "tns_ns", "area_um2", "cell_count", "cdc_clean", "lec_match", "corners", "outputs", "inputs", "iteration_count"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.1"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "top_module": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"},
+    "netlist": {"type": "string", "description": "designs/<name>/synth/netlist.v — single path PD consumes; promoted exact-byte by release."},
+    "wns_ns": {"type": "number", "description": "Worst-view WNS (ns), normalized from native units. Gate requires >= 0."},
+    "tns_ns": {"type": "number"},
+    "timing_met": {"type": "boolean"},
+    "timing_unit_normalized": {"type": ["boolean", "null"], "description": "Stage-0: True only when the native report/lib unit was positively identified and wns_ns/tns_ns converted (ASAP7 1ps → ÷1000). null/absent = legacy flow (gate default-passes). False = the new flow could not prove units → gate fails."},
+    "timing_unit_native": {"type": ["string", "null"]},
+    "hold_separated": {"type": ["boolean", "null"], "description": "Stage-0: True = every required view has setup AND hold proven independently (parse_sta.py no longer conflates them). null/absent = legacy. False = hold evidence missing/incomplete → gate fails (a missing hold report must not construct a 0-slack pass)."},
+    "area_um2": {"type": "number", "exclusiveMinimum": 0},
+    "cell_count": {"type": "integer", "minimum": 0, "description": "Must never be 0 on a successful synth."},
+    "util": {"type": "number", "minimum": 0, "maximum": 1},
+    "cdc_clean": {"type": "boolean", "description": "JasperGold CDC: 0 un-waived CDC violations."},
+    "rdc_clean": {"type": ["boolean", "null"], "description": "Stage-0: JasperGold RDC verdict, SEPARATE from cdc_clean. null/absent = legacy (gate treats as satisfied via cdc_clean). The split flow sets both."},
+    "lec_match": {"type": "boolean", "description": "Conformal LEC: RTL ↔ release-candidate netlist equivalent."},
+    "corners": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["corner", "wns_ns", "timing_met"],
+        "properties": {
+          "corner": {"type": "string"},
+          "wns_ns": {"type": "number"},
+          "tns_ns": {"type": "number"},
+          "timing_met": {"type": "boolean"},
+          "hold": {"type": ["object", "null"], "description": "Stage-0 hold sub-evidence for this corner. null/absent under legacy; the split flow fills {wns_ns,tns_ns,violating_paths,parse_ok}.", "properties": {"wns_ns": {"type": ["number", "null"]}, "tns_ns": {"type": ["number", "null"]}, "violating_paths": {"type": ["integer", "null"], "minimum": 0}, "parse_ok": {"type": "boolean"}}}
+        }
+      }
+    },
+    "unconstrained_paths": {"type": ["object", "null"], "description": "Stage-0: unconstrained-path accounting. A non-zero unexplained count fails the gate.", "properties": {"count": {"type": "integer", "minimum": 0}, "unexplained": {"type": "integer", "minimum": 0}, "explained": {"type": "integer", "minimum": 0}}},
+    "candidate": {"type": ["object", "null"], "description": "Stage-0 candidate identity (the fan-in verified it points at one accepted release candidate). null/absent = legacy. When present, release_candidate_id + netlist_sha256 are required.", "properties": {"logic_candidate_id": {"type": ["string", "null"]}, "release_candidate_id": {"type": ["string", "null"]}, "netlist_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}, "candidate_build_id": {"type": ["string", "null"]}}},
+    "power": {"type": ["object", "null"], "description": "Stage-0 scoped power (bb-analyze-synth-power). null/absent = legacy (gate default-passes — power was never in the legacy gate). When present, total_mw may be null (unknown) but MUST NOT be a fabricated 0, and budget_verdict must be consistent with release_claim.", "properties": {"method": {"type": "string", "enum": ["vectorless", "activity-driven"]}, "total_mw": {"type": ["number", "null"], "minimum": 0}, "evidence_grade": {"type": "string", "enum": ["vectorless-estimate", "activity-driven-synthesis"]}, "budget_verdict": {"type": "string", "enum": ["pass", "fail", "advisory", "not_evaluable"]}, "power_closed": {"type": ["boolean", "null"]}, "scope_budget_id": {"type": ["string", "null"]}}},
+    "dft": {"type": ["object", "null"], "description": "Stage-0 DFT claim boundary (bb-audit-dft-readiness). null/absent = legacy. When present, an architecture-readiness profile MUST set manufacturing_test_claim=prohibited.", "properties": {"profile": {"type": "string", "enum": ["architecture-readiness", "production-test"]}, "engine_status": {"type": "string"}, "manufacturing_test_claim": {"type": "string", "enum": ["prohibited", "not_claimed", "claimed"]}}},
+    "partial": {"type": ["boolean", "null"], "description": "Stage-0: a FINAL synth_report MUST NOT be partial (refactor plan §4.4). The old parse_genus.py fragment set partial=true; the gate now rejects any partial==true promoted to a final report. null/absent/false = OK."},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "synth_engine": {"type": "string", "enum": ["genus"], "default": "genus"},
+    "ple_enabled": {"type": ["boolean", "null"], "description": "PLE engaged evidence (True=BB_PLE_STATUS 0). A requested-but-failed PLE (False) is a defect — re-synth or escalate, do NOT ship silently."},
+    "iteration_count": {"type": "integer", "minimum": 0, "maximum": 8},
+    "outputs": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "lessons": {"type": "array", "description": "Reusable lessons captured via /bb-capture-lesson into wiki/lessons/synthesis/. Enforced by the lesson_captured predicate + bb-hook-handoff-lesson-check: at least one entry with a non-empty path, OR lessons_declined.reason.", "items": {"type": "object", "required": ["path"], "properties": {"path": {"type": "string", "minLength": 1}, "title": {"type": "string"}, "kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "stage": {"type": "string"}}}},
+    "lessons_declined": {"type": "object", "description": "Explicit justified opt-out (modeled on test_report.coverage_waiver). Required by lesson_captured when lessons[] is empty.", "required": ["reason"], "properties": {"reason": {"type": "string", "minLength": 1}, "declined_by": {"type": "string"}, "declined_at": {"type": "string"}}},
+    "inputs": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+  }
+}

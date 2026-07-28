@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-generated_dft",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Author 2 module(s) into set 'generated_dft' (scoped-write: rtl/dft/**)",
+  "assigned_modules": [
+    "dft_scan_mbist_controller",
+    "multidie_stack_test_wrapper"
+  ],
+  "allowed_write_paths": [
+    "rtl/dft/**"
+  ],
+  "read_only_deps": [
+    "rtl/gpgpu/**",
+    "cbb/rtl/gpgpu_chiplets_cbb.sv",
+    "architecture/**",
+    "mas/**"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "per_module_lint",
+      "target": "dft_scan_mbist_controller",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "dft_scan_mbist_controller",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "dft_scan_mbist_controller",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "multidie_stack_test_wrapper",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "multidie_stack_test_wrapper",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "multidie_stack_test_wrapper",
+      "must": "matches_mas"
+    }
+  ],
+  "concurrency_group": "generated_dft",
+  "depends_on": [],
+  "owner_worker": null,
+  "mas_excerpt_refs": [],
+  "status": "completed"
+}

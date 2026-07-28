@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M03",
+  "module_name": "local_system_controller",
+  "package_id": "wp-module-contracts-mgmt",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "role": "6-state activity FSM (BOOT->IDLE->RUN->DRAIN->QUIESCE->HALT), power coordination, boot sequencing, recovery",
+  "parent": "M01",
+  "domain": "clk_sys",
+  "ports": [
+    {
+      "name": "clk_sys",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "clock"
+    },
+    {
+      "name": "rst_sys_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "reset"
+    },
+    {
+      "name": "lifecycle_state",
+      "direction": "input",
+      "width": 2,
+      "domain": "clk_sys",
+      "protocol": "encoded",
+      "note": "from M04: 2'b00=TEST, 2'b01=DEV, 2'b10=LOCKED"
+    },
+    {
+      "name": "clk_qualified",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "status",
+      "note": "from M02: per-domain clock qualified"
+    },
+    {
+      "name": "reset_release_req",
+      "direction": "output",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "handshake"
+    },
+    {
+      "name": "reset_release_ack",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "handshake"
+    },
+    {
+      "name": "hipi_link_state",
+      "direction": "input",
+      "width": 4,
+      "domain": "clk_sys",
+      "protocol": "status",
+      "note": "synchronized from clk_hipi"
+    },
+    {
+      "name": "hipi_profile_match",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "hipi_u0_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "compat_pass",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "compat_mismatch_sticky",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "dram_init_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status",
+      "note": "synchronized from clk_mem"
+    },
+    {
+      "name": "dram_ras_fault",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "event"
+    },
+    {
+      "name": "gpgpu_wrapper_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status",
+      "note": "synchronized from clk_gpgpu"
+    },
+    {
+      "name": "gpgpu_wg_done",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "event"
+    },
+    {
+      "name": "gpgpu_fault",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "event"
+    },
+    {
+      "name": "first_fault_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "watchdog_expired",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "event"
+    },
+    {
+      "name": "security_alert",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "event"
+    },
+    {
+      "name": "recovery_req",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "handshake",
+      "note": "from CSR: authorized recovery request"
+    },
+    {
+      "name": "recovery_sequence",
+      "direction": "input",
+      "width": 32,
+      "domain": "clk_sys",
+      "protocol": "data"
+    },
+    {
+      "name": "activity_state",
+      "direction": "output",
+      "width": 3,
+      "domain": "clk_sys",
+      "protocol": "encoded"
+    },
+    {
+      "name": "boot_status",
+      "direction": "output",
+      "width": 8,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "launch_gate",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "gate"
+    },
+    {
+      "name": "bulk_gate",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "gate"
+    },
+    {
+      "name": "firewall_enable",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "gate"
+    },
+    {
+      "name": "dram_init_req",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "handshake",
+      "note": "M03-005 REVISE: req held level until dram_init_ack; targets the DRAM init/bring-up sequencer."
+    },
+    {
+      "name": "dram_init_ack",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "handshake",
+      "note": "M03-005 REVISE: level ack for dram_init_req; req held level-until-accepted; completion = ack observed while req high, then req deasserts."
+    },
+    {
+      "name": "gpgpu_scoped_reset_req",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "handshake",
+      "note": "M03-005 REVISE: req held level until gpgpu_scoped_reset_ack; SCOPED-RESET TARGET = {M08 gpgpu wrapper + GPU core + M09 gpgpu-side epoch}, NOT the system reset tree; completion on ack; re-entrant."
+    },
+    {
+      "name": "gpgpu_scoped_reset_ack",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "handshake",
+      "note": "M03-005 REVISE: level ack for gpgpu_scoped_reset_req; level-until-accepted; completion on ack."
+    },
+    {
+      "name": "hipi_retrain_req",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "handshake",
+      "note": "M03-005 REVISE: req held level until hipi_retrain_ack; targets the HIPI link retrain FSM."
+    },
+    {
+      "name": "hipi_retrain_ack",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "handshake",
+      "note": "M03-005 REVISE: level ack for hipi_retrain_req; level-until-accepted."
+    },
+    {
+      "name": "fatal_latched",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "status"
+    },
+    {
+      "name": "first_fault_evt_payload_o",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_sys",
+      "protocol": "first-fault",
+      "note": "first-fault event to M01 aggregator"
+    }
+  ],
+  "instances": [],
+  "fsm": {
+    "name": "activity_state_fsm",
+    "states": [
+      {
+        "name": "RESET",
+        "encoding": "3'b000",
+        "description": "POR active; all gates closed; firewall default-deny"
+      },
+      {
+        "name": "EARLY_MGMT",
+        "encoding": "3'b001",
+        "description": "clk_sys qualified; link-local status only; HIPI sideband bring-up"
+      },
+      {
+        "name": "INITIALIZING",
+        "encoding": "3'b010",
+        "description": "compatibility pass; DRAM init; wrapper/core release; launch/bulk closed"
+      },
+      {
+        "name": "OPERATIONAL",
+        "encoding": "3'b011",
+        "description": "all gates open; doorbell enabled; normal operation"
+      },
+      {
+        "name": "DEGRADED",
+        "encoding": "3'b100",
+        "description": "recoverable cause; restricted launch/bulk; management alive"
+      },
+      {
+        "name": "RECOVERY",
+        "encoding": "3'b101",
+        "description": "fatal latched; new work blocked; drain/quarantine active"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "RESET",
+        "to": "EARLY_MGMT",
+        "guard": "clk_sys qualified AND default-deny active AND lifecycle decoded"
+      },
+      {
+        "from": "EARLY_MGMT",
+        "to": "INITIALIZING",
+        "guard": "HIPI profile/training/U0 ready AND identity page available AND compat sequence latched"
+      },
+      {
+        "from": "INITIALIZING",
+        "to": "OPERATIONAL",
+        "guard": "compat_pass AND dram_init_valid AND gpgpu_wrapper_ready AND NOT fatal"
+      },
+      {
+        "from": "OPERATIONAL",
+        "to": "DEGRADED",
+        "guard": "recoverable throttle/degrade cause"
+      },
+      {
+        "from": "DEGRADED",
+        "to": "OPERATIONAL",
+        "guard": "cause cleared AND all re-entry guards pass"
+      },
+      {
+        "from": "OPERATIONAL",
+        "to": "RECOVERY",
+        "guard": "fatal/security/protocol/memory/watchdog cause"
+      },
+      {
+        "from": "DEGRADED",
+        "to": "RECOVERY",
+        "guard": "fatal/security/protocol/memory/watchdog cause"
+      },
+      {
+        "from": "EARLY_MGMT",
+        "to": "RECOVERY",
+        "guard": "fatal cause"
+      },
+      {
+        "from": "INITIALIZING",
+        "to": "RECOVERY",
+        "guard": "fatal cause"
+      },
+      {
+        "from": "RECOVERY",
+        "to": "INITIALIZING",
+        "guard": "authorized matching request AND drain/epoch/reinit/profile guards pass"
+      },
+      {
+        "from": "RECOVERY",
+        "to": "RECOVERY",
+        "guard": "drain/action failure: fatal_latched=1, higher-level reset request"
+      }
+    ],
+    "reset_state": "RESET",
+    "note": "Maps to idea 6-state model: BOOT=RESET, IDLE=EARLY_MGMT, RUN=OPERATIONAL, DRAIN→QUIESCE embedded in transition guards, HALT=RECOVERY.fatal_latched"
+  },
+  "counters": [],
+  "transactions": [
+    {
+      "name": "boot_sequence",
+      "description": "Ordered bring-up: firewall -> clocks -> resets -> HIPI sideband -> U0 -> compat -> DRAM init -> GPGPU release -> operational",
+      "protocol": "sequential milestone"
+    },
+    {
+      "name": "recovery_action",
+      "description": "Two-phase: accepted write -> pending(sequence) -> BVALID -> execute -> status; duplicate sequence rejected",
+      "protocol": "request/ack with sequence match"
+    }
+  ],
+  "execution_model": {
+    "type": "fixed-function FSM/sequencer",
+    "no_instruction_fetch": true,
+    "no_program_memory": true,
+    "no_axi_master": true,
+    "no_dma": true,
+    "no_firmware": true,
+    "cross_domain_interface": "handshaken mailbox/snapshot with sequence/epoch"
+  },
+  "verification_obligations": [
+    "6-state activity FSM: no orphan or competing state encoding",
+    "All legal/illegal state edges covered (no hidden S_ERR/FAIL_STOP states)",
+    "Disruptive action not executed before B handshake",
+    "Duplicate recovery sequence not executed twice",
+    "No hidden AXI memory master or firmware block in hierarchy",
+    "Compatibility mismatch sticky: once set, command/bulk gate closed until reset",
+    "fatal_latched: once set in RECOVERY, data plane permanently off until higher-level reset",
+    "Boot status milestones monotonic (no regression without reset)",
+    "Launch gate closed in all states except OPERATIONAL",
+    "Recovery -> INITIALIZING requires full reinit sequence"
+  ],
+  "blockers": [],
+  "requirement_refs": [
+    "SYS-007",
+    "SYS-008",
+    "SYS-009",
+    "SYS-046",
+    "SYS-047",
+    "SYS-048",
+    "SYS-049",
+    "SYS-077"
+  ],
+  "binding_decisions": [
+    "M03-005: dram_init/hipi_retrain/gpgpu_scoped_reset are level-until-accepted req/ack pairs; gpgpu_scoped_reset scope = M08 wrapper + GPU core + M09 gpgpu-side epoch (not the system tree)."
+  ]
+}

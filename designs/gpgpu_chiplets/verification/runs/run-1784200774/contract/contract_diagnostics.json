@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784200774",
+  "rtl_candidate_id": "RTL-C-0009",
+  "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918",
+  "denominator_check": {
+    "prior_run_denominator": 75,
+    "this_run_denominator": 81,
+    "delta": 6,
+    "new_requirements": [
+      "SYS-076",
+      "SYS-077",
+      "SYS-078",
+      "SYS-079",
+      "SYS-080",
+      "SYS-081"
+    ],
+    "drift_source": "arch_spec yaml truncated at 75; MAS JSON has 81"
+  },
+  "completeness_checks": [
+    {
+      "check": "all_81_reqs_mapped",
+      "pass": true,
+      "detail": "81/81"
+    },
+    {
+      "check": "no_unmapped_in_scope",
+      "pass": true,
+      "detail": "63 in-scope all have WP+testpoints"
+    },
+    {
+      "check": "dft_ppa_pkg_kpi_external_tagged",
+      "pass": true,
+      "detail": "17 tagged downstream-evidence"
+    },
+    {
+      "check": "no_uvm_override",
+      "pass": true,
+      "detail": "methodology=directed_sva_scoreboard_no_uvm"
+    },
+    {
+      "check": "frozen_gpgpu_excluded",
+      "pass": true,
+      "detail": "EXC-FROZEN-GPGPU-CORE"
+    },
+    {
+      "check": "four_clock_package",
+      "pass": true,
+      "detail": "WP-CLK 4x500MHz 9 CDC"
+    },
+    {
+      "check": "six_e2e_present",
+      "pass": true,
+      "detail": "all 6 E2E retained"
+    },
+    {
+      "check": "disjoint_write_sets",
+      "pass": true,
+      "detail": "work/WP-<id>/** unique per package"
+    },
+    {
+      "check": "no_threshold_conflict",
+      "pass": true,
+      "detail": "profile sole authority line=90 branch=80 toggle=70"
+    },
+    {
+      "check": "m11_partial_boundary",
+      "pass": true,
+      "detail": "WP-LINK excludes Flit/ARQ/PHY"
+    },
+    {
+      "check": "m17_m18_parameterized",
+      "pass": true,
+      "detail": "DFT_PROFILE_EVIDENCE_VALID=0"
+    },
+    {
+      "check": "rtl_c0009_fixes_testpointed",
+      "pass": true,
+      "detail": "A->WP-DRAM B/C->WP-COMPUTE D->WP-CTRL"
+    },
+    {
+      "check": "sys077_blocked",
+      "pass": true,
+      "detail": "SW external deliverable"
+    },
+    {
+      "check": "sys080_downstream",
+      "pass": true,
+      "detail": "G7_SYNTH gate"
+    },
+    {
+      "check": "file_not_in_filelist",
+      "pass": true,
+      "detail": "entry_gate resolved: 2 disk-only .sv files under rtl/dram/ (DRAM_AXI_VIP.sv, tb_DRAM_AXI_VIP.sv) are verification-IP and TB (headers: Verification IP for DRAM / Testbench for DRAM AXI VIP) \u2014 correctly excluded from product-RTL compile list. cbb/rtl/gpgpu_chiplets_cbb.sv is in file_list.f and exists at designs/gpgpu_chiplets/cbb/rtl/ (outside rtl/ so a rtl/-rooted find missed it). 304-entry file_list closure is complete: 285 frozen GPGPU + 19 project RTL; no omission, no implicit blackbox."
+    }
+  ],
+  "blockers": [],
+  "warnings": [
+    "SYS-077 blocked-by-authority",
+    "SYS-080 downstream-evidence G7_SYNTH"
+  ],
+  "no_fabrication_attestation": "no req/mapping/package/digest/status fabricated"
+}

@@ -1,0 +1,67 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2026.03 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: Practical_Training
+    User Name: s8
+    Printed on: Friday, Jul24, 2026 12:09:21 PM CST
+    Working Directory: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/FIREWALL/fpv_proj_c30r2
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 28
+          assumptions     : 5                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 5                   ( 100.0% )
+          assertions      : 8                   
+           - proven       : 0                   ( 0.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 8                   ( 100.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 15                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 15                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+-------------------------------------------------------------------------------------------------------------------------------
+       Name                                                                   |    Result    |  Engine  |  Bound  |  Time    
+-------------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]--------------------------------------------------------------------------------------------------------------
+[1]   wp_firewall_fpv_top.a_m0_aw_stable:precondition1                             covered         PRE           1    0.000 s      
+[2]   wp_firewall_fpv_top.a_m0_ar_stable:precondition1                             covered         PRE           1    0.000 s      
+[3]   wp_firewall_fpv_top.a_m1_aw_stable:precondition1                             covered         PRE           1    0.000 s      
+[4]   wp_firewall_fpv_top.a_m1_ar_stable:precondition1                             covered         PRE           1    0.000 s      
+[5]   wp_firewall_fpv_top.FW_AW_NO_BYPASS                                          cex             N             2    0.005 s      
+[6]   wp_firewall_fpv_top.FW_AR_NO_BYPASS                                          cex             N             2    0.003 s      
+[7]   wp_firewall_fpv_top.RESET_LOCKED_DEFAULT_DENY                                cex             N             2    0.005 s      
+[8]   wp_firewall_fpv_top.RESET_LOCKED_DEFAULT_DENY:precondition1                  covered         N         1 - 2    0.005 s      
+[9]   wp_firewall_fpv_top.LEGAL_ONLY_APERTURE_AFTER_COMPAT                         cex             N             2    0.005 s      
+[10]  wp_firewall_fpv_top.LEGAL_ONLY_APERTURE_AFTER_COMPAT:precondition1           covered         N             2    0.005 s      
+[11]  wp_firewall_fpv_top.POLICY_PAYLOAD_STABILITY                                 cex             PRE           1    0.000 s      
+[12]  wp_firewall_fpv_top.DENIED_REQUEST_TERMINATION                               cex             N             5    0.011 s      
+[13]  wp_firewall_fpv_top.DENIED_REQUEST_TERMINATION:precondition1                 covered         N             1    0.011 s      
+[14]  wp_firewall_fpv_top.LEGAL_REQUEST_PROGRESS                                   cex             N             1    0.005 s      
+[15]  wp_firewall_fpv_top.LEGAL_REQUEST_PROGRESS:precondition1                     covered         N             1    0.005 s      
+[16]  wp_firewall_fpv_top.STALE_EPOCH_REJECTION_PRIORITY                           cex             N             1    0.011 s      
+[17]  wp_firewall_fpv_top.STALE_EPOCH_REJECTION_PRIORITY:precondition1             covered         N             1    0.011 s      
+[18]  wp_firewall_fpv_top.STALE_EPOCH_REJECTION_PRIORITY:precondition2             covered         N             1    0.003 s      
+[19]  wp_firewall_fpv_top.COV_DEFAULT_DENY_ASSERTED                                covered         N         1 - 2    0.005 s      
+[20]  wp_firewall_fpv_top.COV_APERTURE_OPEN                                        covered         PRE           1    0.000 s      
+[21]  wp_firewall_fpv_top.COV_M0_AW_FWD                                            covered         N             2    0.003 s      
+[22]  wp_firewall_fpv_top.COV_M0_AW_DENIED                                         covered         N             1    0.001 s      
+[23]  wp_firewall_fpv_top.COV_S0_AR_FORWARD                                        covered         N             2    0.003 s      

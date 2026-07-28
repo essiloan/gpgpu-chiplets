@@ -1,0 +1,103 @@
+{
+  "valid": true,
+  "query": "E2E scenario firewall default-deny aperture boundary integration coverage methodology",
+  "expanded_terms": [
+    "default-deny",
+    "integration",
+    "methodology",
+    "scenario",
+    "firewall",
+    "aperture",
+    "boundary",
+    "coverage",
+    "e2e"
+  ],
+  "count": 237,
+  "matches": [
+    {
+      "path": "wiki/verification/verilator-cpp/verilator-coverage-and-test-report-contract.md",
+      "title": "Verilator Coverage and Test Report Contract",
+      "type": "verification-pattern",
+      "score": 27,
+      "matched_terms": [
+        "coverage"
+      ],
+      "snippet": "---\ntitle: Verilator Coverage and Test Report Contract\ntype: verification-pattern"
+    },
+    {
+      "path": ".claude/skills/bb-collect-coverage/references/imc_coverage_format.md",
+      "title": "IMC Coverage Format (cadence_harness)",
+      "type": "note",
+      "score": 26,
+      "matched_terms": [
+        "coverage"
+      ],
+      "snippet": "# IMC Coverage Format (cadence_harness)\n"
+    },
+    {
+      "path": "wiki/tools/cadence/xcelium/imc-coverage-and-xcelium-cov-work-contract.md",
+      "title": "IMC Coverage and Xcelium cov_work Contract",
+      "type": "design-note",
+      "score": 25,
+      "matched_terms": [
+        "coverage"
+      ],
+      "snippet": "---\ntitle: IMC Coverage and Xcelium cov_work Contract\ntype: design-note"
+    },
+    {
+      "path": "wiki/verification/coverage/requirement-functional-code-coverage-closure.md",
+      "title": "Requirement Functional and Code Coverage Closure",
+      "type": "verification-pattern",
+      "score": 18,
+      "matched_terms": [
+        "scenario",
+        "firewall",
+        "aperture",
+        "coverage"
+      ],
+      "snippet": "---\ntitle: Requirement Functional and Code Coverage Closure\ntype: verification-pattern"
+    },
+    {
+      "path": "wiki/verification/flow/verification-stage-architecture-and-engine-selection.md",
+      "title": "Verification Stage Architecture and Engine Selection",
+      "type": "verification-pattern",
+      "score": 18,
+      "matched_terms": [
+        "coverage"
+      ],
+      "snippet": "  - \"local:.claude/skills/bb-invoke-verilator/SKILL.md\"\n  - \"local:doc/cadence_harness/imc_free_coverage_situation_2026-07-09.md\"\n  - \"url:https://www.cadence.com/en_US/home/tools/system-design-and-verification/simulation-and-testbench-verification/xcelium-simulator.html\""
+    },
+    {
+      "path": "wiki/verification/source-digests/verification-enterprise-source-map-2026-07-09.md",
+      "title": "Verification Enterprise Source Map 2026-07-09",
+      "type": "source-digest",
+      "score": 18,
+      "matched_terms": [
+        "methodology",
+        "coverage"
+      ],
+      "snippet": "  - \"url:https://developer.arm.com/documentation/ihi0022/latest/\"\n  - \"local:doc/cadence_harness/imc_free_coverage_situation_2026-07-09.md\"\n  - \"local:designs/gpgpu_chiplets/idea/gpgpu-chiplets.md\""
+    },
+    {
+      "path": "wiki/design-patterns/dma/dma-aperture-iommu-and-ownership-boundary.md",
+      "title": "DMA Aperture IOMMU and Ownership Boundary Pattern",
+      "type": "design-pattern",
+      "score": 18,
+      "matched_terms": [
+        "aperture",
+        "boundary"
+      ],
+      "snippet": "---\ntitle: DMA Aperture IOMMU and Ownership Boundary Pattern\ntype: design-pattern"
+    },
+    {
+      "path": "wiki/verification/coverage/xcelium-imc-and-verilator-coverage-matrix.md",
+      "title": "Xcelium IMC and Verilator Coverage Matrix",
+      "type": "verification-pattern",
+      "score": 17,
+      "matched_terms": [
+        "coverage"
+      ],
+      "snippet": "---\ntitle: Xcelium IMC and Verilator Coverage Matrix\ntype: verification-pattern"
+    }
+  ]
+}

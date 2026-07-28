@@ -1,0 +1,16 @@
+{
+  "job_id": "slang-m13-fixed-RTL-C-0021",
+  "tool": "slang",
+  "tool_version": "11.0.0",
+  "command": [
+    "/home/s8/.local/bin/slang",
+    "--lint-only",
+    "-Wno-fatal",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv"
+  ],
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 120,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0021/logs",
+  "expect_rc": 0
+}

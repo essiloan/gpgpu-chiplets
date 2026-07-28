@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "cdc_inventory",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "candidate_id": "ARCH-C-0002",
+  "purpose": "Authoritative CDC crossing inventory reconciling 10 cdc_rdc_matrix crossings with 19 domain-crossing connections in connection_graph",
+  "reconciliation_summary": {
+    "cdc_rdc_matrix_crossings": 10,
+    "connection_graph_domain_crossing_annotations": 19,
+    "explanation": "The cdc_rdc_matrix defines 10 PHYSICAL CDC crossing primitives (bridges/FIFOs/mailboxes). The connection_graph annotates 19 LOGICAL connections that traverse clock domains. Multiple logical connections share the same physical crossing primitive. The 19 connections map to 10 unique crossing primitives as follows: CDC-02 carries CONN-001; CDC-03 carries CONN-003; CDC-04 carries CONN-007; CDC-05 carries CONN-060,CONN-061; CDC-06 carries CONN-009; CDC-07 carries CONN-027,CONN-065,CONN-066,CONN-067; CDC-08 carries CONN-028,CONN-029,CONN-032,CONN-033; CDC-09 carries CONN-030,CONN-031; CDC-10 carries none explicitly in graph (status monitoring). CDC-01 is inferred from M08 launch/completion path (CONN-019,CONN-062..064 use status crossings). Remaining domain-crossing connections (CONN-062,063,064) are HIPI status signals using simple 2FF synchronizers within M03/M01, not a named bridge module.",
+    "discrepancy_resolution": "No discrepancy. 10 physical primitives are correct. The 19 domain-crossing annotations in connection_graph include repeated use of the same primitive (e.g., 4 first-fault connections all use CDC-08 leg) plus status signals using simple 2FF sync within receiver modules (not separate bridge modules)."
+  },
+  "total_crossings": 19,
+  "crossings": [
+    {
+      "crossing_id": "CDC-01",
+      "source_clock": "clk_sys",
+      "destination_clock": "clk_gpgpu",
+      "direction": "bidirectional",
+      "width": "variable (launch descriptor + completion + fault + counter)",
+      "coherency_semantics": "ordered",
+      "primitive": "cbb_req_ack_sync",
+      "depth": 1,
+      "reset_semantics": "rst_sys_n (source) / rst_gpgpu_n (dest); async assert, sync release on respective domains",
+      "epoch_semantics": "epoch tag carried in launch descriptor; stale completion rejected on epoch mismatch",
+      "drain_semantics": "wrapper quiescence required before clock gate; epoch flush on reset",
+      "verification_obligation": "CDC formal (JasperGold structural + protocol)",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-019 (launch_gate inferred)"
+      ]
+    },
+    {
+      "crossing_id": "CDC-02",
+      "source_clock": "clk_gpgpu",
+      "destination_clock": "clk_mem",
+      "direction": "bidirectional",
+      "width": 1024,
+      "coherency_semantics": "ordered",
+      "primitive": "cbb_async_fifo_gray",
+      "depth": 32,
+      "reset_semantics": "rst_gpgpu_n (gpgpu-side) / rst_mem_n (mem-side); independent async assert/sync release",
+      "epoch_semantics": "reset_epoch carried per transaction; drain + epoch bump on either-side reset",
+      "drain_semantics": "outstanding transaction drain before reset or clock gate; backpressure until empty",
+      "verification_obligation": "CDC formal (JasperGold) + functional simulation (AXI protocol + FIFO pointer correctness)",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-001"
+      ]
+    },
+    {
+      "crossing_id": "CDC-03",
+      "source_clock": "clk_hipi",
+      "destination_clock": "clk_mem",
+      "direction": "bidirectional",
+      "width": 1024,
+      "coherency_semantics": "ordered",
+      "primitive": "cbb_async_fifo_gray",
+      "depth": "16 (AW/B/AR) / 128 (W/R)",
+      "reset_semantics": "rst_hipi_n (hipi-side) / rst_mem_n (mem-side); independent async assert/sync release",
+      "epoch_semantics": "epoch carried per transaction; drain on either-side reset",
+      "drain_semantics": "AW/W any-order acceptance; burst/4KiB boundary check on destination; outstanding drain before reset",
+      "verification_obligation": "CDC formal (JasperGold) + functional simulation",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-003"
+      ]
+    },
+    {
+      "crossing_id": "CDC-04",
+      "source_clock": "clk_hipi",
+      "destination_clock": "clk_sys",
+      "direction": "bidirectional",
+      "width": "120 (request) / 51 (response)",
+      "coherency_semantics": "ordered",
+      "primitive": "cbb_req_ack_sync",
+      "depth": 1,
+      "reset_semantics": "rst_hipi_n (hipi-side) / rst_sys_n (sys-side); epoch in mailbox packing",
+      "epoch_semantics": "epoch[15:0] packed in both request (120-bit) and response (51-bit) mailbox words",
+      "drain_semantics": "single outstanding; event pulse stretcher/handshake; quiescent before HIPI/JTAG owner handover",
+      "verification_obligation": "CDC formal (JasperGold structural + protocol) + functional (owner handover sequence)",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-007"
+      ]
+    },
+    {
+      "crossing_id": "CDC-05",
+      "source_clock": "clk_mem",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional (mem->sys status; sys->mem control)",
+      "width": "multi-bit status bundle + single-bit events",
+      "coherency_semantics": "none",
+      "primitive": "cbb_req_ack_sync",
+      "depth": 1,
+      "reset_semantics": "rst_mem_n (source) / rst_sys_n (dest); status valid only after both released",
+      "epoch_semantics": "not applicable (status/event, not transactional)",
+      "drain_semantics": "sticky event retained until ack; free-running bus uses request-captured snapshot",
+      "verification_obligation": "CDC formal (structural) + functional (snapshot coherency)",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-060",
+        "CONN-061"
+      ]
+    },
+    {
+      "crossing_id": "CDC-06",
+      "source_clock": "TCK",
+      "destination_clock": "clk_sys",
+      "direction": "bidirectional",
+      "width": 32,
+      "coherency_semantics": "ordered",
+      "primitive": "cbb_async_fifo_gray",
+      "depth": 4,
+      "reset_semantics": "TRST_n or TMS-reset (TCK side) / rst_sys_n (sys side); TAP reset sync via cbb_sync_2ff",
+      "epoch_semantics": "not applicable (JTAG protocol has own state machine)",
+      "drain_semantics": "one-outstanding semantics; LOCKED state blocks ownership grant",
+      "verification_obligation": "CDC formal (JasperGold) + structural (TAP reset sync depth)",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-009"
+      ]
+    },
+    {
+      "crossing_id": "CDC-07",
+      "source_clock": "clk_gpgpu",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 168,
+      "coherency_semantics": "none",
+      "primitive": "cbb_req_ack_sync",
+      "depth": 1,
+      "reset_semantics": "rst_gpgpu_n (source) / rst_sys_n (dest); hold-until-ack semantics",
+      "epoch_semantics": "event_epoch in 168-bit envelope; stale event rejected if epoch < current",
+      "drain_semantics": "hold-until-ack; selected-source-only-ack; no data loss",
+      "verification_obligation": "CDC formal (JasperGold) + functional (hold-until-ack, epoch check)",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-027",
+        "CONN-065",
+        "CONN-066",
+        "CONN-067"
+      ]
+    },
+    {
+      "crossing_id": "CDC-08",
+      "source_clock": "clk_mem",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 168,
+      "coherency_semantics": "none",
+      "primitive": "cbb_req_ack_sync",
+      "depth": 1,
+      "reset_semantics": "rst_mem_n (source) / rst_sys_n (dest); hold-until-ack semantics",
+      "epoch_semantics": "event_epoch in 168-bit envelope; stale event rejected",
+      "drain_semantics": "hold-until-ack; priority arbitration among mem-domain producers (M14, M10, M09_mem, M12_mem)",
+      "verification_obligation": "CDC formal (JasperGold) + functional (multi-producer arbitration + epoch)",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-028",
+        "CONN-029",
+        "CONN-032",
+        "CONN-033"
+      ]
+    },
+    {
+      "crossing_id": "CDC-09",
+      "source_clock": "clk_hipi",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 168,
+      "coherency_semantics": "none",
+      "primitive": "cbb_req_ack_sync",
+      "depth": 1,
+      "reset_semantics": "rst_hipi_n (source) / rst_sys_n (dest); hold-until-ack; DEDICATED first-fault CDC (NOT M13 ctrl mailbox)",
+      "epoch_semantics": "event_epoch in 168-bit envelope; stale event rejected",
+      "drain_semantics": "hold-until-ack; HIPI-domain producers (M11, M12_hipi) + M13 first-fault path",
+      "verification_obligation": "CDC formal (JasperGold) + functional (dedicated vs ctrl mailbox separation)",
+      "exclusion_rationale": null,
+      "connections_served": [
+        "CONN-030",
+        "CONN-031"
+      ]
+    },
+    {
+      "crossing_id": "CDC-10",
+      "source_clock": "ref_clk",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": "single-bit (recovery/health)",
+      "coherency_semantics": "none",
+      "primitive": "cbb_req_ack_sync",
+      "depth": 1,
+      "reset_semantics": "por_n (ref domain has no dedicated reset) / rst_sys_n (dest); modeled only",
+      "epoch_semantics": "not applicable",
+      "drain_semantics": "not applicable (level/event only)",
+      "verification_obligation": "CDC structural (modeled; ref_clk cannot self-prove loss)",
+      "exclusion_rationale": null,
+      "connections_served": []
+    },
+    {
+      "crossing_id": "CDC-11",
+      "source_clock": "clk_hipi",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 4,
+      "coherency_semantics": "none",
+      "primitive": "2ff_sync",
+      "depth": null,
+      "reset_semantics": "rst_hipi_n (source) / rst_sys_n (dest)",
+      "epoch_semantics": "not applicable (quasi-static status)",
+      "drain_semantics": "not applicable (level signal)",
+      "verification_obligation": "CDC structural (2FF on multi-bit encoded bus requires Gray or snapshot)",
+      "exclusion_rationale": "Same-frequency (500 MHz) but asynchronous phase; requires 2FF sync per architecture policy",
+      "connections_served": [
+        "CONN-062"
+      ]
+    },
+    {
+      "crossing_id": "CDC-12",
+      "source_clock": "clk_hipi",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 1,
+      "coherency_semantics": "none",
+      "primitive": "2ff_sync",
+      "depth": null,
+      "reset_semantics": "rst_hipi_n (source) / rst_sys_n (dest)",
+      "epoch_semantics": "not applicable",
+      "drain_semantics": "not applicable (level signal)",
+      "verification_obligation": "CDC structural",
+      "exclusion_rationale": "Same-frequency but asynchronous phase; single-bit level requires 2FF minimum",
+      "connections_served": [
+        "CONN-063"
+      ]
+    },
+    {
+      "crossing_id": "CDC-13",
+      "source_clock": "clk_hipi",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 1,
+      "coherency_semantics": "none",
+      "primitive": "2ff_sync",
+      "depth": null,
+      "reset_semantics": "rst_hipi_n (source) / rst_sys_n (dest)",
+      "epoch_semantics": "not applicable",
+      "drain_semantics": "not applicable (level signal)",
+      "verification_obligation": "CDC structural",
+      "exclusion_rationale": "Same-frequency but asynchronous phase; single-bit level requires 2FF minimum",
+      "connections_served": [
+        "CONN-064"
+      ]
+    },
+    {
+      "crossing_id": "CDC-14",
+      "source_clock": "clk_gpgpu",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 1,
+      "coherency_semantics": "none",
+      "primitive": "2ff_sync",
+      "depth": null,
+      "reset_semantics": "rst_gpgpu_n (source) / rst_sys_n (dest)",
+      "epoch_semantics": "not applicable",
+      "drain_semantics": "not applicable (level signal)",
+      "verification_obligation": "CDC structural",
+      "exclusion_rationale": "Same-frequency but asynchronous phase; single-bit level requires 2FF minimum",
+      "connections_served": [
+        "CONN-065"
+      ]
+    },
+    {
+      "crossing_id": "CDC-15",
+      "source_clock": "clk_gpgpu",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 1,
+      "coherency_semantics": "none",
+      "primitive": "pulse_sync",
+      "depth": null,
+      "reset_semantics": "rst_gpgpu_n (source) / rst_sys_n (dest)",
+      "epoch_semantics": "not applicable",
+      "drain_semantics": "not applicable (event pulse)",
+      "verification_obligation": "CDC structural (pulse-sync toggle or stretch+ack)",
+      "exclusion_rationale": "Same-frequency but asynchronous phase; event pulse requires toggle/stretch synchronization",
+      "connections_served": [
+        "CONN-066"
+      ]
+    },
+    {
+      "crossing_id": "CDC-16",
+      "source_clock": "clk_gpgpu",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 1,
+      "coherency_semantics": "none",
+      "primitive": "pulse_sync",
+      "depth": null,
+      "reset_semantics": "rst_gpgpu_n (source) / rst_sys_n (dest)",
+      "epoch_semantics": "not applicable",
+      "drain_semantics": "not applicable (event pulse)",
+      "verification_obligation": "CDC structural (pulse-sync toggle or stretch+ack)",
+      "exclusion_rationale": "Same-frequency but asynchronous phase; event pulse requires toggle/stretch synchronization",
+      "connections_served": [
+        "CONN-067"
+      ]
+    },
+    {
+      "crossing_id": "CDC-17",
+      "source_clock": "clk_mem",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 1,
+      "coherency_semantics": "none",
+      "primitive": "2ff_sync",
+      "depth": null,
+      "reset_semantics": "rst_mem_n (source) / rst_sys_n (dest)",
+      "epoch_semantics": "not applicable",
+      "drain_semantics": "not applicable (level signal: init_done)",
+      "verification_obligation": "CDC structural",
+      "exclusion_rationale": "Same-frequency but asynchronous phase; single-bit level",
+      "connections_served": [
+        "CONN-060 (dram_init_valid level component)"
+      ]
+    },
+    {
+      "crossing_id": "CDC-18",
+      "source_clock": "clk_mem",
+      "destination_clock": "clk_sys",
+      "direction": "unidirectional",
+      "width": 1,
+      "coherency_semantics": "none",
+      "primitive": "pulse_sync",
+      "depth": null,
+      "reset_semantics": "rst_mem_n (source) / rst_sys_n (dest)",
+      "epoch_semantics": "not applicable",
+      "drain_semantics": "not applicable (event pulse: RAS fault)",
+      "verification_obligation": "CDC structural (pulse must not be lost; toggle or stretch+ack)",
+      "exclusion_rationale": "Same-frequency but asynchronous phase; event pulse",
+      "connections_served": [
+        "CONN-061 (dram_ras_fault event)"
+      ]
+    },
+    {
+      "crossing_id": "CDC-19",
+      "source_clock": "clk_sys",
+      "destination_clock": "clk_gpgpu",
+      "direction": "unidirectional",
+      "width": 16,
+      "coherency_semantics": "none",
+      "primitive": "2ff_sync",
+      "depth": null,
+      "reset_semantics": "rst_sys_n (source) / rst_gpgpu_n (dest); epoch stable for many cycles",
+      "epoch_semantics": "this IS the epoch broadcast crossing itself",
+      "drain_semantics": "quasi-static (changes only on reset release cycle); safe with 2FF + stability requirement",
+      "verification_obligation": "CDC structural (multi-bit bus quasi-static; must prove stability window >> 2 dest cycles)",
+      "exclusion_rationale": "Same-frequency but asynchronous phase; quasi-static multi-bit requires stability proof or Gray encoding",
+      "connections_served": [
+        "CONN-039 (epoch to M08)",
+        "CONN-040 (epoch to M09)"
+      ]
+    },
+    {
+      "id": "CDC-20",
+      "from_domain": "clk_sys",
+      "to_domain": "clk_mem",
+      "primitive": "cbb_req_ack_sync",
+      "width": 8,
+      "payload": "M04 firewall policy (aperture_enable[6]+default_deny+decision) -> M10",
+      "connections_served": [
+        "CONN-071",
+        "CONN-072",
+        "CONN-073"
+      ]
+    }
+  ]
+}

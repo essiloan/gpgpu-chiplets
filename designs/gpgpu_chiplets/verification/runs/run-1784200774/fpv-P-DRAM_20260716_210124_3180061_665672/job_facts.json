@@ -1,0 +1,13 @@
+{
+  "failure_class": "elaboration_error",
+  "retry": {
+    "auto_retry": false,
+    "handling": "return to test author / RTL owner"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/fpv-P-DRAM_20260716_210124_3180061_665672",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/fpv-P-DRAM_20260716_210124_3180061_665672/replay.sh"
+}

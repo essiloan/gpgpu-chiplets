@@ -1,0 +1,13 @@
+{
+  "job_id": "wp-sys-verilator-sim",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-SYS/build/obj_dir/Vtb_sys_harness",
+    "+verilator+coverage+file+/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-SYS/build/coverage.dat"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-SYS/build",
+  "timeout_s": 300,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-SYS/build/logs",
+  "expect_rc": 0
+}

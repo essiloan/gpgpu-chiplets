@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "candidate_id": "RTL-C-0024",
+  "compile": {
+    "status": "pass",
+    "backend": "verilator",
+    "binary": "work/WP-SYS/build/vsys",
+    "binary_sha256": "12b9b2e52bc61554b31b64092d909ef18f05c019014ffb0a64049d526b646eab",
+    "failure_class": "none",
+    "timed_out": false,
+    "warnings_total": 167,
+    "warnings_in_authored_files": 0,
+    "warnings_note": "all 167 residual warnings are PRE-EXISTING in the sealed DUT (PINMISSING tie-offs incl. pll_lock_i @1331, WIDTHEXPAND/TRUNC, DUT MULTIDRIVEN); authored TB/checker/stub files lint clean (0)."
+  },
+  "lint": {
+    "status": "pass",
+    "authored_files_clean": true
+  },
+  "sim": {
+    "process_return_code": 0,
+    "signal": null,
+    "timed_out": false,
+    "markers_fired": true,
+    "test_verdict": "fail",
+    "verdict_reason": "self-test surfaced blocking RTL_FUNCTIONAL_BUG (reset-release deadlock); 6 E2E reset-dependent checks FAIL, all first-fault conservation checks PASS, 0 SVA violations",
+    "checks_pass": 7,
+    "checks_fail": 6,
+    "warnings": 0
+  },
+  "orphan_count": 0,
+  "orphan_sweep": "runner start_new_session + killpg + pgrep -s sweep; missing_outputs=[]"
+}

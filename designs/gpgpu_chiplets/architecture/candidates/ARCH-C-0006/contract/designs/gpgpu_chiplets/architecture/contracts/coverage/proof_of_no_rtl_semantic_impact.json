@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "proof_of_no_rtl_semantic_impact",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-HV-SEED-01",
+  "authorized_by_decision": "HV-SEED-01",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "2.0-successor-ARCH-DEC-0007",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-22T00:00:00+00:00",
+  "verdict": "PASS",
+  "proof_of_no_rtl_semantic_impact": true,
+  "revises_only_verification_contract_seed": true,
+  "assertion": "This successor round (HV-SEED-01) revises ONLY the verification-contract seed/producer layer: it adds a released machine-readable verification_plan_seed.json (projection of PRD/MAS authorities), its generated markdown view, a WP assignment table, and repairs the compile_plan consumer + adds a per-stage verification report emitter. No product RTL, no PRD requirement semantics, no MAS interface/FSM/CDC/counter semantics, and no coverage target/eligibility byte is touched. The verification_plan_seed is a PROJECTION and does not redefine any requirement value (0 authority drift verified).",
+  "rtl_and_authority_unchanged": [
+    {"item": "RTL-C-0024 candidate identity", "path": "designs/gpgpu_chiplets/rtl_artifact.json", "sha256": "6a5cd3a1f100a90fc0e1aac0cd36529833f6102a3d464aad89dfaed5fc1f195f", "unchanged_verified": true},
+    {"item": "RTL-C-0024 sealed candidate manifest", "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/manifest.json", "sha256": "6d890bc0d397a01951fab81e7a95f4dc91ed4607e89729638f6b5a8bf274ad18", "unchanged_verified": true},
+    {"item": "PRD.md", "path": "designs/gpgpu_chiplets/PRD.md", "sha256": "4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392", "unchanged_verified": true},
+    {"item": "mas/mas.json", "path": "designs/gpgpu_chiplets/mas/mas.json", "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c", "unchanged_verified": true},
+    {"item": "coverage_scope_contract.json (ARCH-R-0003 coverage policy)", "path": "designs/gpgpu_chiplets/architecture/contracts/coverage/coverage_scope_contract.json", "sha256": "6bd9ee61e26747eed9021abc9cc7e621de6aea76a5e88600589f4fd5354354aa", "unchanged_verified": true},
+    {"item": "requirement_traceability_mas.json (requirement VALUE authority, projected not redefined)", "path": "designs/gpgpu_chiplets/mas/requirement_traceability_mas.json", "sha256": "fbae964d3c1a7e462b3617551ce01b350ed9d5fa98b13801677a7b7060ca57a7", "unchanged_verified": true},
+    {"item": "first_fault_event.yaml (first-fault authority, projected not redefined)", "path": "designs/gpgpu_chiplets/mas/interfaces/first_fault_event.yaml", "sha256": "81a2c1d13ec4e4c67c01dec70bdf0eef5775b2678ddcad7db42ffbee136725fc", "unchanged_verified": true}
+  ],
+  "exact_byte_non_impact_assertions": [
+    {"item": "RTL-C-0024 source bytes", "anchor": "rtl_artifact.json sha256 6a5cd3a1f100a90fc0e1aac0cd36529833f6102a3d464aad89dfaed5fc1f195f", "touched": false},
+    {"item": "mas/mas.json", "anchor": "sha256 fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c", "touched": false},
+    {"item": "PRD.md", "anchor": "sha256 4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392", "touched": false},
+    {"item": "coverage target/eligibility (line90/branch80/toggle70 + EXC-FROZEN-GPGPU-CORE)", "anchor": "coverage_scope_contract.json sha256 6bd9ee61e26747eed9021abc9cc7e621de6aea76a5e88600589f4fd5354354aa", "touched": false},
+    {"item": "module/system/integration contracts", "anchor": "sealed ARCH-C-0002/0004", "touched": false},
+    {"item": "ports / FSM / counter internals of any module", "anchor": "bba-arch-module ownership", "touched": false}
+  ],
+  "what_it_does_touch": [
+    "designs/gpgpu_chiplets/mas/verification_plan_seed.json (NEW released projection)",
+    "designs/gpgpu_chiplets/mas/verif_plan_seed.md (regenerated VIEW of the JSON, was hand-authored)",
+    "designs/gpgpu_chiplets/mas/verification_plan_assignment_table.json (NEW verification-planning classification authority)",
+    ".claude/scripts/verification/generate_verification_plan_seed.py + compile_plan.py + assemble_verification_stage_report.py (harness producers/consumers)",
+    ".claude/schemas/verification_plan_seed.schema.json + architecture_release_report.schema.json enum (verification_seed_successor)"
+  ],
+  "route_check": {
+    "any_item_requires_rtl_functional_change": false,
+    "route": "none",
+    "note": "The verification_plan_seed projects requirement VALUES verbatim from requirement_traceability_mas.json (0 authority drift verified: seed method+gate == traceability for all 81 SYS) and the first-fault matrix verbatim from first_fault_event.yaml. It adds only verification-planning classification (WP/evidence_owner/disposition) via a reviewed assignment table. No RTL, PRD, MAS-contract, or coverage-policy byte changes."
+  }
+}

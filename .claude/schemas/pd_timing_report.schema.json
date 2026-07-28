@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_timing_report.schema.json",
+  "title": "PD Timing Report (cadence_harness)",
+  "description": "Read-only MMMC setup/hold on an immutable physical revision + accepted parasitic set. Engine requested=tempus, actual=innovus_integrated_timing on this box (standalone tempus absent). ECOs are typed change_requests only — never mutates the DB. Refactor plan §8.4.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "pd_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "pd_timing_report"},
+    "stage": {"const": "timing"},
+    "provenance": {
+      "required": ["parasitic_set_id", "constraint_set_id", "analysis_view_set_id"]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "wns_ns": {"type": ["number", "null"]},
+        "tns_ns": {"type": ["number", "null"]},
+        "corners": {"type": "array", "items": {"type": "object", "required": ["corner", "wns_ns", "timing_met"], "properties": {"corner": {"type": "string"}, "wns_ns": {"type": "number"}, "timing_met": {"type": "boolean"}}}},
+        "violating_endpoints": {"type": ["integer", "null"], "minimum": 0},
+        "unconstrained_paths": {"type": ["integer", "null"], "minimum": 0},
+        "exception_coverage_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "si_ocv_mode": {"type": ["boolean", "null"]}
+      }
+    }
+  }
+}

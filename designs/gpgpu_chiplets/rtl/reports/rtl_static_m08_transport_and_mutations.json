@@ -1,0 +1,1042 @@
+{
+  "candidate": "RTL-C-0031",
+  "regression_id": "RTL-C-0031-M08-DB-BUNDLE-TRANSPORT-AND-MUTATIONS",
+  "source_file": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+  "source_sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+  "concat_listed_order_msb_first": [
+    "asid",
+    "gds_size",
+    "gds_base",
+    "pds_base",
+    "pds_per_wf",
+    "sgpr_per_wf",
+    "vgpr_per_wf",
+    "lds_tot",
+    "sgpr_tot",
+    "vgpr_tot",
+    "csr_knl",
+    "ksz_3d_2",
+    "ksz_3d_1",
+    "ksz_3d_0",
+    "kernel_asid",
+    "start_pc",
+    "wf_size",
+    "num_wf",
+    "wg_id"
+  ],
+  "field_count": 19,
+  "total_width": 349,
+  "canonical_pass": true,
+  "canonical_wg_id_observed_hex": "0xA005",
+  "canonical_wg_id_expected_hex": "0xA005",
+  "canonical_per_field": {
+    "wg_id": {
+      "expected": 40965,
+      "observed": 40965,
+      "expected_hex": "0xA005",
+      "observed_hex": "0xA005",
+      "match": true
+    },
+    "num_wf": {
+      "expected": 11,
+      "observed": 11,
+      "expected_hex": "0xB",
+      "observed_hex": "0xB",
+      "match": true
+    },
+    "wf_size": {
+      "expected": 33,
+      "observed": 33,
+      "expected_hex": "0x21",
+      "observed_hex": "0x21",
+      "match": true
+    },
+    "start_pc": {
+      "expected": 4194304,
+      "observed": 4194304,
+      "expected_hex": "0x400000",
+      "observed_hex": "0x400000",
+      "match": true
+    },
+    "kernel_asid": {
+      "expected": 51966,
+      "observed": 51966,
+      "expected_hex": "0xCAFE",
+      "observed_hex": "0xCAFE",
+      "match": true
+    },
+    "ksz_3d_0": {
+      "expected": 7,
+      "observed": 7,
+      "expected_hex": "0x7",
+      "observed_hex": "0x7",
+      "match": true
+    },
+    "ksz_3d_1": {
+      "expected": 6,
+      "observed": 6,
+      "expected_hex": "0x6",
+      "observed_hex": "0x6",
+      "match": true
+    },
+    "ksz_3d_2": {
+      "expected": 5,
+      "observed": 5,
+      "expected_hex": "0x5",
+      "observed_hex": "0x5",
+      "match": true
+    },
+    "csr_knl": {
+      "expected": 3405691582,
+      "observed": 3405691582,
+      "expected_hex": "0xCAFEBABE",
+      "observed_hex": "0xCAFEBABE",
+      "match": true
+    },
+    "vgpr_tot": {
+      "expected": 4,
+      "observed": 4,
+      "expected_hex": "0x4",
+      "observed_hex": "0x4",
+      "match": true
+    },
+    "sgpr_tot": {
+      "expected": 3,
+      "observed": 3,
+      "expected_hex": "0x3",
+      "observed_hex": "0x3",
+      "match": true
+    },
+    "lds_tot": {
+      "expected": 43981,
+      "observed": 43981,
+      "expected_hex": "0xABCD",
+      "observed_hex": "0xABCD",
+      "match": true
+    },
+    "vgpr_per_wf": {
+      "expected": 2,
+      "observed": 2,
+      "expected_hex": "0x2",
+      "observed_hex": "0x2",
+      "match": true
+    },
+    "sgpr_per_wf": {
+      "expected": 1,
+      "observed": 1,
+      "expected_hex": "0x1",
+      "observed_hex": "0x1",
+      "match": true
+    },
+    "pds_per_wf": {
+      "expected": 2748,
+      "observed": 2748,
+      "expected_hex": "0xABC",
+      "observed_hex": "0xABC",
+      "match": true
+    },
+    "pds_base": {
+      "expected": 3735928559,
+      "observed": 3735928559,
+      "expected_hex": "0xDEADBEEF",
+      "observed_hex": "0xDEADBEEF",
+      "match": true
+    },
+    "gds_base": {
+      "expected": 4277009102,
+      "observed": 4277009102,
+      "expected_hex": "0xFEEDFACE",
+      "observed_hex": "0xFEEDFACE",
+      "match": true
+    },
+    "gds_size": {
+      "expected": 8192,
+      "observed": 8192,
+      "expected_hex": "0x2000",
+      "observed_hex": "0x2000",
+      "match": true
+    },
+    "asid": {
+      "expected": 47806,
+      "observed": 47806,
+      "expected_hex": "0xBABE",
+      "observed_hex": "0xBABE",
+      "match": true
+    }
+  },
+  "all_mutations_caught": true,
+  "mutations": [
+    {
+      "name": "restore-original-C30-order",
+      "caught": true,
+      "witness_field": "wg_id",
+      "wg_id_expected_hex": "0xA005",
+      "wg_id_observed_hex": "0x2000BABE",
+      "per_field": {
+        "wg_id": {
+          "expected": 40965,
+          "observed": 536918718,
+          "expected_hex": "0xA005",
+          "observed_hex": "0x2000BABE",
+          "match": false
+        },
+        "num_wf": {
+          "expected": 11,
+          "observed": 0,
+          "expected_hex": "0xB",
+          "observed_hex": "0x0",
+          "match": false
+        },
+        "wf_size": {
+          "expected": 33,
+          "observed": 0,
+          "expected_hex": "0x21",
+          "observed_hex": "0x0",
+          "match": false
+        },
+        "start_pc": {
+          "expected": 4194304,
+          "observed": 3145642880,
+          "expected_hex": "0x400000",
+          "observed_hex": "0xBB7EB380",
+          "match": false
+        },
+        "kernel_asid": {
+          "expected": 51966,
+          "observed": 48127,
+          "expected_hex": "0xCAFE",
+          "observed_hex": "0xBBFF",
+          "match": false
+        },
+        "ksz_3d_0": {
+          "expected": 7,
+          "observed": 879,
+          "expected_hex": "0x7",
+          "observed_hex": "0x36F",
+          "match": false
+        },
+        "ksz_3d_1": {
+          "expected": 6,
+          "observed": 1781,
+          "expected_hex": "0x6",
+          "observed_hex": "0x6F5",
+          "match": false
+        },
+        "ksz_3d_2": {
+          "expected": 5,
+          "observed": 700,
+          "expected_hex": "0x5",
+          "observed_hex": "0x2BC",
+          "match": false
+        },
+        "csr_knl": {
+          "expected": 3405691582,
+          "observed": 1074790529,
+          "expected_hex": "0xCAFEBABE",
+          "observed_hex": "0x40100081",
+          "match": false
+        },
+        "vgpr_tot": {
+          "expected": 4,
+          "observed": 755,
+          "expected_hex": "0x4",
+          "observed_hex": "0x2F3",
+          "match": false
+        },
+        "sgpr_tot": {
+          "expected": 3,
+          "observed": 101,
+          "expected_hex": "0x3",
+          "observed_hex": "0x65",
+          "match": false
+        },
+        "lds_tot": {
+          "expected": 43981,
+          "observed": 131200,
+          "expected_hex": "0xABCD",
+          "observed_hex": "0x20080",
+          "match": false
+        },
+        "vgpr_per_wf": {
+          "expected": 2,
+          "observed": 1711,
+          "expected_hex": "0x2",
+          "observed_hex": "0x6AF",
+          "match": false
+        },
+        "sgpr_per_wf": {
+          "expected": 1,
+          "observed": 2037,
+          "expected_hex": "0x1",
+          "observed_hex": "0x7F5",
+          "match": false
+        },
+        "pds_per_wf": {
+          "expected": 2748,
+          "observed": 741,
+          "expected_hex": "0xABC",
+          "observed_hex": "0x2E5",
+          "match": false
+        },
+        "pds_base": {
+          "expected": 3735928559,
+          "observed": 3212851206,
+          "expected_hex": "0xDEADBEEF",
+          "observed_hex": "0xBF803806",
+          "match": false
+        },
+        "gds_base": {
+          "expected": 4277009102,
+          "observed": 268435506,
+          "expected_hex": "0xFEEDFACE",
+          "observed_hex": "0x10000032",
+          "match": false
+        },
+        "gds_size": {
+          "expected": 8192,
+          "observed": 2684729408,
+          "expected_hex": "0x2000",
+          "observed_hex": "0xA005B840",
+          "match": false
+        },
+        "asid": {
+          "expected": 47806,
+          "observed": 0,
+          "expected_hex": "0xBABE",
+          "observed_hex": "0x0",
+          "match": false
+        }
+      }
+    },
+    {
+      "name": "swap-two-equal-width-32-wg_id-csr_knl",
+      "caught": true,
+      "witness_field": "wg_id",
+      "wg_id_expected_hex": "0xA005",
+      "wg_id_observed_hex": "0xCAFEBABE",
+      "per_field": {
+        "wg_id": {
+          "expected": 40965,
+          "observed": 3405691582,
+          "expected_hex": "0xA005",
+          "observed_hex": "0xCAFEBABE",
+          "match": false
+        },
+        "num_wf": {
+          "expected": 11,
+          "observed": 11,
+          "expected_hex": "0xB",
+          "observed_hex": "0xB",
+          "match": true
+        },
+        "wf_size": {
+          "expected": 33,
+          "observed": 33,
+          "expected_hex": "0x21",
+          "observed_hex": "0x21",
+          "match": true
+        },
+        "start_pc": {
+          "expected": 4194304,
+          "observed": 4194304,
+          "expected_hex": "0x400000",
+          "observed_hex": "0x400000",
+          "match": true
+        },
+        "kernel_asid": {
+          "expected": 51966,
+          "observed": 51966,
+          "expected_hex": "0xCAFE",
+          "observed_hex": "0xCAFE",
+          "match": true
+        },
+        "ksz_3d_0": {
+          "expected": 7,
+          "observed": 7,
+          "expected_hex": "0x7",
+          "observed_hex": "0x7",
+          "match": true
+        },
+        "ksz_3d_1": {
+          "expected": 6,
+          "observed": 6,
+          "expected_hex": "0x6",
+          "observed_hex": "0x6",
+          "match": true
+        },
+        "ksz_3d_2": {
+          "expected": 5,
+          "observed": 5,
+          "expected_hex": "0x5",
+          "observed_hex": "0x5",
+          "match": true
+        },
+        "csr_knl": {
+          "expected": 3405691582,
+          "observed": 40965,
+          "expected_hex": "0xCAFEBABE",
+          "observed_hex": "0xA005",
+          "match": false
+        },
+        "vgpr_tot": {
+          "expected": 4,
+          "observed": 4,
+          "expected_hex": "0x4",
+          "observed_hex": "0x4",
+          "match": true
+        },
+        "sgpr_tot": {
+          "expected": 3,
+          "observed": 3,
+          "expected_hex": "0x3",
+          "observed_hex": "0x3",
+          "match": true
+        },
+        "lds_tot": {
+          "expected": 43981,
+          "observed": 43981,
+          "expected_hex": "0xABCD",
+          "observed_hex": "0xABCD",
+          "match": true
+        },
+        "vgpr_per_wf": {
+          "expected": 2,
+          "observed": 2,
+          "expected_hex": "0x2",
+          "observed_hex": "0x2",
+          "match": true
+        },
+        "sgpr_per_wf": {
+          "expected": 1,
+          "observed": 1,
+          "expected_hex": "0x1",
+          "observed_hex": "0x1",
+          "match": true
+        },
+        "pds_per_wf": {
+          "expected": 2748,
+          "observed": 2748,
+          "expected_hex": "0xABC",
+          "observed_hex": "0xABC",
+          "match": true
+        },
+        "pds_base": {
+          "expected": 3735928559,
+          "observed": 3735928559,
+          "expected_hex": "0xDEADBEEF",
+          "observed_hex": "0xDEADBEEF",
+          "match": true
+        },
+        "gds_base": {
+          "expected": 4277009102,
+          "observed": 4277009102,
+          "expected_hex": "0xFEEDFACE",
+          "observed_hex": "0xFEEDFACE",
+          "match": true
+        },
+        "gds_size": {
+          "expected": 8192,
+          "observed": 8192,
+          "expected_hex": "0x2000",
+          "observed_hex": "0x2000",
+          "match": true
+        },
+        "asid": {
+          "expected": 47806,
+          "observed": 47806,
+          "expected_hex": "0xBABE",
+          "observed_hex": "0xBABE",
+          "match": true
+        }
+      }
+    },
+    {
+      "name": "swap-two-11-bit-ksz_3d_0-vgpr_tot",
+      "caught": true,
+      "witness_field": "ksz_3d_0",
+      "wg_id_expected_hex": "0xA005",
+      "wg_id_observed_hex": "0xA005",
+      "per_field": {
+        "wg_id": {
+          "expected": 40965,
+          "observed": 40965,
+          "expected_hex": "0xA005",
+          "observed_hex": "0xA005",
+          "match": true
+        },
+        "num_wf": {
+          "expected": 11,
+          "observed": 11,
+          "expected_hex": "0xB",
+          "observed_hex": "0xB",
+          "match": true
+        },
+        "wf_size": {
+          "expected": 33,
+          "observed": 33,
+          "expected_hex": "0x21",
+          "observed_hex": "0x21",
+          "match": true
+        },
+        "start_pc": {
+          "expected": 4194304,
+          "observed": 4194304,
+          "expected_hex": "0x400000",
+          "observed_hex": "0x400000",
+          "match": true
+        },
+        "kernel_asid": {
+          "expected": 51966,
+          "observed": 51966,
+          "expected_hex": "0xCAFE",
+          "observed_hex": "0xCAFE",
+          "match": true
+        },
+        "ksz_3d_0": {
+          "expected": 7,
+          "observed": 4,
+          "expected_hex": "0x7",
+          "observed_hex": "0x4",
+          "match": false
+        },
+        "ksz_3d_1": {
+          "expected": 6,
+          "observed": 6,
+          "expected_hex": "0x6",
+          "observed_hex": "0x6",
+          "match": true
+        },
+        "ksz_3d_2": {
+          "expected": 5,
+          "observed": 5,
+          "expected_hex": "0x5",
+          "observed_hex": "0x5",
+          "match": true
+        },
+        "csr_knl": {
+          "expected": 3405691582,
+          "observed": 3405691582,
+          "expected_hex": "0xCAFEBABE",
+          "observed_hex": "0xCAFEBABE",
+          "match": true
+        },
+        "vgpr_tot": {
+          "expected": 4,
+          "observed": 7,
+          "expected_hex": "0x4",
+          "observed_hex": "0x7",
+          "match": false
+        },
+        "sgpr_tot": {
+          "expected": 3,
+          "observed": 3,
+          "expected_hex": "0x3",
+          "observed_hex": "0x3",
+          "match": true
+        },
+        "lds_tot": {
+          "expected": 43981,
+          "observed": 43981,
+          "expected_hex": "0xABCD",
+          "observed_hex": "0xABCD",
+          "match": true
+        },
+        "vgpr_per_wf": {
+          "expected": 2,
+          "observed": 2,
+          "expected_hex": "0x2",
+          "observed_hex": "0x2",
+          "match": true
+        },
+        "sgpr_per_wf": {
+          "expected": 1,
+          "observed": 1,
+          "expected_hex": "0x1",
+          "observed_hex": "0x1",
+          "match": true
+        },
+        "pds_per_wf": {
+          "expected": 2748,
+          "observed": 2748,
+          "expected_hex": "0xABC",
+          "observed_hex": "0xABC",
+          "match": true
+        },
+        "pds_base": {
+          "expected": 3735928559,
+          "observed": 3735928559,
+          "expected_hex": "0xDEADBEEF",
+          "observed_hex": "0xDEADBEEF",
+          "match": true
+        },
+        "gds_base": {
+          "expected": 4277009102,
+          "observed": 4277009102,
+          "expected_hex": "0xFEEDFACE",
+          "observed_hex": "0xFEEDFACE",
+          "match": true
+        },
+        "gds_size": {
+          "expected": 8192,
+          "observed": 8192,
+          "expected_hex": "0x2000",
+          "observed_hex": "0x2000",
+          "match": true
+        },
+        "asid": {
+          "expected": 47806,
+          "observed": 47806,
+          "expected_hex": "0xBABE",
+          "observed_hex": "0xBABE",
+          "match": true
+        }
+      }
+    },
+    {
+      "name": "offset-wgid-extract-by-1",
+      "caught": true,
+      "witness_field": "wg_id",
+      "wg_id_expected_hex": "0xA005",
+      "wg_id_observed_hex": "0x80005002",
+      "per_field": {
+        "wg_id": {
+          "expected": 40965,
+          "observed": 2147504130,
+          "expected_hex": "0xA005",
+          "observed_hex": "0x80005002",
+          "match": false
+        },
+        "num_wf": {
+          "expected": 11,
+          "observed": 11,
+          "expected_hex": "0xB",
+          "observed_hex": "0xB",
+          "match": true
+        },
+        "wf_size": {
+          "expected": 33,
+          "observed": 33,
+          "expected_hex": "0x21",
+          "observed_hex": "0x21",
+          "match": true
+        },
+        "start_pc": {
+          "expected": 4194304,
+          "observed": 4194304,
+          "expected_hex": "0x400000",
+          "observed_hex": "0x400000",
+          "match": true
+        },
+        "kernel_asid": {
+          "expected": 51966,
+          "observed": 51966,
+          "expected_hex": "0xCAFE",
+          "observed_hex": "0xCAFE",
+          "match": true
+        },
+        "ksz_3d_0": {
+          "expected": 7,
+          "observed": 7,
+          "expected_hex": "0x7",
+          "observed_hex": "0x7",
+          "match": true
+        },
+        "ksz_3d_1": {
+          "expected": 6,
+          "observed": 6,
+          "expected_hex": "0x6",
+          "observed_hex": "0x6",
+          "match": true
+        },
+        "ksz_3d_2": {
+          "expected": 5,
+          "observed": 5,
+          "expected_hex": "0x5",
+          "observed_hex": "0x5",
+          "match": true
+        },
+        "csr_knl": {
+          "expected": 3405691582,
+          "observed": 3405691582,
+          "expected_hex": "0xCAFEBABE",
+          "observed_hex": "0xCAFEBABE",
+          "match": true
+        },
+        "vgpr_tot": {
+          "expected": 4,
+          "observed": 4,
+          "expected_hex": "0x4",
+          "observed_hex": "0x4",
+          "match": true
+        },
+        "sgpr_tot": {
+          "expected": 3,
+          "observed": 3,
+          "expected_hex": "0x3",
+          "observed_hex": "0x3",
+          "match": true
+        },
+        "lds_tot": {
+          "expected": 43981,
+          "observed": 43981,
+          "expected_hex": "0xABCD",
+          "observed_hex": "0xABCD",
+          "match": true
+        },
+        "vgpr_per_wf": {
+          "expected": 2,
+          "observed": 2,
+          "expected_hex": "0x2",
+          "observed_hex": "0x2",
+          "match": true
+        },
+        "sgpr_per_wf": {
+          "expected": 1,
+          "observed": 1,
+          "expected_hex": "0x1",
+          "observed_hex": "0x1",
+          "match": true
+        },
+        "pds_per_wf": {
+          "expected": 2748,
+          "observed": 2748,
+          "expected_hex": "0xABC",
+          "observed_hex": "0xABC",
+          "match": true
+        },
+        "pds_base": {
+          "expected": 3735928559,
+          "observed": 3735928559,
+          "expected_hex": "0xDEADBEEF",
+          "observed_hex": "0xDEADBEEF",
+          "match": true
+        },
+        "gds_base": {
+          "expected": 4277009102,
+          "observed": 4277009102,
+          "expected_hex": "0xFEEDFACE",
+          "observed_hex": "0xFEEDFACE",
+          "match": true
+        },
+        "gds_size": {
+          "expected": 8192,
+          "observed": 8192,
+          "expected_hex": "0x2000",
+          "observed_hex": "0x2000",
+          "match": true
+        },
+        "asid": {
+          "expected": 47806,
+          "observed": 47806,
+          "expected_hex": "0xBABE",
+          "observed_hex": "0xBABE",
+          "match": true
+        }
+      }
+    },
+    {
+      "name": "truncate-asid-extract",
+      "caught": true,
+      "witness_field": "asid",
+      "wg_id_expected_hex": "0xA005",
+      "wg_id_observed_hex": "0xA005",
+      "per_field": {
+        "wg_id": {
+          "expected": 40965,
+          "observed": 40965,
+          "expected_hex": "0xA005",
+          "observed_hex": "0xA005",
+          "match": true
+        },
+        "num_wf": {
+          "expected": 11,
+          "observed": 11,
+          "expected_hex": "0xB",
+          "observed_hex": "0xB",
+          "match": true
+        },
+        "wf_size": {
+          "expected": 33,
+          "observed": 33,
+          "expected_hex": "0x21",
+          "observed_hex": "0x21",
+          "match": true
+        },
+        "start_pc": {
+          "expected": 4194304,
+          "observed": 4194304,
+          "expected_hex": "0x400000",
+          "observed_hex": "0x400000",
+          "match": true
+        },
+        "kernel_asid": {
+          "expected": 51966,
+          "observed": 51966,
+          "expected_hex": "0xCAFE",
+          "observed_hex": "0xCAFE",
+          "match": true
+        },
+        "ksz_3d_0": {
+          "expected": 7,
+          "observed": 7,
+          "expected_hex": "0x7",
+          "observed_hex": "0x7",
+          "match": true
+        },
+        "ksz_3d_1": {
+          "expected": 6,
+          "observed": 6,
+          "expected_hex": "0x6",
+          "observed_hex": "0x6",
+          "match": true
+        },
+        "ksz_3d_2": {
+          "expected": 5,
+          "observed": 5,
+          "expected_hex": "0x5",
+          "observed_hex": "0x5",
+          "match": true
+        },
+        "csr_knl": {
+          "expected": 3405691582,
+          "observed": 3405691582,
+          "expected_hex": "0xCAFEBABE",
+          "observed_hex": "0xCAFEBABE",
+          "match": true
+        },
+        "vgpr_tot": {
+          "expected": 4,
+          "observed": 4,
+          "expected_hex": "0x4",
+          "observed_hex": "0x4",
+          "match": true
+        },
+        "sgpr_tot": {
+          "expected": 3,
+          "observed": 3,
+          "expected_hex": "0x3",
+          "observed_hex": "0x3",
+          "match": true
+        },
+        "lds_tot": {
+          "expected": 43981,
+          "observed": 43981,
+          "expected_hex": "0xABCD",
+          "observed_hex": "0xABCD",
+          "match": true
+        },
+        "vgpr_per_wf": {
+          "expected": 2,
+          "observed": 2,
+          "expected_hex": "0x2",
+          "observed_hex": "0x2",
+          "match": true
+        },
+        "sgpr_per_wf": {
+          "expected": 1,
+          "observed": 1,
+          "expected_hex": "0x1",
+          "observed_hex": "0x1",
+          "match": true
+        },
+        "pds_per_wf": {
+          "expected": 2748,
+          "observed": 2748,
+          "expected_hex": "0xABC",
+          "observed_hex": "0xABC",
+          "match": true
+        },
+        "pds_base": {
+          "expected": 3735928559,
+          "observed": 3735928559,
+          "expected_hex": "0xDEADBEEF",
+          "observed_hex": "0xDEADBEEF",
+          "match": true
+        },
+        "gds_base": {
+          "expected": 4277009102,
+          "observed": 4277009102,
+          "expected_hex": "0xFEEDFACE",
+          "observed_hex": "0xFEEDFACE",
+          "match": true
+        },
+        "gds_size": {
+          "expected": 8192,
+          "observed": 8192,
+          "expected_hex": "0x2000",
+          "observed_hex": "0x2000",
+          "match": true
+        },
+        "asid": {
+          "expected": 47806,
+          "observed": 15038,
+          "expected_hex": "0xBABE",
+          "observed_hex": "0x3ABE",
+          "match": false
+        }
+      }
+    },
+    {
+      "name": "corrupt-one-mailbox-field-asid-kernel_asid",
+      "caught": true,
+      "witness_field": "kernel_asid",
+      "wg_id_expected_hex": "0xA005",
+      "wg_id_observed_hex": "0xA005",
+      "per_field": {
+        "wg_id": {
+          "expected": 40965,
+          "observed": 40965,
+          "expected_hex": "0xA005",
+          "observed_hex": "0xA005",
+          "match": true,
+          "contract_expected": 40965
+        },
+        "num_wf": {
+          "expected": 11,
+          "observed": 11,
+          "expected_hex": "0xB",
+          "observed_hex": "0xB",
+          "match": true,
+          "contract_expected": 11
+        },
+        "wf_size": {
+          "expected": 33,
+          "observed": 33,
+          "expected_hex": "0x21",
+          "observed_hex": "0x21",
+          "match": true,
+          "contract_expected": 33
+        },
+        "start_pc": {
+          "expected": 4194304,
+          "observed": 4194304,
+          "expected_hex": "0x400000",
+          "observed_hex": "0x400000",
+          "match": true,
+          "contract_expected": 4194304
+        },
+        "kernel_asid": {
+          "expected": 47806,
+          "observed": 47806,
+          "expected_hex": "0xBABE",
+          "observed_hex": "0xBABE",
+          "match": false,
+          "contract_expected": 51966
+        },
+        "ksz_3d_0": {
+          "expected": 7,
+          "observed": 7,
+          "expected_hex": "0x7",
+          "observed_hex": "0x7",
+          "match": true,
+          "contract_expected": 7
+        },
+        "ksz_3d_1": {
+          "expected": 6,
+          "observed": 6,
+          "expected_hex": "0x6",
+          "observed_hex": "0x6",
+          "match": true,
+          "contract_expected": 6
+        },
+        "ksz_3d_2": {
+          "expected": 5,
+          "observed": 5,
+          "expected_hex": "0x5",
+          "observed_hex": "0x5",
+          "match": true,
+          "contract_expected": 5
+        },
+        "csr_knl": {
+          "expected": 3405691582,
+          "observed": 3405691582,
+          "expected_hex": "0xCAFEBABE",
+          "observed_hex": "0xCAFEBABE",
+          "match": true,
+          "contract_expected": 3405691582
+        },
+        "vgpr_tot": {
+          "expected": 4,
+          "observed": 4,
+          "expected_hex": "0x4",
+          "observed_hex": "0x4",
+          "match": true,
+          "contract_expected": 4
+        },
+        "sgpr_tot": {
+          "expected": 3,
+          "observed": 3,
+          "expected_hex": "0x3",
+          "observed_hex": "0x3",
+          "match": true,
+          "contract_expected": 3
+        },
+        "lds_tot": {
+          "expected": 43981,
+          "observed": 43981,
+          "expected_hex": "0xABCD",
+          "observed_hex": "0xABCD",
+          "match": true,
+          "contract_expected": 43981
+        },
+        "vgpr_per_wf": {
+          "expected": 2,
+          "observed": 2,
+          "expected_hex": "0x2",
+          "observed_hex": "0x2",
+          "match": true,
+          "contract_expected": 2
+        },
+        "sgpr_per_wf": {
+          "expected": 1,
+          "observed": 1,
+          "expected_hex": "0x1",
+          "observed_hex": "0x1",
+          "match": true,
+          "contract_expected": 1
+        },
+        "pds_per_wf": {
+          "expected": 2748,
+          "observed": 2748,
+          "expected_hex": "0xABC",
+          "observed_hex": "0xABC",
+          "match": true,
+          "contract_expected": 2748
+        },
+        "pds_base": {
+          "expected": 3735928559,
+          "observed": 3735928559,
+          "expected_hex": "0xDEADBEEF",
+          "observed_hex": "0xDEADBEEF",
+          "match": true,
+          "contract_expected": 3735928559
+        },
+        "gds_base": {
+          "expected": 4277009102,
+          "observed": 4277009102,
+          "expected_hex": "0xFEEDFACE",
+          "observed_hex": "0xFEEDFACE",
+          "match": true,
+          "contract_expected": 4277009102
+        },
+        "gds_size": {
+          "expected": 8192,
+          "observed": 8192,
+          "expected_hex": "0x2000",
+          "observed_hex": "0x2000",
+          "match": true,
+          "contract_expected": 8192
+        },
+        "asid": {
+          "expected": 51966,
+          "observed": 51966,
+          "expected_hex": "0xCAFE",
+          "observed_hex": "0xCAFE",
+          "match": false,
+          "contract_expected": 47806
+        }
+      }
+    }
+  ],
+  "typed_status": "pass"
+}

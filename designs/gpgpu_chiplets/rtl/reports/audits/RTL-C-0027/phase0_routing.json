@@ -1,0 +1,209 @@
+{
+  "schema_note": "Phase-0 routing decision — candidate-scoped EVIDENCE, non-authoritative. Derived from closure_register.json + sealed ownership manifest + audit §11 dependency graph.",
+  "design": "gpgpu_chiplets",
+  "rtl_candidate_id": "RTL-C-0027",
+  "candidate_digest": "d-f83a3cec669e693a9784e74f",
+  "candidate_immutable_preserved": true,
+  "audit_sha256": "bfe795b7d459877564ede62989987f8fea134a332a52bf0ce8dbddfdde27b77c",
+  "register": "rtl/reports/audits/RTL-C-0027/closure_register.json",
+  "register_sha256": "3d35c5db52346512f52cf34f41a8a1bd4b27a56110ae0b4544c67e4c2de8c3b6",
+  "independently_reproduced_this_phase": [
+    {
+      "claim": "durable C27 promotion",
+      "evidence": "rtl/events.jsonl seq 186=RELEASE_VALIDATED, 187=CANDIDATE_PROMOTED, 188=HANDOFF_WRITTEN, all rtl_candidate_id=RTL-C-0027",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "PINMISSING=103 / UNDRIVEN=64 / SYNCASYNCNET=5 / errors=0",
+      "evidence": "candidate-bound verilator-full304.stderr.log sha256=891d0868... (filelist sha256=1d9be7e5...); grep %Warning-<class> counts match audit §10.1",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "RTLDEF-M01-002 host request unconsumed",
+      "evidence": "gpgpu_chiplet_top.sv: io_host_req_bits[351:0] has exactly 2 refs (comment L19 + port decl L43), zero consumers",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "C27 SEC-leg fix (FF_ARB) present",
+      "evidence": "gpgpu_chiplet_top.sv:108 m04_ff_valid=(m04_ff_payload[167:152]!=16'd0); L896-897 leg_sec_env=m04_ff_payload",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "RTLDEF-VER-009 typed-semantics conflation",
+      "evidence": "RTL-C-0027-LINT-304.result.json: runner_status=pass, rc=5, expect_rc=0, declared_typed_status=unknown; stage report status=pass",
+      "verdict": "confirmed"
+    },
+    {
+      "claim": "RTLDEF-VER-010 stale mirror",
+      "evidence": "rtl_flow_state.json accepted=RTL-C-0027 but active_rtl_candidate_id=RTL-C-0013-pending, stages integration/static/review->C26, release->C12; root cause rtl_state.py:232-234 record_release only sets active when None",
+      "verdict": "confirmed"
+    }
+  ],
+  "typed_tool_result_semantics_distinction": {
+    "runner_success": "rtl_job_runner completed the subprocess (runner_status=pass) — says nothing about tool verdict",
+    "tool_exit": "rc=5 (verilator/slang non-zero) vs expect_rc=0 => MISMATCH; declared_typed_status=unknown",
+    "waiver_approval": "no typed waiver record (no id/owner/scope/expiry) exists for the 20 'timescale advisories'",
+    "stage_verdict": "rtl_static_report status=pass was reached by prose reclassification, not by a typed waiver gate",
+    "conclusion": "runner-success != tool-pass != waiver-approved != stage-pass; the four must be distinct typed fields. Fix is harness (.claude/**) scoped."
+  },
+  "route_buckets_active": {
+    "CONFIRMED-EDITABLE (reproduce->edit in owner scope)": {
+      "count": 97,
+      "p0": 63
+    },
+    "ARCH-USER-GATE (semantic decision needed / Contract gap)": {
+      "count": 24,
+      "p0": 8,
+      "note": "24 = 23 ordinary + RTLDEF-CBB-002 (CBB read-only for implementation, arch-adjudicated for semantics)"
+    },
+    "POTENTIAL (focused dynamic/formal before classify)": {
+      "count": 15,
+      "p0": 8
+    },
+    "EVIDENCE-GAP (fail-closed; needs external input)": {
+      "count": 5,
+      "p0": 0
+    },
+    "HARNESS/EVIDENCE-LEDGER (.claude/**, separate auth)": {
+      "count": 10,
+      "p0": 4
+    },
+    "CBB read-only-reuse (instantiate-only)": {
+      "count": 3,
+      "p0": 0,
+      "note": "CBB-001/003/004; CBB-002 is Contract-gap and counted in the ARCH-USER-GATE denominator (still read-only for implementation)."
+    },
+    "FROZEN (read-only)": {
+      "count": 3,
+      "p0": 1
+    }
+  },
+  "frozen_boundary_check": {
+    "p0_requiring_frozen_edit": 0,
+    "note": "The one P0 in FROZEN scope is RTLDEF-VGPU-003 (Evidence gap: run Verilator+C++ workload against frozen RTL). It requires NO frozen-byte edit; it requires a candidate-bound functional run. VGPU-001 (P1) requires sealing parameters.scala/generator provenance into the candidate (evidence-freeze), also no frozen edit. Frozen rtl/gpgpu/** digest 0d0d7252 must remain byte-unchanged."
+  },
+  "mandatory_p0_work_packages_dependency_order": [
+    {
+      "wp": "WP-RTL-EVIDENCE-FREEZE",
+      "p0_confirmed_editable": 5,
+      "ids": [
+        "RTLDEF-VER-001",
+        "RTLDEF-VER-005",
+        "RTLDEF-VER-006",
+        "RTLDEF-VER-007",
+        "RTLDEF-VGPU-003"
+      ],
+      "depends_on": [],
+      "note": "VER-006/007 are Evidence-gap (need formal/CDC runs); VGPU-003 Evidence-gap (need workload)"
+    },
+    {
+      "wp": "WP-RTL-BOOT",
+      "p0": 7,
+      "ids": [
+        "RTLDEF-M02-003",
+        "RTLDEF-M02-004",
+        "RTLDEF-M03-002",
+        "RTLDEF-M03-003",
+        "RTLDEF-M03-004",
+        "RTLDEF-M03-007",
+        "RTLDEF-M04-002"
+      ],
+      "depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ]
+    },
+    {
+      "wp": "WP-RTL-M01-CONNECTIVITY",
+      "p0": 12,
+      "ids": [
+        "RTLDEF-M01-001",
+        "RTLDEF-M01-002",
+        "RTLDEF-M01-003",
+        "RTLDEF-M01-005",
+        "RTLDEF-M01-006",
+        "RTLDEF-M01-007",
+        "RTLDEF-M01-008",
+        "RTLDEF-M01-009",
+        "RTLDEF-M01-010",
+        "RTLDEF-M01-011",
+        "RTLDEF-M01-012",
+        "RTLDEF-M01-013"
+      ],
+      "depends_on": [
+        "WP-RTL-EVIDENCE-FREEZE"
+      ]
+    },
+    {
+      "wp": "WP-RTL-AXIL",
+      "p0": 16,
+      "depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ]
+    },
+    {
+      "wp": "WP-RTL-AXI-MEM",
+      "p0": 22,
+      "depends_on": [
+        "WP-RTL-BOOT",
+        "WP-RTL-M01-CONNECTIVITY"
+      ]
+    },
+    {
+      "wp": "WP-RTL-DRAM-MODEL",
+      "p0": 13,
+      "depends_on": [
+        "WP-RTL-AXI-MEM"
+      ],
+      "note": "M14/M15 authorized-write"
+    },
+    {
+      "wp": "WP-RTL-RAS-CDC",
+      "p0": 4,
+      "depends_on": [
+        "WP-RTL-M01-CONNECTIVITY",
+        "WP-RTL-AXIL",
+        "WP-RTL-AXI-MEM"
+      ]
+    },
+    {
+      "wp": "WP-RTL-HIPI-PARTIAL",
+      "p0": 2,
+      "depends_on": [
+        "WP-RTL-BOOT"
+      ],
+      "note": "M11 truthful partial profile, keep fail-closed"
+    },
+    {
+      "wp": "WP-RTL-SEC-DFT",
+      "p0": 3,
+      "depends_on": [
+        "WP-RTL-M01-CONNECTIVITY"
+      ]
+    }
+  ],
+  "phase0_decision": "SUSPEND acceptance verification; issue rtl-needs-fix repair handoff for the P0-BLOCKED candidate. C27 preserved as immutable evidence.",
+  "next_legal_phase": "PHASE 1 - ARCHITECTURE DECISIONS: adjudicate all 24 Contract-gap findings (8 P0: RTLDEF-M01-011, M03-007, M08-002, M08-004, M09-004, M10-007, M12-005, M14-002) + produce a normative M01 port/connection map + boot/epoch/envelope/AXI-TL/lifecycle/HIPI-DRAM-DFT semantics. CBB-002 adjudicated as read-only-for-implementation.",
+  "stop_reason": "Phase 0 terminal gate reached. Per the standing directive, do NOT auto-continue into Phase 1. Also: the two Phase-0 sub-tasks 'correct candidate/report mirror fields' and 'typed tool-result semantics' resolve to root causes in .claude/** (rtl_state.py record_release + report emitter/gate). Editing .claude/** requires separate explicit authorization; hand-editing run-local flow-state is forbidden by the common gate. These are routed to a harness round, not silently patched.",
+  "audit_sha256_recomputed": "bfe795b7d459877564ede62989987f8fea134a332a52bf0ce8dbddfdde27b77c",
+  "register_sha256_recomputed": "3d35c5db52346512f52cf34f41a8a1bd4b27a56110ae0b4544c67e4c2de8c3b6",
+  "phase0_5_normalization": {
+    "applied_at": "2026-07-23T10:06:12.773118+00:00",
+    "note": "Semantic denominator reconciled to 24 Contract-gap findings (was split 23 arch-gate + CBB-002 under a separate CBB bucket). CBB-002 stays CBB read-only-reuse for IMPLEMENTATION but requires architecture adjudication like the other 23, so it belongs in the Phase-1 semantic denominator.",
+    "semantic_denominator": 24,
+    "ordinary_architecture_gate": 23,
+    "cbb_read_only_but_arch_adjudicated": [
+      "RTLDEF-CBB-002"
+    ],
+    "named_p0_contract_gap": [
+      "RTLDEF-M01-011",
+      "RTLDEF-M03-007",
+      "RTLDEF-M08-002",
+      "RTLDEF-M08-004",
+      "RTLDEF-M09-004",
+      "RTLDEF-M10-007",
+      "RTLDEF-M12-005",
+      "RTLDEF-M14-002"
+    ]
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "rtl-c0023-ff-producers",
+  "run_tag": "rtlc0023-ctrl-leg-m06m07m16",
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T00:00:00Z",
+  "rtl_candidate_id": "RTL-C-0023",
+  "attempt": {
+    "stage_attempt": 1,
+    "design_iteration": 4
+  },
+  "input_ids": {
+    "work_package_id": "WP-FF-M06M07M16-CTRL",
+    "mas_set_id": "mas/interfaces/first_fault_event.yaml",
+    "ownership_manifest_id": "rtl_ownership_manifest.json",
+    "frozen_source_set_id": "rtl/gpgpu/**",
+    "generated_source_set_id": "rtl/ctrl/**+rtl/mgmt/**"
+  },
+  "tool_evidence": [
+    {
+      "tool": "rtl_ownership.py",
+      "verb": "check-write (static manifest inspection; worker has no Bash)",
+      "targets": [
+        "rtl/ctrl/ctrl_ingress_mux.sv",
+        "rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+        "rtl/mgmt/jtag_tap_debug_gateway.sv"
+      ],
+      "verdicts": [
+        {"path": "rtl/ctrl/ctrl_ingress_mux.sv",          "set_id": "generated_ctrl", "permission": "scoped-write", "path_glob": "rtl/ctrl/**",  "writable": true},
+        {"path": "rtl/ctrl/axil_ctrl_fabric_1m2s.sv",     "set_id": "generated_ctrl", "permission": "scoped-write", "path_glob": "rtl/ctrl/**",  "writable": true},
+        {"path": "rtl/mgmt/jtag_tap_debug_gateway.sv",    "set_id": "generated_mgmt","permission": "scoped-write", "path_glob": "rtl/mgmt/**", "writable": true}
+      ],
+      "note": "All 3 paths are inside scoped-write source_sets (rtl/ctrl/**, rtl/ctrl/**, rtl/mgmt/**) per designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json. NOT frozen (rtl/gpgpu/**, rtl/dram/**), NOT top/file_list (rtl/top/**), NOT another package's. Implementer profile provides no Bash tool; static gate / coordinator must execute rtl_ownership.py check-write to confirm at fan-in."
+    },
+    {
+      "tool": "rtl_ownership_manifest.json",
+      "path": "designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json",
+      "finding": "rtl/ctrl/** scoped-write (generated_ctrl), rtl/mgmt/** scoped-write (generated_mgmt); rtl/gpgpu/** read-only-exact-digest (frozen, untouched); rtl/dram/** authorized-write (not in this package's scope)."
+    },
+    {
+      "tool": "static-reference-pattern",
+      "path": "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv",
+      "lines": "279-326",
+      "evidence": "Canonical hold-until-ack FSM pattern (ff_pending_q + ff_payload_q[167:0], set on !pending && trigger, cleared on pending && ack_i). Re-used verbatim structure; only the trigger mux, syndrome encoding, and field-split output assignment differ."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/ctrl_ingress_mux.sv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "mas/interfaces/first_fault_event.yaml",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "rtl/reports/rtl_rtlc0023_contract_report.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-CTRL-01",
+      "severity": "blocking",
+      "category": "provenance",
+      "file": "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_report_rtlc0023_ctrl.json",
+      "evidence": "outputs[*].sha256 and changed_files[*].sha256 = 64'h0 sentinel for all 3 written .sv files (ctrl_ingress_mux.sv, axil_ctrl_fabric_1m2s.sv, jtag_tap_debug_gateway.sv).",
+      "rationale": "bba-rtl-implementer profile provides no Bash/Python execution tool, so sha256sum of the produced .sv files cannot be computed inside this worker. Schema rtl_implementation_report.schema.json requires ^[^[a-f0-9]{64}$ pattern on changed_files[].sha256 and outputs[].sha256; a 'TOOL_UNAVAILABLE' string would fail schema validation. Convention established by sibling RTL-C-0023 reports (rtl_implementation_report_rtlc0023_m02.json, _m09.json) is to use the 64-zero sentinel and flag this as the single blocking-procedural finding. The static/release worker MUST recompute sha256 over the exact bytes of each file at fan-in and reject this report if the real digest is not substituted into outputs/changed_files by the integrator.",
+      "suggested_action": "Coordinator/integrator runs sha256sum on the 3 paths and substitutes the real digests; or static gate rejects with REISSUE-FOR-DIGEST and coordinator re-runs this worker with Bash available.",
+      "blocking": true
+    },
+    {
+      "id": "FND-CTRL-02",
+      "severity": "low",
+      "category": "ownership-procedural",
+      "file": "(all 3 written files)",
+      "evidence": "rtl_ownership.py check-write not executed by this worker (no Bash tool). Static manifest inspection of rtl_ownership_manifest.json confirms all 3 paths are inside scoped-write source_sets.",
+      "rationale": "PACKAGE_SCOPE / OWNERSHIP_FAIL_CLOSED require rtl_ownership.py check-write to return ALLOWED pre-write. Manifest inspection (rtl/ctrl/** -> generated_ctrl scoped-write; rtl/mgmt/** -> generated_mgmt scoped-write) confirms the 3 paths are writable, not in any frozen / top / file_list tree, and uniquely owned by this package (WP-FF-M06M07M16-CTRL).",
+      "suggested_action": "Coordinator or static gate runs .claude/scripts/rtl_ownership.py check-write on the 3 paths and hard-blocks fan-in if forbidden.",
+      "blocking": false
+    },
+    {
+      "id": "FND-CTRL-03",
+      "severity": "low",
+      "category": "integrator-handoff",
+      "file": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+      "evidence": "M01 aggregator worker must add 3 new LEG_CTRL same-domain fan-in bundles (m06_*_o, m07_*_o, m16_*_o) plus the new event_epoch_i wiring to each module, AND connect the 3 ack_i outputs from the aggregator back to the producers. Per contract: LEG_CTRL is clk_sys same-domain -> NO CDC CBB between M06/M07/M16 and M01.",
+      "rationale": "Package boundary: M01 rewiring + ack_i source explicitly deferred to WP-FF-M01-TOP-INTEGRATION per the brief. The producer-side bundle is complete.",
+      "suggested_action": "Integrator worker (WP-FF-M01-TOP-INTEGRATION): add 3 LEG_CTRL same-domain inputs to m01_first_fault_aggregator for M06/M07/M16; drive each module's event_epoch_i from epoch_broadcast (M02); drive each module's m{06,07,16}_first_fault_ack_i from the aggregator's per-leg ack output.",
+      "blocking": false
+    },
+    {
+      "id": "FND-M06-04",
+      "severity": "info",
+      "category": "implementation-summary",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/ctrl_ingress_mux.sv",
+      "evidence": "Authority producer_legs[M06] satisfied: (a) 8 new ports added (event_epoch_i[15:0], 6 producer outputs m06_first_fault_valid_o/code_o/reqid_o/addr_o/syndrome_o/event_epoch_o, m06_first_fault_ack_i); (b) 2 trigger sources: 0x36 pa_hi_viol=hipi_ctrl_awaddr[63:32]!=0||hipi_ctrl_araddr[63:32]!=0 with offending-port mux; 0x66 drain_stuck via new drain_watchdog[15:0] counter gated on (aw_inflight||ar_inflight) && !drain_progress, terminal at DRAIN_TIMEOUT=64 (TunableParameter default); (c) hold-until-ack FSM (ff_pending_q + ff_payload_q[167:0] in clk_sys domain with async rst_sys_n) gated by !ff_pending_q (first-wins-sticky); (d) 168-bit canonical envelope {event_epoch_i[167:152], launch_seq[151:120]=0, code[119:112], reqid[111:104], addr[103:40], syndrome[39:8], reset_cause[7:0]=0}; (e) priority intra-M06: 0x36 (txn protocol) > 0x66 (availability); (f) reqid mux: 0x00 txn-AI placeholder for 0x36 (no AXI id ports in M06 — uses default 0x00; offending AXI ID space is 0x00-0x17 per reqid_rule), 0xF7 ctrl_drain non-txn for 0x66; (g) syndrome encoding: 0x36 {24'h0, offending_port_id[7:0]} (port 0=aw, 1=ar), 0x66 {4'h0, 1'b0, 3'b001(leg_id M06), drain_watchdog[15:0], 8'h00}.",
+      "rationale": "All producer_legs[M06] requirements met within the sole authorized write path. M06 leg_id = 3'b001 inside LEG_CTRL per the brief.",
+      "suggested_action": "none",
+      "blocking": false,
+      "authority_excerpt": {
+        "module": "M06",
+        "aggregator_leg": "LEG_CTRL",
+        "owns_fault_codes": ["0x36 CTRL_PA_HI_VIOLATION", "0x66 CTRL_DRAIN_STUCK"],
+        "reqid_rule": "0xF7 ctrl_drain (non-txn); offending AXI ID 0x00-0x17 for txn pa_hi violation"
+      },
+      "preserved": "Owner-switch FSM (owner_r + quiescent_w + sysdbg_allowed), inflight tracking (aw_inflight/ar_inflight), registered mux (mux_awaddr/mux_wdata/...), master port assigns, and HIPI/SYSDBG ready/resp steer-back all preserved byte-identical. First-fault logic appended after SECTION 6 (SYSDBG steer-back), before endmodule."
+    },
+    {
+      "id": "FND-M07-05",
+      "severity": "info",
+      "category": "implementation-summary",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "evidence": "Authority producer_legs[M07] satisfied: (a) 8 new ports added (event_epoch_i[15:0], 6 producer outputs m07_first_fault_*, m07_first_fault_ack_i); (b) 1 trigger source: 0x67 fabric_watchdog via 4 new per-slave per-phase service timers (srv_to_m0_w, srv_to_m0_r, srv_to_m1_w, srv_to_m1_r, each 16-bit), gated on outstanding conditions (aw_pend && aw_sel_r=={00,01}; ar_pend && ar_sel_r=={00,01} && !r_valid_r), cleared on b/r handshake completion, terminal at FABRIC_TIMEOUT=256 (TunableParameter default); (c) hold-until-ack FSM same shape as M06; (d) 168-bit canonical envelope; (e) priority intra-M07: m0 > m1, write > read; (f) reqid 0xF7 ctrl_drain non-txn; (g) syndrome {slave_id[7:0], txn_kind[7:0] (0x01=write, 0x02=read), cycle_count[15:0]=service timer snapshot at trigger}.",
+      "rationale": "All producer_legs[M07] requirements met within the sole authorized write path. M07 leg_id = 3'b010 inside LEG_CTRL.",
+      "suggested_action": "none",
+      "blocking": false,
+      "authority_excerpt": {
+        "module": "M07",
+        "aggregator_leg": "LEG_CTRL",
+        "owns_fault_codes": ["0x67 CTRL_FABRIC_WATCHDOG"],
+        "reqid_rule": "0xF7 ctrl_drain (non-txn per-slave watchdog); syndrome carries slave_id"
+      },
+      "preserved": "Address decode function (decode_addr), write FSM (aw_pend/w_pend/b_valid_r/b_resp_r), write routing assigns (m0/m1_axil_awvalid/awvalid/wvalid/bready), read FSM (ar_pend/r_valid_r/r_data_r/r_resp_r), read routing assigns all preserved byte-identical. First-fault logic appended after read routing, before endmodule."
+    },
+    {
+      "id": "FND-M16-06",
+      "severity": "info",
+      "category": "implementation-summary",
+      "file": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "evidence": "Authority producer_legs[M16] satisfied: (a) 9 new ports added (event_epoch_i[15:0], epoch_stable_i, 6 producer outputs m16_first_fault_*, m16_first_fault_ack_i); (b) 2 trigger sources: 0x45 illegal_IR captured in TCK domain at ST_UIR when !instr_permitted (latches ir_shift_q + tap_epoch_q into STABLE holding regs illegal_ir_value_tck/illegal_ir_tap_epoch_tck, pulse-synced via toggle+2FF into clk_sys domain as illegal_ir_evt_sys); 0x35 epoch_stale best-effort when !epoch_stable_i && jtag_active_sys (jtag_active_sys = req_fifo_r_valid || axi_state_q!=AXI_IDLE); (c) hold-until-ack FSM in clk_sys (SECTION 11) same shape as M06/M07; (d) 168-bit canonical envelope; (e) priority intra-M16: 0x45 (debug security) > 0x35 (epoch availability); (f) reqid mux 0xF9 debug_jtag (0x45), 0xF5 epoch_handoff (0x35); (g) syndrome 0x45 {ir_value zero-extended to [31:0]}, 0x35 {side=0x04(jtag), tap_epoch[7:0] as observable old_epoch, 4'h0, 8'h00}; (h) INTERNAL toggle+2FF synchronizer TCK->clk_sys — does NOT change M16's external cdc_primitive declaration (still none_same_domain at the aggregator boundary because the producer output bundle itself is clk_sys-native).",
+      "rationale": "All producer_legs[M16] requirements met within the sole authorized write path. M16 leg_id = 3'b011 inside LEG_CTRL.",
+      "suggested_action": "none",
+      "blocking": false,
+      "authority_excerpt": {
+        "module": "M16",
+        "aggregator_leg": "LEG_CTRL",
+        "owns_fault_codes": ["0x45 DEBUG_ILLEGAL_IR", "0x35 EPOCH_HANDOFF_STALE"],
+        "reqid_rule": "0xF9 debug_jtag for illegal-IR (0x45); 0xF5 epoch_handoff for epoch-stale (0x35)"
+      },
+      "preserved": "TAP FSM (16-state IEEE 1149.1), IR/DR shift logic, IDCODE/BYPASS/SYSDBG/INSTRUMENT_ACCESS paths, CDC FIFOs (cbb_async_fifo_gray req/rsp), AXI4-Lite master FSM (AXI_IDLE->AXI_WR_AW->AXI_WR_W->AXI_WR_B / AXI_RD_AR->AXI_RD_R), ingress_owner_jtag output, all parameter declarations — preserved byte-identical. First-fault logic appended as SECTION 11, before endmodule. SECTION 10 (ingress_owner_jtag assign) unchanged."
+    },
+    {
+      "id": "FND-M16-07",
+      "severity": "low",
+      "category": "contract-derivation",
+      "file": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "line": "791 (generate for-loop SYNC_STAGES chain)",
+      "evidence": "M16 internal TCK->clk_sys toggle+2FF synchronizer uses a generate-block for-loop over SYNC_STAGES (default 2). Each sync stage is driven by exactly one always_ff in iteration g of gen_ff_sync_stage (no multidriven nets). The `g == 0` comparison inside each iteration is a generate-time constant so each iteration specializes at elaboration.",
+      "rationale": "Avoided SystemVerilog 2012 `for (genvar...)` inside always_ff (not universally supported by older Genus/Xcelium); the generate-block-with-per-stage-always_ff is portable. Synchronizer is internal to M16; the producer-side output bundle is clk_sys-native, so M16's external cdc_primitive declaration remains none_same_domain and no CDC CBB is required at M01.",
+      "suggested_action": "none",
+      "blocking": false
+    },
+    {
+      "id": "FND-M16-08",
+      "severity": "low",
+      "category": "modelling",
+      "file": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "evidence": "0x35 epoch-stale trigger is best-effort: 'jtag_active_sys' is approximated as req_fifo_r_valid || (axi_state_q != AXI_IDLE) because the clk_sys domain cannot directly observe TCK-domain activity. epoch_stable_i input is sourced from M02 (brief specifies: 'add a simple epoch_stable_i input and trigger when !epoch_stable_i && jtag_active').",
+      "rationale": "Brief explicitly specified best-effort semantic for 0x35. M16 is mostly passive for epoch; the trigger only fires when a JTAG txn arrives during reset-epoch handoff, observed from clk_sys.",
+      "suggested_action": "Review worker to confirm the best-effort modelling is acceptable; if architecture requires a stricter predicate, reissue WP with the corrected trigger.",
+      "blocking": false
+    }
+  ],
+  "decision_trace_id": null,
+  "failure": {
+    "class": "provenance-incomplete",
+    "code": "SHA256_UNCOMPUTED_NO_BASH",
+    "owner": "coordinator"
+  },
+  "change_request": null,
+  "lesson_candidates": [
+    {
+      "kind": "pitfall",
+      "title": "bba-rtl-implementer profile ships no Bash tool, so rtl_implementation_report outputs[].sha256 cannot be computed in-worker; use 64-zero sentinel + blocking-procedural finding, mirroring sibling RTL-C-0023 reports",
+      "evidence_paths": [
+        ".claude/agents/bba-rtl-implementer.md",
+        ".claude/schemas/rtl_implementation_report.schema.json",
+        "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_report_rtlc0023_m02.json"
+      ],
+      "candidate_scope": "rtl-stage-fan-in"
+    },
+    {
+      "kind": "pattern",
+      "title": "Field-split first-fault producer FSM (168-bit envelope, 7 output ports + ack_i): re-uses M11 hipi_endpoint.sv hold-until-ack shape; trigger priority mux -> ff_code_sel/ff_reqid_sel/ff_addr_sel/ff_syndrome_sel combinational, sampled into ff_payload_q[167:0] on !ff_pending_q && ff_trigger; cleared by per-module ack_i pulse. Applies to M06/M07/M16 LEG_CTRL same-domain producers.",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv",
+        "designs/gpgpu_chiplets/rtl/ctrl/ctrl_ingress_mux.sv",
+        "designs/gpgpu_chiplets/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+        "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv"
+      ],
+      "candidate_scope": "rtl/first-fault-producers/field-split"
+    },
+    {
+      "kind": "pattern",
+      "title": "Multi-bit data across a single-bit toggle+2FF CDC: latch the multi-bit value into a STABLE holding register in the source domain the same cycle as the toggle is FLIPPED (NOT the cycle the toggle propagates) — the toggle flip happens the cycle AFTER value-latch, so by the time the dest domain sees the edge the multi-bit value has been stable for several cycles already. Sample the multi-bit at the dest domain on the edge.",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv"
+      ],
+      "candidate_scope": "rtl/cdc/multi-bit-on-toggle"
+    },
+    {
+      "kind": "pitfall",
+      "title": "Syndrome width must be checked: SystemVerilog concatenation silently zero-pads if undersized, which mismatches the intended syndrome layout. Always size the concatenation explicitly (e.g., {4'h0, 1'b0, 3'b001, drain_watchdog, 8'h00} = 32 bits, not {4'h0, 1'b0, 4'b0001, drain_watchdog} = 25 bits).",
+      "evidence_paths": ["designs/gpgpu_chiplets/rtl/ctrl/ctrl_ingress_mux.sv"],
+      "candidate_scope": "rtl/first-fault-producers/syndrome-encoding"
+    }
+  ],
+  "work_package_id": "WP-FF-M06M07M16-CTRL",
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/ctrl/ctrl_ingress_mux.sv",
+    "designs/gpgpu_chiplets/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+    "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv"
+  ],
+  "changed_files": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/ctrl_ingress_mux.sv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/axil_ctrl_fabric_1m2s.sv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "module_trace": [
+    {"module": "ctrl_ingress_mux",          "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M06].ports"},
+    {"module": "ctrl_ingress_mux",          "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M06].owns_fault_codes[0x36 CTRL_PA_HI_VIOLATION]"},
+    {"module": "ctrl_ingress_mux",          "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M06].owns_fault_codes[0x66 CTRL_DRAIN_STUCK]"},
+    {"module": "ctrl_ingress_mux",          "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M06].reqid_rule (0xF7 ctrl_drain non-txn; 0x00-0x17 txn AXI)"},
+    {"module": "ctrl_ingress_mux",          "requirement_id": "MAS:canonical 168-bit envelope layout {event_epoch[167:152],launch_sequence[151:120],fault_code[119:112],requester_id[111:104],address[103:40],syndrome[39:8],reset_cause[7:0]}"},
+    {"module": "ctrl_ingress_mux",          "requirement_id": "LEG_CTRL member order M06(leg_id=001)>M07>M16>M13"},
+    {"module": "ctrl_ingress_mux",          "requirement_id": "hold-until-ack FSM (ff_pending_q + ff_payload_q[167:0])"},
+    {"module": "ctrl_ingress_mux",          "requirement_id": "first-wins-sticky (ff_trigger sampled only when !ff_pending_q)"},
+    {"module": "ctrl_ingress_mux",          "requirement_id": "TunableParameter DRAIN_TIMEOUT=64 default (drain watchdog terminal)"},
+    {"module": "axil_ctrl_fabric_1m2s",     "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M07].ports"},
+    {"module": "axil_ctrl_fabric_1m2s",     "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M07].owns_fault_codes[0x67 CTRL_FABRIC_WATCHDOG]"},
+    {"module": "axil_ctrl_fabric_1m2s",     "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M07].reqid_rule (0xF7 ctrl_drain non-txn per-slave watchdog)"},
+    {"module": "axil_ctrl_fabric_1m2s",     "requirement_id": "MAS:canonical 168-bit envelope layout"},
+    {"module": "axil_ctrl_fabric_1m2s",     "requirement_id": "LEG_CTRL member order M07(leg_id=010), 2nd after M06"},
+    {"module": "axil_ctrl_fabric_1m2s",     "requirement_id": "TunableParameter FABRIC_TIMEOUT=256 default (per-slave watchdog terminal)"},
+    {"module": "axil_ctrl_fabric_1m2s",     "requirement_id": "Syndrome layout {slave_id[7:0], txn_kind[7:0], cycle_count[15:0]}"},
+    {"module": "jtag_tap_debug_gateway",    "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M16].ports"},
+    {"module": "jtag_tap_debug_gateway",    "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M16].owns_fault_codes[0x45 DEBUG_ILLEGAL_IR]"},
+    {"module": "jtag_tap_debug_gateway",    "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M16].owns_fault_codes[0x35 EPOCH_HANDOFF_STALE]"},
+    {"module": "jtag_tap_debug_gateway",    "requirement_id": "MAS:interfaces/first_fault_event.yaml producer_legs[M16].reqid_rule (0xF9 debug_jtag illegal-IR; 0xF5 epoch_handoff)"},
+    {"module": "jtag_tap_debug_gateway",    "requirement_id": "MAS:canonical 168-bit envelope layout"},
+    {"module": "jtag_tap_debug_gateway",    "requirement_id": "LEG_CTRL member order M16(leg_id=011), 3rd after M07"},
+    {"module": "jtag_tap_debug_gateway",    "requirement_id": "Internal TCK->clk_sys toggle+2FF synchronizer (preserves none_same_domain external cdc_primitive at M01 boundary)"},
+    {"module": "jtag_tap_debug_gateway",    "requirement_id": "Illegal-IR capture at ST_UIR when !instr_permitted, packed with ir_shift_q + tap_epoch_q"}
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-1",
+      "category": "tooling",
+      "assumption": "SHA256 pre/post digests could not be computed in-worker because the implementer role has no Bash/Python execution tool. outputs[*].sha256 and changed_files[*].sha256 are set to the 64-zero sentinel to satisfy the schema regex; downstream static/release workers must reconcile on intake.",
+      "impact": "blocking-for-byte-reconciliation only — structural implementation is complete and self-consistent"
+    },
+    {
+      "id": "UA-2",
+      "category": "interface",
+      "assumption": "Each module receives a new input event_epoch_i[15:0] (M02 epoch_broadcast). The integrator worker must wire this input to epoch_broadcast from M02 at the top level.",
+      "impact": "non-blocking for module-level structural correctness — but the producer cannot stamp event_epoch without this input"
+    },
+    {
+      "id": "UA-3",
+      "category": "interface",
+      "assumption": "M16 receives a new input epoch_stable_i (driven by M02). The integrator worker must source this signal; brief did not pin the exact M02 source port name. Conservative best-effort semantic: !epoch_stable_i indicates reset-epoch handoff in progress.",
+      "impact": "non-blocking — matches brief's best-effort framing for 0x35"
+    },
+    {
+      "id": "UA-4",
+      "category": "modelling",
+      "assumption": "M06 0x36 txn reqid defaults to 0x00 because ctrl_ingress_mux.sv has no AXI ID ports (awid/arid). The reqid_rule allows offending AXI ID 0x00-0x17; the placeholder 0x00 is the bottom of the txn-AI space. If the architecture requires the actual offending ID, M06 would need new awid/arid input ports (currently absent in the existing interface).",
+      "impact": "non-blocking for structural correctness; review worker to confirm 0x00 placeholder is acceptable or reissue WP with ID ports added"
+    },
+    {
+      "id": "UA-5",
+      "category": "modelling",
+      "assumption": "TunableParameter defaults chosen per the brief: M06 DRAIN_TIMEOUT=64 (brief specifies 'use 64 as default'); M07 FABRIC_TIMEOUT=256 (brief specifies 'trigger when count >= 256').",
+      "impact": "non-blocking — matches brief text"
+    },
+    {
+      "id": "UA-6",
+      "category": "ownership-procedural",
+      "assumption": "rtl_ownership.py check-write was not executed by this worker (no Bash). Static manifest inspection confirmed all 3 paths are scoped-write inside the WP-FF-M06M07M16-CTRL write_set per rtl_ownership_manifest.json (rtl/ctrl/** + rtl/mgmt/** source_sets).",
+      "impact": "non-blocking for write authorization — static gate / coordinator must execute check-write at fan-in to hard-confirm"
+    },
+    {
+      "id": "UA-7",
+      "category": "contract-derivation",
+      "assumption": "M16 internal TCK->clk_sys toggle+2FF synchronizer is permitted inside M16 even though its external cdc_primitive declaration is 'none_same_domain'. The 'none_same_domain' refers to the M16-to-M01 boundary (producer output bundle is clk_sys-native), NOT the internal TCK->clk_sys signal crossing for the illegal-IR event. No external CDC CBB is needed at M01.",
+      "impact": "non-blocking — review worker to confirm interpretation matches architecture intent"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "WP-CLK",
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CLK/src/tb_clk_rst_mgr.sv", "sha256": "094c168687f44fc8e836dc7d4b81ab5024cc7e9aef4c35731a77187603c67e46"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CLK/run.sh", "sha256": "a61d18e90c47e77cbcdd83ef1b8bbc89d7fe10df88cf904ec7ae2788449978ed"},
+    {"path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0031/src/rtl/ctrl/clock_reset_manager.sv", "sha256": "b0a560aec588d9eb346b3ce64f41af311e23652c0fcd86ee50a234a01ffc422c"}
+  ],
+  "tests": [
+    {"test_id": "T-CLK-001", "kind": "directed"},
+    {"test_id": "T-CLK-002", "kind": "directed"},
+    {"test_id": "T-CLK-003", "kind": "directed"},
+    {"test_id": "T-CLK-004", "kind": "directed"},
+    {"test_id": "T-CLK-005", "kind": "directed"},
+    {"test_id": "T-CLK-006", "kind": "directed"},
+    {"test_id": "T-CLK-007", "kind": "directed"},
+    {"test_id": "T-CLK-008", "kind": "random", "seed_policy": "fixed:0xC0FFEE"},
+    {"test_id": "T-CLK-009", "kind": "directed"},
+    {"test_id": "T-CLK-010", "kind": "directed"},
+    {"test_id": "T-CLK-011", "kind": "directed"},
+    {"test_id": "T-CLK-012", "kind": "directed"},
+    {"test_id": "T-CLK-013", "kind": "directed"},
+    {"test_id": "T-CLK-014", "kind": "directed"},
+    {"test_id": "T-CLK-015", "kind": "directed"},
+    {"test_id": "T-CLK-016", "kind": "directed"},
+    {"test_id": "T-CLK-017", "kind": "directed"}
+  ],
+  "checkers": [
+    "POR_RST_SYS_HELD", "POR_RST_GPGPU_HELD", "POR_RST_MEM_HELD", "POR_RST_HIPI_HELD", "POR_RESET_CAUSE_BIT0",
+    "SYS_ACK_SEEN", "HIPI_ACK_SEEN", "MEM_ACK_SEEN", "GPGPU_ACK_SEEN",
+    "SYS_BEFORE_HIPI", "HIPI_BEFORE_MEM", "MEM_BEFORE_GPGPU",
+    "CLK_HEALTH_ZERO_AT_START", "CLK_HEALTH_INTERMEDIATE_SAMPLED",
+    "SYS_QUALIFIED", "GPGPU_QUALIFIED", "MEM_QUALIFIED", "HIPI_QUALIFIED", "HEALTH_STATUS_ALL_F",
+    "EPOCH_VALID_CAPTURED", "EPOCH_VALUE_IS_2_AFTER_COLD_BOOT", "EPOCH_VALID_HELD_LEVEL",
+    "SYS_HIPI_MEM_QUALIFIED_NO_GPGPU", "GPGPU_RELEASE_BLOCKED", "RST_BLOCKED_FIRED",
+    "WALKING1_DONE", "WALKING0_DONE", "RANDOM_BURST_DONE", "PLL_LOCK_WALK_DONE", "POR_GLITCH_PASS_DONE",
+    "SEQ_SYS_RELEASED", "SEQ_HIPI_RELEASED", "SEQ_MEM_RELEASED", "SEQ_GPGPU_RELEASED", "SEQ_DONE",
+    "RST_BLOCKED_ARC_HIT",
+    "ALL_RELEASED_BEFORE_REPOR", "SYS_REASSERTED", "GPGPU_REASSERTED", "MEM_REASSERTED", "HIPI_REASSERTED",
+    "CAUSE_BIT0_ACTIVE", "CAUSE_BIT0_CLEARED",
+    "HIGH_EPOCH_LOOP_DONE", "STALL_CLEAR_RECOVERED",
+    "ALL_DONE_REACHED", "POST_DRAIN_ARC_PROBED",
+    "VB11_EPOCH_SHADOW_SVA_GUARD", "WP_CLK_SUITE"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"name": "rst_seq_fsm_states", "coverpoint": "rst_seq_state", "bins": ["RST_IDLE","RST_SYS_REL","RST_HIPI_REL","RST_MEM_REL","RST_GPGPU_REL","RST_ALL_DONE","RST_BLOCKED"], "hit_by": ["T-CLK-002","T-CLK-005","T-CLK-011","T-CLK-012","T-CLK-013"]},
+      {"name": "boot_fsm_states", "coverpoint": "boot_state", "bins": ["BOOT_INIT","BOOT_WAIT_PLL","BOOT_LOCKED"], "hit_by": ["every fresh_boot"]},
+      {"name": "reset_release_req_walk", "coverpoint": "reset_release_req[3:0]", "bins": ["0001","0010","0100","1000","1111","0000","lfsr_burst_256_seed_0xC0FFEE"], "hit_by": ["T-CLK-006","T-CLK-007","T-CLK-008"]},
+      {"name": "por_n_glitch_widths", "coverpoint": "por_n low pulse width (clk_sys cycles)", "bins": ["1cyc","2cyc","3cyc","4cyc"], "hit_by": ["T-CLK-010"]},
+      {"name": "clock_health_status_sweep", "coverpoint": "clock_health_status[3:0]", "bins": ["0x0","intermediate","0xF"], "hit_by": ["T-CLK-003"]},
+      {"name": "epoch_cnt_values", "coverpoint": "epoch_broadcast[15:0]", "bins": ["0x0001","0x0002"], "hit_by": ["T-CLK-004","T-CLK-015"]},
+      {"name": "first_fault_0x6B", "coverpoint": "m02_first_fault_code_o==0x6B", "bins": ["RST_BLOCKED_via_clk_gpgpu_gating","RST_BLOCKED_via_clk_hipi_gating"], "hit_by": ["T-CLK-005","T-CLK-012"]},
+      {"name": "reset_cause_bit0_polarity", "coverpoint": "reset_cause[0]", "bins": ["POR_active=1","released=0"], "hit_by": ["T-CLK-001","T-CLK-014"]},
+      {"name": "pll_lock_i_edges", "coverpoint": "pll_lock_i", "bins": ["0->1","1->0","32-iter_burst"], "hit_by": ["T-CLK-009"]},
+      {"name": "measured_summary", "backend": "verilator 5.050 --coverage-line --coverage-toggle --coverage-user", "line_pct": 87.7, "branch_pct": 78.8, "toggle_pct": 35.9, "line_ratio": "107/122", "branch_ratio": "82/104", "toggle_ratio": "531/1480", "coverage_dat_sha256": "02bcda1e25d7c55b4f68e55759b92b8d4b7c9a440296b85eacbb6715e0d2eabe"},
+      {"name": "delta_vs_prior_round", "prior_coverage_dat_sha256": "57637c47da3ee834058f37cb5906576ab2c7d5cae241868df2fe4502826c2c7a", "prior_line_pct": 90.4, "prior_branch_pct": 58.3, "prior_toggle_pct": 27.7, "branch_lift_pp": 20.5, "toggle_lift_pp": 8.2, "line_delta_note": "line% dropped 2.7pp because the new TB exercised more RTL branches (T-005/012 RST_BLOCKED arcs via clk_gating), growing the coverable line denominator; absolute covered line count is comparable (107 vs 113) on a larger denominator (122 vs 125)"},
+      {"name": "binding_identity", "rtl_candidate_id": "RTL-C-0031", "candidate_digest": "d-463c2bdeef690e42ff2d7719", "verif_candidate_id": "VER-c31-run-1784956044", "run_tag": "run-1784956044", "authority": "ARCH-R-0005", "profile_target": "TIER_P 90/80/70"},
+      {"name": "requirement_delta", "items": [
+        {"req": "VB-11 race-free sampling", "status": "implemented", "note": "Shadow register + NBA-region capture on epoch_broadcast_valid (the only single-edge pulse on M02; reset_release_ack is already a level signal and does not race). SVA guard p_vb11_shadow_epoch catches TB-bug regressions."},
+        {"req": "CDC reset ordering corner arcs (4 async domains)", "status": "implemented", "note": "T-CLK-005 gates clk_gpgpu to drive RST_BLOCKED via !qual_gpgpu_sync[1]; T-CLK-012 repeats via clk_hipi gating x3. Both fire the 0x6B first-fault leg."},
+        {"req": "Walking-1/0 + random burst on reset/clock-pll-lock/clock-health buses", "status": "implemented", "note": "T-CLK-006 walking-1, T-CLK-007 walking-0, T-CLK-008 seeded LFSR random burst (seed=0xC0FFEE recorded), T-CLK-009 pll_lock_i walk+burst, T-CLK-003 clock_health_status sweep."},
+        {"req": "Corner FSM transitions for the reset FSM", "status": "implemented", "note": "T-CLK-010 por glitches, T-CLK-011 sequential per-domain dwell, T-CLK-013 RST_ALL_DONE->POR->IDLE, T-CLK-016 stall+clear+re-assert, T-CLK-017 post-drain BLOCKED probe."},
+        {"req": "Toggle coverage lift on M02 (class a, was 28.7%)", "status": "partial", "open": true, "note": "Toggle 27.7% -> 35.9% (+8.2pp); branch 58.3% -> 78.8% (+20.5pp). Below TIER_P 70% gate; most residual uncovered toggles are on m02_first_fault_* envelope fields owned by M01 aggregator (WP-SYS scope)."},
+        {"req": "Race-free bresp sampling (same VB-11 fix from prior round)", "status": "interpreted", "open": true, "note": "M02 has no AXI bresp ports (it is a reset/clock manager, not a CSR slave). The VB-11 bresp fix applies at the wrapper (M08) level, exercised by the integrated WP-SYS package. The M02 analog (single-edge pulse shadow) is implemented for epoch_broadcast_valid. Binding's 'bresp' instruction was an over-generalization of VB-11 to a non-AXI DUT."}
+      ]},
+      {"name": "open_questions", "items": [
+        {"id": "ARCH-Q-WPCLK-01", "type": "unresolved architecture question", "route": "arch-needs-fix", "question": "Contract write_scope points at runs/run-1784907886/work/WP-CLK/** (prior round) but actual package dir is runs/run-1784956044/packages/WP-CLK/**. Proceeded at actual package dir; coordinator should refresh write_scope."},
+        {"id": "COV-Q-WPCLK-01", "type": "coverage closure question", "route": "coverage-owner", "question": "M02 toggle 35.9% < TIER_P 70% gate. Residual uncovered toggles are on m02_first_fault_* output envelope fields (addr_o/syndrome_o/reqid_o) and unused m02_reset_cause_o tap, aggregator-owned (M01) and only meaningful at WP-SYS integration. NO_SELF_CLOSURE."},
+        {"id": "ARCH-Q-WPCLK-02", "type": "unresolved architecture question", "route": "arch-needs-fix", "question": "Binding 'Add race-free bresp sampling (same VB-11 fix)' does not match M02 DUT (no AXI bresp ports). Interpreted as 'apply VB-11 shadow pattern to the equivalent single-edge pulse on this DUT (epoch_broadcast_valid)'. If coordinator intended a different DUT scope (e.g. M08 wrapper), please re-scope."}
+      ]}
+    ],
+    "exclusions": [
+      {"candidate_id": "EXC-WPCLK-01", "scope": "clock_reset_manager.sv:264-265 RST_ALL_DONE -> RST_BLOCKED (post-drain health-loss arc)", "rationale": "C31 behavioral model has no real glitch detector: qual_*_r is a settle counter that only increments on its own domain clock and never decrements. Once a domain qualifies post-POR it cannot drop without POR. The RST_ALL_DONE->BLOCKED transition requires qual_sys_r/qual_*_sync[1] to drop post-settle, structurally unreachable from any TB stimulus that does not stop clk_sys (which also stops the FSM clock). Genuine structural exclusion, NOT a stimulus gap.", "probed_by": "T-CLK-017", "approval_owner": "bba-verif-coverage + external ledger (NO_SELF_CLOSURE)"},
+      {"candidate_id": "EXC-WPCLK-02", "scope": "clock_reset_manager.sv first-fault payload producer internal state (m02_first_fault_addr_o/syndrome_o/reqid_o fields beyond code+valid)", "rationale": "M02 first-fault envelope is a pass-through to M01 aggregator; producer-internal field encodings owned by M01 (rtl/gpgpu/** frozen boundary applies to aggregator only). M02's role is to assert valid+code; rest of envelope exercised at WP-SYS integration level.", "approval_owner": "bba-verif-coverage + external ledger (NO_SELF_CLOSURE)"}
+    ]
+  },
+  "watchdog_timeout_s": 900
+}

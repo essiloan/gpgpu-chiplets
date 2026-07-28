@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "retrieval_manifest",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "policy": "LOCAL_ONLY, grep-based, JOB_SCOPED, evidence-only (authority_effect=none, §12.2)",
+  "slices_by_package": {
+    "wp-coverage-scope-C31": [
+      {"path": "wiki/lessons/verification/toggle-coverage-structural-ceiling-on-wide-datapath-behavioral-m.md", "class": "lesson", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "toggle structural-ceiling on wide-datapath + behavioral-model precedent — CARRIED from C9"},
+      {"path": "wiki/lessons/verification/threshold-vs-reachability-counter-bug-class-deadline-param-must.md", "class": "lesson", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "threshold vs reachability distinction (ceiling downgrade discipline) — CARRIED"},
+      {"path": "wiki/lessons/verification/lesson_body_pattern_threshold_reachability.md", "class": "lesson", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "reachability-vs-threshold pattern body — CARRIED"},
+      {"path": "wiki/verification/flow/verification-evidence-directory-and-report-contract.md", "class": "pattern", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "coverage-signoff evidence/report contract patterns — CARRIED"},
+      {"path": "wiki/verification/lint/lint-synthesizable-subset-and-verilator-readiness-gate.md", "class": "pattern", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "synthesizable-subset / synthesis-boundary criteria — CARRIED"},
+      {"path": "wiki/lessons/verification/dram-formal-via-control-equivalent-storage-abstraction-induction.md", "class": "lesson", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "M15 COI / control-equivalent storage abstraction (store_q exclusion basis) — CARRIED"},
+      {"path": "wiki/lessons/rtl/rtl-stale-evidence-envelope-fanin.md", "class": "lesson", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "stale-evidence discipline — applies to C9->C31 re-binding (treat C9 coverage evidence as stale for C31)"},
+      {"path": ".claude/references/knowledge_source_policy.md", "class": "reference", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "source governance — evidence not authority"}
+    ],
+    "wp-coverage-static-gate-C31": [
+      {"path": "wiki/physical-design/signoff-checklists/architecture-to-physical-handoff-checklist.md", "class": "pattern", "last_verified": "2026-07-25T00:00:00+00:00", "authority_effect": "none", "exists": true, "note": "tiered-signoff / handoff precedent — CARRIED"}
+    ],
+    "wp-coverage-review-C31": []
+  },
+  "note": "empty slice for wp-coverage-review-C31 recorded intentionally (fan-in review reads contract+static evidence, no external knowledge). Slices are CARRIED from C9 with last_verified updated to the C31 round date."
+}

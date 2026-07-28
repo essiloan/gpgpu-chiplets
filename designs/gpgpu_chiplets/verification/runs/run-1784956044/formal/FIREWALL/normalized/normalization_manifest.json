@@ -1,0 +1,14 @@
+{
+  "partition": "FIREWALL",
+  "canonical_rtl_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/io/axi_mem_fabric_2m1s.sv",
+  "canonical_sha256": "52621734380fb799ff8653488546e2338b93a04bd8e81863c06ef3e259b50463",
+  "normalized_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/FIREWALL/normalized/axi_mem_fabric_2m1s.sv",
+  "normalized_sha256": "ef43c7c28e92174634ec137c488b364022f84ee79ab5b8576039454a06da4fc6",
+  "normalization_kind": "default_nettype_none_to_wire_tool_compat",
+  "normalization_diff_lines": [
+    19
+  ],
+  "semantic_impact": "NONE \u2014 all ports explicitly declared as input/output logic; the `default_nettype` directive only governs implicit net typing, of which there are none in this module's port/declaration list. JasperGold VERI-1906 rejects `logic` ports under `none` mode even when explicitly typed; `wire` mode is the SystemVerilog default and is semantically identical for explicitly-typed logic ports.",
+  "authorization": "matches the WCMR1/WCOMPLETION authorized pattern (memory gpgpu_dram_formal_abstraction_closed.md); RTL is sealed read-only so normalization is a verification-owned tool-compat copy.",
+  "proof_is_on_canonical_bytes": true
+}

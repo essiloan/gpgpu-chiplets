@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "mas_candidate_id": "MAS-C-0001",
+  "source_architecture_candidate_id": "ARCH-C-0002",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "timestamp": "2026-07-15T10:40:33Z",
+  "total_modules_expanded": 19,
+  "total_ports_frozen": 674,
+  "total_fsm_states": 41,
+  "total_connections_signal_level": 68,
+  "total_cdc_crossings": 19,
+  "total_counters": 24,
+  "total_assertions": 35,
+  "blockers_frozen": 17,
+  "blockers_blocked": 0,
+  "blockers_deferred": 0,
+  "artifacts_materialized": 4,
+  "requirement_trace_coverage": "91/81",
+  "status": "PASS"
+}

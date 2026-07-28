@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784845705",
+  "tests": [
+    {
+      "test_id": "WP-CLK-T01-cold-boot-reset-order",
+      "kind": "directed",
+      "seed_policy": "fixed:49181",
+      "watchdog_cycles": 60000,
+      "scope": "M02 cold-boot reset release order + epoch advance"
+    },
+    {
+      "test_id": "WP-CLK-T02-pll-never-lock-fault",
+      "kind": "directed",
+      "seed_policy": "fixed:70658",
+      "watchdog_cycles": 60000,
+      "scope": "M02 PLL_LOCK_DEADLINE first-fault 0x65 (deferred to full regression window)"
+    },
+    {
+      "test_id": "WP-CLK-T03-m09-async-fifo-cdc-roundtrip",
+      "kind": "directed",
+      "seed_policy": "fixed:655761",
+      "watchdog_cycles": 4000,
+      "scope": "M09 5-channel async-FIFO CDC write+read roundtrip"
+    },
+    {
+      "test_id": "WP-CLK-T04-m13-cdc20-toggle-handshake",
+      "kind": "directed",
+      "seed_policy": "fixed:790048",
+      "watchdog_cycles": 4000,
+      "scope": "M13 CDC-20 policy transfer toggle handshake, 3 updates"
+    },
+    {
+      "test_id": "WP-CLK-T05a-m08-fire-admitted-okay",
+      "kind": "directed",
+      "seed_policy": "fixed:433893",
+      "watchdog_cycles": 2000,
+      "scope": "VB-04 sub-case (a): launch_gate=1 & gpu_busy_sync[1]=0 & db_req_vld=0 -> OKAY (0b00). Isolates the all-clear admitted-fire path."
+    },
+    {
+      "test_id": "WP-CLK-T05b-m08-fire-slverr-dbreq-inflight",
+      "kind": "directed",
+      "seed_policy": "fixed:433894",
+      "watchdog_cycles": 2000,
+      "scope": "VB-04 sub-case (b): launch_gate=1 & db_req_vld=1 (in-flight launch) -> SLVERR (0b10). Isolates the db_req_vld qualifier."
+    },
+    {
+      "test_id": "WP-CLK-T05c-m08-fire-slverr-gpu-busy",
+      "kind": "directed",
+      "seed_policy": "fixed:433895",
+      "watchdog_cycles": 2000,
+      "scope": "VB-04 sub-case (c): launch_gate=1 & gpu_busy_sync[1]=1 & db_req_vld=0 -> SLVERR (0b10). Isolates the gpu_busy qualifier with db_req_vld confirmed clear."
+    },
+    {
+      "test_id": "WP-CLK-T05d-m08-fire-slverr-gate-closed",
+      "kind": "directed",
+      "seed_policy": "fixed:433896",
+      "watchdog_cycles": 2000,
+      "scope": "VB-04 sub-case (d): launch_gate=0 -> SLVERR (0b10) regardless of gpu_busy/db_req_vld. Fail-closed gate."
+    },
+    {
+      "test_id": "WP-CLK-T06-m04-firewall-default-deny-polarity",
+      "kind": "directed",
+      "seed_policy": "fixed:990209",
+      "watchdog_cycles": 8000,
+      "scope": "M04 security_policy_agent default-deny polarity: POR/LOCKED -> deny=1; compat_pass -> deny=0 + apertures open (REV-001)"
+    },
+    {
+      "test_id": "WP-CLK-T07-m09-reset-skew-cdc-robustness",
+      "kind": "directed",
+      "seed_policy": "fixed:385033",
+      "watchdog_cycles": 4000,
+      "scope": "M09 reset-skew CDC robustness: async assert rst_mem_n with skew mid-transaction; no X / no lockup (CDC-19/CDC-20)"
+    }
+  ],
+  "checkers": [
+    "tb_wp_clk scoreboard (inline BB_CHECK markers per test, no UVM)",
+    "m08_csr_write AXI4-Lite write driver + bresp sampler (TB-side, finite 500-cycle watchdog)",
+    "do_csr_write DBG monitor (VB-04): probes gpgpu_subsystem_wrapper internal b_resp_csr next-value",
+    "sub_check/sub_end per-sub-case verdict emitter (independent per T05a..T05d)"
+  ],
+  "coverage_coverpoints": [
+    {
+      "coverpoint": "cp_reset_release_ack[3:0]",
+      "bin_count": 5,
+      "module": "M02 clock_reset_manager"
+    },
+    {
+      "coverpoint": "cp_boot_state",
+      "bin_count": 4,
+      "module": "M02 clock_reset_manager"
+    },
+    {
+      "coverpoint": "cp_rst_seq_state",
+      "bin_count": 7,
+      "module": "M02 clock_reset_manager"
+    },
+    {
+      "coverpoint": "cp_first_fault_code",
+      "bin_count": 4,
+      "module": "M02 clock_reset_manager"
+    },
+    {
+      "coverpoint": "cp_m08_launch_admission",
+      "bin_count": 4,
+      "module": "M08 gpgpu_subsystem_wrapper CSR 0x050"
+    },
+    {
+      "coverpoint": "cp_m09_cdc_roundtrip",
+      "bin_count": 5,
+      "module": "M09 gpgpu_mem_cdc_bridge"
+    },
+    {
+      "coverpoint": "cp_m13_toggle_handshake",
+      "bin_count": 2,
+      "module": "M13 hipi_ctrl_cdc_bridge"
+    },
+    {
+      "coverpoint": "cp_m04_firewall_polarity",
+      "bin_count": 5,
+      "module": "M04 security_policy_agent"
+    }
+  ],
+  "coverage_bins_total": 36,
+  "coverage_exclusion_candidates": [
+    {
+      "target": "rtl/gpgpu/** (285 frozen Ventus core files)",
+      "reason": "FROZEN_CORE_READ_ONLY \u2014 outside WP-CLK denominator per gpgpu policy \u00a72/\u00a716.4"
+    },
+    {
+      "target": "rtl/dram/** (M14/M15 DRAM stack)",
+      "reason": "Outside WP-CLK scope \u2014 covered by WP-DRAM (authorized-write owner)"
+    },
+    {
+      "target": "M02 PLL_LOCK_DEADLINE full-window fault",
+      "reason": "deadline_500k_cycles not reached in local self-test; deferred to full regression per T02"
+    }
+  ],
+  "sva_properties": [
+    {
+      "name": "m08_launch_gate_fail_closed",
+      "scope": "gpgpu_subsystem_wrapper.sv:230 predicate",
+      "status": "covered-by-directed-T05a..T05d"
+    },
+    {
+      "name": "m02_reset_release_order",
+      "scope": "sys<hipi<mem<gpgpu",
+      "status": "covered-by-T01"
+    },
+    {
+      "name": "m04_default_deny_polarity",
+      "scope": "POR/LOCKED->deny, compat->release",
+      "status": "covered-by-T06"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CLK/src/gpu_stub.sv",
+      "sha256": "85acc65549e5853991ab895e7e39ee4239237e5b8336c2f8cfdc21907176d45f"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CLK/src/tb_wp_clk.sv",
+      "sha256": "d1d290f5440432ae7e9ff837a68fb5650701c2be1a4a0737d2a8e03b0f32e918"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CLK/src/wp_clk_coverage.sv",
+      "sha256": "80f936953e8ded7b4201bfc18b388fdd5f44193c6daf1516f5a858d9f4efd62f"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CLK/src/wp_clk_filelist.f",
+      "sha256": "10b8f12e3338f72ff9fa5f513ae7659e7e593950064e2ebc12f9413823167517"
+    }
+  ]
+}

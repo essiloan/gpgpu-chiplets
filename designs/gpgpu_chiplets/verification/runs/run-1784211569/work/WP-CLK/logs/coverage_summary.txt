@@ -1,0 +1,7 @@
+Coverage Summary:
+  line      : 95.1% ( 98/103)
+  toggle    : 68.8% (260/378)
+  branch    : 59.1% (130/220)
+  expr      : 71.0% (103/145)
+  fsm_state : 0.0% (  0/  0)
+  fsm_arc   : 0.0% (  0/  0)

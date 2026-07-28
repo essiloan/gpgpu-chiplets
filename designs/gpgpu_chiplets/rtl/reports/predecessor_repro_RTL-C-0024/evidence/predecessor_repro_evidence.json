@@ -1,0 +1,81 @@
+{
+  "schema_note": "predecessor-repro evidence (not the rtl_static_report.json); durable trace for RTL-C-0024 fix round",
+  "candidate_id": "RTL-C-0024",
+  "candidate_digest": "d-c41620823116b72754c5ae07",
+  "source_binding": "sealed candidate-local bytes (designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/**) \u2014 NO worktree, NO live rtl/",
+  "tb_binding": "run-1784733702 WP-SYS E2E TB (immutable verification run, read-only)",
+  "tool": {
+    "name": "verilator",
+    "realpath": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "version": "Verilator 5.050 2026-07-01",
+    "gcc_toolset": "/opt/rh/gcc-toolset-13/enable",
+    "flags": "--binary --timing -CFLAGS -fcoroutines -Wno-fatal --coverage-line --coverage-toggle --coverage-user -j 4",
+    "watchdog": "125us / sim_time_fs=124999000000"
+  },
+  "compile": {
+    "command_inner_sha256": "bdbfaa98ea1bd8764b5390f03056a8654473f80c8d0e1a292dff6f2ce5f65cda",
+    "rc": 0,
+    "timed_out": false,
+    "terminating_signal": null,
+    "duration_s": 11.447,
+    "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0024/job_logs/job_logs/PREDECESSOR-REPRO-RTL-C-0024-COMPILE.stdout.log",
+    "stdout_sha256": "0be4c3789ccc5c1765255dc13c99642e7c5df4bca174ea9b047108204aad4b78",
+    "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0024/job_logs/job_logs/PREDECESSOR-REPRO-RTL-C-0024-COMPILE.stderr.log",
+    "stderr_sha256": "d4480acb3e4dabd97948748be08cd71a1029c8ba53734df2736b1d80d67a2dee",
+    "vsys_binary": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0024/build/vsys",
+    "vsys_sha256": "12b9b2e52bc61554b31b64092d909ef18f05c019014ffb0a64049d526b646eab"
+  },
+  "sim": {
+    "command_inner_sha256": "c3f5e578bda8169455abd5ddeef5f9c4f74b5052c0fc47932d5fd53e0f370f95",
+    "rc": 0,
+    "timed_out": false,
+    "terminating_signal": null,
+    "duration_s": 5.006,
+    "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0024/job_logs/job_logs/PREDECESSOR-REPRO-RTL-C-0024-SIM.stdout.log",
+    "stdout_sha256": "0e2e3fd3de312a293cda13acc534ac5a59934f4823fb5baaace15482cfdb928c",
+    "preserved_trace": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/predecessor_repro_RTL-C-0024/evidence/predecessor_fail_trace.log",
+    "preserved_trace_sha256": "0e2e3fd3de312a293cda13acc534ac5a59934f4823fb5baaace15482cfdb928c"
+  },
+  "reproduced_markers": {
+    "E2E_COLD_BOOT_ALL_RESETS_RELEASED": "FAIL sys=0 hipi=0 mem=0 gpgpu=0",
+    "E2E_COLD_BOOT_RESET_ORDER_SYS_FIRST": "FAIL epoch=0x0000",
+    "E2E_COLD_BOOT_EPOCH_VALID": "FAIL epoch_valid=0 epoch=0x0000",
+    "E2E_DECODE_EXEC_DRAM_INIT_DONE": "FAIL",
+    "E2E_DRAIN_CANCEL_RESET_RE_RELEASED": "FAIL sys=0 mem=0",
+    "E2E_DRAIN_CANCEL_RESET_EPOCH_ADVANCED": "FAIL epoch_before=0x0000 epoch_after=0x0000",
+    "total_errors": 6,
+    "verdict": "fail",
+    "epoch_broadcast_valid": 0,
+    "boot_status": "0x00"
+  },
+  "marker_parity_vs_run_1784733702": "IDENTICAL (BB_CHECK/total_errors/verdict lines byte-identical)",
+  "orphan_count": 0,
+  "rtl_source_digests": {
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/cbb/rtl/gpgpu_chiplets_cbb.sv": "89af4cd877ab4cdf512ae43ffab6074ebf70698d3883f768401ad40e2fb66471",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/clock_reset_manager.sv": "42b1c00c26534bba563f2a467ffad90ca17285f0f47fa599009dc7b29f250a68",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/security_policy_agent.sv": "cfadae3435be32327710737b44201c5a079dcf32505bbe194d91033335e9a312",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/local_system_controller.sv": "0464bab7e275678e1fec69cba2e4b30b4b98655494c13b03e40f3c9700567871",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/system_csr.sv": "11438afd7d319dcc3c982fbe91c19111927614c95a7ca28746ab8b4c9e1da2b8",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/ctrl_ingress_mux.sv": "73c6a0604ee5271fccb32dd6efdf182d05bb16fcc15d03fd870b12f992725a99",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/axil_ctrl_fabric_1m2s.sv": "1c12a3e1faa5e7cb0811581dc1d5f8fd8e05f319eb30786adbc6db9d4acce38b",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv": "c068d9dc6ac605089c939bf76bb7f867a65641390a5c2c47bd4f6f4a6bd3b3d6",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/gpgpu_mem_cdc_bridge.sv": "6cd4468cbc8915b91791679ab5b14b62b4c39239903bde072d7dc9a4c5c362b1",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/ctrl/hipi_ctrl_cdc_bridge.sv": "dc4284d20dcd3f9d1d3ba4abdca3c0e62227a7f83257573e9fc6a6c3bda7d95e",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/io/axi_mem_fabric_2m1s.sv": "d0848cb639de8a7e11869d3a6e34e5f99d6e800676671e1c0b5f0d574f06a91f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/io/hipi_endpoint.sv": "7c2aabf1d568a8f336040f1f1a4b29361b34fc5fc6c7aa0aabbe9fb2c1d69fbf",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/io/hipi_mem_cdc_bridge.sv": "17fa49642ec9126e50226c75bd775d4865c5f0f31a2aaabfd74c98f61513ca2e",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/dram/dram_stack_controller.sv": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/dram/dram_stack_blackbox.sv": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/dft/dft_scan_mbist_controller.sv": "3ad0c67c538125f18388a479eb2e997fdef0a48bbb9dc75cea703aaf9dca4e75",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/dft/multidie_stack_test_wrapper.sv": "8af7ef24238a529a55f83bc590c06547c6cced232b9015e29b3655c4bb6e899f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/mgmt/jtag_tap_debug_gateway.sv": "6d3d74989f574410787a19124724308e339f9d3953f50fd20c9902428c9d5668",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/src/rtl/top/gpgpu_chiplet_top.sv": "92995f57d3d281c495bd5668e8f61f5f0e08390674dc13bad9ec81e9b867be53"
+  },
+  "tb_source_digests": {
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-SYS/src/gpu_stub.sv": "abd2882fca45f03e25169305fd423120fe46b4f42dc0613a03bf84fed6c9f3d4",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-SYS/src/ff_conservation_checker.sv": "42758ab8bd35e658a894a9b2244653ddf90ac4bac8dbd81279d2608d0d9b2e14",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-SYS/src/tb_wp_sys_e2e.sv": "68e371bed6c5cc2394936c90003d3a645bd4bb3ea6b450a9c084fd8fd990d9a2"
+  },
+  "typed_status": "fail",
+  "evidence_grade": "compile-elaborated"
+}

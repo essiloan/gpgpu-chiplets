@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CLK/src/tb_clk_rst_mgr.sv",
+      "sha256": "05c9f8d2f80056bd8004c188972ee1fc52f6ca643ebfdd682c8ebff3902bde9e"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CLK/src/clk_rst_sva_bind.sv",
+      "sha256": "e1e9a0f20a3f262d4e9c2d35947a54f4811be59fc8d25c98250c65921325fbb5"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CLK/run_build.py",
+      "sha256": "4e9b03a62f3a00cff230fd2864adca341df107b985ab625c33d2b10bfda8ee8a"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/clock_reset_manager.sv",
+      "sha256": "d934230b379f9ab011bbf71d14500212ad146501b854aecc58f8e6948d7edacb"
+    }
+  ],
+  "tests": [
+    {"test_id": "T-CLK-001", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-002", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-003", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-004", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-005", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-006", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-007", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-008", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-009", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-010", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-011", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-012", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-013", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-014", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-015", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "T-CLK-016", "kind": "directed", "seed_policy": "fixed"}
+  ],
+  "checkers": [
+    "tb_clk_rst_mgr.sb_epoch_valid_pulses",
+    "tb_clk_rst_mgr.sb_reset_order_violations",
+    "tb_clk_rst_mgr.a_por_holds_resets",
+    "tb_clk_rst_mgr.a_epoch_valid_onecycle",
+    "tb_clk_rst_mgr.a_ack_onehot0",
+    "clk_rst_sva_bind.a_cdc01",
+    "clk_rst_sva_bind.a_cdc02",
+    "clk_rst_sva_bind.a_cdc03",
+    "clk_rst_sva_bind.a_cdc04",
+    "clk_rst_sva_bind.a_cdc05",
+    "clk_rst_sva_bind.a_cdc06",
+    "clk_rst_sva_bind.a_cdc07",
+    "clk_rst_sva_bind.a_cdc08",
+    "clk_rst_sva_bind.a_cdc09"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"name": "tb.u_dut.line", "measured": 30, "total": 31, "pct": 96.8},
+      {"name": "tb.u_dut.branch", "measured": 28, "total": 28, "pct": 100.0},
+      {"name": "tb.u_dut.toggle", "measured": 202, "total": 276, "pct": 73.2},
+      {"name": "tb.u_dut.expr", "measured": 47, "total": 50, "pct": 94.0},
+      {"name": "cg_ack (4 ack bits + none)", "measured": 5, "total": 5, "pct": 100.0},
+      {"name": "cg_health_status.zero", "measured": 1, "total": 1, "pct": 100.0},
+      {"name": "cg_health_status.all_set", "measured": 1, "total": 1, "pct": 100.0},
+      {"name": "cg_health_status.partial[*]", "measured": 2, "total": 14, "pct": 14.3}
+    ],
+    "exclusions": [
+      {"id": "EXC-FROZEN-GPGPU-CORE", "scope": "Frozen GPGPU core (287 modules under rtl/gpgpu/**)"},
+      {"id": "EXC-WP-CLK-DENOM-RTL-OUTSIDE-M02", "scope": "All RTL outside rtl/ctrl/clock_reset_manager.sv"},
+      {"id": "EXC-WP-CLK-HEALTH-INTERMEDIATE-ORDERINGS", "scope": "cg_health_status.partial[3..13] (13 of 14 intermediate orderings)", "rationale": "OPEN coverage gap (not closed; routed to bba-verif-coverage). NOT self-authorized."}
+    ]
+  },
+  "watchdog_timeout_s": 600
+}

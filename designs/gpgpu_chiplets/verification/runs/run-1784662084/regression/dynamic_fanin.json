@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784662084",
+  "rtl_candidate_id": "RTL-C-0021",
+  "verif_candidate_id": "VER-C-RTL-C-0021",
+  "expected_partitions": [
+    "WP-CLK",
+    "WP-CTRL",
+    "WP-COMPUTE",
+    "WP-DRAM",
+    "WP-LINK",
+    "WP-SYS"
+  ],
+  "observed_partitions": [
+    "WP-CLK",
+    "WP-CTRL",
+    "WP-COMPUTE",
+    "WP-DRAM",
+    "WP-LINK",
+    "WP-SYS"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicates": [],
+  "stale": [],
+  "jobs_total": 17,
+  "jobs_pass": 15,
+  "jobs_fail": 2,
+  "jobs_unknown": 0,
+  "coverage_dbs_present": 16,
+  "candidate_bound": true,
+  "dynamic_quality_verdict": "partial_with_adjudicated_tb_model_bug",
+  "fails_adjudicated_as_tb_model_bug": 3,
+  "fails_adjudicated_as_rtl_functional_bug": 0,
+  "rtl_needs_fix_routed": 0,
+  "valid": false,
+  "validity_exceptions": [
+    "partial_dynamic: 2/17 jobs FAIL \u2014 both TB-model/stimulus debt; 0 RTL functional bug; 0 rtl-needs-fix routed"
+  ]
+}

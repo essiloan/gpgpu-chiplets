@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_static_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": "RTL-C-0021-seal-only",
+  "stage": "static",
+  "worker": "bba-rtl-static",
+  "status": "fail",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-21T18:48:55Z",
+  "ended_at": "2026-07-21T18:50:15Z",
+  "rtl_candidate_id": "RTL-C-0021",
+  "attempt": {
+    "stage_attempt": 1,
+    "design_iteration": 0
+  },
+  "input_ids": {
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "work_package_id": "RTL-C-0021-seal-only"
+  },
+  "inputs": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0021/manifest.json",
+      "sha256": "f319df0daf9ddf7ee765a84adc3e296dce099e4f3746c3fd156b56e6c6d4a0af"
+    }
+  ],
+  "outputs": [],
+  "findings": [
+    {
+      "id": "SLANG_FAIL_SOLE_DELTA",
+      "severity": "high",
+      "class": "rtl-needs-fix",
+      "owner": "rtl",
+      "tool": "slang",
+      "code": "SLANG_USE_BEFORE_DECL",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "line": 256,
+      "message": "slang 11.0.0 (compiler-grade SV) rc=5: identifier 'rsp_received_hipi' used before its declaration (declared at line 368). Sole-delta file of RTL-C-0021 is structurally rejected. Native stderr sha256=b74d0c363fe0d88a2d36d853d1c4be83087fca7a34c80834343731be240d972d.",
+      "contradicts_task_claim": "Task description said 'slang --lint-only rc=0 clean'; native evidence says rc=5 with 1 error. runner_status=pass is a false-green (\u00a74.5)."
+    },
+    {
+      "id": "DIRECTED_TB_STATIC_TREE_WATCHDOG",
+      "severity": "high",
+      "class": "evidence-conflict",
+      "owner": "rtl",
+      "tool": "directed-verilator",
+      "file": "designs/gpgpu_chiplets/rtl/static/RTL-C-0021/logs/job_logs/directed-tb-RTL-C-0021.stdout.log",
+      "message": "Directed TB invoked through the static-tree wrapper (invoke_run_directed.sh) reported BB_TEST_END tb_m13_mailbox_fsm FAIL watchdog_timeout at $finish 1ms. runner wrapper rc=0 is a FALSE-GREEN \u2014 the sim result inside is FAIL. A separate run in the M13_repro work-tree (work/sim_stdout.log, sha256=1a91519...) does show PASS 13/13, but the static-tree evidence envelope is the authoritative one for this report and it FAILS.",
+      "contradicts_task_claim": "Task description cited directed PASS 13/13; the static-tree envelope (the one bound to this worker) says FAIL watchdog_timeout."
+    },
+    {
+      "id": "FPV_RC1_TCL_HARNESS_BUG",
+      "severity": "medium",
+      "class": "tool-harness-bug",
+      "owner": "rtl",
+      "tool": "jaspergold",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/fpv_m13.tcl",
+      "line": 31,
+      "message": "FPV session exited rc=1. All 13 properties were determined (2 proven: P2_no_admit_during_inflight, P_gate_admission_req_mailbox_ready; 1 cex: P1_one_req_per_roundtrip with 8-cycle counterexample; 10/10 covers covered), then Tcl tried to overwrite an existing report file (ERROR EFL012: file already exists; consider -force). rc=1 is a harness scripting bug, not a formal verdict failure \u2014 but per FAIL_CLOSED, rc!=0 on the FPV driver forces partial (not pass).",
+      "contradicts_task_claim": "Task description said 'rc=0 PROVEN'; native envelope says rc=1."
+    },
+    {
+      "id": "MUTATION_M5_TB_MISSED_NOT_EQUIVALENT",
+      "severity": "low",
+      "class": "tb-coverage-gap",
+      "owner": "verification",
+      "tool": "mutation-suite",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/mutation_results.txt",
+      "message": "Mutation M5_overwrite_outstanding verdict in the native log is 'PASS(TB-missed)' \u2014 the TB failed to observe the mutation's effect, which is a TB-coverage gap, NOT a proof that M5 is semantically equivalent to the baseline. 6/6 applicable mutations were caught (M1/M2/M3/M4/M6/M7), but M5 remains a live coverage gap.",
+      "contradicts_task_claim": "Task description said 'M5_overwrite_outstanding UNOBSERVABLE / EQUIVALENT_MUTANT'; native log says PASS(TB-missed)."
+    },
+    {
+      "id": "TOOL_DISAGREEMENT_SLANG_VS_VERILATOR",
+      "severity": "medium",
+      "class": "evidence-conflict",
+      "owner": "rtl",
+      "tool": "slang-vs-verilator",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "message": "slang 11.0.0 flags use-before-declaration of 'rsp_received_hipi' (rc=5, 1 error); Verilator 5.050 accepts the same file under --lint-only -Wno-fatal (rc=0, 297 TIMESCALEMOD warnings, 0 errors). Verilator is more permissive on forward-reference of nets. The two tools disagree on a structural SV rule for the SAME file. The compiler-grade SV tool (slang) is the more authoritative verdict for SV legality; Verilator's pass cannot override it without explicit investigation. Routed as rtl-needs-fix for human adjudication."
+    }
+  ],
+  "failure": {
+    "class": "rtl-needs-fix",
+    "code": "SLANG_FAIL_SOLE_DELTA",
+    "owner": "rtl"
+  },
+  "change_request": {
+    "kind": "rtl-needs-fix",
+    "target_owner": "rtl",
+    "rationale": "RTL-C-0021 sole-delta file hipi_ctrl_cdc_bridge.sv fails slang 11.0.0 --lint-only with a structural use-before-declaration error at line 256 (identifier 'rsp_received_hipi'). Static-tree directed TB also shows watchdog_timeout. Candidate cannot be released. Reopen the candidate, fix the declaration order, re-run slang on the single file until rc=0, re-run the static-tree directed TB until PASS 13/13 in the static envelope (not only in the M13_repro work-tree), and re-seal."
+  },
+  "lesson_candidates": [
+    {
+      "kind": "pitfall",
+      "title": "Runner runner_status=pass on wrapper shell scripts can mask inner sim FAIL \u2014 always parse the BB_TEST_END line from the sim log, not the wrapper rc",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/rtl/static/RTL-C-0021/logs/job_logs/directed-tb-RTL-C-0021.result.json",
+        "designs/gpgpu_chiplets/rtl/static/RTL-C-0021/logs/job_logs/directed-tb-RTL-C-0021.stdout.log"
+      ],
+      "candidate_scope": "rtl_job_runner.py wrappers around bash driver scripts"
+    },
+    {
+      "kind": "pitfall",
+      "title": "slang and Verilator disagree on SV forward-reference of wires \u2014 slang is compiler-grade and should be treated as authoritative for SV legality; Verilator's --lint-only is more permissive",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/rtl/static/RTL-C-0021/logs/job_logs/slang-m13-fixed-v2-RTL-C-0021.stderr.log",
+        "designs/gpgpu_chiplets/rtl/static/RTL-C-0021/logs/job_logs/verilator-elab-RTL-C-0021.stderr.log"
+      ],
+      "candidate_scope": "any RTL candidate where slang and Verilator both run"
+    },
+    {
+      "kind": "pitfall",
+      "title": "JasperGold rc=1 can come from a post-proof Tcl scripting bug (EFL012 file-already-exists on report -results without -force) AFTER all properties are determined \u2014 distinguish driver-rc from property-verdict when classifying FPV evidence",
+      "evidence_paths": [
+        "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/formal/logs/job_logs/jg_fpv_m13_rtlc0020_preseal_task1.stdout.log"
+      ],
+      "candidate_scope": "any FPV Tcl script that writes report files"
+    }
+  ],
+  "static_status": {
+    "compile_elab": "fail",
+    "superlint": "not_run",
+    "blocking_findings": 1
+  },
+  "elaborated_top": "gpgpu_subsystem_wrapper",
+  "tool_evidence": [
+    {
+      "tool": "slang",
+      "executable_realpath": "/home/s8/.local/bin/slang",
+      "version": "11.0.0+7ddf4059f",
+      "command_profile_digest": "24c10bd4562278fb5c0b9370d2abeaf6dc04635cd99149bc2495f0f104ce99a1",
+      "exit_code": 5,
+      "timeout": false,
+      "signal": null,
+      "expected_files": 1,
+      "analyzed_files": 1,
+      "top": null,
+      "native_report_sha256": "b74d0c363fe0d88a2d36d853d1c4be83087fca7a34c80834343731be240d972d",
+      "errors": 1,
+      "warnings": 0,
+      "violations": null,
+      "proven": null,
+      "falsified": null,
+      "unprocessed": null,
+      "waived": null,
+      "status": "fail",
+      "setup_diagnostics": [
+        "slang --lint-only on hipi_ctrl_cdc_bridge.sv rc=5 (expected 0)",
+        "stderr line 1: error: identifier 'rsp_received_hipi' used before its declaration (line 256; declared at line 368)",
+        "stdout: 'Build failed: 1 error, 0 warnings'"
+      ]
+    },
+    {
+      "tool": "verilator",
+      "executable_realpath": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+      "version": "5.050 2026-07-01 rev v5.050",
+      "command_profile_digest": "b3819b4aa363959e412b080460af424ea2108d0e1dc3e550be9514afc1ab1a57",
+      "exit_code": 0,
+      "timeout": false,
+      "signal": null,
+      "expected_files": 329,
+      "analyzed_files": 329,
+      "top": "gpgpu_subsystem_wrapper",
+      "native_report_sha256": "a7de91d03c9560fd16e90dc76cc49199290bf25f96ebf66db12a2dd230815456",
+      "errors": 0,
+      "warnings": 297,
+      "violations": null,
+      "proven": null,
+      "falsified": null,
+      "unprocessed": null,
+      "waived": null,
+      "status": "pass",
+      "setup_diagnostics": [
+        "Verilator full-tree --lint-only -Wno-fatal --top-module gpgpu_subsystem_wrapper rc=0",
+        "297 TIMESCALEMOD warnings (pre-existing cross-module timescale debt, not blocking)",
+        "CONTRADICTION: same file_list.f includes hipi_ctrl_cdc_bridge.sv which slang rejected; Verilator is more permissive on forward-reference of wires and did not flag line 256 \u2014 see SLANG_FAIL_SOLE_DELTA finding"
+      ]
+    },
+    {
+      "tool": "directed-verilator",
+      "executable_realpath": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+      "version": "5.050 2026-07-01 rev v5.050",
+      "command_profile_digest": "fb593ecb0da92ad933a2408d9facc99f938a146acbd9d71c227d09b6e9783251",
+      "exit_code": 0,
+      "timeout": false,
+      "signal": null,
+      "expected_files": 2,
+      "analyzed_files": 2,
+      "top": "tb_m13_mailbox_fsm",
+      "native_report_sha256": "5475a0c6829e08d489fd1313e6c0434015fb2f9c16f32f01efb28be9c87dabfd",
+      "errors": null,
+      "warnings": null,
+      "violations": null,
+      "proven": null,
+      "falsified": null,
+      "unprocessed": null,
+      "waived": null,
+      "status": "tool_error",
+      "setup_diagnostics": [
+        "Static-tree directed-TB wrapper rc=0 is a FALSE-GREEN (\u00a74.5)",
+        "Inner sim log: BB_TEST_END tb_m13_mailbox_fsm FAIL watchdog_timeout; $finish at 1ms (sim timed out without completing the 13-check directed suite)",
+        "Stale obj_dir reuse suspected (make: Nothing to be done for 'default'); the work-tree run (work/sim_stdout.log sha256=1a91519...) does show PASS 13/13, indicating the static-tree wrapper targeted a stale build, not that the DUT passes \u2014 but per FAIL_CLOSED, the static-tree envelope governs this report and it is FAIL",
+        "Contradicts task description which cited 'PASS 13/13 / 124 txns' from the work-tree log"
+      ]
+    },
+    {
+      "tool": "mutation-suite",
+      "executable_realpath": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+      "version": "5.050 2026-07-01 rev v5.050",
+      "command_profile_digest": null,
+      "exit_code": 0,
+      "timeout": false,
+      "signal": null,
+      "expected_files": 7,
+      "analyzed_files": 7,
+      "top": "tb_m13_mailbox_fsm",
+      "native_report_sha256": "6d38b87275bd23413cb3f205478718639b2bcbab74cf60fd97faf6d1145c8406",
+      "errors": null,
+      "warnings": null,
+      "violations": 6,
+      "proven": null,
+      "falsified": 6,
+      "unprocessed": 1,
+      "waived": 0,
+      "status": "partial",
+      "setup_diagnostics": [
+        "Baseline_real_DUT: PASS passes=13 fails=0 txns=124",
+        "M1_frozen_src_toggle: FAIL(caught) fails=1",
+        "M2_no_ack_rearm: FAIL(caught) fails=5880",
+        "M3_dup_dst_consume: FAIL(caught) fails=0 (watchdog)",
+        "M4_no_fsm_exit: FAIL(caught) fails=122 passes=13 fails=1",
+        "M5_overwrite_outstanding: PASS(TB-missed) fails=0 \u2014 NOT EQUIVALENT_MUTANT (task description mischaracterized); this is a TB-coverage gap",
+        "M6_rsp_toggle_oneshot: FAIL(caught) fails=1",
+        "M7_replacement_single_outstanding_admission: FAIL(caught) fails=1 (in tb_m13_admission_interlock)"
+      ]
+    },
+    {
+      "tool": "jaspergold",
+      "executable_realpath": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+      "version": "2026.03",
+      "command_profile_digest": "3222ecacbe580e6a2c88ebe41e5d300b0e8f9b636b8948c196c9994c1a4d150f",
+      "exit_code": 1,
+      "timeout": false,
+      "signal": null,
+      "expected_files": 13,
+      "analyzed_files": 13,
+      "top": "fpv_m13_top",
+      "native_report_sha256": "78efd3cbe3d29e669da9b962cd948f140dbb8f9ccd769aa2878847f0a9cc0611",
+      "errors": null,
+      "warnings": null,
+      "violations": 1,
+      "proven": 2,
+      "falsified": 1,
+      "unprocessed": 0,
+      "waived": 0,
+      "status": "partial",
+      "setup_diagnostics": [
+        "JasperGold 2026.03 -fpv -batch rc=1 (expected 0)",
+        "rc=1 is a Tcl harness bug AFTER all 13 properties were determined: ERROR EFL012 at fpv_m13.tcl line 31 ('Unable to save the script in file fpv_results.txt. The file already exists. Consider the -force option.') \u2014 not a formal verdict failure",
+        "Property verdicts (from IPF057/IPF055 lines in stdout):",
+        "  P2_no_admit_during_inflight: proven in 0.00s",
+        "  P_gate_admission_req_mailbox_ready: proven in 0.00s",
+        "  P1_one_req_per_roundtrip: cex with 8 cycles in 0.01s (task description notes this is a known cross-domain formulation artifact superseded by P_GATE \u2014 recorded as cex, NOT waived here without an upstream waiver file)",
+        "  10/10 covers covered (c_p3a_inflight_reachable, c_p3b_re_arm_after_inflight, and precondition covers)",
+        "Partial (not pass) because: (a) rc=1 forces non-pass per FAIL_CLOSED, (b) P1 cex is recorded without an upstream waiver-file entry justifying the formulation-artifact claim"
+      ]
+    }
+  ],
+  "crossing_inventory": [
+    {
+      "signal": "req_valid_hipi/req_data_hipi (hipi\u2192sys mailbox)",
+      "from_clk": "clk_hipi",
+      "to_clk": "clk_sys",
+      "crossing_class": "control+data",
+      "primitive": "cbb_async_fifo_gray (gray-coded 2ff handshake via req_dst_ack)"
+    },
+    {
+      "signal": "rsp_valid_sys/rsp_data_sys (sys\u2192hipi mailbox)",
+      "from_clk": "clk_sys",
+      "to_clk": "clk_hipi",
+      "crossing_class": "control+data",
+      "primitive": "cbb_async_fifo_gray (gray-coded 2ff handshake)"
+    },
+    {
+      "signal": "event_epoch_i (hipi\u2192sys side-channel)",
+      "from_clk": "clk_hipi",
+      "to_clk": "clk_sys",
+      "crossing_class": "control",
+      "primitive": "2ff sync (packed into req_data_hipi envelope)"
+    }
+  ]
+}

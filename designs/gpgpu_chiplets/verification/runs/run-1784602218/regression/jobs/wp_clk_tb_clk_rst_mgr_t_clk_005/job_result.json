@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_clk_tb_clk_rst_mgr_t_clk_005",
+  "test_id": "T-CLK-005",
+  "package_id": "WP-CLK",
+  "seed": "0",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "e5574ec111932082bd37d9667d53faf588dd4f92056cf42f4b5f3e93714bf3d7",
+  "started_at": "2026-07-21T03:50:00+00:00",
+  "ended_at": "2026-07-21T03:58:00+00:00",
+  "timeout_s": 120,
+  "process_return_code": 0,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "pass",
+  "coverage_db": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CLK/sim_work/coverage.dat",
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CLK/logs/tb_clk_rst_mgr_sim.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": "pass",
+    "parser_completed": false,
+    "parser_verdict": "fail",
+    "parser_error": "VERILATOR_NO_COMPLETION",
+    "parser_coverage_metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": 54,
+        "denominator": 66,
+        "pct": 81.8,
+        "backend": "verilator",
+        "scope": "WP-CLK"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": 42,
+        "denominator": 46,
+        "pct": 91.3,
+        "backend": "verilator",
+        "scope": "WP-CLK"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": 4105,
+        "denominator": 6270,
+        "pct": 65.5,
+        "backend": "verilator",
+        "scope": "WP-CLK"
+      }
+    }
+  },
+  "notes": "WP-CLK sim log emits $finish but not the VERILATOR_RUN_COMPLETE token; parser completion=false (fail-closed). Raw BB_TEST_END verdict recorded separately."
+}

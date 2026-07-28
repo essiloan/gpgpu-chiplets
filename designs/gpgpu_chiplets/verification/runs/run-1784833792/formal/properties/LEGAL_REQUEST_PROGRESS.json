@@ -1,0 +1,16 @@
+{
+  "name": "LEGAL_REQUEST_PROGRESS",
+  "partition": null,
+  "status": "not_run",
+  "engine": null,
+  "runtime_s": 0.0,
+  "depth_or_bound": null,
+  "cex_ref": null,
+  "assumptions_count": 0,
+  "must_prove": true,
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "reason": "No canonical must_prove FPV partition was executed this round (only M13HIPI/WCOMPLETION/WCMR1 sub-aspect partitions ran).",
+  "prior_debt_adjudication": "carried forward \u2014 no new evidence this round"
+}

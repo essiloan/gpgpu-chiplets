@@ -1,0 +1,13 @@
+{
+  "job_id": "MUT-me2-SIM",
+  "command": [
+    "bash",
+    "-c",
+    "cd /home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0027/mutations/me2/build && source /opt/rh/gcc-toolset-13/enable && exec ./vmut +verilator+rand+reset+2"
+  ],
+  "shell": false,
+  "timeout_s": 600,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0027/mutations/me2/job_logs",
+  "expect_rc": 0
+}

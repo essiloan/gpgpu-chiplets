@@ -1,0 +1,42 @@
+{
+  "package_id": "WP-COMPUTE",
+  "run_tag": "run-1784900000",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "tests": [
+    {"test_id": "WP_COMPUTE_SYS078_FENCE_CLOSED", "kind": "directed", "seed": "0xC001D0DE", "bb_checks": ["sys078_fence_no_fire", "sys078_fence_reject_count"]},
+    {"test_id": "WP_COMPUTE_SYS078_FENCE_OPEN", "kind": "directed", "seed": "0xC001D0DE", "bb_checks": ["sys078_fence_open_fire"]},
+    {"test_id": "WP_COMPUTE_RTL_C0009_FIXB_EXACTLY_ONCE", "kind": "directed", "seed": "0xC001D0DE", "bb_checks": ["rtl_c0009_fixb_exactly_once_guard_exercised", "rtl_c0009_fixb_sva_continuous_pass"]},
+    {"test_id": "WP_COMPUTE_RTL_C0009_FIXC_BUSY_CDC_2FF", "kind": "directed", "seed": "0xC001D0DE", "bb_checks": ["rtl_c0009_fixc_busy_cdc_observed"]},
+    {"test_id": "WP_COMPUTE_SYS079_HOST_RSP_WGID", "kind": "directed", "seed": "0xC001D0DE", "bb_checks": ["sys079_t5_clean_reset_state", "sys079_doorbell_bresp_okay", "sys079_m1_db_req_vld_observed", "sys079_m2_db_req_gpgpu_r_pulse", "sys079_m3_host_req_valid_r_asserted", "sys079_m4_host_req_handshake_accept", "sys079_m4_wgid_at_handshake_matches_doorbell", "sys079_m4_stub_accepted_q_set", "sys079_handshake_never_occurred", "sys079_rsp_valid_observed", "sys079_rsp_wgid_preserved", "sys079_back_to_back_bresp_okay", "sys079_rearm_gpu_req_valid_reasserted", "sys079_rearm_accept_handshake", "sys079_rearm_wgid_at_handshake_0xB006", "sys079_back_to_back_rearm_second_wg", "sys079_payload_stability"]},
+    {"test_id": "WP_COMPUTE_SRC_ID_REMAP_AXI4", "kind": "directed", "seed": "0xC001D0DE", "bb_checks": ["src_id_wr_slots_allocated", "src_id_rd_scoreboard_drained", "src_id_wr_scoreboard_drained"]},
+    {"test_id": "WP_COMPUTE_SYS079_ICACHE_CYCLECNT", "kind": "directed", "seed": "0xC001D0DE", "bb_checks": ["sys079_icache_passthrough", "sys079_cycle_cnt_advancing"]},
+    {"test_id": "WP_COMPUTE_FINAL_DRAIN", "kind": "directed", "seed": "0xC001D0DE", "bb_checks": ["final_drain_no_outstanding_wr", "final_drain_no_outstanding_rd", "total_sva_errors"]}
+  ],
+  "checkers": [
+    {"name": "doorbell_exactly_once", "type": "SVA", "scope": "clk_sys", "continuous": true, "property": "fire_write |=> fire_should_accept ? b_resp_csr==OKAY : b_resp_csr==SLVERR"},
+    {"name": "busy_cdc_2ff_structural", "type": "SVA", "scope": "clk_sys", "continuous": true, "property": "gpu_busy_sync[1] === $past(gpu_busy_sync[0])"},
+    {"name": "launch_gate_fence", "type": "SVA", "scope": "clk_sys", "continuous": true, "property": "db_fire_sys |-> launch_gate"},
+    {"name": "cycle_cnt_increments", "type": "SVA", "scope": "clk_gpgpu", "continuous": true, "property": "$rose(rst_gpgpu_n) |=> cycle_cnt_20 == $past+1"},
+    {"name": "src_id_wr_scoreboard", "type": "scoreboard", "scope": "clk_gpgpu", "slots": 16, "description": "AW accepted sets slot, B clears; unexpected B = FAIL"},
+    {"name": "src_id_rd_scoreboard", "type": "scoreboard", "scope": "clk_gpgpu", "slots": 16, "description": "AR accepted sets slot, R-last clears; unexpected R = FAIL"},
+    {"name": "bb_check_aggregator", "type": "marker_protocol", "scope": "suite", "description": "VB-01: every BB_CHECK FAIL increments suite_bb_check_fail + sb_errors; suite_end emits authoritative verdict"}
+  ],
+  "coverage": {
+    "covergroups": ["cg_launch_fsm", "cg_doorbell_resp", "cg_src_id"],
+    "total_bins_enumerated": 17,
+    "coverage_dat": "build/coverage.dat",
+    "coverage_summary_info": "build/coverage_summary.info",
+    "exclusion_candidates": [
+      {"scope": "rtl/gpgpu/**", "reason": "frozen core, outside denominator"},
+      {"scope": "rtl/dram/**", "reason": "WP-DRAM scope"},
+      {"scope": "gpgpu_stub.sv", "reason": "TB-only stub, not DUT"}
+    ]
+  },
+  "properties_total": 4,
+  "directed_tests_total": 8,
+  "random_tests_total": 0,
+  "bb_checks_total": 30,
+  "bb_checks_pass": 24,
+  "bb_checks_fail": 6,
+  "sva_properties": 4
+}

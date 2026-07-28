@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_denominator_drift_analysis",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0009",
+  "merged_db": {
+    "path": "verification/runs/run-1784211569/coverage/system_merged.dat",
+    "sha256": "130738284e9df10102e715524483f6bdd44c8c4d93c9ee9f6061e66a763796a2",
+    "engine": "verilator 5.050 + verilator_coverage",
+    "record_count": 49151
+  },
+  "merged_from": [
+    "work/WP-CLK/sim_work/coverage.dat",
+    "work/WP-CTRL/sim_work/coverage.dat",
+    "work/WP-COMPUTE/run/coverage.dat",
+    "work/WP-DRAM/sim_work/coverage.dat",
+    "work/WP-LINK/sim_work/coverage.dat",
+    "work/WP-SYS/sim_work_e2e/coverage.dat"
+  ],
+  "merge_order": "verilator_coverage --write system_merged.dat of the 6 per-WP coverage.dat in merged_from order",
+  "two_generations": {
+    "generation_A_merged_db_dedup": {
+      "basis": "dedup-merge of shared coverage KEYS across the 6 WP (system_merged.dat)",
+      "line": {
+        "num": 706,
+        "den": 888,
+        "pct": 79.5
+      },
+      "branch": {
+        "num": 789,
+        "den": 1144,
+        "pct": 69.0
+      },
+      "toggle": {
+        "num": 13187,
+        "den": 45636,
+        "pct": 28.9
+      },
+      "carried_by": [
+        "coverage/system_coverage_summary.json",
+        "coverage/coverage_metric_ledger.json",
+        "coverage/verif_coverage_report.json(aggregate)"
+      ]
+    },
+    "generation_B_perWP_sum": {
+      "basis": "naive SUM of the 6 per-WP coverage.dat WITHOUT dedup (audit_denominator.py)",
+      "line": {
+        "num": 706,
+        "den": 907,
+        "pct": 77.8
+      },
+      "branch": {
+        "num": 789,
+        "den": 1148,
+        "pct": 68.7
+      },
+      "toggle": {
+        "num": 13187,
+        "den": 45636,
+        "pct": 28.9
+      },
+      "carried_by": [
+        "coverage/denominator_audit.json",
+        "coverage/ceiling_analysis.json",
+        "coverage/coverage_eligibility_manifest.json",
+        "coverage/verif_coverage_report.json(eligibility_adjudication.raw)"
+      ]
+    }
+  },
+  "invariant_numerator_proof": {
+    "method": "independent re-parse of both bases from the sha256-bound inputs (SystemC::Coverage-3 record format)",
+    "line_numerator": {
+      "merged": 706,
+      "perWP_sum": 706,
+      "delta": 0
+    },
+    "branch_numerator": {
+      "merged": 789,
+      "perWP_sum": 789,
+      "delta": 0
+    },
+    "toggle_numerator": {
+      "merged": 13187,
+      "perWP_sum": 13187,
+      "delta": 0
+    },
+    "denominator_delta": {
+      "line": "+19 (888->907)",
+      "branch": "+4 (1144->1148)",
+      "toggle": "+0 (45636 both)"
+    },
+    "root_cause": "19 line + 4 branch instrumented points are elaborated in >1 WP; dedup-merge counts each shared KEY once (gen A), the per-WP SUM double-counts them (gen B). Toggle has 0 cross-WP key collision so its denominator is invariant. The 19+4 duplicated points are covered in <=1 WP, so the covered (numerator) count is unchanged under either basis — numerators are byte-invariant."
+  },
+  "verdict": {
+    "classification": "DENOMINATOR_RECOUNT_NOT_REGRESSION",
+    "evidence": "numerator delta = 0 on all three metrics; only the denominator counting basis changed (dedup-merge vs per-WP-sum). 79.5->77.8 line and 69.0->68.7 branch are pure denominator re-count artifacts. Toggle 28.9% identical under both bases.",
+    "gate_impact": "NONE — toggle (the binding gate) is 28.9% under both bases; all three targets remain unmet under either denominator basis."
+  },
+  "stale_ledger_inconsistency": {
+    "severity": "MEDIUM",
+    "finding_id": "COV-DRIFT-001",
+    "statement": "Within the SAME run-1784211569 two denominator generations coexist unreconciled: system_coverage_summary.json + coverage_metric_ledger.json carry gen-A 888/1144; denominator_audit.json + ceiling_analysis.json + coverage_eligibility_manifest.json carry gen-B 907/1148. verif_coverage_report.json carries BOTH (aggregate=gen-A, eligibility_adjudication.raw=gen-B).",
+    "impact": "a consumer reading the ledger sees 79.5/69.0 while one reading the audit sees 77.8/68.7 — same numerators, cosmetically different pct. Not a regression, but a provenance-integrity defect the coverage-scope contract MUST reconcile (pick ONE canonical basis and state it).",
+    "recommended_canonical_basis": "per-WP-sum (gen B, 907/1148) is the FINAL author intent (latest artifacts) and the reverse-discovery-friendly basis; the coverage-scope contract should declare gen-B canonical and mark gen-A artifacts stale."
+  }
+}

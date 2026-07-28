@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_equivalence_report.schema.json",
+  "title": "Synth Equivalence Report (cadence_harness)",
+  "description": "Independent Conformal equivalence proof: golden RTL file-list vs revised release-candidate netlist (synthesis refactor plan §9.5). The equivalence worker is an independent EVALUATOR — separate from the implementation owner. A TRUE non-equivalent is NOT retried as a tool failure: first distinguish setup/modeling mismatch from a real logic mismatch (failure_subtype), then route to the sole owner. setup validity / unmapped / aborted are each reported independently. golden/revised hashes must point at the current release candidate at fan-in. This is RTL↔netlist LOGICAL equivalence, not foundry physical LVS. Mirrors pd_lec_report's failure_subtype model.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "synth_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "synth_equivalence_report"},
+    "stage": {"const": "equivalence"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["match", "equivalent_points", "non_equivalent_points", "unmapped_points", "aborted_points", "golden_hash", "revised_hash"],
+      "properties": {
+        "match": {"type": "boolean", "description": "True only when setup is valid AND non_equivalent=0 AND unmapped=0 AND aborted=0 AND revised_hash matches the current release candidate netlist."},
+        "equivalent_points": {"type": ["integer", "null"], "minimum": 0},
+        "non_equivalent_points": {"type": ["integer", "null"], "minimum": 0},
+        "unmapped_points": {"type": ["integer", "null"], "minimum": 0, "description": "Compare points not mapped — usually a setup/blackbox/guidance issue, not a true mismatch."},
+        "aborted_points": {"type": ["integer", "null"], "minimum": 0, "description": "Proof incomplete — strategy/environment, not a blind same-input retry."},
+        "golden_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "sha256 over the ordered golden RTL file-list set (refactor plan §9.5). The Conformal renderer now expands the file list (§4.2 fix)."},
+        "revised_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "Must equal implementation.metrics.netlist_sha256 (== candidate.candidate_netlist_sha256) at fan-in."},
+        "blackbox_manifest_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "setup_profile_hash": {"type": ["string", "null"], "description": "Hash of the LEC setup (defines/includes/top/library/guidance/blackbox). A change is a setup revision, NOT a design iteration."},
+        "failure_subtype": {"type": ["string", "null"], "enum": ["setup_modeling_mismatch", "blackbox_undeclared", "true_logic_mismatch", "library_mapping_error", null], "description": "Maps failure.class=LEC_SETUP/LEC_MISMATCH to the sole owner: setup_modeling_mismatch/blackbox_undeclared/library_mapping_error → equivalence worker setup revision; true_logic_mismatch → implementation+RTL joint triage."}
+      }
+    }
+  }
+}

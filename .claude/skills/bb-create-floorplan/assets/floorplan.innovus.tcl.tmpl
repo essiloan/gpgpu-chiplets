@@ -1,0 +1,34 @@
+# Innovus floorplan TCL template — bb-create-floorplan (cadence_harness)
+#
+# Variables (substituted by render_fp_py.py):
+#   DESIGN_NAME, TOP_MODULE, UTIL, AR (aspect ratio), CORE_SITE,
+#   TECH_LEF, CELL_LEF_LINES, NETLIST_V, IO_RING (N/E/S/W pin groups),
+#   CLOCK_ROOT, OUT_DIR, STAMP
+#
+# Downstream consumer: bb-invoke-innovus (action=floorplan → place → cts → route)
+# CTS / route / DRC are NOT here — they run in bb-invoke-innovus.
+
+# ── 1. Read ASAP7 libraries ─────────────────────────────────────────────────
+read_tech_lef ${TECH_LEF}
+read_lef {
+${CELL_LEF_LINES}
+}
+
+# ── 2. Read Genus netlist ───────────────────────────────────────────────────
+read_netlist ${NETLIST_V}
+
+# ── 3. Init design (top module) ─────────────────────────────────────────────
+init_design -top ${TOP_MODULE}
+
+# ── 4. Floorplan (utilization + aspect ratio + ASAP7 placement site) ────────
+create_floorplan -utilization ${UTIL} -aspect_ratio ${AR} -site ${CORE_SITE}
+
+# ── 5. IO / pin placement (from MAS.io_ring) ────────────────────────────────
+${IO_RING_EDITPIN_BLOCK}
+
+# ── 6. Clock root declaration (ccopt runs in bb-invoke-innovus) ─────────────
+${CLOCK_ROOT_BLOCK}
+
+# save snapshot for bb-invoke-innovus place/cts/route stage
+saveDesign ${OUT_DIR}/${DESIGN_NAME}_fp_${STAMP}.enc
+exit

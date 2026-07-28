@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "RTL-gpgpu_chiplets-1784122203",
+  "design_name": "gpgpu_chiplets",
+  "generated_at": "2026-07-15T13:45:21Z",
+  "per_package": {
+    "WP-authorized_dram": {
+      "modules": [
+        "M14",
+        "M15"
+      ],
+      "module_contracts": [
+        "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m14_dram_stack_controller.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m15_dram_stack_blackbox.json"
+      ],
+      "cbb_manifests": [],
+      "style_refs": [],
+      "mas_module_ids": [
+        "M14",
+        "M15"
+      ],
+      "prior_lessons": []
+    },
+    "WP-generated_io": {
+      "modules": [
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "module_contracts": [
+        "designs/gpgpu_chiplets/architecture/contracts/modules/memory/m10_axi_mem_fabric_2m1s.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/io/m11_hipi_endpoint_contract.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/io/m12_hipi_mem_cdc_bridge_contract.json"
+      ],
+      "cbb_manifests": [],
+      "hipi_profile": "designs/gpgpu_chiplets/architecture/reports/hipi_unified_profile.json",
+      "style_refs": [],
+      "mas_module_ids": [
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "prior_lessons": []
+    },
+    "WP-generated_ctrl": {
+      "modules": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M13"
+      ],
+      "module_contracts": [
+        "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m02_clock_reset_manager.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m03_local_system_controller.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m04_security_policy_agent.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m05_system_csr.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m06_ctrl_ingress_mux.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m07_axil_ctrl_fabric_1m2s.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/core/m08_gpgpu_subsystem_wrapper.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/core/m09_gpgpu_mem_cdc_bridge.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json"
+      ],
+      "cbb_manifests": [],
+      "style_refs": [],
+      "mas_module_ids": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M13"
+      ],
+      "prior_lessons": []
+    },
+    "WP-generated_mgmt": {
+      "modules": [
+        "M16"
+      ],
+      "module_contracts": [
+        "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M16_jtag_tap_debug_gateway.json"
+      ],
+      "cbb_manifests": [],
+      "style_refs": [],
+      "mas_module_ids": [
+        "M16"
+      ],
+      "prior_lessons": []
+    },
+    "WP-generated_dft": {
+      "modules": [
+        "M17",
+        "M18"
+      ],
+      "module_contracts": [
+        "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M17_dft_scan_mbist_controller.json",
+        "designs/gpgpu_chiplets/architecture/contracts/modules/dft/M18_multidie_stack_test_wrapper.json"
+      ],
+      "cbb_manifests": [],
+      "style_refs": [],
+      "mas_module_ids": [
+        "M17",
+        "M18"
+      ],
+      "prior_lessons": [],
+      "dft_policy": "DFT_PROFILE_EVIDENCE_VALID=0; parameterized default width=1 for TBD ports"
+    },
+    "WP-generated_top": {
+      "modules": [
+        "M01"
+      ],
+      "module_contracts": [
+        "designs/gpgpu_chiplets/architecture/contracts/modules/mgmt/m01_gpgpu_chiplet_top.json",
+        "designs/gpgpu_chiplets/architecture/contracts/integration/module_tree.json",
+        "designs/gpgpu_chiplets/architecture/contracts/integration/connection_graph.json",
+        "designs/gpgpu_chiplets/architecture/contracts/integration/cdc_inventory.json"
+      ],
+      "cbb_manifests": [],
+      "style_refs": [],
+      "mas_module_ids": [
+        "M01"
+      ],
+      "first_fault_aggregator": true,
+      "prior_lessons": []
+    }
+  }
+}

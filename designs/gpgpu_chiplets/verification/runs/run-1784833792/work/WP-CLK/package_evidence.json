@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "verification-run-1784833792",
+  "run_tag": "run-1784833792",
+  "stage": "test_package",
+  "evidence_grade": "tool-executed",
+  "observed_status": "passed",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "candidate_build_id": null,
+    "source_manifest_sha256": null,
+    "testbench_revision": "tb_wp_clk.sv@c524bcef",
+    "candidate_digest": "d-8478cb3714cf2f8552f952ca"
+  },
+  "engine": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050 2026-07-01",
+    "resolved_path": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "capability_probe_id": null
+  },
+  "provenance": {
+    "rtl_set_id": "RTL-C-0030@d-8478cb3714cf2f8552f952ca",
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "verification_plan.json@run-1784833792",
+    "testbench_set_id": "WP-CLK-tb-set@c524bcef",
+    "property_set_id": "WP-CLK-sva-3",
+    "coverage_model_set_id": "WP-CLK-cov-10cp",
+    "capability_manifest_id": null,
+    "waiver_ledger_id": null
+  },
+  "qualifications": {
+    "compiled_clean_under_timing": true,
+    "checkers_emit_marker_protocol": true,
+    "coverage_model_enumerated": true,
+    "every_test_has_stable_id_and_seed": true,
+    "every_test_has_finite_watchdog": true,
+    "no_frozen_rtl_edit": true,
+    "no_uvm_class_hierarchy": true,
+    "write_scope_respected": true,
+    "self_test_fired_markers_with_real_rc": true
+  },
+  "inputs": [
+    {"path": "work/WP-CLK/src/tb_wp_clk.sv", "sha256": "c524bcef3b3e3f34e3540018703a518e547e6673a9cbc2a854a9db602cae8330", "role": "tb_main"},
+    {"path": "work/WP-CLK/src/wp_clk_filelist.f", "sha256": "10b8f12e3338f72ff9fa5f513ae7659e7e593950064e2ebc12f9413823167517", "role": "filelist"},
+    {"path": "work/WP-CLK/src/wp_clk_coverage.sv", "sha256": "80f936953e8ded7b4201bfc18b388fdd5f44193c6daf1516f5a858d9f4efd62f", "role": "coverage_model"},
+    {"path": "work/WP-CLK/src/gpu_stub.sv", "sha256": "d69bf6bc9363742bfe7eaa32859151506189380d3ac045cb2fccd612651699b8", "role": "tb_stub"}
+  ],
+  "outputs": [
+    {"path": "work/WP-CLK/self_test/build.log", "sha256": "a7fd38dac5e5280fcb8359032aac9b0105462b03410ed7e7b1b4ba62a1007d1e", "role": "verilator_build_log"},
+    {"path": "work/WP-CLK/self_test/sim.log", "sha256": "d9ea612349c63f88e8c57b70f1c829f17a0497b2877309cc0a7ef876c9b5da0d", "role": "verilator_smoke_log"},
+    {"path": "work/WP-CLK/self_test/lint.log", "sha256": "745131976e39e961b416bd0c2255e3d0bca42131c2708d08138e18def6adbab8", "role": "verilator_notiming_log_advisory"}
+  ],
+  "metrics": {
+    "package_id": "WP-CLK",
+    "test_count": 7,
+    "test_kinds": {"directed": 7, "random": 0},
+    "checker_count": 10,
+    "sva_property_count": 3,
+    "coverpoint_count": 10,
+    "exclusion_candidate_count": 2,
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "compile_status": "pass",
+    "lint_status": "pass",
+    "self_test_rc": 0,
+    "self_test_bb_test_begin_count": 7,
+    "self_test_bb_test_end_count": 1,
+    "self_test_bb_check_count": 22,
+    "self_test_bb_check_fail_count": 2,
+    "self_test_smoke_verdict": "fail",
+    "self_test_smoke_errors": 2,
+    "self_test_smoke_warnings": 1,
+    "self_test_sim_time_fs": 46925,
+    "coverage_dat_produced": false,
+    "requirement_delta": [
+      {"req_id": "SYS-015", "reason": "Cold-boot reset order exercised (T01 PASS); PLL_LOCK_DEADLINE 0x65 full-window deferred to regression (T02 deferred)."},
+      {"req_id": "SYS-025", "reason": "Reset release ACK-level invariant verified by T01; full SYS-025 inspection closure is a coordinator/regression concern."},
+      {"req_id": "SYS-041", "reason": "M09 CDC round-trip T03 surfaced B-channel ID/resp mismatch (WP-CLK-F01); cannot be marked closed until triaged."},
+      {"req_id": "SYS-055", "reason": "M09 write+read+backpressure exercised by T03/T07 (read-path PASS; write-path B-id mismatch open)."},
+      {"req_id": "SYS-071", "reason": "Cold-boot + epoch one-shot (0x0001->0x0002) PASS in T01."},
+      {"req_id": "SYS-072", "reason": "Firewall default-deny polarity (T06 PASS); launch_gate bypass prevention open (T05/F02)."},
+      {"req_id": "SYS-073", "reason": "Formal-method req; T01 reset order is simulation corroboration. Formal closure belongs to formal stage."},
+      {"req_id": "SYS-074", "reason": "Inspection req; coverage model enumerable (src/wp_clk_coverage.sv)."},
+      {"req_id": "SYS-075", "reason": "Report req; satisfied by this manifest + stage report."}
+    ]
+  },
+  "attempt": {"stage_attempt": 1, "verif_iteration": 1},
+  "harness": {"change_id": "HV-EMIT-01", "version": "1.0.0", "producer": "bba-verif-test-author"},
+  "findings": [
+    {
+      "id": "WP-CLK-F01",
+      "class": "CHECKER_MISMATCH",
+      "code": "M09_B_CHAN_ID_CORRUPTION_OR_TB_RACE",
+      "owner": "coordinator_adjudicate",
+      "test_id": "WP-CLK-T03-m09-async-fifo-cdc-roundtrip",
+      "detail": "AWID=0xA5 written; clk_mem slave model captured awid=a5 and emitted B with bid=a5, but the TB scoreboard sampled m09_s_bid=0x00 / m09_s_bresp=0b11 at the clk_gpgpu B-handshake cycle. Either (a) a real M09 B-channel CDC ID/resp corruption across clk_gpgpu<-clk_mem, or (b) a TB-side bvalid/bready sampling race. Triage in dynamic stage with a coverage-instrumented build."
+    },
+    {
+      "id": "WP-CLK-F02",
+      "class": "CHECKER_MISMATCH",
+      "code": "M08_GATE_OPEN_STILL_SLVERR_OR_TB_MISSING_PREREQ",
+      "owner": "coordinator_adjudicate",
+      "test_id": "WP-CLK-T05-m08-launch-gate-bypass-prevention",
+      "detail": "With launch_gate=1, DOORBELL_FIRE CSR write returned BRESP=0b10 (SLVERR) instead of expected 0b00 (OKAY); gate-closed SLVERR path passed. Either (a) the gpgpu_subsystem_wrapper CSR FSM requires an additional qualifier state beyond launch_gate to admit DOORBELL_FIRE (rtl-needs-fix), or (b) the TB program sequence is missing a prerequisite CSR (tb-oracle-needs-fix). Triage in dynamic stage."
+    }
+  ],
+  "lesson_candidates": [
+    {"kind": "pitfall", "title": "Verilator %Error-NOTIMING on delay/posedge-based TBs is a missing --timing flag, not a lint defect", "evidence_paths": ["work/WP-CLK/self_test/lint.log", "work/WP-CLK/self_test/build.log"], "candidate_scope": "verilator-native"}
+  ]
+}

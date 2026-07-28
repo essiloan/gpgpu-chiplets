@@ -1,0 +1,15 @@
+{
+  "name": "wp_wcompletion_fpv_top.P4_CREDIT_CONSERVATION",
+  "partition": "WCOMPLETION",
+  "status": "undetermined",
+  "engine": "Tri",
+  "runtime_s": 8.12,
+  "depth_or_bound": "k-induction_incomplete_within_budget",
+  "cex_ref": null,
+  "assumptions_count": 5,
+  "must_prove": false,
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "prior_debt_adjudication": "P4 credit-conservation invariant. Prior status 'true-but-0-CEX-to-depth~85, ACCEPTED typed-formal-debt' \u2014 STILL VALID this round (no new CEX); wall-clock budget exhausted before terminal verdict. Carried debt unchanged."
+}

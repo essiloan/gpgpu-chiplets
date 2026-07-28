@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verification_rerun_test_obligations",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "2.0-successor-ARCH-DEC-0007 (RTL-C-0009-bound)",
+  "machine_executable_resume_manifest": {
+    "resume_target": "verification",
+    "resume_authorized_by": "ARCH-DEC-0007 / COV-Q4 = authorize-followon-publish-and-resume-verification (continued for RTL-C-0031 via the active arch-needs-fix handoff)",
+    "bound_rtl_candidate": "RTL-C-0031",
+    "bound_rtl_candidate_digest": "d-463c2bdeef690e42ff2d7719",
+    "rtl_edit_permitted": false,
+    "synthesis_start_permitted": false,
+    "coverage_gate_verdict": "BLOCKED",
+    "closure_condition": "ALL TEST_OBLIGATION legs show MEASURED coverage lift on named in-denominator reachable points in a fresh coverage DB bound to RTL-C-0031; no exclusion/waiver closure permitted.",
+    "obligation_ids": ["VR-OBL-A", "VR-OBL-C", "VR-OBL-D", "VR-OBL-DENOM"]
+  },
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0031",
+  "principle": "These are TEST OBLIGATIONS (directed stimulus to raise coverage on reachable in-denominator points), NOT exclusions. Same frozen RTL-C-0031; no RTL edit. Owner_stage = verification.",
+  "acceptance_rule_global": "An obligation is satisfied only by MEASURED coverage lift on the named points recorded in a fresh coverage DB bound to RTL-C-0031. No obligation may be closed by exclusion or by low-coverage waiver.",
+  "c31_progress_note": "TB port-tie repair for the C31 RTL port surface is already done — all 6 canonical WPs (WP-CLK/CTRL/COMPUTE/DRAM/LINK/SYS) build rc=0 under run-1784950932 and produce sha-pinned coverage.dats. The remaining test obligation is directed-stimulus closure on the C31-truth TIER_P denominator (1329/1588/58496) — toggle is at 43.9% vs the 70 target.",
+  "obligations": [
+    {
+      "id": "VR-OBL-A",
+      "tier": "TIER_P",
+      "class": "a_project_owned_synth_rtl",
+      "target_points": "M14 DRAM ctrl, M05 CSR, M04 sec, M02 clk/rst, M16 JTAG, CBB async-fifo/sync — datapath + control toggles",
+      "directed_stimulus": "walking-1/0 + random burst on register/datapath buses; error-injection on CSR/sec paths; corner FSM transitions; first-fault event stimulus (covers C31-added m02/m04/m16 first-fault ports)",
+      "current_C31": {"line": "405/462 (87.7%)", "branch": "395/574 (68.8%)", "toggle": "10320/23820 (43.3%)"},
+      "expected_lift": "toggle 43.3% -> >=70% via wide-datapath directed stimulus; line->90 (already 87.7, near); branch->80 (currently 68.8, gap)",
+      "owner_stage": "verification",
+      "obligation_type": "TEST_OBLIGATION"
+    },
+    {
+      "id": "VR-OBL-C",
+      "tier": "TIER_P",
+      "class": "c_project_integration_wrappers",
+      "target_points": "gpgpu_subsystem_wrapper + dram_subsystem_wrap 1024-bit AXI wdata/rdata, HIPI flit/CRC9 wide buses",
+      "directed_stimulus": "full-width AXI data patterns (all-0/all-1/alternating/random) across both edges; HIPI flit field sweep + CRC9 corner vectors; wg_id packing coverage (covers C31 M08 wg_id fix)",
+      "current_C31": {"line": "215/237 (90.7%)", "branch": "314/336 (93.5%)", "toggle": "6628/13850 (47.9%)"},
+      "expected_lift": "toggle 47.9% -> >=70% (largest absolute wide-datapath contributor); line 90.7 MET; branch 93.5 MET",
+      "owner_stage": "verification",
+      "obligation_type": "TEST_OBLIGATION"
+    },
+    {
+      "id": "VR-OBL-D",
+      "tier": "TIER_P",
+      "class": "d_m15_product_control",
+      "target_points": "dram_stack_blackbox control-plane: bb_state/refresh/lat/cmd/handshake/addr-bookkeeping (store_q.data/.check EXCLUDED, 0 pts); M15 simultaneous-expiry completion scheduler (C31 +147 lines)",
+      "directed_stimulus": "bring-up + refresh + latency + command handshake sequences; address-bookkeeping corner sweeps; simultaneous-expiry corner cases",
+      "current_C31": {"line": "122/148 (82.4%)", "branch": "105/154 (68.2%)", "toggle": "3640/6500 (56.0%)"},
+      "expected_lift": "toggle 56.0% -> >=70% on reachable control-plane; line->90; branch->80",
+      "owner_stage": "verification",
+      "obligation_type": "TEST_OBLIGATION",
+      "note": "reachable product control — TEST OBLIGATION, never an exclusion"
+    },
+    {
+      "id": "VR-OBL-DENOM",
+      "tier": "cross-cutting",
+      "class": "all",
+      "target_points": "denominator provenance — single canonical basis reported",
+      "directed_stimulus": "n/a — re-emit coverage summary/ledger on the gen-B canonical basis (1329/1588/58496); record alternative merged/dedup basis (1310/1584/58496) honestly with cross-WP shared-file dedup delta explained",
+      "current_C31": {"canonical_basis": "generation_B_perWP_sum 1329/1588/58496", "alternative_basis": "merged/dedup 1310/1584/58496", "finding": "denominator_drift_C31 + coverage_denominator_authority_finding_C31 reconciled in this contract"},
+      "expected_lift": "single canonical basis reported; alternative basis explained; supersession ledger clean",
+      "owner_stage": "verification",
+      "obligation_type": "TEST_OBLIGATION",
+      "status": "RECORDED_IN_THIS_CONTRACT — the perWP canonical basis is bound here; downstream verification reports must use it"
+    }
+  ],
+  "obligation_count": 4,
+  "non_obligations_note": "Tier F (frozen b — TYPED_DEFERRED, EXC-FROZEN-GPGPU-CORE-C31 machine-checked), Tier B (behavioral e beyond store_q — needs per-point synth+COI proof), Tier G (f/g fail-closed per-module split — leg(a) observed-uncovered, leg(b) TYPED_DEFERRED), Tier U (h empty) are NOT directed-stimulus closure obligations this round."
+}

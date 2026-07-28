@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "VERIF-gpgpu_chiplets-1784602218",
+  "run_tag": "run-1784602218",
+  "rtl_candidate_id": "RTL-C-0018",
+  "generated_at": "2026-07-21T04:35:17.706378+00:00",
+  "cluster_count": 7,
+  "clusters": [
+    {
+      "cluster_id": "RTL_C_0018_FIND_READ_PATH_LEAK",
+      "classification": "rtl_bug",
+      "severity": "high",
+      "route": "rtl-needs-fix",
+      "candidate_binding": "RTL-C-0018",
+      "signature": "Verilator 5.050 sim aborts rc=1 with \"%Error: dram_stack_controller.sv:1301: Assertion failed in tb_wp_dram_integ.dut_m14.ctrl_seq.unnamedblk15: RTL-C-0018 lat index aliasing: arming live read index 21 (tag 55)\" before BB_TEST_END. Assertion is INSIDE the DUT (dut_m14.ctrl_seq.unnamedblk15), not the TB.",
+      "jobs": [
+        "wp_dram_wp_dram_s18_wp_dram_s18_t9_tag_wrap"
+      ],
+      "test_ids": [
+        "WP_DRAM_S18_T9_TAG_WRAP"
+      ],
+      "evidence": {
+        "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-DRAM/log/job_logs/wp_dram_s18.stdout.log",
+        "process_return_code": 1,
+        "dut_path": "tb_wp_dram_integ.dut_m14.ctrl_seq.unnamedblk15",
+        "rtl_source_line": "rtl/dram/dram_stack_controller.sv:1301",
+        "self_check_id": "RTL-C-0018 lat index aliasing"
+      },
+      "minimal_reproducer": "verilator --binary --timing --public-flat-rw <dram filelist> tb_wp_dram_integ.sv --top-module tb_wp_dram_integ; ./Vtb_wp_dram_integ +TEST=S18",
+      "parser_typed_status_note": "The parser's raw typed status (rc=1 + Assertion failed \u2192 completed=false, test_verdict=fail) is FINAL and is not overwritten by this classification. This cluster is a proposal that the failure is owned by RTL, not TB."
+    },
+    {
+      "cluster_id": "WP_CTRL_CHECKER_MISMATCHES",
+      "classification": "tb_bug",
+      "severity": "medium",
+      "route": "tb-needs-fix (verification owner; TB/RTL triage required, not auto-attributed to RTL)",
+      "candidate_binding": "RTL-C-0018",
+      "signature": "rc=0 BB_TEST_END verdict=FAIL on individual CTRL checkers: CSR_WATCHDOG_EXPIRED (T-CSR-003), SEC007_ATTEMPT_SATURATED (T-SEC-007), DFT001_POR_NO_STICKY (T-DFT-001), plus aggregate TOTAL rollups (T-SEC-SUMMARY, T-DFT-SUMMARY). No RTL-embedded assertion fired.",
+      "jobs": [
+        "wp_ctrl_csr_t_csr_003",
+        "wp_ctrl_sec_t_sec_007",
+        "wp_ctrl_sec_t_sec_summary",
+        "wp_ctrl_dft_t_dft_001",
+        "wp_ctrl_dft_t_dft_summary"
+      ],
+      "test_ids": [
+        "T-CSR-003",
+        "T-SEC-007",
+        "T-SEC-SUMMARY",
+        "T-DFT-001",
+        "T-DFT-SUMMARY"
+      ],
+      "evidence": {
+        "process_return_code": 0,
+        "checker_fail_counts": {
+          "T-CSR-003": null,
+          "T-SEC-007": null,
+          "T-SEC-SUMMARY": null,
+          "T-DFT-001": null,
+          "T-DFT-SUMMARY": null
+        }
+      },
+      "parser_typed_status_note": "The parser sets test_verdict=fail from BB_TEST_END verdict=FAIL. The cluster PROPOSES TB ownership because no DUT-internal assertion fired and S19/S20-style directed conservation passed; final RTL-vs-TB attribution requires human triage."
+    },
+    {
+      "cluster_id": "WP_DRAM_RAND_CONSERVATION_SAMPLING",
+      "classification": "tb_bug",
+      "severity": "medium",
+      "route": "tb-needs-fix (verification owner)",
+      "candidate_binding": "RTL-C-0018",
+      "signature": "rc=0 BB_TEST_END verdict=fail with w_conservation + r_conservation FAIL under random autonomous traffic (RAND1-4). Directed conservation tests (WP_DRAM_S19_AUTONOMOUS_NO_HOST, WP_DRAM_S20_RESET_CLEARS) PASS \u2014 indicates a TB-side occupancy/sampling defect in the random-traffic scoreboard (TB_T18 sampling defect), not an RTL conservation bug.",
+      "jobs": [
+        "wp_dram_wp_dram_rand1_wp_dram_rand_seed1",
+        "wp_dram_wp_dram_rand2_wp_dram_rand_seed2",
+        "wp_dram_wp_dram_rand3_wp_dram_rand_seed3",
+        "wp_dram_wp_dram_rand4_wp_dram_rand_seed4"
+      ],
+      "test_ids": [
+        "WP_DRAM_RAND_SEED1",
+        "WP_DRAM_RAND_SEED2",
+        "WP_DRAM_RAND_SEED3",
+        "WP_DRAM_RAND_SEED4"
+      ],
+      "evidence": {
+        "process_return_code": 0,
+        "failing_checkers": [
+          "w_conservation",
+          "r_conservation"
+        ],
+        "passing_conservations": [
+          "WP_DRAM_S19_AUTONOMOUS_NO_HOST",
+          "WP_DRAM_S20_RESET_CLEARS"
+        ]
+      },
+      "parser_typed_status_note": "Parser sets test_verdict=fail from BB_TEST_END verdict=fail. Cluster PROPOSES TB ownership based on directed-test PASS cross-check; not an RTL regression."
+    },
+    {
+      "cluster_id": "WP_CTRL_FAB_PROCASSWIRE",
+      "classification": "tb_bug",
+      "severity": "high",
+      "route": "tb-needs-fix (verification owner)",
+      "candidate_binding": "RTL-C-0018",
+      "signature": "Verilator 5.050 build aborts rc=1 with %Error-PROCASSWIRE on TB-owned tb_axil_ctrl_fabric.sv:124 \u2014 m0_axil_rdata/m1_axil_rdata declared as wire but procedurally assigned (IEEE 1800-2023 6.5). FAB suite (T-FAB-001..008 + T-FAB-SUMMARY) never runs.",
+      "jobs": [
+        "wp_ctrl_fab_t_fab_001",
+        "wp_ctrl_fab_t_fab_002",
+        "wp_ctrl_fab_t_fab_003",
+        "wp_ctrl_fab_t_fab_004",
+        "wp_ctrl_fab_t_fab_005",
+        "wp_ctrl_fab_t_fab_006",
+        "wp_ctrl_fab_t_fab_007",
+        "wp_ctrl_fab_t_fab_008",
+        "wp_ctrl_fab_t_fab_summary"
+      ],
+      "test_ids": [
+        "T-FAB-001",
+        "T-FAB-002",
+        "T-FAB-003",
+        "T-FAB-004",
+        "T-FAB-005",
+        "T-FAB-006",
+        "T-FAB-007",
+        "T-FAB-008",
+        "T-FAB-SUMMARY"
+      ],
+      "evidence": {
+        "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CTRL/logs/verilator_build_fab.log",
+        "process_return_code": 1,
+        "tb_source": "work/WP-CTRL/src/tb_axil_ctrl_fabric.sv:124",
+        "error_code": "PROCASSWIRE"
+      }
+    },
+    {
+      "cluster_id": "WP_LINK_BADVLTPRAGMA_WIDTH",
+      "classification": "tb_bug",
+      "severity": "high",
+      "route": "tb-needs-fix (verification owner)",
+      "candidate_binding": "RTL-C-0018",
+      "signature": "All 3 WP-LINK TB tops fail Verilator 5.050 compile rc=1: (1) src/wp_link_sva.sv:4 contains a prose comment beginning with the word \"verilator\" that the parser interprets as a pragma directive \u2192 %Error-BADVLTPRAGMA across all 3 tops; (2) tb_hipi_mem_cdc_bridge.sv:266 declares a 35-bit literal needing 36 bits. No sim runs. No markers fired.",
+      "jobs": [
+        "wp_link_t_link_001",
+        "wp_link_t_link_002",
+        "wp_link_t_link_003",
+        "wp_link_t_link_004",
+        "wp_link_t_link_005",
+        "wp_link_t_link_006",
+        "wp_link_t_link_007",
+        "wp_link_t_link_100",
+        "wp_link_t_link_101",
+        "wp_link_t_link_102",
+        "wp_link_t_link_103",
+        "wp_link_t_link_104",
+        "wp_link_t_link_105",
+        "wp_link_t_link_200",
+        "wp_link_t_link_201",
+        "wp_link_t_link_202",
+        "wp_link_t_link_203",
+        "wp_link_t_link_204",
+        "wp_link_t_link_205"
+      ],
+      "test_ids": [
+        "T-LINK-001",
+        "T-LINK-002",
+        "T-LINK-003",
+        "T-LINK-004",
+        "T-LINK-005",
+        "T-LINK-006",
+        "T-LINK-007",
+        "T-LINK-100",
+        "T-LINK-101",
+        "T-LINK-102",
+        "T-LINK-103",
+        "T-LINK-104",
+        "T-LINK-105",
+        "T-LINK-200",
+        "T-LINK-201",
+        "T-LINK-202",
+        "T-LINK-203",
+        "T-LINK-204",
+        "T-LINK-205"
+      ],
+      "evidence": {
+        "process_return_code": 1,
+        "tb_sources": [
+          "work/WP-LINK/src/wp_link_sva.sv:4",
+          "work/WP-LINK/src/tb_hipi_mem_cdc_bridge.sv:266"
+        ],
+        "error_codes": [
+          "BADVLTPRAGMA",
+          "WIDTHEXPAND"
+        ]
+      }
+    },
+    {
+      "cluster_id": "WP_COMPUTE_PROCASSWIRE_BADVLTPRAGMA",
+      "classification": "tb_bug",
+      "severity": "high",
+      "route": "tb-needs-fix (verification owner). Do NOT edit frozen RTL gpgpu/**.",
+      "candidate_binding": "RTL-C-0018",
+      "signature": "All 3 WP-COMPUTE TBs fail Verilator 5.050 compile before sim: smoke TB (tb_wp_compute_smoke.sv:60/71) \u2014 PROCASSWIRE on TB-owned m_axi_rdata (declared reg, connected to DUT input wire); directed TB \u2014 BADVLTPRAGMA on a prose comment; random TB \u2014 PINMISSING x8 + WIDTHEXPAND + MULTIDRIVEN. Zero markers fired; zero sims ran.",
+      "jobs": [
+        "WP-COMPUTE-smoke-selftest",
+        "wp_compute_wp_compute_directed_001",
+        "wp_compute_wp_compute_random_002"
+      ],
+      "test_ids": [
+        "WP-COMPUTE-SMOKE-000",
+        "WP-COMPUTE-DIRECTED-001",
+        "WP-COMPUTE-RANDOM-002"
+      ],
+      "evidence": {
+        "process_return_code": 1,
+        "tb_sources": [
+          "work/WP-COMPUTE/src/tb_wp_compute_smoke.sv:60",
+          "work/WP-COMPUTE/src/tb_wp_compute_smoke.sv:71",
+          "work/WP-COMPUTE/src/gpu_stub.sv:199"
+        ],
+        "error_codes": [
+          "PROCASSWIRE",
+          "BADVLTPRAGMA",
+          "PINMISSING",
+          "WIDTHEXPAND",
+          "MULTIDRIVEN"
+        ]
+      },
+      "parser_typed_status_note": "Pre-baked smoke job_result.json carries simulation_status=fail/test_verdict=fail from the test-author. The underlying root cause is a TB compile failure (PROCASSWIRE). Per parser-status-final, the raw test_verdict is preserved; this cluster proposes the TB_BUG classification."
+    },
+    {
+      "cluster_id": "WP_SYS_BUILD_INCOMPLETE",
+      "classification": "infra",
+      "severity": "high",
+      "route": "env-blocker (no blind same-input retry; no RTL/TB edit)",
+      "candidate_binding": "RTL-C-0018",
+      "signature": "verilator_build_e2e.log is 0 bytes; Vtb_wp_sys_e2e executable was never produced. No sim ran; no markers fired. Build step incomplete \u2014 environment/infra issue, NOT a TB functional defect and NOT an RTL defect.",
+      "jobs": [
+        "wp_sys_e2e_build"
+      ],
+      "test_ids": [
+        "T-SYS-E2E-CONSERVATION"
+      ],
+      "evidence": {
+        "process_return_code": 1,
+        "build_log_bytes": 0,
+        "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-SYS/logs/verilator_build_e2e.log"
+      }
+    }
+  ],
+  "classification_note": "Each cluster PROPOSES a classification (rtl_bug / tb_bug / infra) on top of the parser's raw typed status. Per \u00a710.4 PARSER_STATUS_FINAL, the raw test_verdict in each job_result.json is authoritative and is NEVER overwritten by this natural-language proposal. The coordinator routes: rtl-needs-fix / tb-needs-fix / env-blocker."
+}

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Chiplet Lifecycle and Signoff Roadmap</title>
+  <desc id="desc">Boot milestones and six-state activity/recovery contract plus evidence gates for ADDRMAP_V1, fixed-function system control, four asynchronous-by-default 500 MHz primary clock inputs, a 25 MHz ancillary reference/monitor model, profile-derived HIPI and DRAM physical clocks, the single-clock frozen 285-module GPGPU, requester-aware fail-stop recovery, characterized-ICG leaf gating, package TAP, lifecycle-separated SYSDBG, segmented instrument access and target-not-demonstrated evidence-sized DFT clocks.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #26364a; stroke-width: 2; rx: 8; }
+      .stage { fill: #eef7ff; stroke: #1b75bb; stroke-width: 2; rx: 8; }
+      .gate { fill: #f3fbf4; stroke: #2e7d32; stroke-width: 2; rx: 8; }
+      .warn { fill: #fff7e6; stroke: #b26a00; stroke-width: 2; rx: 8; }
+      .risk { fill: #fff0f0; stroke: #b42318; stroke-width: 2; rx: 8; }
+      .dfx { fill: #f7efff; stroke: #6f42c1; stroke-width: 2; rx: 8; }
+      .title { font: 700 28px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #172033; }
+      .h1 { font: 700 21px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #172033; }
+      .h2 { font: 700 16px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #172033; }
+      .txt { font: 14px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #253044; }
+      .small { font: 12px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #3d4a5c; }
+      .mono { font: 12px "Cascadia Mono", Consolas, monospace; fill: #253044; }
+      .arrow { stroke: #0b63ce; stroke-width: 3.2; fill: none; marker-end: url(#arrow); }
+      .ctrl { stroke: #6b778c; stroke-width: 2.5; fill: none; stroke-dasharray: 8 7; marker-end: url(#arrowGrey); }
+      .riskline { stroke: #c0392b; stroke-width: 3; fill: none; marker-end: url(#arrowRed); }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#0b63ce"/>
+    </marker>
+    <marker id="arrowGrey" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#6b778c"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1040"/>
+  <text class="title" x="60" y="58">Chiplet Lifecycle、Verification 与 Signoff Roadmap</text>
+  <text class="txt" x="60" y="88">Goal: close ADDRMAP/SystemRDL, fixed-function control, clock/CDC-reset, HIPI/DRAM PHY, frozen GPU and JTAG/DFT evidence.</text>
+
+  <rect class="card" x="60" y="125" width="1480" height="210"/>
+  <text class="h1" x="90" y="162">Boot / Link / Data-plane Enable Sequence</text>
+  <text class="small" x="520" y="162">These are boot milestones, not extra states; activity, HIPI link and security lifecycle remain separate.</text>
+  <g>
+    <rect class="stage" x="90" y="195" width="135" height="85"/><text class="h2" x="112" y="225">S0 POR</text><text class="small" x="105" y="250">all reset</text><text class="small" x="105" y="268">data gated</text>
+    <rect class="stage" x="255" y="195" width="135" height="85"/><text class="h2" x="275" y="225">S1 Clock</text><text class="small" x="270" y="250">4 roots qualify</text><text class="small" x="270" y="268">ref monitor model</text>
+    <rect class="stage" x="420" y="195" width="135" height="85"/><text class="h2" x="435" y="225">S2 Link SB</text><text class="small" x="435" y="250">profile check</text><text class="small" x="435" y="268">clock TBD</text>
+    <rect class="stage" x="585" y="195" width="135" height="85"/><text class="h2" x="606" y="225">S3 HIPI</text><text class="small" x="600" y="250">link 500M</text><text class="small" x="600" y="268">data train</text>
+    <rect class="stage" x="750" y="195" width="135" height="85"/><text class="h2" x="770" y="225">S4 U0 Mgmt</text><text class="small" x="765" y="250">page allowlist</text><text class="small" x="765" y="268">ID/ABI/build</text>
+    <rect class="stage" x="915" y="195" width="135" height="85"/><text class="h2" x="937" y="225">S5 Compat</text><text class="small" x="930" y="250">profile + map pass</text><text class="small" x="930" y="268">bulk still off</text>
+    <rect class="stage" x="1080" y="195" width="135" height="85"/><text class="h2" x="1098" y="225">S6 Mem Init</text><text class="small" x="1095" y="250">clk_mem 500M</text><text class="small" x="1095" y="268">data + ECC valid</text>
+    <rect class="stage" x="1245" y="195" width="135" height="85"/><text class="h2" x="1263" y="225">S7 GPGPU</text><text class="small" x="1260" y="250">gpgpu 500M</text><text class="small" x="1260" y="268">wrapper gate</text>
+    <rect class="gate" x="1410" y="195" width="100" height="85"/><text class="small" x="1420" y="225">OPERATIONAL</text><text class="small" x="1425" y="250">data on</text><text class="small" x="1425" y="268">monitor</text>
+    <path class="arrow" d="M225 238 L255 238"/><path class="arrow" d="M390 238 L420 238"/><path class="arrow" d="M555 238 L585 238"/><path class="arrow" d="M720 238 L750 238"/><path class="arrow" d="M885 238 L915 238"/><path class="arrow" d="M1050 238 L1080 238"/><path class="arrow" d="M1215 238 L1245 238"/><path class="arrow" d="M1380 238 L1410 238"/>
+  </g>
+  <rect class="risk" x="1080" y="292" width="430" height="28" rx="6"/>
+  <text class="small" x="1095" y="311">RECOVERY: new work off; drain/quarantine; first-fault latched; scoped action</text>
+  <path class="riskline" d="M1510 260 L1530 260 L1530 306 L1510 306"/>
+  <path class="riskline" d="M1080 306 C980 334 860 330 820 280"/>
+
+  <rect class="card" x="60" y="375" width="710" height="280"/>
+  <text class="h1" x="90" y="412">Entry-State Baseline</text>
+  <rect class="gate" x="95" y="445" width="290" height="165"/>
+  <text class="h2" x="120" y="475">RTL ownership facts</text>
+  <text class="txt" x="120" y="502">ADDRMAP_V1 + P0/P1/MEM1G frozen</text>
+  <text class="txt" x="120" y="526">GPGPU single-clock 285-SV frozen</text>
+  <text class="txt" x="120" y="550">DRAM blackbox fully modifiable</text>
+  <text class="txt" x="120" y="574">4 x 256 MiB + base | 64 banks</text>
+  <text class="small" x="120" y="594">4 x 500M primary in | ref 25M ancillary</text>
+  <rect class="warn" x="420" y="445" width="300" height="165"/>
+  <text class="h2" x="445" y="475">Open pre-RTL blockers</text>
+  <text class="txt" x="445" y="502">HIPI CPIF / replay / package</text>
+  <text class="txt" x="445" y="526">real DRAM / TSV technology</text>
+  <text class="txt" x="445" y="550">clock macro/monitor/ICG/CTS/PHY</text>
+  <text class="txt" x="445" y="574">RDL/controller + SI/PI/DFT/KPI evidence</text>
+  <text class="small" x="445" y="594">First action: regenerate ID/REG/SYS and MAS</text>
+
+  <rect class="card" x="830" y="375" width="710" height="280"/>
+  <text class="h1" x="860" y="412">Verification Closure</text>
+  <rect class="stage" x="865" y="445" width="135" height="145"/>
+  <text class="h2" x="892" y="475">L0</text><text class="small" x="885" y="502">map/RDL/schema</text><text class="small" x="885" y="526">clock source/CDC</text><text class="small" x="885" y="550">AXI/control structure</text>
+  <rect class="stage" x="1030" y="445" width="135" height="145"/>
+  <text class="h2" x="1057" y="475">L1/L2</text><text class="small" x="1050" y="502">CN/PAIF/ARQ</text><text class="small" x="1050" y="526">DRAM layer/RAS</text><text class="small" x="1050" y="550">TAP/SYSDBG CDC</text>
+  <rect class="stage" x="1195" y="445" width="135" height="145"/>
+  <text class="h2" x="1222" y="475">L3</text><text class="small" x="1215" y="502">full e2e</text><text class="small" x="1215" y="526">ownership/replay</text><text class="small" x="1215" y="550">instrument/test exit</text>
+  <rect class="stage" x="1360" y="445" width="135" height="145"/>
+  <text class="h2" x="1387" y="475">L4</text><text class="small" x="1380" y="502">ATPG/denominator</text><text class="small" x="1380" y="526">CDC/MTBF/MMMC</text><text class="small" x="1380" y="550">provider evidence</text>
+  <path class="arrow" d="M1000 518 L1030 518"/><path class="arrow" d="M1165 518 L1195 518"/><path class="arrow" d="M1330 518 L1360 518"/>
+  <text class="small" x="865" y="625">Gate: SYS-001..081; 73 artifacts; clock/HIPI/DRAM/JTAG/DFT/software/provenance evidence traceable</text>
+
+  <rect class="card" x="60" y="695" width="1480" height="265"/>
+  <text class="h1" x="90" y="732">Full-System Contract Enhancement Roadmap</text>
+  <g>
+    <rect class="dfx" x="95" y="765" width="205" height="120"/>
+    <text class="h2" x="118" y="795">address_axi_ctrl</text>
+    <text class="small" x="118" y="822">full A64 / no wrap</text>
+    <text class="small" x="118" y="844">AW/W + side effects</text>
+    <text class="small" x="118" y="866">six-state FSM</text>
+    <rect class="dfx" x="325" y="765" width="205" height="120"/>
+    <text class="h2" x="348" y="795">hipi_conformance</text>
+    <text class="small" x="348" y="822">128b / Packet / CN</text>
+    <text class="small" x="348" y="844">PAIF / Flit / ARQ</text>
+    <text class="small" x="348" y="866">selected 2.5D</text>
+    <rect class="dfx" x="555" y="765" width="205" height="120"/>
+    <text class="h2" x="578" y="795">dram_stack</text>
+    <text class="small" x="578" y="822">MEM1G_4H / DPA30</text>
+    <text class="small" x="578" y="844">64 banks + regions</text>
+    <text class="small" x="578" y="866">refresh/ECC/RMW/scrub</text>
+    <rect class="dfx" x="785" y="765" width="205" height="120"/>
+    <text class="h2" x="808" y="795">jtag_dft</text>
+    <text class="small" x="808" y="822">TAP/SYSDBG/LOCKED</text>
+    <text class="small" x="808" y="844">Scan/OCC evidence-sized</text>
+    <text class="small" x="808" y="866">Memory/1838/HIPI test</text>
+    <rect class="dfx" x="1015" y="765" width="205" height="120"/>
+    <text class="h2" x="1038" y="795">clock_physical</text>
+    <text class="small" x="1038" y="822">4 primary + ref monitor</text>
+    <text class="small" x="1038" y="844">ICG / CDC / MMMC</text>
+    <text class="small" x="1038" y="866">HIPI/DRAM PHY TBD</text>
+    <rect class="dfx" x="1245" y="765" width="205" height="120"/>
+    <text class="h2" x="1268" y="795">trace_claims</text>
+    <text class="small" x="1268" y="822">SYS-001..081</text>
+    <text class="small" x="1268" y="844">artifact/evidence</text>
+    <text class="small" x="1268" y="866">claim ledger</text>
+    <path class="ctrl" d="M300 825 L325 825"/><path class="ctrl" d="M530 825 L555 825"/><path class="ctrl" d="M760 825 L785 825"/><path class="ctrl" d="M990 825 L1015 825"/><path class="ctrl" d="M1220 825 L1245 825"/>
+  </g>
+  <text class="small" x="95" y="925">Objective: idea/JSON/SVG share ADDRMAP_V1, fixed-function control, four 500M roots, monitor/CDC/reset and PHY blockers; *test clocks target-only.</text>
+</svg>

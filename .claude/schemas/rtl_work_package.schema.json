@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/rtl_work_package.schema.json",
+  "title": "RTL Work Package (cadence_harness)",
+  "description": "One leasable unit of RTL implementation work, produced by the contract stage and consumed by a bba-rtl-implementer. Bounds a worker's write scope (allowed_write_paths, resolved against the ownership manifest), its read-only dependencies, the modules it owns, and the acceptance checks that close it. depends_on + concurrency_group let the coordinator parallelize non-conflicting packages while serializing dependent ones.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["package_id", "design_name", "scope", "assigned_modules", "allowed_write_paths", "read_only_deps", "acceptance_checks"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "package_id": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "scope": {"type": "string", "description": "Human-readable scope of this package."},
+    "assigned_modules": {"type": "array", "description": "Modules this package is responsible for authoring.", "items": {"type": "string"}},
+    "allowed_write_paths": {"type": "array", "description": "Concrete write scope, resolved against the ownership manifest (must fall inside an authorized-write/scoped-write partition).", "items": {"type": "string"}},
+    "read_only_deps": {"type": "array", "description": "Files/partitions the worker may read but not modify (frozen core, reused CBB, MAS).", "items": {"type": "string"}},
+    "acceptance_checks": {"type": "array", "description": "Checks that must pass to close the package (per-module lint, elaboration, interface conformance).", "items": {"type": "object"}},
+    "concurrency_group": {"type": ["string", "null"], "description": "Packages sharing a group may not run concurrently (write-scope conflict); different groups may parallelize."},
+    "depends_on": {"type": "array", "description": "package_ids that must complete before this one is leasable.", "items": {"type": "string"}},
+    "owner_worker": {"type": ["string", "null"], "description": "The bba-rtl-implementer instance currently holding the lease."},
+    "mas_excerpt_refs": {"type": "array", "description": "Pointers into the MAS for the requirements this package implements.", "items": {"type": "string"}},
+    "status": {"type": ["string", "null"], "enum": ["pending", "leased", "in_progress", "completed", "blocked", "invalidated", null]}
+  }
+}

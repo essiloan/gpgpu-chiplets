@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "composite_release_envelope",
+  "envelope_status": "PRE_PROMOTION_CANDIDATE_EVIDENCE",
+  "design_name": "gpgpu_chiplets",
+  "note": "ARCH-C-0009 graph/port-surface correction successor. PRE-PROMOTION evidence; no architecture_release_id minted; canonical MAS NOT projected. Promotion deferred to the user gate.",
+  "proposed_architecture_release_id": "ARCH-R-0005 (NOT minted; pre-promotion)",
+  "architecture_candidate_id": "ARCH-C-0009",
+  "candidate_digest": "d-f4b8275d8e6d468d752dc268",
+  "candidate_integrity": {
+    "immutable": true,
+    "digest_match": true,
+    "file_count": 118,
+    "file_mismatches": 0
+  },
+  "predecessor_release_id": "ARCH-R-0004",
+  "predecessor_candidate": "ARCH-C-0008 (immutable)",
+  "normative_baseline": "ARCH-R-0002 (ARCH-C-0002)",
+  "release_kind_at_promotion": "standard",
+  "promotes_mas_bytes": true,
+  "mas_bytes_handling": {
+    "decision": "STAGE_IN_CANDIDATE_DEFER_PROMOTION",
+    "regenerated_mas_sha256": "52cc1dd67968d88b37f0b8145e9f0df7e68bd827072c0fbc73cce7a3fe36f113",
+    "canonical_mas_sha256_UNCHANGED": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c"
+  },
+  "layered_authority_preserved": {
+    "ARCH-R-0003": {
+      "report_sha256": "c79d5d4d9c4bf29c9991b8a507c255d4ad42cbbf86e5b372252003f49b5f89db",
+      "expected": "c79d5d4d9c4bf29c9991b8a507c255d4ad42cbbf86e5b372252003f49b5f89db"
+    },
+    "ARCH-R-0004": {
+      "report_sha256": "ecb369380ab586de9c226183b128130952b76a3de126338d363bafdc5676927f",
+      "expected": "ecb369380ab586de9c226183b128130952b76a3de126338d363bafdc5676927f",
+      "composite_sha256": "5d1461c5e5828dfc5ad072b46cd3939bb805f5ecd92a7548ef337817fe99fc09",
+      "composite_expected": "5d1461c5e5828dfc5ad072b46cd3939bb805f5ecd92a7548ef337817fe99fc09"
+    }
+  },
+  "endpoint_gate": {
+    "status": "pass",
+    "summary": "72 edges, 144 endpoints; 0C/0H/2M; gate_pass=True",
+    "critical": 0,
+    "high": 0
+  },
+  "fanin": {
+    "valid": true,
+    "checks": "12/12 (incl mandatory endpoint_gate_present_and_pass)"
+  },
+  "closure_register": {
+    "denominator": 10,
+    "tally": {
+      "ARCH_CLOSED": 8,
+      "EVIDENCE_DEFERRED": 2
+    },
+    "p0_open": 0
+  },
+  "residual_obligations": [
+    {
+      "id": "OBL-DIE-CHAIN",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "dft-interface-deferred",
+      "detail": "Inter-die JTAG scan chain (was CONN-059 die_chain_tdi, absent both ends). Real serial ports are M18.stack_tdi/stack_tdo + the M16/M17/M18 instrument_tdr network; declare the DFT chain graph against those declared ports in a DFT round. DEFERRED."
+    },
+    {
+      "id": "OBL-M03-ACK-dram_init_ack",
+      "severity": "high",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "req-ack-protocol-deferred",
+      "detail": "M03.dram_init_ack is a withdrawn speculative input; realizing the req/ack needs a producer ack OUTPUT on M14 + CDC + failure-timeout. EVIDENCE_DEFERRED."
+    },
+    {
+      "id": "OBL-M03-ACK-hipi_retrain_ack",
+      "severity": "high",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "req-ack-protocol-deferred",
+      "detail": "M03.hipi_retrain_ack is a withdrawn speculative input; realizing the req/ack needs a producer ack OUTPUT on M11 + CDC + failure-timeout. EVIDENCE_DEFERRED."
+    },
+    {
+      "id": "OBL-M03-ACK-gpgpu_scoped_reset_ack",
+      "severity": "high",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "req-ack-protocol-deferred",
+      "detail": "M03.gpgpu_scoped_reset_ack is a withdrawn speculative input; realizing the req/ack needs a producer ack OUTPUT on M08/M09 + CDC + failure-timeout. EVIDENCE_DEFERRED."
+    },
+    {
+      "id": "OBL-AUDIT-LOG",
+      "severity": "high",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "evidence-deferred",
+      "detail": "M04.audit_log_valid/audit_log_data have no M05 consumer; audit CSR ingress + overflow/loss policy require the sealed M05 RDL (RTLDEF-M05-004). EVIDENCE_DEFERRED pending sealed RDL. M04 audit outputs remain unconsumed (typed debt, not wired)."
+    },
+    {
+      "id": "OBL-M04-OUT-jtag_bus_grant",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "unconsumed-output-deferred",
+      "detail": "M04.jtag_bus_grant remains unconsumed. jtag_bus_grant/dft_enable are fail-closed (replacement authority = lifecycle_state->M16/M17/M18 now wired in C6; debug_auth_ok->M16 wired); audit_* is EVIDENCE_DEFERRED (OBL-AUDIT-LOG)."
+    },
+    {
+      "id": "OBL-M04-OUT-dft_enable",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "unconsumed-output-deferred",
+      "detail": "M04.dft_enable remains unconsumed. jtag_bus_grant/dft_enable are fail-closed (replacement authority = lifecycle_state->M16/M17/M18 now wired in C6; debug_auth_ok->M16 wired); audit_* is EVIDENCE_DEFERRED (OBL-AUDIT-LOG)."
+    },
+    {
+      "id": "OBL-M04-OUT-audit_log_valid",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "unconsumed-output-deferred",
+      "detail": "M04.audit_log_valid remains unconsumed. jtag_bus_grant/dft_enable are fail-closed (replacement authority = lifecycle_state->M16/M17/M18 now wired in C6; debug_auth_ok->M16 wired); audit_* is EVIDENCE_DEFERRED (OBL-AUDIT-LOG)."
+    },
+    {
+      "id": "OBL-M04-OUT-audit_log_data",
+      "severity": "medium",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "unconsumed-output-deferred",
+      "detail": "M04.audit_log_data remains unconsumed. jtag_bus_grant/dft_enable are fail-closed (replacement authority = lifecycle_state->M16/M17/M18 now wired in C6; debug_auth_ok->M16 wired); audit_* is EVIDENCE_DEFERRED (OBL-AUDIT-LOG)."
+    },
+    {
+      "id": "OBL-M03-LEGACY-GATE",
+      "severity": "low",
+      "owner_stage": "architecture",
+      "blocking_stage": "architecture",
+      "kind": "deprecated-output",
+      "detail": "M03.bulk_gate + M03.firewall_enable are deprecated (firewall authority moved to M04->M10). Unconsumed by design; remove in a future minor cleanup."
+    }
+  ],
+  "residual_obligation_count": 10,
+  "corrections_applied": [
+    "C7_axi_bundle_aliases",
+    "C3_first_fault",
+    "C2_firewall",
+    "C5_epoch",
+    "C6_lifecycle_auth",
+    "C4_status_aliases",
+    "C8_top_boundary_diechain",
+    "C1_m03_acks",
+    "C9_audit_log",
+    "C10_residual"
+  ],
+  "stop_gate": "PRE_PROMOTION_ARCHITECTURE_USER_GATE",
+  "forbidden_this_round": [
+    "promote",
+    "mint ARCH-R-0005",
+    "project canonical mas/PRD/arch_spec",
+    "edit product RTL/CBB",
+    "restore ready-for-verification",
+    "start verification",
+    "run synthesis"
+  ],
+  "assembled_at": "2026-07-23"
+}

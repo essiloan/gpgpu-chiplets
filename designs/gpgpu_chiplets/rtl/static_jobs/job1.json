@@ -1,0 +1,22 @@
+{
+  "job_id": "rtl-c0031-lint-fulltop-v3",
+  "command": [
+    "/home/s8/.local/bin/slang",
+    "--lint-only",
+    "-Wno-assign-in-reset",
+    "-Wno-broadzero",
+    "-Wno-unused",
+    "-Wno-width",
+    "--top",
+    "gpgpu_chiplet_top",
+    "-f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/file_list.f"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 1800,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/logs",
+  "expect_rc": 0
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verification_test_package",
+  "package_id": "WP-SYS",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784845705",
+  "verif_candidate_id": "VER-RUN-1784845705",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+  "arch_authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "profile_id": "system-gpgpu-no-uvm",
+  "methodology": "directed_sva_scoreboard_no_uvm",
+  "primary_backend": "verilator",
+  "top_module": "tb_sys_harness",
+  "dut_top": "gpgpu_chiplet_top",
+  "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END/BB_PROGRESS (evidence-model.md §5)",
+  "vb03_rework_of_run": "run-1784833792",
+  "watchdog": {
+    "kind": "finite",
+    "cycles_per_test_max": 6000,
+    "suite_wall_timeout_s": 240,
+    "domain": "clk_sys",
+    "mechanism": "per-test C++ cycle cap + wrapper job_runner.py timeout_s + SVA a_rst_sys_deassert_bounded (50000-cycle hard cap)"
+  },
+  "source_files": {
+    "tb_sys_harness.sv": {
+      "path": "packages/WP-SYS/src/tb_sys_harness.sv",
+      "sha256": "e1490806333bef0cf87808cabe694f83e91079a6cd4de815f7fa7668c4a7eba4"
+    },
+    "tb_sys_main.cpp": {
+      "path": "packages/WP-SYS/src/tb_sys_main.cpp",
+      "sha256": "aa08b687dbc783216ea2f9d8baf24a5a9866b9d181d11c75c23bfa71256b0ea3"
+    },
+    "e2e_tests.cpp": {
+      "path": "packages/WP-SYS/src/e2e_tests.cpp",
+      "sha256": "87ad17021146ee99f764a00d8197647e34f14cc2c8ce502092dee058caa7e971"
+    },
+    "run.sh": {
+      "path": "packages/WP-SYS/run.sh",
+      "sha256": "b47cca7050e0d88ae68f3dbeeb535c0e2b30092ef21238517aa932351da0aace"
+    }
+  },
+  "tests": [
+    { "test_id": "E2E-COLD-BOOT-001",          "kind": "directed", "seed": 0, "watchdog_cycles": 6000, "backend": "verilator", "marker_first": true },
+    { "test_id": "E2E-MODEL-PROVISION-001",     "kind": "directed", "seed": 0, "watchdog_cycles": 3000, "backend": "verilator", "marker_first": true },
+    { "test_id": "E2E-KERNEL-LAUNCH-001",       "kind": "directed", "seed": 0, "watchdog_cycles": 200,  "backend": "verilator", "marker_first": true },
+    { "test_id": "E2E-DECODE-EXEC-001",         "kind": "directed", "seed": 0, "watchdog_cycles": 3000, "backend": "verilator", "marker_first": true },
+    { "test_id": "E2E-COMPLETION-READBACK-001", "kind": "directed", "seed": 0, "watchdog_cycles": 3000, "backend": "verilator", "marker_first": true },
+    { "test_id": "E2E-DRAIN-CANCEL-RESET-001",  "kind": "directed", "seed": 0, "watchdog_cycles": 6000, "backend": "verilator", "marker_first": true }
+  ],
+  "checkers": [
+    { "checker_id": "COLD_BOOT_RST_SYS_DEASSERT",        "scenario": "E2E-COLD-BOOT",          "kind": "scoreboard" },
+    { "checker_id": "COLD_BOOT_ACTIVITY_NONZERO",         "scenario": "E2E-COLD-BOOT",          "kind": "scoreboard" },
+    { "checker_id": "COLD_BOOT_NO_SPURIOUS_IRQ",          "scenario": "E2E-COLD-BOOT",          "kind": "scoreboard" },
+    { "checker_id": "COLD_BOOT_ORACLE",                   "scenario": "E2E-COLD-BOOT",          "kind": "scoreboard" },
+    { "checker_id": "MODEL_PROVISION_PRECOND_ACTIVITY_NONZERO", "scenario": "E2E-MODEL-PROVISION", "kind": "scoreboard" },
+    { "checker_id": "MODEL_PROVISION_LAUNCH_GATE_PATH",   "scenario": "E2E-MODEL-PROVISION",    "kind": "scoreboard" },
+    { "checker_id": "MODEL_PROVISION_NO_FAULT",           "scenario": "E2E-MODEL-PROVISION",    "kind": "scoreboard" },
+    { "checker_id": "MODEL_PROVISION_HOST_RSP_OKAY",      "scenario": "E2E-MODEL-PROVISION",    "kind": "scoreboard" },
+    { "checker_id": "KERNEL_LAUNCH_GATE_ASSERTED",        "scenario": "E2E-KERNEL-LAUNCH",      "kind": "scoreboard" },
+    { "checker_id": "KERNEL_LAUNCH_EXACTLY_ONCE",         "scenario": "E2E-KERNEL-LAUNCH",      "kind": "scoreboard" },
+    { "checker_id": "KERNEL_LAUNCH_ACTIVITY_RUNNING",     "scenario": "E2E-KERNEL-LAUNCH",      "kind": "scoreboard" },
+    { "checker_id": "KERNEL_LAUNCH_NO_FAULT",             "scenario": "E2E-KERNEL-LAUNCH",      "kind": "scoreboard" },
+    { "checker_id": "DECODE_EXEC_EPOCH_ADVANCED",         "scenario": "E2E-DECODE-EXEC",        "kind": "scoreboard" },
+    { "checker_id": "DECODE_EXEC_PERF_CTR_PATH",          "scenario": "E2E-DECODE-EXEC",        "kind": "scoreboard" },
+    { "checker_id": "DECODE_EXEC_DRAM_PATH_COHERENT",     "scenario": "E2E-DECODE-EXEC",        "kind": "scoreboard" },
+    { "checker_id": "DECODE_EXEC_NO_FAULT",               "scenario": "E2E-DECODE-EXEC",        "kind": "scoreboard" },
+    { "checker_id": "COMPLETION_RESULT_READY_SEEN",       "scenario": "E2E-COMPLETION-READBACK","kind": "scoreboard" },
+    { "checker_id": "COMPLETION_HOST_RSP_OKAY",           "scenario": "E2E-COMPLETION-READBACK","kind": "scoreboard" },
+    { "checker_id": "COMPLETION_IRQ_PATH_REACHABLE",      "scenario": "E2E-COMPLETION-READBACK","kind": "scoreboard" },
+    { "checker_id": "COMPLETION_NO_FAULT",                "scenario": "E2E-COMPLETION-READBACK","kind": "scoreboard" },
+    { "checker_id": "DRAIN_CANCEL_REBOOT_OK",             "scenario": "E2E-DRAIN-CANCEL-RESET", "kind": "scoreboard" },
+    { "checker_id": "DRAIN_CANCEL_EPOCH_BUMPED",          "scenario": "E2E-DRAIN-CANCEL-RESET", "kind": "scoreboard" },
+    { "checker_id": "DRAIN_CANCEL_FF_CLEARED_OR_NEVER_LATCHED", "scenario": "E2E-DRAIN-CANCEL-RESET", "kind": "scoreboard" },
+    { "checker_id": "DRAIN_CANCEL_STALE_DROP",            "scenario": "E2E-DRAIN-CANCEL-RESET", "kind": "scoreboard" },
+    { "checker_id": "DRAIN_CANCEL_ORACLE",                "scenario": "E2E-DRAIN-CANCEL-RESET", "kind": "scoreboard" },
+    { "checker_id": "SVA_A_RST_SYS_DEASSERT_BOUNDED",     "scenario": "E2E-COLD-BOOT",          "kind": "sva" },
+    { "checker_id": "WATCHDOG_NOT_EXPIRED",               "scenario": "all",                   "kind": "watchdog" }
+  ],
+  "properties": [
+    { "property_id": "p_rst_sys_deassert_bounded", "req": "SYS-001 cold-boot rst_sys_n releases within 50000 clk_sys", "kind": "assert" },
+    { "property_id": "c_qual_sys_reached",         "req": "SYS-037 boot FSM qual_sys observable",                     "kind": "cover" },
+    { "property_id": "c_rst_sys_deasserted",       "req": "SYS-001 rst_sys_n deassertion",                           "kind": "cover" },
+    { "property_id": "c_activity_left_reset",      "req": "SYS-037 activity_state S_RESET->S_EARLY_MGMT",            "kind": "cover" },
+    { "property_id": "c_activity_operational",     "req": "SYS-037 activity_state S_OPERATIONAL",                    "kind": "cover" }
+  ],
+  "coverage_model": {
+    "enumerated": true,
+    "covergroups": [
+      { "covergroup_id": "cg_e2e_scenario", "bins": ["cold_boot_done","model_provision_done","kernel_launch_done","decode_exec_done","completion_done","drain_cancel_done"], "kind": "scenario_complete" },
+      { "covergroup_id": "cg_first_fault",  "bins": ["ff_valid_latched","ff_valid_inactive","ff_clear_cleared","ff_clear_not_cleared","ff_leg_m03","ff_leg_m04","ff_leg_m08","ff_leg_m12","ff_leg_m11","ff_leg_m13","ff_leg_m14","epoch_nonzero","epoch_zero"], "kind": "functional" },
+      { "covergroup_id": "cg_irq",          "bins": ["irq_asserted","irq_deasserted","host_rsp_okay","host_rsp_slverr","host_rsp_decerr"], "kind": "functional" }
+    ],
+    "structural_backends": ["verilator_line", "verilator_toggle", "verilator_branch"],
+    "exclusion_candidates": [
+      {
+        "exclusion_id": "EXC-FROZEN-GPGPU-CORE",
+        "scope": "rtl/gpgpu/** (285 frozen Ventus files)",
+        "rationale": "Frozen core outside coverage denominator per profile system-gpgpu-no-uvm. Exclusion approval is bba-verif-coverage + external ledger, NOT this worker."
+      }
+    ]
+  },
+  "requirement_delta": [
+    { "req_id": "SYS-078", "reason": "provisioning-fence commit ordering is a WP-COMPUTE-owned deep CSR/doorbell path; top io_host_req_bits ingress packing is not driven to commit from this package boundary." },
+    { "req_id": "SYS-079", "reason": "doorbell exactly-once + BID/RID round-trip is WP-COMPUTE-owned; boundary doorbell packing reachable but not deep-driven." },
+    { "req_id": "SYS-081", "reason": "scenario matrix negative rows (profile-mismatch, memory-UE, HIPI-retrain, DFT-entry/exit, thermal-containment) require deep fault injection unreachable through the top boundary." },
+    { "req_id": "SYS-034", "reason": "launch_gate may not assert from a single CSR write without full GPGPU pipeline; recorded as partial if FAIL, not a hard test defect." },
+    { "req_id": "SYS-008", "reason": "completion result_ready bit requires a fully-executed GPGPU kernel; without full kernel traffic the bit may not set, recorded as partial if FAIL." }
+  ],
+  "unresolved_architecture_questions": [],
+  "findings": [],
+  "rtl_defect_suspected": false,
+  "rtl_defect_evidence_ref": "packages/WP-SYS/package_evidence.json#m02_m03_bootstrap_non_circular",
+  "write_scope": [
+    "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-SYS/**"
+  ],
+  "write_scope_respected": true
+}

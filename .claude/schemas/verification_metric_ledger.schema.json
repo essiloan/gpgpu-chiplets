@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_metric_ledger.schema.json",
+  "title": "Verification Metric Ledger (cadence_harness)",
+  "description": "The per-metric coverage ledger — NO cross-backend merge. Each metric names exactly ONE backend + tool_version + scope + database_digest, so a Verilator toggle number and an Xcelium toggle number are never averaged into one percentage. effective_total = total - excluded; value_pct is measured against effective_total; status compares value_pct to the profile target. Consumed by the coverage stage. bba-guru-verification refactor plan §9.6/§10.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metrics"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric_id", "kind", "backend", "covered", "total", "value_pct", "status"],
+        "properties": {
+          "metric_id": {"type": "string"},
+          "kind": {"type": "string", "enum": ["line", "branch", "toggle", "expr", "fsm", "functional", "assertion"]},
+          "backend": {"type": "string", "description": "The single backend this metric was measured on. Cross-backend merge is forbidden."},
+          "tool_version": {"type": ["string", "null"]},
+          "scope": {"type": ["string", "null"], "description": "Instance/module scope the metric covers."},
+          "covered": {"type": "integer", "minimum": 0},
+          "total": {"type": "integer", "minimum": 0},
+          "excluded": {"type": "integer", "minimum": 0},
+          "effective_total": {"type": "integer", "minimum": 0, "description": "total - excluded; the denominator value_pct is measured against."},
+          "value_pct": {"type": "number", "minimum": 0, "maximum": 100},
+          "database_digest": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "Digest of the coverage database this metric was read from."},
+          "exclusion_ids": {"type": "array", "items": {"type": "string"}, "description": "Exclusion/waiver ids applied to the denominator (each must trace to the profile or waiver ledger)."},
+          "status": {"type": "string", "enum": ["met", "below_target", "excluded"]}
+        }
+      }
+    }
+  }
+}

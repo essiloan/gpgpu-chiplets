@@ -1,0 +1,9 @@
+{
+  "job_id": "rtlc0017_slang_lint",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram",
+  "timeout_s": 120,
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/build_rtlc0017",
+  "declared_typed_status": "unknown",
+  "command": "/home/s8/.local/bin/slang --lint-only -Wno-fatal dram_stack_controller.sv 2>&1; echo \"slang_rc=$?\""
+}

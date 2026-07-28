@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "sources": [
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/src/tb_wp_clk.sv",
+      "sha256": "463adfd6290d2bc3e751bd58a0163dfec7537723bcf7a39983a60b6ed645b21a"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/src/gpu_stub.sv",
+      "sha256": "85acc65549e5853991ab895e7e39ee4239237e5b8336c2f8cfdc21907176d45f"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/src/wp_clk_coverage.sv",
+      "sha256": "80f936953e8ded7b4201bfc18b388fdd5f44193c6daf1516f5a858d9f4efd62f"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/src/wp_clk_filelist.f",
+      "sha256": "67c354de125c8b477ab79256883167c0f67782c0c98fe408fbd97fb0323447d9"
+    },
+    {
+      "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/run.sh",
+      "sha256": "4210bf18ab81ea78890fd11044a7746cb22b66847987a785c476e0480b74e4ab"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "WP-CLK-T01-cold-boot-reset-order",
+      "kind": "directed",
+      "seed_policy": "fixed:49181"
+    },
+    {
+      "test_id": "WP-CLK-T02-pll-never-lock-fault",
+      "kind": "directed",
+      "seed_policy": "fixed:70658"
+    },
+    {
+      "test_id": "WP-CLK-T03-m09-async-fifo-cdc-roundtrip",
+      "kind": "directed",
+      "seed_policy": "fixed:655761"
+    },
+    {
+      "test_id": "WP-CLK-T04-m13-cdc20-toggle-handshake",
+      "kind": "directed",
+      "seed_policy": "fixed:790048"
+    },
+    {
+      "test_id": "WP-CLK-T05a-m08-fire-admitted-okay",
+      "kind": "directed",
+      "seed_policy": "fixed:433893"
+    },
+    {
+      "test_id": "WP-CLK-T05b-m08-fire-slverr-dbreq-inflight",
+      "kind": "directed",
+      "seed_policy": "fixed:433894"
+    },
+    {
+      "test_id": "WP-CLK-T05c-m08-fire-slverr-gpu-busy",
+      "kind": "directed",
+      "seed_policy": "fixed:433895"
+    },
+    {
+      "test_id": "WP-CLK-T05d-m08-fire-slverr-gate-closed",
+      "kind": "directed",
+      "seed_policy": "fixed:433896"
+    },
+    {
+      "test_id": "WP-CLK-T06-m04-firewall-default-deny-polarity",
+      "kind": "directed",
+      "seed_policy": "fixed:990209"
+    },
+    {
+      "test_id": "WP-CLK-T07-m09-reset-skew-cdc-robustness",
+      "kind": "directed",
+      "seed_policy": "fixed:385033"
+    }
+  ],
+  "checkers": [
+    "[package_id=WP-CLK run_tag=run-1784900000 verif_candidate_id=VER-8fee41319e6f15591622 rtl_candidate_id=RTL-C-0030 closure=VB-04 (run-1784845705 BLOCKED) -> VB-11 (run-1784900000)] tb_wp_clk scoreboard (inline BB_CHECK markers per test, no UVM)",
+    "m08_csr_write AXI4-Lite write driver + VB-11 race-free shadow BRESP sampler (TB-side, finite 500-cycle watchdog)",
+    "bresp_capture_q shadow register (always_ff captures {bvalid,bresp} on every posedge where s_axil_bvalid is high \u2014 sticky until consumed)",
+    "do_csr_write DBG monitor: probes gpgpu_subsystem_wrapper internal predicate next-value (RTL-side prediction, retained for dual evidence)",
+    "SVA p_vb11_shadow_captures_every_bvalid: $rose(s_axil_bvalid) |=> bresp_capture_valid (TB-side invariant on the shadow sampler itself)",
+    "sub_check/sub_end per-sub-case verdict emitter (independent per T05a..T05d)",
+    "[vb11_test_meta] [{\"watchdog_cycles\": 60000, \"scope\": \"M02 cold-boot reset release order + epoch advance (unchanged from VB-04)\"}, {\"watchdog_cycles\": 60000, \"scope\": \"M02 PLL_LOCK_DEADLINE first-fault 0x65 (deferred to full regression window)\"}, {\"watchdog_cycles\": 4000, \"scope\": \"M09 5-channel async-FIFO CDC write+read roundtrip\"}, {\"watchdog_cycles\": 4000, \"scope\": \"M13 CDC-20 policy transfer toggle handshake, 3 updates\"}, {\"watchdog_cycles\": 2000, \"scope\": \"VB-11 sub-case (a): launch_gate=1 & gpu_busy_sync[1]=0 & db_req_vld=0 -> OKAY (0b00). Race-free shadow-sampler now correctly samples 00 (was 11 in VB-04 due to b_valid pulse race).\"}, {\"watchdog_cycles\": 2000, \"scope\": \"VB-11 sub-case (b): launch_gate=1 & db_req_vld=1 (in-flight launch) -> SLVERR (0b10). Race-free shadow-sampler now correctly samples 10.\"}, {\"watchdog_cycles\": 2000, \"scope\": \"VB-11 sub-case (c): launch_gate=1 & gpu_busy_sync[1]=1 & db_req_vld=0 -> SLVERR (0b10). Race-free shadow-sampler now correctly samples 10.\"}, {\"watchdog_cycles\": 2000, \"scope\": \"VB-11 sub-case (d): launch_gate=0 -> SLVERR (0b10) regardless of gpu_busy/db_req_vld. Race-free shadow-sampler now correctly samples 10.\"}, {\"watchdog_cycles\": 8000, \"scope\": \"M04 security_policy_agent default-deny polarity (REV-001)\"}, {\"watchdog_cycles\": 4000, \"scope\": \"M09 reset-skew CDC robustness (CDC-19/CDC-20)\"}]"
+  ],
+  "coverage_model": {
+    "bins": [
+      {
+        "coverpoint": "cp_reset_release_ack[3:0]",
+        "bins": [
+          "0000(POR)",
+          "0001(sys_rel)",
+          "0011(+hipi)",
+          "0111(+mem)",
+          "1111(all_rel)"
+        ],
+        "module": "M02 clock_reset_manager"
+      },
+      {
+        "coverpoint": "cp_boot_state",
+        "bins": [
+          "POR",
+          "WAIT_PLL",
+          "PLL_LOCKED",
+          "FAULT"
+        ],
+        "module": "M02 clock_reset_manager"
+      },
+      {
+        "coverpoint": "cp_rst_seq_state",
+        "bins": [
+          "IDLE",
+          "SYS_REL",
+          "HIPI_REL",
+          "MEM_REL",
+          "GPGPU_REL",
+          "ALL_DONE",
+          "BLOCKED"
+        ],
+        "module": "M02 clock_reset_manager"
+      },
+      {
+        "coverpoint": "cp_first_fault_code",
+        "bins": [
+          "none",
+          "0x64(RST_BLOCKED)",
+          "0x65(PLL_LOCK_DEADLINE)",
+          "0x6B(RST_BLOCKED_ACK)"
+        ],
+        "module": "M02 clock_reset_manager"
+      },
+      {
+        "coverpoint": "cp_m08_launch_admission",
+        "bins": [
+          "gate_open_gpu_idle_dbreq_idle->OKAY(T05a)",
+          "gate_open_dbreq_inflight->SLVERR(T05b)",
+          "gate_open_gpu_busy->SLVERR(T05c)",
+          "gate_closed->SLVERR(T05d)"
+        ],
+        "module": "M08 gpgpu_subsystem_wrapper CSR 0x050",
+        "vb11_note": "All 4 bins now HIT in local self-test (was 0/4 in VB-04 due to sampler race). The shadow sampler makes the binning observable."
+      },
+      {
+        "coverpoint": "cp_m09_cdc_roundtrip",
+        "bins": [
+          "aw_handshake",
+          "w_handshake",
+          "b_okay_id_match",
+          "ar_handshake",
+          "r_okay_id_data_match"
+        ],
+        "module": "M09 gpgpu_mem_cdc_bridge"
+      },
+      {
+        "coverpoint": "cp_m13_toggle_handshake",
+        "bins": [
+          "3_updates_complete_okay",
+          "read_okay"
+        ],
+        "module": "M13 hipi_ctrl_cdc_bridge"
+      },
+      {
+        "coverpoint": "cp_m04_firewall_polarity",
+        "bins": [
+          "POR_deny",
+          "TEST_pre_compat_deny",
+          "compat_pass_release",
+          "compat_pass_apertures_open",
+          "LOCKED_deny_apertures_closed"
+        ],
+        "module": "M04 security_policy_agent"
+      },
+      {
+        "coverpoint": "cp_vb11_shadow_sampler",
+        "bins": [
+          "bvalid_pulse_captured",
+          "shadow_flag_polled_by_task",
+          "sva_p_vb11_silent"
+        ],
+        "module": "TB WP-CLK VB-11 race-free BRESP sampler",
+        "vb11_note": "New in VB-11. bresp_capture_count=7 over the 4 sub-cases (4 non-fire CSR writes + 3 fire writes in T05a, then 1 each in T05b/c/d). SVA silent throughout."
+      }
+    ],
+    "exclusions": [
+      {
+        "target": "rtl/gpgpu/** (285 frozen Ventus core files)",
+        "reason": "FROZEN_CORE_READ_ONLY \u2014 outside WP-CLK denominator per gpgpu policy \u00a72/\u00a716.4"
+      },
+      {
+        "target": "rtl/dram/** (M14/M15 DRAM stack)",
+        "reason": "Outside WP-CLK scope \u2014 covered by WP-DRAM (authorized-write owner)"
+      },
+      {
+        "target": "M02 PLL_LOCK_DEADLINE full-window fault",
+        "reason": "deadline_500k_cycles not reached in local self-test; deferred to full regression per T02"
+      },
+      {
+        "target": "toggle coverage denominator (rtl/gpgpu frozen core + rtl/dram)",
+        "reason": "WP-CLK toggle 19.4% reflects only the WP-CLK-owned ctrl/CBB RTL stimulus; the frozen-core toggle denominator is excluded. Closing toggle to the profile gate (70%) is a coverage-worker task that needs broader stimulus, not a TB-BUG. NO_SELF_CLOSURE \u2014 reported to bba-verif-coverage."
+      }
+    ]
+  },
+  "watchdog_timeout_s": 30
+}

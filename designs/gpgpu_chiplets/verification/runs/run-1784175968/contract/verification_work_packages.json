@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "packages": [
+    {
+      "package_id": "WP-CLK",
+      "scope": "4x500MHz clocks, reset order, async FIFO CDC, drain/stale-response, CDC-01..09",
+      "change_authority": "editable",
+      "interfaces": [
+        "clk_sys",
+        "clk_gpgpu",
+        "clk_mem",
+        "clk_hipi",
+        "rst_sys_n",
+        "rst_gpgpu_n",
+        "rst_mem_n",
+        "rst_hipi_n"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/work/WP-CLK/**"
+      ]
+    },
+    {
+      "package_id": "WP-CTRL",
+      "scope": "Boot/config/error registers, JTAG TAP, DFT test-mode, fault reporting, M16/M17 lifecycle gating",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi_lite",
+        "jtag_tck",
+        "test_mode",
+        "scan_en"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/work/WP-CTRL/**"
+      ]
+    },
+    {
+      "package_id": "WP-COMPUTE",
+      "scope": "Frozen GPGPU wrapper M08, enqueue/dispatch/completion/exception, source/ID remap scoreboard",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_gpgpu",
+        "doorbell_csr",
+        "completion_csr"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/work/WP-COMPUTE/**"
+      ]
+    },
+    {
+      "package_id": "WP-DRAM",
+      "scope": "MEM1G_4H 4x256MiB, bank/row/column/layer bijection, TSV, ECC/repair/refresh, sustained BW",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_mem",
+        "dram_tsv_1024b",
+        "ecc_status"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/work/WP-DRAM/**"
+      ]
+    },
+    {
+      "package_id": "WP-LINK",
+      "scope": "AXI4 channel ownership/IDs/burst, HIPI packet/flit/CRC9/ARQ, AXI-HIPI bridge, M11 9-state FSM, fail-closed",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi4_1024_hipi",
+        "hipi_d2d_264b",
+        "axi_lite_ctrl"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/work/WP-LINK/**"
+      ]
+    },
+    {
+      "package_id": "WP-SYS",
+      "scope": "6 E2E: E2E-COLD-BOOT, E2E-MODEL-PROVISION, E2E-KERNEL-LAUNCH, E2E-DECODE-EXEC, E2E-COMPLETION-READBACK, E2E-DRAIN-CANCEL-RESET",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_chiplet_top"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784175968/work/WP-SYS/**"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "gate_type": "rtl",
+  "gate_name": "RTL Quality Gate",
+  "timestamp": "2026-07-08T04:41:51.365654+00:00",
+  "checks": {
+    "lint_clean": {
+      "pass": true,
+      "detail": "verilator --lint-only: 0 errors, 349 warnings (advisory)"
+    },
+    "modules_nonempty": {
+      "pass": true
+    },
+    "file_list_valid": {
+      "pass": true
+    }
+  },
+  "summary": "3/3 checks passed"
+}

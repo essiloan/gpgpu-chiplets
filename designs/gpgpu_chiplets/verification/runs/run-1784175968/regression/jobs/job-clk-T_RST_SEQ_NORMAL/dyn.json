@@ -1,0 +1,45 @@
+{
+  "valid": false,
+  "error": "VERILATOR_NO_COMPLETION",
+  "backend": "verilator",
+  "test_verdict": "fail",
+  "process_return_code": 0,
+  "completed": false,
+  "verdict_markers": {
+    "positive_verdict": false,
+    "run_complete": false,
+    "crash_marker": false
+  },
+  "coverage": {
+    "backend": "verilator",
+    "scope": "WP-CLK",
+    "metrics": {
+      "line": {
+        "metric": "line",
+        "numerator": 88,
+        "denominator": 126,
+        "pct": 69.8,
+        "backend": "verilator",
+        "scope": "WP-CLK"
+      },
+      "branch": {
+        "metric": "branch",
+        "numerator": 79,
+        "denominator": 126,
+        "pct": 62.7,
+        "backend": "verilator",
+        "scope": "WP-CLK"
+      },
+      "toggle": {
+        "metric": "toggle",
+        "numerator": 233,
+        "denominator": 510,
+        "pct": 45.7,
+        "backend": "verilator",
+        "scope": "WP-CLK"
+      }
+    }
+  },
+  "log_path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/job-clk-T_RST_SEQ_NORMAL_20260716_150425_2381294_420533/stdout.log",
+  "summary_path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/coverage_summary.txt"
+}

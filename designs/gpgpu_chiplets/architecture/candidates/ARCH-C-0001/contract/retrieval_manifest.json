@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "retrieval_manifest",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "slices": [
+    {
+      "package": "prd",
+      "knowledge_sources": [
+        "wiki/lessons/rtl/*.md (RTL lessons for requirement feasibility)",
+        "wiki/cbb/interconnect/ (AXI CBB contracts)",
+        "wiki/cbb/clock-reset/ (reset sequencer patterns)",
+        "wiki/protocols/hipi/ (HIPI protocol knowledge)",
+        "wiki/protocols/axi4/ (AXI4 protocol rules)"
+      ]
+    },
+    {
+      "package": "system_architecture",
+      "knowledge_sources": [
+        "wiki/cbb/interconnect/axi-lite-register-slice-decoupler-contract.md",
+        "wiki/cbb/clock-reset/reset-domain-controller-sequencing-contract.md",
+        "wiki/protocols/hipi/ (all HIPI architecture docs)",
+        "wiki/protocols/axi4/ (AXI ordering, ID, write-channel rules)",
+        ".claude/references/asap7_cadence_corners.md",
+        ".claude/references/asap7_cadence_assets.md"
+      ]
+    },
+    {
+      "package": "module_contracts",
+      "knowledge_sources": [
+        "designs/gpgpu_chiplets/rtl/gpgpu/filelist.f (frozen source list)",
+        "designs/gpgpu_chiplets/rtl/gpgpu/top/GPU.sv (frozen top ports)",
+        "designs/gpgpu_chiplets/rtl/dram/ (current DRAM RTL baseline)",
+        "wiki/cbb/ (all CBB contracts for implementation patterns)",
+        "wiki/lessons/ (all captured lessons)"
+      ]
+    },
+    {
+      "package": "integration",
+      "knowledge_sources": [
+        "designs/gpgpu_chiplets/scripts/semantic_contract_gate.py (14-check gate)",
+        "designs/gpgpu_chiplets/mas/mas.json (legacy MAS for module tree reference)",
+        "platforms/asap7/ (PDK binding)"
+      ]
+    }
+  ]
+}

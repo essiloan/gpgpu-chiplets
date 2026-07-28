@@ -1,0 +1,131 @@
+[2026-07-18T02:09:15] gcc-toolset-13 activated
+[2026-07-18T02:09:15] build: /home/s8/.local/bin/verilator ...
+make: Entering directory '/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-CLK/sim_work/obj_dir'
+g++ -Os  -I.  -MMD -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -fcoroutines -DVL_TIME_CONTEXT    -c -o verilated.o /home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -fcoroutines -DVL_TIME_CONTEXT    -c -o verilated_cov.o /home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/verilated_cov.cpp
+g++ -Os  -I.  -MMD -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -fcoroutines -DVL_TIME_CONTEXT    -c -o verilated_covergroup.o /home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/verilated_covergroup.cpp
+g++ -Os  -I.  -MMD -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -fcoroutines -DVL_TIME_CONTEXT    -c -o verilated_timing.o /home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -fcoroutines -DVL_TIME_CONTEXT    -c -o verilated_threads.o /home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/verilated_threads.cpp
+python3 /home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_clk_rst_mgr.cpp Vtb_clk_rst_mgr___024root__0.cpp Vtb_clk_rst_mgr__main.cpp Vtb_clk_rst_mgr___024root__Slow.cpp Vtb_clk_rst_mgr___024root__0__Slow.cpp Vtb_clk_rst_mgr__Syms__Slow.cpp > Vtb_clk_rst_mgr__ALL.cpp
+g++ -Os  -I.  -MMD -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include -I/home/s8/.local/eda-tools/install/verilator/5.050/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -fcoroutines -DVL_TIME_CONTEXT    -c -o Vtb_clk_rst_mgr__ALL.o Vtb_clk_rst_mgr__ALL.cpp
+g++    verilated.o verilated_cov.o verilated_covergroup.o verilated_timing.o verilated_threads.o Vtb_clk_rst_mgr__ALL.a    -pthread -lpthread   -o Vtb_clk_rst_mgr
+rm Vtb_clk_rst_mgr__ALL.verilator_deplist.tmp
+make: Leaving directory '/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-CLK/sim_work/obj_dir'
+- V e r i l a t i o n   R e p o r t: Verilator 5.050 2026-07-01 rev v5.050
+- Verilator: Built from 0.096 MB sources in 3 modules, into 0.609 MB in 6 C++ files needing 0.001 MB
+- Verilator: Walltime 4.190 s (elab=0.004, cvt=0.027, bld=4.143); cpu 0.047 s on 4 threads; allocated 31.633 MB
+[2026-07-18T02:09:20] build: rc=0
+[2026-07-18T02:09:20] sim: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-CLK/sim_work/obj_dir/Vtb_clk_rst_mgr ...
+BB_TEST_BEGIN test_id=T-CLK-001 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=POR_RST_SYS_HELD status=PASS count=1
+BB_CHECK name=POR_RST_GPGPU_HELD status=PASS count=1
+BB_CHECK name=POR_RST_MEM_HELD status=PASS count=1
+BB_CHECK name=POR_RST_HIPI_HELD status=PASS count=1
+BB_CHECK name=POR_RESET_CAUSE_BIT0 status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=15000000
+BB_TEST_BEGIN test_id=T-CLK-002 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=SYS_QUALIFIED_WITHIN_300 status=PASS count=1
+BB_CHECK name=RST_SYS_RELEASES status=PASS count=1
+BB_CHECK name=RST_HIPI_RELEASES status=PASS count=1
+BB_CHECK name=RST_MEM_RELEASES status=PASS count=1
+BB_CHECK name=RST_GPGPU_RELEASES status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=463000000
+BB_TEST_BEGIN test_id=T-CLK-003 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=SYS_QUALIFIED status=PASS count=1
+BB_CHECK name=GPGPU_QUALIFIED status=PASS count=1
+BB_CHECK name=MEM_QUALIFIED status=PASS count=1
+BB_CHECK name=HIPI_QUALIFIED status=PASS count=1
+BB_CHECK name=HEALTH_STATUS_ALL_F status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=489000000
+BB_TEST_BEGIN test_id=T-CLK-004 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=EPOCH_CNT_GE_1 status=PASS count=1
+BB_CHECK name=EPOCH_CNT_INCREMENTED status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=945000000
+BB_TEST_BEGIN test_id=T-CLK-005 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+  [info] epoch_broadcast_valid active for 1 cycles
+BB_CHECK name=EPOCH_VALID_SINGLE_CYCLE status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=5767000000
+BB_TEST_BEGIN test_id=T-CLK-006 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+  [info] ack_cycles sys=1 hipi=2 mem=3 gpgpu=4
+BB_CHECK name=SYS_ACK_SEEN status=PASS count=1
+BB_CHECK name=HIPI_ACK_SEEN status=PASS count=1
+BB_CHECK name=MEM_ACK_SEEN status=PASS count=1
+BB_CHECK name=GPGPU_ACK_SEEN status=PASS count=1
+BB_CHECK name=SYS_BEFORE_HIPI status=PASS count=1
+BB_CHECK name=HIPI_BEFORE_MEM status=PASS count=1
+BB_CHECK name=MEM_BEFORE_GPGPU status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=6199000000
+BB_TEST_BEGIN test_id=T-CLK-007 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=ALL_RELEASED_BEFORE_REPOR status=PASS count=1
+BB_CHECK name=SYS_REASSERTED status=PASS count=1
+BB_CHECK name=GPGPU_REASSERTED status=PASS count=1
+BB_CHECK name=MEM_REASSERTED status=PASS count=1
+BB_CHECK name=HIPI_REASSERTED status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=6655000000
+BB_TEST_BEGIN test_id=T-CLK-008 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=PARTIAL_SYS_RELEASED status=PASS count=1
+BB_CHECK name=PARTIAL_HIPI_HELD status=PASS count=1
+BB_CHECK name=PARTIAL_MEM_HELD status=PASS count=1
+BB_CHECK name=PARTIAL_GPGPU_HELD status=PASS count=1
+BB_CHECK name=ALL_RELEASED_AFTER_FULL_REQ status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=7095000000
+BB_TEST_BEGIN test_id=T-CLK-009 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=TOGGLE_EXPANSION_DONE status=PASS count=1
+  [info] epoch_broadcast=1 after 6 cycles
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=21047000000
+BB_TEST_BEGIN test_id=T-CLK-010 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=STALL_SYS_ACK_SEEN status=PASS count=1
+BB_CHECK name=STALL_HIPI_ACK_SEEN status=PASS count=1
+BB_CHECK name=STALL_MEM_ACK_SEEN status=PASS count=1
+BB_CHECK name=STALL_GPGPU_ACK_SEEN status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=21479000000
+BB_TEST_BEGIN test_id=T-CLK-011 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=RAPID_POR_RELEASES_DONE status=PASS count=1
+BB_CHECK name=RAPID_POR_EPOCH_VALID status=PASS count=1
+BB_CHECK name=RAPID_POR_CAUSE_CLEARED status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=21941000000
+BB_TEST_BEGIN test_id=T-CLK-012 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=SEQ_SYS_RELEASED status=PASS count=1
+BB_CHECK name=SEQ_HIPI_RELEASED status=PASS count=1
+BB_CHECK name=SEQ_MEM_RELEASED status=PASS count=1
+BB_CHECK name=SEQ_GPGPU_RELEASED status=PASS count=1
+BB_CHECK name=SEQ_EPOCH_IN_ALL_DONE status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=22759000000
+BB_TEST_BEGIN test_id=T-CLK-013 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=HIGH_EPOCH_LOOP_DONE status=PASS count=1
+  [info] epoch_broadcast after 64 cycles = 1
+BB_CHECK name=HIGH_EPOCH_EQ_1_AFTER_POR status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=50151000000
+BB_TEST_BEGIN test_id=T-CLK-014 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=CAUSE_BIT0_ACTIVE status=PASS count=1
+BB_CHECK name=CAUSE_UPPER_ZERO_POR status=PASS count=1
+BB_CHECK name=CAUSE_BIT0_CLEARED status=PASS count=1
+BB_CHECK name=CAUSE_UPPER_ZERO_NORM status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=50159000000
+BB_TEST_BEGIN test_id=T-CLK-015 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=CLK_HEALTH_ZERO_AT_START status=PASS count=1
+  [info] health_status at cycle 100: 0
+BB_CHECK name=CLK_HEALTH_INTERMEDIATE_SAMPLED status=PASS count=1
+BB_CHECK name=CLK_HEALTH_ALL_SET status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=50575000000
+BB_TEST_BEGIN test_id=T-CLK-016 seed=0 candidate=RTL-C-0012 run_tag=run-1784311272 package_id=WP-CLK
+BB_CHECK name=FSM_FULL_CYCLE_3X_DONE status=PASS count=1
+BB_TEST_END verdict=pass errors=0 warnings=0 sim_time_fs=51913000000
+BB_CHECK name=WP_CLK_SUITE status=PASS count=0
+VERILATOR_RUN_COMPLETE
+exit:0
+- /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/work/WP-CLK/src/tb_clk_rst_mgr.sv:718: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 52us; walltime 0.028 s; speed 1.875 ms/s
+- Verilator: cpu 0.028 s on 1 threads; allocated 17 MB
+[2026-07-18T02:09:20] sim: rc=0
+[2026-07-18T02:09:20] coverage_summary: /home/s8/.local/bin/verilator_coverage ...
+Coverage Summary:
+  line      : 95.1% ( 98/103)
+  toggle    : 68.8% (260/378)
+  branch    : 59.1% (130/220)
+  expr      : 71.0% (103/145)
+  fsm_state : 0.0% (  0/  0)
+  fsm_arc   : 0.0% (  0/  0)
+[2026-07-18T02:09:20] coverage_summary: rc=0
+[2026-07-18T02:09:20] overall_rc=0

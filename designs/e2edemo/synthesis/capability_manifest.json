@@ -1,0 +1,69 @@
+{
+  "probe_id": "cap-a0937d5b793373d2",
+  "probed_at": "2026-07-22T13:24:46.919650+00:00",
+  "claude_code": {
+    "version": "2.1.195",
+    "nested_agents": true,
+    "subagent_model_inherit_precedence": false
+  },
+  "eda": {
+    "genus": {
+      "available": true,
+      "realpath": "/data/eda_tools/z_cadence/genus/25.12-s067_1/bin/.cdnWrapperIndep",
+      "version": null,
+      "reason": "VERSION_PROBE_TIMEOUT",
+      "engine_capability_status": "license-unverified"
+    },
+    "jaspergold": {
+      "available": true,
+      "realpath": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+      "version": "2026.03",
+      "reason": null,
+      "engine_capability_status": "available"
+    },
+    "lec": {
+      "available": true,
+      "realpath": "/data/eda_tools/z_cadence/conformal/lec.25.20-s200/share/bin/cdnWrapper",
+      "version": "25.20-s200",
+      "reason": null,
+      "engine_capability_status": "available"
+    },
+    "innovus": {
+      "available": true,
+      "realpath": "/data/eda_tools/z_cadence/bin/innovus",
+      "version": "25.12-s079",
+      "reason": null,
+      "engine_capability_status": "available"
+    },
+    "joules": {
+      "available": false,
+      "realpath": "/data/eda_tools/z_cadence/bin/joules",
+      "version": "26.03-a081",
+      "reason": "WRAPPER_ONLY_XCELERIUM_SIGNATURE",
+      "engine_capability_status": "wrapper-only",
+      "signature_note": "joules -version returns an Xcelium/xrun signature; Joules product/feature/license not verified"
+    },
+    "modus": {
+      "available": false,
+      "realpath": null,
+      "version": null,
+      "reason": "BINARY_NOT_FOUND",
+      "engine_capability_status": "unavailable"
+    },
+    "tempus": {
+      "available": false,
+      "realpath": null,
+      "version": null,
+      "reason": "BINARY_NOT_FOUND",
+      "engine_capability_status": "unavailable"
+    }
+  },
+  "pdk": {
+    "time_unit": {
+      "time_unit": "1ps",
+      "probed_lib": "/home/s8/PDK/asap7/asap7sc7p5t_28/LIB/CCS/asap7sc7p5t_AO_LVT_FF_ccs_211120.lib",
+      "note": "ASAP7 NLDM declares 1ps; parsers convert to ns. Unknown/conflicting unit → fail-closed."
+    }
+  },
+  "flow_mode": "research"
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtlc0022_phase3_validation_verdict",
+  "design": "gpgpu_chiplets",
+  "rtl_candidate_id": "RTL-C-0022",
+  "rtl_candidate_digest": "d-ca50f23a6d466242c2add562",
+  "baseline_candidate_id": "RTL-C-0021",
+  "validation_verdict": "validated-partial-predecessor",
+  "validation_rationale": [
+    "Phase 1: oracle schema field-structured + polarity self-check PASS (canonical-in-MUT-TB correctly returns verdict=FAIL)",
+    "Phase 2: all 5 in-scope producers (M11/M12/M13/M04/M08) have candidate-bound canonical + mutation evidence bound to RTL-C-0022 digest",
+    "Phase 2: 3/3 canonical dynamic TBs PASS (tb_producer_canonical 8/8, tb_m11_canonical 9/9, tb_m13_mailbox_fsm 13/13)",
+    "Phase 2: 6/6 mutation classes CAUGHT (M12 MUT1/MUT2/MUT6, M11 MUT3/MUT4, M13 MUT5) + M04/M08 recurrence mutations CAUGHT via source-level regex gate",
+    "Phase 2: gate teeth self-check documents semantic_contract_gate (architecture authority layer) + ff_layout_check.py (RTL byte layer) both have teeth for their respective layers",
+    "Phase 2: license-free SV-lint + license-free SV-elaboration on RTL-C-0022 canonical bytes both rc=0 (rebuilt from canonical, no stale obj_dir)",
+    "Phase 2: FPV P2_no_admit_during_inflight + P_gate_admission_req_mailbox_ready PROVEN against RTL-C-0022 M13 bytes (no regression from FF_CODE change)",
+    "Frozen boundary intact: 285 gpgpu + M14 abbb8ad6 + M15 b6e64603 byte-identical to RTL-C-0021"
+  ],
+  "scope_limits": {
+    "14_producer_matrix_status": "PARTIAL (5/14 canonical-closed this round: M11/M12/M13/M04/M08)",
+    "deferred_to_successor": [
+      "M02",
+      "M06",
+      "M07",
+      "M09",
+      "M10",
+      "M14",
+      "M16",
+      "M17",
+      "M18"
+    ],
+    "defect_class_fully_closed": false,
+    "uaq_link01_m12_defect_closed": true,
+    "handoff_to_verification": false,
+    "reason_no_handoff": "14-producer matrix still 5/14; per Section-4 decision tree, GAP_IS_UNAUTHORIZED_RTL_MISS_NOT_BLOCKING_ARCH_GAP -> stop at RTL user gate, list precise successor scope, do NOT create ready-for-verification."
+  },
+  "carried_open_debt_unchanged": [
+    "G_BIND per-index bit<->ghost membership lemma (formal debt)",
+    "P4_CREDIT_CONSERVATION (formal debt, true-but-not-machine-proven)",
+    "A_NO_MW2_COLLISION (formal debt)",
+    "A_NO_MW4_DUEFULL (formal debt)",
+    "MR1 (mutation response)",
+    "Coverage thresholds 90/80/70 (current 79.7/73.9/41.2 unclosable)",
+    "Verification-owned TB debt (4 WP TB-compile fails; VERI-1216 dead-code @sv:753)"
+  ],
+  "decision_per_section_4": "GAP_IS_UNAUTHORIZED_RTL_MISS_NOT_BLOCKING_ARCH_GAP"
+}

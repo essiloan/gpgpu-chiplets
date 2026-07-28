@@ -1,0 +1,54 @@
+{
+  "package_id": "WP-DRAM",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "tests": [
+    {"test_id": "T-DRAM-001", "kind": "directed", "file": "src/test_reset_init.sv",        "req_ids": ["SYS-024"]},
+    {"test_id": "T-DRAM-002", "kind": "directed", "file": "src/test_rw_basic.sv",           "req_ids": ["SYS-024", "SYS-068"]},
+    {"test_id": "T-DRAM-003", "kind": "directed", "file": "src/test_bank_bijection.sv",     "req_ids": ["SYS-030", "SYS-061"]},
+    {"test_id": "T-DRAM-004", "kind": "directed", "file": "src/test_layer_select.sv",       "req_ids": ["SYS-029", "SYS-030"]},
+    {"test_id": "T-DRAM-005", "kind": "directed", "file": "src/test_ecc_secded.sv",         "req_ids": ["SYS-010", "SYS-062"]},
+    {"test_id": "T-DRAM-006", "kind": "directed", "file": "src/test_refresh_backpressure.sv","req_ids": ["SYS-062"]},
+    {"test_id": "T-DRAM-007", "kind": "directed", "file": "src/test_queue_depth.sv",        "req_ids": []},
+    {"test_id": "T-DRAM-008", "kind": "directed", "file": "src/test_completion_error.sv",   "req_ids": ["SYS-010", "SYS-062"]},
+    {"test_id": "T-DRAM-009", "kind": "directed", "file": "src/test_burst_alignment.sv",    "req_ids": ["SYS-061", "SYS-024"]},
+    {"test_id": "T-DRAM-010", "kind": "directed", "file": "src/test_thermal_fault.sv",      "req_ids": ["SYS-062"]}
+  ],
+  "checkers": [
+    {
+      "id": "dram_scoreboard",
+      "file": "src/dram_scoreboard.sv",
+      "marker_protocol": true,
+      "checks": ["AXI_WR_ID_MATCH", "AXI_RD_ID_MATCH", "AXI_DATA_INTEGRITY", "INIT_DONE_MONOTONIC", "AXI_VALID_STABILITY", "QUEUE_OVERFLOW"]
+    },
+    {
+      "id": "dram_sva_checker",
+      "file": "src/dram_sva.sv",
+      "marker_protocol": true,
+      "properties": ["P1a","P1b","P1c","P1d","P1e","P2","P6","P7","P8","P9"]
+    },
+    {
+      "id": "dram_coverage",
+      "file": "src/dram_coverage.sv",
+      "marker_protocol": true,
+      "bins_total": 55
+    }
+  ],
+  "sva_properties": [
+    {"id": "P1a", "desc": "AXI AW valid-stable"},
+    {"id": "P1b", "desc": "AXI W valid-stable"},
+    {"id": "P1c", "desc": "AXI AR valid-stable"},
+    {"id": "P1d", "desc": "AXI R valid-stable"},
+    {"id": "P1e", "desc": "AXI B valid-stable"},
+    {"id": "P2",  "desc": "init_done bounded (<=INIT_BOUND=8200 cycles)"},
+    {"id": "P6",  "desc": "fault_irq sticky (no deassert without reset)"},
+    {"id": "P7",  "desc": "AW address 128-byte aligned"},
+    {"id": "P8",  "desc": "AR address 128-byte aligned"},
+    {"id": "P9",  "desc": "AW/AR capacity upper address bits[63:30]==0"}
+  ],
+  "coverage_model": {
+    "total_bins": 55,
+    "enumerated": true,
+    "exclusion_candidates": 4
+  }
+}

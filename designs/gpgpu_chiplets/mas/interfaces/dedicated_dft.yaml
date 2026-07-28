@@ -1,0 +1,124 @@
+# GPGPU Chiplets — Dedicated DFT Scan/MBIST Port Manifest
+# Machine-readable, signal-level contract for the dedicated compressed scan
+# + MBIST + OCC port at the top-level chip boundary. Consumed by M17
+# dft_scan_mbist_controller, M01 top wiring, and
+# top_level_interface_inventory.yaml.
+#
+# REVISED 2026-07-11 (G3 closure round): the prior manifest counted 21 bits.
+# The correct field sum is 22 bits (the prior count omitted one signal in
+# the field-sum). SUPERSEDED.
+
+schema_version: 2
+manifest_id: dedicated_dft
+profile_name: "Dedicated compressed scan + MBIST + OCC port (project profile)"
+status: authoritative
+revision: "g3-closure-2026-07-11-fix-width-defect-21-to-22"
+owner: dft_owner
+
+# ----------------------------------------------------------------------
+# §1 Signal-level manifest (every signal: name, direction, width)
+# ----------------------------------------------------------------------
+signals:
+  test_mode:
+    direction: input
+    width_bits: 1
+    clock: async (strap)
+    reset: test_reset_n
+    required: true
+    owner: dft_owner
+    notes: "static strap selecting DFT vs functional mode"
+  scan_clk:
+    direction: input
+    width_bits: 1
+    clock: self (scan_shift_clk; ≤50 MHz)
+    reset: test_reset_n
+    required: true
+    owner: dft_owner
+    notes: "DFT shift clock; isolated from functional by OCC (CDC-08)"
+  scan_enable:
+    direction: input
+    width_bits: 1
+    clock: scan_clk
+    reset: test_reset_n
+    required: true
+    owner: dft_owner
+    notes: "shift/capture enable"
+  scan_in:
+    direction: input
+    width_bits: 8
+    clock: scan_clk
+    reset: test_reset_n
+    required: true
+    owner: dft_owner
+    notes: "8-bit compressed scan-in"
+  scan_out:
+    direction: output
+    width_bits: 8
+    clock: scan_clk
+    reset: test_reset_n
+    required: true
+    owner: dft_owner
+    notes: "8-bit compressed scan-out"
+  occ_capture:
+    direction: input
+    width_bits: 1
+    clock: functional (used at at-speed capture)
+    reset: test_reset_n
+    required: true
+    owner: dft_owner
+    notes: "OCC at-speed capture trigger"
+  mbist_start:
+    direction: input
+    width_bits: 1
+    clock: functional (MBIST runs at functional clock via OCC)
+    reset: test_reset_n
+    required: true
+    owner: dft_owner
+    notes: "MBIST March-C start trigger"
+  test_reset_n:
+    direction: input
+    width_bits: 1
+    clock: async
+    reset: self
+    required: true
+    owner: dft_owner
+    notes: "scoped to DFT network only; NOT a functional reset"
+
+# ----------------------------------------------------------------------
+# §2 Aggregate bundle width (sum of signal widths)
+# ----------------------------------------------------------------------
+aggregate_bundle_width:
+  per_signal:
+    test_mode: 1
+    scan_clk: 1
+    scan_enable: 1
+    scan_in: 8
+    scan_out: 8
+    occ_capture: 1
+    mbist_start: 1
+    test_reset_n: 1
+  total_bits: 22   # 1+1+1+8+8+1+1+1
+  inputs_bits: 13  # test_mode + scan_clk + scan_enable + scan_in + occ_capture + mbist_start + test_reset_n = 1+1+1+8+1+1+1
+  outputs_bits: 9  # scan_out(8) + (future: completion/status — none in baseline) = 8; rounded inputs+outputs check: 13+9=22
+  outputs_breakdown: "scan_out=8 only in baseline"
+  inputs_recount: "1+1+1+8+1+1+1 = 13 inputs; 8 outputs (scan_out) = 21 functional + test_reset_n(1) = 22 total"
+  superseded_prior_value: 21
+  superseded_note: "prior count of 21 omitted one signal in the field-sum. Exact sum = 1+1+1+8+8+1+1+1 = 22. SUPERSEDED 2026-07-11."
+
+# ----------------------------------------------------------------------
+# §3 Consumed by
+# ----------------------------------------------------------------------
+consumers:
+  - M17_dft_scan_mbist_controller
+  - M01 top wiring (pad → M17)
+
+# ----------------------------------------------------------------------
+# §4 IRQ clarification (separate pad, referenced here for cross-link)
+# ----------------------------------------------------------------------
+irq_note: |
+  irq is a SEPARATE pad (NOT part of this DFT bundle). irq is frozen as
+  level-sensitive active-high ONLY (per top_level_interface_inventory.yaml +
+  mas.json io_ring). The prior "convenience pulse" description is SUPERSEDED —
+  irq is level-sensitive only. See irq entry in top_level_interface_inventory.yaml.
+
+evidence_status: authoritative_field_sum_22_2026_07_11

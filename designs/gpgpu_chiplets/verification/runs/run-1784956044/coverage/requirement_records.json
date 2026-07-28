@@ -1,0 +1,652 @@
+{
+  "requirements": [
+    {
+      "requirement_id": "SYS-001",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-002",
+      "status": "typed_deferred",
+      "evidence_owner": "review",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-003",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-004",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-005",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-006",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-007",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-008",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-009",
+      "status": "typed_deferred",
+      "evidence_owner": "review",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-010",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-011",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-012",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-013",
+      "status": "typed_deferred",
+      "evidence_owner": "review",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-014",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-015",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-016",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-017",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-018",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-019",
+      "status": "typed_deferred",
+      "evidence_owner": "review",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-020",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-021",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-022",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-023",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-024",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-025",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-026",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-027",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-028",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-029",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-030",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-031",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-032",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-033",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-034",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-035",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-036",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-037",
+      "status": "typed_deferred",
+      "evidence_owner": "review",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-038",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-039",
+      "status": "typed_deferred",
+      "evidence_owner": "review",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-040",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-041",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-042",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-043",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-044",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "coverage",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-045",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-046",
+      "status": "verified",
+      "evidence_owner": "formal",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-047",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-048",
+      "status": "verified",
+      "evidence_owner": "formal",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-049",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-050",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-051",
+      "status": "verified",
+      "evidence_owner": "formal",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-052",
+      "status": "verified",
+      "evidence_owner": "formal",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-053",
+      "status": "verified",
+      "evidence_owner": "formal",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-054",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-055",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-056",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-057",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-058",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-059",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-060",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-061",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-062",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-063",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-064",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-065",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-066",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-067",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-068",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-069",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-070",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-071",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-072",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-073",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-074",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-075",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-076",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-077",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-078",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-079",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-080",
+      "status": "typed_deferred",
+      "evidence_owner": "architecture",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    },
+    {
+      "requirement_id": "SYS-081",
+      "status": "executed_pending_coverage",
+      "evidence_owner": "dynamic",
+      "verification_method": "?",
+      "coverage_observed": false,
+      "reviewed": false
+    }
+  ]
+}

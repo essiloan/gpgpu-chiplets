@@ -1,0 +1,8 @@
+{
+  "job_id": "mut-M1_BAD_SLICE-sim",
+  "command": ["/home/s8/.local/bin/vvp", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M1_BAD_SLICE/Vtb_mut_M1_BAD_SLICE.vvp"],
+  "shell": false, "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M1_BAD_SLICE", "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M1_BAD_SLICE",
+  "expect_rc": 0
+}

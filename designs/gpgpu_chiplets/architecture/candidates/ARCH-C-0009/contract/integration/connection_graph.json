@@ -1,0 +1,706 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "total_connections": 72,
+  "cdc_crossing_count": 19,
+  "connections": [
+    {
+      "connection_id": "CONN-001",
+      "source_module": "M08",
+      "source_port": "axi4_mem_master",
+      "dest_module": "M09",
+      "dest_port": "axi4_gpgpu_side",
+      "protocol": "AXI4",
+      "width": 1024,
+      "domain_crossing": "CDC-02: clk_gpgpu->clk_mem"
+    },
+    {
+      "connection_id": "CONN-002",
+      "source_module": "M09",
+      "source_port": "axi4_mem_side",
+      "dest_module": "M10",
+      "dest_port": "M0_axi4_slave",
+      "protocol": "AXI4",
+      "width": 1024
+    },
+    {
+      "connection_id": "CONN-003",
+      "source_module": "M11",
+      "source_port": "axi4_mem_master",
+      "dest_module": "M12",
+      "dest_port": "axi4_hipi_side",
+      "protocol": "AXI4",
+      "width": 1024,
+      "domain_crossing": "CDC-03: clk_hipi->clk_mem"
+    },
+    {
+      "connection_id": "CONN-004",
+      "source_module": "M12",
+      "source_port": "axi4_mem_side",
+      "dest_module": "M10",
+      "dest_port": "M1_axi4_slave",
+      "protocol": "AXI4",
+      "width": 1024
+    },
+    {
+      "connection_id": "CONN-005",
+      "source_module": "M10",
+      "source_port": "S0_axi4_master",
+      "dest_module": "M14",
+      "dest_port": "axi4_slave",
+      "protocol": "AXI4",
+      "width": 1024
+    },
+    {
+      "connection_id": "CONN-006",
+      "source_module": "M14",
+      "source_port": "mem_interface",
+      "dest_module": "M15",
+      "dest_port": "dram_interface",
+      "protocol": "DRAM-native",
+      "width": 1024
+    },
+    {
+      "connection_id": "CONN-007",
+      "source_module": "M11",
+      "source_port": "ctrl_axil_master",
+      "dest_module": "M13",
+      "dest_port": "axil_hipi_side",
+      "protocol": "AXI4-Lite",
+      "width": 32,
+      "domain_crossing": "CDC-04: clk_hipi->clk_sys"
+    },
+    {
+      "connection_id": "CONN-008",
+      "source_module": "M13",
+      "source_port": "axil_sys_side",
+      "dest_module": "M06",
+      "dest_port": "hipi_ctrl_in",
+      "protocol": "AXI4-Lite",
+      "width": 32
+    },
+    {
+      "connection_id": "CONN-009",
+      "source_module": "M16",
+      "source_port": "axil_sys_master",
+      "dest_module": "M06",
+      "dest_port": "jtag_ctrl_in",
+      "protocol": "AXI4-Lite",
+      "width": 32,
+      "domain_crossing": "CDC-06: TCK->clk_sys"
+    },
+    {
+      "connection_id": "CONN-010",
+      "source_module": "M06",
+      "source_port": "axil_master_out",
+      "dest_module": "M07",
+      "dest_port": "M0_axil_slave",
+      "protocol": "AXI4-Lite",
+      "width": 32
+    },
+    {
+      "connection_id": "CONN-011",
+      "source_module": "M07",
+      "source_port": "S0_axil_master",
+      "dest_module": "M08",
+      "dest_port": "gpgpu_cmd_csr_adapter",
+      "protocol": "AXI4-Lite",
+      "width": 32
+    },
+    {
+      "connection_id": "CONN-012",
+      "source_module": "M07",
+      "source_port": "S1_axil_master",
+      "dest_module": "M05",
+      "dest_port": "axil_slave",
+      "protocol": "AXI4-Lite",
+      "width": 32
+    },
+    {
+      "connection_id": "CONN-013",
+      "source_module": "M04",
+      "source_port": "lifecycle_state",
+      "dest_module": "M03",
+      "dest_port": "lifecycle_state",
+      "protocol": "encoded",
+      "width": 2
+    },
+    {
+      "connection_id": "CONN-014",
+      "source_module": "M04",
+      "source_port": "lifecycle_state",
+      "dest_module": "M06",
+      "dest_port": "lifecycle_state",
+      "protocol": "encoded",
+      "width": 2
+    },
+    {
+      "connection_id": "CONN-015",
+      "source_module": "M02",
+      "source_port": "clk_qualified",
+      "dest_module": "M03",
+      "dest_port": "clk_qualified",
+      "protocol": "status",
+      "width": 4
+    },
+    {
+      "connection_id": "CONN-016",
+      "source_module": "M03",
+      "source_port": "reset_release_req",
+      "dest_module": "M02",
+      "dest_port": "reset_release_req",
+      "protocol": "handshake",
+      "width": 4
+    },
+    {
+      "connection_id": "CONN-017",
+      "source_module": "M02",
+      "source_port": "reset_release_ack",
+      "dest_module": "M03",
+      "dest_port": "reset_release_ack",
+      "protocol": "handshake",
+      "width": 4
+    },
+    {
+      "connection_id": "CONN-018",
+      "source_module": "M03",
+      "source_port": "activity_state",
+      "dest_module": "M05",
+      "dest_port": "activity_state",
+      "protocol": "encoded",
+      "width": 3
+    },
+    {
+      "connection_id": "CONN-019",
+      "source_module": "M03",
+      "source_port": "launch_gate",
+      "dest_module": "M08",
+      "dest_port": "launch_gate",
+      "protocol": "gate",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-022",
+      "source_module": "M03",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg0",
+      "protocol": "first-fault",
+      "width": 168,
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-023",
+      "source_module": "M04",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg0",
+      "protocol": "first-fault",
+      "width": 168,
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-024",
+      "source_module": "M05",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg1",
+      "protocol": "first-fault",
+      "width": 168,
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-025",
+      "source_module": "M06",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg1",
+      "protocol": "first-fault",
+      "width": 168,
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-026",
+      "source_module": "M07",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg1",
+      "protocol": "first-fault",
+      "width": 168,
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-027",
+      "source_module": "M08",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg2",
+      "protocol": "first-fault",
+      "width": 168,
+      "domain_crossing": "CDC-07: clk_gpgpu->clk_sys",
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-028",
+      "source_module": "M10",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg3",
+      "protocol": "first-fault",
+      "width": 168,
+      "domain_crossing": "CDC-08: clk_mem->clk_sys",
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-029",
+      "source_module": "M14",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg3",
+      "protocol": "first-fault",
+      "width": 168,
+      "domain_crossing": "CDC-08: clk_mem->clk_sys",
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-030",
+      "source_module": "M11",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg4",
+      "protocol": "first-fault",
+      "width": 168,
+      "domain_crossing": "CDC-09: clk_hipi->clk_sys",
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-031",
+      "source_module": "M13",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg5",
+      "protocol": "first-fault",
+      "width": 168,
+      "domain_crossing": "CDC-09: clk_hipi->clk_sys",
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-032",
+      "source_module": "M09",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg6",
+      "protocol": "first-fault",
+      "width": 168,
+      "domain_crossing": "CDC-08: clk_mem->clk_sys",
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-033",
+      "source_module": "M12",
+      "source_port": "first_fault_evt_payload_o",
+      "dest_module": "M01",
+      "dest_port": "ff_leg6",
+      "protocol": "first-fault",
+      "width": 168,
+      "domain_crossing": "CDC-08: clk_mem->clk_sys",
+      "arbitrated": true
+    },
+    {
+      "connection_id": "CONN-034",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M03",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-035",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M04",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-036",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M05",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-037",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M06",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-038",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M07",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-039",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M08",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-040",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M09",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-041",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M10",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-042",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M11",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-043",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M12",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-044",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M13",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-045",
+      "source_module": "M02",
+      "source_port": "epoch_broadcast",
+      "dest_module": "M14",
+      "dest_port": "epoch_in",
+      "protocol": "epoch",
+      "width": 16
+    },
+    {
+      "connection_id": "CONN-048",
+      "source_module": "M02",
+      "source_port": "rst_sys_n",
+      "dest_module": "M01",
+      "dest_port": "rst_sys_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-049",
+      "source_module": "M02",
+      "source_port": "rst_gpgpu_n",
+      "dest_module": "M08",
+      "dest_port": "rst_gpgpu_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-050",
+      "source_module": "M02",
+      "source_port": "rst_gpgpu_n",
+      "dest_module": "M09",
+      "dest_port": "rst_gpgpu_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-051",
+      "source_module": "M02",
+      "source_port": "rst_mem_n",
+      "dest_module": "M09",
+      "dest_port": "rst_mem_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-052",
+      "source_module": "M02",
+      "source_port": "rst_mem_n",
+      "dest_module": "M10",
+      "dest_port": "rst_mem_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-053",
+      "source_module": "M02",
+      "source_port": "rst_mem_n",
+      "dest_module": "M12",
+      "dest_port": "rst_mem_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-054",
+      "source_module": "M02",
+      "source_port": "rst_mem_n",
+      "dest_module": "M14",
+      "dest_port": "rst_mem_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-055",
+      "source_module": "M02",
+      "source_port": "rst_hipi_n",
+      "dest_module": "M11",
+      "dest_port": "rst_hipi_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-056",
+      "source_module": "M02",
+      "source_port": "rst_hipi_n",
+      "dest_module": "M12",
+      "dest_port": "rst_hipi_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-057",
+      "source_module": "M02",
+      "source_port": "rst_hipi_n",
+      "dest_module": "M13",
+      "dest_port": "rst_hipi_n",
+      "protocol": "reset",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-058",
+      "source_module": "M17",
+      "source_port": "scan_enable",
+      "dest_module": "M01",
+      "dest_port": "scan_enable",
+      "protocol": "dft",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-060",
+      "source_module": "M14",
+      "source_port": "dram_init_valid",
+      "dest_module": "M03",
+      "dest_port": "dram_init_valid",
+      "protocol": "status",
+      "width": 1,
+      "domain_crossing": "CDC-05: clk_mem->clk_sys"
+    },
+    {
+      "connection_id": "CONN-061",
+      "source_module": "M14",
+      "source_port": "dram_ras_fault",
+      "dest_module": "M03",
+      "dest_port": "dram_ras_fault",
+      "protocol": "event",
+      "width": 1,
+      "domain_crossing": "CDC-05: clk_mem->clk_sys"
+    },
+    {
+      "connection_id": "CONN-062",
+      "source_module": "M11",
+      "source_port": "hipi_link_state",
+      "dest_module": "M03",
+      "dest_port": "hipi_link_state",
+      "protocol": "status",
+      "width": 4,
+      "domain_crossing": "clk_hipi->clk_sys"
+    },
+    {
+      "connection_id": "CONN-063",
+      "source_module": "M11",
+      "source_port": "hipi_profile_match",
+      "dest_module": "M03",
+      "dest_port": "hipi_profile_match",
+      "protocol": "status",
+      "width": 1,
+      "domain_crossing": "clk_hipi->clk_sys"
+    },
+    {
+      "connection_id": "CONN-064",
+      "source_module": "M11",
+      "source_port": "hipi_u0_ready",
+      "dest_module": "M03",
+      "dest_port": "hipi_u0_ready",
+      "protocol": "status",
+      "width": 1,
+      "domain_crossing": "clk_hipi->clk_sys"
+    },
+    {
+      "connection_id": "CONN-065",
+      "source_module": "M08",
+      "source_port": "gpgpu_wrapper_ready",
+      "dest_module": "M03",
+      "dest_port": "gpgpu_wrapper_ready",
+      "protocol": "status",
+      "width": 1,
+      "domain_crossing": "clk_gpgpu->clk_sys"
+    },
+    {
+      "connection_id": "CONN-066",
+      "source_module": "M08",
+      "source_port": "gpgpu_wg_done",
+      "dest_module": "M03",
+      "dest_port": "gpgpu_wg_done",
+      "protocol": "event",
+      "width": 1,
+      "domain_crossing": "clk_gpgpu->clk_sys"
+    },
+    {
+      "connection_id": "CONN-067",
+      "source_module": "M08",
+      "source_port": "gpgpu_fault",
+      "dest_module": "M03",
+      "dest_port": "gpgpu_fault",
+      "protocol": "event",
+      "width": 1,
+      "domain_crossing": "clk_gpgpu->clk_sys"
+    },
+    {
+      "connection_id": "CONN-068",
+      "source_module": "M05",
+      "source_port": "irq_pending",
+      "dest_module": "M01",
+      "dest_port": "irq",
+      "protocol": "level-irq",
+      "width": 1
+    },
+    {
+      "connection_id": "CONN-069",
+      "source_module": "M01",
+      "source_port": "lifecycle_strap",
+      "dest_module": "M04",
+      "dest_port": "lifecycle_strap",
+      "protocol": "por_latched_strap",
+      "width": 2,
+      "domain_crossing": "none (async_aon; sampled at POR)",
+      "note": "M01-004 REVISE: top-level POR-latched lifecycle strap drives M04 policy agent."
+    },
+    {
+      "connection_id": "CONN-070",
+      "source_module": "M04",
+      "source_port": "sysdbg_access_grant",
+      "dest_module": "M06",
+      "dest_port": "sysdbg_access_grant",
+      "protocol": "gate",
+      "width": 1,
+      "domain_crossing": "none (clk_sys)",
+      "note": "M04-005A REVISE: authority-complete enforcement edge (M06 declares the consumer input)."
+    },
+    {
+      "connection_id": "CONN-071",
+      "source_module": "M04",
+      "source_port": "firewall_aperture_enable",
+      "dest_module": "M10",
+      "dest_port": "firewall_aperture_enable",
+      "protocol": "gate",
+      "width": 6,
+      "domain_crossing": "CDC-20: clk_sys->clk_mem",
+      "note": "C2: firewall policy M04->M10 enforcement (SYS-009)"
+    },
+    {
+      "connection_id": "CONN-072",
+      "source_module": "M04",
+      "source_port": "firewall_default_deny",
+      "dest_module": "M10",
+      "dest_port": "firewall_default_deny",
+      "protocol": "gate",
+      "width": 1,
+      "domain_crossing": "CDC-20: clk_sys->clk_mem",
+      "note": "C2: firewall policy M04->M10 enforcement (SYS-009)"
+    },
+    {
+      "connection_id": "CONN-073",
+      "source_module": "M04",
+      "source_port": "lifecycle_state",
+      "dest_module": "M05",
+      "dest_port": "lifecycle_state",
+      "protocol": "encoded",
+      "width": 2,
+      "domain_crossing": null,
+      "note": "C6: lifecycle authority M04->consumer (fail-closed DFT/CSR gating)"
+    },
+    {
+      "connection_id": "CONN-074",
+      "source_module": "M04",
+      "source_port": "lifecycle_state",
+      "dest_module": "M16",
+      "dest_port": "lifecycle_state",
+      "protocol": "encoded",
+      "width": 2,
+      "domain_crossing": "CDC-06: clk_sys->TCK",
+      "note": "C6: lifecycle authority M04->consumer (fail-closed DFT/CSR gating)"
+    },
+    {
+      "connection_id": "CONN-075",
+      "source_module": "M04",
+      "source_port": "lifecycle_state",
+      "dest_module": "M17",
+      "dest_port": "lifecycle_state",
+      "protocol": "encoded",
+      "width": 2,
+      "domain_crossing": "CDC-scan: clk_sys->scan_clk",
+      "note": "C6: lifecycle authority M04->consumer (fail-closed DFT/CSR gating)"
+    },
+    {
+      "connection_id": "CONN-076",
+      "source_module": "M04",
+      "source_port": "lifecycle_state",
+      "dest_module": "M18",
+      "dest_port": "lifecycle_state",
+      "protocol": "encoded",
+      "width": 2,
+      "domain_crossing": "CDC-scan: clk_sys->scan_clk",
+      "note": "C6: lifecycle authority M04->consumer (fail-closed DFT/CSR gating)"
+    },
+    {
+      "connection_id": "CONN-077",
+      "source_module": "M04",
+      "source_port": "debug_auth_ok",
+      "dest_module": "M16",
+      "dest_port": "auth_result",
+      "protocol": "gate",
+      "width": 1,
+      "domain_crossing": "CDC-06: clk_sys->TCK",
+      "note": "C6: debug-auth authority M04->M16 TAP (LOCKED=>deny)"
+    }
+  ]
+}

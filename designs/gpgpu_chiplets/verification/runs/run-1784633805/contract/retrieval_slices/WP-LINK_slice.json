@@ -1,0 +1,176 @@
+{
+  "valid": true,
+  "query": "HIPI endpoint CRC9 ARQ replay duplicate transport AXI channel ownership BID RID",
+  "expanded_terms": [
+    "chiplet interconnect",
+    "gb/t 46280",
+    "die-to-die",
+    "duplicate",
+    "transport",
+    "ownership",
+    "endpoint",
+    "channel",
+    "replay",
+    "hipi",
+    "cpif",
+    "paif",
+    "crc9",
+    "arq",
+    "axi",
+    "bid",
+    "rid"
+  ],
+  "count": 234,
+  "matches": [
+    {
+      "path": "wiki/protocols/chiplet/hipi-protocol.md",
+      "title": "HIPI Protocol Agent Reference",
+      "type": "agent-knowledge-note",
+      "score": 221,
+      "matched_terms": [
+        "gb/t 46280",
+        "die-to-die",
+        "channel",
+        "replay",
+        "hipi",
+        "cpif",
+        "paif",
+        "crc9",
+        "arq",
+        "axi",
+        "bid",
+        "rid"
+      ],
+      "snippet": "---\ntitle: HIPI Protocol Agent Reference\ntype: agent-knowledge-note"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-controller-packet-flit-credit-implementation-contract.md",
+      "title": "HIPI Controller Packet Flit and Credit Implementation Contract",
+      "type": "protocol-note",
+      "score": 125,
+      "matched_terms": [
+        "gb/t 46280",
+        "transport",
+        "ownership",
+        "endpoint",
+        "channel",
+        "replay",
+        "hipi",
+        "cpif",
+        "paif",
+        "crc9",
+        "arq",
+        "axi",
+        "bid",
+        "rid"
+      ],
+      "snippet": "---\ntitle: \"HIPI Controller Packet Flit and Credit Implementation Contract\"\ntype: protocol-note"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-paif-cpif-adapter-boundary-contract.md",
+      "title": "HIPI PAIF CPIF Adapter Boundary Contract",
+      "type": "protocol-note",
+      "score": 65,
+      "matched_terms": [
+        "gb/t 46280",
+        "duplicate",
+        "ownership",
+        "channel",
+        "replay",
+        "hipi",
+        "cpif",
+        "paif",
+        "arq",
+        "axi"
+      ],
+      "snippet": "---\ntitle: \"HIPI PAIF CPIF Adapter Boundary Contract\"\ntype: protocol-note"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-courseware-evidence-and-gap-audit-2026-07-14.md",
+      "title": "HIPI Courseware Evidence and Gap Audit 2026-07-14",
+      "type": "review",
+      "score": 60,
+      "matched_terms": [
+        "gb/t 46280",
+        "ownership",
+        "channel",
+        "replay",
+        "hipi",
+        "cpif",
+        "paif",
+        "arq",
+        "axi"
+      ],
+      "snippet": "---\ntitle: \"HIPI Courseware Evidence and Gap Audit 2026-07-14\"\ntype: review"
+    },
+    {
+      "path": "wiki/glossary/protocols/hipi-profile-adapter-compliance-terms.md",
+      "title": "HIPI Profile Adapter and Compliance Terms",
+      "type": "glossary",
+      "score": 48,
+      "matched_terms": [
+        "die-to-die",
+        "endpoint",
+        "channel",
+        "replay",
+        "hipi",
+        "cpif",
+        "paif",
+        "axi",
+        "rid"
+      ],
+      "snippet": "---\ntitle: HIPI Profile Adapter and Compliance Terms\ntype: glossary"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-link-lifecycle-training-error-recovery-contract.md",
+      "title": "HIPI Link Lifecycle Training and Error Recovery Contract",
+      "type": "protocol-note",
+      "score": 46,
+      "matched_terms": [
+        "ownership",
+        "endpoint",
+        "replay",
+        "hipi",
+        "cpif",
+        "arq",
+        "axi"
+      ],
+      "snippet": "---\ntitle: \"HIPI Link Lifecycle Training and Error Recovery Contract\"\ntype: protocol-note"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-logic-phy-datapath-training-and-calibration-contract.md",
+      "title": "HIPI Logic PHY Datapath Training and Calibration Contract",
+      "type": "protocol-note",
+      "score": 46,
+      "matched_terms": [
+        "gb/t 46280",
+        "duplicate",
+        "ownership",
+        "replay",
+        "hipi",
+        "cpif",
+        "arq",
+        "axi",
+        "rid"
+      ],
+      "snippet": "---\ntitle: \"HIPI Logic PHY Datapath Training and Calibration Contract\"\ntype: protocol-note"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-top-integration-clock-reset-power-dft-contract.md",
+      "title": "HIPI Top Integration Clock Reset Power and DFT Contract",
+      "type": "protocol-note",
+      "score": 46,
+      "matched_terms": [
+        "gb/t 46280",
+        "ownership",
+        "replay",
+        "hipi",
+        "cpif",
+        "arq",
+        "axi",
+        "rid"
+      ],
+      "snippet": "---\ntitle: \"HIPI Top Integration Clock Reset Power and DFT Contract\"\ntype: protocol-note"
+    }
+  ]
+}

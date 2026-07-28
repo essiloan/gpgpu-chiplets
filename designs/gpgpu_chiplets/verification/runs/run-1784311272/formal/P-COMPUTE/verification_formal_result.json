@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "P-COMPUTE",
+  "properties": [
+    {
+      "property_id": "wp_compute_fpv_top.A1_BID_AFTER_AW:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.A2_RID_AFTER_AR:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.A3_BID_EQUALS_AWID:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.A4_RID_EQUALS_ARID:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_DUP_FIRE_SLVERR",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "proven"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_DUP_FIRE_SLVERR:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_DUP_FIRE_NO_SIDE_EFFECT",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "proven"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_DUP_FIRE_NO_SIDE_EFFECT:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_BUSY_BOUNDED",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "proven"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_BUSY_BOUNDED:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_STATUS_BUSY_READS",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "proven"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_STATUS_BUSY_READS:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_RSP_NONZERO_WHEN_ACTIVE",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "proven"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_RSP_NONZERO_WHEN_ACTIVE:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_BID_MATCHES_AWID",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "proven"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_BID_MATCHES_AWID:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_RID_MATCHES_ARID",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "proven"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.P_RID_MATCHES_ARID:precondition1",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.COV_FIRST_FIRE_OKAY",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.COV_DUP_FIRE_SLVERR",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.COV_BUSY_DEASSERT",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.COV_STATUS_READ",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.COV_STATUS_NONZERO_READ",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.COV_AXI4_WRITE_ISSUED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.COV_AXI4_WRITE_COMPLETED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "wp_compute_fpv_top.COV_AXI4_READ_COMPLETED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_formal_assumption_inventory",
+  "run_tag": "run-1784602218",
+  "rtl_candidate_id": "RTL-C-0018",
+  "generated_at": "2026-07-21T04:59:00.378271+00:00",
+  "partition": "WCOMPLETION",
+  "assumptions_in_property_source": [],
+  "assumptions_in_tcl": [],
+  "structural_abstraction": {
+    "name": "M15 storage-data abstraction",
+    "file": "dram_stack_blackbox_abs.sv",
+    "authority": "AUTHORIZED (run-1784211569 abstraction round, miter-validated equivalent on the control projection)",
+    "is_assumption": false,
+    "rationale": "abs_rdata_free/abs_rcheck_free are FREE symbolic primary inputs to the abstract M15 (no constraint applied). They model an OVER-APPROXIMATION of the storage data content, not an assumption. Soundness is established by the control-projection miter (dram_control_projection_miter), not by an assume directive."
+  },
+  "newly_added_assumptions_this_round": [],
+  "review_verdict": {
+    "unreviewed_assumptions": [],
+    "assumption_unreviewed_blocker": false,
+    "note": "No newly-added assumption this round. The single structural abstraction in use (M15 storage-data cut) is the AUTHORIZED, miter-validated one inherited from run-1784211569. Per ASSUMPTION_DISCIPLINE no assumption was invented to make any property prove."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "5ed4ffae3722cb0bbaaac269cc83ef4e467e4c82d921cf09fde892682411e595",
+  "rtl_candidate_id": "RTL-C-0017",
+  "run_tag": "run-1784532406",
+  "profile_id": "system-gpgpu-no-uvm",
+  "compiled_at": "2026-07-20T07:37:43.507530+00:00",
+  "input_digests": {
+    "profile_sha256": "bc2eac9748ad816c3e3c1a5a290ac1e3313bc9216150affade531083b73954de",
+    "plan_seed_sha256": "494704d31fd82fa6d9cce2c58fb8c255c4b41853a53b5e3279b3d1e375217d2a",
+    "traceability_sha256": "ade5e769cea93059989052aaa3b07db2ed592c8645e2a8b44422cebc0041ffd7",
+    "mas_sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+    "rtl_manifest_sha256": "7ae654fc33b77568a08c686131f0d6d2ff78623d9c0d1e2f8e4fc6656f1570fc"
+  },
+  "source_digests": {
+    "profile_yaml_sha256": "74f4c40ee1674b1c130df752de699f11ef0d519dcf80173cbe3d506d823092f3",
+    "traceability_yaml_sha256": "bfaa7e5ca90e8c3b439c21b6fac6ec138e11c97d1b7a212c01299e1d32da1378",
+    "plan_seed_md_sha256": "64fe57e4796295fba385b4c953a3d7f726d1e9fd987a76d092d6c450611925b7",
+    "rtl_source_manifest_sha256": "970fa5cfc680fb4da0cf838beb7ac5d6f6b4914f9ecdb613c717374f9ccc6f96",
+    "rtl_artifact_sha256": "595871e0da776634e4b414d59e2158290972474c3aef233ff3cbc006769b1887"
+  },
+  "candidate_binding": {
+    "verif_candidate_id": "VER-run-1784532406",
+    "rtl_candidate_id": "RTL-C-0017",
+    "candidate_digest": "d-8c0f7e254f5765db53669a93",
+    "run_tag": "run-1784532406",
+    "flow_id": "VERIF-gpgpu_chiplets-1784532406"
+  },
+  "threshold_reconciliation": {
+    "profile_only_authority": true,
+    "profile_thresholds": {
+      "line": 90,
+      "branch": 80,
+      "toggle": 70
+    },
+    "seed_thresholds_present": false,
+    "traceability_thresholds_present": false,
+    "conflicts": []
+  },
+  "completeness_checks": {
+    "every_in_scope_requirement_mapped": true,
+    "every_mapped_req_has_testpoint": true,
+    "work_package_write_sets_disjoint": true,
+    "work_package_coverage_complete": true,
+    "six_e2e_flows_preserved": true,
+    "four_clock_domains_preserved": true,
+    "cdc_matrix_ids_preserved": true,
+    "no_uvm_adr_honored": true,
+    "formal_required": true,
+    "must_prove_property_sets_preserved": [
+      "R-AXI-CHANNEL",
+      "R-CTRL-INGRESS",
+      "R-CMD-ATOMIC",
+      "R-HIPI-REPLAY",
+      "R-SRC-ID-REMAP",
+      "R-EXACTLY-ONCE"
+    ],
+    "frozen_core_excluded_from_denominator": true,
+    "rtl_candidate_delta_acknowledged": "rtl/dram/dram_stack_controller.sv (sole delta vs RTL-C-0016)"
+  },
+  "wp_dram_focus": {
+    "b_response_fifo_depth": 8,
+    "r_response_fifo_depth": 24,
+    "axi_b_stable_sva": "BVALID && !BREADY |=> $stable({BID,BRESP})",
+    "axi_r_stable_sva": "RVALID && !RREADY |=> $stable({RID,RRESP,RLAST,RDATA})",
+    "rtl_stage_mutation_manifest_count": 8,
+    "mutation_ids": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "fixes": {
+      "T9": "tag_wrap witness attribution -- observe txn_valid_q/lat_valid_q, not port proxies",
+      "T18": "random_stress driver -- autonomous-traffic b_valid oscillation must not drive TB-side occupancy"
+    }
+  },
+  "gaps": [],
+  "blockers": []
+}

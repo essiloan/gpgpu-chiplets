@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "run_tag": "run-1784845705",
+  "self_test_kind": "bounded local compile + smoke sim (package build proof; NOT the regression)",
+  "backend": "verilator",
+  "tool_version": "Verilator 5.050 2026-07-01 rev v5.050",
+  "gxx_version": "g++ (GCC) 13.2.1 20231205 (Red Hat 13.2.1-6)",
+  "runner": "bash /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-CTRL/run.sh",
+  "build_rc": 0,
+  "sim_rc": 0,
+  "runner_rc": 0,
+  "markers_observed": {
+    "BB_TEST_BEGIN_count": 17,
+    "BB_CHECK_count": 20,
+    "BB_TEST_END_count": 17,
+    "FAIL_marker_count": 0,
+    "PASS_verdict_count": 17,
+    "FAIL_verdict_count": 0,
+    "aggregate_verdict": "PASS",
+    "aggregate_errors": 0,
+    "aggregate_count": 20
+  },
+  "targeted_rework_results": {
+    "WP-CTRL-DFT-01": { "prior": "FAIL count=0", "rework": "PASS (dft_test_mode_active=1, dft_functional_clamp=1, dft_entry_guard_quiesce_done=1)" },
+    "WP-CTRL-DFT-02": { "prior": "vacuous PASS (DFT-01 never activated)", "rework": "PASS (dft_exit_test_mode_inactive=1 via entry-guard-drop)" },
+    "WP-CTRL-AXIL-01": { "prior": "FAIL count=0", "rework": "PASS (axil_readback_irqmask rdata[2:0]=3'b010)" },
+    "WP-CTRL-AXIL-02": { "prior": "FAIL (wstrb_write, byte_enable)", "rework": "PASS (all 4 checks)" },
+    "WP-CTRL-AXIL-05": { "prior": "FAIL count=1073745924", "rework": "PASS (rdata[11:0]=0x004 offset echo)" },
+    "WP-CTRL-FF-01": { "prior": "FAIL count=102 (0x66)", "rework": "PASS (ff_ctrl_code_0x66_drain_stuck at cycle 64, authority-live)" },
+    "WP-CTRL-FF-03": { "prior": "FAIL count=102 (unknown)", "rework": "PASS (authority code-set membership)" }
+  },
+  "coverage_produced": {
+    "coverage_dat": "run/wp_ctrl_run/coverage.dat (5693342 bytes)",
+    "coverage_summary": "run/wp_ctrl_run/coverage_summary.txt",
+    "line": "70.8% (260/367)",
+    "toggle": "15.7% (3784/24100)",
+    "branch": "64.0% (302/472)"
+  },
+  "finite_watchdog": { "sim_ceiling_ns": 400000, "hard_watchdog_block": "WP-CTRL-WATCHDOG", "fired": false },
+  "marker_protocol_only": true,
+  "bare_display_verdict": false,
+  "sim_log": "run/wp_ctrl_run/sim.log",
+  "build_log": "run/wp_ctrl_run/build.log",
+  "orphan_count": 0
+}

@@ -1,0 +1,25 @@
+{
+  "job_id": "RTL-C-0028-JG-PROBE",
+  "command": [
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-batch",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/jobs/jg_probe.tcl",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0028/jasper/proj_probe"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 120,
+  "env": {
+    "http_proxy": "",
+    "https_proxy": "",
+    "all_proxy": "",
+    "HTTP_PROXY": "",
+    "HTTPS_PROXY": "",
+    "ALL_PROXY": ""
+  },
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0028/jasper",
+  "expect_rc": 0
+}

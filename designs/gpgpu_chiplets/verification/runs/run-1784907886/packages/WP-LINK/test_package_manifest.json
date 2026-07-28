@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-LINK",
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-LINK/src/tb_m10_axi4_owner.sv", "sha256": "f9d45fe812c29d3d227d1490b7c8203a3be8be53447ff93de755682bdfcd3674"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-LINK/src/tb_m11_failclosed.sv",  "sha256": "5d81f2e7149a5779df29a19789b068f4523e583b0e6b6d6aace8e50ac5438806"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-LINK/src/tb_m11_force.sv",       "sha256": "b9bcab785caeae85fe38dd837914d1b40cd3fb155e977aefeb1b6edfc968ee41"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-LINK/src/tb_m13_cdc_b2b.sv",     "sha256": "69a34fbc8c81e6491444b367e88aad2b29934d6bcbe604c14309f62114fdb7fd"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-LINK/src/wplink_m10.flist",       "sha256": "ad1d9f490da02f3ab72cb89083ee8fece1be55c3c264f0fb6ffe4eee0ea705da"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-LINK/src/wplink_m11.flist",       "sha256": "0800e48af6370353e900ebbab3ab5847efc4cb1bc659da0564840d9b08cd6174"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-LINK/src/wplink_m11_force.flist", "sha256": "5ad1ce88e01010f0df3d0cffb14582a8a5ef4a1e31863971a4d55b622d77706b"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-LINK/src/wplink_m13.flist",       "sha256": "cb790ef1eb047a2b0423952a6ba2e213d77a4db3e2c6c0f809770a9abfb2fa1e"}
+  ],
+  "tests": [
+    {
+      "test_id": "WPLINK-M10-AXI4-OWNER",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "dut": "axi_mem_fabric_2m1s (M10)",
+      "flist": "src/wplink_m10.flist",
+      "top": "tb_m10_axi4_owner",
+      "seed": 1,
+      "timeout_s": 600,
+      "backend": "verilator",
+      "reqs": ["SYS-076", "SYS-007", "SYS-011"],
+      "description": "M10 AXI4 owner-side B/R channel ordering + per-master ID routing/aperture. Drives M0 (IDs 0x00-0x0F) and M1 (IDs 0x10-0x17) writes+reads; checks B returned OKAY + ID in range, first-fault quiet on legal traffic, first-fault FIRES code 0x32 on injected ID reuse. 19 directed checks."
+    },
+    {
+      "test_id": "WPLINK-M11-FAILCLOSED",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "dut": "hipi_endpoint (M11)",
+      "flist": "src/wplink_m11.flist",
+      "top": "tb_m11_failclosed",
+      "seed": 1,
+      "timeout_s": 600,
+      "backend": "verilator",
+      "reqs": ["SYS-034", "SYS-076"],
+      "description": "M11 9-state fail-closed FSM: legal state reachability (FSM leaves reset but never reaches READY), fail-closed pin asserted, all TX/AXI/AXIL/sideband interfaces idle + zeroed (no spurious provenance), first-fault quiet under epoch change. 16 directed checks."
+    },
+    {
+      "test_id": "WPLINK-M11-FF-ENVELOPE",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "dut": "hipi_endpoint (M11)",
+      "flist": "src/wplink_m11_force.flist",
+      "top": "tb_m11_force",
+      "seed": 1,
+      "timeout_s": 600,
+      "backend": "verilator",
+      "reqs": ["SYS-034", "SYS-076"],
+      "description": "M11 fault-force / first-fault envelope: force crc_err_count_q over threshold, confirm FF fires code 0x11 (CRC) with HIPI-link REQID + epoch echo + syndrome state, re-fires after ack, then retrain (0x21). Fail-closed pin stays asserted; FSM never reaches READY. 12 directed checks."
+    },
+    {
+      "test_id": "WPLINK-M13-CDC-B2B",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "dut": "hipi_ctrl_cdc_bridge (M13)",
+      "flist": "src/wplink_m13.flist",
+      "top": "tb_m13_cdc_b2b",
+      "seed": 1,
+      "timeout_s": 900,
+      "backend": "verilator",
+      "reqs": ["SYS-076", "SYS-034", "SYS-007"],
+      "description": "M13 HIPI CDC bridge back-to-back regression (2026-07-22 mailbox re-arm race / src_idle AXI-admission gate fix, wiki/lessons/rtl/gpgpu-m13-mailbox-rearm-race). Two async domains clk_hipi (2.0ns, 500MHz) + clk_sys (2.4ns, ~417MHz non-harmonic). N=8 back-to-back writes then reads then mixed burst must all reach the clk_sys slave with ZERO drops and ZERO spurious first-fault; SVA a_no_spurious_ff scoped to legal_phase; positive coverage of legitimate 0x35 drain_abort via stall injection. 12 checks (11 directed + 1 SVA)."
+    }
+  ],
+  "checkers": [
+    "tb_m10_axi4_owner:axi4_bchannel_scoreboard (19 checks: FF_IDLE_AT_RESET_DEASSERT, FW_DEFAULT_DENY_NO_S0_AW, FW_DECISION_DENY, M0_BID_IN_M0_RANGE, FF_QUIET_AFTER_DENY_PATH_WRITE, M0_B_RETURNED, M0_B_ID_MATCHES, M0_B_RESP_OKAY, M0_S0_AW_FORWARDED, FF_QUIET_AFTER_M0_LEGAL_WRITE, M1_B_RETURNED, M1_B_ID_IN_RANGE, FF_QUIET_AFTER_M1_LEGAL_WRITE, M1_R_RETURNED, M1_R_ID_IN_RANGE, M10_FF_IDLE_ON_LEGAL, M10_FF_FIRES_ON_ID_REUSE, M10_FF_CODE_IS_ORDERING_0x32, M10_FF_REQID_REFLECTS_REUSED_ID)",
+    "tb_m11_failclosed:failclosed_fsm_scoreboard (16 checks: FAIL_CLOSED_PIN_ASSERTED, FSM_NEVER_REACHED_READY, FSM_LEFT_RESET, PAIF_TX_IDLE, PAIF_TX_DATA_ZERO, PAIF_RX_READY_CLOSED, AXI_MEM_AW_IDLE, AXI_MEM_W_IDLE, AXI_MEM_AR_IDLE, AXIL_CTRL_AW_IDLE, AXIL_CTRL_W_IDLE, AXIL_CTRL_AR_IDLE, SIDEBAND_TX_IDLE_HIGH, FF_VALID_IDLE_NO_FAULT, FF_NO_SPURIOUS_PROVENANCE, FF_IDLE_UNDER_EPOCH_CHANGE)",
+    "tb_m11_force:ff_envelope_scoreboard (12 checks: FF_CRC_THRESH_FIRED, FF_CRC_CODE_IS_0x11, FF_REQID_IS_HIPILINK, FF_EPOCH_ECHOED, FF_SYNDROME_HAS_STATE, FF_RE_FIRES_AFTER_ACK, FF_IDLE_AFTER_CRC_CLEAR, FF_RETRAIN_FIRED, FF_RETRAIN_CODE_0x21, FF_RETRAIN_REQID, FAIL_CLOSED_STILL_ASSERTED, FSM_STILL_NEVER_READY)",
+    "tb_m13_cdc_b2b:cdc_b2b_scoreboard (11 directed checks: B2B_WRITES_ALL_COMPLETED, B2B_WRITES_NO_DROP, B2B_WRITES_FF_QUIET, B2B_WRITES_ADDR_ORDER, B2B_READS_ALL_COMPLETED, B2B_READS_NO_DROP, B2B_READS_FF_QUIET, MIXED_BURST_FF_QUIET, MIXED_BURST_SLAVE_PROGRESS, SRC_IDLE_GATE_NO_SPURIOUS_FF, DRAIN_ABORT_FF_FIRES_0X35)",
+    "tb_m13_cdc_b2b:SVA a_no_spurious_ff (legal_phase-scoped first-fault 0x35 invariant -> SVA_NO_SPURIOUS_FF_0X35; FAILED in this run)",
+    "tb_m13_cdc_b2b:SVA a_b_resp_okay (every m_axil B carries OKAY)",
+    "tb_m13_cdc_b2b:WATCHDOG (finite 80us hard cap; helper deadlock -> real DUT defect, never unbounded)"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"group": "cg_m10_ff",          "bins": ["ff_idle_legal", "ff_fires_id_reuse", "ff_code_ordering_0x32", "ff_reqid_reflects_reused", "fw_decision_deny", "fw_default_deny_no_s0"]},
+      {"group": "cg_m10_axi4",        "bins": ["m0_b_returned_okay", "m0_bid_in_range", "m1_b_returned", "m1_r_returned", "m0_s0_aw_forwarded"]},
+      {"group": "cg_m11_failclosed",  "bins": ["fail_closed_asserted", "fsm_left_reset", "fsm_never_ready", "paif_idle", "axil_idle", "axi_mem_idle"]},
+      {"group": "cg_m11_ff_envelope", "bins": ["ff_retrain_0x21", "ff_crc_0x11", "ff_epoch_echoed", "ff_syndrome_state", "ff_reqid_hipilink", "ff_re_fires_after_ack", "ff_idle_after_crc_clear"]},
+      {"group": "cg_m13_cdc",         "coverpoints": ["cp_aw", "cp_ar", "cp_b", "cp_r", "cp_ff"], "ff_code_bins": [{"bin": "idle", "value": "0x00"}, {"bin": "code35", "value": "0x35"}, {"bin": "other", "value": "default"}], "note": "Compiled-in Verilator covergroup; DVM_COVERAGE=0 in this run -> no coverage.dat emitted (bins declared, not measured). To measure, re-run with --coverage."}
+    ],
+    "exclusions": [
+      {"exclusion_id": "EXC-FROZEN-GPGPU-CORE", "scope": "rtl/gpgpu/** (285 frozen Ventus files) internal line/toggle/FSM coverage", "rationale": "Frozen core outside WP-LINK coverage denominator per profile system-gpgpu-no-uvm + gpgpu-chiplets-verification-policy §2; only chiplet-level boundary (M10/M11/M13) in-scope. Approval belongs to bba-verif-coverage + external waiver ledger.", "approval_owner": "bba-verif-coverage + external waiver ledger"},
+      {"exclusion_id": "EXC-HIPI-OPERATIONAL-TRAFFIC", "scope": "HIPI flit/ARQ/PHY operational-link traffic", "rationale": "ARCH-R-0002 scopes M11 verification to lifecycle/CRC9/replay/768b-PAIF/fail-closed; operational Flit/ARQ/PHY traffic out of package scope (no OPERATIONAL traffic stimulated).", "approval_owner": "architecture + bba-verif-coverage"}
+    ]
+  },
+  "watchdog_timeout_s": 900
+}

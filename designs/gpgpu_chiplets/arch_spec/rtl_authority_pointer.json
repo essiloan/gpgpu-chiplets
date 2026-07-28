@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "design": "gpgpu_chiplets",
+  "notice": "RTL workers must use these paths, not arch_spec/*.md",
+  "authoritative_sources": {
+    "module_contracts": {
+      "base_path": "designs/gpgpu_chiplets/architecture/contracts/modules/",
+      "sealed_in": "ARCH-C-0002",
+      "module_count": 18,
+      "note": "One JSON per module (M01-M18); contains ports, FSM, counters, CDC, blockers"
+    },
+    "system_contracts": {
+      "base_path": "designs/gpgpu_chiplets/architecture/contracts/system/",
+      "sealed_in": "ARCH-C-0002",
+      "includes": [
+        "topology",
+        "interconnect",
+        "address_map",
+        "clock_reset",
+        "cdc_rdc",
+        "mmmc"
+      ]
+    },
+    "integration": {
+      "base_path": "designs/gpgpu_chiplets/architecture/contracts/integration/",
+      "sealed_in": "ARCH-C-0002",
+      "includes": [
+        "authority_registry",
+        "module_tree",
+        "connection_graph",
+        "blocker_completions",
+        "cdc_inventory",
+        "system_level_requirement_allocations"
+      ]
+    },
+    "mas": {
+      "path": "designs/gpgpu_chiplets/mas/mas.json",
+      "sealed_sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+      "sealed_in": "ARCH-C-0004"
+    },
+    "prd": {
+      "path": "designs/gpgpu_chiplets/PRD.md",
+      "sealed_sha256": "4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392"
+    }
+  },
+  "superseded": [
+    "designs/gpgpu_chiplets/arch_spec/arch_doc.md",
+    "designs/gpgpu_chiplets/arch_spec/data_flow.md",
+    "designs/gpgpu_chiplets/arch_spec/workflow.md",
+    "designs/gpgpu_chiplets/arch_spec/design_notes.md"
+  ],
+  "semantic_corrections": {
+    "module_count": "18 canonical (M01-M18), NOT 287",
+    "clock_plan": "CLKPLAN_F0_500: 4 domains all 500MHz; PLL=behavioral black-box",
+    "arq": "standard pointer/window ARQ; no custom sequence",
+    "dft": "evidence-sized only (UD-003); no frozen 6/8/16/99%/90%",
+    "dram": "authorized-write (project-owned); NOT frozen"
+  }
+}

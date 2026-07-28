@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "rtl_candidate_id": "RTL-C-0008",
+  "run_tag": "run-1784175968",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-SYS/src/tb_sys_harness.sv",
+      "sha256": "f91ceebf3c13bbdd6cb145246fc92fe832b54a9e0925661c36db2f9169ab7693",
+      "role": "tb_top_sv"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-SYS/src/tb_sys_main.cpp",
+      "sha256": "bcd5243983b164f2b9b2f9a1bfb039584cb2f3a556874e924eadaa3a1a0ad522",
+      "role": "tb_main_cpp"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-SYS/src/e2e_tests.cpp",
+      "sha256": "022c51d012d03b652a15721f473d91a9a62d9d7d4fc75621b899164fbe229bd6",
+      "role": "e2e_test_functions_cpp"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+      "sha256": "031bbc8a054476fc5355308efb451a9a9348fb1c650e40ab7947093e6f8970d7",
+      "role": "dut_top_sv"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "E2E-COLD-BOOT-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_cycles": 50000,
+      "watchdog_timeout_s": 0.1,
+      "req_ids": ["SYS-001", "SYS-015", "SYS-025", "SYS-037"],
+      "postcondition_oracle": "boot_status_o[1:0]==2 AND activity_state_o!=0 AND no_spurious_irq",
+      "dram_dependency": false,
+      "e2e_scenario": "E2E-COLD-BOOT"
+    },
+    {
+      "test_id": "E2E-MODEL-PROVISION-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_cycles": 50000,
+      "watchdog_timeout_s": 0.1,
+      "req_ids": ["SYS-007", "SYS-023", "SYS-034", "SYS-054"],
+      "postcondition_oracle": "io_host_rsp[33:32]==OKAY AND launch_gate_o==1",
+      "dram_dependency": false,
+      "e2e_scenario": "E2E-MODEL-PROVISION",
+      "partial_note": "launch_gate assertion requires M03 full pipeline; partial coverage recorded as requirement_delta SYS-034"
+    },
+    {
+      "test_id": "E2E-KERNEL-LAUNCH-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_cycles": 50000,
+      "watchdog_timeout_s": 0.1,
+      "req_ids": ["SYS-027", "SYS-028", "SYS-046", "SYS-048"],
+      "postcondition_oracle": "activity_state_o!=0 AND ff_agg_valid_o==0 AND launch_gate_toggles<=1",
+      "dram_dependency": false,
+      "e2e_scenario": "E2E-KERNEL-LAUNCH"
+    },
+    {
+      "test_id": "E2E-DECODE-EXEC-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_cycles": 50000,
+      "watchdog_timeout_s": 0.1,
+      "req_ids": ["SYS-024", "SYS-029", "SYS-030", "SYS-061"],
+      "postcondition_oracle": "launch_gate_or_activity_coherent AND ff_agg_valid_o==0",
+      "dram_dependency": true,
+      "blocked_by": "F-WP-DRAM-INIT-DEADLOCK",
+      "e2e_scenario": "E2E-DECODE-EXEC",
+      "partial_note": "DRAM init deadlock (REFRESH_DEADLINE 3900 < init threshold 4094) blocks sustained GPGPU mem R/W; epoch_advance and perf-counter checks degrade to soft checks"
+    },
+    {
+      "test_id": "E2E-COMPLETION-READBACK-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_cycles": 50000,
+      "watchdog_timeout_s": 0.1,
+      "req_ids": ["SYS-007", "SYS-008", "SYS-018", "SYS-033"],
+      "postcondition_oracle": "io_host_rsp[33:32]==OKAY AND ff_agg_valid_o==0",
+      "dram_dependency": true,
+      "blocked_by": "F-WP-DRAM-INIT-DEADLOCK",
+      "e2e_scenario": "E2E-COMPLETION-READBACK",
+      "partial_note": "Result-ready bit requires kernel completion, which needs DRAM"
+    },
+    {
+      "test_id": "E2E-DRAIN-CANCEL-RESET-001",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_cycles": 50000,
+      "watchdog_timeout_s": 0.1,
+      "req_ids": ["SYS-015", "SYS-037", "SYS-041", "SYS-055"],
+      "postcondition_oracle": "epoch_broadcast_o_incremented AND (ff_cleared OR ff_latch==0)",
+      "dram_dependency": false,
+      "e2e_scenario": "E2E-DRAIN-CANCEL-RESET"
+    }
+  ],
+  "checkers": [
+    "e2e_cold_boot_scoreboard",
+    "e2e_model_provision_scoreboard",
+    "e2e_kernel_launch_scoreboard",
+    "e2e_decode_exec_scoreboard",
+    "e2e_completion_readback_scoreboard",
+    "e2e_drain_cancel_reset_scoreboard",
+    "first_fault_network_scoreboard"
+  ],
+  "coverage_model": {
+    "coverpoints": [
+      {
+        "id": "CP-E2E-COLD-BOOT",
+        "group": "cg_e2e_scenario",
+        "signal": "e2e_scenario_done[0]",
+        "bins": [
+          {"name": "done", "value": "1'b1", "description": "E2E-COLD-BOOT postcondition oracle passed"},
+          {"name": "idle", "value": "1'b0", "description": "E2E-COLD-BOOT not yet complete"}
+        ]
+      },
+      {
+        "id": "CP-E2E-MODEL-PROVISION",
+        "group": "cg_e2e_scenario",
+        "signal": "e2e_scenario_done[1]",
+        "bins": [
+          {"name": "done", "value": "1'b1", "description": "E2E-MODEL-PROVISION oracle passed"},
+          {"name": "idle", "value": "1'b0", "description": "not yet complete"}
+        ]
+      },
+      {
+        "id": "CP-E2E-KERNEL-LAUNCH",
+        "group": "cg_e2e_scenario",
+        "signal": "e2e_scenario_done[2]",
+        "bins": [
+          {"name": "done", "value": "1'b1", "description": "E2E-KERNEL-LAUNCH oracle passed"},
+          {"name": "idle", "value": "1'b0", "description": "not yet complete"}
+        ]
+      },
+      {
+        "id": "CP-E2E-DECODE-EXEC",
+        "group": "cg_e2e_scenario",
+        "signal": "e2e_scenario_done[3]",
+        "bins": [
+          {"name": "done", "value": "1'b1", "description": "E2E-DECODE-EXEC oracle passed"},
+          {"name": "idle", "value": "1'b0", "description": "not yet complete"}
+        ]
+      },
+      {
+        "id": "CP-E2E-COMPLETION-READBACK",
+        "group": "cg_e2e_scenario",
+        "signal": "e2e_scenario_done[4]",
+        "bins": [
+          {"name": "done", "value": "1'b1", "description": "E2E-COMPLETION-READBACK oracle passed"},
+          {"name": "idle", "value": "1'b0", "description": "not yet complete"}
+        ]
+      },
+      {
+        "id": "CP-E2E-DRAIN-CANCEL-RESET",
+        "group": "cg_e2e_scenario",
+        "signal": "e2e_scenario_done[5]",
+        "bins": [
+          {"name": "done", "value": "1'b1", "description": "E2E-DRAIN-CANCEL-RESET oracle passed"},
+          {"name": "idle", "value": "1'b0", "description": "not yet complete"}
+        ]
+      },
+      {
+        "id": "CP-FF-VALID",
+        "group": "cg_first_fault",
+        "signal": "ff_agg_valid_o",
+        "bins": [
+          {"name": "inactive", "value": "1'b0", "description": "aggregator not latched"},
+          {"name": "latched",  "value": "1'b1", "description": "first-fault captured"}
+        ]
+      },
+      {
+        "id": "CP-FF-LEG-M03", "group": "cg_first_fault", "signal": "ff_leg_active[0]",
+        "bins": [{"name": "fired", "value": "1'b1", "description": "leg 0 M03 sys-ctrl triggered"}]
+      },
+      {
+        "id": "CP-FF-LEG-M04", "group": "cg_first_fault", "signal": "ff_leg_active[1]",
+        "bins": [{"name": "fired", "value": "1'b1", "description": "leg 1 M04 security triggered"}]
+      },
+      {
+        "id": "CP-FF-LEG-M08", "group": "cg_first_fault", "signal": "ff_leg_active[2]",
+        "bins": [{"name": "fired", "value": "1'b1", "description": "leg 2 M08 GPGPU triggered"}]
+      },
+      {
+        "id": "CP-FF-LEG-M12", "group": "cg_first_fault", "signal": "ff_leg_active[3]",
+        "bins": [{"name": "fired", "value": "1'b1", "description": "leg 3 M12 HIPI-mem-CDC triggered"}]
+      },
+      {
+        "id": "CP-FF-LEG-M11", "group": "cg_first_fault", "signal": "ff_leg_active[4]",
+        "bins": [{"name": "fired", "value": "1'b1", "description": "leg 4 M11 HIPI-endpoint triggered"}]
+      },
+      {
+        "id": "CP-FF-LEG-M13", "group": "cg_first_fault", "signal": "ff_leg_active[5]",
+        "bins": [{"name": "fired", "value": "1'b1", "description": "leg 5 M13 HIPI-ctrl-CDC triggered"}]
+      },
+      {
+        "id": "CP-FF-LEG-M14", "group": "cg_first_fault", "signal": "ff_leg_active[6]",
+        "bins": [{"name": "fired", "value": "1'b1", "description": "leg 6 M14 DRAM triggered"}]
+      },
+      {
+        "id": "CP-FF-CLEAR", "group": "cg_first_fault", "signal": "ff_agg_clear_o",
+        "bins": [
+          {"name": "cleared",     "value": "1'b1", "description": "software ack asserted"},
+          {"name": "not_cleared", "value": "1'b0", "description": "no ack"}
+        ]
+      },
+      {
+        "id": "CP-FF-EPOCH-NZ", "group": "cg_first_fault", "signal": "(epoch_broadcast_o!=16'd0)",
+        "bins": [
+          {"name": "nonzero_epoch", "value": "1'b1", "description": "fault captured with nonzero epoch"},
+          {"name": "zero_epoch",    "value": "1'b0", "description": "fault at epoch 0 (cold-boot)"}
+        ]
+      },
+      {
+        "id": "CP-IRQ", "group": "cg_irq", "signal": "irq",
+        "bins": [
+          {"name": "asserted",   "value": "1'b1", "description": "IRQ raised by M05"},
+          {"name": "deasserted", "value": "1'b0", "description": "IRQ quiescent"}
+        ]
+      },
+      {
+        "id": "CP-HOST-RSP-RESP", "group": "cg_irq", "signal": "io_host_rsp[33:32]",
+        "bins": [
+          {"name": "okay",   "value": "2'b00", "description": "OKAY response from AXI fabric"},
+          {"name": "slverr", "value": "2'b10", "description": "slave error"},
+          {"name": "decerr", "value": "2'b11", "description": "decode error"}
+        ]
+      }
+    ],
+    "total_coverpoints": 18,
+    "total_bins": 31,
+    "exclusion_candidates": [
+      {
+        "id": "EXC-CP-FF-LEG-M14",
+        "coverpoint": "CP-FF-LEG-M14",
+        "rationale": "M14 DRAM fault-IRQ leg cannot fire in E2E scenarios because DRAM never exits INIT (F-WP-DRAM-INIT-DEADLOCK). Exclusion approval pending bba-verif-coverage + waiver ledger.",
+        "status": "candidate_only",
+        "owner": "bba-verif-coverage"
+      },
+      {
+        "id": "EXC-CP-FF-LEG-M08",
+        "coverpoint": "CP-FF-LEG-M08",
+        "rationale": "M08 GPGPU wrapper fault requires kernel execution fault path; blocked by DRAM init deadlock preventing kernel execution. Exclusion candidate.",
+        "status": "candidate_only",
+        "owner": "bba-verif-coverage"
+      },
+      {
+        "id": "EXC-CP-E2E-DECODE-EXEC",
+        "coverpoint": "CP-E2E-DECODE-EXEC",
+        "rationale": "E2E-DECODE-EXEC blocked by F-WP-DRAM-INIT-DEADLOCK. Bin cannot be hit until DRAM fix is applied. Exclusion candidate.",
+        "status": "candidate_only",
+        "owner": "bba-verif-coverage"
+      },
+      {
+        "id": "EXC-CP-E2E-COMPLETION-READBACK",
+        "coverpoint": "CP-E2E-COMPLETION-READBACK",
+        "rationale": "E2E-COMPLETION-READBACK blocked by F-WP-DRAM-INIT-DEADLOCK (no kernel completes). Exclusion candidate.",
+        "status": "candidate_only",
+        "owner": "bba-verif-coverage"
+      }
+    ]
+  },
+  "watchdog_timeout_s": 100,
+  "backend": "verilator",
+  "backend_version": "5.050"
+}

@@ -1,0 +1,306 @@
+{
+  "schema_note": "Normative M01 port/connection map — REGENERATED for the ARCH-C-0007 normative successor (candidate-scoped evidence). Supersedes the Phase-1 16-port map.",
+  "candidate": "ARCH-C-0007 (staged; pre-seal)",
+  "source_contracts": "architecture/generated/successor_normative_ARCH-C-0007/contract/",
+  "m01_port_count": 17,
+  "delta_vs_phase1": "17 ports (was 16): +lifecycle_strap[1:0] (M01-004). +CONN-069 strap edge, +CONN-070 sysdbg->M06 (M04-005A).",
+  "ports": [
+    {
+      "name": "clk_sys",
+      "dir": "input",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "clock",
+      "disposition": "connected"
+    },
+    {
+      "name": "clk_gpgpu",
+      "dir": "input",
+      "width": 1,
+      "domain": "clk_gpgpu",
+      "protocol": "clock",
+      "disposition": "connected"
+    },
+    {
+      "name": "clk_mem",
+      "dir": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "clock",
+      "disposition": "connected"
+    },
+    {
+      "name": "clk_hipi",
+      "dir": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "clock",
+      "disposition": "connected"
+    },
+    {
+      "name": "ref_clk",
+      "dir": "input",
+      "width": 1,
+      "domain": "ref_clk",
+      "protocol": "clock",
+      "disposition": "connected"
+    },
+    {
+      "name": "por_n",
+      "dir": "input",
+      "width": 1,
+      "domain": "async",
+      "protocol": "reset",
+      "disposition": "connected"
+    },
+    {
+      "name": "lifecycle_strap",
+      "dir": "input",
+      "width": 2,
+      "domain": "async_aon",
+      "protocol": "por_latched_strap",
+      "disposition": "connected (M01-004 REVISE: POR-latched; CONN-069 -> M04)"
+    },
+    {
+      "name": "io_host_req_bits",
+      "dir": "input",
+      "width": 352,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite",
+      "disposition": "REVISE-open (RTLDEF-M01-002 downstream RTL_FIX: envelope freeze/consumer)"
+    },
+    {
+      "name": "io_host_rsp",
+      "dir": "output",
+      "width": 34,
+      "domain": "clk_sys",
+      "protocol": "axi4-lite",
+      "disposition": "REVISE-open (RTLDEF-M01-012 downstream RTL_FIX: valid/tag/completion)"
+    },
+    {
+      "name": "hipi_tx_data",
+      "dir": "output",
+      "width": 768,
+      "domain": "clk_hipi",
+      "protocol": "hipi-paif",
+      "disposition": "blocked (M11 partial fail-closed, PHY evidence-pending)"
+    },
+    {
+      "name": "hipi_rx_data",
+      "dir": "input",
+      "width": 768,
+      "domain": "clk_hipi",
+      "protocol": "hipi-paif",
+      "disposition": "blocked (M11 partial fail-closed, PHY evidence-pending)"
+    },
+    {
+      "name": "tck",
+      "dir": "input",
+      "width": 1,
+      "domain": "tck",
+      "protocol": "jtag",
+      "disposition": "connected"
+    },
+    {
+      "name": "tms",
+      "dir": "input",
+      "width": 1,
+      "domain": "tck",
+      "protocol": "jtag",
+      "disposition": "connected"
+    },
+    {
+      "name": "tdi",
+      "dir": "input",
+      "width": 1,
+      "domain": "tck",
+      "protocol": "jtag",
+      "disposition": "connected"
+    },
+    {
+      "name": "tdo",
+      "dir": "output",
+      "width": 1,
+      "domain": "tck",
+      "protocol": "jtag",
+      "disposition": "connected"
+    },
+    {
+      "name": "tdo_oe",
+      "dir": "output",
+      "width": 1,
+      "domain": "tck",
+      "protocol": "jtag",
+      "disposition": "connected"
+    },
+    {
+      "name": "irq",
+      "dir": "output",
+      "width": 1,
+      "domain": "clk_sys",
+      "protocol": "level-irq",
+      "disposition": "connected"
+    }
+  ],
+  "m01_touching_connections": [
+    {
+      "id": "CONN-022",
+      "src": "M03.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg0",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": null
+    },
+    {
+      "id": "CONN-023",
+      "src": "M04.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg0",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": null
+    },
+    {
+      "id": "CONN-024",
+      "src": "M05.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg1",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": null
+    },
+    {
+      "id": "CONN-025",
+      "src": "M06.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg1",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": null
+    },
+    {
+      "id": "CONN-026",
+      "src": "M07.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg1",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": null
+    },
+    {
+      "id": "CONN-027",
+      "src": "M08.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg2",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": "CDC-07: clk_gpgpu->clk_sys"
+    },
+    {
+      "id": "CONN-028",
+      "src": "M10.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg3",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": "CDC-08: clk_mem->clk_sys"
+    },
+    {
+      "id": "CONN-029",
+      "src": "M14.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg3",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": "CDC-08: clk_mem->clk_sys"
+    },
+    {
+      "id": "CONN-030",
+      "src": "M11.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg4",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": "CDC-09: clk_hipi->clk_sys"
+    },
+    {
+      "id": "CONN-031",
+      "src": "M13.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg5",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": "CDC-09: clk_hipi->clk_sys"
+    },
+    {
+      "id": "CONN-032",
+      "src": "M09.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg6",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": "CDC-08: clk_mem->clk_sys"
+    },
+    {
+      "id": "CONN-033",
+      "src": "M12.first_fault_evt_payload_o",
+      "dst": "M01.ff_leg6",
+      "proto": "first-fault",
+      "width": 168,
+      "crossing": "CDC-08: clk_mem->clk_sys"
+    },
+    {
+      "id": "CONN-048",
+      "src": "M02.rst_sys_n",
+      "dst": "M01.rst_sys_n",
+      "proto": "reset",
+      "width": 1,
+      "crossing": null
+    },
+    {
+      "id": "CONN-058",
+      "src": "M17.scan_enable",
+      "dst": "M01.scan_enable",
+      "proto": "dft",
+      "width": 1,
+      "crossing": null
+    },
+    {
+      "id": "CONN-068",
+      "src": "M05.irq_pending",
+      "dst": "M01.irq",
+      "proto": "level-irq",
+      "width": 1,
+      "crossing": null
+    },
+    {
+      "id": "CONN-069",
+      "src": "M01.lifecycle_strap",
+      "dst": "M04.lifecycle_strap",
+      "proto": "por_latched_strap",
+      "width": 2,
+      "crossing": "none (async_aon; sampled at POR)"
+    }
+  ],
+  "first_fault_fanin": {
+    "edges": 12,
+    "producers": [
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14"
+    ],
+    "legs": [
+      "ff_leg0",
+      "ff_leg1",
+      "ff_leg2",
+      "ff_leg3",
+      "ff_leg4",
+      "ff_leg5",
+      "ff_leg6"
+    ],
+    "note": "12 ff edges over 7 legs preserved (unchanged by this successor)."
+  },
+  "new_normative_edges": [
+    "CONN-069",
+    "CONN-070"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synthesis_flow_event.schema.json",
+  "title": "Synthesis Flow Event (cadence_harness)",
+  "description": "One append-only line in designs/<name>/synthesis/events.jsonl. The durable, rebuildable record of every synthesis state transition; the mutable synthesis_flow_state.json snapshot is rebuilt from it (agent transcript/resume is an optimization, NOT a recovery prerequisite). Only synth_event.append() writes here — hooks never do (parallel-hook race). Each line carries a monotonic seq + prev_hash for tamper/continuity detection (synthesis refactor plan §11.3).",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["seq", "time", "flow_id", "event", "prev_hash"],
+  "properties": {
+    "seq": {"type": "integer", "minimum": 1, "description": "Monotonic sequence number; max(existing)+1."},
+    "time": {"type": "string", "description": "ISO8601 UTC timestamp."},
+    "flow_id": {"type": "string", "minLength": 1},
+    "event": {"type": "string", "enum": ["STAGE_ACCEPTED", "STAGE_FAILED", "STAGE_BLOCKED", "STAGE_STALE", "DESIGN_ITERATION_BUMPED", "CONSTRAINT_REVISED", "CANDIDATE_SEALED", "RELEASE_CANDIDATE_DERIVED", "FANIN_ACCEPTED", "FANIN_REJECTED", "PROMOTED", "FLOW_PASSED", "FLOW_FAILED", "FLOW_ESCALATED", "PROFILES_SET"], "description": "Typed event name; rebuild_state_snapshot maps these back into the stages{} view."},
+    "stage": {"type": ["string", "null"], "enum": ["constraints", "cdc", "implementation", "dft", "equivalence", "timing", "power", "release", null]},
+    "logic_candidate_id": {"type": ["string", "null"]},
+    "release_candidate_id": {"type": ["string", "null"]},
+    "constraint_revision": {"type": ["string", "null"]},
+    "prev_hash": {"type": ["string", "null"], "description": "sha256 of the prior journal line; None for seq 1. replay() raises on a broken chain."},
+    "artifact": {"type": ["string", "null"], "description": "Path to the stage report / candidate manifest this event records."},
+    "reason": {"type": ["string", "null"], "description": "Free-text reason code (e.g. invalidation trigger, failure class)."}
+  }
+}

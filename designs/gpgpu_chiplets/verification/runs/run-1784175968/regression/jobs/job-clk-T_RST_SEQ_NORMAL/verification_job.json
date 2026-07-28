@@ -1,0 +1,15 @@
+{
+  "job_id": "job-clk-T_RST_SEQ_NORMAL",
+  "test_id": "T_RST_SEQ_NORMAL",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "seed": 0,
+  "timeout_s": 120,
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/obj_dir/Vclk_tb_top",
+    "+TEST=T_RST_SEQ_NORMAL",
+    "+verilator+coverage+file+/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL/coverage.dat"
+  ],
+  "covworkdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL"
+}

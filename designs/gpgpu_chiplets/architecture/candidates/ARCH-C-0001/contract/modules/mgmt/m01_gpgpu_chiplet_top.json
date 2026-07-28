@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M01",
+  "module_name": "gpgpu_chiplet_top",
+  "package_id": "wp-module-contracts-mgmt",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "role": "top-level integration wrapper and first-fault aggregator (168-bit envelope, C3H)",
+  "parent": null,
+  "domain": "clk_sys",
+  "ports": [
+    {"name": "clk_sys", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "clock"},
+    {"name": "clk_gpgpu", "direction": "input", "width": 1, "domain": "clk_gpgpu", "protocol": "clock"},
+    {"name": "clk_mem", "direction": "input", "width": 1, "domain": "clk_mem", "protocol": "clock"},
+    {"name": "clk_hipi", "direction": "input", "width": 1, "domain": "clk_hipi", "protocol": "clock"},
+    {"name": "ref_clk", "direction": "input", "width": 1, "domain": "ref_clk", "protocol": "clock"},
+    {"name": "por_n", "direction": "input", "width": 1, "domain": "async", "protocol": "reset"},
+    {"name": "io_host_req_bits", "direction": "input", "width": 352, "domain": "clk_sys", "protocol": "axi4-lite", "note": "HIPI control path ingress (19 host_req fields)"},
+    {"name": "io_host_rsp", "direction": "output", "width": 34, "domain": "clk_sys", "protocol": "axi4-lite", "note": "host response (32-bit data + 2-bit resp)"},
+    {"name": "hipi_tx_data", "direction": "output", "width": 768, "domain": "clk_hipi", "protocol": "hipi-paif"},
+    {"name": "hipi_rx_data", "direction": "input", "width": 768, "domain": "clk_hipi", "protocol": "hipi-paif"},
+    {"name": "tck", "direction": "input", "width": 1, "domain": "tck", "protocol": "jtag"},
+    {"name": "tms", "direction": "input", "width": 1, "domain": "tck", "protocol": "jtag"},
+    {"name": "tdi", "direction": "input", "width": 1, "domain": "tck", "protocol": "jtag"},
+    {"name": "tdo", "direction": "output", "width": 1, "domain": "tck", "protocol": "jtag"},
+    {"name": "tdo_oe", "direction": "output", "width": 1, "domain": "tck", "protocol": "jtag"},
+    {"name": "irq", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "level-irq"}
+  ],
+  "instances": [
+    {"instance": "u_clock_reset_manager", "module_id": "M02"},
+    {"instance": "u_local_system_controller", "module_id": "M03"},
+    {"instance": "u_security_policy_agent", "module_id": "M04"},
+    {"instance": "u_system_csr", "module_id": "M05"},
+    {"instance": "u_ctrl_ingress_mux", "module_id": "M06"},
+    {"instance": "u_axil_ctrl_fabric_1m2s", "module_id": "M07"},
+    {"instance": "u_gpgpu_subsystem_wrapper", "module_id": "M08"},
+    {"instance": "u_gpgpu_mem_cdc_bridge", "module_id": "M09"},
+    {"instance": "u_axi_mem_fabric_2m1s", "module_id": "M10"},
+    {"instance": "u_hipi_endpoint", "module_id": "M11"},
+    {"instance": "u_hipi_mem_cdc_bridge", "module_id": "M12"},
+    {"instance": "u_hipi_ctrl_cdc_bridge", "module_id": "M13"},
+    {"instance": "u_dram_stack_controller", "module_id": "M14"},
+    {"instance": "u_dram_stack_blackbox", "module_id": "M15"},
+    {"instance": "u_jtag_tap_debug_gateway", "module_id": "M16"},
+    {"instance": "u_dft_scan_mbist_controller", "module_id": "M17"},
+    {"instance": "u_multidie_stack_test_wrapper", "module_id": "M18"},
+    {"instance": "u_m01_first_fault_aggregator", "module_id": null, "note": "first-fault aggregator subblock within M01"}
+  ],
+  "first_fault_aggregator": {
+    "instance_name": "m01_first_fault_aggregator",
+    "envelope_width_bits": 168,
+    "envelope_fields": [
+      {"name": "SEQ", "width": 32, "description": "sequence number"},
+      {"name": "CODE", "width": 8, "description": "error code / classification"},
+      {"name": "REQID", "width": 8, "description": "requester/source ID"},
+      {"name": "ADDR", "width": 64, "description": "64-bit PA or DPA"},
+      {"name": "SYNDROME", "width": 32, "description": "syndrome/diagnostic bits"},
+      {"name": "RESET_CAUSE", "width": 8, "description": "reset cause encoding"},
+      {"name": "EVENT_EPOCH", "width": 16, "description": "per-producer event epoch"}
+    ],
+    "producer_count": 14,
+    "leg_count": 7,
+    "legs": [
+      {"leg_id": 0, "domain": "clk_sys", "producers": ["M03", "M04"]},
+      {"leg_id": 1, "domain": "clk_sys", "producers": ["M05", "M06", "M07"]},
+      {"leg_id": 2, "domain": "clk_gpgpu", "producers": ["M08"]},
+      {"leg_id": 3, "domain": "clk_mem", "producers": ["M10", "M14"]},
+      {"leg_id": 4, "domain": "clk_hipi", "producers": ["M11"]},
+      {"leg_id": 5, "domain": "clk_hipi", "producers": ["M13"], "note": "dedicated M11 hipi CDC for ctrl path"},
+      {"leg_id": 6, "domain": "clk_mem", "producers": ["M09", "M12"]}
+    ],
+    "dual_domain_split": ["M09 (clk_gpgpu/clk_mem)", "M12 (clk_hipi/clk_mem)"],
+    "per_producer_event_epoch": true,
+    "policy": "first event wins; subsequent events increment per-class counter + overflow sticky; clear requires all guards (source inactive, context drained, epoch/sequence match, authorized)"
+  },
+  "fsm": null,
+  "counters": [],
+  "transactions": [
+    {
+      "name": "first_fault_capture",
+      "description": "Aggregate 168-bit fault envelope from any of 14 producers across 7 legs; first event sticky, subsequent counted",
+      "protocol": "handshake mailbox per leg with valid/ack"
+    }
+  ],
+  "verification_obligations": [
+    "First-fault first-wins property: once valid, payload stable until authorized clear",
+    "14-producer fan-in: no producer can be starved or silently dropped",
+    "168-bit envelope integrity: all fields coherent at capture time",
+    "Per-producer event_epoch monotonicity",
+    "Clear guard completeness: all 5 preconditions must pass before valid deasserts",
+    "Module tree instantiation: all 18 submodules present and connected",
+    "Top-level port coverage: all 4 clocks, por_n, HIPI, JTAG, IRQ connected"
+  ],
+  "blockers": [],
+  "requirement_refs": ["SYS-001", "SYS-002", "SYS-003", "SYS-046", "SYS-047", "SYS-048", "SYS-076"],
+  "binding_decisions": ["UD-004: M01 is sole first-fault aggregator (168-bit envelope)", "UD-005: stable IDs M01..M18 reused"]
+}

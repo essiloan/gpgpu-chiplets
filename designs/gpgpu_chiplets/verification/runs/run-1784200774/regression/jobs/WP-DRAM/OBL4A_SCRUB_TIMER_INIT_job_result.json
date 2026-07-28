@@ -1,0 +1,15 @@
+{
+  "job_id": "WP-DRAM/OBL4A_SCRUB_TIMER_INIT",
+  "package_id": "WP-DRAM",
+  "test_id": "OBL4A_SCRUB_TIMER_INIT",
+  "backend": "verilator",
+  "sim_rc": 0,
+  "test_verdict": "pass",
+  "watchdog_tripped": false,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "candidate_id": null,
+  "carry_forward": false,
+  "notes": "coverage.dat is 0 bytes (sim built without +coverage flag); functional evidence is valid (rc=0, VERILATOR_RUN_COMPLETE, BB_TEST_END pass x5)"
+}

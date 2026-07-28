@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "system_coverage_summary",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784211569",
+  "rtl_candidate_id": "RTL-C-0009",
+  "verif_candidate_id": "VER-C-DF47904FF3DC",
+  "engine": "verilator 5.050 + verilator_coverage",
+  "merged_from": [
+    "work/WP-CLK/sim_work/coverage.dat",
+    "work/WP-CTRL/sim_work/coverage.dat",
+    "work/WP-COMPUTE/run/coverage.dat",
+    "work/WP-DRAM/sim_work/coverage.dat",
+    "work/WP-LINK/sim_work/coverage.dat",
+    "work/WP-SYS/sim_work_e2e/coverage.dat"
+  ],
+  "merged_dat": "coverage/system_merged.dat",
+  "targets": {"line": 90, "branch": 80, "toggle": 70},
+  "aggregate": {
+    "line":   {"numerator": 706,   "denominator": 888,   "pct": 79.5, "target": 90, "met": false},
+    "branch": {"numerator": 789,   "denominator": 1144,  "pct": 69.0, "target": 80, "met": false},
+    "toggle": {"numerator": 13187, "denominator": 45636, "pct": 28.9, "target": 70, "met": false},
+    "expr":   {"numerator": 1069,  "denominator": 1483,  "pct": 72.1, "target": null, "met": null}
+  },
+  "all_targets_met": false,
+  "per_wp": {
+    "WP-CLK":     {"line": 93.7, "branch": 60.0, "toggle": 68.8, "expr": 75.0, "tests": "9/9 pass"},
+    "WP-CTRL":    {"line": 80.3, "branch": 74.6, "toggle": 39.2, "expr": 67.5, "tests": "23/23 pass", "note": "csr suite alone improved to 80.6/76.1/54.8 with toggle_sweep; full 4-suite re-seal pending"},
+    "WP-COMPUTE": {"line": 76.8, "branch": 75.0, "toggle": 30.5, "expr": 85.6, "tests": "pass"},
+    "WP-DRAM":    {"line": 67.1, "branch": 65.3, "toggle": 17.6, "expr": 70.9, "tests": "9/9 pass"},
+    "WP-LINK":    {"line": 80.6, "branch": 61.1, "toggle": 8.2,  "expr": 58.8, "tests": "7/7 pass"},
+    "WP-SYS":     {"line": 71.8, "branch": 65.0, "toggle": 26.0, "expr": 72.1, "tests": "6 E2E SC1..SC6 pass"}
+  },
+  "gate_verdict": "FAIL",
+  "residual_analysis": {
+    "toggle": {
+      "gap_points": 41.1,
+      "root_cause": "toggle denominator (45,636 pts) is dominated by frozen wide-datapath arrays and the M15 dram_stack_blackbox BEHAVIORAL MODEL internal test-scaffolding arrays. Top uncovered signal-roots: dram_stack_controller.sv txn_id_q[]/queue_age_counter_q[]/first_fault_snapshot[]/tsv_wmask[]; dram_stack_blackbox.sv lat_op_q[]/lat_layer_q[]/wmask[]/ret_check_q[]; HIPI endpoint wide flit/CRC buses; 1024-bit AXI wdata/rdata. These bits only toggle under many-concurrent-transaction randomized traffic with varied values; a large fraction (behavioral-model storage/pipeline arrays, fault-only snapshot buses) cannot be driven to both edges by legal stimulus.",
+      "structurally_infeasible_fraction": "high — M15 is declared 'BEHAVIORAL MODEL — not a product DRAM implementation'; its internal arrays are TB scaffolding, not product logic, yet inflate the denominator.",
+      "honest_conclusion": "70% system toggle is not achievable with genuine stimulus on this frozen RTL + behavioral-model denominator this round, absent a user-authorized narrow exclusion of the behavioral-model internals (which the user declined — targets held as-is)."
+    },
+    "line": {"gap_points": 10.5, "note": "reachable-error/degraded/fault branches + behavioral-model dead-ish paths; partially closable with more directed fault stimulus but not to 90 given the frozen dead-code fraction."},
+    "branch": {"gap_points": 11.0, "note": "similar: error/degraded arcs and defensive defaults not all reachable by legal stimulus."}
+  },
+  "waivers_applied": "NONE",
+  "coverage_off_pragmas": "NONE",
+  "denominator_adjustments": "NONE — full instrumented denominator, only-ARCH-R-0002 exclusions honored (there are none documented)."
+}

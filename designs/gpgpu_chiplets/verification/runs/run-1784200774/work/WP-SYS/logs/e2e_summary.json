@@ -1,0 +1,24 @@
+{
+  "build_rc": 0,
+  "sim_rc": 0,
+  "verilator_version": "Verilator 5.050 2026-07-01 rev v5.050",
+  "test_id": "E2E_DECODE_EXEC_RTL_C0009",
+  "seed": 0,
+  "parsed": {
+    "test_begin": true,
+    "test_end": true,
+    "verdict": "pass",
+    "checks": {
+      "dram_init_done_asserted": "PASS",
+      "dram_tsv_status_not_failed": "PASS",
+      "dram_reached_READY_post_fix": "PASS",
+      "axi_write_accepted_by_dram": "PASS",
+      "axi_read_served_by_dram": "PASS",
+      "dram_serves_traffic_post_fix": "PASS",
+      "e2e_decode_exec_path": "PASS"
+    },
+    "errors": 0
+  },
+  "log_build": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/work/WP-SYS/logs/e2e_build.log",
+  "log_sim": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784200774/work/WP-SYS/logs/e2e_sim.log"
+}

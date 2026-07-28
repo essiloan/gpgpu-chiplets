@@ -1,0 +1,10 @@
+{
+  "partition": "M11_FAIL_CLOSED",
+  "rc": 0,
+  "elapsed_s": 129.73,
+  "timed_out": false,
+  "orphan_count": 0,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/M11_FAIL_CLOSED/fpv_proj_c30r2/jg.log",
+  "proj_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/M11_FAIL_CLOSED/fpv_proj_c30r2",
+  "wall_s_budget": 1200
+}

@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "formal_evidence_summary",
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "profile": "system-gpgpu-no-uvm",
+  "partitions": [
+    {
+      "partition_id": "M13HIPI",
+      "rtl_binding": "hipi_ctrl_cdc_bridge.sv sha dc4284d2 (RTL-C-0030)",
+      "partition_status": "completed",
+      "engine_mode": "Hp (default)",
+      "result_path": "formal/M13HIPI/verification_formal_result.json",
+      "log_path": "formal/M13HIPI/fpv_proj/jg.log",
+      "summary_report_path": "formal/M13HIPI/logs/fpv_summary.txt",
+      "machine_summary": {
+        "assertions": {
+          "proven": 2,
+          "cex": 1,
+          "undetermined": 0
+        },
+        "covers": {
+          "covered": 10,
+          "unreachable": 0,
+          "undetermined": 0
+        },
+        "assumptions": {
+          "total": 5,
+          "approved": 0,
+          "temporary": 5
+        }
+      },
+      "status_counts": {
+        "covered": 10,
+        "falsified": 1,
+        "proven": 2
+      },
+      "assumptions_applied": "5 assumptions (all temporary, none in accepted contract) \u2014 ASSUMPTION_UNREVIEWED flag",
+      "notes": "Worker sub-aspect partition. 2 worker assertions proven, 1 worker assertion cex (P1_one_req_per_roundtrip @ bound 8, prior-known). No canonical must_prove property mapped here."
+    },
+    {
+      "partition_id": "WCOMPLETION",
+      "rtl_binding": "dram_stack_controller.sv sha 27c5fe93 + dram_stack_blackbox.sv b6e64603 + AUTHORIZED control-equivalent M15 abstraction (RTL-C-0030)",
+      "partition_status": "completed_partial",
+      "engine_mode": "Hp N Tri",
+      "result_path": "formal/WCOMPLETION/verification_formal_result.json",
+      "log_path": "formal/WCOMPLETION/fpv_proj/jg.log",
+      "summary_sidecar_path": "formal/WCOMPLETION/verification_formal_summary.json",
+      "machine_summary": {
+        "schema_version": "1.0",
+        "partition_id": "WCOMPLETION",
+        "source": "WCOMPLETION/fpv_proj/jg.log SUMMARY block (machine-emitted by JasperGold)",
+        "properties_considered": 926,
+        "assertions": {
+          "total": 464,
+          "proven": 458,
+          "cex": 3,
+          "undetermined": 3
+        },
+        "covers": {
+          "total": 462,
+          "covered": 88,
+          "unreachable": 0,
+          "undetermined": 374
+        },
+        "engine_mode": "Hp N Tri",
+        "session_runtime_s": 3475.22,
+        "peak_rss_GiB": 12.169,
+        "process_exit_status": 0
+      },
+      "harvested_status_counts": {
+        "proven": 458,
+        "covered": 88,
+        "falsified": 3,
+        "undetermined": 3
+      },
+      "notes": "926 properties considered (464 assertions + 462 covers). 458 assertions PROVEN, 3 assertions CEX (P_ALLOC_SINGLE_ARM @ 4098cyc, P_SCHED_SINGLE_EMIT @ 4129cyc, g_gbind[0].genblk1.GBIND_LEMMA_0 @ 4099cyc \u2014 all via incidental trace g_wprop[22].P7_SAT:precondition1, a shared induction premise at depth-boundary), 3 assertions UNDETERMINED (P4_CREDIT_CONSERVATION / A_NO_MW2_COLLISION / A_NO_MW4_DUEFULL \u2014 wall-clock exhausted). 88 covers COVERED, 374 covers UNDETERMINED (wall-clock). ALL CEX are on worker-authored FPV ghost-harness properties (ghost_valid == !lat_valid_q); RTL bytes (dram_stack_controller sha 27c5fe93) UNCHANGED from prior rounds \u2014 NOT confirmed RTL defects."
+    },
+    {
+      "partition_id": "WCMR1",
+      "rtl_binding": "wp_wcmr1_fpv_top (no RTL binding \u2014 partition never reached FPV)",
+      "partition_status": "not_run",
+      "engine_mode": null,
+      "result_path": "formal/WCMR1/verification_formal_result.json",
+      "log_path": "formal/WCMR1/elab_smoke_proj/jg.log (elaboration smoke only)",
+      "machine_summary": {
+        "partition_interrupted": true,
+        "reached_prove_all": false,
+        "note": "only elab_smoke_proj/ exists; no fpv_proj/; partition interrupted before any prove -all"
+      },
+      "notes": "Prior-carried MR1/P_ALLOC_NO_LIVE_REUSE debt unchanged. Partition MUST run in a successor round with external wall-clock watchdog."
+    }
+  ],
+  "canonical_must_prove_mapping": {
+    "denominator": 13,
+    "proven_count": 0,
+    "must_prove_property_sets": [
+      "R-AXI-CHANNEL",
+      "R-CTRL-INGRESS",
+      "R-CMD-ATOMIC",
+      "R-HIPI-REPLAY",
+      "R-SRC-ID-REMAP",
+      "R-EXACTLY-ONCE"
+    ],
+    "mapping": [
+      {
+        "name": "FW_AW_NO_BYPASS",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "FW_AR_NO_BYPASS",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "RESET_LOCKED_DEFAULT_DENY",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "LEGAL_ONLY_APERTURE_AFTER_COMPAT",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "POLICY_PAYLOAD_STABILITY",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "DENIED_REQUEST_TERMINATION",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "LEGAL_REQUEST_PROGRESS",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "LAUNCH_GATE_ENFORCEMENT",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "FIRST_FAULT_EXACTLY_ONCE_WINNER_ACK",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "STALE_EPOCH_REJECTION_PRIORITY",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "DRAM_WRITE_COMPLETION_NO_COLLISION",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "DRAM_READ_NO_LAT_ALIASING",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      },
+      {
+        "name": "M11_FAIL_CLOSED",
+        "partition": null,
+        "status": "not_run",
+        "reason": "No canonical must_prove FPV partition was executed this round"
+      }
+    ]
+  },
+  "cex_classifications": [
+    {
+      "name": "fpv_m13_top.P1_one_req_per_roundtrip",
+      "partition": "M13HIPI",
+      "classification": "verification-owned worker sub-aspect (NOT canonical must_prove); depth-8 cex prior-known from RTL-C-0021",
+      "rtl_defect_confirmed": false,
+      "route": "no route \u2014 sub-aspect, prior-documented"
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.P_ALLOC_SINGLE_ARM",
+      "partition": "WCOMPLETION",
+      "classification": "verification-owned FPV ghost-harness property (allocator single-arm lemma on ghost_valid == !lat_valid_q)",
+      "rtl_defect_confirmed": false,
+      "rtl_bytes_unchanged": true,
+      "route": "verification re-author the ghost allocator lemma OR escalate-user for typed-debt authorization"
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+      "partition": "WCOMPLETION",
+      "classification": "verification-owned FPV ghost-harness property (scheduler single-emit lemma)",
+      "rtl_defect_confirmed": false,
+      "rtl_bytes_unchanged": true,
+      "route": "verification re-author the ghost scheduler lemma OR escalate-user for typed-debt authorization"
+    },
+    {
+      "name": "wp_wcompletion_fpv_top.g_gbind[0].genblk1.GBIND_LEMMA_0",
+      "partition": "WCOMPLETION",
+      "classification": "verification-owned FPV ghost-harness property (per-index bit-ghost membership lemma); prior 'open, 0 CEX to depth ~85' SUPERSEDED by new depth-4099 CEX",
+      "rtl_defect_confirmed": false,
+      "rtl_bytes_unchanged": true,
+      "route": "verification re-author the GBIND ghost OR escalate-user for typed-debt re-authorization"
+    }
+  ],
+  "prior_debt_readjudication": [
+    {
+      "id": "G_BIND",
+      "prior_status": "open, 0 CEX to depth ~85",
+      "c30_status": "SUPERSEDED \u2014 new CEX at depth 4099 on GBIND_LEMMA_0",
+      "classification": "verification-owned FPV ghost (NOT confirmed RTL defect; RTL bytes unchanged)",
+      "route": "verification re-author GBIND ghost OR escalate-user"
+    },
+    {
+      "id": "P4_CREDIT_CONSERVATION",
+      "prior_status": "true-but-0-CEX-to-depth~85, ACCEPTED typed-formal-debt",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "classification": "open typed-formal-debt (no expiry)",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "A_NO_MW2_COLLISION",
+      "prior_status": "true-but-0-CEX-to-depth~85, ACCEPTED typed-formal-debt",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "classification": "open typed-formal-debt (no expiry)",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "A_NO_MW4_DUEFULL",
+      "prior_status": "true-but-0-CEX-to-depth~85, ACCEPTED typed-formal-debt",
+      "c30_status": "undetermined (wall-clock) \u2014 no new CEX; prior debt STILL VALID",
+      "classification": "open typed-formal-debt (no expiry)",
+      "route": "carry forward; deeper proof still open"
+    },
+    {
+      "id": "MR1/P_ALLOC_NO_LIVE_REUSE",
+      "prior_status": "mutation-resistance",
+      "c30_status": "OPEN \u2014 related P_ALLOC_SINGLE_ARM has CEX at 4098; MR1 partition (WCMR1) not_run",
+      "classification": "open \u2014 needs re-proof with deeper bound or user re-authorization",
+      "route": "WCMR1 must run in successor round with external watchdog"
+    },
+    {
+      "id": "WCOMPLETION_PARTITION_INTERRUPTED",
+      "prior_status": "interrupted (924 props, 460 PROVEN, 2 falsified, 403 undetermined)",
+      "c30_status": "RESOLVED_PARTIAL \u2014 WCOMPLETION ran this round (926 props, 458 PROVEN, 3 cex, 3+374 undetermined); no longer interrupted",
+      "classification": "resolved (ran to wall-clock budget, not interrupted externally)",
+      "route": "closed as a partition-interruption debt; deeper proof still open via P4/A_NO_MW2/A_NO_MW4"
+    },
+    {
+      "id": "WCMR1_PARTITION_INTERRUPTED",
+      "prior_status": "interrupted (3 props, 2 PROVEN preconditions, 1 UNDETERMINED)",
+      "c30_status": "STILL_INTERRUPTED \u2014 WCMR1 only ran elab_smoke, never reached prove -all",
+      "classification": "still interrupted",
+      "route": "WCMR1 must run in successor round with external watchdog"
+    }
+  ],
+  "assumption_discipline": {
+    "m13hipi_assumptions_applied": 5,
+    "m13hipi_assumptions_approved_in_contract": 0,
+    "m13hipi_assumptions_temporary": 5,
+    "ASSUMPTION_UNREVIEWED_flag": true,
+    "note": "All 5 M13HIPI assumptions are tagged 'temporary' by JasperGold; none are in the accepted verification contract. This is a BLOCKED_INPUT candidate per ASSUMPTION_DISCIPLINE \u2014 however, since none of these assumptions gate a canonical must_prove property (M13HIPI ran sub-aspect worker properties only), the block is recorded but does not retroactively invalidate the partition's sub-aspect proofs."
+  },
+  "lane_status": "blocked",
+  "lane_status_reasons": [
+    "0 of 13 canonical must_prove properties are proven this round (canonical partitions not executed)",
+    "4 CEX on worker-authored FPV ghost-harness properties (verification-owned re-adjudication; NOT confirmed RTL defects \u2014 bytes unchanged)",
+    "WCMR1 partition not_run (prior-carried MR1 debt unresolved)",
+    "3 assertions undetermined in WCOMPLETION (P4/A_NO_MW2/A_NO_MW4 \u2014 prior typed-debt still valid, no new CEX)",
+    "M13HIPI 5 assumptions unreviewed (ASSUMPTION_UNREVIEWED) \u2014 does not gate canonical must_prove"
+  ]
+}

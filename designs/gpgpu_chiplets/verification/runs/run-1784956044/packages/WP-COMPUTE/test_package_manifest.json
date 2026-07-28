@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/src/gpu_stub.sv",
+      "sha256": "e4c870726a1d1dd62e3151a5615d73cfcc4d9e80071b0b50eae44f61dc3244fd"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/src/tb_wp_compute_cov.sv",
+      "sha256": "50aae7091b2653ac825eefa9a457e1f826906d3d872f80239e46b8148e1dbf06"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/src/tb_wp_compute.sv",
+      "sha256": "93ba8bfba222f86f4c13e2b075e0a3f291384aedb7f238f5fb7412c66d239ca0"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/src/tb_wp_compute_wide_stimulus.sv",
+      "sha256": "313241daf6e315856999badcdf118f54c8390b6c826235ad93f0c9c8b7886cb6"
+    }
+  ],
+  "tests": [
+    { "test_id": "WP_COMPUTE_COV_CARRIER", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_SYS079_T5_WGID", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_WIDE_STIM_GOLD", "kind": "directed", "seed_policy": "fixed" },
+    { "test_id": "WP_COMPUTE_WIDE_STIM_MUT42", "kind": "directed", "seed_policy": "fixed" }
+  ],
+  "checkers": [
+    "BB_TEST_BEGIN/CHECK/END marker protocol (every checker; MACHINE_VERDICT)",
+    "scoreboard_src_id_wr (AXI AW->B source-ID conservation, clk_gpgpu)",
+    "scoreboard_src_id_rd (AXI AR->R-last source-ID conservation, clk_gpgpu)",
+    "SVA a_doorbell_exactly_once (RTL-C-0009 fix-B heritage)",
+    "SVA a_busy_cdc_structural (RTL-C-0009 fix-C heritage)",
+    "SVA a_launch_gate_fence (SYS-078)",
+    "SVA a_cycle_cnt_increments (SYS-079)",
+    "directed BB_CHECK: WIDE_RESET_STATUS_ZERO / WIDE_FIRST_FIRE / WIDE_RID_PRESERVATION / WIDE_BURST_FIRES(48/48) / WIDE_WSTRB_BYTELANE_SWEEP / WIDE_BUS_PATTERN_ORACLE / WIDE_PATTERN_DIVERSITY",
+    "negative-mutation BB_CHECK: MUTATE_WDATA_BIT=42 -> oracle FAIL (mutation_caught=true)"
+  ],
+  "coverage_model": {
+    "bins": [
+      { "covergroup": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bins": ["idle(000)", "launch_pending(001)", "active(010)", "drain(011)", "fault(100)", "reset_recovery(101)"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_doorbell_resp", "coverpoint": "cp_fire_resp", "bins": ["fire_okay(00)", "fire_slverr(10)", "no_fire(11)"], "domain": "clk_sys" },
+      { "covergroup": "cg_doorbell_resp", "coverpoint": "cp_gate", "bins": ["closed(0)", "open(1)"], "domain": "clk_sys" },
+      { "covergroup": "cg_doorbell_resp", "coverpoint": "cp_busy", "bins": ["not_busy(0)", "busy(1)"], "domain": "clk_sys" },
+      { "covergroup": "cg_src_id", "coverpoint": "cp_awid", "bins": ["range[0:15] wildcard"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_src_id", "coverpoint": "cp_bid", "bins": ["range[0:15] wildcard iff B valid"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_src_id", "coverpoint": "cp_arid", "bins": ["range[0:15] wildcard"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_src_id", "coverpoint": "cp_rid", "bins": ["range[0:15] wildcard iff R valid+last"], "domain": "clk_gpgpu" },
+      { "covergroup": "cg_wide_pattern", "coverpoint": "cp_wdata_pattern", "bins": ["all-zero", "all-ones", "0xA5A5..", "0x5A5A..", "walking-1", "walking-0", "pseudo-rand-seed1", "pseudo-rand-seed2"], "domain": "clk_gpgpu", "hit": "1/8 (follow-up)" }
+    ],
+    "exclusions": [
+      { "scope": "rtl/gpgpu/** (frozen core, 285 files)", "rationale": "stubbed by gpu_stub.sv; frozen-core internals outside the WP-COMPUTE coverage denominator per profile system-gpgpu-no-uvm + FROZEN_CORE_READ_ONLY. Exclusion approval belongs to bba-verif-coverage + external ledger, not this package (NO_SELF_CLOSURE)." },
+      { "scope": "M08 wrapper uncovered branches/toggles (toggle 5330/9722=54.8%; branch 183/268=68.3%)", "rationale": "stimulus gap - directed tests cover doorbell/CDC/launch/src-id paths but not fault/reset_recovery FSM legs, partial-mask TileLink writes, or every asid/ksz combination. Reported, NOT closed. toggle below TIER_P 70 -> coverage_gate_verdict expected BLOCKED; closure owned by bba-verif-coverage." }
+    ]
+  },
+  "watchdog_timeout_s": 200
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "scope_boundary",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "scope": {
+    "product": "external-hosted single-logic-die HIPI-attached AI inference accelerator chiplet",
+    "pdk": "ASAP7 7nm",
+    "flow": "Cadence (Genus/Xcelium/Innovus/Conformal/JasperGold)",
+    "deliverable": "no-tapeout; synthesis + P&R + DRC/LVS + GDSII + timing/area/power reports",
+    "workload": "batch-1 device-local forward-only autoregressive LLM inference (P0 stories15M FP32, P1 SmolLM2-360M W8+FP32)",
+    "topology": "1 ASAP7 logic die + 1 MEM1G_4H DRAM stack (1+4 dies, 1 GiB)",
+    "transport": "HIPI-only D2D (GB/T 46280.1-.5-2025 AXI profile)",
+    "compute": "frozen Ventus GPGPU 2-SM raw RTL reuse",
+    "frequency": "4 x 500 MHz independent domains (CLKPLAN_F0_500)"
+  },
+  "non_goals": [
+    "training/fine-tuning/backward/optimizer",
+    "multi-request serving/dynamic batching/preemption",
+    "second GPGPU/NPU die",
+    "independent SRAM/cache chiplet",
+    "on-chip host CPU",
+    "full IOMMU/PASID/SVM",
+    "hardware coherency protocol",
+    "PCIe/CXL/UCIe/BoW/AIB/CHI C2C",
+    "runtime DVFS or live clock switching",
+    "real DRAM array/TSV PHY (behavioral model only)",
+    "product-level secure boot crypto or RoT",
+    "real package/tapeout signoff",
+    "UPF power-off/retention/isolation",
+    "Spike-based host CPU model (optional reference only)"
+  ],
+  "frozen_boundaries": {
+    "gpgpu_rtl": {
+      "status": "read-only frozen",
+      "path": "designs/gpgpu_chiplets/rtl/gpgpu",
+      "authority": "ventus-gpgpu/ventus/src/top/parameters.scala (server-side)",
+      "constraint": "285 modules, 2 SM, no manual SV edit; only controlled regeneration allowed"
+    },
+    "dram_rtl": {
+      "status": "project-owned, full refactor allowed",
+      "path": "designs/gpgpu_chiplets/rtl/dram",
+      "constraint": "must preserve 1 stack/4 dies/64 banks/1 GiB/1024-bit TSV/ECC"
+    },
+    "topology": {
+      "status": "frozen",
+      "constraint": "exactly 1 logic die + 1 memory stack; no chiplet mesh/peer/hub"
+    },
+    "frequency": {
+      "status": "frozen at CLKPLAN_F0_500",
+      "constraint": "no runtime selector; 1/2 GHz evaluated-not-selected; change requires new revision"
+    },
+    "hipi": {
+      "status": "frozen protocol-only",
+      "constraint": "no fallback/future D2D; HIPI not used for logic-to-DRAM"
+    },
+    "security_lifecycle": {
+      "status": "frozen 3-state",
+      "constraint": "TEST/DEV/LOCKED; no product RoT/crypto"
+    },
+    "address_map": {
+      "status": "frozen ADDRMAP_V1",
+      "constraint": "no runtime relocation; 64-bit PA; DRAM at 0; 5 x 4 KiB CSR pages"
+    }
+  },
+  "claim_boundary": {
+    "architecture_intent": true,
+    "rtl_implementation": "partial (wrapper/adapter/fabric/controller new; GPGPU frozen; DRAM refactored)",
+    "verification": "pending",
+    "synthesis": "pending",
+    "physical_design": "pending",
+    "performance_closure": false,
+    "security_assurance": false,
+    "dft_insertion": false,
+    "package_signoff": false,
+    "silicon_ready": false
+  }
+}

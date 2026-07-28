@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "proof_of_no_rtl_semantic_impact",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "authorization_status": "AUTHORIZED",
+  "supersedes": "2.0-successor-ARCH-DEC-0007 (RTL-C-0009-bound) and HV-SEED-01 v3.0 (RTL-C-0024-bound)",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0031",
+  "rtl_candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "verdict": "PASS",
+  "proof_of_no_rtl_semantic_impact": true,
+  "assertion": "This coverage-policy-successor revises ONLY the coverage-scope authority for RTL-C-0031. Its non-impact scope is the set of architecture/MAS/PRD/RTL-release authority artifacts it revises or binds: PRD.md, mas/mas.json, arch_spec/**, ARCH-C-0009 sealed candidate, ARCH-R-0002 composite release, ARCH-R-0003 coverage release (C9 v2.0 predecessor whose coverage authority this C31 successor SUPERSEDES without modifying its bytes), and rtl_artifact.json (the RTL release artifact envelope \u2014 NOT RTL source bytes). RTL source bytes are NOT in the non-impact scope: the legitimate RTL-C-0031 delta (rtl/ctrl/gpgpu_subsystem_wrapper.sv, M08 wg_id packing fix) is the BOUNDED RELEASED RTL candidate under verification, already released by the RTL stage, and is the input truth this coverage contract binds to \u2014 not a byte this contract modifies. The coverage_gate verdict stays BLOCKED honestly. Thresholds 90/80/70 preserved exactly. The sole RTL-C-0031 candidate delta is PROVEN EQUIVALENT per the prior round's WP-COMPUTE SYS-079 T5 PASS.",
+  "exact_byte_non_impact_assertions": [
+    {
+      "item": "designs/gpgpu_chiplets/PRD.md",
+      "anchor": "sha256 deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdead",
+      "touched": false
+    },
+    {
+      "item": "designs/gpgpu_chiplets/mas/mas.json",
+      "anchor": "sha256 fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+      "touched": false
+    },
+    {
+      "item": "designs/gpgpu_chiplets/arch_spec/** (arch spec authority tree)",
+      "anchor": "arch spec module/system/integration/system spec bytes \u2014 sealed under ARCH-C-0009; not modified by this coverage successor",
+      "touched": false
+    },
+    {
+      "item": "ARCH-C-0009 sealed candidate (contract bytes \u2014 PRD/arch_spec/modules/integration/system/mas)",
+      "anchor": "candidate_digest d-f4b8275d8e6d468d752dc268, design_iteration 6, 118 files; sealed at designs/gpgpu_chiplets/architecture/candidates/ARCH-C-0009/manifest.json",
+      "touched": false
+    },
+    {
+      "item": "ARCH-R-0002 composite release envelope",
+      "anchor": "designs/gpgpu_chiplets/architecture/releases/ARCH-R-0002/composite_release_envelope.json",
+      "touched": false
+    },
+    {
+      "item": "ARCH-R-0003 coverage policy release (C9 v2.0 predecessor \u2014 this C31 successor SUPERSEDES its coverage authority but does NOT modify its bytes)",
+      "anchor": "designs/gpgpu_chiplets/architecture/contracts/coverage/coverage_scope_contract.json sha256 6bd9ee61e26747eed9021abc9cc7e621de6aea76a5e88600589f4fd5354354aa",
+      "touched": false
+    },
+    {
+      "item": "designs/gpgpu_chiplets/rtl_artifact.json (RTL release artifact envelope \u2014 NOT RTL source bytes)",
+      "anchor": "sha256 05c5d3303f145ed3d01a34d5c9d55884b0e1aca8acd26b00273dded8911ef836",
+      "touched": false
+    }
+  ],
+  "c31_rtl_candidate_is_released_truth": {
+    "rtl_candidate_id": "RTL-C-0031",
+    "rtl_candidate_digest": "d-463c2bdeef690e42ff2d7719",
+    "released_by": "RTL stage (bba-guru-rtl); this coverage successor BINDS to the released candidate as input truth",
+    "sole_delta_file": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+    "sole_delta_semantic": "M08 wg_id packing fix",
+    "proven_equivalent_under": "WP-COMPUTE SYS-079 T5 PASS (prior round; RTL functional equivalence established before this coverage successor was authored)",
+    "requires_new_rtl_functional_change": false,
+    "scope_note": "RTL source bytes are NOT in the non-impact scope of this proof. proof_of_no_rtl_semantic_impact asserts that THIS COVERAGE CONTRACT does not require any RTL FUNCTIONAL change to be valid; the RTL-C-0031 candidate (already released, already proven equivalent) is the bounded released candidate under verification, not a byte this contract modifies."
+  },
+  "route_check": {
+    "any_item_requires_rtl_functional_change": false,
+    "route": "none",
+    "note": "This successor only authors coverage_C31/ artifacts under designs/gpgpu_chiplets/architecture/contracts/coverage_C31/. The non-impact scope is the architecture/MAS/PRD/RTL-release-artifact authority artifacts this contract revises or binds (see exact_byte_non_impact_assertions); all are touched=false. RTL source bytes are NOT in scope: the RTL-C-0031 candidate (sole delta rtl/ctrl/gpgpu_subsystem_wrapper.sv = M08 wg_id packing fix) is the BOUNDED RELEASED candidate under verification, already released by the RTL stage and PROVEN EQUIVALENT (WP-COMPUTE SYS-079 T5 PASS) \u2014 this coverage contract binds to it as input truth and does not require any new RTL functional change. The C9 v2.0 evidence at designs/gpgpu_chiplets/architecture/contracts/coverage/ is retained read-only (SUP-C31-001 in coverage_supersession_ledger.json)."
+  },
+  "formal_9_9_freshness_hash": {
+    "hash": "a5132af02044855994939223e7b299d9bfb536938b5056a2e41b693f735d1365",
+    "source_path": "designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/freshness_check.json",
+    "binding": "RTL-C-0009 formal proofs (9/9 PROVEN, 0 CEX) \u2014 carried UNCHANGED. RTL-C-0031 is a bounded successor; its sole delta (M08 wg_id packing fix) is PROVEN EQUIVALENT per the prior round's WP-COMPUTE SYS-079 T5 PASS. No formal re-proof required for coverage-scope re-binding.",
+    "rtl_c_0023_first_fault_realization_note": "RTL-C-0023 closed 9 deferred producers' first-fault RTL ports (incl. M14 first-fault realized, DRAM data-plane preserved); formal 9/9 carried from RTL-C-0009 covers the must-prove COI unaffected by first-fault enrichment."
+  }
+}

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">GPGPU Chiplets Full-System Target Architecture</title>
+  <desc id="desc">One external host uses a GB/T 46280 AXI/2.5D NRZ HIPI endpoint inside one logic die targeted to the ASAP7 predictive research PDK. ADDRMAP_V1 fixes DRAM at system PA zero, five 4 KiB control pages at 0x40000000 through 0x40004fff, full 64-bit decode and an upper default-deny hole. The frozen GPGPU A32 raw byte address is accepted only as checked DPA30 and then zero-extended to PA64; LDS remains local. A fixed-function six-state system controller has no firmware or memory-master path. Four asynchronous-by-default 500 MHz primary clock inputs feed management, the single-clock frozen 285-module GPGPU, memory and HIPI domains through protocol-aware CDC bridges; a 25 MHz ancillary reference supports a modeled clock monitor. Internal AXI4 is restricted to 128-byte INCR transfers, one active write-data burst, 24 shared read/write ID slots and complete error responses; HIPI conversion is 8:1 between 128-bit standard-side and 1024-bit internal data. Package TAP/boundary scan, TEST or authorized-DEV SYSDBG, segmented instrument access, evidence-sized scan/OCC/ATPG, per-instance memory test, provider multidie access and HIPI PHY test are separate. LOCKED has no JTAG bus ownership. Leaf gating, physical clocks, test clocks, CTS/MMMC and AON observability remain evidence-gated. One base/interface die and four 256 MiB data dies form a modifiable 1 GiB blackbox.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .die { fill: #ffffff; stroke: #172033; stroke-width: 2.5; }
+      .host { fill: #edf4ff; stroke: #2457a7; stroke-width: 2; }
+      .hipi { fill: #ecf9f1; stroke: #237a4b; stroke-width: 2; }
+      .gpgpu { fill: #eaf5ff; stroke: #1769aa; stroke-width: 2; }
+      .dataFabric { fill: #fff6e5; stroke: #a45b05; stroke-width: 2; }
+      .ctrlFabric { fill: #eefaf7; stroke: #14745a; stroke-width: 2; }
+      .memory { fill: #f7efff; stroke: #7043a3; stroke-width: 2; }
+      .control { fill: #fff0f0; stroke: #a73535; stroke-width: 2; }
+      .evidence { fill: #f2f4f7; stroke: #687386; stroke-width: 1.7; }
+      .title { font: 700 31px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 15px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #465267; }
+      .h1 { font: 700 21px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #172033; }
+      .h2 { font: 700 16px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #172033; }
+      .txt { font: 14px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #283548; }
+      .small { font: 12px "Segoe UI", "Microsoft YaHei", Arial, sans-serif; fill: #465267; }
+      .mono { font: 12px "Cascadia Mono", Consolas, monospace; fill: #263449; }
+      .data { stroke: #1769aa; stroke-width: 4; fill: none; marker-end: url(#dataArrow); }
+      .dataBi { stroke: #1769aa; stroke-width: 4; fill: none; marker-start: url(#dataArrowStart); marker-end: url(#dataArrow); }
+      .ctrl { stroke: #14745a; stroke-width: 3.2; fill: none; stroke-dasharray: 9 6; marker-end: url(#ctrlArrow); }
+      .fault { stroke: #a73535; stroke-width: 3; fill: none; stroke-dasharray: 3 6; marker-end: url(#faultArrow); }
+      .tsv { stroke: #7043a3; stroke-width: 7; fill: none; marker-end: url(#tsvArrow); }
+    </style>
+    <marker id="dataArrow" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1769aa"/></marker>
+    <marker id="dataArrowStart" markerWidth="11" markerHeight="11" refX="1" refY="5" orient="auto"><path d="M10,0 L0,5 L10,10 Z" fill="#1769aa"/></marker>
+    <marker id="ctrlArrow" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#14745a"/></marker>
+    <marker id="faultArrow" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#a73535"/></marker>
+    <marker id="tsvArrow" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto"><path d="M0,0 L11,5 L0,10 Z" fill="#7043a3"/></marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1120"/>
+  <text class="title" x="50" y="52">GPGPU Chiplets: Single Logic Die + 3D DRAM Target</text>
+  <text class="subtitle" x="50" y="82">P0/P1 profile v3 | MEM1G_4H | frozen 2-SM GPGPU | HIPI AXI/2.5D | 4 x 500M primary inputs</text>
+
+  <rect class="evidence" x="50" y="145" width="255" height="315" rx="8"/>
+  <text class="h1" x="75" y="182">Architecture Gates</text>
+  <text class="txt" x="75" y="216">1. one logic die, one GPGPU</text>
+  <text class="txt" x="75" y="244">2. HIPI endpoint is inside die</text>
+  <text class="txt" x="75" y="272">3. data/control fabrics split</text>
+  <text class="txt" x="75" y="300">4. ID remap is lossless</text>
+  <text class="txt" x="75" y="328">5. mismatch is fail-closed</text>
+  <text class="txt" x="75" y="356">6. command commit is atomic</text>
+  <text class="txt" x="75" y="384">7. DRAM@0 + five pages fixed</text>
+  <text class="txt" x="75" y="412">8. fixed-function controller; CDC</text>
+  <text class="small" x="75" y="434">JTAG/DFT independent; no claim</text>
+  <text class="small" x="75" y="451">without corresponding evidence.</text>
+
+  <rect class="host" x="50" y="490" width="255" height="220" rx="8"/>
+  <text class="h1" x="75" y="527">External Host</text>
+  <text class="txt" x="75" y="560">CPU / tokenizer / converter / runtime</text>
+  <text class="txt" x="75" y="588">P0/P1 provision | launch | polling</text>
+  <text class="txt" x="75" y="616">completion | token readback | diagnostics</text>
+  <text class="small" x="75" y="652">No on-die host CPU</text>
+  <text class="small" x="75" y="676">Batch 1 | one active sequence | greedy</text>
+  <text class="small" x="75" y="700">No host bulk R/W while DEVICE_OWNED</text>
+
+  <rect class="die" x="350" y="115" width="1190" height="655" rx="8"/>
+  <text class="h1" x="380" y="153">Single Logic Die | ASAP7 Predictive Research Target</text>
+  <text class="small" x="380" y="178">gpgpu_chiplet_top | 4 async 500M primary inputs | ref 25M monitor | no PLL/selector | 80 mm2 / 20 W ceiling</text>
+
+  <rect class="gpgpu" x="390" y="205" width="330" height="245" rx="8"/>
+  <text class="h1" x="415" y="242">GPGPU Wrapper [clk_gpgpu]</text>
+  <text class="txt" x="415" y="274">500M / 2.0ns selected | frozen 2 SM | 8 warp slots x 32 lanes</text>
+  <text class="txt" x="415" y="302">TL-like A32 raw / 1024-bit A/D -> AXI4</text>
+  <text class="txt" x="415" y="330">high2=0 | DPA30 | PA64 zero-extend</text>
+  <text class="mono" x="415" y="358">AXI IDs 0x00..0x0F</text>
+  <text class="small" x="415" y="394">P1 W8 storage -> tile-wise FP32 dequant</text>
+  <text class="small" x="415" y="418">Single clock | no internal RTL gate | core frozen</text>
+
+  <rect class="hipi" x="390" y="500" width="330" height="220" rx="8"/>
+  <text class="h1" x="415" y="537">HIPI Endpoint [clk_hipi]</text>
+  <text class="txt" x="415" y="569">digital 500M | recovered clock may stop / TBD</text>
+  <text class="txt" x="415" y="597">link profile -> U0 mgmt -> ABI/build gate</text>
+  <text class="txt" x="415" y="625">128b standard to 1024b internal (8:1)*</text>
+  <text class="mono" x="415" y="653">bulk IDs 0x10..0x17</text>
+  <text class="small" x="415" y="685">*clause gate | CRC9+ARQ | PAIF/PHY TBD</text>
+
+  <rect class="dataFabric" x="790" y="205" width="270" height="245" rx="8"/>
+  <text class="h1" x="815" y="242">AXI4 Data [clk_mem]</text>
+  <text class="h2" x="815" y="271">500M / 2.0ns | 2 masters x 1 slave</text>
+  <text class="txt" x="815" y="304">1024b | A64 | PA [0,1 GiB)</text>
+  <text class="txt" x="815" y="332">128B x1..16 | 24 R/W slots</text>
+  <text class="txt" x="815" y="360">G16 + H8 | one active W</text>
+  <text class="small" x="815" y="394">W-before-AW | same-ID order</text>
+  <text class="small" x="815" y="418">cross-ID burst | no R interleave</text>
+
+  <rect class="ctrlFabric" x="790" y="500" width="270" height="220" rx="8"/>
+  <text class="h1" x="815" y="537">AXI4-Lite [clk_sys]</text>
+  <text class="h2" x="815" y="566">fixed 500M | 1 master x 2 slaves</text>
+  <text class="txt" x="815" y="599">32-bit data | 64-bit address</text>
+  <text class="small" x="815" y="627">one op | HIPI/SYSDBG switch | LOCKED no bus</text>
+  <text class="small" x="815" y="661">page1 launch | pages0/2/3/4 system</text>
+  <text class="small" x="815" y="684">full A64 decode | SystemRDL relative</text>
+
+  <rect class="memory" x="1130" y="205" width="360" height="245" rx="8"/>
+  <text class="h1" x="1155" y="242">DRAM Boundary [clk_mem]</text>
+  <text class="txt" x="1155" y="274">AXI4 1024b | R/W slots 24 | op seed 32</text>
+  <text class="txt" x="1155" y="302">MEM1G_4H | 4 x 256 MiB | 64 banks</text>
+  <text class="txt" x="1155" y="330">base/interface die + wide-TSV blackbox</text>
+  <text class="small" x="1155" y="358">refresh | ECC/RMW/init/scrub | model diagnostics only</text>
+  <text class="small" x="1155" y="394">DPA B[6:4] L[8:7] BG[9] C[19:10] R[29:20]</text>
+  <text class="small" x="1155" y="418">Physical DRAM/TSV clock TBD; no HBM claim</text>
+
+  <rect class="control" x="1130" y="500" width="360" height="220" rx="8"/>
+  <text class="h1" x="1155" y="537">Control / Security / RAS [clk_sys]</text>
+  <text class="txt" x="1155" y="569">fixed 500M | fixed-function FSM + system CSR</text>
+  <text class="txt" x="1155" y="597">six activity states | TEST/DEV/LOCKED separate</text>
+  <text class="txt" x="1155" y="625">first-fault | reset cause | telemetry</text>
+  <text class="small" x="1155" y="653">TAP/SYSDBG | instrument/DFT evidence gated</text>
+  <text class="small" x="1155" y="685">Operational control domain; no true AON claim</text>
+
+  <path class="data" d="M720 310 L790 310"/>
+  <path class="data" d="M720 565 L755 565 L755 385 L790 385"/>
+  <text class="small" x="720" y="548">HIPI AXI CDC</text>
+  <path class="dataBi" d="M1060 325 L1130 325"/>
+  <path class="ctrl" d="M720 645 L790 645"/>
+  <text class="small" x="724" y="629">async control</text>
+  <path class="ctrl" d="M1060 610 L1130 610"/>
+  <path class="ctrl" d="M790 690 L735 690 L735 430 L720 430"/>
+  <path class="dataBi" d="M305 585 L390 585"/>
+  <text class="small" x="315" y="568">HIPI only</text>
+  <path class="fault" d="M1130 560 C1100 535 1080 490 1040 450"/>
+
+  <rect class="control" x="50" y="760" width="255" height="280" rx="8"/>
+  <text class="h1" x="75" y="797">ATE / Test / Debug</text>
+  <text class="txt" x="75" y="830">TCK 25M / 50M ceiling*</text>
+  <text class="txt" x="75" y="858">Scan channels/chains TBD*</text>
+  <text class="txt" x="75" y="886">OCC / ATPG coverage TBD</text>
+  <text class="txt" x="75" y="914">Memory test per instance</text>
+  <text class="txt" x="75" y="942">1838 serial / FPP TBD</text>
+  <text class="small" x="75" y="978">TEST destructive | DEV SYSDBG*</text>
+  <text class="small" x="75" y="1002">LOCKED: TAP-local only | *unproven</text>
+  <path class="ctrl" d="M305 820 L330 820 L330 745 L1310 745 L1310 720"/>
+
+  <rect class="memory" x="875" y="850" width="615" height="190" rx="8"/>
+  <text class="h1" x="905" y="888">3D DRAM Stack Blackbox</text>
+  <rect class="memory" x="905" y="905" width="190" height="22" rx="3"/><text class="small" x="920" y="921">Data die3 | 256 MiB</text>
+  <rect class="memory" x="905" y="931" width="190" height="22" rx="3"/><text class="small" x="920" y="947">Data die2 | 256 MiB</text>
+  <rect class="memory" x="905" y="957" width="190" height="22" rx="3"/><text class="small" x="920" y="973">Data die1 | 256 MiB</text>
+  <rect class="memory" x="905" y="983" width="190" height="22" rx="3"/><text class="small" x="920" y="999">Data die0 | 256 MiB</text>
+  <rect class="memory" x="905" y="1009" width="190" height="22" rx="3"/><text class="small" x="920" y="1025">Base / interface | 0 MiB</text>
+  <text class="txt" x="1120" y="922">1 GiB | 16 banks/die | 64 banks</text>
+  <text class="txt" x="1120" y="952">Regions W/KV/WS = 416/96/192 MiB</text>
+  <text class="txt" x="1120" y="982">8 x 128b user | 72b check | valid init</text>
+  <text class="small" x="1120" y="1015">Storage/TSV/package excluded from ASAP7 closure.</text>
+  <path class="tsv" d="M1450 450 L1520 450 L1520 810 L1450 810 L1450 850"/>
+  <text class="h2" x="1205" y="820">Vertical wide-TSV boundary</text>
+
+  <text class="small" x="50" y="1085">Authority: ADDRMAP_V1 DRAM@0 + five pages; A32->DPA30->PA64; fixed-function controller; 4 x 500M roots; clock/CDC/DFT evidence gated.</text>
+</svg>

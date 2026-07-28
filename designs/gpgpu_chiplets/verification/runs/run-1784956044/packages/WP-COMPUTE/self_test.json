@@ -1,0 +1,115 @@
+{
+  "package_id": "WP-COMPUTE",
+  "run_tag": "run-1784956044",
+  "verif_candidate_id": "RTL-C-0031@d-463c2bdeef690e42ff2d7719",
+  "tool": "verilator-5.050",
+  "compile_recipe": "--binary --cc --coverage --timing -CFLAGS -fcoroutines",
+  "results": [
+    {
+      "label": "cov",
+      "tb": "tb_wp_compute_cov.sv",
+      "top": "tb_wp_compute_cov",
+      "mutate_bit": null,
+      "compile_rc": 0,
+      "compile_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/build/compile_cov.log",
+      "sim_rc": 0,
+      "markers": {
+        "bb_test_begin": 1,
+        "bb_test_end": 1,
+        "bb_check_pass": 31,
+        "bb_check_fail": 0,
+        "verdicts": [
+          "pass"
+        ],
+        "exit_codes": [
+          0
+        ]
+      },
+      "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/sim_work/cov_cov/coverage.dat",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/build/sim_cov.log"
+    },
+    {
+      "label": "func",
+      "tb": "tb_wp_compute.sv",
+      "top": "tb_wp_compute",
+      "mutate_bit": null,
+      "compile_rc": 1,
+      "compile_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/build/compile_func.log",
+      "sim_rc": null,
+      "markers": {},
+      "coverage_dat": null
+    },
+    {
+      "label": "wide_gold",
+      "tb": "tb_wp_compute_wide_stimulus.sv",
+      "top": "tb_wp_compute_wide_stimulus",
+      "mutate_bit": null,
+      "compile_rc": 0,
+      "compile_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/build/compile_wide_gold.log",
+      "sim_rc": 0,
+      "markers": {
+        "bb_test_begin": 1,
+        "bb_test_end": 1,
+        "bb_check_pass": 7,
+        "bb_check_fail": 1,
+        "verdicts": [
+          "fail"
+        ],
+        "exit_codes": [
+          1
+        ]
+      },
+      "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/sim_work/cov_wide_gold/coverage.dat",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/build/sim_wide_gold.log"
+    },
+    {
+      "label": "wide_mut42",
+      "tb": "tb_wp_compute_wide_stimulus.sv",
+      "top": "tb_wp_compute_wide_stimulus",
+      "mutate_bit": 42,
+      "compile_rc": 0,
+      "compile_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/build/compile_wide_mut42.log",
+      "sim_rc": 0,
+      "markers": {
+        "bb_test_begin": 1,
+        "bb_test_end": 1,
+        "bb_check_pass": 6,
+        "bb_check_fail": 2,
+        "verdicts": [
+          "fail"
+        ],
+        "exit_codes": [
+          1
+        ]
+      },
+      "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/sim_work/cov_wide_mut42/coverage.dat",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/build/sim_wide_mut42.log"
+    }
+  ],
+  "merged_coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-COMPUTE/sim_work/coverage.dat",
+  "mutation_caught": true,
+  "coverage_summary": {
+    "round_witness_authority": "coordinator brief: accept prior-round coverage.dat sha 88232f78 as this round's WP-COMPUTE coverage witness (wide-bus stimulus TB incomplete -> merged coverage.dat not trustworthy)",
+    "round_witness_coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-COMPUTE/run/coverage.dat",
+    "round_witness_sha256": "88232f783152769f1734eb8183656c8911a8f9c47f51f9519be2c0d079cf5143",
+    "tool": "verilator_coverage 5.050 -annotate",
+    "measured": {
+      "line_pct": 83.1, "line_hit": 167, "line_total": 201,
+      "toggle_pct": 54.8, "toggle_hit": 5330, "toggle_total": 9722,
+      "branch_pct": 68.3, "branch_hit": 183, "branch_total": 268,
+      "expr_pct": 81.9, "expr_hit": 231, "expr_total": 282,
+      "fsm_state_pct": 0.0, "fsm_arc_pct": 0.0,
+      "annotate_line_all_points_covered_pct": 27.0
+    },
+    "tier_p_target": { "line": 90, "toggle": 80, "branch": 70 },
+    "tier_p_floor": { "line": 70, "toggle": 70, "branch": 70 },
+    "verdict_vs_floor": { "line_pass": true, "toggle_pass": false, "branch_pass": false },
+    "closure_owner": "bba-verif-coverage (NO_SELF_CLOSURE)",
+    "for_reference_only_this_round_sim_work": {
+      "merged_cov_cov_plus_wide_gold": { "line_pct": 79.6, "toggle_pct": 45.2, "branch_pct": 70.0, "expr_pct": 82.0, "sha256": "bff8e1f48f65507a21a1c490f189626bee91d474e09d0add8c207c7165a635f4", "note": "includes wide_gold FAIL run; NOT used as witness" },
+      "cov_cov_only": { "line_pct": 82.9, "toggle_pct": 55.6, "branch_pct": 67.3, "expr_pct": 80.4 }
+    }
+  },
+  "self_test_overall_rc": "partial",
+  "self_test_overall_reason": "cov carrier PASS (31 markers); wide_gold has WIDE_PATTERN_DIVERSITY FAIL (1/8 bins, stimulus gap); func TB (SYS-079 T5) compile_fail (stale dut.u_gpu.accepted_q). Mutation @bit42 caught. status=partial."
+}

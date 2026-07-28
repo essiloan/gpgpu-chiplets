@@ -1,0 +1,14 @@
+{
+  "partition": "LAUNCH_GATE",
+  "canonical_rtl_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+  "canonical_sha256": "dd52838f7d6e293ab021223268e1bbcbdc2d4dee11881aa1bf224da38338c85b",
+  "normalized_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/formal/LAUNCH_GATE/normalized/gpgpu_subsystem_wrapper.sv",
+  "normalized_sha256": "81ce33dab4230919ecae3056b75a15420b44cb98b9ee0f4435c8e4fe755876dd",
+  "normalization_kind": "default_nettype_none_to_wire_tool_compat",
+  "normalization_diff_lines": [
+    7
+  ],
+  "semantic_impact": "NONE \u2014 all ports explicitly declared as input/output logic; the `default_nettype` directive only governs implicit net typing, of which there are none in this module's port/declaration list. JasperGold VERI-1906 rejects `logic` ports under `none` mode even when explicitly typed; `wire` mode is the SystemVerilog default and is semantically identical for explicitly-typed logic ports.",
+  "authorization": "matches the WCMR1/WCOMPLETION authorized pattern (memory gpgpu_dram_formal_abstraction_closed.md); RTL is sealed read-only so normalization is a verification-owned tool-compat copy.",
+  "proof_is_on_canonical_bytes": true
+}

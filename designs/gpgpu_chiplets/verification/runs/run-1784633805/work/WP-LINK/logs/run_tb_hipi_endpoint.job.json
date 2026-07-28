@@ -1,0 +1,11 @@
+{
+  "job_id": "run_tb_hipi_endpoint",
+  "command": ["./Vtb_hipi_endpoint", "+verilator+coverage+file+coverage_endpoint.dat"],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-LINK/sim_work/tb_hipi_endpoint",
+  "timeout_s": 120,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/work/WP-LINK/logs",
+  "expect_rc": 0
+}

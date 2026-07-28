@@ -1,0 +1,11 @@
+{
+  "job_id": "WCMR1_NEUTRALIZED_by_coordinator",
+  "command": "echo 'NEUTRALIZED: round blocked at coverage; formal debt stays OPEN; no further proof attempts permitted by coordinator'",
+  "shell": true,
+  "cwd": "designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCMR1",
+  "timeout_s": 5,
+  "env": {},
+  "declared_typed_status": "blocked",
+  "log_dir": "designs/gpgpu_chiplets/verification/runs/run-1784662084/formal/WCMR1/logs",
+  "expect_rc": 0
+}

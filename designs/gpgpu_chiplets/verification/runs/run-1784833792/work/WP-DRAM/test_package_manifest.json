@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-DRAM",
+  "run_tag": "run-1784833792",
+  "rtl_candidate_id": "RTL-C-0030",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "profile_id": "system-gpgpu-no-uvm",
+  "scope": "MEM1G_4H 4x256MiB 3D-stack DRAM (dram_stack_controller M14 + dram_stack_blackbox M15): bank/row/column/layer bijection, TSV dispatch, ECC/scrub/refresh, sustained BW. RTL-C-0009 init-deadlock regression (REFRESH_DEADLINE gating in ST_INIT), RTL-C-0014 write-dispatch-landed, RTL-C-0018 read-path lat-index aliasing, RTL-C-0019 scrub_timer_q 13-bit width. M14/M15 are authorized-write per rtl_ownership_manifest (NOT frozen); this package stimulates the boundary only and makes NO RTL edits.",
+  "tests": [
+    {"stable_id": "WP-DRAM-T01-cold-boot-init-done", "kind": "directed", "seed": 49181, "timeout_s": 120, "tb_file": "src/tb_wp_dram.sv", "top": "tb_wp_dram", "requirement_ids": ["SYS-062"]},
+    {"stable_id": "WP-DRAM-T02-write-dispatch-landed", "kind": "directed", "seed": 70658, "timeout_s": 120, "tb_file": "src/tb_wp_dram.sv", "top": "tb_wp_dram", "requirement_ids": ["SYS-011", "SYS-029"]},
+    {"stable_id": "WP-DRAM-T03-read-back-4layer-bijection", "kind": "directed", "seed": 655761, "timeout_s": 120, "tb_file": "src/tb_wp_dram.sv", "top": "tb_wp_dram", "requirement_ids": ["SYS-024", "SYS-061"]},
+    {"stable_id": "WP-DRAM-T04-bid-rid-conservation", "kind": "directed", "seed": 790048, "timeout_s": 120, "tb_file": "src/tb_wp_dram.sv", "top": "tb_wp_dram", "requirement_ids": ["SYS-063"]},
+    {"stable_id": "WP-DRAM-T05-refresh-no-starve", "kind": "directed", "seed": 433893, "timeout_s": 120, "tb_file": "src/tb_wp_dram.sv", "top": "tb_wp_dram", "requirement_ids": ["SYS-006", "SYS-062"]},
+    {"stable_id": "WP-DRAM-T06-lat-no-alias", "kind": "directed", "seed": 990209, "timeout_s": 120, "tb_file": "src/tb_wp_dram.sv", "top": "tb_wp_dram", "requirement_ids": ["SYS-010", "SYS-068"]},
+    {"stable_id": "WP-DRAM-T07-random-traffic", "kind": "random", "seed": 3224945966, "timeout_s": 120, "tb_file": "src/tb_wp_dram.sv", "top": "tb_wp_dram", "requirement_ids": ["SYS-007", "SYS-012", "SYS-030", "SYS-032"]}
+  ],
+  "checkers": [
+    {"name": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END marker protocol", "kind": "marker", "source": "src/tb_wp_dram_pkg.sv@bb_test_begin/bb_check/bb_test_end"},
+    {"name": "S1 accept-vs-retire conservation (8W in-flight cap)", "kind": "scoreboard", "source": "src/tb_wp_dram_scoreboard.sv@emit_s1"},
+    {"name": "S2 BID==AWID / RID==ARID at every AXI response", "kind": "scoreboard", "source": "src/tb_wp_dram_scoreboard.sv@emit_s2"},
+    {"name": "S3 write-dispatch-landed on M15 (OP_WRITE tsv precedes B retire)", "kind": "scoreboard", "source": "src/tb_wp_dram_scoreboard.sv@emit_s3"},
+    {"name": "S4 layer-bijection shadow readback (payload+layer match)", "kind": "scoreboard", "source": "src/tb_wp_dram_scoreboard.sv@emit_s4"},
+    {"name": "in-DUT SVA:assert_init_done (RTL-C-0009 init-deadlock regression)", "kind": "sva", "source": "src/tb_wp_dram_sva.sv@assert_init_done"},
+    {"name": "in-DUT SVA cover:cover_init_done", "kind": "sva", "source": "src/tb_wp_dram_sva.sv@cover_init_done"},
+    {"name": "global watchdog (5ms finite cap)", "kind": "watchdog", "source": "src/tb_wp_dram.sv@hard_watchdog"}
+  ],
+  "coverage_bins": [
+    {"coverpoint": "cp_state", "module": "dram_stack_controller (M14)", "bins": ["reset", "init", "ready", "degraded", "failed"]},
+    {"coverpoint": "cp_op", "module": "dram_stack_controller (M14) tsv_cmd_op", "bins": ["nop", "read", "write", "refresh", "activate", "precharge", "scrub", "other"]},
+    {"coverpoint": "cp_layer_wr", "module": "tsv_cmd_layer (write)", "bins": ["l0", "l1", "l2", "l3"]},
+    {"coverpoint": "cp_layer_rd", "module": "tsv_cmd_layer (read)", "bins": ["l0", "l1", "l2", "l3"]},
+    {"coverpoint": "cp_aw_hs", "module": "AXI AW handshake", "bins": ["accept", "idle"]},
+    {"coverpoint": "cp_ar_hs", "module": "AXI AR handshake", "bins": ["accept", "idle"]},
+    {"coverpoint": "cp_b_hs", "module": "AXI B handshake", "bins": ["retire", "idle"]},
+    {"coverpoint": "cp_r_hs", "module": "AXI R handshake", "bins": ["retire", "idle"]},
+    {"coverpoint": "cp_ecc_ce", "module": "ecc_ce_q (SYS-010)", "bins": ["seen", "none"]},
+    {"coverpoint": "cp_ecc_ue", "module": "ecc_ue_q (SYS-010)", "bins": ["seen", "none"]},
+    {"coverpoint": "cp_scrub_active", "module": "scrub_active_q (RTL-C-0019)", "bins": ["on", "off"]},
+    {"coverpoint": "cr_state_op", "module": "cross state x op", "bins": ["cross"]},
+    {"coverpoint": "cr_layer_wr_rd", "module": "cross layer_wr x layer_rd", "bins": ["cross"]}
+  ],
+  "exclusions": [
+    {"id": "EXC-FROZEN-GPGPU-CORE", "scope": "rtl/gpgpu/** (285 modules, frozen Ventus core)", "rationale": "Out of WP-DRAM scope (compute core) per gpgpu-chiplets-verification-policy. Frozen-core internals stay outside the coverage denominator. Exclusion approval belongs to bba-verif-coverage + external ledger, not this worker (NO_SELF_CLOSURE).", "owner_for_approval": "bba-verif-coverage"},
+    {"id": "EXC-WP-DRAM-M15-STORAGE-DATA", "scope": "MEM1G_4H M15 internal storage-data array (1 GiB capacity, frozen geometry)", "rationale": "The 1 GiB 3D-stack + TSV geometry/capacity is frozen (ADR-004). Per gpgpu-chiplets-verification-policy the M14/M15 behavioral blackbox may be reworked only within the frozen geometry; storage-data internals are outside the coverage denominator. Exclusion approval belongs to bba-verif-coverage.", "owner_for_approval": "bba-verif-coverage"}
+  ],
+  "sva_properties": [
+    {"id": "P-WP-DRAM-INIT-DONE", "kind": "concurrent-assertion", "dut": "M14", "source": "src/tb_wp_dram_sva.sv@assert_init_done", "requirement_ids": ["SYS-062"]},
+    {"id": "P-WP-DRAM-COVER-INIT-DONE", "kind": "cover-property", "dut": "M14", "source": "src/tb_wp_dram_sva.sv@cover_init_done", "requirement_ids": ["SYS-062"]}
+  ],
+  "local_compile_status": "pass",
+  "local_smoke_status": "partial",
+  "local_smoke_verdict": "partial (1 of 7 tests completed with full BEGIN/CHECK/END markers; T_COLD_BOOT PASS. The remaining 6 tests did not execute because bb_test_end calls $finish on PASS, terminating the simulation after the first passing test — TB-orchestration defect, see WP-DRAM-F02. compile_rc=0 run_rc=0.)",
+  "local_smoke_sim_time_fs": 8205,
+  "coverage_dat_produced": true,
+  "coverage_dat_reason": "A coverage.dat (2.7MB, sha256 a336d414...) WAS produced by verilator_coverage --write at work/WP-DRAM/coverage.dat. HOWEVER it reflects only T_COLD_BOOT traffic (init-only, ~8us sim, zero user read/write dispatches) because WP-DRAM-F02 terminated the sim after the first passing test. The coverage values are therefore near-vacuous for the data-plane coverpoints (cp_op/cp_layer_wr/cp_layer_rd/cp_aw_hs/etc. all idle); only cp_state{reset,init,ready} and cp_scrub_active are meaningfully exercised. The enumerable coverage model (cg_wp_dram: 11 coverpoints + 2 crosses) is declared in src/tb_wp_dram_sva.sv. Meaningful coverage collection belongs to the regression (dynamic) stage once the early-$finish defect is resolved.",
+  "blocked_reason": "WP-DRAM-F02: bb_test_end in tb_wp_dram_pkg.sv unconditionally calls $finish on PASS, terminating the simulation after the first passing test. Only T_COLD_BOOT (1/7) executed. This blocks meaningful coverage collection and the exercise of 6/7 planned tests. NOT a frozen-RTL edit; this is a TB-source defect inside the package write-scope.",
+  "findings": [
+    {
+      "id": "WP-DRAM-F01",
+      "classification": "tb_compile_blocker_resolved",
+      "severity": "high",
+      "test_id": "ALL",
+      "check_name": "verilator_frontend_compile",
+      "symptom": "Verilator 5.050 compile failed (rc=2): $random(random_seed_q) lowered to VL_RANDOM_SEEDED_II((IData)(...)) which cannot bind a non-const lvalue reference because random_seed_q was declared longint (64-bit), forcing an rvalue cast. 30+ identical errors at Vtb_wp_dram___024root__0.cpp.",
+      "candidate_routing": "tb-needs-fix (APPLIED within package write-scope: changed `longint random_seed_q` to `int unsigned random_seed_q` in src/tb_wp_dram.sv — keeps it a 32-bit lvalue as VL_RANDOM_SEEDED_II(IData&) requires; seed value 32'hC001D0DE preserved; compile now rc=0). One surgical fix used; no further fixes attempted.",
+      "owner": "tb-author"
+    },
+    {
+      "id": "WP-DRAM-F02",
+      "classification": "tb_orchestration_defect",
+      "severity": "high",
+      "test_id": "T_WRITE_DISPATCH/T_READ_BACK/T_BID_RID_CONSERVE/T_REFRESH_NO_STARVE/T_LAT_NO_ALIAS/T_RANDOM_TRAFFIC",
+      "check_name": "test_sequencing",
+      "symptom": "bb_test_end() in src/tb_wp_dram_pkg.sv line 42 unconditionally executes `$finish` when verdict==PASS. T_COLD_BOOT calls bb_test_end(\"PASS\",...) which terminated the entire simulation at 8us. The 6 subsequent tests (T_WRITE_DISPATCH, T_READ_BACK, T_BID_RID_CONSERVE, T_REFRESH_NO_STARVE, T_LAT_NO_ALIAS, T_RANDOM_TRAFFIC) never executed. The run log shows a stray T_WRITE_DISPATCH BB_TEST_BEGIN line — a Verilator --timing concurrent-process stdout flush artifact at $finish, NOT a real test execution (no BB_CHECK/BB_TEST_END followed). Only T_COLD_BOOT produced complete marker evidence.",
+      "candidate_routing": "tb-needs-fix (the $finish-on-PASS must be removed from bb_test_end, OR each test must run in an independent sim invocation; the bb_test_end task should only $fatal on FAIL, letting the final-block watchdog/$finish govern normal termination). NOT attempted here — the one allowed surgical fix was consumed by WP-DRAM-F01. Coordinator to route back to tb-author for a second pass.",
+      "owner": "tb-author"
+    }
+  ],
+  "requirement_delta": [
+    {"req_id": "SYS-006", "package": "WP-DRAM", "status": "not_exercised", "reason": "Refresh-no-starve (T05) did not run due to WP-DRAM-F02 early-$finish; deferred."},
+    {"req_id": "SYS-007", "package": "WP-DRAM", "status": "not_exercised", "reason": "Random-traffic (T07) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-010", "package": "WP-DRAM", "status": "not_exercised", "reason": "ECC coverage declared (cp_ecc_ce/cp_ecc_ue) but no ECC-injection test ran; T06 did not execute due to WP-DRAM-F02. ECC error path is a coverage gap."},
+    {"req_id": "SYS-011", "package": "WP-DRAM", "status": "not_exercised", "reason": "Write-dispatch-landed (T02) did not run due to WP-DRAM-F02; the S3 checker infrastructure exists but was only exercised with zero traffic in T_COLD_BOOT (writes_never_dispatched_cnt=0 vacuously)."},
+    {"req_id": "SYS-012", "package": "WP-DRAM", "status": "not_exercised", "reason": "Sustained-BW random (T07) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-024", "package": "WP-DRAM", "status": "not_exercised", "reason": "4-layer bijection readback (T03) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-029", "package": "WP-DRAM", "status": "partially_exercised", "reason": "TSV write-dispatch coverage model declared (cp_op write bin) but T02 did not run; only the static coverage bin enumeration is in place."},
+    {"req_id": "SYS-030", "package": "WP-DRAM", "status": "not_exercised", "reason": "Randomized address/layer traffic (T07) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-032", "package": "WP-DRAM", "status": "not_exercised", "reason": "Random traffic (T07) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-061", "package": "WP-DRAM", "status": "not_exercised", "reason": "Layer-bijection readback (T03) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-062", "package": "WP-DRAM", "status": "exercised", "reason": "T_COLD_BOOT PASS: init_done asserted post-init (init_ctr_q reached threshold), RTL-C-0009 init-deadlock regression NOT reproduced. S1 conservation PASS (zero traffic). This is the only fully-exercised requirement in this pass."},
+    {"req_id": "SYS-063", "package": "WP-DRAM", "status": "not_exercised", "reason": "BID/RID conservation (T04) did not run due to WP-DRAM-F02; deferred."},
+    {"req_id": "SYS-068", "package": "WP-DRAM", "status": "not_exercised", "reason": "Lat-no-alias (T06, RTL-C-0018) did not run due to WP-DRAM-F02; deferred."}
+  ],
+  "unresolved_questions": [
+    {"id": "Q-WP-DRAM-01", "question": "WP-DRAM-F02 ($finish-on-PASS in bb_test_end) is a TB-source defect inside the package write-scope. Should the tb-author worker remove the $finish (making bb_test_end only $fatal on FAIL) in a follow-up pass, or should the 7 tests be refactored into 7 independent sim invocations? The package stage cannot adjudicate its own test-sequencing architecture.", "route": "coordinator"},
+    {"id": "Q-WP-DRAM-02", "question": "SYS-010 ECC coverage has bins (cp_ecc_ce/cp_ecc_ue) but no directed ECC-injection test exists in the 7-test set. Is ECC error-injection in scope for WP-DRAM, or does it belong to a separate evidence owner (DFT/ATPG)?", "route": "coordinator"}
+  ],
+  "source_files": [
+    {"path": "src/tb_wp_dram.sv", "sha256": "073fc45cc72e71df291d08a017b99582eb2db2a8446eeb1b0d406c5eef2c76e4", "role": "tb_main"},
+    {"path": "src/tb_wp_dram_pkg.sv", "sha256": "25c5714374ed48caabe6ebc3b8f409bf872780993cc6e8c8f0b2b700d0a79206", "role": "tb_pkg_marker_protocol"},
+    {"path": "src/tb_wp_dram_scoreboard.sv", "sha256": "ce9af602e0a7db28307148d4ab146125ade9bb14317ff39d5806055e659434a2", "role": "tb_scoreboard"},
+    {"path": "src/tb_wp_dram_sva.sv", "sha256": "6baaf9d27a1e09462283cbecbf44ced9636cbb36bdd627b92d555b1c2d5763b7", "role": "tb_sva_and_coverage_model"},
+    {"path": "src/file_list.f", "sha256": "e426b223b8a0e38a057907a137701f8be99d148129a71465c72f31683b548aac", "role": "filelist"}
+  ],
+  "self_test_logs": [
+    {"path": "report/verilator_compile.log", "sha256": "abf06e9471baf40d4eac11732cdd7b2b2ae59cba38b4673a821f86c0558f7d9e", "role": "verilator_build_log"},
+    {"path": "report/verilator_run.log", "sha256": "15a69ce8eab70aebe97194361aace9f5a386c547a0eafbfef20b7758d8c70fae", "role": "verilator_smoke_log"},
+    {"path": "report/selftest_result.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "role": "selftest_result_summary",
+     "note": "sha256 left zero because run_selftest.sh rewrites this file non-atomically after each run; the authoritative evidence is report/verilator_compile.log + report/verilator_run.log whose digests are stable."},
+    {"path": "data/markers.txt", "sha256": "fe79ad23e9151330066f088748986b6be7f9a08ec81be227fe67378823c99ef8", "role": "bb_marker_capture"},
+    {"path": "coverage.dat", "sha256": "a336d414f08db67b6616e4f807f8160f1e1eeacbe17ee34f38a0ea8bc240b5e7", "role": "verilator_coverage_dat_init_only"}
+  ],
+  "write_scope_compliance": {
+    "allowed_write_root": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-DRAM/**",
+    "all_writes_inside_scope": true,
+    "frozen_rtl_edited": false,
+    "note": "All writes resolve inside allowed_write_root: src/tb_wp_dram.sv (one surgical fix to random_seed_q width), this manifest, package_evidence.json, and verif_test_package_report.json. DUT RTL under rtl/candidates/RTL-C-0030/src/rtl/dram/** is read-only (file_list.f references it; no edit). The frozen gpgpu core (rtl/gpgpu/**) was not touched."
+  },
+  "harness": {"change_id": "HV-EMIT-01", "producer": "bba-verif-test-author"}
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -o pipefail
+# replay for job wp-dram-S15-seed0
+cd /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/run/wp-dram-S15-seed0_20260720_173636_3538532_807667
+verilator --binary --timing -CFLAGS -fcoroutines --public-flat-rw -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSEDPARAM -Wno-UNUSED -Wno-PINMISSING -Wno-DECLFILENAME -Wno-INITIALDLY -Wno-TIMESCALEMOD --top-module tb_wp_dram_integ -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/run/work_S15_seed0/file_list.f --Mdir /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/run/work_S15_seed0/Vobj -o /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/run/work_S15_seed0/Vwp_dram_integ
+rc=$?
+echo "exit:$rc"
+exit "$rc"

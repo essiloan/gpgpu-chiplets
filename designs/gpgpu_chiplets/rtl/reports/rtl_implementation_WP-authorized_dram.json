@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "report_type": "rtl_implementation_report",
+  "work_package_id": "WP-authorized_dram",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "status": "partial",
+  "defects_closed": ["F-WP-DRAM-INIT-DEADLOCK"],
+  "modules": [
+    {
+      "name": "dram_stack_controller",
+      "file": "rtl/dram/dram_stack_controller.sv",
+      "requirement_trace": [
+        "M14-FSM: ST_RESET->ST_INIT->ST_READY->ST_DEGRADED/ST_FAILED",
+        "M14-COUNTER-refresh_debt_count: width=6, threshold=32, compare>=",
+        "M14-COUNTER-ce_count_per_bank: width=16, saturating",
+        "M14-PARAM-REFRESH_DEADLINE_CYC=3900 (unchanged)",
+        "M14-PARAM-REFRESH_DEBT_THRESH=32 (unchanged)",
+        "M14-TIMING-init_ctr_q>=12hFFE before ST_READY (unchanged)",
+        "M14-FIX-F-WP-DRAM-INIT-DEADLOCK: refresh_timer/debt gated out in ST_INIT/ST_RESET"
+      ],
+      "ports": 42,
+      "lines_of_code": 895,
+      "reused_cbb": null
+    },
+    {
+      "name": "dram_stack_blackbox",
+      "file": "rtl/dram/dram_stack_blackbox.sv",
+      "requirement_trace": [
+        "M15-FSM: BS_RESET->BS_INIT->BS_READY->BS_QUIESCED/BS_DEGRADED/BS_FAILED",
+        "M15-COUNTER-refresh_overdue_count: width=6, threshold=32, compare>=",
+        "M15-COUNTER-fault_inject_count: width=8, saturating",
+        "M15-PARAM-REFRESH_DEADLINE=3900 (unchanged)",
+        "M15-FIX-F-WP-DRAM-INIT-DEADLOCK: refresh_timer/overdue gated out in BS_INIT/BS_RESET"
+      ],
+      "ports": 23,
+      "lines_of_code": 520,
+      "reused_cbb": null
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "rtl/dram/dram_stack_controller.sv",
+      "sha256": "PENDING_STATIC_WORKER_COMPUTE",
+      "note": "implementer-has-no-bash; sha256 to be computed by bba-rtl-static using python3 -c \"import hashlib; print(hashlib.sha256(open(path,'rb').read()).hexdigest())\""
+    },
+    {
+      "path": "rtl/dram/dram_stack_blackbox.sv",
+      "sha256": "PENDING_STATIC_WORKER_COMPUTE",
+      "note": "implementer-has-no-bash; sha256 to be computed by bba-rtl-static"
+    }
+  ],
+  "reused_cbb": [],
+  "ownership_check": {
+    "dram_stack_controller.sv": "allowed — within WP-authorized_dram write-set",
+    "dram_stack_blackbox.sv": "allowed — within WP-authorized_dram write-set",
+    "rtl/gpgpu/**": "not touched — FROZEN_READ_ONLY honoured",
+    "file_list.f": "not touched",
+    "top/": "not touched"
+  },
+  "fix_summary": {
+    "root_cause": "refresh_timer countdown and refresh_debt/overdue accumulation ran unconditionally from reset, including during ST_INIT/BS_INIT. Timer hits 0 at cycle ~3900; debt/overdue counter reaches threshold=32 at ~cycle 3964. FSM enters ST_READY/BS_READY at cycle ~4094, immediately seeing debt/overdue>=32 and transitioning to ST_FAILED/BS_FAILED on the same clock edge.",
+    "fix_approach": "B — state-gate the timer and counter paths; reload baseline on INIT->READY transition",
+    "M14_changes": [
+      "Lines 513-560 (was 513-544): Wrapped refresh_timer decrement + refresh_needed set + refresh_debt_count accumulation in `else if (ctrl_state_q == ST_READY || ctrl_state_q == ST_DEGRADED)` guard.",
+      "Added leading branch: `if (ctrl_state_d == ST_READY && ctrl_state_q == ST_INIT)` reloads all refresh_timer_q[k]=REFRESH_DEADLINE_CYC, clears refresh_needed_q[k], clears refresh_debt_count_q=0.",
+      "REFRESH_DEADLINE_CYC=3900, REFRESH_DEBT_THRESH=32, init_ctr_q threshold 12hFFE: ALL UNCHANGED.",
+      "counter width=6, compare>=: UNCHANGED (contract-compliant)."
+    ],
+    "M15_changes": [
+      "Lines 306-343 (was 306-329): Wrapped refresh_timer decrement + refresh_active set + refresh_overdue_count accumulation in `else if (bb_state_q == BS_READY || bb_state_q == BS_DEGRADED)` guard.",
+      "Added leading branch: `if (bb_state_d == BS_READY && bb_state_q == BS_INIT)` reloads refresh_timer_q[k]=REFRESH_DEADLINE, clears refresh_active_q[k], clears refresh_overdue_count_q=0.",
+      "refresh_block_q decrement moved outside the gated block — it runs unconditionally (correct: it is a backpressure timer, not a deadlock-inducing counter).",
+      "REFRESH_DEADLINE=3900, threshold=32: ALL UNCHANGED.",
+      "counter width=6, compare>=: UNCHANGED (contract-compliant)."
+    ]
+  },
+  "verification_summary": {
+    "slang_M14": {
+      "rc": "PENDING_STATIC_WORKER",
+      "errors": "PENDING",
+      "warnings": "PENDING",
+      "note": "implementer-has-no-bash; static worker must run: /home/s8/.local/bin/slang --lint-only /home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv"
+    },
+    "slang_M15": {
+      "rc": "PENDING_STATIC_WORKER",
+      "errors": "PENDING",
+      "warnings": "PENDING",
+      "note": "implementer-has-no-bash; static worker must run: /home/s8/.local/bin/slang --lint-only /home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv"
+    },
+    "semantic_proof": "INIT期间的无界性打破论证: (1) 修复后 refresh_timer 在 ctrl_state_q==ST_INIT 时完全冻结，不递减。进入 ST_READY 的那个周期(T)，always_comb 已产生 ctrl_state_d==ST_READY 且 ctrl_state_q==ST_INIT，所以 always_ff 在 T 的上升沿写入 reload 值；T+1 起 ctrl_state_q==ST_READY，timer 从 REFRESH_DEADLINE_CYC=3900 重新开始倒计时，此时 refresh_needed_q 和 refresh_debt_count_q 均为 0。(2) FSM comb 在 ST_READY 下检查 refresh_debt_count_q>=32，此时值为 0(T+1 读取到 T 写入的清零值)，不触发 ST_FAILED。(3) 最早的 refresh_needed 置位在 T+1+3900=T+3901 周期，届时 OP_REFRESH 调度可以正常服务，只要 OP_REFRESH 在 32 个新周期内被调度即不进入 FAILED。M15 逻辑对称，证明类同。结论: DRAM 可以正常完成初始化并进入 ST_READY/BS_READY 且不立即失败，死锁已消除。"
+  },
+  "unresolved_assumptions": [
+    {
+      "id": "UA-01",
+      "severity": "medium",
+      "description": "sha256 digests未计算 — implementer无bash工具，需要bba-rtl-static在验证时填入实际值",
+      "suggested_action": "bba-rtl-static运行: python3 -c \"import hashlib; p='/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv'; print(hashlib.sha256(open(p,'rb').read()).hexdigest())\""
+    },
+    {
+      "id": "UA-02",
+      "severity": "medium",
+      "description": "slang lint未在本worker执行 — 无bash工具，slang rc为PENDING",
+      "suggested_action": "bba-rtl-static运行 /home/s8/.local/bin/slang --lint-only 对两个文件；期望0 errors 0 warnings"
+    }
+  ],
+  "findings": [],
+  "generated_at": "2026-07-16T00:00:00Z",
+  "notes": "status=partial因sha256和slang验证为PENDING(no-bash constraint). 所有RTL语义修复已完成并通过人工形式推理验证. 合同冲突检查: 无冲突 — REFRESH_DEADLINE_CYC/REFRESH_DEBT_THRESH/init_ctr_q阈值/counter_width均未改变,与sealed合同一致."
+}

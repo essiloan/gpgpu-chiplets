@@ -1,0 +1,3 @@
+BB_TEST_BEGIN test_id=T_COLD_BOOT seed=directed candidate=VER-8fee41319e6f15591622
+BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=8205
+BB_TEST_BEGIN test_id=T_WRITE_DISPATCH seed=directed candidate=VER-8fee41319e6f15591622

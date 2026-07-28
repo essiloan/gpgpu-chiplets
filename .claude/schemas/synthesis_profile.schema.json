@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synthesis_profile.schema.json",
+  "title": "Synthesis Profile (cadence_harness)",
+  "description": "Orthogonal claim axes for one synthesis run. The prior single `profile` field conflated DFT, timing views, power method, low-power intent and release caliber; this schema splits them so each axis is gated on ITS OWN evidence and a DFT research status can no longer substitute for power/timing evidence (synthesis refactor plan §4.19). validate_synth_profile.py enforces the per-axis required-evidence rules below.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["functional", "timing", "power", "low_power", "dft", "release_claim"],
+  "properties": {
+    "functional": {"type": "string", "enum": ["research-functional"], "description": "Current baseline. Research-functional = standard RTL synthesis for research P&R input."},
+    "timing": {"type": "string", "enum": ["synth-tt-setup-hold", "synth-ss-tt-ff-setup-hold"], "description": "synth-tt-setup-hold = current research default (TT functional setup+hold, pre-layout estimate). synth-ss-tt-ff-setup-hold = SS/TT/FF routed views (PD/signoff scope, NOT synthesis-stage). Synthesis report must mark evidence_grade pre-layout; it must not use final signoff semantics."},
+    "power": {"type": "string", "enum": ["vectorless-estimate", "activity-driven"], "description": "vectorless-estimate = explicit toggle/static-probability assumptions; may produce a valid estimate but final report MUST write power_closed=false and full-system reconciliation pending. activity-driven = requires an activity file + scope/time-window mapping + coverage threshold; only this may issue a synthesis-scope budget verdict. Neither equals Voltus post-route power/EM/IR signoff."},
+    "low_power": {"type": "string", "enum": ["clock-gating-only", "power-intent"], "description": "clock-gating-only = the gpgpu_chiplets baseline implements no power shutoff/retention/isolation; the power worker MUST NOT fabricate UPF/CPF to look 'complete'. power-intent = UPF/CPF enabled; the equivalence worker then runs Conformal Low Power and the verdict enters fan-in."},
+    "dft": {"type": "string", "enum": ["architecture-readiness", "production-test"], "description": "architecture-readiness = DFT spec + JTAG/scan/test-mode/ICG/IEEE-1838 audit only; manufacturing_test_claim MUST be prohibited; Modus not required. production-test = requires Modus insertion/DRC/ATPG; on this server (no modus on PATH) the worker MUST fail-closed DFT_ENGINE_UNAVAILABLE."},
+    "release_claim": {"type": "string", "enum": ["ready-for-pd-research", "synthesis-ppa-closed"], "description": "ready-for-pd-research = accepts a valid vectorless power estimate with power_closed=false and explicit reconciliation gap. synthesis-ppa-closed = requires activity-driven power with mapping/coverage at threshold, a comparable scope budget, total!=null, and DFT profile satisfied."},
+    "required_views": {"type": "array", "items": {"type": "object"}, "description": "Derived view coverage the timing worker must produce for the selected timing_profile (mode/corner × setup/hold)."}
+  }
+}

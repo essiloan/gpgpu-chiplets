@@ -1,0 +1,33 @@
+{
+  "architecture_candidate_id": "ARCH-C-0006",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-0e49f8695c217f8754d53775",
+  "authority_set_id": null,
+  "design_iteration": 3,
+  "work_package_ids": [],
+  "files": [
+    {
+      "path": "contract/designs/gpgpu_chiplets/architecture/contracts/coverage/proof_of_no_rtl_semantic_impact.json",
+      "sha256": "48daa4e78a1d687ebb56311e38ac9e601cd9cb36a15460552ab68834d26fd0e5",
+      "source_path": "designs/gpgpu_chiplets/architecture/contracts/coverage/proof_of_no_rtl_semantic_impact.json"
+    },
+    {
+      "path": "contract/designs/gpgpu_chiplets/mas/verif_plan_seed.md",
+      "sha256": "4b2659bb8d8a1fdf5cf1095636fee910342d8e5d018145bc3f6f2121c9a088f8",
+      "source_path": "designs/gpgpu_chiplets/mas/verif_plan_seed.md"
+    },
+    {
+      "path": "contract/designs/gpgpu_chiplets/mas/verification_plan_assignment_table.json",
+      "sha256": "1fec697d9542c7cbc961dce65f1b0b70e45581ae937721718917f863dbbd8475",
+      "source_path": "designs/gpgpu_chiplets/mas/verification_plan_assignment_table.json"
+    },
+    {
+      "path": "contract/designs/gpgpu_chiplets/mas/verification_plan_seed.json",
+      "sha256": "d9c564b7eef2b34790480a1fa83e4d374f1934e7b48199fc46d08031ecfaae2b",
+      "source_path": "designs/gpgpu_chiplets/mas/verification_plan_seed.json"
+    }
+  ],
+  "file_count": 4,
+  "immutable": true,
+  "sealed_at": "2026-07-22T15:06:02.627686+00:00"
+}

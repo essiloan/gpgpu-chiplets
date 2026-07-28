@@ -1,0 +1,183 @@
+{
+  "schema_note": "NEW connection-graph/port-surface findings from the ARCH-C-0008 correction round. SEPARATE denominator \u2014 NOT part of the 24-item Phase-1 Contract-gap set and NOT part of the 159 RTL-C-0027 findings. Evidence-only; ARCH-C-0008 immutable.",
+  "bound_candidate": "ARCH-C-0008",
+  "candidate_digest": "d-4ab1ae13a5dbf8eb725b9c11",
+  "denominator_note": "10 new GAP-GRAPH findings; raw validator emitted 83 line-items which roll up into these 10 classes by consequence (bundle-alias convention is NOT inflated into per-edge P0s).",
+  "findings": [
+    {
+      "id": "GAP-GRAPH-05-SECURITY-GATE-GHOST",
+      "severity": "P0",
+      "kind": "ghost-sink-port-security",
+      "member_count": 3,
+      "members": [
+        "CONN-019 M03.launch_gate->M08.launch_gate",
+        "CONN-020 M03.bulk_gate->M10.bulk_gate",
+        "CONN-021 M03.firewall_enable->M04.firewall_enable"
+      ],
+      "rationale": "CONN-019 launch_gate->M08, CONN-020 bulk_gate->M10, CONN-021 firewall_enable->M04: NONE of M08/M10/M04 declare the named sink input. SYS-009 requires every host-visible memory path to pass a reset-default-deny firewall enforced at M10 (fabric AW/AR-accept); but M10 has NO firewall/bulk_gate/aperture input, and M04's firewall_default_deny/firewall_aperture_enable outputs are DANGLING (no graph source). The firewall policy is never delivered to the enforcement fabric. P0-BLOCKING per SYS-009."
+    },
+    {
+      "id": "GAP-GRAPH-06-M04-FIREWALL-DANGLING",
+      "severity": "P0",
+      "kind": "unconsumed-security-output",
+      "member_count": 2,
+      "members": [
+        "M04.firewall_default_deny",
+        "M04.firewall_aperture_enable"
+      ],
+      "rationale": "M04.firewall_default_deny + firewall_aperture_enable[6] never appear as a graph source -> the reset-default-deny firewall policy has no consumer. P0 under SYS-009 (an unconsumed enable is NOT enforcement)."
+    },
+    {
+      "id": "GAP-GRAPH-02-FF-NETWORK-PORTSURFACE",
+      "severity": "HIGH",
+      "kind": "port-surface-vs-graph",
+      "member_count": 19,
+      "members": [
+        "CONN-022 M03.first_fault_evt_payload_o->M01.ff_leg0",
+        "CONN-023 M04.first_fault_evt_payload_o->M01.ff_leg0",
+        "CONN-024 M05.first_fault_evt_payload_o->M01.ff_leg1",
+        "CONN-025 M06.first_fault_evt_payload_o->M01.ff_leg1",
+        "CONN-026 M07.first_fault_evt_payload_o->M01.ff_leg1",
+        "CONN-027 M08.first_fault_evt_payload_o->M01.ff_leg2",
+        "CONN-028 M10.first_fault_evt_payload_o->M01.ff_leg3",
+        "CONN-029 M14.first_fault_evt_payload_o->M01.ff_leg3",
+        "CONN-030 M11.first_fault_evt_payload_o->M01.ff_leg4",
+        "CONN-031 M13.first_fault_evt_payload_o->M01.ff_leg5",
+        "CONN-032 M09.first_fault_evt_payload_o->M01.ff_leg6",
+        "CONN-033 M12.first_fault_evt_payload_o->M01.ff_leg6",
+        "CONN-024 M05.first_fault_evt_payload_o->M01.ff_leg1",
+        "CONN-025 M06.first_fault_evt_payload_o->M01.ff_leg1",
+        "CONN-026 M07.first_fault_evt_payload_o->M01.ff_leg1",
+        "CONN-027 M08.first_fault_evt_payload_o->M01.ff_leg2",
+        "CONN-028 M10.first_fault_evt_payload_o->M01.ff_leg3",
+        "CONN-029 M14.first_fault_evt_payload_o->M01.ff_leg3",
+        "CONN-032 M09.first_fault_evt_payload_o->M01.ff_leg6"
+      ],
+      "rationale": "First-fault fan-in: graph uses first_fault_evt_payload_o (uniform) + M01.ff_legN sinks, but producers declare NAME VARIANTS (M08 first_fault_evt_payload w/o _o; M14 first_fault_snapshot 128b + fault_irq; M06/M07/M10 declare NONE) and M01 declares NO ff_legN inputs at all. The 168-bit first-fault network is documented REAL/closed in MAS but the module PORT SURFACE does not back the graph. HIGH: correctness-core RAS path is graph-only."
+    },
+    {
+      "id": "GAP-GRAPH-03-STATUS-ALIAS-M03",
+      "severity": "HIGH",
+      "kind": "port-surface-vs-graph",
+      "member_count": 10,
+      "members": [
+        "CONN-015 M02.clk_qualified->M03.clk_qualified",
+        "CONN-060 M14.dram_init_valid->M03.dram_init_valid",
+        "CONN-061 M14.dram_ras_fault->M03.dram_ras_fault",
+        "CONN-062 M11.hipi_link_state->M03.hipi_link_state",
+        "CONN-063 M11.hipi_profile_match->M03.hipi_profile_match",
+        "CONN-064 M11.hipi_u0_ready->M03.hipi_u0_ready",
+        "CONN-065 M08.gpgpu_wrapper_ready->M03.gpgpu_wrapper_ready",
+        "CONN-066 M08.gpgpu_wg_done->M03.gpgpu_wg_done",
+        "CONN-067 M08.gpgpu_fault->M03.gpgpu_fault",
+        "CONN-068 M05.irq_pending->M01.irq"
+      ],
+      "rationale": "M03 status inputs (CONN-015,060-068): the graph source names do not match producer output names. Some have a real backing signal under another name (dram_init_valid=M14.init_done; hipi_link_state=M11.link_state_o; clk_qualified=M02.clk_*_qualified x4; irq_pending=M05.irq) \u2014 an ALIAS gap. Others are genuinely ABSENT as producer outputs (M08.gpgpu_wrapper_ready, M08.gpgpu_wg_done, M11.hipi_profile_match) \u2014 a MISSING-PORT gap. Must be split per-signal (done in the adjudication matrix)."
+    },
+    {
+      "id": "GAP-GRAPH-04-EPOCH-SINK-ABSENT",
+      "severity": "HIGH",
+      "kind": "ghost-sink-port",
+      "member_count": 14,
+      "members": [
+        "CONN-034 M02.epoch_broadcast->M03.epoch_in",
+        "CONN-035 M02.epoch_broadcast->M04.epoch_in",
+        "CONN-036 M02.epoch_broadcast->M05.epoch_in",
+        "CONN-037 M02.epoch_broadcast->M06.epoch_in",
+        "CONN-038 M02.epoch_broadcast->M07.epoch_in",
+        "CONN-039 M02.epoch_broadcast->M08.epoch_in",
+        "CONN-040 M02.epoch_broadcast->M09.epoch_in",
+        "CONN-041 M02.epoch_broadcast->M10.epoch_in",
+        "CONN-042 M02.epoch_broadcast->M11.epoch_in",
+        "CONN-043 M02.epoch_broadcast->M12.epoch_in",
+        "CONN-044 M02.epoch_broadcast->M13.epoch_in",
+        "CONN-045 M02.epoch_broadcast->M14.epoch_in",
+        "CONN-046 M02.epoch_broadcast->M16.epoch_in",
+        "CONN-047 M02.epoch_broadcast->M18.epoch_in"
+      ],
+      "rationale": "epoch_broadcast (CONN-034..047, 14 edges) targets epoch_in on 14 modules; 10 (M03/M04/M05/M06/M07/M08/M10/M14/M16/M18) declare NO epoch input port at all; M09 has epoch_reset (semantically different), M11/M12/M13 have event_epoch_i (name variant). M02's own obligation says 'exactly 14 consumers except M01/M15/M17/M18' but the graph INCLUDES M16+M18 and EXCLUDES M15+M17 \u2014 a self-contradiction. HIGH: epoch is the stale-completion safety mechanism; sinks are ghost on 10 modules incl M16/M18 that the spec says to EXCLUDE."
+    },
+    {
+      "id": "GAP-GRAPH-07-M04-DEBUG-DFT-DANGLING",
+      "severity": "HIGH",
+      "kind": "unconsumed-normative-output",
+      "member_count": 5,
+      "members": [
+        "M04.debug_auth_ok",
+        "M04.jtag_bus_grant",
+        "M04.dft_enable",
+        "M04.audit_log_valid",
+        "M04.audit_log_data"
+      ],
+      "rationale": "M04.dft_enable/jtag_bus_grant/audit_log_valid/audit_log_data/debug_auth_ok never appear as a graph source. Adjudicated separately: dft_enable/jtag_bus_grant = NORMATIVE_FAIL_CLOSED only if the REPLACEMENT path (lifecycle_state->M16/M17, sysdbg->M06) is graph-complete AND LOCKED-deny machine-checkable \u2014 but lifecycle_state->M16/M17/M18 edges are ABSENT (GAP-08), so fail-closed cannot yet be certified. audit_log = EVIDENCE_DEFERRED (M05 RDL)."
+    },
+    {
+      "id": "GAP-GRAPH-08-LIFECYCLE-EDGE-ABSENT",
+      "severity": "HIGH",
+      "kind": "absent-authority-edge",
+      "member_count": 4,
+      "members": [
+        "M16.control_interface.lifecycle_state (input w2) \u2014 declared, NO producer edge from M04",
+        "M16.control_interface.auth_result (input w1) \u2014 declared, NO producer edge from M04",
+        "M17.system_control.lifecycle_state (input w2) \u2014 declared, NO producer edge from M04",
+        "M18.system_control.lifecycle_state (input w2) \u2014 declared, NO producer edge from M04"
+      ],
+      "rationale": "M04.lifecycle_state only fans to M03 (CONN-013) + M06 (CONN-014). M16/M17/M18 gate destructive/debug behavior on lifecycle_state (M16 also on auth_result) but NO edge delivers it. This is why the dft_enable/jtag fail-closed claim cannot be certified: the replacement authority path is not graph-complete."
+    },
+    {
+      "id": "GAP-GRAPH-01-AXI-BUNDLE-ALIAS",
+      "severity": "MEDIUM",
+      "kind": "modeling-convention",
+      "member_count": 19,
+      "members": [
+        "CONN-001 M08.axi4_mem_master->M09.axi4_gpgpu_side",
+        "CONN-002 M09.axi4_mem_side->M10.M0_axi4_slave",
+        "CONN-003 M11.axi4_mem_master->M12.axi4_hipi_side",
+        "CONN-004 M12.axi4_mem_side->M10.M1_axi4_slave",
+        "CONN-005 M10.S0_axi4_master->M14.axi4_slave",
+        "CONN-006 M14.mem_interface->M15.dram_interface",
+        "CONN-007 M11.ctrl_axil_master->M13.axil_hipi_side",
+        "CONN-008 M13.axil_sys_side->M06.hipi_ctrl_in",
+        "CONN-010 M06.axil_master_out->M07.M0_axil_slave",
+        "CONN-001 M08.axi4_mem_master->M09.axi4_gpgpu_side",
+        "CONN-002 M09.axi4_mem_side->M10.M0_axi4_slave",
+        "CONN-003 M11.axi4_mem_master->M12.axi4_hipi_side",
+        "CONN-004 M12.axi4_mem_side->M10.M1_axi4_slave",
+        "CONN-005 M10.S0_axi4_master->M14.axi4_slave",
+        "CONN-007 M11.ctrl_axil_master->M13.axil_hipi_side",
+        "CONN-008 M13.axil_sys_side->M06.hipi_ctrl_in",
+        "CONN-010 M06.axil_master_out->M07.M0_axil_slave",
+        "CONN-011 M07.S0_axil_master->M08.gpgpu_cmd_csr_adapter",
+        "CONN-012 M07.S1_axil_master->M05.axil_slave"
+      ],
+      "rationale": "AXI/AXIL/DRAM bundle endpoints (CONN-001..012) name a bundle the module does not declare as a port/alias, BUT the constituent scalar channels (15-66 each) DO exist. Real interface hardware present; the defect is that the graph label is not a declared bundle-alias. Fix = declare bundle aliases in each module contract (or expand edges to scalar channels). Not a missing-hardware P0."
+    },
+    {
+      "id": "GAP-GRAPH-09-JTAG-DIECHAIN-GHOST",
+      "severity": "MEDIUM",
+      "kind": "ghost-edge-both-ends",
+      "member_count": 2,
+      "members": [
+        "CONN-059 M18.die_chain_tdi->M17.die_chain_tdi",
+        "CONN-059 M18.die_chain_tdi->M17.die_chain_tdi"
+      ],
+      "rationale": "CONN-059 M18.die_chain_tdi->M17.die_chain_tdi: NEITHER endpoint declares die_chain_tdi (M18 has stack_tdi/stack_tdo; M17 has instrument_tdr_*). Fully dangling both ends. MEDIUM: DFT multi-die chain, not a host-visible/security path; but a real ghost edge."
+    },
+    {
+      "id": "GAP-GRAPH-10-DIRECTION-ERRORS",
+      "severity": "MEDIUM",
+      "kind": "direction-representation",
+      "member_count": 2,
+      "members": [
+        "CONN-069 M01.lifecycle_strap->M04.lifecycle_strap",
+        "CONN-068 M05.irq_pending->M01.irq"
+      ],
+      "rationale": "CONN-068 M05.irq_pending->M01.irq: M01.irq is declared OUTPUT (top pad) yet is used as an edge DEST; CONN-069 M01.lifecycle_strap->M04: M01.lifecycle_strap is declared INPUT (top strap) yet used as edge SOURCE. Both are TOP-BOUNDARY pins (chip I/O) where the module-internal direction is opposite the chip-external flow \u2014 a top-level pass-through modeling gap, not a real double-drive. MEDIUM: needs explicit top-boundary port-direction convention."
+    }
+  ],
+  "tally": {
+    "P0": 2,
+    "HIGH": 5,
+    "MEDIUM": 3
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "profile_id": "gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v3",
+  "generator": "top.PartitionedGPGPU_gen",
+  "build_target": "ventus[6.4.0].runMain",
+  "top_module": "GPU",
+  "module_count": 285,
+  "all_modules_nonempty": true,
+  "one_module_per_file": true,
+  "hardware_elaboration_warning_count": 26,
+  "hardware_elaboration_warning_policy": "recorded-open-until-source-level-waiver-or-fix",
+  "partition_counts": {
+    "cache/l1": 23,
+    "cache/l2": 19,
+    "compute/fpu": 57,
+    "memory/sram": 13,
+    "pipeline": 57,
+    "scheduler/cta": 28,
+    "support/chisel": 81,
+    "top": 7
+  },
+  "filelist": "filelist.f",
+  "module_manifest": "manifests/module_manifest.json",
+  "parameter_manifest": "manifests/parameters.json",
+  "source_manifest": "manifests/source_manifest.json",
+  "generation_log": "manifests/chisel-to-systemverilog.log",
+  "sha256": {
+    "filelist": "6413c4980c874408cc2e7b6ac6e12e3b7bf7780ecb449363bfe4ef8ddac850e7",
+    "top_systemverilog": "553a79a841816f8876e39c266f092a8d80bb34c9732184a91bda7202e8971322",
+    "module_manifest": "13f6f2c69669cf36601e43893a2582719554807ec6aca26d8f334e7855c6f70f",
+    "parameter_manifest": "24306a9d377f086e223bb4c2a21688303983976eb6c4697e7b912811e24c16e8",
+    "source_manifest": "e2740cd48a3b2a641d2621ebd2814f6b229c66c2a55e0f5df28c7147b77f93a1",
+    "generation_log": "9a5cd0d43fe0d6a8c85bb15dcfc4372cbbba632f9b0114a521718cee7aab4e1c"
+  }
+}

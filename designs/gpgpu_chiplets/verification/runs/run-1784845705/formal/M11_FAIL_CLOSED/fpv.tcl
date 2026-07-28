@@ -1,0 +1,14 @@
+# fpv.tcl -- M11_FAIL_CLOSED partition on RTL-C-0030 canonical bytes (run-1784845705).
+# Bound to RTL-C-0030 hipi_endpoint.sv (M11). Per-property time limit 90s.
+analyze -sv09 /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/formal/M11_FAIL_CLOSED/src/wp_m11_fpv_top.sv
+analyze -sv09 /home/s8/Babel/designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv
+elaborate -top wp_m11_fpv_top
+clock clk_hipi
+reset -expression {!rst_hipi_n}
+get_design_info
+set_engine_mode {Hp N Tri}
+set_per_property_time_limit 90s
+prove -all
+report -summary -results -force -file /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/formal/M11_FAIL_CLOSED/logs/fpv_summary.txt
+report -results -force -file /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/formal/M11_FAIL_CLOSED/logs/fpv_results.txt
+exit -force

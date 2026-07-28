@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M05",
+  "module_name": "system_csr",
+  "package_id": "wp-module-contracts-mgmt",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "role": "5x4KiB register pages (identity/completion-fault/system-ctrl/RAS-audit), IRQ aggregation, CSR-only (first-fault home moved to M01)",
+  "parent": "M01",
+  "domain": "clk_sys",
+  "ports": [
+    {"name": "clk_sys", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "clock"},
+    {"name": "rst_sys_n", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "reset"},
+    {"name": "s_axil_awaddr", "direction": "input", "width": 64, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_awvalid", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_awready", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_wdata", "direction": "input", "width": 32, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_wstrb", "direction": "input", "width": 4, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_wvalid", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_wready", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_bresp", "direction": "output", "width": 2, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_bvalid", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_bready", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_araddr", "direction": "input", "width": 64, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_arvalid", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_arready", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_rdata", "direction": "output", "width": 32, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_rresp", "direction": "output", "width": 2, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_rvalid", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "s_axil_rready", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "axi4-lite"},
+    {"name": "irq", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "level-irq"},
+    {"name": "completion_pending", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "status"},
+    {"name": "first_fault_valid", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "status"},
+    {"name": "first_fault_snapshot", "direction": "input", "width": 168, "domain": "clk_sys", "protocol": "data"},
+    {"name": "ras_alert_pending", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "status"},
+    {"name": "activity_state", "direction": "input", "width": 3, "domain": "clk_sys", "protocol": "encoded"},
+    {"name": "lifecycle_state", "direction": "input", "width": 2, "domain": "clk_sys", "protocol": "encoded"},
+    {"name": "boot_status", "direction": "input", "width": 8, "domain": "clk_sys", "protocol": "status"},
+    {"name": "counter_snapshot_data", "direction": "input", "width": 64, "domain": "clk_sys", "protocol": "data"},
+    {"name": "counter_snapshot_valid", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "status"},
+    {"name": "irq_mask", "direction": "output", "width": 3, "domain": "clk_sys", "protocol": "config"},
+    {"name": "snapshot_request", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "handshake"},
+    {"name": "snapshot_sequence", "direction": "output", "width": 32, "domain": "clk_sys", "protocol": "data"}
+  ],
+  "instances": [],
+  "fsm": null,
+  "csr_pages": [
+    {
+      "page_index": 0,
+      "name": "CSR_PAGE_0_IDENTITY",
+      "base": "0x0000_0000_4000_0000",
+      "size_bytes": 4096,
+      "owner": "system_csr (M05)",
+      "content": "vendor/device/revision, architecture/profile, ABI/regmap/descriptor version, build digest, actual capability",
+      "access": "RO",
+      "forbidden": "writable profile values, unimplemented feature bits"
+    },
+    {
+      "page_index": 2,
+      "name": "CSR_PAGE_2_COMPLETION",
+      "base": "0x0000_0000_4000_2000",
+      "size_bytes": 4096,
+      "owner": "system_csr (M05)",
+      "content": "completion sequence/code, ownership, first-fault snapshot, source-specific ACK/clear",
+      "access": "RO + W1C/ACK",
+      "forbidden": "doorbell decode, clear-on-read, raw instruction count"
+    },
+    {
+      "page_index": 3,
+      "name": "CSR_PAGE_3_SYSTEM_CTRL",
+      "base": "0x0000_0000_4000_3000",
+      "size_bytes": 4096,
+      "owner": "system_csr (M05)",
+      "content": "activity/lifecycle/link/boot/reset/memory/clock-health status, recovery request/status, IRQ mask/status",
+      "access": "RO + RW(mask) + WO(recovery request)",
+      "forbidden": "runtime clock frequency/root mux, writable lifecycle, raw reset bit, address base/limit"
+    },
+    {
+      "page_index": 4,
+      "name": "CSR_PAGE_4_RAS_AUDIT",
+      "base": "0x0000_0000_4000_4000",
+      "size_bytes": 4096,
+      "owner": "system_csr (M05)",
+      "content": "implemented counters, audit, snapshot request/sequence/status",
+      "access": "RO + WO(snapshot request)",
+      "forbidden": "poison/lane-repair/timeout counters without implementation evidence"
+    }
+  ],
+  "csr_page_note": "Page 1 (0x4000_1000, launch/doorbell) is owned by gpgpu_command_csr_adapter in M08, not by M05",
+  "irq_equation": {
+    "formula": "irq = irq_mask & (completion_pending | first_fault_valid | ras_alert_pending)",
+    "type": "level output (optional)",
+    "sources": ["completion_pending", "first_fault_valid", "ras_alert_pending"],
+    "clear_mechanism": "source-specific: completion ACK clears completion_pending, first-fault clear clears first_fault_valid, RAS ACK clears ras_alert_pending",
+    "note": "IRQ_STATUS is live derived view, not independent sticky; no generic IRQ clear; polling is normative"
+  },
+  "register_semantics": {
+    "access_classes": ["RO", "RW", "WO write-pulse", "W1C/ACK", "hardware sticky", "snapshot"],
+    "reserved_bits": "read-as-zero / write-ignore",
+    "unimplemented_offset": "DECERR",
+    "counter_policy": "64-bit saturating; overflow sticky; no clear-on-read",
+    "snapshot_protocol": "host writes SNAPSHOT_REQUEST(sequence) -> HW captures coherent set -> LO/HI stable until next snapshot",
+    "endian": "32-bit little-endian fixed"
+  },
+  "counters": [],
+  "transactions": [
+    {
+      "name": "csr_read",
+      "description": "AXI4-Lite read: full 64-bit decode, page select, register offset resolve; DECERR for unmapped",
+      "protocol": "axi4-lite slave"
+    },
+    {
+      "name": "csr_write",
+      "description": "AXI4-Lite write: full-strobe required for W1C/write-pulse; SLVERR for illegal access/state/strobe",
+      "protocol": "axi4-lite slave"
+    },
+    {
+      "name": "snapshot_capture",
+      "description": "64-bit counter snapshot: coherent capture on request; LO/HI stable until next request",
+      "protocol": "request(sequence)/valid handshake"
+    }
+  ],
+  "verification_obligations": [
+    "IRQ equation: irq = irq_mask & (completion_pending | first_fault_valid | ras_alert_pending)",
+    "IRQ_STATUS is live derived view, not independent sticky source",
+    "5x4KiB pages: M05 owns pages 0,2,3,4; page 1 owned by M08",
+    "Full 64-bit decode: high-bit aliases produce DECERR",
+    "Reserved bits: read-as-zero, write-ignore; unimplemented offsets: DECERR",
+    "64-bit snapshot: no torn value; LO/HI coherent",
+    "First-fault snapshot: M01 aggregator provides; M05 is read-only consumer for CSR export",
+    "SLVERR on illegal write (wrong strobe, wrong state, wrong sequence) with no side effect",
+    "No writable clock/frequency/lifecycle/address-base/limit controls"
+  ],
+  "blockers": [],
+  "requirement_refs": ["SYS-013", "SYS-014", "SYS-015", "SYS-016", "SYS-053", "SYS-054", "SYS-078"]
+}

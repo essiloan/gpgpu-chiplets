@@ -1,0 +1,2350 @@
+{
+  "$schema": "https://babel.local/cadence/schemas/idea.schema.json",
+  "artifact_type": "parsed_design_idea",
+  "revision": "2026-07-15-full-system-parameter-rtl-consistency-corrected",
+  "design_name": "gpgpu_chiplets",
+  "target_pdk": "asap7",
+  "flow": "cadence",
+  "target_freq_mhz": 500,
+  "evaluated_functional_frequency_options_mhz": [
+    500,
+    1000,
+    2000
+  ],
+  "active_clock_plan_id": "CLKPLAN_F0_500",
+  "clock_plan_selection_status": "finalized: CLKPLAN_F0_500 is the sole authoritative functional plan; 1/2 GHz digital options are evaluated-not-selected",
+  "area_budget_mm2": 80,
+  "power_budget_mw": 20000,
+  "protocols": [
+    "hipi",
+    "axi4",
+    "axi4-lite",
+    "jtag"
+  ],
+  "clock_domains": [
+    {
+      "name": "clk_sys",
+      "reset": "rst_sys_n",
+      "owner": "management/control/security/RAS/system CSR/AXI4-Lite fabric",
+      "freq_mhz": 500,
+      "period_ns": 2.0,
+      "relationship_default": "asynchronous-to-all-other-functional-roots",
+      "source_type": "top-level-primary-clock-input",
+      "operational_management_service_domain": true,
+      "true_always_on_power_domain": false
+    },
+    {
+      "name": "clk_gpgpu",
+      "reset": "rst_gpgpu_n",
+      "owner": "gpgpu_subsystem_wrapper and frozen GPU core",
+      "freq_mhz": 500,
+      "period_ns": 2.0,
+      "relationship_default": "asynchronous-to-all-other-functional-roots",
+      "source_type": "top-level-primary-clock-input",
+      "frozen_core_rearchitecture_allowed": false,
+      "frozen_rtl_clock_evidence": "single logical clock; R0_clk/W0_clk memory aliases are tied to local clock; no hand-coded internal RTL clock gate"
+    },
+    {
+      "name": "clk_mem",
+      "reset": "rst_mem_n",
+      "owner": "1024-bit AXI4 data fabric, memory-side CDC termination and dram_stack_controller",
+      "freq_mhz": 500,
+      "period_ns": 2.0,
+      "relationship_default": "asynchronous-to-all-other-functional-roots",
+      "source_type": "top-level-primary-clock-input",
+      "dram_timing_profile": "fixed 500 MHz logic-controller and behavioral-model cycle contract; physical stack clocking remains blocking"
+    },
+    {
+      "name": "clk_hipi",
+      "reset": "rst_hipi_n",
+      "owner": "HIPI AXI width conversion, Packet/CN, PAIF/Flit/ARQ and link behavioral logic",
+      "freq_mhz": 500,
+      "period_ns": 2.0,
+      "relationship_default": "asynchronous-to-all-other-functional-roots",
+      "source_type": "top-level-primary-clock-input",
+      "paif_width_status": "TBD-blocking: OI-HIPI-002",
+      "functional_clock_does_not_select_paif_or_phy_rate": true,
+      "recovered_clock_may_stop_and_is_not_a_reset_or_isolation_dependency": true
+    }
+  ],
+  "clock_plans": [
+    {
+      "id": "CLKPLAN_F0_500",
+      "status": "authoritative",
+      "selection_state": "selected",
+      "selectable_at_runtime": false,
+      "clk_sys_mhz": 500,
+      "clk_gpgpu_mhz": 500,
+      "clk_mem_mhz": 500,
+      "clk_hipi_mhz": 500,
+      "period_ns": {
+        "clk_sys": 2.0,
+        "clk_gpgpu": 2.0,
+        "clk_mem": 2.0,
+        "clk_hipi": 2.0
+      }
+    }
+  ],
+  "evaluated_not_selected_clock_plans": [
+    {
+      "id": "CLKPLAN_F1_1000",
+      "clk_sys_mhz": 500,
+      "clk_gpgpu_mhz": 1000,
+      "clk_mem_mhz": 1000,
+      "clk_hipi_mhz": 1000,
+      "status": "evaluated-not-selected",
+      "reason": "not required by the frozen workload and lacks full-top post-route timing, CTS, power, thermal and KPI bottleneck evidence"
+    },
+    {
+      "id": "CLKPLAN_F2_2000",
+      "clk_sys_mhz": 500,
+      "clk_gpgpu_mhz": 2000,
+      "clk_mem_mhz": 2000,
+      "clk_hipi_mhz": 2000,
+      "status": "evaluated-not-selected",
+      "reason": "0.5 ns digital period is unsupported by workload need or frozen-core, 1024-bit-fabric, CTS, power and thermal closure evidence"
+    }
+  ],
+  "ancillary_clock_interfaces": [
+    {
+      "name": "ref_clk",
+      "freq_mhz": 25,
+      "period_ns": 40.0,
+      "functional_data_domain": false,
+      "role": "ancillary reference and clock-health-model input; no synthesizable x20 generation",
+      "status": "modeled-with-blocking-monitor-and-clock-macro-parameters"
+    },
+    {
+      "name": "clk_hipi_sb",
+      "freq_mhz": "TBD-blocking: OI-HIPI-004",
+      "period_ns": "derived from selected sideband frequency",
+      "mode": "TBD-blocking: serial or parallel",
+      "status": "profile-derived-blocker"
+    },
+    {
+      "name": "hipi_tx_rx_forwarded_recovered",
+      "freq_mhz": "TBD-blocking: OI-HIPI-004",
+      "period_ns": "derived from selected line rate",
+      "mode": "derived from modulation and edge convention",
+      "io_rate_gbps": "TBD-blocking: OI-HIPI-004",
+      "status": "modeled-PHY-package-blackbox-after-profile-closure"
+    },
+    {
+      "name": "jtag_tck",
+      "profile_id": "JTAG_TCK_S0",
+      "nominal_freq_mhz": 25,
+      "planning_ceiling_mhz": 50,
+      "status": "target-not-demonstrated; not a demonstrated device capability"
+    },
+    {
+      "name": "scan_shift_clk",
+      "profile_id": "SCANPLAN_S0",
+      "planning_ceiling_mhz": 50,
+      "status": "target-not-demonstrated; final value is post-insertion evidence-sized"
+    }
+  ],
+  "clock_selection_contract": {
+    "selection_mode": "fixed architecture profile; no strap, CSR or runtime selector",
+    "mixed_frequency_combinations_allowed": false,
+    "runtime_dvfs_enabled": false,
+    "live_clock_switching_enabled": false,
+    "frequency_change_requires": [
+      "new architecture and profile revision",
+      "full system reset",
+      "HIPI and DRAM reinitialization",
+      "outstanding-state flush",
+      "plan-matched SDC/MMMC",
+      "plan-matched KPI manifest"
+    ],
+    "future_reconsideration_evidence": [
+      "CDC/RDC",
+      "pre/post-CTS and post-route setup/hold",
+      "area and power",
+      "thermal",
+      "1024-bit pipeline and FIFO depth",
+      "DRAM timing normalization",
+      "P0/P1 KPI"
+    ]
+  },
+  "clock_source_contract": {
+    "integration_baseline": "four top-level 500 MHz primary functional clock inputs plus one 25 MHz ancillary reference input",
+    "top_level_functional_clock_inputs": [
+      "clk_sys",
+      "clk_gpgpu",
+      "clk_mem",
+      "clk_hipi"
+    ],
+    "ref_clk_is_functional_domain": false,
+    "synthesizable_ref_clk_multiplier_allowed": false,
+    "clock_reset_manager_generates_functional_roots": false,
+    "future_pll_clock_conditioner_status": "TBD-blocking: OI-CLK-001..006",
+    "shared_reference_proves_synchronous_relationship": false,
+    "relationship_change_requires_new_architecture_revision": true,
+    "current_sdc_model": "create four independent 2.0 ns primary clocks and one 40.0 ns ancillary reference clock"
+  },
+  "frozen_gpgpu_clock_reset_evidence": {
+    "source_file_count": 285,
+    "positive_edge_blocks": {
+      "clock": 164,
+      "R0_clk": 16,
+      "W0_clk": 38,
+      "total": 218
+    },
+    "memory_clock_port_connections": {
+      "R0_clk_to_clock": 51,
+      "W0_clk_to_clock": 51
+    },
+    "negative_edge_event_controls": 0,
+    "asynchronous_reset_event_controls": 0,
+    "files_with_if_reset": 122,
+    "candidate_hand_coded_clock_gates": 0,
+    "interpretation": "one logical functional clock; R0/W0 are local memory-port aliases, not independent domains; GPU.reset is active-high synchronous"
+  },
+  "clock_gating_contract": {
+    "top_level_root_inputs_remain_running": true,
+    "manual_clock_and_enable_prohibited": true,
+    "allowed_structure": "characterized integrated clock-gating cell creating a synchronous generated leaf clock",
+    "frozen_gpgpu_internal_gating_claim": "none",
+    "frozen_gpgpu_allowed_gating": "coarse leaf gate outside frozen GPU only after launch/raw/adapter/FIFO/scoreboard/late-response quiescence",
+    "required_control_leaves": {
+      "clk_sys": "reset/clock-status/lifecycle/first-fault and optional SAFE_STATUS snapshot source",
+      "clk_gpgpu": "external gate/reset control island or equivalent acknowledged clk_sys control",
+      "clk_mem": "refresh/ECC/valid-init/scrub/thermal/fault/status; optional repair only when a run profile enables it",
+      "clk_hipi": "state-required sideband/training/replay/timer/fault"
+    },
+    "required_evidence": [
+      "quiesce request/acknowledge",
+      "test force-on",
+      "generated-clock and CTS model",
+      "clock-gating STA and min-pulse checks",
+      "LEC",
+      "scan/OCC",
+      "clock-stopped reset and wake tests"
+    ]
+  },
+  "clock_health_monitor_contract": {
+    "measurement_domain": "ref_clk ancillary domain",
+    "method": "qualified edge/toggle-window measurement plus coherent snapshot handshake to clk_sys",
+    "status": "modeled-with-blocking-parameters",
+    "blocking_parameters": [
+      "reference tolerance",
+      "measurement and startup qualification windows",
+      "missing-pulse threshold",
+      "frequency/duty/jitter envelope",
+      "detection latency and debounce",
+      "test-mode behavior",
+      "clk_sys-loss status retention/readout",
+      "ref_clk self-loss detection"
+    ],
+    "true_aon_supervisor_present": false,
+    "guaranteed_total_clock_loss_readout": false
+  },
+  "cdc_rdc_signoff_contract": {
+    "two_stage_synchronizer_is_minimum_not_mtbf_claim": true,
+    "mtbf_inputs_required": [
+      "destination frequency",
+      "source toggle/event rate",
+      "settling time",
+      "library cell and PVT",
+      "placement/inter-stage delay/slack",
+      "system FIT/MTBF allocation"
+    ],
+    "quantitative_asap7_product_mtbf_status": "blocked: no project-calibrated metastability tau/T0 evidence",
+    "gray_pointer_requirements": [
+      "registered Gray code",
+      "per-bit synchronization",
+      "one-bit transition assertion",
+      "bus skew/max-delay constraint",
+      "reset-epoch convergence"
+    ],
+    "waiver_required_fields": [
+      "violation ID",
+      "source/destination clock/reset",
+      "structural evidence",
+      "functional/formal assumption",
+      "owner",
+      "clock/reset profile",
+      "creation and expiry revision",
+      "revalidation trigger"
+    ],
+    "wildcard_or_same_frequency_waiver_allowed": false,
+    "collateral_interchange_target": "Accellera CDC Standard 1.0 semantics for clock groups and associated clocks/resets"
+  },
+  "multiclock_mmmc_contract": {
+    "pre_cts_clock_model": "ideal clocks with reviewed source/network uncertainty",
+    "post_cts_and_post_route_clock_model": "propagated clocks with extracted parasitics",
+    "canonical_timing_corners": [
+      "ss_0p72v_100c",
+      "tt_0p77v_25c",
+      "ff_0p88v_m40c"
+    ],
+    "rc_policy": "qrcTechFile_typ03_scaled4xV06 reused across timing corners; no corner-specific RC variation claim",
+    "required_checks": [
+      "no unconstrained endpoints or multiple-clock ambiguity",
+      "exception count/hash/diff and ownership",
+      "clock-gating checks",
+      "recovery/removal",
+      "minimum pulse width",
+      "transition/capacitance",
+      "setup/hold",
+      "CTS skew/latency",
+      "Gray-bus skew/max-delay"
+    ],
+    "required_modes": [
+      "functional",
+      "reset/bring-up",
+      "clock-gated idle",
+      "HIPI sideband/PHY blackbox",
+      "DRAM physical blackbox",
+      "TAP-local and SYSDBG_ACCESS",
+      "INSTRUMENT_ACCESS",
+      "scan shift",
+      "OCC capture",
+      "memory test",
+      "multidie test",
+      "HIPI static/PHY test"
+    ]
+  },
+  "asynchronous_boundary_classes": [
+    "clk_sys to/from clk_gpgpu command, completion, fault and counter snapshots",
+    "clk_gpgpu to/from clk_mem 1024-bit protocol payload and source/tag traffic",
+    "clk_hipi to/from clk_mem AXI4 bulk traffic",
+    "clk_hipi to/from clk_sys AXI4-Lite control and link/status events",
+    "clk_mem to clk_sys DRAM init, RAS, thermal and first-fault status",
+    "ref_clk ancillary monitor to/from clk_sys status and control snapshots",
+    "external HIPI PHY/recovered clock and host events",
+    "physical DRAM/base-die/TSV clocking to clk_mem behavioral-controller boundary",
+    "JTAG TCK TAP-local state, optional SAFE_STATUS snapshot and TEST/authorized-DEV SYSDBG asynchronous gateway",
+    "dedicated scan clock, test reset and OCC capture control",
+    "asynchronous POR and reset causes"
+  ],
+  "reset_domains": [
+    "rst_sys_n",
+    "rst_gpgpu_n",
+    "rst_mem_n",
+    "rst_hipi_n"
+  ],
+  "reset_domain_contract": {
+    "top_level_por": "por_n is the sole external asynchronous active-low reset input",
+    "internal_reset_trees": [
+      "rst_sys_n",
+      "rst_gpgpu_n",
+      "rst_mem_n",
+      "rst_hipi_n"
+    ],
+    "assertion": "glitch-free reset-source aggregation; POR/assertion dominates; project-owned active-low resets assert asynchronously; frozen GPU core reset is active-high synchronous",
+    "release": "project-owned resets release synchronously to a qualified running local root/control leaf through at least two stages, with final depth justified by reliability inputs; wrapper adapts rst_gpgpu_n to GPU.reset",
+    "stopped_gpgpu_leaf_rule": "isolate launch/raw interfaces first, restart clock while holding GPU.reset high, establish a new epoch, then synchronously release",
+    "release_order": [
+      "firewall default-deny active from POR and all clocks required by the current release stage stable",
+      "rst_sys_n after clk_sys alive",
+      "rst_hipi_n after local strap lock, the selected link-local sideband clock and clk_hipi=500 MHz are alive",
+      "link profile/training/U0 allowlisted management and software compatibility complete",
+      "rst_mem_n release followed by DRAM data/ECC valid initialization or verified preload and optional repair-profile/BIST",
+      "rst_gpgpu_n release and synchronous GPU.reset deassert after memory ready",
+      "command/bulk/doorbell enable only after operational entry"
+    ],
+    "traffic_enable_preconditions": [
+      "clock alive",
+      "measured functional frequency matches 500 MHz and every resolved selected-profile ancillary clock is alive",
+      "local reset released",
+      "adjacent CDC bridges have converged on the same reset epoch"
+    ],
+    "local_reset_rule": "stop allocation and isolate; AXI has no protocol timeout, so a well-formed write may receive SLVERR only after every expected W beat and a read error must still return ARLEN+1 beats; otherwise isolate/fail-stop and coordinate reset. Frozen GPGPU contexts require downstream drain, reset-epoch quarantine and synchronous core reset; reject every stale response",
+    "timing_checks_required": [
+      "recovery/removal for asynchronous reset cells",
+      "minimum pulse width",
+      "parent/cause to leaf reset consistency within bounded synchronization latency"
+    ],
+    "guaranteed_reset_cause_retention_during_total_clk_sys_ref_loss": false,
+    "reset_cause_retention_status": "TBD-blocking: independent AON/ref-domain storage and readout evidence absent"
+  },
+  "functional_cdc_contracts": [
+    {
+      "source_destination": "clk_sys <-> clk_gpgpu",
+      "payload": "launch descriptor/doorbell, completion, fault and counter snapshot",
+      "primitive": "bounded asynchronous command/response FIFO or request/acknowledge mailbox",
+      "preserves": [
+        "atomic doorbell",
+        "launch sequence",
+        "exactly-once side effects",
+        "coherent multi-bit snapshot"
+      ]
+    },
+    {
+      "source_destination": "clk_gpgpu <-> clk_mem",
+      "payload": "1024-bit raw A/D request/response with source[15:0] and mask; raw D has no error/poison field and ready is constant high",
+      "primitive": "depth-budgeted dual-clock protocol FIFO outside frozen core",
+      "preserves": [
+        "full source/tag",
+        "ordering",
+        "request backpressure",
+        "wrapper fault/fail-stop state",
+        "reset epoch"
+      ]
+    },
+    {
+      "source_destination": "clk_hipi <-> clk_mem",
+      "payload": "AXI4 bulk AW/W/B/AR/R",
+      "primitive": "protocol-complete AXI asynchronous bridge; per-channel asynchronous FIFOs are permitted",
+      "preserves": [
+        "per-channel order and payload stability without assuming fixed AW/W relative latency",
+        "W-before-AW legality and destination-side AW owner through expected WLAST",
+        "BID/RID routing",
+        "expected beat count, burst boundaries and complete error responses",
+        "reset epoch",
+        "duplicate suppression"
+      ]
+    },
+    {
+      "source_destination": "clk_hipi <-> clk_sys",
+      "payload": "AXI4-Lite in-band control plus synchronized link-local event/status snapshot",
+      "primitive": "single-outstanding asynchronous request/response bridge plus event handshake",
+      "preserves": [
+        "lifecycle policy",
+        "quiescent ingress handover",
+        "response correlation",
+        "sticky event no-loss"
+      ]
+    },
+    {
+      "source_destination": "clk_mem -> clk_sys",
+      "payload": "DRAM init, RAS, thermal, first-fault and counters",
+      "primitive": "synchronized level, sticky event handshake or request-captured snapshot",
+      "preserves": [
+        "status coherency",
+        "first-fault retention",
+        "64-bit saturating counter and overflow-sticky rule"
+      ]
+    }
+  ],
+  "idea_authority": "designs/gpgpu_chiplets/idea/gpgpu-chiplets.md",
+  "idea_document_set": {
+    "layout_revision": "modular-r8",
+    "main_authority": "designs/gpgpu_chiplets/idea/gpgpu-chiplets.md",
+    "normative_overview": "designs/gpgpu_chiplets/idea/00-system-architecture-overview.md",
+    "normative_detail_documents": [
+      "designs/gpgpu_chiplets/idea/01-product-scope-and-compute-architecture.md",
+      "designs/gpgpu_chiplets/idea/02-hipi-interconnect-and-host-contract.md",
+      "designs/gpgpu_chiplets/idea/03-memory-and-dram-architecture.md",
+      "designs/gpgpu_chiplets/idea/04-lifecycle-security-ras-and-dft.md",
+      "designs/gpgpu_chiplets/idea/05-clock-reset-power-and-physical-closure.md",
+      "designs/gpgpu_chiplets/idea/06-performance-ppa-and-workload-closure.md"
+    ],
+    "normative_control": "designs/gpgpu_chiplets/idea/07-requirements-artifacts-gates-and-risks.md",
+    "informative_guidance": "designs/gpgpu_chiplets/idea/08-optimization-and-change-control.md",
+    "informative_audit": "designs/gpgpu_chiplets/idea/09-hipi-architecture-audit-and-closure-plan.md",
+    "informative_full_system_audit": "designs/gpgpu_chiplets/idea/10-full-system-architecture-audit-and-closure-plan.md",
+    "informative_clock_domain_audit": "designs/gpgpu_chiplets/idea/11-clock-domain-architecture-audit-and-closure-plan.md",
+    "informative_dram_audit": "designs/gpgpu_chiplets/idea/12-dram-architecture-audit-and-closure-plan.md",
+    "informative_axi_audit": "designs/gpgpu_chiplets/idea/13-axi-architecture-audit-and-closure-plan.md",
+    "informative_address_system_control_audit": "designs/gpgpu_chiplets/idea/14-address-map-and-system-control-audit-and-closure-plan.md",
+    "informative_dft_jtag_audit": "designs/gpgpu_chiplets/idea/15-dft-jtag-test-architecture-audit-and-closure-plan.md",
+    "informative_parameter_rtl_full_system_audit": "designs/gpgpu_chiplets/idea/16-full-system-integration-consistency-audit-and-closure-plan.md",
+    "normative_parameter_annex": "designs/gpgpu_chiplets/idea/llm-workload-dram-ventus-fixed-profile.md",
+    "operational_only": "designs/gpgpu_chiplets/idea/99-workflow-entry-command.md",
+    "architect_input_glob": "designs/gpgpu_chiplets/idea/*.md",
+    "conflict_policy": "stop at G0_ENTRY; operational and informative documents shall not override the main authority, SYS requirements or normative domain contracts"
+  },
+  "architecture_views": [
+    {
+      "asset": "designs/gpgpu_chiplets/idea/assets/chiplet-clean-sheet-detailed-full-system-architecture.svg",
+      "role": "full decomposition with four 500 MHz primary clock inputs/internal reset trees, 25 MHz ancillary monitor, protocol CDC bridges, single-clock frozen GPU, checked A32-to-DPA30 mapping, ADDRMAP_V1 dual AXI fabrics, fixed-function system control, physical-clock blockers and evidence-sized JTAG/DFT/multidie paths",
+      "embedded_in_authority_markdown": true
+    },
+    {
+      "asset": "designs/gpgpu_chiplets/idea/assets/chiplet-full-system-target-architecture.svg",
+      "role": "single-logic-die target boundary with four independent 500 MHz primary inputs, ref monitor, ICG/CDC labels, DRAM-at-zero plus five fixed 4 KiB control pages, six-state system controller, evidence-gated HIPI/DRAM physical clocks, 2.5D NRZ target, 1 GiB stack geometry and target-not-demonstrated JTAG/DFT clocks without fixed scan/FPP widths",
+      "embedded_in_authority_markdown": true
+    },
+    {
+      "asset": "designs/gpgpu_chiplets/idea/assets/chiplet-lifecycle-and-signoff-roadmap.svg",
+      "role": "six-state boot/activity and link/data-enable view with ADDRMAP_V1 self-check, four-root qualification, ancillary monitor limitation, versioned recovery actions, per-domain reset/leaf-clock recovery, selected-profile CDC/MMMC evidence and separated TAP/SYSDBG/instrument/scan/memory/multidie maturity",
+      "embedded_in_authority_markdown": true
+    }
+  ],
+  "architecture_completeness": {
+    "status": "architecture-entry-reviewed-with-system-evidence-blockers",
+    "meaning": "the entry is suitable for full PRD regeneration, but the generated ADDRMAP_V1/SystemRDL link, fixed-function system-controller RTL, current SV raw-interface/error/reset/counter semantics, clock source/gating/monitor/CDC-MTBF/MMMC evidence, HIPI and physical-memory clock profiles, JTAG instruction/BSDL and evidence-sized DFT/memory/multidie access, PPA/package evidence and stale full downstream projections must close before the applicable implementation or production-test gate",
+    "not_a_claim_of": [
+      "RTL implementation completion",
+      "security or cryptographic assurance",
+      "DFT insertion or test coverage",
+      "3D package / TSV / SI / PI / thermal signoff",
+      "UPF power-shutoff implementation",
+      "PLL/clock-macro, AON clock monitor, quantitative MTBF, CTS/MMMC or test-clock closure",
+      "performance or PPA closure"
+    ],
+    "normative_requirement_range": "SYS-001..SYS-081",
+    "required_architecture_artifact_count": 73,
+    "current_gate": "G0_ENTRY",
+    "next_gate": "G1_PRD"
+  },
+  "architecture_change_control": {
+    "normative_precedence": [
+      "SYS requirements and G0_ENTRY..G4_READY_FOR_RTL gates",
+      "system-level decisions in gpgpu-chiplets.md",
+      "normative interface/state/ownership/timing/security/PPA/performance contracts in 00..07 domain documents",
+      "normative workload, model, DRAM and Ventus parameter annex",
+      "parsed_idea.json machine-readable projection",
+      "SVG visual projections",
+      "informative optimization guidance",
+      "operational workflow-entry command document"
+    ],
+    "architecture_change_atomic_update_required": [
+      "gpgpu-chiplets.md and every affected normative domain document",
+      "parsed_idea.json",
+      "every affected SVG asset",
+      "requirement and artifact counts when affected"
+    ],
+    "documentation_only_change_rule": "navigation, wording and document-split changes update the main/document-set metadata and affected Markdown only; unchanged SVG architecture assets are not rewritten",
+    "allowed_status": [
+      "authoritative",
+      "target-not-demonstrated",
+      "evaluated-not-selected",
+      "modeled",
+      "TBD-blocking",
+      "TBD-nonblocking",
+      "implemented",
+      "verified"
+    ],
+    "bare_tbd_or_empty_value_policy": "gate failure; every unresolved item must reference open_item_ledger.yaml"
+  },
+  "kpi_envelope": {
+    "target_freq_mhz": {
+      "hard_target": 500,
+      "active_clock_plan": "CLKPLAN_F0_500",
+      "evaluated_not_selected_clock_plans": [
+        "CLKPLAN_F1_1000",
+        "CLKPLAN_F2_2000"
+      ],
+      "evaluated_not_selected_frequencies_mhz": [
+        1000,
+        2000
+      ],
+      "status": "CLKPLAN_F0_500 sole authoritative baseline; 1/2 GHz digital options evaluated-not-selected"
+    },
+    "area_budget_mm2": {
+      "hard_budget": 80,
+      "implementation_target": 72,
+      "minimum_margin_percent": 10,
+      "status": "authoritative-planning-envelope"
+    },
+    "power_budget_mw": {
+      "hard_budget": 20000,
+      "implementation_target": 18000,
+      "minimum_margin_percent": 10,
+      "status": "authoritative-planning-envelope"
+    },
+    "workload": {
+      "execution_stage": "inference",
+      "execution_mode": "batch1-device-local-forward-only-autoregressive",
+      "batch_size": 1,
+      "active_sequence_count": 1,
+      "sampling": "greedy-argmax",
+      "training_enabled": false,
+      "fine_tuning_enabled": false,
+      "multi_request_serving_enabled": false,
+      "p0": {
+        "model": "karpathy/tinyllamas/stories15M.bin",
+        "revision": "0bd21da7698eaf29a0d7de3992de8a46ef624add",
+        "trainable_parameters": 15191712,
+        "checkpoint_bytes": 60816028,
+        "precision": "FP32 weights/activations/KV/accumulation",
+        "context_tokens": 256,
+        "benchmark_prompt_tokens": 128,
+        "max_new_tokens": 128,
+        "warm_ttft_ms_max": 200,
+        "decode_tps_min": 100,
+        "provision_only_ms_max": 100,
+        "provision_only_min_payload_gbytes_per_second_without_overhead": 0.60816028,
+        "cold_e2e_ms_max": "TBD-blocking: OI-PERF-007",
+        "purpose": "functional-golden"
+      },
+      "p1": {
+        "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+        "architecture": "LlamaForCausalLM",
+        "parameters": 361821120,
+        "layers": 32,
+        "hidden_size": 960,
+        "intermediate_size": 2560,
+        "attention_heads": 15,
+        "kv_heads": 5,
+        "head_dim": 64,
+        "vocab_size": 49152,
+        "official_max_context_tokens": 8192,
+        "project_context_tokens": 1024,
+        "benchmark_prompt_tokens": 256,
+        "max_new_tokens": 256,
+        "warm_ttft_ms_max": 5000,
+        "decode_tps_min": 10,
+        "median_itl_ms_max": 100,
+        "p95_itl_ms_max": 150,
+        "provision_only_ms_max": 1000,
+        "provision_only_min_payload_gbytes_per_second_without_overhead": 0.38461824,
+        "cold_e2e_ms_max": "TBD-blocking: OI-PERF-007",
+        "purpose": "architecture-target"
+      },
+      "quantization": {
+        "target": "matmul-and-tied-embedding-weights-only",
+        "format": "symmetric-signed-int8-per-output-row-group64",
+        "range": [
+          -127,
+          127
+        ],
+        "zero_point": 0,
+        "group_size": 64,
+        "scale": "FP32 per group",
+        "rounding": "round-to-nearest-even",
+        "quantized_matmul_weight_count": 361758720,
+        "fp32_non_matmul_parameter_count": 62400,
+        "fp32_scale_count": 5652480,
+        "packed_weight_image_bytes": 384618240,
+        "full_fp32_model_bytes": 1447284480,
+        "activation": "FP32",
+        "kv_cache": "FP32",
+        "accumulation": "FP32",
+        "native_int8_execution": false,
+        "full_fp32_weight_mirror_in_device_dram": false
+      },
+      "evaluation": {
+        "dataset": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "config": "wikitext-2-raw-v1",
+        "split": "validation",
+        "token_count": 262144,
+        "block_tokens": 1024,
+        "quantized_perplexity_relative_increase_percent_max": 1.0
+      },
+      "measurement": {
+        "warmup_runs": 5,
+        "measured_runs": 30,
+        "report": "TTFT, ITL and decode TPS with profile/model/build/prompt/output/sampling metadata",
+        "status": "target-not-demonstrated"
+      }
+    },
+    "closure_rule": "No PPA or performance closure claim without named corner, activity/workload assumptions and reproducible reports/traces."
+  },
+  "hierarchical_ppa_contract": {
+    "budget_order": "measure or estimate frozen GPGPU first, then allocate only the residual implementation target to integration logic",
+    "required_blocks": [
+      "frozen_gpgpu",
+      "gpgpu_wrapper_and_id_scoreboard",
+      "axi4_data_fabric_2m1s",
+      "axil_control_fabric_1m2s",
+      "hipi_endpoint_behavioral_logic",
+      "dram_stack_controller_and_tsv_digital_shell",
+      "package_tap_boundary_scan_safe_status_and_sysdbg",
+      "instrument_access_scan_occ_atpg_logic",
+      "memory_multidie_and_hipi_test_shells",
+      "csr_controller_security_ras_dfx"
+    ],
+    "allowed_status": [
+      "measured",
+      "estimated",
+      "modeled",
+      "unknown"
+    ],
+    "missing_evidence_policy": "unknown; never zero and never closed",
+    "reconciliation_target": "sum of all blocks <= 72 mm2 and <= 18000 mW under one named corner/activity context"
+  },
+  "frozen_reuse": {
+    "gpgpu_core": {
+      "rtl_root": "designs/gpgpu_chiplets/rtl/gpgpu",
+      "top_module": "GPU",
+      "filelist": "designs/gpgpu_chiplets/rtl/gpgpu/filelist.f",
+      "module_count": 285,
+      "file_count": 285,
+      "filelist_sha256": "6413c4980c874408cc2e7b6ac6e12e3b7bf7780ecb449363bfe4ef8ddac850e7",
+      "top_gpu_sha256": "553a79a841816f8876e39c266f092a8d80bb34c9732184a91bda7202e8971322",
+      "partition_module_counts": {
+        "top": 7,
+        "scheduler": 28,
+        "pipeline": 57,
+        "cache": 42,
+        "memory": 13,
+        "compute": 57,
+        "support": 81
+      },
+      "elaboration_evidence": {
+        "tool": "Verilator 5.050",
+        "result": "full top GPU JSON elaboration passed with no warnings",
+        "design_modules_in_ast": 285,
+        "parser_objects_including_compilation_unit": 286
+      },
+      "top_direct_cells": {
+        "CTAinterface": 1,
+        "SM_wrapper": 2,
+        "Scheduler": 1,
+        "SM2clusterArbiter": 1,
+        "l2Distribute": 1,
+        "cluster2L2Arbiter": 1
+      },
+      "rtl_structural_observations": {
+        "pccontrol_instances_per_sm": 8,
+        "scalar_fp_lanes_per_sm": 32,
+        "dcache_banks_per_sm": 32,
+        "shared_memory_banks_per_sm": 32,
+        "l2_scheduler_mshr_entries": 32,
+        "tensor_core_dot_product_units_per_instance": 16,
+        "multipliers_per_tensor_dot_product_unit": 8,
+        "evidence_boundary": "Structural instance counts only; they do not prove sustained occupancy, one-FMA-per-lane throughput, TensorCore issue rate, timing, power or benchmark performance."
+      },
+      "sm_instances": [
+        "SM_wrapper",
+        "SM_wrapper_1"
+      ],
+      "host_request_field_width_bits": {
+        "host_wg_id": 32,
+        "host_num_wf": 4,
+        "host_wf_size": 6,
+        "host_start_pc": 32,
+        "host_kernel_asid": 16,
+        "host_kernel_size_3d_0": 11,
+        "host_kernel_size_3d_1": 11,
+        "host_kernel_size_3d_2": 11,
+        "host_csr_knl": 32,
+        "host_vgpr_size_total": 11,
+        "host_sgpr_size_total": 12,
+        "host_lds_size_total": 18,
+        "host_vgpr_size_per_wf": 11,
+        "host_sgpr_size_per_wf": 12,
+        "host_pds_size_per_wf": 18,
+        "host_pds_baseaddr": 32,
+        "host_gds_baseaddr": 32,
+        "host_gds_size_total": 32,
+        "host_asid": 16
+      },
+      "host_request_use_classification": {
+        "rtl_port_count": 19,
+        "software_configurable_count": 15,
+        "software_configurable_fields": [
+          "host_wg_id",
+          "host_num_wf",
+          "host_wf_size",
+          "host_start_pc",
+          "host_kernel_size_3d_0",
+          "host_kernel_size_3d_1",
+          "host_kernel_size_3d_2",
+          "host_csr_knl",
+          "host_vgpr_size_total",
+          "host_sgpr_size_total",
+          "host_lds_size_total",
+          "host_vgpr_size_per_wf",
+          "host_sgpr_size_per_wf",
+          "host_pds_size_per_wf",
+          "host_pds_baseaddr"
+        ],
+        "constant_zero_count": 4,
+        "constant_zero_fields": [
+          "host_kernel_asid",
+          "host_asid",
+          "host_gds_baseaddr",
+          "host_gds_size_total"
+        ],
+        "bounds": {
+          "host_num_wf": "1..8",
+          "host_wf_size": "exactly 32",
+          "host_kernel_size_3d_each": "1..1024",
+          "host_start_pc": "4-byte aligned and wholly associated with the current launch kernel-text suballocation in runtime metadata",
+          "host_pds_baseaddr": "DPA30; checked with size/count/alignment and DEVICE_OWNED activation/workspace suballocation"
+        },
+        "reopen_rule": "a nonzero ASID/GDS field requires a new architecture revision plus current RTL use-path, implementation and verification evidence"
+      },
+      "host_response_contract": {
+        "field": "inflight_wg_buffer_host_wf_done_wg_id",
+        "width_bits": 32,
+        "status_or_error_field": false
+      },
+      "raw_a_field_width_bits": {
+        "opcode": 3,
+        "size": 7,
+        "source": 16,
+        "address": 32,
+        "mask": 128,
+        "data": 1024,
+        "param": 3
+      },
+      "raw_d_field_width_bits": {
+        "opcode": 3,
+        "size": 7,
+        "source": 16,
+        "data": 1024,
+        "param": 3,
+        "error_or_poison": 0
+      },
+      "host_cmd_ports": "io_host_req_valid/ready with exact current descriptor fields; io_host_rsp_valid/ready returns completed WG ID only and has no error/status code",
+      "mem_ports": "io_out_a_0_* (opcode/size/source[15:0]/address[31:0]/mask[127:0]/data[1023:0]/param), io_out_d_0_* (opcode/size/source[15:0]/data[1023:0]/param)",
+      "status_ports": "io_inst_cnt_0/1[31:0] are current tied-zero outputs; io_cycle_cnt[19:0] is a trace input; io_icache_invalidate is an input",
+      "reset_style": "GPU.reset is active-high synchronous; no asynchronous reset event control observed in the current 285-file tree",
+      "raw_memory_observations": "A param is constant zero; D size/param are not consumed by the internal Scheduler; D ready is constant high; no denied/corrupt/error/poison field exists",
+      "integration_authority": "the gate-passed generated SystemVerilog tree plus module/source/generation/verification manifests, filelists, hashes, ports and elaborated hierarchy",
+      "regeneration_authority": "/home/s8/Babel/ventus-gpgpu/ventus/src/top/parameters.scala and Chisel sources; Git HEAD, dirty scope, tracked diff, explicit source hashes and tool versions are mandatory provenance",
+      "source_id_semantics": "preserve the full accepted 16-bit source value through the wrapper scoreboard; the current profile asserts source[15]==0, source[14] distinguishes SM-originated requests where applicable, L2 fill/read sources use MSHR indices in the observed subset, and opcode-specific directed tests define reachable domains without claiming all 65536 values are generated",
+      "freeze_rule": "Preserve the current 285-module raw port semantics and frozen 2-SM/1-cluster/8-warp-slot/32-lane hierarchy unless a versioned architecture decision changes them. Controlled source-parameter edits are authorized only when idea/source/manifests are updated together and compile, split-generation, per-module hash integrity, full-filelist Verilator lint and C++ model build all pass before atomic projection replacement. Manual generated-SV mutation is prohibited."
+    },
+    "dram_blackbox": {
+      "rtl_root": "designs/gpgpu_chiplets/rtl/dram",
+      "modification_authority": "full project-owned RTL/behavioral blackbox refactor allowed",
+      "legacy_inputs": [
+        "DRAM_AXI_VIP.sv",
+        "existing two-bank wrapper RTL",
+        "DRAM_AXI_VIP_config.json",
+        "tb_DRAM_AXI_VIP.sv"
+      ],
+      "legacy_authority": "none; old 256 MiB banks and fixed 50/20-cycle values are migration inputs only",
+      "frozen_architecture": {
+        "stack_count": 1,
+        "data_die_count": 4,
+        "base_interface_die_count": 1,
+        "capacity_mib": 1024,
+        "capacity_per_data_die_mib": 256,
+        "lockstep_banks_per_selected_layer_group_gang": 8,
+        "bank_contribution_width_bits": 128,
+        "bank_groups_per_data_die": 2,
+        "banks_per_group": 8,
+        "banks_per_data_die": 16,
+        "total_banks": 64,
+        "logical_tsv_payload_bits": 1024,
+        "logical_ecc_check_bits": 72,
+        "axi_beat_bytes": 128,
+        "aligned_beat_gang_identity": "{dpa[8:7], dpa[9]}",
+        "byte_address_bank_identity": "{dpa[8:7], dpa[9], dpa[6:4]}"
+      },
+      "synthesis_boundary": "dram_stack_controller and digital ECC/RAS logic are current ASAP7 targets; future DFT shells enter the synthesis boundary only after insertion/configuration evidence, while storage arrays, base/data-die physical behavior and TSV/package models remain blackboxes",
+      "change_rule": "implementation parameters and modules may be refined only under the corrected 4-data-die plus base/interface, 64-bank, 8-bank-gang striping, ECC-validity and model-only contract; any frozen geometry or interface change requires a new architecture profile"
+    }
+  },
+  "topology": {
+    "system_top": "gpgpu_chiplet_top",
+    "top_level_functional_clock_inputs": [
+      "clk_sys",
+      "clk_gpgpu",
+      "clk_mem",
+      "clk_hipi"
+    ],
+    "top_level_ancillary_clock_inputs": [
+      "ref_clk"
+    ],
+    "asynchronous_por_input": "por_n",
+    "internal_functional_reset_trees": [
+      "rst_sys_n",
+      "rst_gpgpu_n",
+      "rst_mem_n",
+      "rst_hipi_n"
+    ],
+    "clock_reset_manager_role": "reset sequencing, clock-health status and leaf-gating policy; does not generate the four 500 MHz primary roots",
+    "logic_die_count": 1,
+    "compute_subsystem_count": 1,
+    "compute_subsystem_0": "GPGPU frozen reuse via gpgpu_subsystem_wrapper",
+    "interconnect": {
+      "data_fabric": {
+        "name": "axi_mem_fabric_2m1s",
+        "protocol": "AXI4",
+        "shape": "2 masters x 1 slave",
+        "data_width": 1024,
+        "address_width": 64,
+        "downstream_id_width": 8,
+        "masters": [
+          "gpgpu_memory_adapter_axi4",
+          "hipi_bulk_adapter_axi4"
+        ],
+        "slave": "dram_stack_controller",
+        "arbitration": "independent AR/AW two-requester round-robin; service occurs within two eligible grant opportunities, excluding downstream stalls, unavailable resources and an unfinished W owner",
+        "write_channel_ownership": "one active W burst globally; accepted AW records owner and expected beats; central W accepts only that owner through expected WLAST; W-before-AW is legal and may be backpressured; the W owner releases at the expected WLAST handshake while the ID slot remains through B handshake",
+        "response_routing": "BID/RID plus valid transaction context and disjoint ID pools; same-ID ordered, different-ID burst completion reorder allowed, R beat interleaving disabled; stale/unexpected/cross-master response is fatal",
+        "decode_error_write_policy": "consume every expected W beat; emit one DECERR only for an address decode miss and one SLVERR for a decoded policy/shape/target fault; never orphan W or issue early B",
+        "timing_rule": "no input-to-output combinational path; project-owned skid/register slices are budgeted and reflected in latency/reset/system-watchdog accounting"
+      },
+      "control_fabric": {
+        "name": "axil_ctrl_fabric_1m2s",
+        "protocol": "AXI4-Lite",
+        "shape": "1 master x 2 slaves",
+        "data_width": 32,
+        "address_width": 64,
+        "master": "lifecycle_authorized_hipi_or_sysdbg_control_ingress",
+        "slaves": [
+          "gpgpu_command_csr_adapter",
+          "system_csr"
+        ],
+        "independence_rule": "control/status availability must not depend on DRAM/data-fabric progress",
+        "outstanding_policy": "one globally accepted operation; no simultaneous read and write outstanding; AW/W half transaction counts as active",
+        "ingress_ownership": "exactly one HIPI-or-SYSDBG owner and epoch; SYSDBG is present only in TEST or explicitly authorized DEV, LOCKED grants no JTAG bus ownership, and ownership changes only when no AW/W half transaction, R/B response or pending side effect remains",
+        "page_decode": "full 64-bit ADDRMAP_V1 decode precedes page-relative generated register decode; pa[63:32] must be zero, pa[31:16] must be 0x4000 and pa[15:12] must be 0..4; no low-page-only or 32-bit-truncated alias",
+        "page_owners": {
+          "0x0000000040000000..0x0000000040000fff": "system_csr identity/capability",
+          "0x0000000040001000..0x0000000040001fff": "gpgpu_command_csr_adapter launch/doorbell",
+          "0x0000000040002000..0x0000000040002fff": "system_csr completion/first-fault/ownership",
+          "0x0000000040003000..0x0000000040003fff": "system_csr activity/control/status",
+          "0x0000000040004000..0x0000000040004fff": "system_csr RAS/audit/performance snapshot"
+        },
+        "register_profile": "32-bit little-endian, 4-byte aligned; SystemRDL owns relative offsets/access/reset/side effects; WO pulse, W1C, doorbell, action and snapshot trigger require full WSTRB; 64-bit records use coherent LO/HI snapshot",
+        "error_policy": "unknown page or unimplemented offset returns DECERR; decoded unauthorized, unaligned, read-only-write, invalid value/state or unsupported WSTRB returns SLVERR with no mutation; doorbell and side-effect registers require full WSTRB",
+        "jtag_policy": "SYSDBG_ACCESS is TEST or explicitly authorized DEV only and cannot bypass decode/register policy or rely on AxPROT alone; LOCKED generates no AXI request, while optional SAFE_STATUS is a TAP-local read-only coherent snapshot with no bus ownership or side effect"
+      }
+    },
+    "d2d": "HIPI AXI-only profile under GB/T 46280.1-.3-2025 plus selected GB/T 46280.5-2025 2.5D PHY; no alternate transport, fallback or host attach",
+    "host": "external host CPU / runtime / driver / reference model; optional Spike-based software model is not an architecture requirement; no on-die host CPU",
+    "memory_model": "software-managed non-coherent accelerator-local memory",
+    "dram_target": "one modeled 3D DRAM stack with one base/interface die plus four 256 MiB data dies, 1 GiB total and 64 banks, connected through a project-defined 1024-bit wide-TSV command/data/status boundary",
+    "test_target": "separate package TAP/boundary scan, optional allowlisted SYSDBG, segmented instrument access, evidence-sized logic scan/OCC/ATPG, per-instance memory test, provider-driven multidie access and HIPI PHY test profiles; no scan/FPP width, chain topology, coverage target, PRBS polynomial, lane repair or compliance claim is frozen without collateral",
+    "deliverable": "no tapeout; synthesis, P&R, DRC/LVS, GDSII and timing/area/power reports through the Cadence flow"
+  },
+  "baseline_address_and_host_contract": {
+    "address_translation": "none; no IOVA, page tables, ASID/PASID or IOTLB behavior",
+    "address_profile": "ADDRMAP_V1",
+    "gpgpu_mapping": "the frozen GPU emits a 32-bit raw byte address, not a 32-bit DPA; accept only raw[31:30]==0 after opcode/size/mask, 128-byte alignment, full-line region and DEVICE_OWNED buffer checks, then issue system_pa={34'b0,raw[29:0]}; no runtime gpgpu_mem_window_base or truncation",
+    "local_lds": "[0x70000000,0x70020000) terminates in the core shared-memory path and is neither DPA nor system PA; observation at external raw A is a fatal integration fault",
+    "access_control": "reset-default-deny fixed address firewall opened only after compatibility, activity-state and modeled policy checks; software cannot rewrite base, limit or page owner",
+    "host_transfer": "HIPI endpoint issues explicit AXI reads/writes to fixed DRAM apertures; no autonomous DMA engine",
+    "command_abi": "one versioned shadow launch descriptor with 15 configurable current-use core fields plus four constant-zero ports, one atomic doorbell commit into an immutable active snapshot, one completion/first-fault record and one active launch",
+    "start_pc_policy": "4-byte aligned and within the current launch kernel-text suballocation in the runtime-metadata DPA region",
+    "descriptor_atomicity": "doorbell acceptance is the only commit point; torn descriptor, duplicate doorbell, busy-time active-field mutation and stale completion fail closed",
+    "completion_mode": "polling-first; optional single IRQ only",
+    "buffer_ownership_states": [
+      "HOST_OWNED",
+      "DEVICE_OWNED",
+      "RESULT_READY"
+    ],
+    "ownership_rule": "HIPI bulk reads and writes to a DEVICE_OWNED buffer are rejected; normal RESULT_READY requires matching WG-ID/launch-sequence completion plus drained contexts; a fatal GPGPU fault invalidates the launch and requires downstream drain, epoch quarantine and core reset before diagnostic-only visibility",
+    "deferred": [
+      "queue rings and multi-queue scheduling",
+      "multi-context or preemption",
+      "MSI/MSI-X",
+      "full IOMMU/PASID/SVM/page-fault replay"
+    ]
+  },
+  "address_map_and_system_control_contract": {
+    "status": "architecture-selected; generated artifacts, controller/CSR RTL, formal and Verilator evidence remain open",
+    "profile_id": "ADDRMAP_V1",
+    "system_pa_bits": 64,
+    "address_unit": "byte",
+    "range_convention": "half-open [base,end); 2^64 is represented by an explicit top-of-address-space sentinel, never by end_exclusive=0xffffffffffffffff",
+    "endianness": "32-bit system registers are little-endian; this is a project EEI contract",
+    "apertures": [
+      {
+        "name": "dram",
+        "base_hex": "0x0000000000000000",
+        "end_exclusive_hex": "0x0000000040000000",
+        "size_bytes": 1073741824,
+        "fabric": "AXI4 data",
+        "target": "dram_stack_controller",
+        "policy": "generated DRAM region plus ownership plus lifecycle gate"
+      },
+      {
+        "name": "identity_capability",
+        "base_hex": "0x0000000040000000",
+        "end_exclusive_hex": "0x0000000040001000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control",
+        "target": "system_csr"
+      },
+      {
+        "name": "gpgpu_launch_doorbell",
+        "base_hex": "0x0000000040001000",
+        "end_exclusive_hex": "0x0000000040002000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control",
+        "target": "gpgpu_command_csr_adapter"
+      },
+      {
+        "name": "completion_first_fault_ownership",
+        "base_hex": "0x0000000040002000",
+        "end_exclusive_hex": "0x0000000040003000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control",
+        "target": "system_csr"
+      },
+      {
+        "name": "system_control_status",
+        "base_hex": "0x0000000040003000",
+        "end_exclusive_hex": "0x0000000040004000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control",
+        "target": "system_csr"
+      },
+      {
+        "name": "ras_audit_performance",
+        "base_hex": "0x0000000040004000",
+        "end_exclusive_hex": "0x0000000040005000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control",
+        "target": "system_csr"
+      },
+      {
+        "name": "upper_default_deny_hole",
+        "base_hex": "0x0000000040005000",
+        "top_of_address_space": true,
+        "fabric": "none",
+        "target": "none",
+        "policy": "DECERR and first-fault/audit; no side effect"
+      }
+    ],
+    "authority_split": {
+      "arch_spec/ID/address_map.yaml": "sole owner of PA width, absolute aperture/page base and size, target owner, initiator policy, holes and profile ID",
+      "arch_spec/REG/system_registers.rdl": "sole owner of page-relative register offsets, fields, access, reset, hardware updates and side effects",
+      "combined_generation": "links page bindings and emits RTL decode constants, software headers, RAL and Markdown; overlap, orphan, duplicate absolute authority or manual decode fails G2/G4"
+    },
+    "range_arithmetic": "use at least 65-bit addition for AxADDR+burst_bytes and descriptor base+size/base+stride*count; reject carry, 4 KiB crossing, aperture/region/ownership-buffer crossing, underflow and alignment errors before target issue",
+    "initiator_routing": {
+      "gpgpu_raw": "A32 raw byte address -> checked DPA30 -> zero-extended PA64; DRAM only; no control page access",
+      "hipi_bulk": "validated PA64; DRAM only; one HOST_OWNED or permitted RESULT_READY buffer per transaction",
+      "hipi_or_sysdbg_control": "five control pages only under one owner/epoch; SYSDBG is TEST/authorized DEV allowlisted access, LOCKED has no bus ownership, TAP-local SAFE_STATUS has no AXI path, and handover occurs only at full quiescence",
+      "system_controller": "direct local control/status interfaces only; no AXI memory master, DMA or DRAM backdoor"
+    },
+    "register_semantics": {
+      "access_classes": "RO/RW/WO-write-pulse/W1C-ACK/hardware-sticky/snapshot are explicit SystemRDL properties",
+      "reserved_and_unmapped": "reserved fields in an implemented register read zero and ignore writes; an unimplemented offset or page returns DECERR",
+      "known_target_illegal": "invalid write, enum, state, authorization, alignment or strobe returns SLVERR and causes no mutation",
+      "side_effect": "AW/W must pair under one owner/epoch and pass full decode, strobe, authorization, state and value checks; each accepted event occurs at most once",
+      "disruptive_action": "retrain/reset/reinitialize executes only after the terminal BVALID/BREADY handshake; a stalled B leaves the action pending but unexecuted",
+      "counter": "implemented wrapper/system counters are 64-bit saturating; all-ones remains saturated and sets overflow sticky; no clear-on-read",
+      "snapshot": "64-bit and multi-domain records use sequence-correlated coherent capture; LO/HI remain stable until the next accepted snapshot or authorized release",
+      "irq": "optional level output derived from completion, first-fault and implemented RAS pending sources; source-specific ACK/clear is authoritative and polling remains normative"
+    },
+    "system_controller": {
+      "execution_model": "synthesizable fixed-function FSM/sequencer in clk_sys with no instruction fetch, firmware/program memory, stack, AXI data master, DMA or hidden memory access",
+      "activity_states": [
+        "RESET",
+        "EARLY_MGMT",
+        "INITIALIZING",
+        "OPERATIONAL",
+        "DEGRADED",
+        "RECOVERY"
+      ],
+      "state_separation": "security lifecycle, system activity and HIPI link/link-power states remain independent; S_ERR/FAIL_STOP/BOOT_READY are causes or status, not competing enums",
+      "entry_to_operational": "compatibility pass, fixed ADDRMAP_V1 identity self-check, DRAM data/check validity, wrapper/core release completion and absence of fatal cause atomically enable fixed apertures and doorbell",
+      "fatal_transition": "latch first-fault, close launch/new bulk, drain or quarantine contexts, preserve management if its clocked path remains operational and enter RECOVERY",
+      "recovery": "versioned authorized request plus matching sequence/epoch, quiescence/drain and source-specific guards; no implicit launch retry; failed recovery remains fail-closed and requests higher-level reset",
+      "outputs": "policy-gated release/reset, launch/bulk/firewall enable, DRAM init/reinit, GPGPU scoped recovery, HIPI retrain, snapshot, IRQ/alert and status; never raw software clocks/resets or writable map values"
+    },
+    "error_classification": {
+      "DECERR": "well-formed transaction has no decoded aperture/page/register offset",
+      "SLVERR": "known target rejects shape, value, state, strobe, authorization, ownership or target service",
+      "pre_axi_gpgpu_failure": "raw high bits, LDS leak, unsupported raw shape or DPA/buffer range failure latches wrapper first-fault and issues no AXI transaction",
+      "malformed_protocol": "isolate/fail-stop; normal response is not guaranteed when legal completion is impossible"
+    },
+    "removed_false_capabilities": [
+      "runtime gpgpu_mem_window_base or programmable aperture base/limit",
+      "writable ASID/GDS fields",
+      "raw tied-zero instruction counters",
+      "generic poison counters",
+      "runtime lane-repair mask",
+      "AXI protocol-timeout counter",
+      "software-writable clock frequency/root, lifecycle or raw reset"
+    ],
+    "verification": [
+      "one-hot full-width target decode and no high-prefix or page-only alias",
+      "65-bit no-wrap arithmetic at first byte, last byte, exact end and carry boundaries",
+      "GPU high-bit, LDS-leak, last-line, region and ownership negative tests",
+      "all AXI4-Lite AW/W ordering, WSTRB, reserved/unmapped, side-effect and stalled-response cases",
+      "six-state legal/illegal transitions, disruptive-action-after-B and duplicate-sequence exactly-once",
+      "coherent CDC snapshot/mailbox sequence, epoch, reset and stale-event quarantine",
+      "Verilator+C++, SystemVerilog assertions and formal apps only; cocotb prohibited"
+    ],
+    "informative_audit": "designs/gpgpu_chiplets/idea/14-address-map-and-system-control-audit-and-closure-plan.md"
+  },
+  "hipi_baseline_profile": {
+    "standard_series": [
+      "GB/T 46280.1-2025 general",
+      "GB/T 46280.2-2025 protocol layer",
+      "GB/T 46280.3-2025 data link layer",
+      "GB/T 46280.4-2025 2D physical layer",
+      "GB/T 46280.5-2025 2.5D physical layer"
+    ],
+    "standard_status": "GB/T 46280.1-.5-2025 are current recommended national standards published 2025-08-19 and effective 2026-03-01; official metadata is verified, while final clause/table text remains an evidence blocker",
+    "source_authority": {
+      "official_metadata": "authoritative for number, title and status",
+      "authorized_final_text": "TBD-blocking for bit-exact P2/P3/P5 clause and table provenance",
+      "official_p3_public_draft": "provisional corroboration only; not final compliance authority",
+      "courseware": "internal-courseware orientation and implementation examples only",
+      "project_wiki": "secondary synthesis and retrieval guide; cannot override formal text"
+    },
+    "selected_profile_status": "architecture-selected-with-clause-and-implementation-blockers",
+    "selected_profile": {
+      "protocol_mode": "AXI only; HAI and product custom data paths disabled",
+      "standard_side_axi_data_bits": 128,
+      "standard_side_axi_data_bits_status": "selected-with-final-clause-evidence-blocker",
+      "packet_bits": 256,
+      "packet_bits_status": "selected-with-final-clause-evidence-blocker",
+      "cn_mapping": {
+        "0": "padding",
+        "1": "AW",
+        "2": "AR",
+        "3": "WDATA",
+        "4": "RDATA",
+        "5": "WRSP"
+      },
+      "cn_mapping_status": "selected-with-final-clause-evidence-blocker",
+      "paif_bits": "TBD-blocking: OI-HIPI-002",
+      "paif_ready_semantics": "1 means backpressure/pause; 0 means no backpressure",
+      "paif_ready_semantics_status": "provisional P3 draft extraction; final table evidence required",
+      "flit_payload_bytes": "TBD-blocking: OI-HIPI-002; draft payload options are 16/32/48/60 bytes",
+      "flit_field_model": "provisional 5-bit Header plus selected Payload plus 11-bit Tail; payload bytes are not total Flit bytes",
+      "reliability": "CRC9 plus standard pointer/window ARQ selected; ECC10/FEC disabled and unadvertised",
+      "crc9_polynomial_hex": "0x119",
+      "crc9_polynomial": "x^9 + x^5 + x^4 + x + 1",
+      "crc9_seed": "all ones recommended by provisional P3 draft; final text and golden-vector evidence required",
+      "arq_replay_semantics": "on CRC or TYPE error the receiver enters discard mode and requests a pointer; the sender replays all buffered data from that pointer through the buffered write frontier and ends with Done; PAIF observes one ordered delivery",
+      "arq_timeout_max_ns": 500,
+      "arq_timeout_status": "provisional P3 draft reference maximum; final-clause evidence required",
+      "arq_max_negotiations": 3,
+      "arq_max_negotiations_semantics": "maximum consecutive negotiations in one ARQ process, not per-Flit retransmission count",
+      "arq_tx_num": "TBD-blocking: OI-HIPI-003; both endpoints must match",
+      "arq_det_num": "TBD-blocking: OI-HIPI-003; both endpoints must match",
+      "arq_replay_buffer_depth": "TBD-blocking: OI-HIPI-003; must cover link processing latency and selected bandwidth",
+      "physical_part": "GB/T 46280.5-2025 2.5D",
+      "signaling": "NRZ selected behavioral target; source-synchronous details require final P5 evidence",
+      "tx_lanes": "TBD-blocking: OI-HIPI-004",
+      "rx_lanes": "TBD-blocking: OI-HIPI-004",
+      "data_io_per_lane": "TBD-blocking: OI-HIPI-004",
+      "repair_io_per_lane": "TBD-blocking: OI-HIPI-004",
+      "io_rate_gbps": "TBD-blocking: OI-HIPI-004",
+      "raw_bandwidth_each_direction_gbyte_per_s": "TBD-blocking: derive from selected lane/IO/rate profile",
+      "link_digital_clock_mhz": 500,
+      "paif_ideal_payload_gbyte_per_s": "TBD-blocking: derive from selected PAIF width and measured valid/backpressure",
+      "cpif_profile": "TBD-blocking: OI-HIPI-002",
+      "sideband": "TBD-blocking: OI-HIPI-004; serial/parallel mode, frequency and timing require final P5 plus implementation evidence",
+      "phy_forwarded_recovered_clock_mhz": "TBD-blocking: OI-HIPI-004; derive from modulation, line rate and edge convention",
+      "phy_forwarded_recovered_clock_mode": "behavioral PHY/package blackbox only after profile closure",
+      "recovered_clock_loss_rule": "RX recovered clock may stop during reset/link-down/retrain/fatal; isolation, fault latch, reset assertion and retrain request shall not depend on its edges",
+      "elastic_deskew_blockers": "source/destination ppm, wander, SSC, CDR lock/de-lock, lane skew, deskew window, FIFO depth, overflow/underflow and detection latency remain TBD-blocking: OI-HIPI-004",
+      "packet_flit_credit": "disabled; enabling requires a new implementation-profile revision and deadlock proof",
+      "udi": "disabled and unadvertised",
+      "link_power": "U0 only; U1/U2 disabled and unadvertised",
+      "protocol_remote_loopback": "disabled and unadvertised in baseline; enabling requires a new OI-DFT-006 profile, security review and endpoint behavior evidence"
+    },
+    "frozen_policy": [
+      "HIPI only",
+      "four project traffic classes that do not redefine standard CN/VC",
+      "bulk/control split",
+      "link-local sideband before data-lane training",
+      "two-stage link-profile then in-band software compatibility fail closed",
+      "GPGPU-to-DRAM is an explicit non-path",
+      "management/RAS retain independent progress",
+      "no project transport sequence or other custom field in standard Packet/Flit payload"
+    ],
+    "unresolved_implementation_parameters": [
+      "authorized final P2/P3/P5 clause and table provenance",
+      "PAIF width and Packet slots, selected Flit payload, CPIF parallelization and serialization",
+      "ARQ replay-buffer depth, ARQ_TX_NUM, ARQ_DET_NUM, timeout and pointer/wrap implementation",
+      "lane/macro/data-IO/repair-IO/line-rate profile",
+      "sideband serial/parallel mode, frequency, packet/gap timing and power budget",
+      "forwarded/recovered clock derived from selected line rate",
+      "macro/bump/clock/power-ground map",
+      "package SI/PI and effective payload bandwidth evidence",
+      "optional test/debug capability implementation and evidence"
+    ],
+    "project_traffic_classes": [
+      "TC_CTRL",
+      "TC_WR",
+      "TC_RD",
+      "TC_RAS"
+    ],
+    "traffic_class_rule": "TC names are endpoint scheduler classes; selected wire encoding remains AXI CN 1..5 subject to final-clause evidence; Packet/Flit credit is disabled",
+    "control_ras_progress": "TC_CTRL and TC_RAS retain independent queue/progress under TC_WR/TC_RD saturation",
+    "bulk_mapping": "TC_WR and TC_RD terminate in the HIPI bulk AXI4 adapter",
+    "control_mapping": "TC_CTRL terminates in the in-band HIPI AXI4-Lite control adapter after U0 service; TC_RAS uses link-local sideband events plus privileged in-band CSR detail when available",
+    "explicit_non_path": "GPGPU-to-DRAM traffic never traverses HIPI; stacked-memory TSV traffic is outside HIPI scope",
+    "replay_side_effect_rule": "standard link ARQ remains below PAIF and must not duplicate delivery; no custom sequence is inserted into Packet/Flit payload; software retries and duplicate doorbells use AXI acceptance/order plus ABI launch_sequence and atomic completion correlation"
+  },
+  "top_level_interface_inventory_contract": {
+    "required_fields": [
+      "name_or_bundle",
+      "protocol",
+      "direction",
+      "data_address_id_width",
+      "clock",
+      "reset",
+      "owner",
+      "implementation_status",
+      "evidence_status",
+      "tbd_owner_and_close_condition"
+    ],
+    "baseline_interfaces": [
+      "four independent 500 MHz functional roots clk_sys/clk_gpgpu/clk_mem/clk_hipi under sole CLKPLAN_F0_500; the 25 MHz reference and JTAG/scan profiles are separate; HIPI sideband and PHY forwarded/recovered clocks remain profile-derived blockers; physical source/PLL/phase relation remains evidence-gated",
+      "por_n asynchronous active-low input",
+      "project-owned rst_sys_n/rst_gpgpu_n/rst_mem_n/rst_hipi_n with asynchronous assertion and local synchronous release plus a wrapper-generated active-high synchronous GPU.reset",
+      "HIPI 2.5D NRZ AXI-profile external bundle with PAIF/Flit/CPIF/lane/rate/sideband/clock/package values gated by OI-HIPI-001..006",
+      "package JTAG TCK/TMS/TDI/TDO with explicit TDO output-enable ownership; TRST_n presence remains TBD-blocking until package/pad/TAP evidence",
+      "dedicated DFT test_mode/scan_clk/scan_enable/compressed-scan-I/O/OCC/memory-instrument bundle; every width, partition, chain, compression and pin-mux value remains evidence-sized under OI-DFT-003",
+      "project-defined logical DRAM wide-TSV 1024-bit payload, 128-bit mask and command/tag/status bundle; physical serial/FPP/TSV test access is a separate provider/package blocker and is not derived from logical width",
+      "optional single IRQ/status output"
+    ],
+    "generation_rule": "unresolved HIPI or TSV electrical width references open_item_ledger.yaml and cannot be invented by PRD/MAS/RTL generation"
+  },
+  "static_access_matrix": {
+    "gpgpu_memory_adapter": "DRAM aperture only",
+    "hipi_bulk_adapter": "lifecycle-allowed DRAM host aperture only",
+    "hipi_or_sysdbg_control": "GPGPU command CSR and system CSR only; SYSDBG is TEST/authorized DEV allowlist access, LOCKED has no bus request, and TAP-local SAFE_STATUS is outside AXI",
+    "local_system_controller": "direct local-control ownership; not a general AXI master",
+    "unknown_or_overlap": "unknown decode returns DECERR; decoded overlap, policy, shape or disabled-target fault returns SLVERR plus first-fault; no decode-priority alias"
+  },
+  "adapter_transaction_contract": {
+    "gpgpu_raw_source_width": 16,
+    "gpgpu_outstanding_limit": 16,
+    "gpgpu_downstream_axi_ids": "0x00..0x0F",
+    "hipi_bulk_outstanding_limit": 8,
+    "hipi_downstream_axi_ids": "0x10..0x17",
+    "unused_axi_ids": "0x18..0xFF; illegal in baseline",
+    "gpgpu_transfer_policy": "candidate one 128-byte AXI beat per accepted line request with ARLEN/AWLEN=0, ARSIZE/AWSIZE=7 and WLAST=1; raw opcode/address/size/mask semantics require directed-RTL truth-table closure before G4 and raw size is never copied to AxSIZE",
+    "internal_axi_max_beats": 16,
+    "internal_axi_max_bytes": 2048,
+    "hipi_standard_side_axi_beat_bytes": 16,
+    "hipi_standard_side_axi_beats": "8..128 in multiples of 8; selected-with-final-clause-evidence-blocker",
+    "hipi_width_conversion_ratio": 8,
+    "hipi_bulk_burst_rule": "standard side AxSIZE=4 and 8..128 beats map byte-exactly to internal AxSIZE=7 and 1..16 beats; INCR only, 128-byte aligned, full write strobe, at most 2 KiB and never cross 4 KiB, DRAM aperture or ownership-buffer boundary",
+    "write_channel_ownership": "one active W burst globally; AW handshake allocates owner and expected beats; central W accepts only that owner through expected WLAST; W-before-AW is legal and may be backpressured; no cross-master write-data interleaving",
+    "response_routing": "BID/RID must match a live owner/context in the source-specific ID pool; same-ID ordered, cross-ID burst completion reorder allowed, no R beat interleaving; stale/unexpected response is fatal",
+    "denied_write_policy": "consume all expected W beats, then emit exactly one DECERR for decode miss or SLVERR for decoded policy/shape/target fault plus first-fault",
+    "timing_rule": "no input-to-output combinational path; register/skid stages reference wide_datapath_pipeline_budget.yaml",
+    "id_rule": "preserve full raw source/tag in scoreboard; each numeric downstream ID has at most one live transaction across read and write combined; no truncation, alias or reuse before terminal response",
+    "gpgpu_error_rule": "raw D has no error bit; AXI error latches first-fault, invalidates the launch, blocks new launch/raw acceptance, drains project-owned contexts, quarantines stale responses by epoch and synchronously resets the core; never fabricate a successful D response",
+    "reset_rule": "stop allocation and isolate; drain or bounded-fail project-owned contexts; epoch-quarantine every late response before synchronous GPU core reset"
+  },
+  "axi_architecture_contract": {
+    "status": "architecture-selected; RTL, formal, Verilator and performance evidence remain open",
+    "normative_markdown": [
+      "designs/gpgpu_chiplets/idea/01-product-scope-and-compute-architecture.md",
+      "designs/gpgpu_chiplets/idea/02-hipi-interconnect-and-host-contract.md",
+      "designs/gpgpu_chiplets/idea/03-memory-and-dram-architecture.md",
+      "designs/gpgpu_chiplets/idea/05-clock-reset-power-and-physical-closure.md",
+      "designs/gpgpu_chiplets/idea/07-requirements-artifacts-gates-and-risks.md"
+    ],
+    "informative_audit": "designs/gpgpu_chiplets/idea/13-axi-architecture-audit-and-closure-plan.md",
+    "external_authority": {
+      "protocol": "Arm AMBA AXI and ACE Protocol Specification IHI 0022H, Part A AXI4 and Part B AXI4-Lite",
+      "assertion_reference": "Arm AMBA 4 AXI4 Protocol Assertions User Guide DUI 0534B",
+      "engineering_cross_checks": [
+        "AMD PG059 AXI Interconnect Width Conversion",
+        "AMD PG059 AXI Interconnect Clock Conversion",
+        "AMD PG276 AXI Considerations for ECC partial-write RMW"
+      ],
+      "precedence": "Arm defines protocol legality; project may only restrict the supported subset; vendor documents are engineering references and do not prove implementation"
+    },
+    "full_axi_data_profile": {
+      "protocol": "AXI4",
+      "topology": "2 masters x 1 slave",
+      "clock_domain": "clk_mem",
+      "data_bits": 1024,
+      "address_bits": 64,
+      "address_semantics": "byte addressed",
+      "id_bits": 8,
+      "write_strobe_bits": 128,
+      "legal_burst": "INCR only",
+      "legal_internal_size_encoding": 7,
+      "legal_internal_beat_bytes": 128,
+      "legal_internal_beats_min": 1,
+      "legal_internal_beats_max": 16,
+      "legal_internal_bytes_max": 2048,
+      "start_alignment_bytes": 128,
+      "boundaries": [
+        "4 KiB",
+        "DRAM aperture",
+        "generated region",
+        "ownership buffer"
+      ],
+      "unsupported": [
+        "FIXED",
+        "WRAP",
+        "narrow transfer",
+        "unaligned transfer",
+        "exclusive or locked access",
+        "AXI5 atomic, barrier or cache-maintenance operation",
+        "USER signaling"
+      ]
+    },
+    "attribute_profile": {
+      "AxCACHE": "4'b0010 Normal Non-cacheable Non-bufferable; project permits only intra-transaction width conversion and forbids cross-transaction write merging, prefetch and intermediate early response",
+      "gpgpu_AxPROT": "3'b001 privileged, secure-label, data",
+      "hipi_bulk_AxPROT": "3'b010 unprivileged, nonsecure-label, data",
+      "AxPROT_security_rule": "project-local label only; ingress identity, lifecycle, address window and buffer ownership are authorization authority; no TrustZone or product-security claim",
+      "AxLOCK": 0,
+      "AxQOS": 0,
+      "AxREGION": 0,
+      "AxUSER_width": 0,
+      "EXOKAY_generated": false
+    },
+    "id_and_ordering": {
+      "gpgpu_ids": "0x00..0x0F",
+      "hipi_ids": "0x10..0x17",
+      "illegal_ids": "0x18..0xFF",
+      "live_context_limit": "one live transaction per numeric ID across read and write combined",
+      "total_live_contexts": 24,
+      "same_id": "request and response order preserved",
+      "different_id": "complete bursts may finish in a different order when address, RMW and maintenance hazards permit",
+      "read_write": "no implicit ordering; a dependency waits for terminal response or an explicit project fence",
+      "read_beat_interleaving": false,
+      "read_service_rule": "after starting one RID burst, service it through RLAST before another RID"
+    },
+    "write_channels": {
+      "manager_dependency": "AWVALID and WVALID never wait for AWREADY or WREADY; payload remains stable while stalled",
+      "relative_arrival": "W can appear before, with or after AW; W-before-AW is not a protocol error",
+      "subordinate_ready": "the subordinate may wait for VALID before READY and central WREADY may remain low until an AW owner exists",
+      "active_write_data_bursts_global": 1,
+      "aw_acceptance_preconditions": [
+        "no active W owner",
+        "legal unused ID slot",
+        "transaction or error-sink resource available",
+        "response capacity available",
+        "interface epoch enabled"
+      ],
+      "aw_context": [
+        "owner",
+        "ID and preserved source tag",
+        "address and attributes",
+        "expected beats AWLEN+1",
+        "epoch and fault context"
+      ],
+      "w_acceptance": "only the active owner advances at central ingress; different masters never interleave write data",
+      "wlast": "must handshake exactly on the expected final beat; early, missing or late WLAST is a manager protocol violation",
+      "owner_release": "release W owner at expected WLAST handshake; keep transaction ID slot until B handshake",
+      "b_generation": "exactly one B after accepted AW, every expected W beat and logical commit or determined failure; BVALID never waits for BREADY and remains stable under stall",
+      "all_zero_wstrb": "legal no-op that completes normally after address/policy checks; no RMW and no data/check/valid modification",
+      "partial_wstrb": "GPGPU allowlisted masks use slice-level atomic ECC RMW; HIPI bulk partial strobe is rejected with SLVERR after consuming the source write"
+    },
+    "read_channels": {
+      "ar_acceptance": "allocate legal ID/expected-beat/owner/epoch context",
+      "r_generation": "RVALID follows an accepted AR, never waits for RREADY and remains stable under stall",
+      "beat_count": "exactly ARLEN+1 beats and RLAST only on the final beat",
+      "error_completion": "an error never truncates the burst; every required beat is returned with an error response as applicable",
+      "context_release": "terminal RVALID/RREADY/RLAST handshake"
+    },
+    "response_and_fault_map": {
+      "OKAY": "successful supported transaction, including a legal all-zero-strobe no-op",
+      "SLVERR": [
+        "decoded target rejects unsupported size, burst, alignment, attribute or WSTRB",
+        "lifecycle, firewall or ownership denies a known target",
+        "target disabled, initializing or powered-down in the project state model",
+        "DRAM, ECC, invalid-data, RMW, refresh, thermal or service failure"
+      ],
+      "DECERR": "no subordinate decodes the address or the generated map marks a decode hole",
+      "EXOKAY": "never generated because exclusive accesses are unsupported",
+      "diagnostic_rule": "external RESP is not a detailed fault code; retain decode, policy, shape, target and memory causes in first-fault status",
+      "malformed_manager": "VALID instability, illegal ID reuse, bad WLAST or unexpected response can be impossible to complete legally; isolate and fail-stop/reset rather than synthesize early B or short R"
+    },
+    "hipi_width_conversion": {
+      "status": "project-selected-with-final-HIPI-clause-evidence-blocker",
+      "standard_side_data_bits": 128,
+      "standard_side_beat_bytes": 16,
+      "standard_side_size_encoding": 4,
+      "standard_side_beats_min": 8,
+      "standard_side_beats_max": 128,
+      "standard_side_beats_multiple": 8,
+      "internal_side_data_bits": 1024,
+      "internal_side_beat_bytes": 128,
+      "internal_side_size_encoding": 7,
+      "internal_side_beats_min": 1,
+      "internal_side_beats_max": 16,
+      "ratio": 8,
+      "alignment_bytes": 128,
+      "write": "pack eight source beats and byte strobes in ascending byte-address order into one internal beat; source full-strobe only; source and internal LAST appear only at their respective transaction final beat",
+      "read": "serialize each internal beat into eight source beats in ascending byte-address order; replicate each internal RRESP across its eight source beats and assert source RLAST only at transaction end",
+      "write_response": "one source transaction maps to one internal transaction and one B; source B follows internal B, never source packing or AW acceptance",
+      "rejected_without_internal_issue": [
+        "source address not 128-byte aligned",
+        "source beat count not a multiple of eight",
+        "source transaction below 128 bytes or above 2048 bytes",
+        "source partial write strobe",
+        "unsupported final HIPI profile attribute"
+      ],
+      "deferred": "partial-line conversion, unaligned conversion and one-source-to-multiple-internal-burst segmentation require a new profile with response aggregation and verification"
+    },
+    "axi4_lite_control_profile": {
+      "protocol": "AXI4-Lite",
+      "data_bits": 32,
+      "address_bits": 64,
+      "id_present": false,
+      "accepted_operations_global": 1,
+      "simultaneous_read_write_outstanding": false,
+      "posted_write": false,
+      "aw_w": "arrive independently and pair only within the same ingress owner and reset epoch",
+      "quiescent": "no AW-only, W-only, paired write awaiting B, read awaiting R or stalled response",
+      "handover": "HIPI and SYSDBG ownership changes only at quiescence; LOCKED never enters the owner set; TAP reset cannot abort an operation already accepted in clk_sys",
+      "alignment": "32-bit word aligned",
+      "wstrb": "generated SystemRDL defines legal byte enables; doorbell and side-effect registers require 4'b1111",
+      "decode_miss": "DECERR",
+      "known_target_fault": "SLVERR for unauthorized, unaligned, read-only write or unsupported strobe",
+      "authorization": "owner, lifecycle and address policy; AxPROT alone is insufficient",
+      "response": "R/B VALID and payload remain stable until READY"
+    },
+    "cdc_reset_watchdog": {
+      "cdc": "per-channel asynchronous FIFOs are legal only with channel order, payload stability, ID, beat count, owner association and reset epoch preserved; destination logic handles arbitrary AW/W skew",
+      "reset": "block allocation, isolate and drain before local reset; accepted context never enters a new epoch; late response is quarantined/fatal",
+      "axi_protocol_timeout_exists": false,
+      "watchdog": "system policy only; legal SLVERR completion requires every AXI channel obligation to remain satisfiable",
+      "forbidden_watchdog_actions": [
+        "B before accepted expected WLAST",
+        "truncated R burst",
+        "ID reuse before terminal handshake",
+        "fabricated successful raw GPGPU D response"
+      ]
+    },
+    "progress_contract": {
+      "ar_aw_fairness": "with both requesters continuously valid and the target/resources eligible, round-robin grants each within two eligible opportunities",
+      "w_owner_stall": "blocks later writes but must not block independently serviceable reads",
+      "formal_assumptions": [
+        "a project-owned manager eventually supplies every W beat after its AW is accepted",
+        "a requester that asserts RREADY or BREADY may stall but eventually accepts a response for liveness proofs",
+        "the DRAM controller eventually returns or escalates an admitted operation under its named model assumptions",
+        "reset and isolation are not asserted forever in an operational liveness proof"
+      ]
+    },
+    "verification_contract": {
+      "tools": "Verilator plus C++, SystemVerilog assertions and formal apps; cocotb is prohibited",
+      "required_scenarios": [
+        "five-channel VALID/READY dependency and stalled-payload stability",
+        "W-before-AW, AW-before-W, simultaneous arrival and arbitrary per-channel stalls",
+        "one-active-W, WLAST early/missing/late and no synthetic completion",
+        "ID pool, one-live-per-ID across read/write, same-ID order and cross-ID burst completion reorder",
+        "complete read error bursts, exactly one B and DECERR versus SLVERR mapping",
+        "all-zero, full and partial WSTRB with ECC RMW",
+        "HIPI 8-to-1 byte, strobe, LAST, ID and RESP conversion",
+        "AXI4-Lite half transactions, one operation, quiescent HIPI/SYSDBG handover, LOCKED zero-bus-request and TAP-reset-before/after-acceptance",
+        "reset, clock loss, CDC backpressure and stale epoch in every transaction phase",
+        "opportunity fairness and watchdog no-early-B/no-short-R"
+      ]
+    }
+  },
+  "memory_interface_contract": {
+    "name": "project-defined wide-TSV DRAM native interface",
+    "semantics": [
+      "command",
+      "write_data",
+      "write_check",
+      "read_data",
+      "read_check",
+      "status",
+      "refresh_power_ras_abstraction"
+    ],
+    "standards_compliance_claim": "none",
+    "explicit_non_claims": [
+      "JEDEC HBM compliance",
+      "JEDEC Wide I/O compliance",
+      "real TSV PHY implementation",
+      "physical DRAM/base-die clock or strobe equivalence to clk_mem"
+    ],
+    "clocking_boundary": "clk_mem=500 MHz drives the logic controller and deterministic behavioral model only; base/data-die source-synchronous clock/strobe, training, deskew, jitter and inter-die timing remain package-PHY blockers",
+    "rtl_modification_authority": "all modules and parameters under rtl/dram may be replaced or refactored to implement this blackbox contract",
+    "stack_geometry": {
+      "vertical_die_count_including_logic": 6,
+      "memory_stack_die_count": 5,
+      "base_interface_die_count": 1,
+      "data_die_count": 4,
+      "capacity_target_mib": 1024,
+      "capacity_per_data_die_mib": 256,
+      "lockstep_banks_per_selected_layer_group_gang": 8,
+      "bank_contribution_width_bits": 128,
+      "bank_groups_per_data_die": 2,
+      "banks_per_group": 8,
+      "banks_per_data_die": 16,
+      "total_bank_count": 64,
+      "capacity_per_bank_mib": 16,
+      "rows_per_bank": 1024,
+      "columns_per_bank": 1024,
+      "user_bytes_per_bank_contribution": 16,
+      "logical_tsv_payload_bits": 1024,
+      "logical_byte_mask_bits": 128,
+      "logical_ecc_check_bits": 72,
+      "physical_pin_count_claim": "none"
+    },
+    "address_mapping": {
+      "profile_id": "ADDRMAP_V1",
+      "system_pa_base_authority": "arch_spec/ID/address_map.yaml is the sole authority and generates DRAM_SYS_BASE=0x0000000000000000 for this profile; parameters.scala exports only the ADDRMAP_V1/profile/base mirror and must fail generation on mismatch",
+      "system_pa_range": "[0x0000000000000000,0x0000000040000000)",
+      "dpa_bits": 30,
+      "gpgpu_raw_mapping": "accept raw address[31:30]==0 only after raw shape, 128-byte alignment and whole-line DEVICE_OWNED buffer checks; system_pa={34'b0,raw_address[29:0]}",
+      "local_lds_exclusion": "[0x70000000,0x70020000) is core-local and must never reach this mapping",
+      "byte_in_beat": "dpa[6:0]",
+      "byte_in_bank_contribution": "dpa[3:0]",
+      "bank_within_group_and_beat_chunk": "dpa[6:4]; one full aligned beat traverses all eight values across base+0..127",
+      "data_die_layer": "dpa[8:7]",
+      "bank_group": "dpa[9]",
+      "column": "dpa[19:10]",
+      "row": "dpa[29:20]",
+      "aligned_beat_gang_identity": "{data_die_layer, bank_group}",
+      "byte_address_bank_identity": "{data_die_layer, bank_group, bank_within_group_and_beat_chunk}",
+      "bijection": "aligned lines: 4 layers x 2 groups x 1024 columns x 1024 rows = 2^23 unique 128-byte lines; byte lanes: 8 banks x 16 bytes; total = 1 GiB"
+    },
+    "behavioral_timing": {
+      "profile_id": "DRAM_MODEL_V0_COMPAT",
+      "profile_status": "deterministic-smoke-seed-not-product-timing",
+      "clock_mhz": 500,
+      "active_clock_plan_id": "CLKPLAN_F0_500",
+      "read_row_hit_cycles": 24,
+      "read_row_miss_cycles": 48,
+      "write_commit_cycles": 20,
+      "read_write_turnaround_cycles": 4,
+      "refresh_interval_cycles_per_layer": 3900,
+      "refresh_block_cycles": 32,
+      "scrub_issue_interval_idle_cycles_model_seed": 4096,
+      "measurement_points": {
+        "read": "accepted AR to first accepted R beat, including queue service under the named isolated profile",
+        "write": "accepted final W beat to committed write and eligible B response",
+        "turnaround": "last accepted data beat in old direction to first issued native command in new direction",
+        "refresh": "refresh issue eligibility and blocked-service interval measured per layer"
+      },
+      "axi_transaction_slots": 24,
+      "axi_max_read_transactions": 24,
+      "axi_max_write_transactions": 24,
+      "combined_read_write_context_occupancy_max": 24,
+      "axi_slot_allocation": "shared-dynamic across read/write; one live downstream transaction per numeric ID across both directions",
+      "memory_operation_queue_depth_seed": 32,
+      "read_return_buffer_depth": "TBD-blocking: OI-MEM-002",
+      "maintenance_reserve": "TBD-blocking: OI-MEM-002",
+      "internal_axi_max_burst_beats": 16,
+      "internal_axi_max_burst_bytes": 2048,
+      "write_ingress": "one active W burst globally; AW allocates owner and expected beats; W owner releases at expected WLAST while the ID slot remains until B",
+      "read_beat_interleaving": false,
+      "refresh_state": [
+        "debt",
+        "deadline",
+        "forced",
+        "overdue"
+      ],
+      "scrub_contract": "4096-cycle idle issue interval is a deterministic model seed only; product policy still requires a full-pass deadline plus bandwidth/power budget, pause/resume, progress and refresh priority",
+      "claim_boundary": "deterministic regression behavior only; not product DRAM, retention, TSV or post-route timing"
+    },
+    "ras_and_repair": {
+      "ecc": "extended-Hamming SECDED per 128-bit bank contribution, 9 check bits each and 72 check bits per 8-bank/1024-bit user payload; guarantees single-bit correction and double-bit detection only",
+      "ecc_transport": "logical native interface carries wcheck[71:0] and rcheck[71:0] separately from 1024-bit user data",
+      "all_zero_write_strobe": "legal no-op with one normal B response; no RMW and no data/check/valid modification",
+      "partial_write": "nonzero partial WSTRB requires atomic line-locked read-modify-write; old-data UE aborts without commit",
+      "initialization": "data and ECC validity must be established by zero-init with computed checks or verified preload; uninitialized reads return error",
+      "scrub": "background scrub uses a 4096-cycle idle issue model seed for deterministic regression; product acceptance remains deadline/budget-driven with progress, pause/resume and refresh precedence",
+      "uncorrectable_error": "AXI/HIPI requesters receive protocol error; frozen GPGPU requester enters wrapper fail-stop/drain/epoch-quarantine/core-reset; no faulted data becomes valid inference output",
+      "repair_resources": "modeled seeds are two spare rows per bank and one spare TSV path per slice to exercise remap, exhaustion and post-repair retest; they are not frozen product fuse/repair geometry or yield capability",
+      "repair_manifest": "optional BIRA output loaded by modeled BISR during initialization; no fuse/NVM or yield claim",
+      "first_fault_authority": "controller-local protected clk_mem state with coherent snapshot/mailbox to clk_sys; diagnostic buffer is export-only and not authoritative",
+      "integrity_scope": "data ECC does not protect command/address/tag/queue metadata; those require separate parity/ECC/duplication policy at G3",
+      "thermal": "temp_warn throttles issue rate; temp_crit blocks new allocation. AXI SLVERR is legal only with complete read beats or after expected WLAST; otherwise isolate/fail-stop/reset. GPGPU uses wrapper fail-stop/reset; management/JTAG readout is available only while its clocked path and snapshot storage remain operational, with no total-clock-loss guarantee"
+    },
+    "synthesis_boundary": "current ASAP7 implementation target includes only logic-die controller and digital ECC/RAS logic; DFT shells are architecture intent until insertion, and storage arrays plus stack/package behavior are blackboxes",
+    "technology_selection_status": "TBD-blocking for product physical claims: OI-MEM-004 and OI-PKG-*"
+  },
+  "test_architecture_contract": {
+    "evidence_and_tool_status": {
+      "current_rtl": "the frozen GPU top and current project SystemVerilog expose no implemented TAP, boundary-scan, scan, OCC, MBIST, IEEE 1687 or IEEE 1838 ports; source review is absence evidence, not a netlist DFT result",
+      "architecture_readiness": "audit-only; netlist_transform=none and manufacturing_test_claim=prohibited",
+      "production_test": "fail closed until a supported DFT engine is available; current server PATH does not expose Cadence Modus and the required status is DFT_ENGINE_UNAVAILABLE/MODUS_NOT_ON_PATH",
+      "claim_rule": "planned ports, standards references and behavioral diagnostics never imply insertion, ATPG coverage, known-good-die readiness or production-test signoff"
+    },
+    "standards_profiles": {
+      "ieee_1149_1": "IEEE 1149.1-2013 is the current published project baseline but IEEE marks it inactive-reserved; P1149.1 is an active revision project, so final TAP/BSDL claims require a version and clause review at implementation freeze",
+      "ieee_1500": "IEEE 1500-2022 may guide embedded-core wrapper and test-access integration; no compliance claim is selected",
+      "ieee_1687": "IEEE 1687-2014 and its active revision project may guide segmented on-chip instrument access; one project INSTRUMENT_ACCESS gateway is selected architecturally, with ICL/PDL deliverables still blocking",
+      "ieee_1838": "IEEE 1838-2019 is the selected reference for die-centric multidie test planning across assembly stages; wrapper/FPP/serial/provider collateral and evidence remain blocking",
+      "ieee_1149_6": "only a conditional candidate for selected differential or AC-coupled package nets; ordinary IEEE 1149.1 boundary cells must not be claimed to test unsupported high-speed HIPI nets"
+    },
+    "package_jtag": {
+      "style": "IEEE 1149.1-oriented package TAP and boundary-scan architecture; no compliance claim without final standard review, pad/cell implementation, BSDL and pattern evidence",
+      "tck_profile": {
+        "id": "JTAG_TCK_S0",
+        "nominal_mhz": 25,
+        "planning_ceiling_mhz": 50,
+        "status": "target-not-demonstrated; values are project planning points, not standard-defined rates or demonstrated device capability"
+      },
+      "pins": [
+        "TCK",
+        "TMS",
+        "TDI",
+        "TDO with explicit output-enable ownership"
+      ],
+      "trst_n": "TBD-blocking: OI-DFT-001 closes whether an asynchronous TRST_n package pin exists; five-pin JTAG is not assumed",
+      "instruction_classes": {
+        "baseline_selected": [
+          "BYPASS",
+          "IDCODE",
+          "SAMPLE_PRELOAD",
+          "EXTEST"
+        ],
+        "project_private_selected": [
+          "SYSDBG_ACCESS",
+          "INSTRUMENT_ACCESS"
+        ],
+        "optional": [
+          "SAFE_STATUS",
+          "CLAMP after pad/BSDL evidence",
+          "HIGHZ after pad/BSDL evidence"
+        ]
+      },
+      "ir_opcode_idcode": "TBD-blocking: OI-DFT-001 requires IR length, capture pattern, reset/default instruction, opcode map, IDCODE allocation/mask and reserved-opcode behavior",
+      "safe_always_available": [
+        "BYPASS",
+        "IDCODE"
+      ],
+      "safe_always_available_scope": "TAP-local only; system status is not guaranteed when source clock, snapshot storage or CDC path is unavailable",
+      "tdo_contract": "TDO changes and output-enable timing, inactive level, shared-pin behavior, pad voltage and board contention must be closed by TAP RTL, pad ring, package and STA evidence",
+      "tap_reset_contract": "Test-Logic-Reset or optional TRST_n resets TAP-local state and uncommitted request staging only; it cannot abort, time out, duplicate or fabricate completion for a request already accepted by clk_sys"
+    },
+    "safe_status": {
+      "selection": "optional minimal read-only private data register; not an AXI4-Lite gateway",
+      "transport": "one-way coherent clk_sys-to-TCK snapshot with valid, epoch and stale indication",
+      "allowed_scope": "minimal lifecycle-neutral health/identity fields approved by security review; no clear, ACK, recovery, configuration or memory access",
+      "locked_policy": "BYPASS/IDCODE remain TAP-local and optional SAFE_STATUS may be observed; LOCKED creates zero SYSDBG bus requests"
+    },
+    "system_debug": {
+      "instruction": "SYSDBG_ACCESS",
+      "availability": "TEST or explicitly authorized DEV only; unavailable in LOCKED",
+      "transport": "one-outstanding TCK-to-clk_sys asynchronous command/response bridge feeding the existing AXI4-Lite ingress only after lifecycle, allowlist and epoch checks",
+      "access_scope": "generated allowlist of system and command CSRs only; no AXI4 data-fabric selection and no arbitrary DRAM access",
+      "non_claim": "not a RISC-V JTAG DTM, DMI or Debug Module and provides no halt/resume, single-step, abstract command or system-bus memory capability",
+      "handover": "HIPI/SYSDBG ownership changes only after AW/W halves, R/B response and pending side effects are quiescent; accepted operations remain owned by clk_sys across TAP reset"
+    },
+    "instrument_access": {
+      "instruction": "INSTRUMENT_ACCESS",
+      "architecture": "one segmented gateway to independently lockable scan-control/OCC, memory-test, multidie-test and HIPI-test instruments",
+      "selection_state": "architecture-selected but unimplemented; segment topology, addressing, reset values and concurrency are TBD-blocking under OI-DFT-003",
+      "required_collateral": "versioned instrument inventory, access graph, ICL-like connectivity, PDL-like procedures, lifecycle policy, reset/clock/power dependencies and no-unintended-open-segment proof",
+      "redundancy_removed": "separate DFT_CTRL, MBIST_ACCESS, STACK_TEST_ACCESS and HIPI_TEST_ACCESS TAP instructions are not active architecture"
+    },
+    "dedicated_scan": {
+      "external_channels": "TBD-blocking: OI-DFT-003 evidence-sizes external channels and package pin sharing",
+      "partitions": "TBD-blocking: OI-DFT-003 derives partitions from clock/reset/power/floorplan/test-power and hierarchy evidence",
+      "chains_per_partition": "TBD-blocking: OI-DFT-003 derives chain count and length balance after scan replacement",
+      "compression": "TBD-blocking: OI-DFT-003 selects codec, X handling, routing and test-time trade-off after insertion feasibility",
+      "configuration_status": "no active width/partition/chain/compression seed; SCANPLAN_S0 names only a target-not-demonstrated shift-clock profile",
+      "shift_clock_profile": {
+        "planning_ceiling_mhz": 50,
+        "status": "target-not-demonstrated; final frequency requires post-insertion SDC/STA, lockup, routing, shift-power and ATE evidence"
+      },
+      "frozen_gpgpu_rule": "source RTL and public interface remain frozen, but legal internal sequential elements are not automatically excluded from synthesis-netlist scan insertion; evaluate hierarchical insertion and preserve equivalence without source edits, with explicit blackbox exclusions only where collateral or implementation prevents insertion",
+      "clock_test": "characterized project-owned ICG test force-on plus per-domain OCC launch/capture; cross-clock stitching, lockup elements, pulse count/width, reset and mode exclusivity require implementation evidence",
+      "occ_status": "architecture-only until OCC implementation, pulse-width/count, mode-exclusivity, STA and test simulation evidence",
+      "lbist": "deferred and not selected; no LBIST controller, MISR, polynomial, X bounding, power budget or coverage claim",
+      "test_exit": "destructive scan/OCC exit invalidates affected state and requires reset, CDC epoch advance, memory/link reinitialization as applicable and compatibility recheck before functional enable"
+    },
+    "fault_model_and_coverage": {
+      "planned_logic_fault_models": "stuck-at and transition ATPG are initial categories; bridging, cell-aware, path-delay or other models require library/tool/product evidence before selection",
+      "coverage_target": "TBD-blocking: OI-DFT-003 freezes acceptance only after the collapsed fault universe, detected/possibly-detected/untestable/aborted/not-observed classes and exclusions are reviewed",
+      "denominator_rule": "blackboxes, memories, analog/PHY, X sources, constraints, redundant logic and unavailable provider collateral remain explicitly classified; exclusions are never silently removed from the denominator",
+      "required_reports": "DFT DRC, scan replacement/chain balance, rule waivers, pattern count, per-model fault summary, undetected-fault analysis, X masking, shift/capture power, test time, pattern simulation and report-manifest digest"
+    },
+    "memory_test": {
+      "inventory_rule": "OI-DFT-004 classifies every storage instance as flop/CSR/small queue, synthesized memory, foundry/compiler macro, provider base-die memory or provider data-die memory before choosing scan, MBIST, repair or external/provider patterns",
+      "logic_die": "flop-based state is normally scan eligible; MBIST algorithms are selected only for identified memory implementations with valid port/clock/reset/power/collision semantics",
+      "behavioral_dram_model": "64-logical-bank and 8-bank-gang-striping diagnostics validate address decode, ECC/RMW/init/refresh/scrub/RAS behavior only and are not product MBIST or physical coverage evidence",
+      "provider_memory": "algorithm, access protocol, expected inventory, pass/fail, diagnostics, repair resources, fuse/NVM ownership and post-repair retest come from selected memory/compiler/provider collateral",
+      "repair": "no spare count, BIRA/BISR capability or repair yield is advertised until implemented collateral and repair-disabled/enabled/exhaustion/retest evidence exist"
+    },
+    "multidie_access": {
+      "reference": "IEEE 1838-2019 die-centric architecture planning; compliance is unclaimed",
+      "topology": "TBD-blocking: OI-DFT-005 selects physical serial/parallel paths and wrapper connectivity from logic/base/data-die and package-provider collateral; no fixed chain order is assumed",
+      "serial_access": "TBD-blocking: instruction/register widths, framing, reset, enumeration and bit order require provider descriptions",
+      "fpp": "TBD-blocking: width, framing, lane order, clocking and package routing are evidence-sized; no 16-bit or other seed is active",
+      "assembly_stages": [
+        "pre_bond_die",
+        "partial_stack",
+        "full_stack_pre_package",
+        "post_package",
+        "board_or_system"
+      ],
+      "missing_die_rule": "a present die may select its own wrapper bypass; a missing die cannot execute BYPASS, so partial-stack continuity requires an actually present package/base-die through path or independent access path",
+      "stage_contract": "each stage defines expected die inventory, reachability, power/clock/reset, test set, pass/fail, quarantine/binning and evidence identity"
+    },
+    "hipi_test": {
+      "static_io": "only eligible static digital package pins may use an IEEE 1149.1 boundary register after pad/cell/BSDL evidence",
+      "high_speed_io": "differential or AC-coupled HIPI nets require a selected IEEE 1149.6 profile or PHY-native test mechanism; ordinary boundary scan is not presumed sufficient",
+      "prbs_loopback": "PRBS polynomial/order, checker lock/loss behavior and local analog/digital loopbacks are TBD-blocking under OI-DFT-006; protocol and remote loopback remain disabled by default",
+      "lane_repair": "not selected and not advertised until physical lane inventory, fault isolation, remap storage, training interaction and post-repair evidence exist",
+      "protocol_error_injection": "CRC9 and pointer/window-ARQ fault injection belongs to functional HIPI verification and remains separate from manufacturing-test coverage"
+    },
+    "test_entry_exit": {
+      "entry": "authenticate lifecycle, block new functional allocation, drain or quarantine outstanding traffic, force required clocks through characterized paths, isolate unsafe outputs and record test epoch before enabling destructive instruments",
+      "exit": "disable instruments and test clocks, return TAP/instrument segments to safe state, reset affected logic, invalidate destructive-test state, advance epochs, reinitialize memory/link, rerun identity/profile/ABI compatibility and reopen the data plane only after all normal guards pass",
+      "accepted_transaction_rule": "TAP reset or instruction change never aborts an already accepted system transaction or invents AXI timeout/fatal behavior",
+      "audit": "entry, selected instrument, lifecycle/auth result, epoch, completion/failure and exit/recovery outcome are observable in the authorized audit path"
+    },
+    "lifecycle_rule": "destructive scan, OCC, memory and multidie tests are TEST-only; DEV SYSDBG requires explicit authorization; LOCKED permits TAP-local BYPASS/IDCODE and optional read-only SAFE_STATUS only, with zero JTAG system-bus ownership"
+  },
+  "compatibility_contract": {
+    "check_before_data_plane_enable": true,
+    "stage_1_link_local": "sideband validates selected physical/data-link mode, width, rate and profile before training/U0 service",
+    "stage_2_inband_software": "allowlisted AXI management aperture validates identity, architecture/profile, ABI/register-map, capability and build ID after U0 service and before command/bulk enable",
+    "stage_1_required_fields": [
+      "PACKAGE_PROFILE",
+      "PAIF_PROFILE",
+      "FLIT_PROFILE",
+      "CPIF_PROFILE",
+      "LANE_RATE_PROFILE",
+      "SIDEBAND_PROFILE"
+    ],
+    "required_fields": [
+      "VENDOR_ID",
+      "DEVICE_ID",
+      "INSTANCE_ID",
+      "REVISION_ID",
+      "ARCH_VERSION",
+      "HIPI_PROFILE_ID",
+      "PACKAGE_PROFILE",
+      "ABI_MAJOR",
+      "ABI_MINOR",
+      "REGMAP_VERSION",
+      "DESCRIPTOR_VERSION",
+      "CAPABILITY",
+      "BUILD_ID"
+    ],
+    "mismatch_policy": "link-profile mismatch blocks U0; software-profile mismatch keeps command/bulk disabled; expose cause only through the channel available at that stage",
+    "dynamic_protocol_or_topology_negotiation": false
+  },
+  "state_models": {
+    "system_controller_execution_model": "fixed-function synthesizable FSM/sequencer in clk_sys; no firmware, instruction memory, management CPU, AXI memory master, DMA or hidden DRAM access",
+    "security_lifecycle": [
+      "TEST",
+      "DEV",
+      "LOCKED"
+    ],
+    "system_activity": [
+      "RESET",
+      "EARLY_MGMT",
+      "INITIALIZING",
+      "OPERATIONAL",
+      "DEGRADED",
+      "RECOVERY"
+    ],
+    "hipi_link": [
+      "RESET",
+      "SIDEBAND_ALIVE",
+      "LINK_PROFILE_CHECK",
+      "TRAINING",
+      "U0_MGMT_SERVICE",
+      "SW_COMPAT_CHECK",
+      "READY",
+      "RETRAIN",
+      "FATAL"
+    ],
+    "hipi_link_power": [
+      "U0 baseline supported",
+      "U1 recognized but not implemented or advertised",
+      "U2 recognized but not implemented or advertised"
+    ],
+    "separation_rule": "Security lifecycle, system activity, project endpoint state and GB/T 46280 U0/U1/U2 link-power state are distinct. Link-local sideband compatibility precedes training; allowlisted in-band software compatibility follows U0 service and precedes command/bulk enable. S_ERR, FAIL_STOP and BOOT_READY are causes/status under the six-state activity model, not parallel software-visible state enums.",
+    "operational_entry_guard": "fixed ADDRMAP_V1/profile/ABI/regmap identity self-check, DRAM data/check validity, GPGPU wrapper/core release completion and no fatal cause",
+    "fatal_transition": "any non-RESET activity state enters RECOVERY after first-fault capture, closure of launch/new bulk and drain or epoch quarantine",
+    "recovery_rule": "only a versioned authorized request with matching sequence/epoch and completed source-specific guards may enter INITIALIZING; no implicit launch retry; disruptive execution begins only after terminal AXI-Lite B handshake"
+  },
+  "operational_scenarios": [
+    "cold boot, reset release, memory data/ECC initialization and profile/ABI/regmap compatibility check",
+    "model provisioning: all bulk-write B responses, provision fence/commit, byte count, model/profile/revision, region and memory/ECC validity",
+    "quiescent kernel-text update followed by exactly one wrapper-owned icache-invalidate pulse before launch",
+    "single versioned launch: shadow-to-active descriptor snapshot, sequence allocation and HOST_OWNED to DEVICE_OWNED transfer",
+    "prefill execution through the GPGPU raw adapter, source scoreboard, AXI and 8-bank-gang DRAM mapping",
+    "autoregressive decode with bounded context, KV update, deterministic greedy argmax and progress/watchdog observation",
+    "normal completion: single-entry host response capture, WG/launch-sequence correlation, context drain and RESULT_READY transition",
+    "readback fence, ownership return and host result retrieval without an on-chip cryptographic-hash claim",
+    "correctable ECC event, first-fault telemetry, scrub scheduling and continued service within the selected policy",
+    "uncorrectable memory error, protocol fault, timeout or thermal critical containment with launch closure, drain or epoch quarantine",
+    "authorized cancel/reset recovery, stale-response rejection, reinitialization and explicit relaunch",
+    "authorized TEST lifecycle entry/exit with functional quiescence, destructive-state invalidation and normal compatibility recheck"
+  ],
+  "physical_intent": {
+    "package_profile": "GB/T 46280.5-2025 2.5D NRZ behavioral target selected; GB/T 46280.4-2025 2D not selected; no physical compliance claim",
+    "hipi_physical_profile": "lane/macro/data-IO/repair-IO/line-rate/sideband mode remain TBD-blocking OI-HIPI-004 and require final P5, package, BER, bandwidth and clock/power evidence",
+    "functional_clock_architecture": "four top-level primary 500 MHz/2.0 ns inputs clk_sys/clk_gpgpu/clk_mem/clk_hipi; default asynchronous relationship retained for this revision",
+    "clock_plan_status": "CLKPLAN_F0_500 is the sole selected functional profile; 1/2 GHz digital options are evaluated-not-selected",
+    "ancillary_clock_profile": "25 MHz modeled reference/monitor input; HIPI sideband and PHY forwarded/recovered clocks are P5-derived TBD-blocking; physical DRAM/base-die/TSV clocks are package-PHY blockers; JTAG_TCK_S0 and SCANPLAN_S0 are target-not-demonstrated",
+    "clock_source_and_cts_status": "current integration uses four primary clock inputs; future PLL/glitchless-mux/deskew/CDR/PHY clock macros and CTS evidence remain TBD-blocking OI-CLK-001..006",
+    "asap7_clock_gating_evidence": "NLDM contains characterized integrated clock-gating cells with test enable, but no ICG insertion or 500 MHz closure claim exists",
+    "clock_health_and_aon_status": "modeled ref_clk-domain monitor only; no true AON power domain, independent supervisor, self-loss detection or guaranteed total-clock-loss readout",
+    "mmmc_timing_corners": [
+      "ss_0p72v_100c",
+      "tt_0p77v_25c",
+      "ff_0p88v_m40c"
+    ],
+    "mmmc_rc_caveat": "typ03 scaled QRC reused across all timing corners; no corner-specific RC variation claim",
+    "vertical_stack_order": [
+      "ASAP7 logic die",
+      "base/interface die",
+      "DRAM data die0 256 MiB",
+      "DRAM data die1 256 MiB",
+      "DRAM data die2 256 MiB",
+      "DRAM data die3 256 MiB"
+    ],
+    "package_stack_budget_required": true,
+    "package_fields_required": [
+      "stack order and orientation",
+      "coordinate origin",
+      "die outline",
+      "bump/TSV classes",
+      "keepouts",
+      "inter-die timing",
+      "SI/PI",
+      "thermal boundary conditions",
+      "mechanical assumptions"
+    ],
+    "baseline_power_states": [
+      "ON",
+      "IDLE_CLOCK_GATED"
+    ],
+    "logic_supply_domains": 1,
+    "single_supply_contract": "ON and IDLE_CLOCK_GATED are activity states under one continuously powered logic supply; no UPF power-off state, retention, isolation, level shifter, PMIC interface or on-die power-cut path exists",
+    "idle_clock_gated_policy": "four top-level roots remain running; required clock/reset/fault/refresh/training control leaves remain running; only protocol-quiescent bulk leaves may close",
+    "thermal_containment_contract": "temp_crit stops new allocation, throttles and drains or fail-stops, records first-fault and emits a bounded request/event for external-platform action; it is not an on-die emergency shutdown claim",
+    "irq_contract": "optional clk_sys-originated reset-low level-high OR of implemented pending sources; source-specific ACK/clear owns deassertion and polling remains normative",
+    "unimplemented_power_features": [
+      "power shutoff",
+      "retention",
+      "isolation domains",
+      "level shifting",
+      "PMIC or on-die power cut",
+      "runtime DVFS and live frequency switching"
+    ],
+    "cdc_rdc_matrix_required": true,
+    "selected_profile_mmmc_required": true
+  },
+  "wide_datapath_pipeline_contract": {
+    "data_width_bits": 1024,
+    "target_frequency_mhz": 500,
+    "active_clock_plan_id": "CLKPLAN_F0_500",
+    "evaluated_not_selected_frequency_mhz": [
+      1000,
+      2000
+    ],
+    "selected_ideal_peak_payload_gbytes_per_second": 64,
+    "evaluated_higher_frequency_peak_is_not_baseline_or_closure_evidence": true,
+    "required_boundaries": [
+      "raw GPGPU to memory adapter",
+      "clk_gpgpu to clk_mem dual-clock protocol FIFO",
+      "memory adapter to AXI4 data fabric",
+      "clk_hipi to clk_mem channel-complete AXI asynchronous bridge",
+      "data-fabric arbitration and owner state",
+      "data fabric to dram_stack_controller",
+      "dram_stack_controller to logical wide-TSV blackbox boundary"
+    ],
+    "allowed_structures": "project-owned skid buffers, register slices, bounded queues and protocol-aware dual-clock FIFOs outside frozen cores",
+    "prohibited": [
+      "input-to-output combinational path",
+      "unbudgeted zero-stage 1024-bit path assumption",
+      "unsynchronized multi-bit clock-domain crossing",
+      "independent AXI channel crossing without AW/W and BID/RID context preservation",
+      "frozen-core modification for timing closure"
+    ],
+    "required_budget_artifact": "designs/gpgpu_chiplets/arch_spec/SYS/wide_datapath_pipeline_budget.yaml",
+    "reconciliation": "selected-profile FIFO depth and added stages must update reset epoch, timeout, 500 MHz DRAM cycles, performance, PPA and verification evidence"
+  },
+  "open_item_ledger_contract": {
+    "artifact": "designs/gpgpu_chiplets/arch_spec/SYS/open_item_ledger.yaml",
+    "required_fields": [
+      "id_or_id_range",
+      "owner_role",
+      "close_by_gate",
+      "required_input",
+      "fail_criterion",
+      "status",
+      "evidence_path"
+    ],
+    "bare_tbd_or_empty_value_policy": "fail the relevant architecture gate",
+    "groups": [
+      {
+        "id_or_id_range": "OI-HIPI-001..006",
+        "owner_role": "d2d_architect",
+        "close_by_gate": "G2_ARCH for final-clause provenance and architecture contracts; G4_READY_FOR_RTL for every port/buffer/timeout/clock/capability value; product physical evidence gate for SI/PI/bump implementation",
+        "required_input": "authorized P2/P3/P5 final clauses and tables; PAIF/Flit/CPIF selection; CRC/ARQ golden model and replay RTT/bandwidth; lane/rate/sideband/clock profile; management/test capability; package implementation evidence",
+        "fail_criterion": "missing source provenance, courseware value frozen as authority, custom Packet/Flit field, or any unresolved value changing RTL ports, buffer depth, timeout, clock, capability or verification before G4_READY_FOR_RTL",
+        "status": "TBD-blocking",
+        "evidence_path": null
+      },
+      {
+        "id_or_id_range": "OI-CLK-001..006",
+        "owner_role": "clock_reset_owner with physical_design_owner, dft_owner, d2d_architect and package_architect",
+        "id_mapping": {
+          "OI-CLK-001": "current primary-input source/reference and future clock macro",
+          "OI-CLK-002": "clock-health monitor, AON limitation and reset-cause observability",
+          "OI-CLK-003": "ICG leaf gating, quiesce/wake, test bypass and OCC",
+          "OI-CLK-004": "CDC/RDC, MTBF inputs, reset epoch and waiver governance",
+          "OI-CLK-005": "SDC/MMMC/CTS and JTAG/scan/OCC timing evidence",
+          "OI-CLK-006": "HIPI and DRAM/package physical clock boundaries"
+        },
+        "close_by_gate": "G2_ARCH/G3_MAS for fixed domain/bridge/reset/MMMC definitions; G4_READY_FOR_RTL for RTL/port/depth-affecting values; product physical gate for real macros",
+        "required_input": "four-primary-input integration SDC and future PLL boundary; 25 MHz reference/monitor tolerance/window/loss behavior; root/control/bulk leaf ICG and wake/reset; phase/jitter/latency/skew/CTS; CDC/RDC/MTBF/waivers; JTAG/scan/OCC; resolved HIPI and DRAM physical clocks; SS/TT/FF MMMC with typ03 QRC reuse; PPA/power/thermal evidence",
+        "fail_criterion": "RTL ref-clock multiplier, double primary/generated clock definition, ownerless macro/monitor assumption, mismatched domain/reset/source, manual gate, reset release while stopped, unbudgeted CDC/MTBF/epoch, false AON/readout claim, unresolved physical clock used as a concrete constraint or runtime switching in baseline",
+        "status": "TBD-blocking",
+        "evidence_path": null
+      },
+      {
+        "id_or_id_range": "OI-MEM-001..006",
+        "owner_role": "memory_architect with interconnect_owner, ras_owner, verification_owner and package_architect",
+        "id_mapping": {
+          "OI-MEM-001": "authority/profile/schema and migration from current sparse AXI VIP without inheriting its product claims",
+          "OI-MEM-002": "AXI admission, shared slots, operation queue, read-return buffer, maintenance reserve, native tags and integrity transport",
+          "OI-MEM-003": "corrected geometry, DPA mapping, region map, global system-base ownership and exhaustive bijection",
+          "OI-MEM-004": "timing profile, refresh debt, power states, initialization/training and physical clock/PHY boundary",
+          "OI-MEM-005": "ECC/RMW/data validity, scrub deadline, first-fault, repair profile, RowHammer and metadata integrity",
+          "OI-MEM-006": "performance profiles, Verilator+C++ model diagnostics, per-instance memory-test classification, provider repair/multidie access and package evidence"
+        },
+        "close_by_gate": "G2_ARCH for authority/geometry/contracts; G3_MAS for concrete queues/ECC/init/refresh/test; G4_READY_FOR_RTL for all port/depth/behavior values; product_memory_gate for real technology",
+        "required_input": "current rtl/dram and GPGPU raw-port evidence; workload traffic traces; corrected 4-layer/64-bank mapping; AXI/ECC/RMW/init/refresh/scrub tests; physical memory/PHY/package collateral",
+        "fail_criterion": "slice-as-bank alias, duplicate system PA authority, hard 24/8 read/write partition, missing ECC check transport or valid init, non-atomic partial write, ownerless queue/scrub/physical parameter, projection drift or product claim beyond evidence",
+        "status": "TBD-blocking",
+        "evidence_path": null
+      },
+      {
+        "id_or_id_range": "OI-PKG-001..010",
+        "owner_role": "package_architect",
+        "close_by_gate": "product_physical_profile_gate",
+        "required_input": "stack, die outline, coordinate, bump/TSV, parasitic, SI/PI, thermal and mechanical collateral",
+        "fail_criterion": "package/TSV/signoff claim without selected technology and analysis",
+        "status": "TBD-blocking",
+        "evidence_path": null
+      },
+      {
+        "id_or_id_range": "OI-PERF-001..007",
+        "owner_role": "performance_owner",
+        "close_by_gate": "G2_ARCH budget definition and verification performance release",
+        "required_input": "workload manifest, trace, bytes/token, provisioning bandwidth/overhead, cold end-to-end composition/margin, timeout and utilization evidence",
+        "fail_criterion": "blank traffic value or unqualified throughput/latency claim",
+        "status": "TBD-blocking",
+        "evidence_path": null
+      },
+      {
+        "id_or_id_range": "OI-PPA-001..003",
+        "owner_role": "physical_design_owner",
+        "close_by_gate": "synthesis_entry",
+        "required_input": "ASAP7 MMMC corner, voltage and activity source",
+        "fail_criterion": "PPA closure claim without one named analysis context",
+        "status": "TBD-blocking",
+        "evidence_path": null
+      },
+      {
+        "id_or_id_range": "OI-KPI-001..002",
+        "owner_role": "performance_and_ml_validation_owner",
+        "close_by_gate": "G2_ARCH",
+        "required_input": "numerical metric absolute/relative definition and profile-specific pass/fail provenance",
+        "fail_criterion": "KPI pass/fail without profile ID, baseline hash or metric",
+        "status": "TBD-blocking",
+        "evidence_path": null
+      },
+      {
+        "id_or_id_range": "OI-SEC-001",
+        "owner_role": "security_owner",
+        "close_by_gate": "product_security_gate",
+        "required_input": "real RoT/key/crypto/credential implementation and evidence",
+        "fail_criterion": "modeled auth-result advertised as cryptographic assurance",
+        "status": "TBD-nonblocking",
+        "evidence_path": null
+      },
+      {
+        "id_or_id_range": "OI-DFT-001..008",
+        "owner_role": "dft_owner with security, clock/reset, physical/package, memory-provider, HIPI-PHY and verification owners",
+        "id_mapping": {
+          "OI-DFT-001": "TAP published-standard profile, IR/IDCODE/opcodes, TRST, pads and BSDL",
+          "OI-DFT-002": "SYSDBG/SAFE_STATUS security, lifecycle, CDC, epoch and reset semantics",
+          "OI-DFT-003": "instrument network and evidence-sized scan/OCC/ATPG/fault-denominator architecture",
+          "OI-DFT-004": "per-instance memory test, diagnosis, destructive invalidation and optional repair delivery",
+          "OI-DFT-005": "provider multidie wrappers, assembly topology, serial/FPP access and TSV tests",
+          "OI-DFT-006": "HIPI static boundary versus IEEE 1149.6 or PHY-native PRBS/loopback/lane test profile",
+          "OI-DFT-007": "shift/capture power, physical route/hold and ATE channel/memory/time/cost evidence",
+          "OI-DFT-008": "production DFT engine executable/license/version/scripts with fail-closed behavior"
+        },
+        "close_by_gate": "architecture items by G2/G3; implementation items by DFT insertion/production-test gate",
+        "required_input": "TAP/IR/IDCODE/pad/BSDL, lifecycle/SAFE_STATUS/SYSDBG CDC, instrument access description, evidence-sized scan/OCC/ATPG and fault denominator, per-instance memory classification/provider repair, assembly-stage multidie serial/FPP routes, HIPI static/high-speed test profile, test-entry/exit and report manifest",
+        "fail_criterion": "fixed seed, placeholder port, behavioral diagnostic or standards reference advertised as JTAG/DFT/IEEE 1500/1687/1838 compliance, ATPG coverage, KGD readiness or production test",
+        "status": "TBD-blocking",
+        "evidence_path": null
+      }
+    ]
+  },
+  "verification_and_traceability": {
+    "end_to_end_scenarios_required": true,
+    "requirement_traceability_required": true,
+    "trace_fields": [
+      "requirement",
+      "owning artifact",
+      "implementation object",
+      "test/assertion/report",
+      "maturity",
+      "evidence gap"
+    ],
+    "minimum_methods": [
+      "static review",
+      "protocol assertions",
+      "directed tests",
+      "scoreboard",
+      "fault injection",
+      "microbench",
+      "AW/W owner and BID/RID response-routing assertions",
+      "descriptor atomicity and duplicate-side-effect tests",
+      "HIPI final-clause provenance, 1024-to-128 width conversion, Packet/CN and PAIF backpressure assertions",
+      "HIPI CRC9 golden vectors, discard/request/ACK/pointer-window-replay/Done/retrain and PAIF single-delivery assertions",
+      "HIPI sideband versus in-band management availability and capability-negative tests",
+      "DRAM exhaustive 1 GiB line-address bijection, layer/group/bank, AXI slot/return-buffer, ECC/RMW/init, refresh/scrub and optional repair-profile tests",
+      "current 285-entry GPGPU SV filelist/hash/port/hierarchy and Scala-to-SV equivalence checks",
+      "raw GPGPU opcode/address/size/mask/D-response truth-table, AXI size=7, error-fail-stop and wrapper-counter tests",
+      "four-primary-input 500 MHz source/domain inventory, 25 MHz ancillary monitor and resolved-or-blocked HIPI/DRAM/test-clock schema checks",
+      "frozen GPGPU single-clock/R0-W0-alias/no-internal-gate scan and active-high synchronous reset-adapter tests",
+      "selected-profile structural/functional CDC/RDC, reconvergence, Gray-bus skew, MTBF inputs, async-FIFO reset epoch and owner/expiry waiver audit",
+      "root/control/bulk leaf ICG quiesce/wake, test-force-on, generated-clock, clock-stopped reset, LEC and gating/min-pulse tests",
+      "ref-domain clock-health qualification, clk_sys/ref_clk loss observability and capability-negative tests",
+      "selected-profile SDC/MMMC at ss_0p72v_100c/tt_0p77v_25c/ff_0p88v_m40c with typ03 QRC reuse, pre/post-CTS propagated clocks, exception diff, no-unconstrained-path, area, power, thermal and KPI reconciliation",
+      "JTAG TAP state/instruction/IR-IDCODE/TDO-output-enable/BSDL/lifecycle and TCK-CDC tests, including TAP reset before and after clk_sys transaction acceptance",
+      "LOCKED zero-SYSDBG-bus-request, SAFE_STATUS valid/epoch/stale and TEST/authorized-DEV allowlist/owner-handover tests",
+      "segmented INSTRUMENT_ACCESS connectivity, reset/default-lock, concurrency and procedure-description reconciliation",
+      "evidence-sized scan/OCC/ATPG DRC, chain balance, fault denominator, exclusion, X handling, power, test-time, pattern-simulation and report-digest checks",
+      "per-instance storage classification, behavioral-model versus product-memory-test separation, provider MBIST/repair/exhaustion/retest evidence",
+      "pre-bond/partial/full/post-package/board multidie inventory and reachability tests, including missing-die-no-bypass and physical through-path evidence",
+      "HIPI static boundary versus differential/AC PHY test selection, PRBS/loopback/lane-repair capability-negative and protocol-verification separation checks",
+      "test entry quiesce/isolation and destructive-test exit reset/invalidation/epoch/reinit/retrain/compatibility tests",
+      "open-item and KPI qualification schema checks",
+      "report reconciliation"
+    ]
+  },
+  "claim_evidence_boundaries": {
+    "security": "Baseline policy/auth-result model only; no real RoT, key storage, crypto or attestation claim.",
+    "jtag": "IEEE 1149.1-oriented architecture only; the 2013 edition is inactive-reserved while P1149.1 is an active revision PAR, not a published replacement. JTAG_TCK_S0 25 MHz nominal/50 MHz planning ceiling is target-not-demonstrated until TAP, pad/boundary cells, final standard review, BSDL, SDC/STA, CDC, security and patterns exist.",
+    "dft": "Architecture/test-access intent only. SCANPLAN_S0 shift<=50 MHz is a planning ceiling; channel/partition/chain/compression, coverage acceptance, memory algorithms and all production-test results are unresolved until insertion, ATPG, power/test-time, pattern simulation and report evidence exist. Modus is not currently on PATH, so production-test claims fail closed.",
+    "multidie_test": "IEEE 1838-2019 is a planning reference only until die/provider wrappers, assembly-stage access topology, serial/FPP definitions, physical through paths, procedures and evidence exist; no fixed FPP width or chain is selected, and a missing die cannot execute bypass.",
+    "dram": "Only the corrected 1 GiB logical geometry and interface behavior are architecture contracts. DRAM_MODEL_V0_COMPAT is a smoke seed, and ECC/RMW/init/refresh/scrub/RAS remain planned until implemented and verified. No real DRAM cell, retention, TSV electrical, PHY, repair-yield or memory-technology claim exists.",
+    "package": "Model-level boundary planning only until package technology and analyses exist.",
+    "clocking": "Current integration uses four top-level primary 500 MHz inputs with asynchronous-by-default relationships; 25 MHz ref_clk is ancillary and does not generate them. Frozen GPU is one logical clock with no demonstrated internal RTL gate. HIPI/DRAM physical clocks, PLL/mux/CDR/deskew, monitor/AON observability, CTS/MMMC and quantitative MTBF remain evidence-gated. 1/2 GHz options are evaluated-not-selected.",
+    "power": "Protocol-quiescent characterized-ICG leaf-clock idle only; roots and required control leaves remain running. No power-off/retention/isolation, true AON domain or runtime DVFS capability claim.",
+    "performance": "Targets are requirements, not achieved results, until reproducible traces and reports exist.",
+    "ppa": "Budgets are planning envelopes, not closure, until synthesis/P&R/power reports are reconciled."
+  },
+  "capability_advertisement_rule": "A capability bit or architecture claim may be enabled only when its implementation object and reproducible verification/report evidence exist; otherwise it remains modeled, TBD or absent.",
+  "required_architecture_artifacts": [
+    "designs/gpgpu_chiplets/arch_spec/SYS/system_architecture.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/system_operational_scenarios.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/system_activity_interface_matrix.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/chiplet_identity_and_compatibility.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/logic_die_partitioning.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/workload_target_open_llm_profiles.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/model_quantization_and_image_contract.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/model_image_manifest.schema.json",
+    "designs/gpgpu_chiplets/arch_spec/SYS/model_memory_region_map.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/llm_operator_and_execution_schedule.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/llm_acceptance_matrix.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/ventus_reuse_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/gpgpu_parameter_and_generation_provenance.json",
+    "designs/gpgpu_chiplets/arch_spec/SYS/gpgpu_subsystem_wrapper_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/gpgpu_auxiliary_port_and_completion_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/gpgpu_tl_to_axi_adapter_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/source_id_remap_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dual_axi_fabric_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/axi_channel_ownership_and_burst_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/wide_datapath_pipeline_budget.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/top_level_interface_inventory.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/traffic_matrix.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/d2d_transport_profile.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/d2d_traffic_class_and_cn_mapping.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/hipi_standard_profile_matrix.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/hipi_paif_cpif_data_type_and_width_contract.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/hipi_crc_arq_replay_profile.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/hipi_link_lifecycle_training_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/hipi_management_debug_trace_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/memory_subsystem_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dram_blackbox_model.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dram_blackbox_architecture.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dram_stack_geometry_and_address_map.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dram_timing_refresh_ras_model.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dram_stack_controller_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dram_stack_tsv_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/memory_ownership_and_firewall_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/address_map_and_system_control_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/host_runtime_abi.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/software_runtime_contract.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/provision_and_readback_fence_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/minimal_host_command_abi.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/boot_lifecycle_security.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/security_threat_model.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/fixed_function_control_resilience_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/ras_fault_containment.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dfx_test_access.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/jtag_tap_and_debug_access.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/dft_scan_atpg_mbist_plan.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/multidie_test_access_and_tsv_bist.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/test_access_port_inventory.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/package_phy_thermal_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/package_stack_budget.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/clock_domain_frequency_plan.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/clock_generation_and_test_clock_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/clock_reset_crossing_matrix.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/multiclock_mmmc_scenarios.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/power_state_table.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/power_supply_and_thermal_containment_contract.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/physical_flow_contract.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/ppa_budget.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/performance_model.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/workload_performance_budget.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/kpi_qualification.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/complexity_budget_and_phase_gates.md",
+    "designs/gpgpu_chiplets/arch_spec/SYS/open_item_ledger.yaml",
+    "designs/gpgpu_chiplets/arch_spec/SYS/requirement_traceability.yaml",
+    "designs/gpgpu_chiplets/arch_spec/ID/address_map.yaml",
+    "designs/gpgpu_chiplets/arch_spec/ID/interrupt_map.yaml",
+    "designs/gpgpu_chiplets/arch_spec/ID/requester_id_map.yaml",
+    "designs/gpgpu_chiplets/arch_spec/ID/chiplet_id_map.yaml",
+    "designs/gpgpu_chiplets/arch_spec/ID/error_code.yaml",
+    "designs/gpgpu_chiplets/arch_spec/REG/system_registers.rdl"
+  ],
+  "banned_baseline_scope": [
+    "separate Compute Chiplet 0/N abstraction, second compute subsystem, peer mesh or compute-to-compute path",
+    "NPU / Tensor tile / replaceable compute tile",
+    "independent SRAM/cache chiplet",
+    "independent memory/IO hub chiplet",
+    "on-die host CPU or on-die OS/runtime",
+    "non-HIPI D2D or host attach using UCIe, BoW, AIB, CHI C2C, CXL or PCIe",
+    "custom project sequence or other project field inserted into the selected standard HIPI Packet/Flit payload",
+    "treating courseware PAIF/Flit/lane/IO/rate/sideband/clock examples as frozen standard or product capability",
+    "coherent shared memory / snoop / directory / host cache home / shared page table",
+    "full IOMMU / PASID / SVM / demand paging / page-fault replay",
+    "cross-host coherent atomics",
+    "multi-queue, preemptive or complex hardware scheduler",
+    "real 3D TSV PHY, JEDEC HBM PHY or claimed HBM/Wide I/O compliance",
+    "runtime DVFS, live clock switching, software-writable frequency, clock-plan strap/selector, synthesizable ref_clk multiplier, ordinary-logic clock mux, clock-and-enable gating, or any functional frequency other than the selected four-domain 500 MHz profile",
+    "full public-key secure-boot crypto or product-grade RMA lifecycle",
+    "full UVM environment",
+    "exposing DRAM blackbox backdoor tasks as product ABI",
+    "manual mutation of generated GPGPU SystemVerilog, unversioned parameter overrides, or source changes that bypass joint idea/profile review and compile/generation/hash/lint/C++-model gates",
+    "any DRAM model change that violates the 4-data-die plus base/interface-die, 1 GiB, 64-bank or model-only contract",
+    "destructive scan/OCC/memory/multidie test outside TEST lifecycle, or SYSDBG outside TEST/explicitly authorized DEV",
+    "LOCKED JTAG system-bus ownership, SAFE_STATUS side effects, or a TAP reset that aborts an accepted system transaction",
+    "claiming IEEE 1149.1, IEEE 1500, IEEE 1687, IEEE 1838, ATPG coverage, memory repair, HIPI lane repair or known-good-die readiness from placeholder ports, behavioral diagnostics or unexecuted tools"
+  ],
+  "assumptions": [
+    "The current 285-module raw GPU remains an inner instance of gpgpu_subsystem_wrapper. Server Chisel/parameters.scala is source authority; the gate-passed generated SV plus source/module/generation/verification manifests is the integration-instance projection. It has one logical functional clock, R0/W0 are local aliases, reset is active-high synchronous and no internal RTL clock gate is demonstrated.",
+    "Baseline receives four independent 500 MHz primary functional clock inputs under sole CLKPLAN_F0_500. The 25 MHz ref_clk is ancillary reference/monitor input and does not generate them. JTAG_TCK_S0 25 MHz nominal/50 MHz planning ceiling and SCANPLAN_S0 shift<=50 MHz planning ceiling are target-not-demonstrated; HIPI and DRAM physical clocks remain blockers; 1/2 GHz options are evaluated-not-selected.",
+    "All functional clock roots are asynchronous by default even at the same nominal frequency; every protocol crossing uses an explicit bridge and every reset releases synchronously in its local domain.",
+    "AXI4 bulk data and AXI4-Lite control are separate physical fabrics; the former is 1024-bit 2M x 1S and the latter is 32-bit 1M x 2S.",
+    "AXI4 W may appear before AW. The project accepts one active W burst globally: AW allocates owner and expected beats, central W accepts only that owner through expected WLAST, the W owner then releases while the numeric ID remains live through B, and BID/RID route only through live context. Same-ID is ordered, cross-ID complete bursts may reorder, and R beats do not interleave.",
+    "por_n is the only asynchronous top-level POR input; project-owned internal reset trees assert asynchronously and release to a qualified running local root/control leaf, while the wrapper drives the frozen GPU active-high synchronous reset; TAP/test resets have separate scope.",
+    "Four root inputs and required control leaves remain running in IDLE_CLOCK_GATED; only protocol-quiescent characterized-ICG leaves may close, and no true AON monitor/reset-cause retention claim exists.",
+    "The 80 mm2 / 20000 mW hard budgets and 72 mm2 / 18000 mW implementation targets are authoritative planning envelopes, not achieved PPA.",
+    "The DRAM blackbox uses one base/interface die plus four 256 MiB data dies and 64 banks. Every aligned 128-byte beat selects one layer/group gang and stripes eight 128-bit/16-byte contributions across its eight banks. Legacy VIP parameters may be replaced, while ECC/RMW/init/refresh/scrub implementation and physical memory remain evidence-gated.",
+    "HIPI uses an AXI-only selected 128-bit-unit/256-bit-Packet/CN profile subject to final-clause evidence, CRC9 plus standard pointer/window ARQ, ECC10/FEC disabled, U0-only and a GB/T 46280.5 2.5D NRZ behavioral target. PAIF/Flit/CPIF/lane/rate/sideband/clock values remain blockers, and project TC names do not redefine CN/VC.",
+    "Package TAP/boundary scan, optional SYSDBG, segmented instrument access, evidence-sized scan/OCC/ATPG, per-instance memory test, provider-driven multidie access and HIPI PHY test are separate paths under one lifecycle policy. No active scan/FPP/coverage/PRBS product claim exists; DRAM repair values in parameters.scala are model-only seeds.",
+    "LOCKED has no JTAG system-bus owner; TAP-local BYPASS/IDCODE and optional read-only SAFE_STATUS do not issue AXI requests. SYSDBG is a project allowlisted CSR gateway in TEST/authorized DEV and is not RISC-V DTM/DMI/DM.",
+    "A frozen GPGPU source interface does not automatically exclude legal internal sequential elements from synthesis-netlist scan insertion; source edits remain prohibited and any true blackbox exclusion requires explicit collateral and coverage classification.",
+    "Doorbell acceptance atomically snapshots shadow descriptor fields; HIPI bulk access to DEVICE_OWNED is denied; normal completion matches WG ID/launch sequence, while fatal GPGPU memory faults use wrapper fail-stop/drain/epoch-quarantine/core-reset rather than raw poison.",
+    "P1 10 token/s, 5000 ms warm TTFT and 1.0 percent maximum relative perplexity degradation remain target-not-demonstrated and require plan-tagged KPI profiles and reproducible evidence.",
+    "Real memory technology/PHY, package analyses, product RoT/crypto, JTAG/DFT implementation/coverage and power-shutoff collateral remain evidence-gated and must not be inferred."
+  ],
+  "workload_model_memory_profile": {
+    "schema_version": 3,
+    "profile_id": "gpgpu-chiplets-smollm2-360m-w8-fp32-mem1g4h-v3",
+    "dram_profile_id": "MEM1G_4H",
+    "ventus_source_commit": "681172541a8a34ffb43c483a19c075acbc11a4eb",
+    "build_flavor": "rtl-regression",
+    "clock_mhz": 500,
+    "clock_plan_id": "CLKPLAN_F0_500",
+    "clock_domain_frequencies_mhz": {
+      "clk_sys": 500,
+      "clk_gpgpu": 500,
+      "clk_mem": 500,
+      "clk_hipi": 500
+    },
+    "ancillary_clock_profile": {
+      "ref_clk_mhz": 25,
+      "ref_clk_role": "ancillary reference and modeled clock-health monitor input",
+      "clk_hipi_sideband": "TBD-blocking: OI-HIPI-004",
+      "hipi_phy_forwarded_recovered": "TBD-blocking: OI-HIPI-004",
+      "dram_physical_clocking": "TBD-blocking: memory/package PHY profile",
+      "jtag_tck_profile_id": "JTAG_TCK_S0",
+      "jtag_tck_nominal": 25,
+      "jtag_tck_planning_ceiling": 50,
+      "jtag_tck_status": "target-not-demonstrated; not a device capability",
+      "scan_profile_id": "SCANPLAN_S0",
+      "scan_shift_planning_ceiling": 50,
+      "scan_shift_status": "target-not-demonstrated; post-insertion evidence-sized"
+    },
+    "evaluated_not_selected_clock_plan_ids": [
+      "CLKPLAN_F1_1000",
+      "CLKPLAN_F2_2000"
+    ],
+    "clock_plan_status": "finalized; 1/2 GHz digital options require a new architecture/profile revision and are not build options",
+    "execution": {
+      "execution_stage": "inference",
+      "execution_mode": "batch1-device-local-forward-only-autoregressive",
+      "batch_size": 1,
+      "active_sequence_count": 1,
+      "sampling": "greedy-argmax",
+      "training_enabled": false,
+      "fine_tuning_enabled": false,
+      "multi_request_serving_enabled": false,
+      "p0": {
+        "model": "karpathy/tinyllamas/stories15M.bin",
+        "revision": "0bd21da7698eaf29a0d7de3992de8a46ef624add",
+        "trainable_parameters": 15191712,
+        "checkpoint_bytes": 60816028,
+        "precision": "FP32 weights/activations/KV/accumulation",
+        "context_tokens": 256,
+        "benchmark_prompt_tokens": 128,
+        "max_new_tokens": 128,
+        "warm_ttft_ms_max": 200,
+        "decode_tps_min": 100,
+        "provision_only_ms_max": 100,
+        "provision_only_min_payload_gbytes_per_second_without_overhead": 0.60816028,
+        "cold_e2e_ms_max": "TBD-blocking: OI-PERF-007",
+        "purpose": "functional-golden"
+      },
+      "p1": {
+        "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+        "architecture": "LlamaForCausalLM",
+        "parameters": 361821120,
+        "layers": 32,
+        "hidden_size": 960,
+        "intermediate_size": 2560,
+        "attention_heads": 15,
+        "kv_heads": 5,
+        "head_dim": 64,
+        "vocab_size": 49152,
+        "official_max_context_tokens": 8192,
+        "project_context_tokens": 1024,
+        "benchmark_prompt_tokens": 256,
+        "max_new_tokens": 256,
+        "warm_ttft_ms_max": 5000,
+        "decode_tps_min": 10,
+        "median_itl_ms_max": 100,
+        "p95_itl_ms_max": 150,
+        "provision_only_ms_max": 1000,
+        "provision_only_min_payload_gbytes_per_second_without_overhead": 0.38461824,
+        "cold_e2e_ms_max": "TBD-blocking: OI-PERF-007",
+        "purpose": "architecture-target"
+      },
+      "quantization": {
+        "target": "matmul-and-tied-embedding-weights-only",
+        "format": "symmetric-signed-int8-per-output-row-group64",
+        "range": [
+          -127,
+          127
+        ],
+        "zero_point": 0,
+        "group_size": 64,
+        "scale": "FP32 per group",
+        "rounding": "round-to-nearest-even",
+        "quantized_matmul_weight_count": 361758720,
+        "fp32_non_matmul_parameter_count": 62400,
+        "fp32_scale_count": 5652480,
+        "packed_weight_image_bytes": 384618240,
+        "full_fp32_model_bytes": 1447284480,
+        "activation": "FP32",
+        "kv_cache": "FP32",
+        "accumulation": "FP32",
+        "native_int8_execution": false,
+        "full_fp32_weight_mirror_in_device_dram": false
+      },
+      "evaluation": {
+        "dataset": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "config": "wikitext-2-raw-v1",
+        "split": "validation",
+        "token_count": 262144,
+        "block_tokens": 1024,
+        "quantized_perplexity_relative_increase_percent_max": 1.0
+      },
+      "measurement": {
+        "warmup_runs": 5,
+        "measured_runs": 30,
+        "report": "TTFT, ITL and decode TPS with profile/model/build/prompt/output/sampling metadata",
+        "status": "target-not-demonstrated"
+      }
+    },
+    "memory_regions": {
+      "weight": {
+        "offset": "0x00000000",
+        "size_mib": 416
+      },
+      "kv": {
+        "offset": "0x1A000000",
+        "size_mib": 96,
+        "required_bytes": 83886080
+      },
+      "activation_workspace": {
+        "offset": "0x20000000",
+        "size_mib": 192
+      },
+      "token_io": {
+        "offset": "0x2C000000",
+        "size_mib": 16
+      },
+      "runtime_metadata": {
+        "offset": "0x2D000000",
+        "size_mib": 16,
+        "responsibility": "descriptors, tables, revision manifests and the current-launch kernel-text suballocation; START_PC is 4-byte aligned and range-checked against that authorized suballocation"
+      },
+      "diagnostic_buffer": {
+        "offset": "0x2E000000",
+        "size_mib": 32,
+        "first_fault_authority": false
+      },
+      "reserved_guard": {
+        "offset": "0x30000000",
+        "size_mib": 256
+      },
+      "end_exclusive": "0x40000000",
+      "total_mib": 1024
+    },
+    "dram_runtime": {
+      "active_clock_plan_id": "CLKPLAN_F0_500",
+      "axi_transaction_slots_shared": 24,
+      "axi_max_read_transactions": 24,
+      "axi_max_write_transactions": 24,
+      "combined_read_write_context_occupancy_max": 24,
+      "hard_read_write_partition": false,
+      "memory_operation_queue_depth_seed": 32,
+      "scrub_issue_interval_idle_cycles_model_seed": 4096,
+      "modeled_spare_rows_per_bank": 2,
+      "modeled_spare_tsv_paths_per_slice": 1,
+      "model_seed_values_are_product_capabilities": false,
+      "read_return_buffer_depth": "TBD-blocking: OI-MEM-002",
+      "maintenance_reserve": "TBD-blocking: OI-MEM-002",
+      "maximum_axi_burst_beats": 16,
+      "maximum_axi_burst_bytes": 2048,
+      "axi_boundary_bytes": 4096,
+      "mem_seq_read_sustained_user_payload_gb_per_second_min": 38.4,
+      "sustained_target_scope": "MEM-SEQ-RD only: aligned full-line INCR, initialized, no injected fault or thermal throttle, 64-bank coverage and refresh overhead reported",
+      "separate_profiles_required": [
+        "MEM-SEQ-WR",
+        "MEM-MIXED",
+        "MEM-RANDOM",
+        "MEM-PARTIAL-RMW",
+        "MEM-RAS-THERMAL"
+      ],
+      "ideal_peak_payload_gb_per_second": 64,
+      "higher_frequency_sustained_targets": "not part of this architecture revision"
+    },
+    "core": {
+      "sm": 2,
+      "clusters": 1,
+      "warps_per_sm": 8,
+      "threads_per_warp": 32,
+      "issue_width": 1,
+      "register_banks": 4,
+      "shared_memory_kib_per_sm": 128,
+      "l2_total_kib": 128,
+      "mmu_enabled": false,
+      "core_rearchitecture": "not part of profile v3; requires a versioned architecture decision, parameter/source change, software/PPA impact review and full regeneration",
+      "instance_evidence": "current 285-module SystemVerilog tree and elaborated hierarchy",
+      "raw_instruction_counters": "present as outputs but tied zero in current GPU.sv",
+      "raw_cycle_count": "20-bit input used for trace; wrapper supplies the low 20 bits of an epoch-local protected 64-bit cycle counter",
+      "icache_invalidate": "wrapper emits exactly one synchronous pulse only after kernel-text writes are fenced, the affected execution context is quiescent and no launch is active",
+      "host_completion": "single-entry capture slot accepts io_host_rsp exactly once, correlates WG ID and active launch sequence, and exposes RESULT_READY only after related contexts drain",
+      "raw_instruction_counter_capability": false
+    },
+    "software_runtime_deliverables": {
+      "model_converter": "versioned P0/P1 converter with deterministic layout and CPU reference",
+      "image_builder": "versioned image builder plus model_image_manifest.schema.json and trusted build provenance",
+      "device_software": "Ventus/OpenCL kernels, execution schedule, host driver/runtime and capability query",
+      "verification": "CPU numerical reference, ordering litmus and reproducible performance harness",
+      "on_chip_cryptographic_hash_engine": false
+    },
+    "generation_provenance": {
+      "source_authority": "/home/s8/Babel/ventus-gpgpu/ventus/src/top/parameters.scala and elaborated Chisel dependency closure",
+      "required_identity": "Git HEAD plus dirty-source status/diff hashes, every resolved source-input SHA-256 and Chisel/Scala/Mill/Java/Verilator/Make versions",
+      "required_projection_manifests": [
+        "module_manifest.json",
+        "source_manifest.json",
+        "generation_manifest.json",
+        "verification_manifest.json"
+      ],
+      "atomic_install_only_after": "Scala compile, split-Verilog partition integrity, exact per-module hash verification, full-filelist Verilator lint/elaboration and compiled C++ model backend",
+      "manual_generated_sv_edit": false,
+      "cocotb_used": false
+    },
+    "authority_document": "designs/gpgpu_chiplets/idea/llm-workload-dram-ventus-fixed-profile.md",
+    "integration_instance_source": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/gpgpu",
+    "parameter_regeneration_source": "/home/s8/Babel/ventus-gpgpu/ventus/src/top/parameters.scala",
+    "generated_projection_source": "/home/s8/Babel/ventus-gpgpu/rtl"
+  }
+}

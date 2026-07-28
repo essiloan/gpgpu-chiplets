@@ -1,0 +1,45 @@
+{
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784956044",
+  "rtl_candidate_id": "RTL-C-0031",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "verif_candidate_id": "VER-c31-run-1784956044",
+  "stage": "test_package_self_test",
+  "backend": "oss-native-sim-timing",
+  "top": "tb_clk_rst_mgr",
+  "filelist": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CLK/sim_work/wp_clk_combined.f",
+  "runner": ".claude/scripts/rtl_job_runner.py",
+  "runner_config": "job_runner_self_test.json",
+  "runner_status": "pass",
+  "compile_rc": 0,
+  "sim_rc": 0,
+  "runner_envelope_rc": 0,
+  "timed_out": false,
+  "duration_s": 9.745,
+  "markers": {
+    "begin_count": 17,
+    "end_count": 17,
+    "check_total": 48,
+    "check_pass": 48,
+    "check_fail": 0,
+    "suite_verdict": "PASS",
+    "test_ids": [
+      "T-CLK-001","T-CLK-002","T-CLK-003","T-CLK-004","T-CLK-005","T-CLK-006","T-CLK-007",
+      "T-CLK-008","T-CLK-009","T-CLK-010","T-CLK-011","T-CLK-012","T-CLK-013","T-CLK-014",
+      "T-CLK-015","T-CLK-016","T-CLK-017"
+    ],
+    "failed_checks": []
+  },
+  "coverage_summary": {
+    "line_pct": 87.7,
+    "branch_pct": 78.8,
+    "toggle_pct": 35.9,
+    "line_ratio": "107/122",
+    "branch_ratio": "82/104",
+    "toggle_ratio": "531/1480",
+    "coverage_dat_sha256": "02bcda1e25d7c55b4f68e55759b92b8d4b7c9a440296b85eacbb6715e0d2eabe",
+    "coverage_dat_path": "designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CLK/sim_work/coverage.dat"
+  },
+  "verdict": "pass",
+  "verdict_note": "All tests PASS, all checks PASS, coverage.dat produced. status=partial at the package level (see verif_test_package_report.json) due to toggle<TIER_P gate + 3 open questions -- but the LOCAL SELF-TEST itself is a clean pass (rc=0, no marker failures)."
+}

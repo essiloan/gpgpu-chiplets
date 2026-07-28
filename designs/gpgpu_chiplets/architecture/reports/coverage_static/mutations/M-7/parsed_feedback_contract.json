@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "parsed_coverage_feedback_contract",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "round": "coverage-contract-adjudication-successor",
+  "source": ".handoff/verification-blocked.md + verification/runs/run-1784211569/coverage/*",
+  "rtl_candidate_id": "RTL-C-0009",
+  "arch_release_id": "ARCH-R-0002",
+  "arch_candidate_id": "ARCH-C-0005",
+  "verif_candidate_id": "VER-C-DF47904FF3DC",
+  "requirement_authority": "SYS-001..081 (MECE, sum=81)",
+  "rtl_manifest": "304 = 285 frozen GPGPU + 19 project RTL",
+  "closed_dimensions": {
+    "formal": "9/9 PROVEN, 0 CEX, bound+fresh to RTL-C-0009 (reused)",
+    "dynamic_functional": "50/50 tests PASS across 6 WP + 6 E2E"
+  },
+  "sole_blocking_dimension": "coverage (line/branch/toggle system targets 90/80/70 unmet)",
+  "coverage_state": {
+    "basis_canonical": "per-WP-sum (gen B)",
+    "line": {
+      "num": 706,
+      "den": 907,
+      "pct": 77.8,
+      "target": 90,
+      "met": false
+    },
+    "branch": {
+      "num": 789,
+      "den": 1148,
+      "pct": 68.7,
+      "target": 80,
+      "met": false
+    },
+    "toggle": {
+      "num": 13187,
+      "den": 45636,
+      "pct": 28.9,
+      "target": 70,
+      "met": false
+    },
+    "expr": {
+      "num": 1069,
+      "den": 1489,
+      "pct": 71.8,
+      "target": null,
+      "met": null
+    }
+  },
+  "authorized_exclusion_this_round": "M15 store_q.data/.check non-synth scaffolding ONLY — removes 0 toggle points (eligible==raw)",
+  "executable_obligations": [
+    {
+      "id": "COV-OBL-1",
+      "obligation": "establish a coverage scope/eligibility contract as a NEW system-authority fact-class",
+      "owner": "bba-arch-system"
+    },
+    {
+      "id": "COV-OBL-2",
+      "obligation": "reconcile the two denominator generations (gen-A 888/1144 stale vs gen-B 907/1148 final) to ONE canonical basis",
+      "owner": "bba-arch-system"
+    },
+    {
+      "id": "COV-OBL-3",
+      "obligation": "decide tiered signoff targets for frozen-IP/behavioral vs project-synth RTL (requires user authorization — see user_decisions_required)",
+      "owner": "user->bba-arch-system"
+    }
+  ],
+  "freezes_at": "IDEA_CONTRACT_FROZEN (this worker); downstream dispatch = wp-coverage-scope -> static-gate -> review; stop at ARCH user gate; NO promote"
+}

@@ -1,0 +1,16 @@
+{"ok": false, "stage": "compile", "rc": 2, "log": "verilator_compile.log"}
+{
+  "ok": true,
+  "stage": "run",
+  "compile_rc": 0,
+  "run_rc": 0,
+  "verilator_binary": "/home/s8/.local/bin/verilator",
+  "verilator_coverage_binary": "/home/s8/.local/bin/verilator_coverage",
+  "test_begin_count": 2,
+  "pass_count": 1,
+  "fail_count": 0,
+  "coverage_data_present": false,
+  "markers_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-DRAM/data/markers.txt",
+  "compile_log": "report/verilator_compile.log",
+  "run_log": "report/verilator_run.log"
+}

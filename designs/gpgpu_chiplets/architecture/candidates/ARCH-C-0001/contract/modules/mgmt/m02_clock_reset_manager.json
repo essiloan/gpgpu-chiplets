@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "module_id": "M02",
+  "module_name": "clock_reset_manager",
+  "package_id": "wp-module-contracts-mgmt",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "role": "4-domain clock generation status, reset sequencing, epoch 16-bit broadcast to 14 consumers",
+  "parent": "M01",
+  "domain": "clk_sys",
+  "ports": [
+    {"name": "clk_sys", "direction": "input", "width": 1, "domain": "clk_sys", "protocol": "clock"},
+    {"name": "rst_sys_n", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "reset"},
+    {"name": "rst_gpgpu_n", "direction": "output", "width": 1, "domain": "clk_gpgpu", "protocol": "reset"},
+    {"name": "rst_mem_n", "direction": "output", "width": 1, "domain": "clk_mem", "protocol": "reset"},
+    {"name": "rst_hipi_n", "direction": "output", "width": 1, "domain": "clk_hipi", "protocol": "reset"},
+    {"name": "por_n", "direction": "input", "width": 1, "domain": "async", "protocol": "reset"},
+    {"name": "ref_clk", "direction": "input", "width": 1, "domain": "ref_clk", "protocol": "clock"},
+    {"name": "clk_sys_qualified", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "status"},
+    {"name": "clk_gpgpu_qualified", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "status"},
+    {"name": "clk_mem_qualified", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "status"},
+    {"name": "clk_hipi_qualified", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "status"},
+    {"name": "epoch_broadcast", "direction": "output", "width": 16, "domain": "clk_sys", "protocol": "epoch"},
+    {"name": "epoch_broadcast_valid", "direction": "output", "width": 1, "domain": "clk_sys", "protocol": "epoch"},
+    {"name": "reset_release_req", "direction": "input", "width": 4, "domain": "clk_sys", "protocol": "handshake", "note": "per-domain release request from M03"},
+    {"name": "reset_release_ack", "direction": "output", "width": 4, "domain": "clk_sys", "protocol": "handshake"},
+    {"name": "reset_cause", "direction": "output", "width": 8, "domain": "clk_sys", "protocol": "status"},
+    {"name": "clock_health_status", "direction": "output", "width": 4, "domain": "clk_sys", "protocol": "status", "note": "per-root qualified/stable"}
+  ],
+  "instances": [
+    {"instance": "u_rst_sync_sys", "module_id": null, "note": "rst_sys_n 2+ stage synchronizer"},
+    {"instance": "u_rst_sync_gpgpu", "module_id": null, "note": "rst_gpgpu_n synchronizer"},
+    {"instance": "u_rst_sync_mem", "module_id": null, "note": "rst_mem_n synchronizer"},
+    {"instance": "u_rst_sync_hipi", "module_id": null, "note": "rst_hipi_n synchronizer"},
+    {"instance": "u_clock_health_monitor_ref", "module_id": null, "note": "ref_clk edge/toggle window qualification"}
+  ],
+  "fsm": null,
+  "counters": [
+    {
+      "name": "epoch_counter",
+      "width": 16,
+      "description": "Monotonic reset epoch, broadcast to 14 consumers; incremented on each domain reset release cycle",
+      "threshold": null,
+      "compare": null,
+      "consumers": 14,
+      "note": "16-bit allows 65535 epochs before wrap; per-domain monotonic reset_epoch tag detects cross-reset stale completion"
+    }
+  ],
+  "reset_architecture": {
+    "por_input": "por_n (external asynchronous, active-low)",
+    "internal_resets": ["rst_sys_n", "rst_gpgpu_n", "rst_mem_n", "rst_hipi_n"],
+    "reset_style": "asynchronous assert / local-clock synchronous release",
+    "synchronizer_depth": "minimum 2 stages; final depth by 500 MHz destination + MTBF budget",
+    "release_order": ["rst_sys_n (first)", "rst_hipi_n (sideband/link management)", "rst_mem_n (DRAM init)", "rst_gpgpu_n (last, after memory ready)"],
+    "domain_isolation_rules": {
+      "rst_mem_n_assertion": "must isolate GPGPU/HIPI memory masters",
+      "rst_gpgpu_n_assertion": "must not clear DRAM/host-owned data",
+      "rst_hipi_n_assertion": "must not implicitly reset GPGPU/DRAM",
+      "rst_sys_n_assertion": "triggers full data-plane fail-closed"
+    }
+  },
+  "clock_source_model": {
+    "plan_id": "CLKPLAN_F0_500",
+    "integration_baseline": "four top-level primary 500 MHz clock inputs",
+    "pll_status": "TBD-blocking: OI-CLK-001..006",
+    "no_frequency_generation": true,
+    "note": "M02 does NOT generate 500 MHz roots; it distributes reset/status/gating policy only"
+  },
+  "transactions": [
+    {
+      "name": "reset_release_sequence",
+      "description": "Ordered release: sys -> hipi -> mem -> gpgpu; each gated by clock-qualified and predecessor stable",
+      "protocol": "request/acknowledge handshake with M03"
+    },
+    {
+      "name": "epoch_broadcast",
+      "description": "16-bit epoch incremented and broadcast to all 14 consumers on each reset cycle completion",
+      "protocol": "valid pulse + stable epoch value"
+    }
+  ],
+  "verification_obligations": [
+    "Reset release order: rst_sys_n first, rst_gpgpu_n last (after memory ready)",
+    "Epoch broadcast to exactly 14 consumers (all modules except M01 top, M15 blackbox, M17/M18 DFT)",
+    "Epoch counter 16-bit monotonic, no wrap during normal operation window",
+    "Each synchronizer minimum 2 stages, no fanout from first stage",
+    "Reset assertion glitch-free (POR/assertion priority over release)",
+    "Clock-qualified signals valid before reset release",
+    "Domain isolation: rst_mem_n blocks GPGPU/HIPI masters before DRAM reset"
+  ],
+  "blockers": [
+    {"id": "OI-CLK-001", "description": "PLL/clock-conditioner parameters TBD-blocking"},
+    {"id": "OI-CLK-002", "description": "Clock-health monitor/AON/reset-cause observability TBD-blocking"}
+  ],
+  "requirement_refs": ["SYS-005", "SYS-006", "SYS-071", "SYS-072"]
+}

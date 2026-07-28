@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_contract_identity_table",
+  "design_name": "gpgpu_chiplets",
+  "round": "coverage-contract-successor-C31-RTL-C-0031",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0031",
+  "rtl_candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "arch_candidate_id": "ARCH-C-0009",
+  "arch_candidate_digest": "d-f4b8275d8e6d468d752dc268",
+  "verif_candidate_id": "VER-c31cov-run-1784950932",
+  "coverage_run": "run-1784950932",
+  "entries": [
+    {
+      "name": "rtl_candidate_manifest",
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0031/manifest.json",
+      "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+      "file_count": 304,
+      "sole_delta_file": "src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "exists": true,
+      "binds_identity_vector": "RTL-C-0031 candidate identity (304 files; M08 wg_id packing fix sole delta vs prior candidate)"
+    },
+    {
+      "name": "rtl_ownership_manifest",
+      "path": "designs/gpgpu_chiplets/rtl/rtl_ownership_manifest.json",
+      "manifest_id": "OM-gpgpu_chiplets-RTL-1784122203",
+      "exists": true,
+      "binds_identity_vector": "RTL ownership authority — frozen_gpgpu_core set (rtl/gpgpu/**), expected_digest 0d0d72526b14d180c3ac72c05cd172af9b2506d55c70edad9d778e8514edb799 (303 files / 285 .sv), read-only-exact-digest"
+    },
+    {
+      "name": "rtl_source_manifest",
+      "path": "designs/gpgpu_chiplets/rtl/rtl_source_manifest.json",
+      "manifest_id": "OM-gpgpu_chiplets-RTL-1784122203",
+      "exists": true,
+      "binds_identity_vector": "RTL source manifest (typed_status fail at time of read; per-file sha256 bound to candidate manifest)"
+    },
+    {
+      "name": "frozen_gpgpu_core_digest",
+      "set_id": "frozen_gpgpu_core",
+      "expected_digest": "0d0d72526b14d180c3ac72c05cd172af9b2506d55c70edad9d778e8514edb799",
+      "file_count": 303,
+      "sv_file_count": 285,
+      "path_glob": "rtl/gpgpu/**",
+      "byte_identical_285sv_digest": "8d7264c521ac1e3ca26f8a8430cb290876c6c03328b973651688d54bfda7927b",
+      "byte_identical_c9_vs_c31_working": true,
+      "byte_identical_c9_vs_c31_candidate": true,
+      "exists": true,
+      "binds_identity_vector": "Frozen GPGPU boundary identity (read-only-exact-digest, unchanged across C9 and C31)"
+    },
+    {
+      "name": "mas_json",
+      "path": "designs/gpgpu_chiplets/mas/mas.json",
+      "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+      "exists": true,
+      "binds_identity_vector": "MAS canonical authority (sealed)"
+    },
+    {
+      "name": "PRD_md",
+      "path": "designs/gpgpu_chiplets/PRD.md",
+      "sha256": "4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392",
+      "exists": true,
+      "binds_identity_vector": "PRD requirement source authority (sealed)"
+    },
+    {
+      "name": "arch_candidate_manifest_ARCH_C_0009",
+      "path": "designs/gpgpu_chiplets/architecture/candidates/ARCH-C-0009/manifest.json",
+      "architecture_candidate_id": "ARCH-C-0009",
+      "candidate_digest": "d-f4b8275d8e6d468d752dc268",
+      "design_iteration": 6,
+      "file_count": 118,
+      "sealed_at": "2026-07-23T13:53:41.494468+00:00",
+      "exists": true,
+      "binds_identity_vector": "Architecture authority for RTL-C-0031 coverage successor (pre-promotion binding; PRESERVED HONESTLY — not a re-seal)"
+    },
+    {
+      "name": "perWP_coverage_dat_WP_CLK",
+      "wp": "WP-CLK",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-CLK/run/coverage.dat",
+      "sha256": "57637c47da3ee834058f37cb5906576ab2c7d5cae241868df2fe4502826c2c7a",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "exists": true,
+      "binds_identity_vector": "WP-CLK canonical coverage DB for RTL-C-0031 (line 113/125, branch 134/230, toggle 398/1436)"
+    },
+    {
+      "name": "perWP_coverage_dat_WP_CTRL",
+      "wp": "WP-CTRL",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-CTRL/run/coverage.dat",
+      "sha256": "59f902a56f2de35dfcb32892685ce1c8697eaa1736f36dfffb4b4ee7bb979275",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "exists": true,
+      "binds_identity_vector": "WP-CTRL canonical coverage DB for RTL-C-0031 (line 419/468, branch 292/336, toggle 5894/11762)"
+    },
+    {
+      "name": "perWP_coverage_dat_WP_COMPUTE",
+      "wp": "WP-COMPUTE",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-COMPUTE/run/coverage.dat",
+      "sha256": "88232f783152769f1734eb8183656c8911a8f9c47f51f9519be2c0d079cf5143",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "exists": true,
+      "binds_identity_vector": "WP-COMPUTE canonical coverage DB for RTL-C-0031 (line 167/201, branch 183/268, toggle 5330/9722)"
+    },
+    {
+      "name": "perWP_coverage_dat_WP_DRAM",
+      "wp": "WP-DRAM",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-DRAM/run/coverage.dat",
+      "sha256": "abc88a2cbf0ddb47588df88b6086108e29b954b114e6eb1b7815a6e3c02d55c5",
+      "build_rc": 0,
+      "sim_rc": 1,
+      "sim_rc_note": "sim_rc=1 is a non-coverage-blocking TB runtime issue; coverage.dat was generated successfully (build_rc=0)",
+      "exists": true,
+      "binds_identity_vector": "WP-DRAM canonical coverage DB for RTL-C-0031 (line 90/113, branch 185/234, toggle 5139/11062)"
+    },
+    {
+      "name": "perWP_coverage_dat_WP_LINK",
+      "wp": "WP-LINK",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-LINK/run/coverage.dat",
+      "sha256": "78f9ef4420cf0037db64a38b13933e2cfe04e21579b3e3bc86176b5fb4257781",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "exists": true,
+      "binds_identity_vector": "WP-LINK canonical coverage DB for RTL-C-0031 (line 89/91, branch 29/36, toggle 2036/3862)"
+    },
+    {
+      "name": "perWP_coverage_dat_WP_SYS",
+      "wp": "WP-SYS",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-SYS/run/coverage.dat",
+      "sha256": "b9204e9991118e5d7890cdd034c786a1667593a18e53d38501ddb5f79c77e8c3",
+      "build_rc": 0,
+      "sim_rc": 0,
+      "exists": true,
+      "binds_identity_vector": "WP-SYS canonical coverage DB for RTL-C-0031 (line 261/331, branch 329/484, toggle 6873/20652)"
+    },
+    {
+      "name": "build_results_authority",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/build_results.json",
+      "built_at": "2026-07-25T12:00:22",
+      "verilator_pin": "5.050",
+      "all_6_wp_build_rc_zero": true,
+      "exists": true,
+      "binds_identity_vector": "6-WP canonical build results — sha-pinned coverage.dats, all build_rc=0 (TB port-tie repair successful)"
+    },
+    {
+      "name": "exc_frozen_gpgpu_core_machine_check_C31",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/exc_frozen_gpgpu_core_machine_check_C31.json",
+      "all_conditions_pass": true,
+      "exists": true,
+      "binds_identity_vector": "EXC-FROZEN-GPGPU-CORE-C31 waiver proof (4 conditions all pass for RTL-C-0031)"
+    },
+    {
+      "name": "denominator_drift_C31",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/denominator_drift_C31.json",
+      "exists": true,
+      "binds_identity_vector": "per-file C9->C31 deltas with sha256 evidence (8 files DIFFER, 2 IDENTICAL, frozen 285 byte-identical)"
+    },
+    {
+      "name": "coverage_denominator_authority_finding_C31",
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/coverage_denominator_authority_finding_C31.json",
+      "exists": true,
+      "binds_identity_vector": "verifier authority finding (merged/dedup basis 1310/1584/58496 — alternative recorded honestly)"
+    },
+    {
+      "name": "predecessor_C9_contract_evidence_read_only",
+      "path": "designs/gpgpu_chiplets/architecture/contracts/coverage/coverage_scope_contract.json",
+      "sha256": "6bd9ee61e26747eed9021abc9cc7e621de6aea76a5e88600589f4fd5354354aa",
+      "role": "C9 v2.0 coverage_scope_contract (RTL-C-0009-bound, ARCH-R-0003) — SUPERSEDED by this C31 successor, retained read-only",
+      "exists": true,
+      "binds_identity_vector": "predecessor evidence retained per supersession-ledger discipline"
+    }
+  ],
+  "identity_mismatches": [],
+  "identity_consistent": true
+}

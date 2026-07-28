@@ -1,0 +1,23 @@
+{
+  "job_id": "wc_rtlc0019_v1",
+  "test_id": "wc_rtlc0019_v1-RTL-C-0019",
+  "backend": "jaspergold",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784627172/formal/WCOMPLETION/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784627172/formal/WCOMPLETION/jg_proj_core",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784627172/formal/WCOMPLETION/fpv.tcl"
+  ],
+  "command_digest": "47ec4ea5e8a74fc4e9e0583c12be66451f4144f2cf21c889e76bb35593085e6b",
+  "timeout_s": 2100,
+  "candidate_id": "RTL-C-0019",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

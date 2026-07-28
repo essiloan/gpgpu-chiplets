@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_package_inventory",
+  "package_id": "WP-COMPUTE",
+  "run_tag": "run-1784845705",
+  "tests": [
+    {"test_id": "WP_COMPUTE_SYS078_FENCE_CLOSED", "kind": "directed", "seed_policy": "fixed", "seed": "3221344478", "watchdog_s": 120},
+    {"test_id": "WP_COMPUTE_SYS078_FENCE_OPEN", "kind": "directed", "seed_policy": "fixed", "seed": "3221344478", "watchdog_s": 120},
+    {"test_id": "WP_COMPUTE_RTL_C0009_FIXB_EXACTLY_ONCE", "kind": "directed", "seed_policy": "fixed", "seed": "3221344478", "watchdog_s": 120},
+    {"test_id": "WP_COMPUTE_RTL_C0009_FIXC_BUSY_CDC_2FF", "kind": "directed", "seed_policy": "fixed", "seed": "3221344478", "watchdog_s": 120},
+    {"test_id": "WP_COMPUTE_SYS079_HOST_RSP_WGID", "kind": "directed", "seed_policy": "fixed", "seed": "3221344478", "watchdog_s": 120},
+    {"test_id": "WP_COMPUTE_SRC_ID_REMAP_AXI4", "kind": "directed", "seed_policy": "fixed", "seed": "3221344478", "watchdog_s": 120},
+    {"test_id": "WP_COMPUTE_SYS079_ICACHE_CYCLECNT", "kind": "directed", "seed_policy": "fixed", "seed": "3221344478", "watchdog_s": 120},
+    {"test_id": "WP_COMPUTE_FINAL_DRAIN", "kind": "directed", "seed_policy": "fixed", "seed": "3221344478", "watchdog_s": 120},
+    {"test_id": "WP_COMPUTE_SUITE_SUMMARY", "kind": "directed", "seed_policy": "fixed", "seed": "3223763438", "watchdog_s": 120, "description": "VB-01 canonical suite terminator"}
+  ],
+  "checkers": [
+    {"id": "scoreboard_src_id_wr", "type": "scoreboard", "sva": false},
+    {"id": "scoreboard_src_id_rd", "type": "scoreboard", "sva": false},
+    {"id": "SVA_a_doorbell_exactly_once", "type": "sva", "sva": true, "property": "p_doorbell_exactly_once"},
+    {"id": "SVA_a_busy_cdc_structural", "type": "sva", "sva": true, "property": "p_busy_cdc_structural"},
+    {"id": "SVA_a_launch_gate_fence", "type": "sva", "sva": true, "property": "p_launch_gate_fence"},
+    {"id": "SVA_a_cycle_cnt_increments", "type": "sva", "sva": true, "property": "p_cycle_cnt_increments"},
+    {"id": "fire_accept_count_monitor", "type": "monitor", "sva": false},
+    {"id": "bb_check_aggregator", "type": "verdict_aggregator", "sva": false, "description": "VB-01: counts every BB_CHECK FAIL into suite_bb_check_fail"},
+    {"id": "suite_end_verdict", "type": "suite_terminator", "sva": false, "description": "VB-01: emits the single canonical BB_TEST_END verdict=fail if any BB_CHECK FAIL or SVA error"},
+    {"id": "watchdog_200us", "type": "watchdog", "sva": false, "timeout_s": 200}
+  ],
+  "coverpoints": [
+    {"group": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bins": ["idle", "launch_pending", "active", "drain", "fault", "reset_recovery"]},
+    {"group": "cg_doorbell_resp", "coverpoint": "cp_fire_resp", "bins": ["fire_okay", "fire_slverr", "no_fire"]},
+    {"group": "cg_doorbell_resp", "coverpoint": "cp_gate", "bins": ["closed", "open"]},
+    {"group": "cg_doorbell_resp", "coverpoint": "cp_busy", "bins": ["not_busy", "busy"]},
+    {"group": "cg_src_id", "coverpoint": "cp_awid", "bins": ["range[0:15]"]},
+    {"group": "cg_src_id", "coverpoint": "cp_bid", "bins": ["range[0:15]"]},
+    {"group": "cg_src_id", "coverpoint": "cp_arid", "bins": ["range[0:15]"]},
+    {"group": "cg_src_id", "coverpoint": "cp_rid", "bins": ["range[0:15]"]}
+  ],
+  "properties": [
+    {"id": "p_doorbell_exactly_once", "type": "sva_assertion", "requirement": "RTL-C-0009 fix-B"},
+    {"id": "p_busy_cdc_structural", "type": "sva_assertion", "requirement": "RTL-C-0009 fix-C"},
+    {"id": "p_launch_gate_fence", "type": "sva_assertion", "requirement": "SYS-078"},
+    {"id": "p_cycle_cnt_increments", "type": "sva_assertion", "requirement": "SYS-079"}
+  ],
+  "coverage_bins_count": 17,
+  "coverage_exclusions_count": 2,
+  "orphan_count": 0
+}

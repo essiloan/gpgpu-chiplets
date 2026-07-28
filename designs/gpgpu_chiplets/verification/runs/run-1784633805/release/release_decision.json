@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_release_decision",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784633805",
+  "run_tag": "run-1784633805",
+  "rtl_candidate_id": "RTL-C-0020",
+  "verif_candidate_id": null,
+  "candidate_digest": "d-2d80003b1a9af4c6eb99645a",
+  "profile_id": "system-gpgpu-no-uvm",
+  "decided_by": "bba-verif-release",
+  "decided_at": "2026-07-21T23:00:00+00:00",
+  "round": "limited-scope candidate-stability adjudication (user-gate: RTL-C-0020 STAYS BLOCKED)",
+  "recompute_never_trust": true,
+  "accepted": false,
+  "promotion": "blocked",
+  "promoted": false,
+  "ready_for_synth_opened": false,
+  "synthesis_started": false,
+  "test_report_json_emitted": false,
+  "self_authored_waiver": false,
+  "auto_waived_formal_debt": false,
+  "primary_route": "rtl-needs-fix",
+  "active_handoff": "designs/gpgpu_chiplets/.handoff/rtl-needs-fix.md",
+  "fanin": {
+    "valid": false,
+    "checks_passed": 6,
+    "checks_total": 14,
+    "failing_checks": [
+      "all_stages_passed_no_partial",
+      "verif_candidate_id_agreement",
+      "dynamic_fanin_valid",
+      "dynamic_jobs_all_pass",
+      "formal_fanin_valid",
+      "must_prove_complete",
+      "coverage_targets_met_per_backend",
+      "requirement_closure_complete"
+    ]
+  },
+  "dimensions": {
+    "evidence_integrity": "fail",
+    "dynamic_quality": "fail",
+    "formal_quality": "fail",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail",
+    "knowledge_hygiene": "pass"
+  },
+  "adjudication_rulings": {
+    "lane_a_rtl_vs_tb": {
+      "ruling": "REAL RTL DEFECT CONFIRMED in editable M13 ctrl-CDC bridge -> rtl-needs-fix",
+      "rtl_defect_module": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv (M13, editable ctrl, NOT frozen core)",
+      "scope_note": "implemented must-work control plane, NOT an OI-HIPI fail-closed datapath",
+      "independently_reverified_by_release_worker": "L40-68 (DEFECT-1) + L315-345 (DEFECT-2)",
+      "not_rtl": {
+        "FFEVENT": "TB/requirement bug (endpoint stale-log + mem_cdc force/release artifact); RTL innocent",
+        "BRESP": "TB bug (sampling window before CDC settle; B-path surfaces at +3 clk_hipi); RTL innocent",
+        "CRC9": "fixed TB model bug",
+        "TB_dead_always": "sys-slave constant always@(*) ALWNEVER, TB-side separate"
+      }
+    },
+    "lane_b_cex": {
+      "ruling": "NO RTL CEX \u2014 both 4099-cycle CEX are verification-owned harness/property defects",
+      "GBIND_LEMMA_0": "HARNESS_DEFECT (ghost sampling phase); PROVEN 0.00s on fixed harness",
+      "P_ALLOC_SINGLE_ARM": "PROPERTY/HARNESS_DEFECT ($onehot0 over raw pre-arb demand vs post-arb grant); PROVEN 0.10s on fixed harness",
+      "sibling_invariants": "P_ALLOC_GHOST_BIND + P_ALLOC_NO_LIVE_REUSE PROVEN on fixed harness -> allocator RTL UNAFFECTED; arm NOT genuinely multi-hot",
+      "incomplete_verification_owned_backlog": {
+        "real_VCD": "NOT produced (visualize -save_vcd attempted, no .vcd written)",
+        "MR1": "NOT executed (no C0020-only mutant, no equivalent/distinguishing evidence) -> UNDETERMINED/OPEN, still-blocking NOT benign"
+      }
+    },
+    "lane_c_traceability": {
+      "ruling": "VERIFICATION-OWNED PROJECTION BUG \u2014 arch-needs-fix RETRACTED",
+      "sealed_authority_confirmed": "mas.json requirement_traceability.items + PRD.md B carry all 81 (SYS-001..081); SYS-076..081 each COMPLETE owner+method+gate",
+      "root_cause": "staged traceability.json projected only stale 75-row yaml; emit_derived.py hard-coded TRACEABILITY_DEBT_SYS_076_081; never read mas.json",
+      "fix": "verification-owned projection + generator fixed (data-driven DEBT_IDS); recompiled via compile_plan.py -> 81/81 mapped, unmapped_debt=0, contract status=passed",
+      "arch_needs_fix_disposition": "RETRACTED \u2014 no architecture owner/method/gate gap; prior route was a misjudgment. Do NOT open/re-open arch-needs-fix for SYS-076..081."
+    }
+  },
+  "stale_handoff_disposition": {
+    "arch-needs-fix.md": {
+      "was": "designs/gpgpu_chiplets/.handoff/arch-needs-fix.md (2026-07-15 schema-fail: mas.json top_module SCHEMA_FAIL)",
+      "action": "moved to designs/gpgpu_chiplets/.handoff/closed/arch-needs-fix.schema-mas-topmodule.stale-2026-07-15.superseded-2026-07-21.md",
+      "note": "this on-disk file was a stale schema failure, UNRELATED to SYS-076..081; it is NOT active. The SYS-076..081 arch route (recorded only as a route field in the prior decision) is RETRACTED per lane_c_traceability."
+    }
+  },
+  "evidence_integrity_recompute": {
+    "candidate_binding_consistent": true,
+    "candidate_digest_matches_seal": true,
+    "m14_dram_stack_controller_sha8": "abbb8ad6",
+    "m15_dram_stack_blackbox_sha8": "b6e64603",
+    "file_count": 304,
+    "frozen_gpu_files": 285,
+    "stale_or_mixed_run_detected": false,
+    "verif_candidate_id_never_bound": true,
+    "note": "on-disk DRAM digests recomputed and matched the sealed contract manifest; no mixed-run evidence. verif_candidate_id is null across every stage (never bound) \u2014 an integrity blocker, not a stale-run blocker."
+  },
+  "waiver_recompute": {
+    "external_ledger_present": false,
+    "active_waivers": 0,
+    "exclusions_authorized": 0,
+    "self_authored": false,
+    "self_authorization_forbidden": true,
+    "auto_waived_formal_debt": false,
+    "note": "no canonical verification_waiver_ledger.json exists; no waiver self-authored; formal typed debt NOT auto-waived (user directive: G_BIND/P4_CREDIT/A_NO_MW2/A_NO_MW4 NOT adjudicated this round). The coverage ledger's EXC-FROZEN-GPGPU-CORE is the ARCH-owned frozen-GPU denominator scoping, not a coverage bypass; coverage fails independently of it."
+  },
+  "synth_handoff_evidence": {
+    "required_absent": true,
+    "sdf_present": false,
+    "activity_present": false,
+    "test_mode_present": false,
+    "clock_reset_present": false,
+    "note": "\u00a718.3 synth-handoff evidence is correctly ABSENT for a blocked, non-accepted release."
+  },
+  "requirement_conservation_81": {
+    "authoritative_total": 81,
+    "projection_mapped_after_lane_c_fix": 81,
+    "unmapped_debt": 0,
+    "note": "Lane C fixed the verification-owned projection: authoritative set SYS-001..081 now 81/81 mapped (contract status=passed on recompile). This RETRACTS the prior 6-item BLOCKED traceability bucket; SYS-076..081 are NOT an architecture gap. Requirement_closure dimension still fails because dynamic failed + coverage unmet + formal open => no requirement can reach closed, but the closure floor is verification-side (stimulus/formal), not a traceability/authority gap."
+  },
+  "typed_blocking_surface": [
+    {
+      "id": "RTL-C-0020-FIND-M13-MAILBOX-ONESHOT",
+      "dimension": "dynamic_quality",
+      "class": "RTL_FUNCTIONAL_BUG",
+      "severity": "critical",
+      "owner": "rtl (M13 hipi_ctrl_cdc_bridge)",
+      "route": "rtl-needs-fix",
+      "refs": [
+        "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv#L47-48,L63",
+        "verification/runs/run-1784633805/work/_laneA_probe_1784644561/sim_ctrl/"
+      ],
+      "detail": "cbb_req_ack_sync toggle_src only transitions 0->1 once (guard src_valid && !toggle_src) and never alternates; dest edge-detect fires once -> req/rsp mailboxes one-shot -> control plane hangs from the 2nd AXI-Lite transaction. Independently re-read L40-68. Fix: toggle on every accepted transaction (flip when src_valid && toggle_src==src_ack_synced)."
+    },
+    {
+      "id": "RTL-C-0020-FIND-M13-INFLIGHT-NO-EXIT",
+      "dimension": "dynamic_quality",
+      "class": "RTL_FUNCTIONAL_BUG",
+      "severity": "high",
+      "owner": "rtl (M13 hipi_ctrl_cdc_bridge)",
+      "route": "rtl-needs-fix",
+      "refs": [
+        "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv#L332-337"
+      ],
+      "detail": "main FSM MS_INFLIGHT has no explicit normal-completion transition (self-admitting RTL comment L334-337); only exits via drain_abort timeout (>=32), serializing/hanging normal traffic. rsp_received_hipi already computed but unused. Independently re-read L315-345. Fix: on rsp_received_hipi, mstate<=MS_IDLE."
+    },
+    {
+      "id": "COVERAGE-E2E-BELOW-TARGET",
+      "dimension": "coverage_quality",
+      "class": "COVERAGE_NOT_MET",
+      "severity": "high",
+      "owner": "verification (coverage/stimulus)",
+      "route": "verif-coverage",
+      "refs": [
+        "coverage/coverage_metric_ledger.json",
+        "coverage/coverage_holes.json"
+      ],
+      "detail": "E2E line 77.87% / branch 77.38% / toggle 30.30% vs targets 90/80/70; 14 coverage holes; WP-SYS scope UNEVALUABLE; no waiver."
+    },
+    {
+      "id": "DYNAMIC-E2E-BUILDFAIL",
+      "dimension": "dynamic_quality",
+      "class": "TOOL_ERROR",
+      "severity": "high",
+      "owner": "verification (WP-SYS test-package)",
+      "route": "verif-dynamic",
+      "refs": [
+        "regression/regression_manifest.json",
+        "regression/failure_clusters.json"
+      ],
+      "detail": "6 E2E SYS scenarios (CL-SYS-BUILDFAIL) not_run \u2014 missing from the dynamic fan-in denominator; WP-SYS coverage UNEVALUABLE."
+    },
+    {
+      "id": "DYNAMIC-WP-DRAM-STALE",
+      "dimension": "dynamic_quality",
+      "class": "STALE_EVIDENCE",
+      "severity": "high",
+      "owner": "verification (WP-DRAM test-package)",
+      "route": "verif-dynamic",
+      "refs": [
+        "regression/dynamic_fanin.json"
+      ],
+      "detail": "7 WP-DRAM jobs carry candidate_id 'RTL-C-0020' (raw, unbound) instead of the verif candidate binding \u2014 fail-closed as stale."
+    },
+    {
+      "id": "DYNAMIC-CTRL-CSR007-TBBUG",
+      "dimension": "dynamic_quality",
+      "class": "TB_MODEL_BUG",
+      "severity": "medium",
+      "owner": "verification (WP-CTRL TB)",
+      "route": "verif-dynamic",
+      "refs": [
+        "regression/failure_clusters.json"
+      ],
+      "detail": "CL-CTRL-CSR007 is a TB model bug (not an RTL defect); still non-pass, still blocks dynamic_jobs_all_pass."
+    },
+    {
+      "id": "FORMAL-TYPED-DEBT-OPEN",
+      "dimension": "formal_quality",
+      "class": "FORMAL_OPEN",
+      "severity": "high",
+      "owner": "verification (formal) / rtl (per item if a real CEX lands)",
+      "route": "user-gate-adjudication (NOT adjudicated this round, NOT auto-waived)",
+      "refs": [
+        "formal/verif_formal_report.json",
+        "formal/verification_formal_fanin.json"
+      ],
+      "detail": "must_prove typed debt OPEN: G_BIND, P4_CREDIT_CONSERVATION, A_NO_MW2_COLLISION, A_NO_MW4_DUEFULL (+ P_SCHED_SINGLE_EMIT interrupted). Per user directive these were NOT adjudicated this round; fan-in valid=false; NOT auto-waived."
+    },
+    {
+      "id": "FORMAL-HARNESS-GBIND-SINGLEARM",
+      "dimension": "formal_quality",
+      "class": "HARNESS_DEFECT",
+      "severity": "medium",
+      "owner": "verification (formal harness/properties)",
+      "route": "verif-formal",
+      "refs": [
+        "formal/verif_formal_report.json"
+      ],
+      "detail": "GBIND_LEMMA_0 (ghost sampling phase) + P_ALLOC_SINGLE_ARM ($onehot0 over raw pre-arb demand) are harness/property defects, NOT RTL CEX; both PROVEN on the fixed harness. Land the harness fixes and re-prove on the canonical run."
+    },
+    {
+      "id": "FORMAL-MR1-UNDETERMINED",
+      "dimension": "formal_quality",
+      "class": "TOOL_ERROR + UNDETERMINED",
+      "severity": "high",
+      "owner": "verification (formal harness)",
+      "route": "verif-formal",
+      "refs": [
+        "formal/verif_formal_report.json"
+      ],
+      "detail": "MR1 UNDETERMINED / still-blocking (NOT benign): real VCD not produced; no C0020-only mutant executed; WCEQUIV C0019<->C0020 blocked by C0019 VERI-1216 index-8 elaboration error. Close by fixing the C0019 elaboration OR extracting a legal distinguishing trace, AND executing a C0020-only mutant."
+    },
+    {
+      "id": "INTEGRITY-VERIF-CID-UNBOUND",
+      "dimension": "evidence_integrity",
+      "class": "IDENTITY_UNBOUND",
+      "severity": "high",
+      "owner": "verification (coordinator/flow-state)",
+      "route": "verif-coordinator",
+      "refs": [
+        "verification_flow_state.json"
+      ],
+      "detail": "verif_candidate_id is null across every stage \u2014 candidate identity never bound; verif_candidate_id_agreement fails. RTL binding (RTL-C-0020) IS consistent."
+    }
+  ],
+  "retracted_blockers": [
+    {
+      "id": "CONTRACT-TRACEABILITY-SYS-076-081",
+      "prior_route": "arch-needs-fix",
+      "disposition": "RETRACTED \u2014 verification-owned projection bug fixed (Lane C); 81/81 mapped, contract status=passed. NOT an architecture owner/method/gate gap.",
+      "prior_owner_was": "architecture (misjudgment)"
+    },
+    {
+      "id": "DYNAMIC-WP-LINK-FFEVENT-BRESP",
+      "prior_route": "rtl-needs-fix (needs-confirm, M11)",
+      "disposition": "RECLASSIFIED verification-owned \u2014 FFEVENT + BRESP are TB/requirement bugs (RTL innocent, Lane A cross-reviewed). The real RTL defect is M13, not M11."
+    }
+  ],
+  "next_round_closure_plan": {
+    "rtl_owner": [
+      "Fix M13 hipi_ctrl_cdc_bridge DEFECT-1 (toggle mailbox one-shot, CRITICAL) + DEFECT-2 (MS_INFLIGHT no-exit, HIGH) via /bba-guru-rtl -> new RTL-C-002x; keep frozen gpgpu/dram core untouched."
+    ],
+    "verification_owned": [
+      "TB fixes: FFEVENT (endpoint stale-log + mem_cdc force/release), BRESP (sampling-window before CDC settle), CSR007 (WP-CTRL TB race), CRC9 (already fixed), TB dead always@(*) removal.",
+      "WP-SYS test-package build fix (6 E2E scenarios currently not_run).",
+      "WP-DRAM job candidate rebind (7 raw-unbound jobs).",
+      "Coverage stimulus for the toggle gap (30.3% -> 70) + line/branch to 90/80.",
+      "Formal harness fixes for GBIND_LEMMA_0 + P_ALLOC_SINGLE_ARM (already PROVEN-on-fixed-harness) landed + re-proven on the canonical run.",
+      "MR1: execute a C0020-only mutant with equivalent/distinguishing evidence; fix C0019 VERI-1216 index-8 elaboration so WCEQUIV establishes.",
+      "Bind verif_candidate_id in flow-state (currently null across every stage).",
+      "Requirement projection now 81/81 (Lane C fix) -> re-seal on next contract run."
+    ],
+    "user_gate": [
+      "Formal typed debt (G_BIND / P4_CREDIT / A_NO_MW2 / A_NO_MW4) NOT adjudicated this round; requires explicit user adjudication, NOT auto-waived."
+    ]
+  },
+  "canonical_outputs": {
+    "verification_release_report": "designs/gpgpu_chiplets/verification_release_report.json",
+    "verification_release_report_promotion": "blocked",
+    "verification_release_report_sha256": "8657d9894fc7441eb9d6727436164c2a354074d08ea948db6d0cca88926955c5",
+    "test_report_json_emitted": false,
+    "test_report_reason": "release not accepted \u2014 no compatibility view projected (fail-closed).",
+    "ready_for_synth": "NOT created",
+    "promote_release_ran": false
+  },
+  "lessons_captured": [
+    "wiki/lessons/verification/formal-depth-wall-cex-with-a-proven-sibling-is-a-harness-propert.md",
+    "wiki/lessons/verification/do-not-waive-a-2x-toggle-deficit-or-an-unevaluable-build-failed.md",
+    "wiki/lessons/verification/untraced-authoritative-requirements-are-a-fail-closed-blocked-in.md",
+    "wiki/lessons/verification/toggle-handshake-cdc-mailbox-that-flips-only-once-is-a-permanent.md",
+    "wiki/lessons/verification/untraced-requirement-blocker-may-be-a-verification-projection-bu.md"
+  ]
+}

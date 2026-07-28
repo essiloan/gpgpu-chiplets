@@ -1,0 +1,1 @@
+{"job_id":"RTL-C-0025-SLANG-VER","command":["bash","-c","exec /home/s8/.local/bin/slang --version"],"shell":false,"timeout_s":30,"declared_typed_status":"unknown","log_dir":"/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0025/job_logs","expect_rc":0}

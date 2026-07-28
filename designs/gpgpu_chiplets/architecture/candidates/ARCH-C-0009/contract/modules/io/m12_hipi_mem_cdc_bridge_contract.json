@@ -1,0 +1,470 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract",
+  "module_id": "M12",
+  "module_name": "hipi_mem_cdc_bridge",
+  "package_id": "wp-module-contracts-io",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "description": "CDC bridge from clk_hipi to clk_mem for HIPI bulk AXI4 memory-path traffic. 5 async FIFOs (one per AXI channel: AW/W/B/AR/R) using Gray-pointer synchronization.",
+  "source_clock_domain": "clk_hipi",
+  "destination_clock_domain": "clk_mem",
+  "source_reset": "rst_hipi_n (async assert, clk_hipi sync release)",
+  "destination_reset": "rst_mem_n (async assert, clk_mem sync release)",
+  "frequency_mhz": 500,
+  "binding_decisions": [
+    "UD-001: HIPI physical params normative with blocker-annotation",
+    "UD-005: incremental migration, reuse stable names"
+  ],
+  "cdc_crossing_id": "CDC-03",
+  "crossing_primitive": "5x cbb_async_fifo_gray (one per AXI channel)",
+  "direction": "bidirectional (request clk_hipi->clk_mem, response clk_mem->clk_hipi)",
+  "fifo_params": {
+    "AW": {
+      "width": 126,
+      "depth": 16,
+      "sync_stages": 2,
+      "direction": "hipi_to_mem"
+    },
+    "W": {
+      "width": 1178,
+      "depth": 128,
+      "sync_stages": 2,
+      "direction": "hipi_to_mem"
+    },
+    "B": {
+      "width": 35,
+      "depth": 16,
+      "sync_stages": 2,
+      "direction": "mem_to_hipi"
+    },
+    "AR": {
+      "width": 126,
+      "depth": 16,
+      "sync_stages": 2,
+      "direction": "hipi_to_mem"
+    },
+    "R": {
+      "width": 1060,
+      "depth": 128,
+      "sync_stages": 2,
+      "direction": "mem_to_hipi"
+    }
+  },
+  "preserves": [
+    "channel order",
+    "payload stability",
+    "ID (0x10..0x17)",
+    "beat count",
+    "AW/W association",
+    "epoch"
+  ],
+  "constraints": [
+    "W can appear before AW with arbitrary skew",
+    "destination owner FSM handles AW/W any-order",
+    "BID/RID routing by live transaction context",
+    "burst/4KiB boundary check on destination side",
+    "multi-bit bus must NOT use per-bit synchronizer",
+    "bounded depth",
+    "epoch flush on reset",
+    "registered Gray pointer, per-bit single-transition"
+  ],
+  "ports": [
+    {
+      "name": "clk_hipi",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "clock (source side)"
+    },
+    {
+      "name": "rst_hipi_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "async_reset_active_low (source)"
+    },
+    {
+      "name": "clk_mem",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "clock (destination side)"
+    },
+    {
+      "name": "rst_mem_n",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "async_reset_active_low (destination)"
+    },
+    {
+      "name": "s_axi_aw",
+      "direction": "input",
+      "width": 126,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 AW slave (from M11 hipi_endpoint)"
+    },
+    {
+      "name": "s_axi_aw_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 AW valid"
+    },
+    {
+      "name": "s_axi_aw_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 AW ready"
+    },
+    {
+      "name": "s_axi_w",
+      "direction": "input",
+      "width": 1178,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 W slave (1024d+128s+1l+25pad)"
+    },
+    {
+      "name": "s_axi_w_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 W valid"
+    },
+    {
+      "name": "s_axi_w_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 W ready"
+    },
+    {
+      "name": "s_axi_b",
+      "direction": "output",
+      "width": 35,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 B master (response to M11)"
+    },
+    {
+      "name": "s_axi_b_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 B valid"
+    },
+    {
+      "name": "s_axi_b_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 B ready"
+    },
+    {
+      "name": "s_axi_ar",
+      "direction": "input",
+      "width": 126,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 AR slave"
+    },
+    {
+      "name": "s_axi_ar_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 AR valid"
+    },
+    {
+      "name": "s_axi_ar_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 AR ready"
+    },
+    {
+      "name": "s_axi_r",
+      "direction": "output",
+      "width": 1060,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 R master (response to M11)"
+    },
+    {
+      "name": "s_axi_r_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 R valid"
+    },
+    {
+      "name": "s_axi_r_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "AXI4 R ready"
+    },
+    {
+      "name": "m_axi_aw",
+      "direction": "output",
+      "width": 126,
+      "domain": "clk_mem",
+      "protocol": "AXI4 AW master (to M10 data fabric)"
+    },
+    {
+      "name": "m_axi_aw_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 AW valid"
+    },
+    {
+      "name": "m_axi_aw_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 AW ready"
+    },
+    {
+      "name": "m_axi_w",
+      "direction": "output",
+      "width": 1178,
+      "domain": "clk_mem",
+      "protocol": "AXI4 W master"
+    },
+    {
+      "name": "m_axi_w_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 W valid"
+    },
+    {
+      "name": "m_axi_w_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 W ready"
+    },
+    {
+      "name": "m_axi_b",
+      "direction": "input",
+      "width": 35,
+      "domain": "clk_mem",
+      "protocol": "AXI4 B slave (from M10)"
+    },
+    {
+      "name": "m_axi_b_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 B valid"
+    },
+    {
+      "name": "m_axi_b_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 B ready"
+    },
+    {
+      "name": "m_axi_ar",
+      "direction": "output",
+      "width": 126,
+      "domain": "clk_mem",
+      "protocol": "AXI4 AR master"
+    },
+    {
+      "name": "m_axi_ar_valid",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 AR valid"
+    },
+    {
+      "name": "m_axi_ar_ready",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 AR ready"
+    },
+    {
+      "name": "m_axi_r",
+      "direction": "input",
+      "width": 1060,
+      "domain": "clk_mem",
+      "protocol": "AXI4 R slave"
+    },
+    {
+      "name": "m_axi_r_valid",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 R valid"
+    },
+    {
+      "name": "m_axi_r_ready",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_mem",
+      "protocol": "AXI4 R ready"
+    },
+    {
+      "name": "first_fault_evt_payload_o",
+      "direction": "output",
+      "width": 168,
+      "domain": "clk_hipi",
+      "protocol": "first-fault 168-bit envelope (HIPI-side producer, to M01 via CDC-09 leg u_ff_cdc_hipi)"
+    },
+    {
+      "name": "first_fault_evt_valid_o",
+      "direction": "output",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "first-fault req (hold-until-ack)"
+    },
+    {
+      "name": "first_fault_evt_ack_i",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "first-fault ack from M01"
+    },
+    {
+      "name": "event_epoch_i",
+      "direction": "input",
+      "width": 16,
+      "domain": "clk_hipi",
+      "protocol": "epoch broadcast (synchronized to clk_hipi)"
+    },
+    {
+      "name": "drain_request_i",
+      "direction": "input",
+      "width": 1,
+      "domain": "clk_hipi",
+      "protocol": "drain/epoch-flush trigger"
+    }
+  ],
+  "counters": [
+    {
+      "name": "drain_count",
+      "width_bits": 6,
+      "threshold": 32,
+      "compare": ">=",
+      "compare_note": "counter[5:0] >= 6'd32; C3F fix: widened from [4:0] to [5:0], compare changed == to >=",
+      "action": "FATAL drain hang escalation + first-fault event"
+    },
+    {
+      "name": "fifo_overflow_count",
+      "width_bits": 8,
+      "threshold": 128,
+      "compare": ">=",
+      "action": "first-fault event + backpressure escalation"
+    }
+  ],
+  "first_fault_production": {
+    "envelope_width_bits": 168,
+    "destination": "M01 m01_first_fault_aggregator via CDC-09 leg u_ff_cdc_hipi",
+    "dual_domain_leg": "clk_hipi -> clk_sys (C3H: dedicated HIPI leg, NOT shared with M13 ctrl mailbox)",
+    "producer_label": "M12_hipi (HIPI-side producer in CDC-08/CDC-09 split)",
+    "event_sources": [
+      "drain timeout (>=32)",
+      "FIFO overflow",
+      "epoch mismatch on destination",
+      "AXI protocol violation detected"
+    ]
+  },
+  "dual_domain_per_leg_bundle": {
+    "requirement": "C3H: M12 produces first-fault events from its clk_hipi side via the dedicated HIPI CDC leg (CDC-09), separate from M13 ctrl mailbox and separate from MEM-side producers (CDC-08)",
+    "hipi_side_cdc": "CDC-09 (clk_hipi -> clk_sys)",
+    "mem_side_cdc": "CDC-08 (clk_mem -> clk_sys) for M12_mem status if any",
+    "justification": "first-fault from the HIPI clock domain must not depend on clk_mem liveness"
+  },
+  "blockers": [
+    {
+      "id": "OI-HIPI-001",
+      "parameter": "final clause text for PAIF/Flit field layout affects upstream M11 data widths",
+      "owner": "architecture",
+      "close_by_gate": "G2_ARCH",
+      "evidence_needed": "official GB/T 46280 final text",
+      "impact": "payload widths on hipi-side are normative per UD-001 but field-level detail blocked"
+    },
+    {
+      "id": "OI-HIPI-002",
+      "parameter": "PAIF/Flit/CPIF field layout may change internal data packing reaching this bridge",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "final-clause PAIF/Flit/CPIF spec",
+      "impact": "bridge widths (126/1178/35/1060) stable from AXI4 spec; HIPI-side packing may shift"
+    },
+    {
+      "id": "OI-HIPI-003",
+      "parameter": "ARQ buffer depth indirectly affects W-FIFO depth sizing",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "ARQ/replay buffer budget",
+      "impact": "W FIFO depth=128 is architecture seed; may need resizing"
+    },
+    {
+      "id": "OI-HIPI-004",
+      "parameter": "PHY/package SI/PI affects maximum sustained injection rate into bridge",
+      "owner": "architecture",
+      "close_by_gate": "G4_READY_FOR_RTL",
+      "evidence_needed": "P5 physical profile closure",
+      "impact": "FIFO depth may need resizing for bandwidth mismatch"
+    }
+  ],
+  "reset_relation": "asynchronous assert / synchronous release on respective domains; drain + epoch bump on reset",
+  "id_range": "0x10..0x17 (8 HIPI IDs)",
+  "max_outstanding": 8,
+  "requirement_refs": [
+    "SYS-064",
+    "SYS-071"
+  ],
+  "upstream_contracts": [
+    "interconnect_contract.json (data_fabric.masters[1])",
+    "cdc_rdc_matrix.json (CDC-03, CDC-08, CDC-09)"
+  ],
+  "bundle_aliases": {
+    "axi4_hipi_side": [
+      "s_axi_ar",
+      "s_axi_ar_ready",
+      "s_axi_ar_valid",
+      "s_axi_aw",
+      "s_axi_aw_ready",
+      "s_axi_aw_valid",
+      "s_axi_b",
+      "s_axi_b_ready",
+      "s_axi_b_valid",
+      "s_axi_r",
+      "s_axi_r_ready",
+      "s_axi_r_valid",
+      "s_axi_w",
+      "s_axi_w_ready",
+      "s_axi_w_valid"
+    ],
+    "axi4_mem_side": [
+      "m_axi_ar",
+      "m_axi_ar_ready",
+      "m_axi_ar_valid",
+      "m_axi_aw",
+      "m_axi_aw_ready",
+      "m_axi_aw_valid",
+      "m_axi_b",
+      "m_axi_b_ready",
+      "m_axi_b_valid",
+      "m_axi_r",
+      "m_axi_r_ready",
+      "m_axi_r_valid",
+      "m_axi_w",
+      "m_axi_w_ready",
+      "m_axi_w_valid"
+    ],
+    "first_fault_evt": [
+      "first_fault_evt_payload_o",
+      "first_fault_evt_valid_o"
+    ],
+    "epoch_in": [
+      "event_epoch_i"
+    ]
+  }
+}

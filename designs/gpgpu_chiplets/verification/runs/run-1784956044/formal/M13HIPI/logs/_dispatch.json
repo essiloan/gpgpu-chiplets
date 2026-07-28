@@ -1,0 +1,9 @@
+{
+  "partition": "M13HIPI",
+  "process_rc": 0,
+  "elapsed_s": 99.7,
+  "watchdog_s": 1800,
+  "watchdog_fired": false,
+  "jg_proj": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/M13HIPI/fpv_proj_c31r3_m13hipi",
+  "log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/M13HIPI/logs/M13HIPI.jg.log"
+}

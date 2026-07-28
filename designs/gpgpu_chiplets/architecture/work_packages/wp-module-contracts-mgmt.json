@@ -1,0 +1,70 @@
+{
+  "package_id": "wp-module-contracts-mgmt",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Module contracts for management: M02 clock/reset, M03 system controller, M04 security, M05 system CSR, M06 ctrl ingress, M07 ctrl fabric",
+  "fact_classes": [
+    "clock_reset_module",
+    "system_controller",
+    "security_module",
+    "csr_module",
+    "control_fabric"
+  ],
+  "assigned_modules": [
+    "clock_reset_manager",
+    "local_system_controller",
+    "security_policy_agent",
+    "system_csr",
+    "ctrl_ingress_mux",
+    "axil_ctrl_fabric_1m2s"
+  ],
+  "canonical_authority_ownership": [
+    "m02_contract",
+    "m03_contract",
+    "m04_contract",
+    "m05_contract",
+    "m06_contract",
+    "m07_contract"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/modules/mgmt/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/idea/",
+    "architecture/contracts/system/"
+  ],
+  "retrieval_slice": [
+    "wiki/cbb/clock-reset/",
+    "wiki/cbb/interconnect/"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "M03 6-state activity FSM matches idea",
+      "type": "consistency"
+    },
+    {
+      "check": "M04 TEST/DEV/LOCKED lifecycle matches idea",
+      "type": "consistency"
+    },
+    {
+      "check": "M05 IRQ equation matches C3A/C2 final form",
+      "type": "consistency"
+    },
+    {
+      "check": "M02 epoch 16-bit broadcast to 14 consumers documented",
+      "type": "completeness"
+    }
+  ],
+  "output_schemas": [
+    "module_contract"
+  ],
+  "concurrency_group": "module-parallel",
+  "depends_on": [
+    "wp-system-arch"
+  ],
+  "invalidation_deps": [
+    "system_architecture",
+    "clock_reset_contract"
+  ],
+  "owner_worker": "bba-arch-module-mgmt",
+  "status": "completed"
+}

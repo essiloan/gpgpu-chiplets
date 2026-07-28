@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-ctrl-csr-build",
+  "test_id": "WP-CTRL-CSR-BUILD",
+  "seed": 0,
+  "backend": "icarus-verilog",
+  "tool_version": "13.0",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "4d6dcc4ac0dbbf74d0061aa756276831f0f114b214d058492043bc2b0535198a",
+  "started_at": "2026-07-16T07:04:52.162455+00:00",
+  "ended_at": "2026-07-16T07:04:52.167773+00:00",
+  "timeout_s": 120,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

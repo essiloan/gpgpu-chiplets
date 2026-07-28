@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_scope_power_budget.schema.json",
+  "title": "Synth Scope Power Budget (cadence_harness)",
+  "description": "Defines the COMPARABLE power scope so a synthesis-scope total is never silently compared to the full-system 18 W target (synthesis refactor plan §4.5/§21.9). Genus synthesis scope covers the ASAP7 logic netlist only; 3D DRAM storage, TSV/PHY/package and other blackboxes are EXCLUDED and their power must NOT be treated as zero — they are listed here with their own (often estimated/separate) budgets and a reconciliation status. Without a matching scope_budget, the power worker returns budget_verdict=not_evaluable rather than a false pass.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["budget_id", "included_hierarchy", "excluded_blackboxes", "reconciliation_status"],
+  "properties": {
+    "budget_id": {"type": "string", "pattern": "^pb-[a-f0-9]{8,}$"},
+    "full_system_target_w": {"type": ["number", "null"], "minimum": 0, "description": "The project full-system implementation target (gpgpu_chiplets = 18 W). This is the FULL-SYSTEM number, NOT the synthesis-scope limit."},
+    "included_hierarchy": {"type": "array", "items": {"type": "string"}, "description": "ASAP7 logic hierarchy the synthesis power total actually covers."},
+    "excluded_blackboxes": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "kind": {"type": "string", "enum": ["dram", "phy", "tsv", "package", "other"]}, "budget_mw": {"type": ["number", "null"], "minimum": 0}, "budget_source": {"type": ["string", "null"], "enum": ["vendor_estimate", "separate_flow", "unknown", null], "description": "unknown = the excluded block's power is NOT known — reconciliation_status must be not_evaluable."}}}, "description": "Excluded blocks are NOT zero; they carry their own (often separate) budgets."},
+    "synth_scope_limit_mw": {"type": ["number", "null"], "minimum": 0, "description": "The synthesis-scope budget the power total is compared against (derived by subtracting excluded budgets from the full-system target where comparable)."},
+    "reconciliation_status": {"type": "string", "enum": ["comparable", "partial", "not_evaluable"], "description": "comparable = included+excluded fully account for the full-system target with known budgets. not_evaluable = excluded blocks have unknown budgets → power budget_verdict must be not_evaluable, never pass."}
+  }
+}

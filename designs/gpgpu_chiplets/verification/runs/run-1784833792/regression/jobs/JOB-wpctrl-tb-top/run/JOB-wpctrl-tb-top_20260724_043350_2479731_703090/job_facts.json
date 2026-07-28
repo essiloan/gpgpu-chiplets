@@ -1,0 +1,19 @@
+{
+  "failure_class": "none",
+  "retry": {
+    "auto_retry": false,
+    "handling": "no failure"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {
+    "sim.log": "ca55934466eb3f9834bbda19d82c408a0374fe7bc894091f45e155b90f1993eb",
+    "coverage.dat": "279bf1268a8d72c132091f7d1dfa1c003744b36b414ad900d91edb6699c9948f"
+  },
+  "recorded_env": {
+    "BB_CAD_PYTHON": "/home/s8/Babel/.venv/bin/python",
+    "BB_VERILATOR": "/home/s8/.local/bin/verilator"
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/replay.sh"
+}

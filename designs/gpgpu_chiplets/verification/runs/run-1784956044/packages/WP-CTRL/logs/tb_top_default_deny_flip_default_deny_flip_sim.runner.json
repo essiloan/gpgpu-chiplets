@@ -1,0 +1,13 @@
+{
+  "job_id": "tb_top_default_deny_flip_default_deny_flip_sim",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CTRL/build/obj_tb_top_default_deny_flip_default_deny_flip/Vwp_ctrl_tb_top"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CTRL/sim_work/tb_top_default_deny_flip_default_deny_flip",
+  "timeout_s": 600,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/packages/WP-CTRL/logs",
+  "expect_rc": 0
+}

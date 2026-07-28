@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "rtl_candidate_id": "RTL-C-0008",
+  "run_tag": "run-1784175968",
+  "watchdog_timeout_s": 120,
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/cbb_async_fifo_gray.sv", "sha256": "25b5ba5f7b9cb16315e64b96f84fdae3794e8ad9d30c14260a28d96b228b6195"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/cbb_sync_2ff.sv",        "sha256": "544f25c64ac52ed11636fa4b831f52eb6256552a01eb5e5ccee5d6652ba9df90"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/tb_dft_lifecycle.sv",    "sha256": "0ee163c71a38e9d06d0e19b1b1197a968914fe1870ceead05d4afe166f15d2c5"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/tb_jtag_tap.sv",         "sha256": "32c12e25c8704bf9afdca6474c28bf03fdee1dccc2f6ae20e063083022bda8ac"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/tb_security_policy.sv",  "sha256": "5b574de51b6f996fc83fc8562e749b5e0ca5ddcfe840c7322ebffb234164e1e0"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/tb_system_csr.sv",       "sha256": "ea93d0d8da8766c9a6eff2b25856425233ace3bcb79acbd0a367862bf274b8c1"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/wp_ctrl_sva.sv",         "sha256": "0cb5c09fd79f902c66778d6e9fb1b21cf9600eca0dd9bed514d0116ee1434f3a"},
+    {"path": "designs/gpgpu_chiplets/rtl/ctrl/system_csr.sv",                   "sha256": "11438afd7d319dcc3c982fbe91c19111927614c95a7ca28746ab8b4c9e1da2b8"},
+    {"path": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",        "sha256": "b13371cf26c7a7f3e30f4522d76e8e0dc03a77883dc6d6ae36aa74bd65ca7c39"},
+    {"path": "designs/gpgpu_chiplets/rtl/mgmt/jtag_tap_debug_gateway.sv",       "sha256": "f00922611642b2d1eb74bd1e4a4fbacfe17973dc5b913c550bd69ab767bb93f3"},
+    {"path": "designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv",     "sha256": "3063dc61481ebd416e3154c7873b0acab495650157e7d135deadea1795f60eb2"}
+  ],
+  "tests": [
+    {"test_id": "T-CSR-001", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-008", "SYS-037"]},
+    {"test_id": "T-CSR-002", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-009", "SYS-037"]},
+    {"test_id": "T-CSR-003", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-009"]},
+    {"test_id": "T-CSR-004", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-009"]},
+    {"test_id": "T-CSR-005", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-008"]},
+    {"test_id": "T-CSR-006", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-009", "SYS-010"]},
+    {"test_id": "T-SEC-001", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-002", "SYS-013", "SYS-014", "SYS-037"]},
+    {"test_id": "T-SEC-002", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-002", "SYS-013", "SYS-037"]},
+    {"test_id": "T-SEC-003", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-002", "SYS-013", "SYS-014", "SYS-037"], "notes": "CRITICAL: LC_LOCKED blocks DFT/scan/JTAG -- REV-F-001/002 regression"},
+    {"test_id": "T-SEC-004", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-009", "SYS-019"]},
+    {"test_id": "T-SEC-005", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-037", "SYS-039"]},
+    {"test_id": "T-SEC-006", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-009"]},
+    {"test_id": "T-TAP-001", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-057"]},
+    {"test_id": "T-TAP-002", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-057"]},
+    {"test_id": "T-TAP-003", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-013", "SYS-057"], "notes": "LC_LOCKED blocks SYSDBG_ACCESS -- REV-F-001/002 regression"},
+    {"test_id": "T-TAP-004", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-057"]},
+    {"test_id": "T-TAP-005", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-013", "SYS-057"]},
+    {"test_id": "T-TAP-006", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-057"]},
+    {"test_id": "T-DFT-001", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-014", "SYS-043", "SYS-057"], "notes": "CRITICAL: LC_LOCKED blocks scan_enable/mbist_start WIDTH=1 and WIDTH=2 -- REV-F-001/002"},
+    {"test_id": "T-DFT-002", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-014", "SYS-043"]},
+    {"test_id": "T-DFT-003", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-014", "SYS-057"]},
+    {"test_id": "T-DFT-004", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-014"]},
+    {"test_id": "T-DFT-005", "kind": "directed", "watchdog_timeout_s": 120, "req_ids": ["SYS-014", "SYS-058", "SYS-059"]}
+  ],
+  "checkers": [
+    "scoreboard_system_csr",
+    "scoreboard_security_policy",
+    "scoreboard_jtag_tap",
+    "scoreboard_dft_lifecycle",
+    "sva_system_csr",
+    "sva_security_policy"
+  ],
+  "coverage_model": {
+    "coverpoints": [
+      {
+        "id": "CP-LC-STATE",
+        "description": "lifecycle_state at POR: TEST/DEV/LOCKED",
+        "bins": [
+          {"name": "lc_test",   "value": "2'b00"},
+          {"name": "lc_dev",    "value": "2'b01"},
+          {"name": "lc_locked", "value": "2'b10"}
+        ]
+      },
+      {
+        "id": "CP-DFT-BLOCKED",
+        "description": "dft_enable=0 when lifecycle != TEST",
+        "bins": [
+          {"name": "dft_blocked_dev",    "cond": "lifecycle==DEV && dft_enable==0"},
+          {"name": "dft_blocked_locked", "cond": "lifecycle==LOCKED && dft_enable==0"}
+        ]
+      },
+      {
+        "id": "CP-JTAG-GRANT",
+        "description": "jtag_bus_grant per lifecycle",
+        "bins": [
+          {"name": "granted_test",       "cond": "lifecycle==TEST && jtag_bus_grant==1"},
+          {"name": "granted_dev_auth",   "cond": "lifecycle==DEV && auth==1 && jtag_bus_grant==1"},
+          {"name": "denied_dev_no_auth", "cond": "lifecycle==DEV && auth==0 && jtag_bus_grant==0"},
+          {"name": "denied_locked",      "cond": "lifecycle==LOCKED && jtag_bus_grant==0"}
+        ]
+      },
+      {
+        "id": "CP-AXI-RESP",
+        "description": "AXI4-Lite response codes on M05",
+        "bins": [
+          {"name": "okay",   "value": "2'b00"},
+          {"name": "slverr", "value": "2'b10"},
+          {"name": "decerr", "value": "2'b11"}
+        ]
+      },
+      {
+        "id": "CP-CSR-PAGE",
+        "description": "M05 page accesses: Page0/Page2/Page3/Page4/unmapped",
+        "bins": [
+          {"name": "page0_identity",   "addr_range": "0x40000000-0x40000FFF"},
+          {"name": "page2_fault",      "addr_range": "0x40002000-0x40002FFF"},
+          {"name": "page3_sysctl",     "addr_range": "0x40003000-0x40003FFF"},
+          {"name": "page4_snapshot",   "addr_range": "0x40004000-0x40004FFF"},
+          {"name": "unmapped",         "addr_range": "other"}
+        ]
+      },
+      {
+        "id": "CP-TAP-STATE",
+        "description": "TAP FSM all 16 IEEE 1149.1 states reached",
+        "bins": [
+          {"name": "TLR"},  {"name": "RTI"},  {"name": "SDR"},  {"name": "CDR"},
+          {"name": "SHDR"}, {"name": "E1DR"}, {"name": "PDR"},  {"name": "E2DR"},
+          {"name": "UDR"},  {"name": "SIR"},  {"name": "CIR"},  {"name": "SHIR"},
+          {"name": "E1IR"}, {"name": "PIR"},  {"name": "E2IR"}, {"name": "UIR"}
+        ]
+      },
+      {
+        "id": "CP-DFT-FSM",
+        "description": "dft_scan_mbist_controller FSM states",
+        "bins": [
+          {"name": "MISSION"},
+          {"name": "JTAG_BOUNDARY"},
+          {"name": "SCAN_SHIFT"},
+          {"name": "MEMORY_TEST"},
+          {"name": "STACK_INTERCONNECT"}
+        ]
+      },
+      {
+        "id": "CP-IRQ-MASK",
+        "description": "IRQ mask bits 0/1/2 individually set/cleared",
+        "bins": [
+          {"name": "mask_bit0_set"}, {"name": "mask_bit0_clr"},
+          {"name": "mask_bit1_set"}, {"name": "mask_bit1_clr"},
+          {"name": "mask_bit2_set"}, {"name": "mask_bit2_clr"}
+        ]
+      }
+    ],
+    "exclusion_candidates": [
+      {
+        "id": "EXC-DFT-EVIDENCE",
+        "description": "DFT_PROFILE_EVIDENCE_VALID=1 code paths (MBIST chain, FPP patterns): excluded until OI-DFT-001/003/005 closed. These are downstream architecture-owned evidence items.",
+        "rationale": "DFT_PROFILE_EVIDENCE_VALID=0 is the only valid configuration until post-insertion DFT reports close blockers. Activating =1 paths requires external evidence not available at this stage.",
+        "approval_owner": "bba-verif-coverage + external-dft-evidence-owner"
+      },
+      {
+        "id": "EXC-TAP-INSTRUMENT-ACCESS",
+        "description": "OPCODE_INSTRUMENT_ACCESS (4'h5) full exercise: HIPI PHY test via INSTRUMENT_ACCESS is OI-DFT-006 blocker. Partial marker coverage only.",
+        "rationale": "OI-DFT-006 blocker: HIPI PHY test via INSTRUMENT_ACCESS not yet implemented in RTL. Instrument_sel paths exercised only for M17 TDR passthrough.",
+        "approval_owner": "bba-verif-coverage"
+      },
+      {
+        "id": "EXC-FROZEN-CORE-INTERNALS",
+        "description": "Frozen GPGPU core (designs/gpgpu_chiplets/rtl/gpgpu/**) internal registers and sub-module state: outside coverage denominator.",
+        "rationale": "FROZEN_CORE_READ_ONLY policy: core internals are not WP-CTRL scope.",
+        "approval_owner": "N/A -- policy-excluded, not a waiver"
+      },
+      {
+        "id": "EXC-SCAN-ATPG-CHAIN-CONTENT",
+        "description": "Scan chain insertion topology, BSDL, ATPG pattern generation: DFT evidence owner scope, not WP-CTRL dynamic closure.",
+        "rationale": "Architecture-owned downstream: WP-CTRL verifies TAP/test-mode SEMANTICS only, not scan chain topology/ATPG coverage denominators.",
+        "approval_owner": "bba-verif-coverage + dft-evidence-owner"
+      }
+    ]
+  }
+}

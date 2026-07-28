@@ -1,0 +1,50 @@
+[
+  {
+    "partition": "FIREWALL",
+    "file": "normalized/axi_mem_fabric_2m1s.sv",
+    "orig_sha": "52621734380fb799ff8653488546e2338b93a04bd8e81863c06ef3e259b50463",
+    "normalized_sha": "ef43c7c28e92174634ec137c488b364022f84ee79ab5b8576039454a06da4fc6",
+    "transformed": true,
+    "transform": "`default_nettype none -> `default_nettype wire (parser strictness, semantic-equivalent for explicitly-declared logic ports)"
+  },
+  {
+    "partition": "M11_FAIL_CLOSED",
+    "file": "normalized/hipi_endpoint.sv",
+    "orig_sha": "7c2aabf1d568a8f336040f1f1a4b29361b34fc5fc6c7aa0aabbe9fb2c1d69fbf",
+    "normalized_sha": "da302068e37b5fe079aba071f9ba4eabf04974216ef85982e98ed6b6bb361d33",
+    "transformed": true,
+    "transform": "`default_nettype none -> `default_nettype wire (parser strictness, semantic-equivalent for explicitly-declared logic ports)"
+  },
+  {
+    "partition": "M13HIPI",
+    "file": "normalized/hipi_ctrl_cdc_bridge.sv",
+    "orig_sha": "dc4284d20dcd3f9d1d3ba4abdca3c0e62227a7f83257573e9fc6a6c3bda7d95e",
+    "normalized_sha": "777bfb64ed1ddc2b3d05eb543b5906f82dccd024eb0dbca28f3d41efe5dd6a16",
+    "transformed": true,
+    "transform": "`default_nettype none -> `default_nettype wire (parser strictness, semantic-equivalent for explicitly-declared logic ports)"
+  },
+  {
+    "partition": "WCMR1",
+    "file": "normalized/dram_stack_controller.sv",
+    "orig_sha": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+    "normalized_sha": "3a19cec744b93c550bc632e2b20d73601c2772f9b9d63cad48c9e26594e0b15a",
+    "transformed": true,
+    "transform": "`default_nettype none -> `default_nettype wire (parser strictness, semantic-equivalent for explicitly-declared logic ports)"
+  },
+  {
+    "partition": "WCOMPLETION",
+    "file": "normalized/dram_stack_controller.sv",
+    "orig_sha": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+    "normalized_sha": "3a19cec744b93c550bc632e2b20d73601c2772f9b9d63cad48c9e26594e0b15a",
+    "transformed": true,
+    "transform": "`default_nettype none -> `default_nettype wire (parser strictness, semantic-equivalent for explicitly-declared logic ports)"
+  },
+  {
+    "partition": "LAUNCH_GATE",
+    "file": "normalized/gpgpu_subsystem_wrapper.sv",
+    "orig_sha": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+    "normalized_sha": "e796390a0b42c9cb1d57a6576889f900eeb8da0b18c5bc186d673679e5192c80",
+    "transformed": true,
+    "transform": "`default_nettype none -> `default_nettype wire (parser strictness, semantic-equivalent for explicitly-declared logic ports)"
+  }
+]

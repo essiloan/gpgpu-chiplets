@@ -1,0 +1,161 @@
+{
+  "valid": true,
+  "query": "DRAM stack controller write completion lat_id retire FIFO tag wrap coverage toggle",
+  "expanded_terms": [
+    "first-in-first-out",
+    "controller",
+    "completion",
+    "sync-fifo",
+    "coverage",
+    "lat_id",
+    "retire",
+    "buffer",
+    "toggle",
+    "stack",
+    "write",
+    "queue",
+    "dram",
+    "fifo",
+    "wrap",
+    "tag"
+  ],
+  "count": 326,
+  "matches": [
+    {
+      "path": ".claude/skills/bb-search-cbb/references/cbb_catalog.md",
+      "title": "CBB Catalog",
+      "type": "note",
+      "score": 51,
+      "matched_terms": [
+        "controller",
+        "sync-fifo",
+        "coverage",
+        "buffer",
+        "toggle",
+        "write",
+        "queue",
+        "fifo",
+        "wrap",
+        "tag"
+      ],
+      "snippet": "| `reset-synchronizer` | `cbb_reset_sync` | `wiki/cbb/clock-reset/reset-synchronizer-release-contract.md` | `reset-release` | Async-assert, sync-release reset. |\n| `reset-domain-controller` | `cbb_reset_domain_controller` | `wiki/cbb/clock-reset/reset-domain-controller-sequencing-contract.md` | `reset-control-plane` | Reset sequencing, drain, clock-ready and cause capture. |\n| `pulse-toggle-synchronizer` | `cbb_pulse_toggle_sync` | `wiki/cbb/sync/pulse-toggle-synchronizer-contract.md` | `event-toggle` | Bounded-rate event CDC. |"
+    },
+    {
+      "path": "wiki/cbb/fifo-buffer/sync-fifo.md",
+      "title": "sync-fifo",
+      "type": "cbb-note",
+      "score": 50,
+      "matched_terms": [
+        "sync-fifo",
+        "coverage",
+        "buffer",
+        "write",
+        "dram",
+        "fifo",
+        "wrap",
+        "tag"
+      ],
+      "snippet": "---\ntitle: sync-fifo\ntype: cbb-note"
+    },
+    {
+      "path": "wiki/design-patterns/gpgpu/ventus-gpgpu.md",
+      "title": "Ventus GPGPU Agent AI 知识参考手册",
+      "type": "design-note",
+      "score": 48,
+      "matched_terms": [
+        "completion",
+        "coverage",
+        "buffer",
+        "stack",
+        "write",
+        "queue",
+        "wrap",
+        "tag"
+      ],
+      "snippet": "last_verified: 2026-07-09\nflow_stages: [architecture, rtl, verification]\ntopic_tags:"
+    },
+    {
+      "path": "wiki/lessons/rtl/dram-write-dispatch-deadlock-isolate-controller-must-model-downstream-completions.md",
+      "title": "DRAM AXI write-dispatch deadlock: isolate-controller TB must model downstream tagged completions; advance cmd tag at dispatch not accept",
+      "type": "lesson-note",
+      "score": 48,
+      "matched_terms": [
+        "controller",
+        "completion",
+        "retire",
+        "toggle",
+        "stack",
+        "write",
+        "dram",
+        "fifo",
+        "tag"
+      ],
+      "snippet": "---\ntitle: \"DRAM AXI write-dispatch deadlock: isolate-controller TB must model downstream tagged completions; advance cmd tag at dispatch not accept\"\ntype: lesson-note"
+    },
+    {
+      "path": "wiki/lessons/rtl/axi-response-buffer-backpressure.md",
+      "title": "AXI slave B/R response must be a bounded FIFO sized to the outstanding cap, never a 1-deep register; #response-buffer",
+      "type": "lesson-note",
+      "score": 48,
+      "matched_terms": [
+        "controller",
+        "completion",
+        "retire",
+        "buffer",
+        "stack",
+        "write",
+        "queue",
+        "dram",
+        "fifo",
+        "tag"
+      ],
+      "snippet": "---\ntitle: \"AXI slave B/R response must be a bounded FIFO sized to the outstanding cap, never a 1-deep register; #response-buffer\"\ntype: lesson-note"
+    },
+    {
+      "path": "wiki/lessons/rtl/dram-axi-id-capture-race-retire-from-per-slot-metadata-indexed-b.md",
+      "title": "DRAM AXI-ID capture race: retire from per-slot metadata indexed by latency-tag, not a global latched ID",
+      "type": "lesson-note",
+      "score": 45,
+      "matched_terms": [
+        "controller",
+        "retire",
+        "stack",
+        "write",
+        "dram",
+        "fifo",
+        "tag"
+      ],
+      "snippet": "---\ntitle: \"DRAM AXI-ID capture race: retire from per-slot metadata indexed by latency-tag, not a global latched ID\"\ntype: lesson-note"
+    },
+    {
+      "path": "wiki/cbb/fifo-buffer/async-fifo-gray-pointer-cdc-contract.md",
+      "title": "Async FIFO Gray Pointer CDC Contract",
+      "type": "cbb-note",
+      "score": 43,
+      "matched_terms": [
+        "sync-fifo",
+        "buffer",
+        "toggle",
+        "write",
+        "dram",
+        "fifo",
+        "wrap",
+        "tag"
+      ],
+      "snippet": "---\ntitle: Async FIFO Gray Pointer CDC Contract\ntype: cbb-note"
+    },
+    {
+      "path": ".claude/skills/bb-collect-coverage/references/imc_coverage_format.md",
+      "title": "IMC Coverage Format (cadence_harness)",
+      "type": "note",
+      "score": 42,
+      "matched_terms": [
+        "coverage",
+        "toggle",
+        "write",
+        "tag"
+      ],
+      "snippet": "# IMC Coverage Format (cadence_harness)\n"
+    }
+  ]
+}

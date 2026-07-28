@@ -1,0 +1,235 @@
+{
+  "architecture_candidate_id": "ARCH-C-0007",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-569077d8d5eb58a64da78794",
+  "authority_set_id": null,
+  "design_iteration": 4,
+  "work_package_ids": [
+    "wp-normative-successor"
+  ],
+  "files": [
+    {
+      "path": "contract/ambiguity_ledger.json",
+      "sha256": "40ee857d558360f375ea51950a5aeb258aa6f997faea787ee98280ccafda394d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/ambiguity_ledger.json"
+    },
+    {
+      "path": "contract/change_impact_matrix.json",
+      "sha256": "e6f10bbd6608ba0dba92b08a6db66b9d9ed10f905a860f14b0782f7fad3735af",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/change_impact_matrix.json"
+    },
+    {
+      "path": "contract/integration/authority_registry.json",
+      "sha256": "b5022caf8cd7600b8932d7f9dd06345f2850bfaf15488330f25fc9bdb1cdefd1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/integration/authority_registry.json"
+    },
+    {
+      "path": "contract/integration/blocker_completions.json",
+      "sha256": "7b36439da8a2c6d1fa6192db0a379743494ffd544e899a39f8f244b476b3da8f",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/integration/blocker_completions.json"
+    },
+    {
+      "path": "contract/integration/cdc_inventory.json",
+      "sha256": "e80871376164419d0ceda6ed64549a88eb624d79e8802b35b182bc62ae2099d1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/integration/cdc_inventory.json"
+    },
+    {
+      "path": "contract/integration/connection_graph.json",
+      "sha256": "aa3a7d4444ff5ed36eefb5f54cd2c027197a1aec488a00627111372c5ef9db6f",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/integration/connection_graph.json"
+    },
+    {
+      "path": "contract/integration/module_tree.json",
+      "sha256": "0dad1d9b445612b00b8bde1a35a5b3c84b648354a766ce57a0eda534894cabf6",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/integration/module_tree.json"
+    },
+    {
+      "path": "contract/integration/system_level_requirement_allocations.json",
+      "sha256": "28f1d84bb7a514c758eeb44ecef0df669f7c5abfc062fd6af3f23ab7871c6a84",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/integration/system_level_requirement_allocations.json"
+    },
+    {
+      "path": "contract/modules/core/m08_gpgpu_subsystem_wrapper.json",
+      "sha256": "ad91c3fbd8b97ec71dee013b6c6f0970c299094b0dcbe49dd39a91dc76dc96ac",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/core/m08_gpgpu_subsystem_wrapper.json"
+    },
+    {
+      "path": "contract/modules/core/m09_gpgpu_mem_cdc_bridge.json",
+      "sha256": "b2ee1fb822a9f1386692f8ff038884d18c87162a3947450ec361905e7108095b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/core/m09_gpgpu_mem_cdc_bridge.json"
+    },
+    {
+      "path": "contract/modules/core/package_summary.json",
+      "sha256": "da9fc111f59e69208087fe8a7abc175c8f38e68318b8493f63456f64a6489f32",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/core/package_summary.json"
+    },
+    {
+      "path": "contract/modules/core/source_id_scoreboard.json",
+      "sha256": "55545c226064f23a2c2a34aa9922be34d6fb2016cf3035dc8ff2d1e2fa610da6",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/core/source_id_scoreboard.json"
+    },
+    {
+      "path": "contract/modules/dft/M16_jtag_tap_debug_gateway.json",
+      "sha256": "c00fdf53e5a1d9ea073f52813f1bf73c449479e43e2b247ed40d875fd1b186a0",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/dft/M16_jtag_tap_debug_gateway.json"
+    },
+    {
+      "path": "contract/modules/dft/M17_dft_scan_mbist_controller.json",
+      "sha256": "10eea1f7f310103d82c2615652c188bb37aaeb2cb55595a7dc2e214fce9ba8fe",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/dft/M17_dft_scan_mbist_controller.json"
+    },
+    {
+      "path": "contract/modules/dft/M18_multidie_stack_test_wrapper.json",
+      "sha256": "1ebb44b9b35e4aee3f97afef25950d8e6c6e55d490ec005308ca051cf0b0ce03",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/dft/M18_multidie_stack_test_wrapper.json"
+    },
+    {
+      "path": "contract/modules/dft/wp_module_contracts_dft_summary.json",
+      "sha256": "ac075e060c8b684772a2a511afd3ca491fb18ab16f57476818b9dc7f18c99556",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/dft/wp_module_contracts_dft_summary.json"
+    },
+    {
+      "path": "contract/modules/io/m11_hipi_endpoint_contract.json",
+      "sha256": "0c9616b1b25b7d1d2d7fc9adf5e5adeb56ed84e8030c0464477be2a3677e6e3c",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/io/m11_hipi_endpoint_contract.json"
+    },
+    {
+      "path": "contract/modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+      "sha256": "467c573ca54d45d6af9bb31f9d49aea75942ae1a15a986a3baa158205128ba16",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/io/m12_hipi_mem_cdc_bridge_contract.json"
+    },
+    {
+      "path": "contract/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+      "sha256": "f194a82f1fffad57430fdcfdc4ca49b284a6a11b9d097087c5a50cca3e96c100",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/io/m13_hipi_ctrl_cdc_bridge_contract.json"
+    },
+    {
+      "path": "contract/modules/io/package_summary.json",
+      "sha256": "d24f4054b47162efe9ea0f0effec65ad996336de6183b568cefc00fb0dac66c1",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/io/package_summary.json"
+    },
+    {
+      "path": "contract/modules/memory/m10_axi_mem_fabric_2m1s.json",
+      "sha256": "177f96e2bccbb46c2cee0d86093df319a9a99fb47fd601394b21339e1615417b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/memory/m10_axi_mem_fabric_2m1s.json"
+    },
+    {
+      "path": "contract/modules/memory/m14_dram_stack_controller.json",
+      "sha256": "0e37c6b25f56fd8da95339a43697d4552c3e37691cfe12be72ae913f66562953",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/memory/m14_dram_stack_controller.json"
+    },
+    {
+      "path": "contract/modules/memory/m15_dram_stack_blackbox.json",
+      "sha256": "d5216f106c0e45ea10b5b1604506d0db780e07213a1f3fbd3346130ad8ac07d8",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/memory/m15_dram_stack_blackbox.json"
+    },
+    {
+      "path": "contract/modules/memory/summary.json",
+      "sha256": "e664af410b35410a726271510365f3f72e65fe642dc45796fef2471da926bd5d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/memory/summary.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m01_gpgpu_chiplet_top.json",
+      "sha256": "5b3efa8233197ddd968b25d7742e340371ff7d7a5e40fd303e24c2e142f5b96d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/mgmt/m01_gpgpu_chiplet_top.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m02_clock_reset_manager.json",
+      "sha256": "af403580011258afc084be8f95a9689c8e5635813c267ad732919250cd33758b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/mgmt/m02_clock_reset_manager.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m03_local_system_controller.json",
+      "sha256": "17a2f3f936ac321ad84bad76da3752f75676c72ab21dd8702361a09c09156c0c",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/mgmt/m03_local_system_controller.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m04_security_policy_agent.json",
+      "sha256": "1885b5d75c03ecbc15d283120422d70d08eb27970a7f4506aa1eb24ce435847d",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/mgmt/m04_security_policy_agent.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m05_system_csr.json",
+      "sha256": "042697cfdf535d17b2b00009c81f6f1cec5d329e72937c537dea1f29a6f6bddd",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/mgmt/m05_system_csr.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m06_ctrl_ingress_mux.json",
+      "sha256": "cc55b145ce57fa6b11317ff5c6848ee368de30b385a3564b3dcada1064ad44ee",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/mgmt/m06_ctrl_ingress_mux.json"
+    },
+    {
+      "path": "contract/modules/mgmt/m07_axil_ctrl_fabric_1m2s.json",
+      "sha256": "adf2ef29e841f9ad7889d5053035a416a67045fe76ca22c567a3cd041e5de526",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/mgmt/m07_axil_ctrl_fabric_1m2s.json"
+    },
+    {
+      "path": "contract/modules/mgmt/summary.json",
+      "sha256": "8f57a3ade0f20ce5133840a09bd680eec6335eda6824d2f68489ad0ccd0ccf8b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/modules/mgmt/summary.json"
+    },
+    {
+      "path": "contract/parsed_idea_candidate.json",
+      "sha256": "e9ab469d95adb69340409f3262e3982690591466646cb64dd7653a34bd73f254",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/parsed_idea_candidate.json"
+    },
+    {
+      "path": "contract/retrieval_manifest.json",
+      "sha256": "21ca597a1dbe8bb9a54ab6e4c554052df53a63055a3f7eaa3a3c14f8f63892b4",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/retrieval_manifest.json"
+    },
+    {
+      "path": "contract/scope_boundary.json",
+      "sha256": "1f6ffb5f79f2732066a5baf97621b8d4bf50d0f771bd529f89c935b52dfab3c7",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/scope_boundary.json"
+    },
+    {
+      "path": "contract/system/address_map_contract.json",
+      "sha256": "a8bb8cee9cd815b91dc77da3ab34983518cb5362cdd60172fe80651fc2fa482b",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/system/address_map_contract.json"
+    },
+    {
+      "path": "contract/system/cdc_rdc_matrix.json",
+      "sha256": "bd8340f827e3d301790bc3b81b51a982fd5fff4b88988935bab312813eee048f",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/system/cdc_rdc_matrix.json"
+    },
+    {
+      "path": "contract/system/clock_reset_contract.json",
+      "sha256": "2953c26805abd8d3f8c0698c9e75ef2dd987976e27a157952d3f303816b3e3e2",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/system/clock_reset_contract.json"
+    },
+    {
+      "path": "contract/system/interconnect_contract.json",
+      "sha256": "b3bbc83018899b5f036619b77b6986ca15c7a0900cd39981d6283be3e73cbcef",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/system/interconnect_contract.json"
+    },
+    {
+      "path": "contract/system/mmmc_scenarios.json",
+      "sha256": "585234f5c1c3deb6707dfffecbb3b2d87e22df52e726d45e5e9d72e3341e784e",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/system/mmmc_scenarios.json"
+    },
+    {
+      "path": "contract/system/system_arch_summary.json",
+      "sha256": "eaf62168d4a7892772b66554e53bbf681039a1be4bf9ec638f733f66f3c2f7ea",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/system/system_arch_summary.json"
+    },
+    {
+      "path": "contract/system/topology_contract.json",
+      "sha256": "1304a53b63b44fecd6205b6cad0c6f00c77b98b1440df5ca2f4ce454675eba28",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/system/topology_contract.json"
+    },
+    {
+      "path": "contract/user_decisions_required.json",
+      "sha256": "8263b98c54cf8c42506973a5b2fdcde396435e8bbcddd99aef89ca266021bfe3",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/user_decisions_required.json"
+    },
+    {
+      "path": "contract/work_package_dag.json",
+      "sha256": "ba93b407c7e01594c5baf7c820fd46a5dc7373dd0bb5d0633f85e27b6959e9a3",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/successor_normative_ARCH-C-0007/contract/work_package_dag.json"
+    }
+  ],
+  "file_count": 44,
+  "immutable": true,
+  "sealed_at": "2026-07-23T11:17:50.279343+00:00"
+}

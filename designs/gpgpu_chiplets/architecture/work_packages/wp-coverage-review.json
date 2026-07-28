@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "package_id": "wp-coverage-review",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Deterministic fan-in review of the coverage scope/eligibility contract + static gate: 0C/0H reverse-coverage, HIGH+ reproduced, obligation-owned unreachable claims; assemble the review verdict that gates the ARCH user decision (INTERPRET/REVISE/REPLACE). No promote; stop at ARCH gate.",
+  "fact_classes": [],
+  "assigned_modules": [],
+  "canonical_authority_ownership": [],
+  "allowed_write_paths": [
+    "architecture/reports/coverage_review/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/architecture/contracts/coverage/",
+    "designs/gpgpu_chiplets/architecture/reports/coverage_static/"
+  ],
+  "retrieval_slice": [],
+  "acceptance_checks": [
+    {
+      "check": "0 CRITICAL / 0 HIGH open; every HIGH+ reproduced",
+      "type": "fail_closed"
+    },
+    {
+      "check": "user_decisions_required present incl. INTERPRET/REVISE/REPLACE coverage-authority question",
+      "type": "completeness"
+    }
+  ],
+  "output_schemas": [
+    "architecture_review_report"
+  ],
+  "concurrency_group": "coverage-successor",
+  "depends_on": [
+    "wp-coverage-static-gate"
+  ],
+  "invalidation_deps": [
+    "coverage_scope_contract"
+  ],
+  "owner_worker": "bba-arch-review",
+  "status": "completed"
+}

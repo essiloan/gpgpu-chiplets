@@ -1,0 +1,17 @@
+{
+  "job_id": "RTL-C-0031-SLANG-WRAPPER",
+  "command": [
+    "/home/s8/.local/bin/slang",
+    "--lint-only",
+    "--timescale",
+    "1ns/1ps",
+    "--error-limit=200",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 120,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0031/slang_wrapper",
+  "expect_rc": 0
+}

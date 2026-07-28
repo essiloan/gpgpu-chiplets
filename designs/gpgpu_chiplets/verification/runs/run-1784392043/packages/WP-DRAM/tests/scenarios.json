@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-DRAM",
+  "run_tag": "run-1784392043",
+  "rtl_candidate_id": "RTL-C-0016",
+  "verif_candidate_id": "RTL-C-0016-WP-DRAM",
+  "test_class_mapping": {
+    "WRITE_DISPATCH": [
+      "T1_SMOKE",
+      "T2_WRITE_AW_BEFORE_W",
+      "T3_WRITE_W_BEFORE_AW",
+      "T4_WRITE_BACKTOBACK",
+      "T5_W_FIFO_8DEEP",
+      "T6_WSTRB_DATA_CONSERVATION",
+      "T20_WR_BACKPRESSURE_SAT",
+      "T12_25TH_BACKPRESSURE"
+    ],
+    "AUTONOMOUS_RESPONSE_ISOLATION": [
+      "T15_REFRESH_INTERLEAVE",
+      "T16_SCRUB_INTERLEAVE",
+      "T17_POISON_UE_INTERLEAVE",
+      "T19_PERMANENT_READY_LOW"
+    ],
+    "TAG_UNIQUENESS": [
+      "T7_READ_WRITE_INTERLEAVE",
+      "T8_TAG_SPACE_FILL",
+      "T9_TAG_WRAP_AROUND",
+      "T10_RESPONSE_BACKPRESSURE",
+      "T11_SIMUL_ALLOC_DISP_RETIRE",
+      "T13_DRAIN_RECOVERY",
+      "T14_RESET_EPOCH_INVALIDATION"
+    ],
+    "RANDOM_STRESS": ["T18_RANDOM_STRESS"]
+  },
+  "scenarios": [
+    {
+      "test_id": "T1_SMOKE",
+      "kind": "directed",
+      "scenario_class": "WRITE_DISPATCH",
+      "description": "Single write + read-back smoke; establishes conservation baseline.",
+      "oracle": ["O-AXI-SB", "O-TSV-CONS", "O-AUTO-ISO"],
+      "timeout_cycles": 12000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T1_SMOKE"]
+    },
+    {
+      "test_id": "T2_WRITE_AW_BEFORE_W",
+      "kind": "directed",
+      "scenario_class": "WRITE_DISPATCH",
+      "description": "AW accepted; W data delayed 20 cycles; B completes. Proves AW->W ordering and dispatch independence from aw_pend_q (RTL-C-0009..0015 root cause).",
+      "oracle": ["O-TSV-CONS", "O-PROGRESS"],
+      "timeout_cycles": 30000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T2_WRITE_AW_BEFORE_W"]
+    },
+    {
+      "test_id": "T3_WRITE_W_BEFORE_AW",
+      "kind": "directed",
+      "scenario_class": "WRITE_DISPATCH",
+      "description": "W asserted before AW; controller must backpressure W until AW-order FIFO has a head. Proves W binding only via AW-order FIFO.",
+      "oracle": ["O-AXI-SB", "O-TSV-CONS"],
+      "timeout_cycles": 30000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T3_WRITE_W_BEFORE_AW"]
+    },
+    {
+      "test_id": "T4_WRITE_BACKTOBACK",
+      "kind": "directed",
+      "scenario_class": "WRITE_DISPATCH",
+      "description": "4 back-to-back single-beat writes with distinct IDs; conservation preserved.",
+      "oracle": ["O-AXI-SB", "O-TSV-CONS"],
+      "timeout_cycles": 40000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T4_WRITE_BACKTOBACK"]
+    },
+    {
+      "test_id": "T5_W_FIFO_8DEEP",
+      "kind": "directed",
+      "scenario_class": "WRITE_DISPATCH",
+      "description": "Push 8 writes (cap), verify wr_pending_count saturates at 8 and 9th is backpressured; drain and verify counter returns to 0.",
+      "oracle": ["O-TSV-CONS", "O-PROGRESS"],
+      "timeout_cycles": 60000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T5_W_FIFO_8DEEP"]
+    },
+    {
+      "test_id": "T6_WSTRB_DATA_CONSERVATION",
+      "kind": "directed",
+      "scenario_class": "WRITE_DISPATCH",
+      "description": "Write with partial WSTRB; sample slot-0 white-box evidence at TSV write fire; verify byte-granular WSTRB + data conservation cross-checked against port path.",
+      "oracle": ["O-WR-DATA", "O-TSV-CONS"],
+      "timeout_cycles": 30000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T6_WSTRB_DATA_CONSERVATION"]
+    },
+    {
+      "test_id": "T7_READ_WRITE_INTERLEAVE",
+      "kind": "directed",
+      "scenario_class": "TAG_UNIQUENESS",
+      "description": "Interleave 4 reads and 4 writes with same IDs round-tripping; no tag/ID confusion.",
+      "oracle": ["O-AXI-SB", "O-TAG-UNIQ"],
+      "timeout_cycles": 60000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T7_READ_WRITE_INTERLEAVE"]
+    },
+    {
+      "test_id": "T8_TAG_SPACE_FILL",
+      "kind": "directed",
+      "scenario_class": "TAG_UNIQUENESS",
+      "description": "Fill all 24 transaction slots; 25th must be backpressured; drain recovers.",
+      "oracle": ["O-TSV-CONS", "O-PROGRESS"],
+      "timeout_cycles": 80000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T8_TAG_SPACE_FILL"]
+    },
+    {
+      "test_id": "T9_TAG_WRAP_AROUND",
+      "kind": "directed",
+      "scenario_class": "TAG_UNIQUENESS",
+      "description": "260 round-trip read+write pairs to force tag_q wrap past 0xFF and epoch bump; no tag reuse before retire.",
+      "oracle": ["O-TAG-UNIQ", "O-TSV-CONS"],
+      "timeout_cycles": 200000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T9_TAG_WRAP_AROUND"]
+    },
+    {
+      "test_id": "T10_RESPONSE_BACKPRESSURE",
+      "kind": "directed",
+      "scenario_class": "TAG_UNIQUENESS",
+      "description": "Hold bready low; verify B is held then drained without loss.",
+      "oracle": ["O-AXI-SB", "O-TSV-CONS"],
+      "timeout_cycles": 50000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T10_RESPONSE_BACKPRESSURE"]
+    },
+    {
+      "test_id": "T11_SIMUL_ALLOC_DISP_RETIRE",
+      "kind": "directed",
+      "scenario_class": "TAG_UNIQUENESS",
+      "description": "Tight alloc/dispatch/retire overlap (6 writes with immediate bready); same-cycle operations do not collide.",
+      "oracle": ["O-TSV-CONS", "O-TAG-UNIQ"],
+      "timeout_cycles": 50000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T11_SIMUL_ALLOC_DISP_RETIRE"]
+    },
+    {
+      "test_id": "T12_25TH_BACKPRESSURE",
+      "kind": "directed",
+      "scenario_class": "WRITE_DISPATCH",
+      "description": "Fill 24, partial-drain 12, refill 12; 25th in-flight is backpressured at each phase.",
+      "oracle": ["O-TSV-CONS", "O-PROGRESS"],
+      "timeout_cycles": 80000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T12_25TH_BACKPRESSURE"]
+    },
+    {
+      "test_id": "T13_DRAIN_RECOVERY",
+      "kind": "directed",
+      "scenario_class": "TAG_UNIQUENESS",
+      "description": "Pre-reset write, reset, post-reset write/read; verifies drain + recovery and no slot leak across reset.",
+      "oracle": ["O-AXI-SB", "O-PROGRESS"],
+      "timeout_cycles": 60000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T13_DRAIN_RECOVERY"]
+    },
+    {
+      "test_id": "T14_RESET_EPOCH_INVALIDATION",
+      "kind": "directed",
+      "scenario_class": "TAG_UNIQUENESS",
+      "description": "Stale/reset-epoch response must NOT clear a new slot; reset mid-flight clears slot table; no spurious B post-reset.",
+      "oracle": ["O-AUTO-ISO", "O-TAG-UNIQ"],
+      "timeout_cycles": 50000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T14_RESET_EPOCH_INVALIDATION"]
+    },
+    {
+      "test_id": "T15_REFRESH_INTERLEAVE",
+      "kind": "directed",
+      "scenario_class": "AUTONOMOUS_RESPONSE_ISOLATION",
+      "description": "Run quiet past refresh_deadline (3900 cycles); autonomous refresh TSV fires; no host B/R produced by autonomous traffic.",
+      "oracle": ["O-AUTO-ISO", "O-TSV-CONS"],
+      "timeout_cycles": 10000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T15_REFRESH_INTERLEAVE"]
+    },
+    {
+      "test_id": "T16_SCRUB_INTERLEAVE",
+      "kind": "directed",
+      "scenario_class": "AUTONOMOUS_RESPONSE_ISOLATION",
+      "description": "Run quiet past scrub_timer (4096 cycles); autonomous scrub TSV fires; no host B/R produced by autonomous traffic.",
+      "oracle": ["O-AUTO-ISO", "O-TSV-CONS"],
+      "timeout_cycles": 10000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T16_SCRUB_INTERLEAVE"]
+    },
+    {
+      "test_id": "T17_POISON_UE_INTERLEAVE",
+      "kind": "directed",
+      "scenario_class": "AUTONOMOUS_RESPONSE_ISOLATION",
+      "description": "Witness M15 ECC UE / temp_crit path; verify host in-flight completes (or SLVERR) and no spurious traffic. (TB cannot directly drive temp_crit; this is an observational witness test pending M15 fault-injection extension.)",
+      "oracle": ["O-AUTO-ISO", "O-TSV-CONS"],
+      "timeout_cycles": 20000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T17_POISON_UE_INTERLEAVE"]
+    },
+    {
+      "test_id": "T18_RANDOM_STRESS",
+      "kind": "random",
+      "scenario_class": "RANDOM_STRESS",
+      "description": "500 random read/write ops mixing distinct and duplicate AXI IDs (0x10/0x20 duplicates); multi-round tag wrap; conservation holds under duplicate IDs.",
+      "oracle": ["O-AXI-SB", "O-TSV-CONS", "O-TAG-UNIQ"],
+      "timeout_cycles": 300000,
+      "seed_source": "per-run",
+      "plusargs": ["TEST_NAME=T18_RANDOM_STRESS"]
+    },
+    {
+      "test_id": "T19_PERMANENT_READY_LOW",
+      "kind": "directed",
+      "scenario_class": "AUTONOMOUS_RESPONSE_ISOLATION",
+      "description": "Hold starve_tsv_ready high; no host B fires during starve; after release, traffic recovers and conservation holds. Bounded by watchdog.",
+      "oracle": ["O-PROGRESS", "O-TSV-CONS"],
+      "timeout_cycles": 30000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T19_PERMANENT_READY_LOW"]
+    },
+    {
+      "test_id": "T20_WR_BACKPRESSURE_SAT",
+      "kind": "directed",
+      "scenario_class": "WRITE_DISPATCH",
+      "description": "Saturate the 8-deep W-FIFO; verify wr_pending cap enforcement and clean drain.",
+      "oracle": ["O-TSV-CONS", "O-PROGRESS"],
+      "timeout_cycles": 60000,
+      "seed_source": "fixed:0xC001C001",
+      "plusargs": ["TEST_NAME=T20_WR_BACKPRESSURE_SAT"]
+    }
+  ],
+  "mutation_runs": [
+    {
+      "mutation_id": "M1_AWPEND_GATE",
+      "build_define": "MUTATION_M1_AWPEND_GATE",
+      "description": "Restores the RTL-C-0009..0015 root-cause bug: write dispatch also requires aw_pend_q (a 1-cycle AW-accept pulse that is gone by the time W data arrives). Writes never dispatch -> slot leak.",
+      "expected_verdict": "fail",
+      "expected_failing_tests": ["T2_WRITE_AW_BEFORE_W", "T3_WRITE_W_BEFORE_AW", "T5_W_FIFO_8DEEP", "T18_RANDOM_STRESS"],
+      "injection_mechanism": "+define+MUTATION_M1_AWPEND_GATE on dram_stack_controller.sv compile (defined inside M14 source via `ifdef)."
+    },
+    {
+      "mutation_id": "M2_NO_LATVALID_GATE",
+      "build_define": "MUTATION_M2_NO_LATVALID_GATE",
+      "description": "Removes the lat_valid_q gate on B-channel issue. M15 autonomous refresh/scrub responses fabricate illegal host B responses.",
+      "expected_verdict": "fail",
+      "expected_failing_tests": ["T15_REFRESH_INTERLEAVE", "T16_SCRUB_INTERLEAVE", "T19_PERMANENT_READY_LOW"],
+      "injection_mechanism": "+define+MUTATION_M2_NO_LATVALID_GATE on dram_stack_controller.sv compile."
+    },
+    {
+      "mutation_id": "M3_NO_DISP_GUARD",
+      "build_define": "MUTATION_M3_NO_DISP_GUARD",
+      "description": "Drops the txn_disp_q guard on the write-dispatch selector. A slot can dispatch twice, producing tsv_write > accepted AW (conservation violated).",
+      "expected_verdict": "fail",
+      "expected_failing_tests": ["T2_WRITE_AW_BEFORE_W", "T4_WRITE_BACKTOBACK", "T18_RANDOM_STRESS"],
+      "injection_mechanism": "+define+MUTATION_M3_NO_DISP_GUARD on dram_stack_controller.sv compile."
+    },
+    {
+      "mutation_id": "M4_ACCEPT_TIME_TAG",
+      "build_define": "MUTATION_M4_ACCEPT_TIME_TAG",
+      "description": "Reverts tag_q increment to accept-time. Two back-to-back dispatches share a tag -> lat[5:0] collision -> one completion response lost (S13 mixed-traffic leak).",
+      "expected_verdict": "fail",
+      "expected_failing_tests": ["T9_TAG_WRAP_AROUND", "T11_SIMUL_ALLOC_DISP_RETIRE", "T18_RANDOM_STRESS"],
+      "injection_mechanism": "+define+MUTATION_M4_ACCEPT_TIME_TAG on dram_stack_controller.sv compile."
+    }
+  ]
+}

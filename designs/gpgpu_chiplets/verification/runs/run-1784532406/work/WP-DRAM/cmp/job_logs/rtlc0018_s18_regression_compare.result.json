@@ -1,0 +1,18 @@
+{
+  "runner_status": "pass",
+  "job_id": "rtlc0018_s18_regression_compare",
+  "command": "source /opt/rh/gcc-toolset-13/enable; VL=/home/s8/.local/bin/verilator; RTL=/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram; TB=/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/src/tb_wp_dram_integ.sv; PRED=/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0017/src/rtl/dram/dram_stack_controller.sv; FLAGS='--binary --timing -CFLAGS -fcoroutines --public-flat-rw -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSEDPARAM -Wno-UNUSED -Wno-PINMISSING -Wno-DECLFILENAME -Wno-INITIALDLY -Wno-TIMESCALEMOD -Wno-CASEINCOMPLETE -Wno-MULTIDRIVEN -Wno-IMPLICIT -Wno-BLKANDNBLK -Wno-LITENDIAN --top-module tb_wp_dram_integ'; echo '### PREDECESSOR RTL-C-0017 (9ad55fb9) ###'; dp=/tmp/cmp_pred; mkdir -p $dp; $VL $FLAGS -Mdir $dp $RTL/dram_stack_blackbox.sv $PRED $TB >$dp/b.log 2>&1 && for T in S17 S18; do timeout 200 $dp/Vtb_wp_dram_integ +TEST=$T +SEED=0 2>&1 | grep -E 'no_slot_leak|tag_wrap_retire|BB_TEST_END' | sed \"s/^/PRED $T: /\"; done || { echo PRED_BUILD_FAIL; tail -3 $dp/b.log; }; echo '### CURRENT RTL-C-0018 (fc077159) ###'; dc=/tmp/cmp_cur; mkdir -p $dc; $VL $FLAGS -Mdir $dc $RTL/dram_stack_blackbox.sv $RTL/dram_stack_controller.sv $TB >$dc/b.log 2>&1 && for T in S17 S18; do timeout 200 $dc/Vtb_wp_dram_integ +TEST=$T +SEED=0 2>&1 | grep -E 'no_slot_leak|tag_wrap_retire|BB_TEST_END' | sed \"s/^/CUR $T: /\"; done || { echo CUR_BUILD_FAIL; tail -3 $dc/b.log; }; echo DONE",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM",
+  "rc": 0,
+  "expect_rc": null,
+  "timed_out": false,
+  "timeout_s": 900,
+  "terminating_signal": null,
+  "duration_s": 40.976,
+  "declared_typed_status": "unknown",
+  "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/cmp/job_logs/rtlc0018_s18_regression_compare.stdout.log",
+  "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/cmp/job_logs/rtlc0018_s18_regression_compare.stderr.log",
+  "stdout_bytes": 893,
+  "stderr_bytes": 0
+}

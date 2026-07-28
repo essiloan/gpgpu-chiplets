@@ -1,0 +1,22 @@
+{
+  "job_id": "jg_help_waveform",
+  "command": [
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv", "-batch", "/tmp/jg_help_wave.tcl"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 120,
+  "env": {
+    "http_proxy": "", "https_proxy": "", "all_proxy": "",
+    "HTTP_PROXY": "", "HTTPS_PROXY": "", "ALL_PROXY": "",
+    "no_proxy": "*",
+    "CDS_LIC_FILE": "5280@Practical_Training",
+    "CDS_AUTO_64BIT": "ALL",
+    "JASPER_HOME": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03",
+    "JG_HOME": "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03"
+  },
+  "declared_typed_status": "unknown",
+  "log_dir": "/tmp",
+  "expect_rc": 0
+}

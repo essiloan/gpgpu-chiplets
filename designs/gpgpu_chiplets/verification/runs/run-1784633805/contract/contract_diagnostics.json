@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784633805",
+  "profile_id": "system-gpgpu-no-uvm",
+  "rtl_candidate_id": "RTL-C-0020",
+  "candidate_digest": "d-2d80003b1a9af4c6eb99645a",
+  "authoritative_requirement_total": 81,
+  "authoritative_source": "PRD.md B (SYS-001..081)",
+  "mapped_via_traceability": 81,
+  "unmapped_traceability_debt": [],
+  "req_count_note": "Authoritative=81 (SYS-001..081, PRD.md). traceability yaml=75 (SYS-001..075). SYS-076..081 UNMAPPED traceability debt -> BLOCKED_INPUT (not dropped to 75, not self-mapped).",
+  "verification_eligible_denominator": 62,
+  "verification_eligible_owners": [
+    "coverage",
+    "dynamic",
+    "formal"
+  ],
+  "review_owned": 19,
+  "architecture_external_owned": 0,
+  "external_evidence_owner_tagged": 23,
+  "owner_distribution": {
+    "dynamic": 53,
+    "review": 19,
+    "formal": 9
+  },
+  "domain_distribution": {
+    "SYS": 6,
+    "SEC": 6,
+    "IO": 21,
+    "MEM": 13,
+    "DFT": 6,
+    "CLK": 9,
+    "PERF": 2,
+    "COMPUTE": 7,
+    "PERF-MODEL": 5,
+    "PKG": 1,
+    "PPA": 3,
+    "PROV": 1,
+    "KPI": 1
+  },
+  "e2e_scenario_ids": [
+    "E2E-COLD-BOOT",
+    "E2E-MODEL-PROVISION",
+    "E2E-KERNEL-LAUNCH",
+    "E2E-DECODE-EXEC",
+    "E2E-COMPLETION-READ",
+    "E2E-DRAIN-RESET"
+  ],
+  "work_package_ids": [
+    "WP-CLK",
+    "WP-CTRL",
+    "WP-COMPUTE",
+    "WP-DRAM",
+    "WP-LINK",
+    "WP-SYS"
+  ],
+  "disjoint_write_sets": true,
+  "write_set_collisions": [],
+  "threshold_conflicts": [],
+  "unresolved_contradictions": [],
+  "coverage_targets_from_profile_only": [
+    {
+      "metric": "line",
+      "target": 90,
+      "scope": "system"
+    },
+    {
+      "metric": "branch",
+      "target": 80,
+      "scope": "system"
+    },
+    {
+      "metric": "toggle",
+      "target": 70,
+      "scope": "system"
+    }
+  ],
+  "boundary_notes": {
+    "M11": "hipi_endpoint: partial fail-closed boundary (9-state lifecycle/CRC9/replay/768b-PAIF/fail-closed verifiable in WP-LINK); Flit/ARQ/PHY layers owner=architecture downstream, NOT dynamic. SYS-076 provenance-chain touch is part of the SYS-076..081 traceability debt.",
+    "M17_M18": "dft_scan_mbist_controller (M17) / multidie_stack_test_wrapper (M18): DFT scan/OCC/MBIST + IEEE-1838 wrapper are DFT-domain; insertion/coverage owner=OI-DFT external, NOT RTL dynamic closure (MAPPING_NOT_CLOSURE). Verifiable slice = LOCKED-lifecycle test-mode gating in WP-CTRL.",
+    "frozen_gpgpu": "EXC-FROZEN-GPGPU-CORE: 285 frozen GPU files excluded from coverage denominator (integration boundary only).",
+    "dram_mem1g_4h": "DRAM MEM1G_4H behavioral blackbox; 3D-stack+TSV+frozen capacity/geometry; editable per project authority. M15 dram_stack_blackbox b6e64603 UNCHANGED vs C0019; sole delta = M14 dram_stack_controller.sv abbb8ad6."
+  },
+  "external_evidence_owners": {
+    "DFT": "OI-DFT",
+    "PPA": "OI-PPA",
+    "PKG": "OI-PKG",
+    "PERF-MODEL": "OI-KPI",
+    "PERF": "OI-PERF"
+  },
+  "blockers": []
+}

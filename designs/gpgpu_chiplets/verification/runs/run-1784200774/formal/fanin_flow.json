@@ -1,0 +1,224 @@
+{
+ "candidate": {
+  "verif_candidate_id": null,
+  "rtl_candidate_id": "RTL-C-0009"
+ },
+ "profile": {
+  "profile_id": "system-gpgpu-no-uvm",
+  "formal_required": true,
+  "requires_tests": true
+ },
+ "plan": {
+  "plan_id": "ff8823528e8a4c0bc2e4ddf02d988b6e87acf91f8b1747917c6b227c8c1ca918",
+  "expected_partitions": [
+   "P-COMPUTE",
+   "P-DRAM"
+  ],
+  "must_prove_ids": [],
+  "property_set_id": null
+ },
+ "stages": {},
+ "job_results": [],
+ "formal_results": [
+  {
+   "schema_version": "1.0",
+   "partition_id": "P-COMPUTE",
+   "properties": [
+    {
+     "property_id": "A1_BID_AFTER_AW:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "A2_RID_AFTER_AR:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "A3_BID_EQUALS_AWID:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "A4_RID_EQUALS_ARID:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_DUP_FIRE_SLVERR",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_DUP_FIRE_SLVERR:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_DUP_FIRE_NO_SIDE_EFFECT",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_DUP_FIRE_NO_SIDE_EFFECT:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_BUSY_BOUNDED",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_BUSY_BOUNDED:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_STATUS_BUSY_READS",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_STATUS_BUSY_READS:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_RSP_NONZERO_WHEN_ACTIVE",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_RSP_NONZERO_WHEN_ACTIVE:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_BID_MATCHES_AWID",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_BID_MATCHES_AWID:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "P_RID_MATCHES_ARID",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "proven"
+    },
+    {
+     "property_id": "P_RID_MATCHES_ARID:precondition1",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_FIRST_FIRE_OKAY",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_DUP_FIRE_SLVERR",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_BUSY_DEASSERT",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_STATUS_READ",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_STATUS_NONZERO_READ",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_AXI4_WRITE_ISSUED",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_AXI4_WRITE_COMPLETED",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    },
+    {
+     "property_id": "COV_AXI4_READ_COMPLETED",
+     "kind": "cover",
+     "must_prove": false,
+     "status": "covered"
+    }
+   ]
+  },
+  {
+   "schema_version": "1.0",
+   "partition_id": "P-DRAM",
+   "properties": [
+    {
+     "property_id": "P_DRAM_INIT_PROGRESS",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "not_run"
+    },
+    {
+     "property_id": "P_READY_STABLE",
+     "kind": "assert",
+     "must_prove": true,
+     "status": "not_run"
+    }
+   ]
+  }
+ ],
+ "fanin": {
+  "schema_version": "1.0",
+  "expected_partitions": [
+   "P-COMPUTE",
+   "P-DRAM"
+  ],
+  "observed_partitions": [
+   "P-COMPUTE",
+   "P-DRAM"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicates": [],
+  "stale": [],
+  "must_prove_unproven": [
+   "P_DRAM_INIT_PROGRESS",
+   "P_READY_STABLE"
+  ],
+  "valid": false
+ }
+}

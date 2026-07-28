@@ -1,0 +1,14 @@
+{
+  "job_id": "slang_dsc_only",
+  "command": [
+    "/home/s8/.local/bin/slang",
+    "--lint-only",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 600,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0015/logs",
+  "expect_rc": 0
+}

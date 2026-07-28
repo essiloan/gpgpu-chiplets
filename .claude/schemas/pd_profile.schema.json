@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_profile.schema.json",
+  "title": "PD Profile (cadence_harness)",
+  "description": "Orthogonal claim axes for one physical-design run. Mirrors synthesis_profile.schema.json: each axis is gated on ITS OWN evidence so an in-design DRC result can no longer substitute for a foundry-deck signoff, and a static-IR power run can no longer claim dynamic closure. The allowed values are pinned to THIS server's Cadence toolchain reality — standalone tempus/voltus/pegasus/quantus/modus are NOT on PATH, so PD runs through Innovus-integrated timing/rail/extract/DRC + Conformal LEC, and the evidence-grade ceiling is research_closure (refactor plan §3.6/§5.3/§13.5). validate_pd_profile.py enforces the per-axis rules below.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["physical", "timing", "power", "physverify", "lec", "release_claim"],
+  "properties": {
+    "physical": {"type": "string", "enum": ["research-floorplan"], "description": "Current baseline. research-floorplan = MAS-derived floorplan + IO pin plan + auto PDN (M8/M9 ring+strap); no timing-driven placement-closure claim at the floorplan stage."},
+    "timing": {"type": "string", "enum": ["post-route-innovus-setup-hold", "post-route-ss-tt-ff-setup-hold"], "description": "post-route-innovus-setup-hold = current research default (Innovus integrated timing, setup+hold separate, standalone tempus NOT on PATH). post-route-ss-tt-ff-setup-hold = SS/TT/FF MMMC via Innovus integrated timing (the multi-corner signoff-scope run). A standalone-Tempus claim is NOT allowed on this server — capability manifest must record tempus=BINARY_NOT_FOUND."},
+    "power": {"type": "string", "enum": ["rail-static", "rail-dynamic"], "description": "rail-static = Innovus rail-analysis static IR/power/current-density with NO switching activity (power_closed=false, an explicit reconciliation gap; standalone voltus absent). rail-dynamic = requires a VCD/FSDB activity_set_id + scope/window mapping; only this may close dynamic power. EM evidence missing MUST stay null (never 0)."},
+    "physverify": {"type": "string", "enum": ["in-design-innovus", "foundry-deck"], "description": "in-design-innovus = Innovus verify_drc + verifyConnectivity + verifyGeometry only (the current server reality; no Pegasus/Calibre deck) — evidence_grade ceiling for this domain is in_design, NEVER foundry_signoff. foundry-deck = a qualified Pegasus/Calibre deck run; on this server the worker MUST fail-closed PV_ENGINE_UNAVAILABLE (pegasus not on PATH)."},
+    "lec": {"type": "string", "enum": ["conformal-post-route"], "description": "Current baseline. conformal-post-route = Conformal LEC proving post-synth vs post-route logical equivalence. This is logical equivalence + connectivity surrogate, NOT foundry physical LVS — the report must not claim physical LVS signoff."},
+    "release_claim": {"type": "string", "enum": ["research-gdsii", "foundry-signoff"], "description": "research-gdsii = the current server ceiling: in-design physverify + Innovus-integrated timing/rail + Conformal LEC + content-addressed GDS candidate, overall evidence_grade ≤ research_closure (physverify usually only in_design). foundry-signoff = requires foundry-deck physverify + standalone Tempus + dynamic power — ALL unavailable on this server, so the worker MUST fail-closed CAPABILITY_BLOCKED rather than emit a foundry claim."},
+    "required_corners": {"type": "array", "items": {"type": "string"}, "description": "Corner coverage the timing worker must produce for the selected timing_profile (e.g. [tt_0p77v_25c] or [ss_0p72v_100c, tt_0p77v_25c, ff_0p88v_m40c])."}
+  }
+}

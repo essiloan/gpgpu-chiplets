@@ -1,0 +1,15 @@
+{
+  "job_id": "verilator_top_elab_file_list",
+  "command": ["/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+              "--lint-only",
+              "--top-module", "gpgpu_chiplet_top",
+              "-Wno-fatal",
+              "-f", "designs/gpgpu_chiplets/rtl/file_list.f"],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 600,
+  "env": {},
+  "declared_typed_status": "pass",
+  "log_dir": "designs/gpgpu_chiplets/rtl/static/RTL-C-0013-pending/logs",
+  "expect_rc": 0
+}

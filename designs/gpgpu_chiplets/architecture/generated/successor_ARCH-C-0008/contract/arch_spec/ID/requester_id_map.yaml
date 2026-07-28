@@ -1,0 +1,72 @@
+# GPGPU Chiplets — Requester ID Map (ID/requester_id_map.yaml, SYS-005/046/047)
+# Downstream AXI ID namespace + source/tag mapping.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+
+downstream_axi_id_width_bits: 8
+
+requesters:
+  - name: gpgpu_memory_adapter
+    downstream_axi_id_pool: ["0x00", "0x01", "0x02", "0x03", "0x04", "0x05", "0x06", "0x07", "0x08", "0x09", "0x0A", "0x0B", "0x0C", "0x0D", "0x0E", "0x0F"]
+    outstanding_limit: 16
+    raw_source_width_bits: 16
+    raw_source_preservation: full_16_bit_in_scoreboard
+    id_remap_rule: 16-entry source_id_remap_scoreboard; no truncation/alias/reuse-before-terminal-response
+    ordering_domain: per_allocated_axi_id_ordered
+    qos_class: bulk
+    security_domain: device_local_static_aperture
+
+  - name: hipi_bulk_adapter
+    downstream_axi_id_pool: ["0x10", "0x11", "0x12", "0x13", "0x14", "0x15", "0x16", "0x17"]
+    outstanding_limit: 8
+    raw_source_width_bits: transaction_sequence_width
+    id_remap_rule: 8-entry transaction-to-ID scoreboard; per-HIPI-transaction-sequence
+    ordering_domain: per_hipi_transaction_sequence
+    qos_class: host_bulk
+    security_domain: static_aperture
+
+  - name: hipi_control_or_jtag_mux
+    downstream_axi_id_pool: n/a  # AXI-Lite has no ID
+    outstanding_limit: 1
+    raw_source_width_bits: n/a
+    id_remap_rule: ctrl_ingress_mux tracks one active owner at quiescent point
+    ordering_domain: per_owner_quiescent
+    qos_class: control
+    security_domain: lifecycle_gated
+
+unused_axi_ids: ["0x18", "0x19", "...", "0xFF"]
+unused_axi_ids_rule: illegal_in_baseline; decoder fault + first-fault_record
+
+# --------------------------------------------------------------------------
+# C3K G2 (2026-07-13): requester_id_map.yaml is the SOLE machine authority for
+# the requester_id[7:0] namespace — BOTH the transaction AXI IDs (`requesters`
+# above, 0x00-0x17) AND the non-transaction log-only reqids (0xF0-0xFB) below.
+# error_code.yaml.requester_id_fault_map is now a DERIVED VIEW that MUST match
+# this block; on any discrepancy this file wins. M05 MAS §13 is likewise a
+# derived view of this file. The two blocks (transaction / non-transaction) are
+# DISJOINT: a non-transaction reqid is a reserved log-only tag, NEVER an AXI ID,
+# and NEVER appears on the bus.
+non_transaction_log_only_reqid:
+  # 0xF0-0xFF reserved for non-transaction (non-bus) fault sources; 0xF0-0xFB
+  # allocated, 0xFC-0xFF reserved for future non-transaction sources.
+  0xF0: clock_loss              # clock alive / PLL-lock loss (M02)
+  0xF1: thermal                 # thermal warn/critical/fatal (M14)
+  0xF2: lifecycle_violation     # M04 illegal lifecycle transition / firewall
+  0xF3: watchdog                # M08 launch-watchdog timeout
+  0xF4: controller_hang         # M14 controller hang / write-completion timeout
+  0xF5: epoch_handoff           # C3G: M09/M12/M13/M16 epoch-drain/mismatch fatal
+  0xF6: fabric                  # C3G: M10 non-transaction fabric fatal
+  0xF7: ctrl_drain              # C3G: M06 ctrl-ingress drain-stuck / pa_hi non-txn
+  0xF8: dft                     # C3G: M17/M18 MBIST/FPP test faults
+  0xF9: debug_jtag              # C3G: M16 illegal-IR
+  0xFA: reset_sequencer         # C3G: M02 release-seq order-blocked
+  0xFB: hipi_link               # C3G: M11 non-txn lane-training/retrain (0x60/0x61)
+  # 0xFC-0xFF reserved for future non-transaction sources
+non_transaction_log_only_reqid_derived_copies:
+  - "arch_spec/ID/error_code.yaml#requester_id_fault_map.non_transaction_log_only (MUST match)"
+  - "mas/M05_system_csr/MAS.md §13 (derived view)"
+# --------------------------------------------------------------------------
+
+total_data_fabric_outstanding_budget: 24
+forward_progress: per_request_round_robin with bounded starvation override (bound frozen by traffic_matrix.yaml + DRAM timing evidence)

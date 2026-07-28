@@ -1,0 +1,418 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "regression_manifest",
+  "run_tag": "run-1784633805",
+  "verif_candidate_id": "VER-C-RTL-C-0020",
+  "rtl_candidate_id": "RTL-C-0020",
+  "flow_verif_candidate_id": null,
+  "generated_at": "2026-07-21T14:00:00+00:00",
+  "backend_primary": "verilator",
+  "backend_version": "5.050",
+  "scheduler": "deterministic (scheduler.py) -> job_runner.py -> parse_verilator.py",
+  "packages": {
+    "WP-COMPUTE": {
+      "jobs": 4,
+      "status": "ran",
+      "verdict_rollup": "functional pass, coverage_db=null -> typed unknown"
+    },
+    "WP-CTRL": {
+      "jobs": 8,
+      "status": "ran",
+      "verdict_rollup": "7 pass, 1 fail (csr: CSR007_FF_VALID_BIT)"
+    },
+    "WP-DRAM": {
+      "jobs": 7,
+      "status": "ran",
+      "verdict_rollup": "7 functional pass; candidate-unbound (RTL id stamp)"
+    },
+    "WP-LINK": {
+      "jobs": 3,
+      "status": "ran",
+      "verdict_rollup": "3 fail (crc9/ff_event_code/b_resp/watchdog)"
+    },
+    "WP-SYS": {
+      "jobs": 0,
+      "status": "not_run",
+      "verdict_rollup": "build-broken: logs/ empty, no evidence; 6 E2E unrun"
+    }
+  },
+  "jobs": [
+    {
+      "job_id": "WP-COMPUTE-smoke-selftest",
+      "package": "WP-COMPUTE",
+      "test_verdict": "unknown",
+      "process_return_code": 0,
+      "timeout_s": 600,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-COMPUTE-smoke-selftest/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "MISSING_METRICS:['line', 'branch', 'toggle']"
+      },
+      "note": "func pass; coverage_db=null->typed unknown"
+    },
+    {
+      "job_id": "WP-COMPUTE-random-002",
+      "package": "WP-COMPUTE",
+      "test_verdict": "unknown",
+      "process_return_code": 0,
+      "timeout_s": 900,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-COMPUTE-random-002/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "MISSING_METRICS:['line', 'branch', 'toggle']"
+      },
+      "note": "func pass; cov null"
+    },
+    {
+      "job_id": "WP-COMPUTE-directed-001",
+      "package": "WP-COMPUTE",
+      "test_verdict": "unknown",
+      "process_return_code": 0,
+      "timeout_s": 900,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-COMPUTE-directed-001/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "MISSING_METRICS:['line', 'branch', 'toggle']"
+      },
+      "note": "terminal pass; prior attempts fail(SEQ-6 RID)/crash(a_db_reject_dup) in history"
+    },
+    {
+      "job_id": "WP-COMPUTE-directed-coverage",
+      "package": "WP-COMPUTE",
+      "test_verdict": "unknown",
+      "process_return_code": 0,
+      "timeout_s": 900,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": {
+        "path": "work/WP-COMPUTE/run/cov_directed.dat",
+        "digest": null
+      },
+      "result_ref": "regression/jobs/WP-COMPUTE-directed-coverage/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "MISSING_METRICS:['line', 'branch', 'toggle']"
+      },
+      "note": "func pass; cov .dat present but no summary->typed unknown"
+    },
+    {
+      "job_id": "WP-CTRL-csr",
+      "package": "WP-CTRL",
+      "test_verdict": "fail",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-CTRL-csr/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "NO_POSITIVE_TEST_VERDICT"
+      },
+      "note": "CSR007_FF_VALID_BIT FAIL + CSR_TOTAL FAIL"
+    },
+    {
+      "job_id": "WP-CTRL-sec",
+      "package": "WP-CTRL",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-CTRL-sec/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "NO_POSITIVE_TEST_VERDICT"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-CTRL-tap",
+      "package": "WP-CTRL",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-CTRL-tap/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "NO_POSITIVE_TEST_VERDICT"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-CTRL-dft",
+      "package": "WP-CTRL",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-CTRL-dft/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "NO_POSITIVE_TEST_VERDICT"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-CTRL-lsc",
+      "package": "WP-CTRL",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-CTRL-lsc/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "NO_POSITIVE_TEST_VERDICT"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-CTRL-fab",
+      "package": "WP-CTRL",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-CTRL-fab/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "NO_POSITIVE_TEST_VERDICT"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-CTRL-wrp",
+      "package": "WP-CTRL",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-CTRL-wrp/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "NO_POSITIVE_TEST_VERDICT"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-CTRL-srcid",
+      "package": "WP-CTRL",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-CTRL-srcid/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "unknown",
+        "valid": false,
+        "error": "NO_POSITIVE_TEST_VERDICT"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-DRAM-smoke",
+      "package": "WP-DRAM",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-DRAM-smoke/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": "func pass; cand-unbound(RTL id); parser NO_COMPLETION harness-gap"
+    },
+    {
+      "job_id": "WP-DRAM-S19",
+      "package": "WP-DRAM",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-DRAM-S19/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": "no_slot_leak PASS"
+    },
+    {
+      "job_id": "WP-DRAM-S20",
+      "package": "WP-DRAM",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-DRAM-S20/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": "no_slot_leak_post_reset PASS"
+    },
+    {
+      "job_id": "WP-DRAM-RAND1",
+      "package": "WP-DRAM",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-DRAM-RAND1/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-DRAM-RAND2",
+      "package": "WP-DRAM",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-DRAM-RAND2/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-DRAM-RAND3",
+      "package": "WP-DRAM",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-DRAM-RAND3/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-DRAM-RAND4",
+      "package": "WP-DRAM",
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-DRAM-RAND4/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": ""
+    },
+    {
+      "job_id": "WP-LINK-hipi_endpoint",
+      "package": "WP-LINK",
+      "test_verdict": "fail",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-LINK-hipi_endpoint/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": "003_crc9_reference_model_one_step FAIL + 004_ff_event_code_is_0x01 FAIL"
+    },
+    {
+      "job_id": "WP-LINK-hipi_mem_cdc_bridge",
+      "package": "WP-LINK",
+      "test_verdict": "fail",
+      "process_return_code": 0,
+      "timeout_s": null,
+      "watchdog_tripped": false,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-LINK-hipi_mem_cdc_bridge/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": "103_drain_fault_ff_event_code_0x05 FAIL + 105_b_response_surfaces_hipi_side FAIL"
+    },
+    {
+      "job_id": "WP-LINK-hipi_ctrl_cdc_bridge",
+      "package": "WP-LINK",
+      "test_verdict": "fail",
+      "process_return_code": 0,
+      "timeout_s": 400000,
+      "watchdog_tripped": true,
+      "candidate_id": "VER-C-RTL-C-0020",
+      "coverage_db": null,
+      "result_ref": "regression/jobs/WP-LINK-hipi_ctrl_cdc_bridge/job_result.json",
+      "parser_raw_typed_status": {
+        "test_verdict": "fail",
+        "valid": false,
+        "error": "VERILATOR_NO_COMPLETION"
+      },
+      "note": "WATCHDOG_TIMEOUT errors=99 (hang)"
+    }
+  ]
+}

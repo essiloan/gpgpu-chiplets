@@ -1,0 +1,29 @@
+{
+  "runner_status": "pass",
+  "job_id": "polarity-selfcheck-build",
+  "command": [
+    "/home/s8/.local/bin/iverilog",
+    "-g2012",
+    "-Wno-IMPLICIT",
+    "-Wno-WIDTH",
+    "-Wno-UNOPTFLAT",
+    "-Wno-INFO",
+    "-o",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/polarity_selfcheck/Vtb.vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/src/tb_mutation_catch.sv"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "rc": 0,
+  "expect_rc": 0,
+  "timed_out": false,
+  "timeout_s": 60,
+  "terminating_signal": null,
+  "duration_s": 0.011,
+  "declared_typed_status": "unknown",
+  "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/polarity_selfcheck/build_log/job_logs/polarity-selfcheck-build.stdout.log",
+  "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/polarity_selfcheck/build_log/job_logs/polarity-selfcheck-build.stderr.log",
+  "stdout_bytes": 0,
+  "stderr_bytes": 166
+}

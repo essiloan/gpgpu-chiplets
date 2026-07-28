@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_release_report.schema.json",
+  "title": "PD Release Report (cadence_harness)",
+  "description": "Read-only aggregation + candidate export + exact-byte promotion. The release worker does NOT hand-write pd_report.json — it calls aggregate_pd_report.py. Two-step: candidate_export (content-addressed) -> optional candidate PV -> promote (rename/hardlink + hash-verify, NEVER re-streamOut). Tampered candidate is rejected. Refactor plan §8.8/§10.5.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "pd_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "pd_release_report"},
+    "stage": {"const": "release"},
+    "provenance": {
+      "required": ["release_candidate_id"]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "candidate_id": {"type": "string", "description": "hash(physical_checkpoint_id, streamout_map_hash, merged_macro_gds_set_hash, streamout_script_hash, actual_tool_version, output_gds_sha256)."},
+        "candidate_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "candidate_pv_passed": {"type": ["boolean", "null"], "description": "null when candidate-level PV is not required/policy-skipped (research claim gap)."},
+        "promoted_release_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "Must equal candidate_sha256 (exact-byte promotion)."},
+        "streamout_map_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "merged_macro_gds_set_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "fill_status": {"type": "string", "enum": ["applied", "not_available", "skipped"], "description": "not_available is a CLAIM_GAP, not clean."}
+      }
+    }
+  }
+}

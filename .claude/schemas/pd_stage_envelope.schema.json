@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_stage_envelope.schema.json",
+  "title": "PD Stage Envelope (cadence_harness)",
+  "description": "Common envelope shared by every PD stage report (floorplan/implementation/extraction/timing/power/physverify/lec/release). Stage reports inline this shape (the harness validators use plain jsonschema.validate with no cross-file resolver). Source of truth for: physical_revision, physical_checkpoint.sha256, engine.requested/actual, the provenance vector, evidence_grade, and failure/change_request routing. Refactor plan §9.2.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "status", "evidence_grade", "physical_revision", "physical_checkpoint", "engine", "provenance", "attempt"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "2"},
+    "artifact_type": {"type": "string", "pattern": "^pd_[a-z_]+_report$"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1},
+    "stage": {"type": "string", "enum": ["floorplan", "implementation", "extraction", "timing", "power", "physverify", "lec", "release"]},
+    "status": {"type": "string", "enum": ["passed", "failed", "blocked", "stale"]},
+    "evidence_grade": {"type": "string", "enum": ["informational", "in_design", "research_closure", "foundry_signoff"], "description": "Domain-local grade. informational < in_design < research_closure < foundry_signoff. The release aggregator takes the MIN over required domains; never averaged or LLM-upgraded. Current server ceiling is research_closure; physverify is usually only in_design."},
+    "physical_revision": {"type": "integer", "minimum": 1, "description": "Pn — bumps on ANY database/DEF/netlist/PG/fill change. Route revision is a compat subset, not the identity."},
+    "physical_checkpoint": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Content hash of the immutable checkpoint (the .enc saveDesign bytes or a deterministic manifest of them). Defines revision identity."}
+      }
+    },
+    "engine": {
+      "type": "object",
+      "required": ["requested", "actual"],
+      "properties": {
+        "requested": {"type": "string", "description": "Domain engine named by responsibility, not binary: tempus|voltus|pegasus|quantus|conformal|innovus."},
+        "actual": {"type": "string", "description": "Engine that actually ran. When a requested standalone engine is unavailable and policy allows the Innovus-integrated fallback, actual != requested and evidence_grade ceiling drops."},
+        "version": {"type": "string"},
+        "capability_probe_id": {"type": "string", "description": "Pointer into capability_manifest.json for this run's tool/version signature."}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Dependency vector. Fan-in requires the relevant *_set_id fields to match across the stages that consume them (validate_pd_fanin.py). A single physical_checkpoint hash is NOT sufficient (SDC/QRC/activity/deck/blackbox can differ). Refactor plan §4.13/§10.3.",
+      "properties": {
+        "logic_netlist_id": {"type": ["string", "null"]},
+        "constraint_set_id": {"type": ["string", "null"]},
+        "analysis_view_set_id": {"type": ["string", "null"]},
+        "parasitic_set_id": {"type": ["string", "null"]},
+        "activity_set_id": {"type": ["string", "null"]},
+        "deck_set_id": {"type": ["string", "null"]},
+        "release_candidate_id": {"type": ["string", "null"]}
+      }
+    },
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "metrics": {"type": "object", "description": "Stage-specific metrics. See each pd_<stage>_report schema."},
+    "attempt": {
+      "type": "object",
+      "required": ["stage_attempt", "physical_iteration"],
+      "properties": {
+        "stage_attempt": {"type": "integer", "minimum": 1, "description": "Same-input tool/setup retries (license/timeout/parser). NOT a design iteration."},
+        "physical_iteration": {"type": "integer", "minimum": 1, "description": "The physical_revision this evidence corresponds to."}
+      }
+    },
+    "failure": {
+      "type": "object",
+      "properties": {
+        "class": {"type": ["string", "null"], "enum": ["ENVIRONMENT", "CAPABILITY", "TOOL_IDENTITY", "LICENSE", "TIMEOUT", "PARSE", "INPUT_PROVENANCE", "STALE_EVIDENCE", "DATA_INCOMPLETE", "SECURITY_POLICY", "DESIGN_LOCAL", "DESIGN_UPSTREAM_SYNTH", "DESIGN_UPSTREAM_ARCH", "CLAIM_GAP", null]},
+        "code": {"type": ["string", "null"]},
+        "owner": {"type": ["string", "null"], "description": "Sole return owner for this failure class (refactor plan §11)."}
+      }
+    },
+    "change_request": {
+      "type": ["object", "null"],
+      "description": "Typed request from a read-only analysis worker to the implementation/floorplan owner. Never mutated directly on the shared DB. Triggers a new physical_revision + downstream invalidation.",
+      "properties": {"kind": {"type": "string"}, "target_owner": {"type": "string"}, "rationale": {"type": "string"}}
+    },
+    "lesson_candidates": {
+      "type": "array",
+      "description": "Workers only propose; the release worker dedups + promotes via bb-capture-lesson. Avoids 8 workers racing the wiki/catalog.",
+      "items": {"type": "object", "required": ["kind", "title"], "properties": {"kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "title": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}, "reusable_scope": {"type": "string"}}}
+    },
+    "run_manifest": {"type": ["string", "null"], "description": "Path to designs/<name>/runs/<tag>_<stage>/manifest.json — the full-evidence bundle for this invocation."}
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "valid": true,
+  "query": "clock reset CDC async FIFO reset epoch drain stale response formal proof",
+  "expanded_terms": [
+    "clock-domain-crossing",
+    "first-in-first-out",
+    "synchronizer",
+    "sync-fifo",
+    "two-flop",
+    "response",
+    "buffer",
+    "formal",
+    "clock",
+    "reset",
+    "async",
+    "queue",
+    "epoch",
+    "drain",
+    "stale",
+    "proof",
+    "fifo",
+    "cdc",
+    "2ff"
+  ],
+  "count": 277,
+  "matches": [
+    {
+      "path": "wiki/glossary/cdc-reset/clock-reset-cdc-rdc-terms.md",
+      "title": "Clock Reset CDC and RDC Terms",
+      "type": "glossary",
+      "score": 154,
+      "matched_terms": [
+        "synchronizer",
+        "sync-fifo",
+        "two-flop",
+        "buffer",
+        "clock",
+        "reset",
+        "async",
+        "drain",
+        "proof",
+        "fifo",
+        "cdc",
+        "2ff"
+      ],
+      "snippet": "---\ntitle: Clock Reset CDC and RDC Terms\ntype: glossary"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-top-integration-clock-reset-power-dft-contract.md",
+      "title": "HIPI Top Integration Clock Reset Power and DFT Contract",
+      "type": "protocol-note",
+      "score": 152,
+      "matched_terms": [
+        "synchronizer",
+        "response",
+        "buffer",
+        "formal",
+        "clock",
+        "reset",
+        "async",
+        "queue",
+        "epoch",
+        "drain",
+        "stale",
+        "proof",
+        "fifo",
+        "cdc"
+      ],
+      "snippet": "---\ntitle: \"HIPI Top Integration Clock Reset Power and DFT Contract\"\ntype: protocol-note"
+    },
+    {
+      "path": ".claude/skills/bb-search-cbb/references/cbb_catalog.md",
+      "title": "CBB Catalog",
+      "type": "note",
+      "score": 91,
+      "matched_terms": [
+        "synchronizer",
+        "sync-fifo",
+        "buffer",
+        "formal",
+        "clock",
+        "reset",
+        "async",
+        "queue",
+        "drain",
+        "fifo",
+        "cdc",
+        "2ff"
+      ],
+      "snippet": "\n| reuse key | implementation module | wiki contract | CDC class | primary use |\n|---|---|---|---|---|"
+    },
+    {
+      "path": "wiki/cbb/clock-reset/reset-domain-controller-sequencing-contract.md",
+      "title": "Reset Domain Controller Sequencing Contract",
+      "type": "cbb-note",
+      "score": 82,
+      "matched_terms": [
+        "synchronizer",
+        "formal",
+        "clock",
+        "reset",
+        "async",
+        "drain"
+      ],
+      "snippet": "---\ntitle: Reset Domain Controller Sequencing Contract\ntype: cbb-note"
+    },
+    {
+      "path": "wiki/cbb/clock-reset/reset-synchronizer-release-contract.md",
+      "title": "Reset Synchronizer Release Contract",
+      "type": "cbb-note",
+      "score": 81,
+      "matched_terms": [
+        "synchronizer",
+        "clock",
+        "reset",
+        "async",
+        "drain",
+        "cdc",
+        "2ff"
+      ],
+      "snippet": "---\ntitle: Reset Synchronizer Release Contract\ntype: cbb-note"
+    },
+    {
+      "path": "wiki/codingstyle/reset-clock/reset-clock-cdc-rdc-coding-style.md",
+      "title": "Reset Clock CDC RDC Coding Style",
+      "type": "coding-style",
+      "score": 73,
+      "matched_terms": [
+        "synchronizer",
+        "sync-fifo",
+        "buffer",
+        "clock",
+        "reset",
+        "async",
+        "drain",
+        "fifo",
+        "cdc",
+        "2ff"
+      ],
+      "snippet": "---\ntitle: Reset Clock CDC RDC Coding Style\ntype: coding-style"
+    },
+    {
+      "path": "wiki/protocols/chiplet/hipi-protocol.md",
+      "title": "HIPI Protocol Agent Reference",
+      "type": "agent-knowledge-note",
+      "score": 68,
+      "matched_terms": [
+        "response",
+        "buffer",
+        "formal",
+        "clock",
+        "reset",
+        "async",
+        "epoch",
+        "fifo",
+        "cdc"
+      ],
+      "snippet": "| Logic PHY PI/DCDL、PAM3、10/50 ms、BER target | PDF p.66-p.84 的课程实例或扩展，不是当前 P4/P5 NRZ 合规能力。 |\n| Clock/reset/power/DFT/Debug 和 1 GHz timing case | PDF p.32-p.45、p.85-p.99 的工程参考；需要本项目报告才能形成签核结论。 |\n"
+    },
+    {
+      "path": ".claude/skills/bb-check-cdc/references/jaspergold_cdc_format.md",
+      "title": "JasperGold CDC Report Format (2026.03)",
+      "type": "note",
+      "score": 64,
+      "matched_terms": [
+        "synchronizer",
+        "clock",
+        "reset",
+        "async",
+        "fifo",
+        "cdc"
+      ],
+      "snippet": "# JasperGold CDC Report Format (2026.03)\n"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "job_id": "WP-CLK-smoke-build",
+  "test_id": "T_RST_SEQ_NORMAL",
+  "backend": "verilator",
+  "command": [
+    "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "--cc",
+    "--binary",
+    "--Mdir",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/obj_dir",
+    "--timing",
+    "-Wall",
+    "--Wno-UNUSED",
+    "--Wno-UNDRIVEN",
+    "--Wno-WIDTHEXPAND",
+    "--Wno-WIDTHTRUNC",
+    "--Wno-SYNCASYNCNET",
+    "--sv",
+    "-f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/file_list.f",
+    "--exe",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/clk_tb_main.cpp",
+    "--top-module",
+    "clk_tb_top"
+  ],
+  "command_digest": "25e7942caa4f51c22b851285a5a361e8ba8654da4afa2e0c32f58abaddaac996",
+  "timeout_s": 300,
+  "candidate_id": "VER-C-7B25057F1306",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

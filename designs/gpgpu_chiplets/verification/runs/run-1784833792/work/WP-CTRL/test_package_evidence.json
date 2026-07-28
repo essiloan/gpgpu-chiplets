@@ -1,0 +1,208 @@
+{
+  "attempt": {
+    "stage_attempt": 1,
+    "verif_iteration": 1
+  },
+  "candidate": {
+    "rtl_candidate_id": "RTL-C-0030",
+    "testbench_revision": "wp-ctrl-r1",
+    "verif_candidate_id": "VER-8fee41319e6f15591622"
+  },
+  "design_name": "gpgpu_chiplets",
+  "engine": {
+    "actual": "verilator",
+    "requested": "verilator",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "version": "5.050"
+  },
+  "evidence_grade": "tool-executed",
+  "flow_id": "gpgpu_chiplets",
+  "inputs": [
+    {
+      "path": "work/WP-CTRL/test_package_manifest.json",
+      "role": "test_package_manifest",
+      "sha256": "3aea8b687ab5ed972d69d43521ea8011f9ea8f771be5eff7fefc8a01c4fc68eb"
+    },
+    {
+      "path": "work/WP-CTRL/src/wp_ctrl_pkg.svh",
+      "role": "tb_source",
+      "sha256": "354454cb757350ea781435e20f570c58f78680de34b46f4903b1298e6c00385e"
+    },
+    {
+      "path": "work/WP-CTRL/src/wp_ctrl_markers.svh",
+      "role": "tb_source",
+      "sha256": "87f62b4279c70a7a30b0123444345cb23968562e90663c5aa04bad5686f73297"
+    },
+    {
+      "path": "work/WP-CTRL/src/wp_ctrl_axil_driver.svh",
+      "role": "tb_source",
+      "sha256": "bf877d5ae2de342f02e89b7e7944f40af6873093e7be9e6e026cfffa28ce47b6"
+    },
+    {
+      "path": "work/WP-CTRL/src/wp_ctrl_dut_shell.sv",
+      "role": "dut_shell",
+      "sha256": "b79d7e9489edc7b6642dc00aa9febc171da783157bbff3e695df6c46098962ab"
+    },
+    {
+      "path": "work/WP-CTRL/src/wp_ctrl_sva.sv",
+      "role": "sva_properties",
+      "sha256": "5e15333d59685e55640bdff2635f838828e7cb843bae26c69233f097cfc5ea99"
+    },
+    {
+      "path": "work/WP-CTRL/src/wp_ctrl_tb_top.sv",
+      "role": "tb_top",
+      "sha256": "40660e9352f2a361f07ab2aca881d7ce2a67966baa55e43a3e51d517afb5812e"
+    },
+    {
+      "path": "work/WP-CTRL/src/wp_ctrl_srcid_tb.sv",
+      "role": "tb_srcid",
+      "sha256": "011df61a20a07c5e950c1a7e7fc6cef055eb08d8fd3f1b66bed9b84626945354"
+    },
+    {
+      "path": "work/WP-CTRL/sim/logs/job_logs/wp-ctrl-verilator-lint.result.json",
+      "role": "compile_evidence",
+      "sha256": "b9a100f186c56804c53229e2b5d98ecdb4319c460aa9d19ba5c588196cbd89fd"
+    },
+    {
+      "path": "work/WP-CTRL/sim/logs/job_logs/wp-ctrl-verilator-srcid-lint.result.json",
+      "role": "compile_evidence",
+      "sha256": "d5beaedec2b2716d2a219dd506ff003e9bf6369398dbc626b192972895ef0394"
+    },
+    {
+      "path": "work/WP-CTRL/sim/logs/job_logs/wp-ctrl-slang-lint.result.json",
+      "role": "lint_evidence",
+      "sha256": "02f184d4140f999e9058da2d4fe027bba1e964d4ebadfcf379fba2a4cb86954e"
+    }
+  ],
+  "metrics": {
+    "bin_count": 23,
+    "checkers_present": true,
+    "compile_jobs": [
+      {
+        "engine": "verilator",
+        "expect_rc": 0,
+        "job_id": "wp-ctrl-verilator-lint",
+        "note": "main TB top compiles clean",
+        "rc": 0,
+        "top": "wp_ctrl_tb_top"
+      },
+      {
+        "engine": "verilator",
+        "expect_rc": 0,
+        "job_id": "wp-ctrl-verilator-srcid-lint",
+        "note": "post-surgical-fix: was rc=1 syntax error, now rc=0",
+        "rc": 0,
+        "top": "wp_ctrl_srcid_tb"
+      },
+      {
+        "advisory": true,
+        "engine": "slang",
+        "expect_rc": 0,
+        "job_id": "wp-ctrl-slang-lint",
+        "note": "TIMESCALEMOD on frozen CBB only; no TB/DUT-shell errors; slang advisory per verilator-native-policy",
+        "rc": 5
+      }
+    ],
+    "compile_status": "pass",
+    "coverage_model_enumerated": true,
+    "exclusion_candidate_count": 4,
+    "lint_status": "pass",
+    "package_id": "WP-CTRL",
+    "source_count": 7,
+    "surgical_fix_applied": "wp_ctrl_srcid_tb.sv: empty labeled disable-target statements (srcid_write_block: ; / srcid_read_block: ; at former lines 169/192) were not valid disable targets under Verilator 5.050; converted each into a named begin..end block wrapping the wait/observe section so `disable <label>` has a valid target. Original verilator rc=1 -> rc=0.",
+    "tests": [
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-AXIL-01"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-AXIL-02"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-AXIL-03"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-AXIL-04"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-AXIL-05"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-LC-01"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-LC-02"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-JTAG-01"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-JTAG-02"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-DFT-01"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-DFT-02"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-FF-01"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-FF-02"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-FF-03"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-FF-04"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-FF-05"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-SRCID-01"
+      },
+      {
+        "kind": "directed",
+        "test_id": "WP-CTRL-AGGREGATE"
+      }
+    ]
+  },
+  "observed_status": "passed",
+  "outputs": [],
+  "provenance": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "rtl_set_id": "RTL-C-0030",
+    "testbench_set_id": "wp-ctrl-src-r1"
+  },
+  "qualifications": {
+    "all_tests_have_finite_watchdog": true,
+    "all_tests_have_stable_id": true,
+    "checkers_emit_marker_protocol": true,
+    "coverage_model_enumerated": true,
+    "no_frozen_rtl_edits": true,
+    "no_uvm_introduced": true,
+    "package_compiles": true,
+    "random_tests_record_seed": true,
+    "write_scope_respected": true
+  },
+  "run_tag": "run-1784833792",
+  "schema_version": "1.0"
+}

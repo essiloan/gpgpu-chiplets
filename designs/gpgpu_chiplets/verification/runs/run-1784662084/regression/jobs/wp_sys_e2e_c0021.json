@@ -1,0 +1,20 @@
+{
+  "job_id": "wp_sys_e2e_c0021",
+  "test_id": "wp_sys_e2e_c0021",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0021",
+  "run_tag": "run-1784662084",
+  "command_digest": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-SYS/run/wp_sys_build.sh",
+  "started_at": null,
+  "ended_at": null,
+  "timeout_s": 1800,
+  "process_return_code": 0,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "fail",
+  "coverage_db": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-SYS/run/vobj_e2e/coverage.dat",
+  "stdout_log": "designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-SYS/run/log/job_logs/wp_sys_e2e_c0021.stdout.log",
+  "duration_s": 50.092
+}

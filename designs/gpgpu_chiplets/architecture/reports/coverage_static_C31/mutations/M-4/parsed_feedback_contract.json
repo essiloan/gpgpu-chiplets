@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "parsed_coverage_feedback_contract",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "round": "coverage-contract-successor-C31-RTL-C-0031",
+  "source": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/* + canonical_WP_builds/* (RTL-C-0031 evidence)",
+  "rtl_candidate_id": "RTL-C-0031",
+  "rtl_candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "arch_candidate_id": "ARCH-C-0009",
+  "arch_candidate_digest": "d-f4b8275d8e6d468d752dc268",
+  "verif_candidate_id": "VER-c31cov-run-1784950932",
+  "coverage_run": "run-1784950932",
+  "requirement_authority": "SYS-001..081 (MECE, sum=81)",
+  "rtl_manifest": "304 files = 285 frozen GPGPU + 19 project RTL (incl. cbb reused)",
+  "closed_dimensions": {
+    "formal": "9/9 PROVEN, 0 CEX, carried UNCHANGED from RTL-C-0009 (freshness hash a5132af02044855994939223e7b299d9bfb536938b5056a2e41b693f735d1365); RTL-C-0031 sole delta M08 wg_id packing fix PROVEN EQUIVALENT (WP-COMPUTE SYS-079 T5)",
+    "tb_port_tie_repair": "6 canonical WPs build rc=0 (WP-CLK/CTRL/COMPUTE/DRAM/LINK/SYS); 6 sha-pinned coverage.dats in canonical_WP_builds/"
+  },
+  "sole_blocking_dimension": "coverage (line/branch/toggle system targets 90/80/70 unmet under either basis)",
+  "coverage_state_C31": {
+    "basis_canonical": "per-WP-sum (gen B)",
+    "line": {"num": 1139, "den": 1329, "pct": 85.7, "target": 90, "met": false},
+    "branch": {"num": 1152, "den": 1588, "pct": 72.5, "target": 80, "met": false},
+    "toggle": {"num": 25670, "den": 58496, "pct": 43.9, "target": 70, "met": false},
+    "alternative_basis_merged_dedup": {"line": "1139/1310 (86.9%)", "branch": "1152/1584 (72.7%)", "toggle": "25670/58496 (43.9%)"}
+  },
+  "authorized_exclusion_this_round": "EXC-FROZEN-GPGPU-CORE-C31 (TYPED_DEFERRED, counted_verified=false) — removes class b from INTEGRATION-signoff denominator ONLY; raw and eligible unchanged. Plus the C9-carried M15 store_q.data/.check (proof-backed, 0 toggle pts).",
+  "executable_obligations_C31": [
+    {
+      "id": "COV-OBL-C31-1",
+      "obligation": "re-bind the coverage_scope_contract fact-class to RTL-C-0031 (candidate-scoped continuation under ARCH-DEC-0007)",
+      "owner": "bba-arch-system",
+      "status": "DISCHARGED_BY_THIS_CONTRACT"
+    },
+    {
+      "id": "COV-OBL-C31-2",
+      "obligation": "reconcile the two C31 denominator bases (perWP sum 1329/1588/58496 vs merged/dedup 1310/1584/58496)",
+      "owner": "bba-arch-system",
+      "status": "DISCHARGED_BY_THIS_CONTRACT (denominator_basis.alternative_recorded; perWP sum canonical)"
+    },
+    {
+      "id": "COV-OBL-C31-3",
+      "obligation": "directed-stimulus closure on the C31 TIER_P denominator (VR-OBL-A/C/D/DENOM)",
+      "owner": "verification",
+      "status": "OPEN — coverage_gate BLOCKED; toggle 43.9% < 70 target"
+    }
+  ],
+  "freezes_at": "coverage-scope re-binding complete; coverage_gate = BLOCKED; route verification for directed-stimulus closure; NO promote, NO ready-for-* self-declaration"
+}

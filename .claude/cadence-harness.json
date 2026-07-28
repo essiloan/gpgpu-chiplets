@@ -1,0 +1,201 @@
+{
+  "version": "1.0",
+  "schemaVersion": "1.0",
+  "generatedBy": "cadence_harness_audit",
+  "generatedAt": "2026-07-08",
+  "project": "cadence_harness",
+  "scope": "Active Claude Code project-local harness for Cadence digital IC full-flow deployed at /home/s8/Babel/.claude on Chiplet_Server, using ASAP7 under /home/s8/PDK/asap7",
+  "boundary": {
+    "runtimeRoot": ".claude",
+    "docsRoots": [
+      "doc/cadence_harness/",
+      ".claude/references/"
+    ],
+    "allowedRootFiles": [],
+    "policy": "Active deployment uses /home/s8/Babel as the Claude project root and /home/s8/Babel/.claude as the only Cadence harness runtime/config root. The Babel repository root may contain normal project assets; cadence_harness documentation belongs under doc/cadence_harness/ and .claude/references/.",
+    "deploymentRoots": {
+      "activeProjectRoot": "/home/s8/Babel",
+      "activeRuntimeRoot": "/home/s8/Babel/.claude",
+      "openSourceHarnessBackup": "/home/s8/Babel/.claude-opensourses",
+      "formerStandaloneHarnessRoot": "/home/s8/Babel/cadence_harness"
+    }
+  },
+  "managedSurfaces": {
+    "memory": [
+      ".claude/CLAUDE.md"
+    ],
+    "settings": [
+      ".claude/settings.json"
+    ],
+    "identity": [
+      ".claude/identity.json",
+      ".claude/cadence-harness.json"
+    ],
+    "agents": [
+      ".claude/agents/*.md"
+    ],
+    "commands": [
+      ".claude/commands/*.md"
+    ],
+    "skills": [
+      ".claude/skills/*/SKILL.md",
+      ".claude/skills/*/scripts/*",
+      ".claude/skills/*/assets/*",
+      ".claude/skills/*/references/*",
+      ".claude/skills/*/Gotcha/*"
+    ],
+    "hooks": [
+      ".claude/hooks/*.sh",
+      ".claude/hooks/lib/*.sh"
+    ],
+    "schemas": [
+      ".claude/schemas/*.json",
+      ".claude/schemas/run_manifest.schema.json"
+    ],
+    "references": [
+      ".claude/references/*.md",
+      ".claude/references/project_directory_architecture.md"
+    ],
+    "sharedScripts": [
+      ".claude/scripts/*.sh",
+      ".claude/scripts/*.py",
+      ".claude/scripts/adaptive/*.py",
+      ".claude/scripts/maintain_project_layout.py"
+    ],
+    "documentation": [
+      "doc/cadence_harness/*.md",
+      ".claude/references/*.md"
+    ],
+    "runArtifacts": [
+      ".claude/run_artifacts/**"
+    ],
+    "projectDataPlaneContract": [
+      "designs/README.md",
+      "designs/.template/cadence_full_flow_design/**",
+      "platforms/asap7/**"
+    ],
+    "localKnowledge": [
+      "wiki/**",
+      ".claude/references/knowledge_source_policy.md",
+      ".claude/references/knowledge_taxonomy.md",
+      ".claude/references/source_registry.yaml",
+      ".claude/references/synonyms.yaml",
+      ".claude/scripts/knowledge/*.py",
+      ".claude/skills/bb-search-knowledge/**",
+      ".claude/run_artifacts/knowledge_index/**",
+      ".claude/run_artifacts/knowledge_cache/**"
+    ]
+  },
+  "toolchain": {
+    "inventorySource": ".claude/references/chiplet_server_cadence_inventory.md",
+    "versionsSource": ".claude/references/cadence_tool_versions.md",
+    "envScript": ".claude/scripts/cadence_env.sh",
+    "currentExecutionEngines": [
+      "genus",
+      "xrun",
+      "innovus",
+      "lec",
+      "jaspergold",
+      "jg"
+    ],
+    "documentedUpgradePaths": [
+      "standalone-tempus",
+      "standalone-voltus",
+      "standalone-quantus",
+      "pegasus",
+      "imc"
+    ],
+    "pdk": {
+      "root": "/home/s8/PDK/asap7",
+      "repository": "https://github.com/The-OpenROAD-Project/asap7",
+      "localCommit": "d24f8b8",
+      "pdkVersion": "asap7_pdk_r1p7 / PDK 1.7",
+      "standardCellLibrary": "asap7sc7p5t_28 / version 28",
+      "techLef": "asap7sc7p5t_28/techlef_misc/asap7_tech_1x_201209.lef",
+      "cellLefGlob": "asap7sc7p5t_28/LEF/*.lef",
+      "nldmLibArchives": "asap7sc7p5t_28/LIB/NLDM/*.lib.7z",
+      "nldmLibGlobAfterExtraction": "asap7sc7p5t_28/LIB/NLDM/*.lib",
+      "qrcTechFile": "asap7sc7p5t_28/qrc/qrcTechFile_typ03_scaled4xV06",
+      "streamOutMap": "asap7_pdk_r1p7/cdslib/asap7_TechLib_10/asap7_fromAPR_08b.layermap",
+      "coreSite": "asap7sc7p5t",
+      "libertyExtractionStatus": "extracted-on-2026-07-08; asap7sc7p5t_28 has 60 NLDM .lib files and 180 CCS .lib files",
+      "nldmLibCountAfterExtraction": 60,
+      "ccsLibCountAfterExtraction": 180,
+      "datasheetTextCountAfterExtraction": 60
+    },
+    "nativeOpenSourceValidation": {
+      "policy": "Cadence is primary. If validation uses Icarus Verilog or Verilator, resolve to the current s8 user native install and print the concrete path.",
+      "bin": "/home/s8/.local/bin",
+      "tools": {
+        "iverilog": "/home/s8/.local/bin/iverilog",
+        "vvp": "/home/s8/.local/bin/vvp",
+        "verilator": "/home/s8/.local/bin/verilator",
+        "verilator_coverage": "/home/s8/.local/bin/verilator_coverage"
+      }
+    },
+    "pythonRuntime": {
+      "policy": "All harness Python invocations must use Babel project uv .venv executable via BB_CAD_PYTHON.",
+      "path": "/home/s8/Babel/.venv/bin/python",
+      "version": "Python 3.9.22"
+    }
+  },
+  "validation": {
+    "layout": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/audit_harness_layout.py --root . --mode deployed --check-python --check-commands",
+    "pythonAst": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON - <<'PY' ... ast.parse(.claude/**/*.py) ... PY",
+    "json": "json parse .claude/settings.json .claude/**/*.json",
+    "gateTests": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/skills/_gate_common/tests/test_gate_runner.py",
+    "envSyntax": "bash -n .claude/scripts/cadence_env.sh",
+    "layoutAndPdk": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/audit_harness_layout.py --root . --mode deployed --check-python --check-commands --check-pdk",
+    "nativeOpenSourceSimTools": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/audit_harness_layout.py --root . --mode deployed --check-python --check-native-sim",
+    "layoutPdkNativeSim": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/audit_harness_layout.py --root . --mode deployed --check-python --check-commands --check-pdk --check-native-sim",
+    "commandCoverage": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/audit_harness_layout.py --root . --mode deployed --check-python --check-commands",
+    "pythonRuntime": "source .claude/scripts/cadence_env.sh && [ \"$BB_CAD_PYTHON\" = \"/home/s8/Babel/.venv/bin/python\" ] && $BB_CAD_PYTHON -c \"import sys; print(sys.executable)\"",
+    "surfaceIntegrity": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/audit_harness_layout.py --root . --mode deployed --check-surface-integrity",
+    "fullSurfacePdkNativeAudit": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/audit_harness_layout.py --root . --mode deployed --check-python --check-commands --check-surface-integrity --check-pdk --check-native-sim",
+    "projectLayout": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/maintain_project_layout.py --root . --check",
+    "fullSurfacePdkNativeProjectAudit": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/audit_harness_layout.py --root . --mode deployed --check-python --check-commands --check-surface-integrity --check-project-layout --check-pdk --check-native-sim",
+    "localKnowledge": "source .claude/scripts/cadence_env.sh && $BB_CAD_PYTHON .claude/scripts/knowledge/maintain_knowledge_architecture.py --root . --check && $BB_CAD_PYTHON .claude/scripts/knowledge/validate_source_registry.py --root . && $BB_CAD_PYTHON .claude/scripts/knowledge/validate_wiki_frontmatter.py --root . && $BB_CAD_PYTHON .claude/scripts/knowledge/build_knowledge_catalog.py --root ."
+  },
+  "evidence": {
+    "localReference": [
+      "../ECC/CLAUDE.md",
+      "../ECC/docs/architecture/harness-adapter-compliance.md",
+      "../ECC/.claude/ecc-tools.json",
+      "../ECC/.claude/identity.json",
+      ".claude/references/server_asap7_inventory.md",
+      "/home/s8/PDK/asap7/README.md",
+      ".claude/references/pdk_extraction_2026-07-08.md"
+    ],
+    "officialReferences": [
+      "https://docs.anthropic.com/en/docs/claude-code/settings",
+      "https://docs.anthropic.com/en/docs/claude-code/hooks",
+      "https://docs.anthropic.com/en/docs/claude-code/slash-commands",
+      "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+      "https://docs.anthropic.com/en/docs/claude-code/skills",
+      "https://github.com/The-OpenROAD-Project/asap7",
+      "https://github.com/The-OpenROAD-Project/asap7_pdk_r1p7"
+    ],
+    "communityReferences": [
+      "https://agentskills.io/"
+    ]
+  },
+  "runtimeHygiene": {
+    "pythonBytecode": {
+      "policy": "Prevent new Python bytecode cache creation during harness runs; existing caches are audit inventory only.",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1"
+      }
+    }
+  },
+  "lastAudited": "2026-07-09",
+  "projectDirectoryArchitecture": {
+    "platformRoot": "platforms/asap7",
+    "designRoot": "designs/<design>",
+    "template": "designs/.template/cadence_full_flow_design",
+    "runBundle": "designs/<design>/runs/<run_tag>/{manifest.json,scripts,log,report,data,work}",
+    "reference": ".claude/references/project_directory_architecture.md",
+    "maintainer": ".claude/scripts/maintain_project_layout.py",
+    "runManifestSchema": ".claude/schemas/run_manifest.schema.json"
+  }
+}

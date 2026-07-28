@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_stage_envelope.schema.json",
+  "title": "Synth Stage Envelope (cadence_harness)",
+  "description": "Common envelope shared by every synthesis stage report (constraints/cdc/implementation/dft/equivalence/timing/power/release) and by the logic/release candidate reports. Stage reports inline this shape via allOf (assemble_synth_report.load_stage_schema splices the $ref inline; harness validators use plain jsonschema.validate with NO cross-file resolver). Source of truth for: candidate identity (logic_candidate_id/release_candidate_id/candidate_build_id/candidate_netlist_sha256), engine.requested/actual, the dependency provenance vector, evidence_grade, and typed failure/change_request routing. Synthesis refactor plan §10.3/§12.1.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "status", "evidence_grade", "candidate", "engine", "provenance", "attempt"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "artifact_type": {"type": "string", "pattern": "^synth_[a-z_]+_(report|candidate)$"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1},
+    "run_tag": {"type": ["string", "null"]},
+    "stage": {"type": "string", "enum": ["constraints", "cdc", "implementation", "dft", "equivalence", "timing", "power", "release"]},
+    "status": {"type": "string", "enum": ["passed", "failed", "blocked", "stale", "partial"], "description": "`partial` is allowed at the per-stage envelope level (a worker may emit partial evidence), but the FINAL synth_report.json is gated to reject partial==true — a partial stage must never become a signoff artifact. Synthesis refactor plan §4.4/§14.10."},
+    "evidence_grade": {"type": "string", "enum": ["architecture-only", "vectorless-estimate", "activity-driven-synthesis", "tool-executed", "research-qualified", "production-qualified"], "description": "Domain-local grade. Ordered architecture-only < vectorless-estimate < activity-driven-synthesis < tool-executed < research-qualified < production-qualified. The release assembler takes the MIN over required domains; never averaged, never LLM-upgraded. Current server ceiling for synthesis is research-qualified (production-qualified needs Modus). Synthesis refactor plan §10.3."},
+    "candidate": {
+      "type": "object",
+      "description": "Candidate identity vector (refactor plan §10.4). A single netlist sha is NOT sufficient — LEC/STA/power can each consume different bytes while the netlist path is identical. candidate_build_id covers the inputs that change logic bytes (RTL/SDC/lib/strategy/Vt/PLE/blackbox); candidate_netlist_sha256 is the exact bytes; logic_candidate_id is the immutable Genus output; release_candidate_id is what evaluators actually consume (same bytes as logic under research DFT, or a post-DFT child).",
+      "required": ["logic_candidate_id", "release_candidate_id"],
+      "properties": {
+        "logic_candidate_id": {"type": ["string", "null"], "description": "SYN-LCxxxx — the immutable Genus logic candidate. Frozen the instant Genus completes."},
+        "release_candidate_id": {"type": ["string", "null"], "description": "SYN-RCxxxx — the candidate evaluators (LEC/STA/power) consume. Under research-functional DFT this points at the SAME bytes as the logic candidate (netlist_transform=none); under production-test DFT it is an immutable child (parent_logic_candidate_id set)."},
+        "parent_logic_candidate_id": {"type": ["string", "null"], "description": "Set on a post-DFT release child; null when release_candidate == logic_candidate."},
+        "netlist_transform": {"type": ["string", "null"], "enum": ["none", "dft_insertion", null], "description": "none = release candidate bytes identical to logic candidate (research DFT audit); dft_insertion = scan/compression/test-point/OCC/MBIST rewrote the netlist (production DFT)."},
+        "candidate_build_id": {"type": ["string", "null"], "description": "sha256 over the ordered input vector that changes logic candidate bytes/semantics: RTL files+defines+includes+top+params, MAS/test/RTL-artifact revisions, SDC/constraint revision, Liberty/LEF/macro set, PDK/tool version, Genus strategy, UPF/low-power inputs, blackbox policy. Evaluator feedback does NOT enter build_id unless it produces a strategy/input diff. Synthesis refactor plan §10.4."},
+        "candidate_netlist_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "Exact netlist bytes the evaluator consumed. Must match across LEC-revised/timing/power at fan-in."}
+      }
+    },
+    "engine": {
+      "type": "object",
+      "required": ["requested", "actual"],
+      "properties": {
+        "requested": {"type": "string", "description": "Domain engine named by responsibility, not binary basename: genus|jaspergold|lec|innovus|joules|modus|deterministic."},
+        "actual": {"type": "string", "description": "Engine that actually ran. When a requested standalone engine is unavailable and policy allows the fallback (e.g. Innovus-integrated timing instead of standalone Tempus), actual != requested and evidence_grade ceiling drops."},
+        "version": {"type": ["string", "null"]},
+        "capability_probe_id": {"type": ["string", "null"], "description": "Pointer into synthesis_capability_manifest.json for this run's tool/version/vendor signature."}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Dependency set vector. Fan-in requires the relevant *_set_id fields to match across the stages that consume them (synth_fanin.py). Synthesis refactor plan §10.3/§11.5.",
+      "properties": {
+        "rtl_set_id": {"type": ["string", "null"]},
+        "constraint_set_id": {"type": ["string", "null"]},
+        "library_set_id": {"type": ["string", "null"]},
+        "physical_context_set_id": {"type": ["string", "null"], "description": "LEF/PLE physical-context set hash — separates PLE-on/off and LEF-set changes."},
+        "power_intent_set_id": {"type": ["string", "null"]},
+        "activity_set_id": {"type": ["string", "null"]},
+        "dft_set_id": {"type": ["string", "null"]}
+      }
+    },
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "metrics": {"type": "object", "description": "Stage-specific metrics. See each synth_<stage>_report schema."},
+    "attempt": {
+      "type": "object",
+      "required": ["stage_attempt", "design_iteration"],
+      "properties": {
+        "stage_attempt": {"type": "integer", "minimum": 1, "description": "Same-input tool/setup retries (license/timeout/parser/waiver-syntax). NOT a design iteration. Synthesis refactor plan §13.1."},
+        "design_iteration": {"type": "integer", "minimum": 1, "description": "The design_iteration_count this evidence corresponds to (a new Genus candidate with a different strategy/input vector). Only the coordinator may increment design iteration."}
+      }
+    },
+    "failure": {
+      "type": "object",
+      "properties": {
+        "class": {"type": ["string", "null"], "enum": ["INPUT", "CONSTRAINT", "CDC_RDC", "SYNTH_SETUP", "SYNTH_QOR", "DFT", "LEC_SETUP", "LEC_MISMATCH", "TIMING", "POWER_METHOD", "POWER_QOR", "TOOL_ENV", "PARSER", "EVIDENCE", "POLICY", null], "description": "Typed failure taxonomy (synthesis refactor plan §12.1). Determines the sole routing owner; a class may also map to a finer failure_subtype in stage metrics (e.g. LEC_SETUP_INVALID/LEC_UNMAPPED/LEC_ABORTED/LEC_TRUE_MISMATCH)."},
+        "code": {"type": ["string", "null"]},
+        "owner": {"type": ["string", "null"], "description": "Sole return owner for this failure class (refactor plan §12.3 — one class, one state, one owner)."}
+      }
+    },
+    "change_request": {
+      "type": ["object", "null"],
+      "description": "Typed request from a read-only evaluator (equivalence/timing/power) to the implementation/constraint/RTL owner. Never mutates the candidate directly. Triggers a new design_iteration + downstream invalidation (synth_state.py bump).",
+      "properties": {"kind": {"type": "string"}, "target_owner": {"type": "string"}, "rationale": {"type": "string"}}
+    },
+    "lesson_candidates": {
+      "type": "array",
+      "description": "Workers only propose; the release worker dedups + promotes via bb-capture-lesson. Avoids 8 workers racing the wiki/catalog. Synthesis refactor plan §17.1.",
+      "items": {"type": "object", "required": ["kind", "title"], "properties": {"kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "title": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}, "candidate_scope": {"type": ["string", "null"]}}}
+    },
+    "run_manifest": {"type": ["string", "null"], "description": "Path to the full-evidence run bundle manifest for this invocation (required, not best-effort, per refactor plan §4.10)."}
+  }
+}

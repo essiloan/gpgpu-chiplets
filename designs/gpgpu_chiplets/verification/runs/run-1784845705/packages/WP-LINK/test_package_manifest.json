@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-LINK",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784845705",
+  "verif_candidate_id": "VER-RUN-1784845705",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+  "arch_authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "profile_id": "system-gpgpu-no-uvm",
+  "methodology": "directed_sva_scoreboard_no_uvm",
+  "primary_backend": "verilator",
+  "top_modules": {
+    "WPLINK-M10-AXI4-OWNER": "tb_m10_axi4_owner",
+    "WPLINK-M11-FAILCLOSED": "tb_m11_failclosed",
+    "WPLINK-M11-FF-ENVELOPE": "tb_m11_force"
+  },
+  "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END (evidence-model.md §5)",
+  "watchdog_timeout_s": 180,
+  "sources": [
+    { "path": "packages/WP-LINK/src/tb_m10_axi4_owner.sv", "sha256": "07e1fcf862803926cb0d8f442ad3d965800f1cce2b6ec4ff7569b4aefbea7983", "role": "tb_sv_m10" },
+    { "path": "packages/WP-LINK/src/tb_m11_failclosed.sv",  "sha256": "01fd503c13ded9ce69e8dd092c91c027be337c35e8416da9504edadd8195ec5f", "role": "tb_sv_m11_fc" },
+    { "path": "packages/WP-LINK/src/tb_m11_force.sv",       "sha256": "755a4ed08e754bc9800cfb4a2d982d2da08fbf1d7abb045d80508c673efa62c4", "role": "tb_sv_m11_force" },
+    { "path": "packages/WP-LINK/src/wplink_m10.flist",       "sha256": "176bfbc6364808834c6264f43572d67e56a716d9ee7c5dbfa19cecbfccb31bec", "role": "flist_m10" },
+    { "path": "packages/WP-LINK/src/wplink_m11.flist",       "sha256": "613c4497a37c8aead4e0f97eba2eeafbfaac7159a467cb6972e7551439f04487", "role": "flist_m11_fc" },
+    { "path": "packages/WP-LINK/src/wplink_m11_force.flist", "sha256": "4013ec75517ff2b0ac2b755268cc59bd67570ef37a4d0289b0daee2b4dba3e35", "role": "flist_m11_force" },
+    { "path": "packages/WP-LINK/run.sh",                     "sha256": "c63f730eb285f2ba3f12145d6e3130483589909b4ef2900e7a0e6ca9d7860f09", "role": "runner_script" }
+  ],
+  "tests": [
+    { "test_id": "WPLINK-M10-AXI4-OWNER", "kind": "directed", "seed_policy": "fixed", "seed": 1, "watchdog_cycles": 2000, "watchdog_s": 180, "timeout_s": 180, "backend": "verilator", "top": "tb_m10_axi4_owner", "dut": "axi_mem_fabric_2m1s", "marker_first": true, "reqs": ["SYS-003", "SYS-005", "SYS-034", "SYS-036"] },
+    { "test_id": "WPLINK-M11-FAILCLOSED", "kind": "directed", "seed_policy": "fixed", "seed": 1, "watchdog_cycles": 5000, "watchdog_s": 120, "timeout_s": 120, "backend": "verilator", "top": "tb_m11_failclosed", "dut": "hipi_endpoint", "marker_first": true, "reqs": ["SYS-009", "SYS-011"] },
+    { "test_id": "WPLINK-M11-FF-ENVELOPE", "kind": "directed", "seed_policy": "fixed", "seed": 1, "watchdog_cycles": 1000, "watchdog_s": 120, "timeout_s": 120, "backend": "verilator", "top": "tb_m11_force", "dut": "hipi_endpoint", "marker_first": true, "reqs": ["SYS-009", "SYS-011", "SYS-013"] }
+  ],
+  "checkers": [
+    "FF_IDLE_AT_RESET_DEASSERT",
+    "FF_QUIET_AFTER_DENY_PATH_WRITE",
+    "FF_QUIET_AFTER_M0_LEGAL_WRITE",
+    "FF_QUIET_AFTER_M1_LEGAL_WRITE",
+    "FW_DECISION_DENY",
+    "FW_DEFAULT_DENY_NO_S0_AW",
+    "M0_BID_IN_M0_RANGE",
+    "M0_B_ID_MATCHES",
+    "M0_B_RESP_OKAY",
+    "M0_B_RETURNED",
+    "M0_S0_AW_FORWARDED",
+    "M10_FF_CODE_IS_ORDERING_0x32",
+    "M10_FF_FIRES_ON_ID_REUSE",
+    "M10_FF_IDLE_ON_LEGAL",
+    "M10_FF_REQID_REFLECTS_REUSED_ID",
+    "M1_B_ID_IN_RANGE",
+    "M1_B_RETURNED",
+    "M1_R_ID_IN_RANGE",
+    "M1_R_RETURNED",
+    "AXIL_CTRL_AR_IDLE",
+    "AXIL_CTRL_AW_IDLE",
+    "AXIL_CTRL_W_IDLE",
+    "AXI_MEM_AR_IDLE",
+    "AXI_MEM_AW_IDLE",
+    "AXI_MEM_W_IDLE",
+    "FAIL_CLOSED_PIN_ASSERTED",
+    "FF_IDLE_UNDER_EPOCH_CHANGE",
+    "FF_NO_SPURIOUS_PROVENANCE",
+    "FF_VALID_IDLE_NO_FAULT",
+    "FSM_LEFT_RESET",
+    "FSM_NEVER_REACHED_READY",
+    "PAIF_RX_READY_CLOSED",
+    "PAIF_TX_DATA_ZERO",
+    "PAIF_TX_IDLE",
+    "SIDEBAND_TX_IDLE_HIGH",
+    "FAIL_CLOSED_STILL_ASSERTED",
+    "FF_CRC_CODE_IS_0x11",
+    "FF_CRC_THRESH_FIRED",
+    "FF_EPOCH_ECHOED",
+    "FF_IDLE_AFTER_CRC_CLEAR",
+    "FF_RE_FIRES_AFTER_ACK",
+    "FF_REQID_IS_HIPILINK",
+    "FF_RETRAIN_CODE_0x21",
+    "FF_RETRAIN_FIRED",
+    "FF_RETRAIN_REQID",
+    "FF_SYNDROME_HAS_STATE",
+    "FSM_STILL_NEVER_READY"
+  ],
+  "properties": [
+    { "property_id": "p_m10_no_ordering_on_legal", "kind": "assert", "req": "SYS-003 M10 FF idle on legal AXI4 traffic" },
+    { "property_id": "p_m10_ordering_fires_on_id_reuse", "kind": "cover", "req": "SYS-005 0x32 ORDERING positive coverage" },
+    { "property_id": "p_m11_fail_closed_idle", "kind": "assert", "req": "SYS-009 fail_closed pin asserts in reset/abort" },
+    { "property_id": "p_m11_ff_envelope_latched", "kind": "cover", "req": "SYS-011 first-fault 168b envelope on CRC/retrain/epoch" }
+  ],
+  "coverage_model": {
+    "bins": [
+      { "group": "cg_m10_ff", "bins": ["ff_idle_legal", "ff_fires_id_reuse", "ff_code_ordering_0x32", "ff_reqid_reflects_reused", "fw_decision_deny", "fw_default_deny_no_s0"] },
+      { "group": "cg_m10_axi4", "bins": ["m0_b_returned_okay", "m0_bid_in_range", "m1_b_returned", "m1_r_returned", "m0_s0_aw_forwarded"] },
+      { "group": "cg_m11_failclosed", "bins": ["fail_closed_asserted", "fsm_left_reset", "fsm_never_ready", "paif_idle", "axil_idle", "axi_mem_idle"] },
+      { "group": "cg_m11_ff_envelope", "bins": ["ff_retrain_0x21", "ff_crc_0x11", "ff_epoch_echoed", "ff_syndrome_state", "ff_reqid_hipilink", "ff_re_fires_after_ack", "ff_idle_after_crc_clear"] }
+    ],
+    "exclusions": [
+      { "exclusion_id": "EXC-FROZEN-GPGPU-CORE", "scope": "rtl/gpgpu/** (285 frozen Ventus files)", "rationale": "Frozen core outside coverage denominator per profile system-gpgpu-no-uvm. Exclusion approval belongs to bba-verif-coverage + external ledger." }
+    ]
+  },
+  "requirement_delta": [
+    { "req_id": "SYS-004", "reason": "HIPI link retrain with live data traffic (negative retrain-during-transfer) requires multi-port traffic injection beyond the M11 force TB's single-port model." }
+  ],
+  "unresolved_architecture_questions": [],
+  "findings": [],
+  "rtl_defect_suspected": false,
+  "rtl_defect_evidence_ref": "packages/WP-LINK/package_evidence.json#vb04_79fs_root_cause",
+  "self_test_ref": "packages/WP-LINK/self_test/self_test.json",
+  "write_scope": [
+    "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-LINK/**"
+  ],
+  "write_scope_respected": true
+}

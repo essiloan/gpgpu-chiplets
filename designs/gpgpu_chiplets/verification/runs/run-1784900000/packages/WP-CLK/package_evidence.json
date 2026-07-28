@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "package_evidence",
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784900000",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "closure_kind": "VB-11",
+  "closure_title": "race-free BRESP sampling on WP-CLK-T05 m08_csr_write",
+  "predecessors_immutable_blocked": [
+    "run-1784833792 (BLOCKED: oracle too strong — only checked launch_gate, missed db_req_vld/gpu_busy qualifiers)",
+    "run-1784845705 (BLOCKED: oracle weakened correctly into T05a..T05d, but TB bresp sampler raced the one-cycle b_valid_csr pulse and sampled 2'b11 default in all 4 sub-cases)"
+  ],
+  "defect_classification": {
+    "vb_id": "VB-11",
+    "class": "TB_BUG",
+    "owner": "verification",
+    "rtl_defect_suspected": false,
+    "summary": "WP-CLK-T05 m08_csr_write sampled s_axil_bresp by polling s_axil_bvalid in a @(posedge clk_sys) loop. The wrapper's b_valid_csr (assign s_axil_bvalid = b_valid_csr) pulses for exactly ONE clk_sys edge (asserted at gpgpu_subsystem_wrapper.sv:204 on do_csr_write, cleared next edge at line 202 because s_axil_bready is tied high). The TB poll loop raced the one-cycle pulse and landed on the 2'b11 default. The DBG monitor proved the RTL computed the correct response (resp_will_be=00-OKAY for T05a, resp_will_be=10-SLVERR for T05b/c/d) — the defect was in the TB sampler, NOT the RTL."
+  },
+  "rtl_proven_correct_evidence": {
+    "rtl_file": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+    "sealed_predicate_line_230": "if (launch_gate && !gpu_busy_sync[1] && !db_req_vld) begin",
+    "rtl_excerpt_lines_225_245": [
+      "          12'h050: begin",
+      "            // RTLDEF-M08-002: launch admitted only when launch_gate asserted",
+      "            // (M03 OPERATIONAL). Fail-closed: gate low -> reject with SLVERR.",
+      "            // R-EXACTLY-ONCE / R-CMD-ATOMIC: reject duplicate fire if GPU already",
+      "            // busy (gpu_busy_sync[1]) or a launch is already in-flight (db_req_vld).",
+      "            if (launch_gate && !gpu_busy_sync[1] && !db_req_vld) begin",
+      "              db_fire_sys <= 1'b1;",
+      "              // b_resp_csr already defaulted to 2'b00 (OKAY) above",
+      "            end else begin",
+      "              // Gate closed OR duplicate fire: no side-effect on any CSR",
+      "              // snapshot, return SLVERR (explicit error completion).",
+      "              b_resp_csr <= 2'b10;",
+      "            end",
+      "          end",
+      "          default: b_resp_csr     <= 2'b10; // SLVERR"
+    ],
+    "bvalid_pulse_anchors": {
+      "assert_line_204": "if (do_csr_write) begin b_valid_csr <= 1'b1; b_resp_csr <= 2'b00;",
+      "clear_line_202": "if (b_valid_csr && s_axil_bready) b_valid_csr <= 1'b0;",
+      "assign_line_245": "assign s_axil_bvalid = b_valid_csr;",
+      "timing": "b_valid_csr rises on the do_csr_write posedge (line 204) and falls the NEXT posedge (line 202) because s_axil_bready is tied high in this TB. Exactly ONE clk_sys edge wide."
+    },
+    "predecessor_dbg_monitor_proved_rtl_correct": "run-1784845705 sim.log shows DBG_M08_CSR_WRITE resp_will_be=00-OKAY (T05a) / resp_will_be=10-SLVERR (T05b/c/d), all four matching the sealed predicate at line 230, even as the TB sampled bresp=11. The RTL response path is correct; only the TB sampler was racy."
+  },
+  "race_free_sampler_logic": {
+    "approach": "shadow register (edge-capture, polled by task)",
+    "rationale": "Most portable across Verilator/Xcelium/Icarus; matches the existing TB always_ff style. The shadow register captures {bvalid, bresp[1:0]} into bresp_capture_q on every posedge where s_axil_bvalid is high (an NBA write, so the capture lands in the same settling region as the RTL's b_valid_csr assignment), and sets a sticky bresp_capture_valid flag. The task polls the sticky shadow (which holds across the full cycle until explicitly cleared), not the live one-cycle wire — eliminating the race entirely.",
+    "tb_file": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/src/tb_wp_clk.sv",
+    "shadow_register_decl": {
+      "bresp_capture_valid": "reg; sticky until the consuming task clears it",
+      "bresp_capture_q": "reg [2:0]; [2]=captured_bvalid [1:0]=captured_bresp",
+      "bresp_capture_count": "integer; counts captures (debug/coverage)"
+    },
+    "capture_always_ff_pseudo": "always_ff @(posedge clk_sys or negedge rst_sys_n): if (!rst_sys_n) clear; else if (m08_s_axil_bvalid) begin bresp_capture_q <= {1'b1, m08_s_axil_bresp}; bresp_capture_valid <= 1'b1; bresp_capture_count <= bresp_capture_count + 1; end",
+    "task_poll_pseudo": "m08_csr_write: drive AW+W (deassert each valid same-edge it is accepted); clear bresp_capture_valid before issuing; poll while (!bresp_capture_valid && watchdog<500) @(posedge clk_sys); read bresp_capture_q[1:0]; clear flag; drain one cycle.",
+    "sva_guard": "property p_vb11_shadow_captures_every_bvalid: @(posedge clk_sys) disable iff (!rst_sys_n) $rose(m08_s_axil_bvalid) |=> bresp_capture_valid; (asserts the shadow always latches a bvalid pulse — fires only if the shadow logic itself is broken, which would be a TB_BUG)."
+  },
+  "local_self_test_result": {
+    "backend": "verilator",
+    "version": "5.050 2026-07-01 rev v5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "build_exit": 0,
+    "sim_exit": 0,
+    "package_rc": 0,
+    "sim_time_fs": 43893,
+    "total_check_count": 30,
+    "pass_check_count": 30,
+    "fail_check_count": 0,
+    "warnings": 1,
+    "t05_subcase_verdicts": {
+      "WP-CLK-T05a-m08-fire-admitted-okay": {
+        "verdict": "pass",
+        "errors": 0,
+        "sampled_bresp": "00",
+        "expected_bresp": "00 (OKAY)",
+        "qualifiers_observed": "launch_gate=1, gpu_busy_sync[1]=0, db_req_vld=0",
+        "captures_total_at_sample": 4,
+        "sim_time_fs": 42499
+      },
+      "WP-CLK-T05b-m08-fire-slverr-dbreq-inflight": {
+        "verdict": "pass",
+        "errors": 0,
+        "sampled_bresp": "10",
+        "expected_bresp": "10 (SLVERR)",
+        "qualifiers_observed": "launch_gate=1, db_req_vld=1 (held high by in-flight launch from T05a)",
+        "captures_total_at_sample": 5,
+        "sim_time_fs": 42509
+      },
+      "WP-CLK-T05c-m08-fire-slverr-gpu-busy": {
+        "verdict": "pass",
+        "errors": 0,
+        "sampled_bresp": "10",
+        "expected_bresp": "10 (SLVERR)",
+        "qualifiers_observed": "launch_gate=1, gpu_busy_sync[1]=1 (lfsm=L_ACTIVE), db_req_vld=0 (ack-cleared via forced io_host_req_ready)",
+        "captures_total_at_sample": 6,
+        "sim_time_fs": 42549
+      },
+      "WP-CLK-T05d-m08-fire-slverr-gate-closed": {
+        "verdict": "pass",
+        "errors": 0,
+        "sampled_bresp": "10",
+        "expected_bresp": "10 (SLVERR)",
+        "qualifiers_observed": "launch_gate=0 (gate closed), independent of gpu_busy/db_req_vld",
+        "captures_total_at_sample": 7,
+        "sim_time_fs": 42559
+      }
+    },
+    "rtl_vs_tb_agreement": "For all 4 sub-cases, the DBG monitor's RTL-side prediction (resp_will_be) now AGREES with the TB-side sampled response. predecessor run-1784845705 had a 4/4 disagreement (RTL correct, TB sampled 2'b11); this run has 4/4 agreement.",
+    "vb11_sva_status": "silent (no vb11_shadow_sampler_missed_bvalid_pulse failure) — the shadow register is proven to latch every b_valid_csr pulse.",
+    "coverage": {
+      "line_pct": 79.4,
+      "toggle_pct": 19.4,
+      "branch_pct": 78.8,
+      "note": "Coverage essentially unchanged from run-1784845705 (line 79.5->79.4, branch 78.5->78.8) because only the TB sampler changed, not the RTL. Toggle remains low (19.4%) — a known coverage-open item for the regression/coverage workers (genuine stimulus gap, not a TB-BUG)."
+    },
+    "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/sim.log",
+    "build_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/build.log",
+    "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/coverage.dat",
+    "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/self_test/coverage_summary.txt"
+  },
+  "scope_compliance": {
+    "allowed_write_paths": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-CLK/**",
+    "rtl_edit_occurred": false,
+    "frozen_core_touched": false,
+    "rtl_files_touched": [],
+    "tb_files_written": [
+      "src/tb_wp_clk.sv",
+      "src/gpu_stub.sv",
+      "src/wp_clk_coverage.sv",
+      "src/wp_clk_filelist.f",
+      "run.sh"
+    ],
+    "outside_scope_writes_attempted": 0,
+    "orphan_count": 0
+  },
+  "generated_at": "2026-07-24T11:50:00Z"
+}

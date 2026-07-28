@@ -1,0 +1,30 @@
+{
+  "runner_status": "pass",
+  "job_id": "mut-M1_BAD_SLICE-build",
+  "command": [
+    "/home/s8/.local/bin/iverilog",
+    "-g2012",
+    "-Wno-IMPLICIT",
+    "-Wno-WIDTH",
+    "-Wno-UNOPTFLAT",
+    "-Wno-INFO",
+    "-DMUT1",
+    "-o",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M1_BAD_SLICE/Vtb_mut_M1_BAD_SLICE.vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/mutations/hipi_mem_cdc_bridge_mut1_BAD_SLICE.sv",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/src/tb_mutation_catch.sv"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "rc": 0,
+  "expect_rc": 0,
+  "timed_out": false,
+  "timeout_s": 60,
+  "terminating_signal": null,
+  "duration_s": 0.015,
+  "declared_typed_status": "unknown",
+  "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M1_BAD_SLICE/job_logs/mut-M1_BAD_SLICE-build.stdout.log",
+  "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M1_BAD_SLICE/job_logs/mut-M1_BAD_SLICE-build.stderr.log",
+  "stdout_bytes": 0,
+  "stderr_bytes": 166
+}

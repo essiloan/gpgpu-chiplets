@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784602218",
+  "verif_candidate_id": "VER-C-RTL-C-0018",
+  "rtl_candidate_id": "RTL-C-0018",
+  "profile_id": "system-gpgpu-no-uvm",
+  "scope_note": "4x500 MHz async clock domains (clk_sys/clk_gpgpu/clk_mem/clk_hipi), reset release order sys->hipi->mem->gpgpu, async FIFO CDC (M09/M12), req/ack mailbox CDC (M13), drain/stale-response, reset_epoch invalidation (M02), CDC-01..09. Post-route setup/hold routed to OI-CLK (not this WP).",
+  "change_authority": "editable (TB/SVA/coverage only; FROZEN RTL read-only)",
+  "allowed_write_paths": [
+    "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-CLK/**"
+  ],
+  "dut_module_map": {
+    "tb_clk_rst_mgr":   "M02_clock_reset_manager",
+    "tb_cdc_gpgpu_mem": "M09_gpgpu_mem_cdc_bridge",
+    "tb_cdc_hipi_mem":  "M12_hipi_mem_cdc_bridge",
+    "tb_cdc_hipi_ctrl": "M13_hipi_ctrl_cdc_bridge"
+  },
+  "test_to_top_map": {
+    "T-CLK-001": "tb_clk_rst_mgr",
+    "T-CLK-002": "tb_clk_rst_mgr",
+    "T-CLK-003": "tb_clk_rst_mgr",
+    "T-CLK-004": "tb_clk_rst_mgr",
+    "T-CLK-005": "tb_clk_rst_mgr",
+    "T-CLK-006": "tb_clk_rst_mgr",
+    "T-CDC-001": "tb_cdc_gpgpu_mem",
+    "T-CDC-002": "tb_cdc_gpgpu_mem",
+    "T-CDC-003": "tb_cdc_gpgpu_mem",
+    "T-CDC-004": "tb_cdc_gpgpu_mem",
+    "T-CDC-005": "tb_cdc_gpgpu_mem",
+    "T-HCM-001": "tb_cdc_hipi_mem",
+    "T-HCM-002": "tb_cdc_hipi_mem",
+    "T-HCM-003": "tb_cdc_hipi_mem",
+    "T-HCM-004": "tb_cdc_hipi_mem",
+    "T-HCC-001": "tb_cdc_hipi_ctrl",
+    "T-HCC-002": "tb_cdc_hipi_ctrl",
+    "T-HCC-003": "tb_cdc_hipi_ctrl",
+    "T-HCC-004": "tb_cdc_hipi_ctrl"
+  },
+  "test_coverage_map": {
+    "T-CLK-001": ["POR-holds-resets", "reset_cause.por_bit"],
+    "T-CLK-002": ["clk-qualified per domain", "clock_health_status.all_ones"],
+    "T-CLK-003": ["reset-release-order sys->hipi->mem->gpgpu", "CLK-ORDER-INVARIANT"],
+    "T-CLK-004": ["epoch_broadcast increments exactly once", "SYS-015 reset_epoch invalidation"],
+    "T-CLK-005": ["re-POR re-arms epoch_inc_done", "drain/stale-response (CDC-09)"],
+    "T-CLK-006": ["reset_release_req random backpressure", "seed=42"],
+    "T-CDC-001": ["M09 AW+W round-trip clk_gpgpu->clk_mem"],
+    "T-CDC-002": ["M09 B response clk_mem->clk_gpgpu"],
+    "T-CDC-003": ["M09 AR+R read round-trip"],
+    "T-CDC-004": ["M09 epoch_reset drain -> epoch_id increment", "C3F counter-bug invariant"],
+    "T-CDC-005": ["M09 multi-beat stress", "seed=1337"],
+    "T-HCM-001": ["M12 AW+W 126/1178-bit preserved across CDC"],
+    "T-HCM-002": ["M12 B 35-bit preserved"],
+    "T-HCM-003": ["M12 R 1060-bit preserved"],
+    "T-HCM-004": ["M12 drain FSM -> DR_FAULT -> first-fault envelope", "CDC-09 leg"],
+    "T-HCC-001": ["M13 write AXI4-Lite round-trip clk_hipi<->clk_sys"],
+    "T-HCC-002": ["M13 read AXI4-Lite round-trip"],
+    "T-HCC-003": ["M13 drain_abort_count FATAL -> first-fault code 0xEF"],
+    "T-HCC-004": ["M13 link_event 8-bit pulse-stretch + 2FF sync", "link_status_snapshot capture"]
+  },
+  "source_role_map": {
+    "src/tb_clk_rst_mgr.sv":   {"role": "testbench_source", "dut": "M02_clock_reset_manager"},
+    "src/tb_cdc_gpgpu_mem.sv": {"role": "testbench_source", "dut": "M09_gpgpu_mem_cdc_bridge"},
+    "src/tb_cdc_hipi_mem.sv":  {"role": "testbench_source", "dut": "M12_hipi_mem_cdc_bridge"},
+    "src/tb_cdc_hipi_ctrl.sv": {"role": "testbench_source", "dut": "M13_hipi_ctrl_cdc_bridge"},
+    "src/wp_clk_sva.sv":       {"role": "assertion_source", "dut": "M02/M09/M12/M13"}
+  },
+  "watchdog_note": "Each TB has an internal SV-level WATCHDOG_LIMIT_NS (30 us-80 us sim time); test_package_manifest.watchdog_timeout_s is the wall-clock watchdog per regression job."
+}

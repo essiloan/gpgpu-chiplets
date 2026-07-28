@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-link-sim",
+  "test_id": "WP-LINK-T002-M11-LIFECYCLE",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "8befdf20274addd536fd29814c0676c445ee78d06314229271da1ea62c23955e",
+  "started_at": "2026-07-16T07:05:38.842645+00:00",
+  "ended_at": "2026-07-16T07:05:38.844782+00:00",
+  "timeout_s": 120,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": {
+    "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-link-sim",
+    "digest": null
+  }
+}

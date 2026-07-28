@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_report.schema.json",
+  "title": "PDReport (cadence_harness)",
+  "description": "Physical-design closure report for the ASAP7 research flow. Field names aligned with the pd gate. Sources: drc_violations/physverify_ok from Innovus in-design verify_drc/verifyGeometry/verifyConnectivity; lvs_match is retained as a compatibility field but means logical equivalence/connectivity evidence, not foundry physical LVS; timing_corners from Innovus MMMC or standalone Tempus if installed; ir_drop_mv/em_violations/power_mw from Innovus rail-analysis on the current Chiplet_Server toolchain, with standalone Voltus as an upgrade path. gds_path from Innovus streamOut.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["design_name", "drc_violations", "lec_match", "timing_corners", "gds_path", "physverify_ok", "ir_drop_mv", "em_violations", "power_mw", "inputs", "evidence_grade"],
+  "properties": {
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "drc_violations": {"type": "integer", "minimum": 0, "description": "Innovus verify_drc count. Gate requires == 0."},
+    "drc_clean": {"type": "boolean"},
+    "lec_match": {"type": "boolean", "description": "CANONICAL (Stage-0 refactor): Conformal post-route logical equivalence. Gate keys on this (was lvs_match). This is logical equivalence, NOT foundry physical LVS."},
+    "lvs_match": {"type": "boolean", "description": "Compatibility alias retained one release. The aggregator forces lvs_match == lec_match; if both are present and differ the report is invalid. New producers MUST set lec_match."},
+    "pg_connectivity_clean": {"type": "boolean", "description": "Innovus verifyConnectivity / PG connectivity evidence, when parsed separately."},
+    "foundry_pv_drc_clean": {"type": "boolean", "description": "Optional Pegasus/Calibre/foundry-deck DRC result. Omit unless a qualified external deck was actually run."},
+    "foundry_pv_lvs_clean": {"type": "boolean", "description": "Optional Pegasus/Calibre/foundry-deck physical LVS result. Omit unless a qualified external deck was actually run."},
+    "timing_corners": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["corner", "wns_ns", "timing_met"],
+        "properties": {
+          "corner": {"type": "string"},
+          "wns_ns": {"type": "number"},
+          "tns_ns": {"type": "number"},
+          "timing_met": {"type": "boolean"}
+        }
+      }
+    },
+    "timing_all_met": {"type": "boolean"},
+    "area_um2": {"type": "number", "minimum": 0},
+    "density": {"type": "number", "minimum": 0, "maximum": 1},
+    "rail_analysis_engine": {"type": "string", "description": "Expected current value: innovus_rail_analysis. Standalone Voltus may be used only after a verified server capability update."},
+    "ir_drop_mv": {"type": "number", "minimum": 0, "description": "Worst dynamic/static IR drop (mV). Innovus rail-analysis/Voltus evidence is mandatory. The 35 mV target is a soft warning budget (< 5% of 0.7V), not a hard pass/fail gate."},
+    "em_violations": {"type": ["integer", "null"], "minimum": 0, "description": "Explicit EM/current-density violation count from rail-analysis or standalone Voltus. null when evidence is unparsed — the gate treats null as NOT clean. Encoding missing/unparsed EM as 0 is forbidden (the aggregator + em_evidence_status enforce this)."},
+    "em_evidence_status": {"type": "string", "enum": ["parsed", "unparsed", "not_evaluated"], "description": "parsed = em_violations is a real measured count; unparsed/not_evaluated => the run has a CLAIM_GAP and cannot be a clean pass regardless of em_violations."},
+    "power_mw": {
+      "description": "Power evidence from Innovus rail-analysis/report_power or standalone Voltus. Either a total number in mW or a breakdown object from parse_voltus.py.",
+      "oneOf": [
+        {"type": "number", "minimum": 0},
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["total"],
+          "properties": {
+            "switching": {"type": ["number", "null"], "minimum": 0},
+            "internal": {"type": ["number", "null"], "minimum": 0},
+            "leakage": {"type": ["number", "null"], "minimum": 0},
+            "total": {"type": "number", "minimum": 0}
+          }
+        }
+      ]
+    },
+    "gds_path": {"type": "string", "description": "designs/<name>/gdsii/<name>.gds"},
+    "gds_size_bytes": {"type": "integer", "minimum": 0},
+    "physverify_ok": {"type": "boolean", "description": "bb-invoke-physverify overall pass (replaces klayout_verify_ok)."},
+    "evidence_grade": {"type": "string", "enum": ["informational", "in_design", "research_closure", "foundry_signoff"], "description": "MIN over required domains (timing/power/physverify/LEC/release), never averaged. Current server ceiling is research_closure; physverify is usually only in_design — so overall is often in_design even when all hard gates pass. Machine-readable claim boundary (Stage-0 refactor §10.4)."},
+    "domain_evidence_grades": {"type": "object", "description": "Per-domain evidence_grade so the claim is auditable, not just the minimum.", "properties": {"timing": {"type": "string"}, "power": {"type": "string"}, "physverify": {"type": "string"}, "lec": {"type": "string"}, "release": {"type": "string"}}, "additionalProperties": {"type": "string"}},
+    "flow_id": {"type": ["string", "null"], "description": "Pointer to the PD flow this report aggregates (pd_flow_state.json flow_id)."},
+    "physical_revision": {"type": ["integer", "null"], "minimum": 1, "description": "The accepted physical revision Pn this report's evidence is based on. All domains must share it (validate_pd_fanin)."},
+    "provenance": {"type": "object", "description": "Dependency vector snapshot at release (parasitic/constraint/activity/deck sets).", "properties": {"parasitic_set_id": {"type": ["string", "null"]}, "constraint_set_id": {"type": ["string", "null"]}, "analysis_view_set_id": {"type": ["string", "null"]}, "activity_set_id": {"type": ["string", "null"]}, "deck_set_id": {"type": ["string", "null"]}, "release_candidate_id": {"type": ["string", "null"]}}},
+    "candidate_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "Content-addressed release candidate hash. The promoted GDS bytes must match exactly (no re-streamOut after PV)."},
+    "iteration_count": {"type": "integer", "minimum": 0, "maximum": 8, "description": "physical_iteration_count: design-state changes only (NOT tool/license/parser retries)."},
+    "lessons": {
+      "type": "array",
+      "description": "Optional. Reusable lessons captured from this PD run, written via /bb-capture-lesson into wiki/lessons/pd/. Enforced by the gate predicate lesson_captured and the PreToolUse hook bb-hook-handoff-lesson-check: at least one entry with a non-empty path, OR lessons_declined.reason.",
+      "items": {
+        "type": "object", "required": ["path"],
+        "properties": {
+          "path":  {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "kind":  {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]},
+          "stage": {"type": "string"}
+        }
+      }
+    },
+    "lessons_declined": {
+      "type": "object",
+      "description": "Optional. Explicit justified opt-out of lesson capture for this run (modeled on test_report.coverage_waiver). Required by the lesson_captured predicate when lessons[] is empty — a trivial stage is not forced to emit noise, but the decision must be explicit and auditable.",
+      "required": ["reason"],
+      "properties": {
+        "reason":      {"type": "string", "minLength": 1},
+        "declined_by": {"type": "string"},
+        "declined_at": {"type": "string"}
+      }
+    },
+    "inputs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    }
+  }
+}

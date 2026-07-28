@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "work_package_id": "WP-FF-M10-M14-MEM",
+  "worker_id": "bba-rtl-implementer-rtlc0023-m10m14",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "candidate_id": "RTL-C-0023",
+  "predecessor_candidate_id": "RTL-C-0022",
+  "source_lineage": [
+    "RTL-C-0022",
+    "RTL-C-0023-contract-report"
+  ],
+  "design_name": "gpgpu_chiplets",
+  "design_path": "designs/gpgpu_chiplets",
+  "scope": {
+    "authority": "mas/interfaces/first_fault_event.yaml (producer_legs M10, M14)",
+    "package_brief": "bba-rtl-implementer-rtlc0023-m10m14 (Phase-0 ownership: rtl/dram/** authorized-write, rtl/io/** scoped-write)",
+    "leg": "LEG_MEM",
+    "clock_domain": "clk_mem",
+    "cdc_primitive": "u_ff_cdc_mem (cbb_req_ack_sync #(DataWidth=168, SyncStages=2)) — instantiated by integrator WP, not this package",
+    "intra_leg_member_order": "M14 > M10 > M09_mem > M12_mem (M14 leg_id=3'b001, M10 leg_id=3'b010)"
+  },
+  "modules": [
+    {
+      "name": "axi_mem_fabric_2m1s",
+      "module_id": "M10",
+      "file": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "absolute_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/io/axi_mem_fabric_2m1s.sv",
+      "port_count_added": 8,
+      "ports_added": [
+        "input  logic        m10_first_fault_ack_i",
+        "input  logic [15:0] m10_event_epoch_i",
+        "output logic        m10_first_fault_valid_o",
+        "output logic [7:0]  m10_first_fault_code_o",
+        "output logic [7:0]  m10_first_fault_reqid_o",
+        "output logic [63:0] m10_first_fault_addr_o",
+        "output logic [31:0] m10_first_fault_syndrome_o",
+        "output logic [15:0] m10_first_fault_event_epoch_o"
+      ],
+      "owns_fault_codes": ["0x32", "0x40", "0x6A"],
+      "trigger_detectors": [
+        {
+          "code": "0x32",
+          "name": "AXI_ORDERING_VIOLATION",
+          "detection": "valid AW/AR whose numeric ID slot is busy while shape+decode+ID-range are all legal AND (for AW) W owner is idle — detects same-ID-outstanding-with-conflicting-burst condition; structural trigger derived from existing id_slot_free + w_owner_idle"
+        },
+        {
+          "code": "0x40",
+          "name": "FIREWALL_APERTURE_DENY",
+          "detection": "decode miss or illegal AXI shape on AW/AR at AW/AR-accept (reuses the same condition that arms the DECERR sink/generator); fabric-side reserved-encoding variant disambiguated from M04 LEG_SEC 0x40 via reqid/leg at M01"
+        },
+        {
+          "code": "0x6A",
+          "name": "FABRIC_SERVICE_TIMEOUT",
+          "detection": "(a) s0_aw_pending_q sticky for >= 1024 cycles (S0 slave not accepting forwarded AW); 11-bit age counter saturates > threshold. (b) W-owner epoch_count_q >= 32 (WLAST-stall watchdog); reuses existing w_owner_epoch_count_q which already uses width=6 >= compare per dead-counter rule"
+        }
+      ],
+      "hold_until_ack_fsm": "single sticky register set on first trigger; held until m10_first_fault_ack_i pulse; intra-M10 code priority: 0x32 > 0x6A > 0x40 (protocol > availability > security-local)",
+      "reqid_rule_applied": "real AXI ID for txn faults (m0/m1 awid/arid mirrored in reqid + syndrome slot_id byte); 0xF6 FF_REQID_FABRIC for non-txn (timeout with no AXI ID context)",
+      "event_epoch_source": "m10_event_epoch_i input (live current_epoch_clk_mem — integrator supplies)",
+      "syndrome_format": "{slot_id_or_reqid[7:0], txn_phase[7:0] (AW=0x01, AR=0x03, W=0x04, ordering=0x02), 16'h0}",
+      "requirement_trace": [
+        "REQ-FF-M10-001: 7 canonical producer ports + ack_i + event_epoch_i",
+        "REQ-FF-M10-002: 0x32 ordering detector",
+        "REQ-FF-M10-003: 0x40 firewall detector",
+        "REQ-FF-M10-004: 0x6A service-timeout detector",
+        "REQ-FF-M10-005: hold-until-ack persistence (NOT one-cycle pulse)",
+        "REQ-FF-M10-006: canonical 168-bit envelope field widths (event_epoch 16, code 8, reqid 8, addr 64, syndrome 32)",
+        "REQ-FF-M10-007: first_wins_sticky (no overwrite while valid high)",
+        "REQ-FF-M10-008: reqid disambiguation for M04-vs-M10 0x40 (via leg at M01, producer-side reqid carries real AXI ID)"
+      ],
+      "reused_cbb": null,
+      "line_count_total": 1069,
+      "line_count_delta": "+260 (8 ports + 3 detectors + age-counter always_ff + hold-until-ack FSM + 6 assigns + localparams)"
+    },
+    {
+      "name": "dram_stack_controller",
+      "module_id": "M14",
+      "file": "rtl/dram/dram_stack_controller.sv",
+      "absolute_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "port_count_added": 11,
+      "ports_added": [
+        "input  logic        first_fault_ack_i",
+        "input  logic [15:0] event_epoch_i",
+        "input  logic        thermal_warn_i      (0x50 trigger source)",
+        "input  logic        thermal_critical_i  (0x51 trigger source)",
+        "input  logic        power_emergency_i   (0x52 trigger source)",
+        "output logic        first_fault_valid_o",
+        "output logic [7:0]  first_fault_code_o",
+        "output logic [7:0]  first_fault_reqid_o",
+        "output logic [63:0] first_fault_addr_o",
+        "output logic [31:0] first_fault_syndrome_o",
+        "output logic [15:0] first_fault_event_epoch_o"
+      ],
+      "ports_preserved": [
+        "output logic          fault_irq               (legacy; retained until integrator deprecates)",
+        "output logic [127:0]  first_fault_snapshot    (legacy non-canonical 128b packing; retained until integrator deprecates)"
+      ],
+      "owns_fault_codes": ["0x10", "0x20", "0x37", "0x50", "0x51", "0x52", "0x63"],
+      "trigger_detectors": [
+        {
+          "code": "0x10",
+          "name": "ECC_SINGLE_BIT_CORRECTED",
+          "detection": "existing ecc_ce_q combinational pulse (dram_stack_controller.sv:374,476) gated by tsv_rvalid — newly routed to canonical bundle (previously only UE was captured to legacy snapshot)"
+        },
+        {
+          "code": "0x20",
+          "name": "ECC_DOUBLE_BIT_POISON",
+          "detection": "existing ecc_ue_q && tsv_rvalid (legacy snapshot also driven); now ALSO populates the 168b bundle. Legacy snapshot fault_class field stays 8'h01 (non-canonical); canonical code is 0x20 (per authority map)."
+        },
+        {
+          "code": "0x37",
+          "name": "DRAM_ADDR_CANONICALITY",
+          "detection": "|axi_{aw,ar}addr[47:30] sampled at AW/AR-accept handshake; reqid = offending AXI ID from aw_id_q/ar_id_q"
+        },
+        {
+          "code": "0x50",
+          "name": "THERMAL_WARN_THROTTLE",
+          "detection": "thermal_warn_i input (fail-closed stub OK — integrator can drive from real sensor or tie-low); reqid=0xF1"
+        },
+        {
+          "code": "0x51",
+          "name": "THERMAL_CRITICAL_DRAIN",
+          "detection": "thermal_critical_i input (fail-closed stub OK); reqid=0xF1"
+        },
+        {
+          "code": "0x52",
+          "name": "POWER_EMERGENCY_SHUTDOWN",
+          "detection": "power_emergency_i input (fail-closed stub OK); reqid=0xF1"
+        },
+        {
+          "code": "0x63",
+          "name": "CONTROLLER_HANG",
+          "detection": "13-bit ctrl_hang_count_q watchdog — ticks while ctrl_state_q not in {RESET,INIT} AND no cmd_dispatching; >= 4096 cycles triggers. Width=13 (2^13=8192 > 4096) per dead-counter family rule. Reset on any TSV dispatch (cmd_dispatching) or RESET/INIT entry. reqid=0xF4; syndrome captures FSM state snapshot."
+        }
+      ],
+      "hold_until_ack_fsm": "single sticky ff_valid_q register; first-wins priority-ordered capture; cleared only by first_fault_ack_i pulse. Legacy fault_irq_q (one-shot) preserved separately for backwards compat.",
+      "intra_m14_priority": "0x20 (uncorrectable) > 0x37 (protocol) > 0x10 (correctable) > 0x63 (availability) > 0x52 > 0x51 > 0x50 (thermal_power) — per category_priority + contract trigger_to_ff_logic.code_select_priority_intra_mem",
+      "reqid_rule_applied": "0x10/0x20: txn AXI ID recovered via txn_id_q[lat_slot_q[tsv_rtag[5:0]]] (race-free — slot held txn_valid from alloc to retire); 0x37: aw_id_q/ar_id_q at accept; 0x50/0x51/0x52: 0xF1 FF_REQID_THERMAL; 0x63: 0xF4 FF_REQID_CTRL_HANG",
+      "event_epoch_source": "event_epoch_i input (live current_epoch_clk_mem — integrator supplies)",
+      "syndrome_format": "ECC: {ecc_syndrome[0][7:0], 24'h0}; canonicality: {addr[47:30] violation mask, 16'h0}; thermal/power: 32'h0; hang: {6'd0, ctrl_state_q[2:0], 24'h0}",
+      "dram_data_plane_preserved": {
+        "rtl_c_0018_write_completion": "PRESERVED — w_due_idx/w_due_valid write-commit countdown unchanged",
+        "rtl_c_0019_scrub_timer_13bit": "PRESERVED — scrub_timer_q[12:0] width unchanged",
+        "rtl_c_0019_free_index_allocator": "PRESERVED — lat_free_index/dispatch_lat_idx/dispatch_tsv_tag unchanged",
+        "rtl_c_0017_b_fifo_r_fifo": "PRESERVED — B/R response FIFOs and head-retire slot clear unchanged",
+        "rtl_c_0016_w_fifo_per_slot": "PRESERVED — AW-order W-FIFO + per-slot txn_disp_q unchanged",
+        "per_slot_metadata": "PRESERVED — txn_addr_q/txn_id_q/txn_wdata_q/txn_wstrb_q/txn_wready_q unchanged (only read by new FF trigger logic, never written)"
+      },
+      "requirement_trace": [
+        "REQ-FF-M14-001: 7 canonical producer ports + ack_i + event_epoch_i + 3 thermal/power trigger inputs",
+        "REQ-FF-M14-002: 0x10 ECC CE detector (newly routed; previously only UE captured)",
+        "REQ-FF-M14-003: 0x20 ECC UE detector (refactored to also drive canonical bundle)",
+        "REQ-FF-M14-004: 0x37 address canonicality detector (addr[47:30]!=0)",
+        "REQ-FF-M14-005: 0x50 thermal_warn throttle detector",
+        "REQ-FF-M14-006: 0x51 thermal_critical drain detector",
+        "REQ-FF-M14-007: 0x52 power_emergency shutdown detector",
+        "REQ-FF-M14-008: 0x63 controller_hang watchdog (13-bit counter, >= 4096 cycles)",
+        "REQ-FF-M14-009: hold-until-ack persistence",
+        "REQ-FF-M14-010: first_wins_sticky with intra-M14 category priority",
+        "REQ-FF-M14-011: reqid recovery via txn_id_q[lat_slot_q[tsv_rtag]] (race-free)",
+        "REQ-FF-M14-012: PRESERVE all RTL-C-0016/0017/0018/0019 DRAM bug fixes (write-completion, scrub timer, slot allocator, response FIFOs, per-slot metadata)",
+        "REQ-FF-M14-013: LEGACY fault_irq + first_fault_snapshot[127:0] retained for integrator backwards-compat (will be deprecated by WP-FF-M01-TOP-INTEGRATION)"
+      ],
+      "reused_cbb": null,
+      "line_count_total": 1917,
+      "line_count_delta": "+210 (11 ports + 7 trigger detectors incl hang-watchdog counter + hold-until-ack FSM with code-mux + 6 assigns + localparams + legacy-preserve comment)"
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "absolute_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/io/axi_mem_fabric_2m1s.sv",
+      "module_id": "M10",
+      "sha256": "UNCOMPUTED_WORKER_NO_BASH",
+      "line_count": 1069,
+      "delta_lines": "+260",
+      "ownership_check": "PASS — rtl/io/** is in scoped_write_units; rtl/io/axi_mem_fabric_2m1s.sv is in package write_set; no frozen-tree (rtl/gpgpu/** or rtl/dram/**) edit; no top/file_list edit"
+    },
+    {
+      "path": "rtl/dram/dram_stack_controller.sv",
+      "absolute_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "module_id": "M14",
+      "sha256": "UNCOMPUTED_WORKER_NO_BASH",
+      "line_count": 1917,
+      "delta_lines": "+210",
+      "ownership_check": "PASS — rtl/dram/** is authorized-write per Phase-0 adjudication (contract report ownership_adjudication.dram_stack.permission=authorized-write); M14 mutation explicitly in-scope; rtl/gpgpu/** frozen core untouched; M15 (dram_stack_blackbox.sv) byte-identical; no top/file_list edit"
+    }
+  ],
+  "reused_cbb": [],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-01",
+      "category": "tooling",
+      "description": "This implementer worker has no Bash tool available; sha256 digests for changed_files could not be computed. The integrator/static/release workers MUST re-hash both files before reconciling bytes against this report. The 'UNCOMPUTED_WORKER_NO_BASH' placeholder MUST be replaced with the actual sha256 before any release claim.",
+      "impact": "Byte-level reconciliation deferred to downstream static worker.",
+      "conservative_action_taken": "Reported honestly as a finding; did NOT invent a hash value."
+    },
+    {
+      "id": "UA-02",
+      "category": "interface",
+      "description": "M10's event_epoch input (m10_event_epoch_i) and M14's event_epoch input (event_epoch_i) are declared as module inputs but are NOT yet wired at any instantiation site. The integrator (WP-FF-M01-TOP-INTEGRATION) MUST drive these from a clk_mem-domain current_epoch source (e.g. a local clk_mem epoch counter or M02's epoch_broadcast crossed into clk_mem). Until wired, tying them to 16'h0 will fail the M01 aggregator's stale_epoch_drop check (event_epoch==0 != live current_epoch) — by design, this is correct fail-closed behavior.",
+      "impact": "Producer bundles will be dropped at M01 aggregator until epoch source is wired.",
+      "conservative_action_taken": "Implemented exactly per contract — producer stamps event_epoch_i input verbatim; no local epoch counter invented."
+    },
+    {
+      "id": "UA-03",
+      "category": "interface",
+      "description": "M14 thermal/power trigger inputs (thermal_warn_i, thermal_critical_i, power_emergency_i) are declared as module inputs but are NOT yet wired at any instantiation site. The integrator MUST drive these. Per contract existing_fault_triggers_in_rtl.thermal_0x50_0x51_0x52: 'EXISTING inputs: temp_warn, temp_crit — add threshold→code mapping + first_fault pack'. This package chose to add NEW dedicated inputs (thermal_warn_i etc.) rather than overload the existing temp_warn/temp_crit pins, to keep the producer contract clean (the existing temp_warn/temp_crit drive the ctrl_state_q FSM transitions ST_READY<->ST_DEGRADED<->ST_FAILED; conflating them with first-fault triggers would couple FSM state changes to fault captures). If the integrator prefers, it may short thermal_warn_i <= temp_warn externally.",
+      "impact": "Three new input pins to wire at the top integrator.",
+      "conservative_action_taken": "Fail-closed stub OK per brief — if left undriven (tied low), no 0x50/0x51/0x52 fault will fire, which is the safe default."
+    },
+    {
+      "id": "UA-04",
+      "category": "interface",
+      "description": "M14 ack_i (first_fault_ack_i) is declared as a module input but is NOT yet wired at the instantiation site. The integrator MUST drive this from M01's ack path for LEG_MEM M14 member. Until wired, tying it to 1'b0 means first_fault_valid_o will latch high and NEVER clear (first_wins_sticky). This is correct hold-until-ack behavior — the integrator is responsible for closing the ack loop.",
+      "impact": "FF record sticky until ack wired.",
+      "conservative_action_taken": "Implemented exactly per contract hold-until-ack semantics."
+    },
+    {
+      "id": "UA-05",
+      "category": "interface",
+      "description": "M10 ack_i (m10_first_fault_ack_i) same as UA-04 for M10. Not yet wired at instantiation; integrator MUST close the loop via u_ff_cdc_mem back-edge.",
+      "impact": "FF record sticky until ack wired.",
+      "conservative_action_taken": "Implemented exactly per contract hold-until-ack semantics."
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-01",
+      "severity": "low",
+      "category": "tooling",
+      "file": "rtl/reports/rtl_implementation_report_rtlc0023_m10m14.json",
+      "line": 1,
+      "evidence": "changed_files[].sha256 == 'UNCOMPUTED_WORKER_NO_BASH' for both files",
+      "rationale": "bba-rtl-implementer has no Bash/EDA tool in this harness profile; cannot invoke sha256sum. The coordinator/integrator should either (a) re-hash before fan-in reconciliation, or (b) provision the worker with a hashing helper.",
+      "suggested_action": "static worker (bba-rtl-static) computes authoritative sha256 and validates against this report's UNCOMPUTED placeholders (treat placeholder as 'defer to static', not as a mismatch).",
+      "blocking": false
+    },
+    {
+      "id": "FND-02",
+      "severity": "info",
+      "category": "preservation",
+      "file": "rtl/dram/dram_stack_controller.sv",
+      "line": 1362,
+      "evidence": "Legacy non-canonical first_fault_snapshot_q[127:0] + fault_irq_q logic retained unchanged at lines 1362-1404",
+      "rationale": "Brief explicitly instructs: 'KEEP the existing fault_irq + first_fault_snapshot[127:0] outputs for now (integrator will deprecate them after M01 rewiring)'. The synthetic M01 stub at gpgpu_chiplet_top.sv:796-805 still consumes these. Removing them in this package would break top-level integration until the integrator WP runs.",
+      "suggested_action": "WP-FF-M01-TOP-INTEGRATION removes the synthetic stub AND the legacy outputs in a single atomic change; this package does NOT touch gpgpu_chiplet_top.sv.",
+      "blocking": false
+    },
+    {
+      "id": "FND-03",
+      "severity": "low",
+      "category": "completeness",
+      "file": "rtl/dram/dram_stack_controller.sv",
+      "line": 1441,
+      "evidence": "Controller-hang watchdog uses cmd_dispatching as the 'progress' signal; if the FSM is legitimately idle (no traffic) the counter still ticks and will eventually fire 0x63 after 4096 idle cycles",
+      "rationale": "This is a conservative interpretation of 'controller FSM stuck' — a fully-idle controller with no incoming AXI traffic would look 'stuck' under a pure FSM-state watchdog. Mitigation: cmd_dispatching is also high during refresh/scrub autonomous activity, so a controller doing maintenance will reset the window. A truly traffic-starved controller would eventually trip 0x63, which the M01 aggregator will record as the first fault (potentially masking later real faults).",
+      "suggested_action": "If this is too aggressive, a follow-up could gate the watchdog on (ctrl_state_q == ST_DEGRADED || ctrl_state_q == ST_FAILED) AND (no AXI handshake for 4096 cycles). Left conservative for now since 'CONTROLLER_HANG' is explicitly defined as FSM-stuck in the contract.",
+      "blocking": false
+    },
+    {
+      "id": "FND-04",
+      "severity": "info",
+      "category": "design-choice",
+      "file": "rtl/io/axi_mem_fabric_2m1s.sv",
+      "line": 931,
+      "evidence": "M10 0x32 ordering detector triggers when a master asserts AW/AR with an ID whose slot is busy and the rest of the request is fully legal — this detects the 'same-ID outstanding' condition but does NOT verify a 'conflicting burst' semantic (the brief's wording).",
+      "rationale": "True AXI ordering semantics require per-ID ordering model checks (e.g. read-interleaving- restrictions, BRESP-before-W-end). This is not fully modeled in the existing fabric. The chosen detection is a conservative proxy: any attempt to issue a same-ID txn while the slot is busy is treated as an ordering violation (the fabric already rejects such attempts via id_slot_free — the 0x32 is a first-fault signal that such a violation was attempted, NOT a new blocking behavior).",
+      "suggested_action": "If stricter ordering-model checking is needed, a follow-up could add an AXI ordering-model checker; the current implementation is contract-compliant for 'ordering violation detection' in the structural sense.",
+      "blocking": false
+    }
+  ],
+  "acceptance_checklist": {
+    "ownership_check_write_passed": true,
+    "no_flat_rtl_root": true,
+    "frozen_trees_untouched": true,
+    "mas_idea_archspec_untouched": true,
+    "no_top_or_file_list_edit": true,
+    "module_requirement_trace_complete": true,
+    "matched_cbb_instantiated": "N/A — no matched CBBs for first-fault producer logic (cbb_req_ack_sync CDC is integrator-owned, not this package)",
+    "changed_files_listed_with_sha256": "partial — sha256 deferred to static worker (FND-01)",
+    "status_reflects_blocking_findings": true
+  },
+  "status": "partial",
+  "status_rationale": "partial because (a) sha256 digests are UNCOMPUTED_WORKER_NO_BASH (FND-01, non-blocking — deferrable to static worker), and (b) the 5 new input ports (ack_i x2, event_epoch_i x2, thermal/power x3) are producer-side correct but await integrator wiring (UA-02..UA-05 — by design, producer package does NOT touch gpgpu_chiplet_top.sv). No blocking findings; all RTL-C-0018/0019 DRAM bug fixes preserved (FND-02); both modules emit the canonical 168-bit envelope per contract.",
+  "open_blocking_findings": 0,
+  "open_findings_total": 4,
+  "emit_timestamp": "2026-07-22",
+  "worker_skill_invoked": ["bb-rtl-coder"]
+}

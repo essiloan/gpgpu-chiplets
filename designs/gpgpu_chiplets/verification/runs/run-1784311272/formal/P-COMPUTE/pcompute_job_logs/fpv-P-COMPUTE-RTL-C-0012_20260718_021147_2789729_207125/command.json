@@ -1,0 +1,23 @@
+{
+  "job_id": "fpv-P-COMPUTE-RTL-C-0012",
+  "test_id": "P-COMPUTE-RTL-C-0012",
+  "backend": "jaspergold",
+  "command": [
+    "/home/s8/Babel/.venv/bin/python",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/formal/P-COMPUTE/run_jg_clean_proxy.py",
+    "/data/eda_tools/z_cadence/jq26/grid/avs/install/jasper/2026.03/jasper_2026.03/bin/jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "-proj",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/formal/P-COMPUTE/pcompute_proj",
+    "-tcl",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784311272/formal/P-COMPUTE/fpv.tcl"
+  ],
+  "command_digest": "6e83283f749d442556af13a8d131d1ea656b773ab558f8e054b08d4e043795cc",
+  "timeout_s": 1900,
+  "candidate_id": "RTL-C-0012",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

@@ -1,0 +1,450 @@
+# GPGPU Chiplets — Wide-TSV Interface Manifest (project-defined; NOT JEDEC)
+# Machine-readable, signal-level contract for the logical wide-TSV bundle
+# between M14 dram_stack_controller (synthesizable) and M15 dram_stack_blackbox
+# (model-only). Consumed by M14, M15, M01 top wiring, and
+# top_level_interface_inventory.yaml.
+#
+# REVISED 2026-07-12 (G3 Directed Fix Round A — CRITICAL C-02 closure):
+#   Prior revisions left the TSV bundle WITHOUT a write-completion mechanism
+#   (no B-channel tag handshake) and tallied 1224/1056 = 2280. Two defects
+#   are closed in this revision:
+#     (1) WRITE-COMPLETION HANDSHAKE: a tagged write-response group is added
+#         (wr_rsp_valid / wr_rsp_tag / wr_rsp_code / wr_rsp_poison on the
+#         blackbox→controller direction, plus wr_rsp_ready on the
+#         controller→blackbox direction). M14 emits AXI B ONLY after receiving
+#         wr_rsp_valid with matching wr_rsp_tag. No B is synthesized
+#         speculatively.
+#     (2) EXPLICIT per-field sum: controller→blackbox = 1228, blackbox→
+#         controller = 1114, aggregate = 2342. This replaces the prior
+#         1224/1056/2280 figures everywhere they appear.
+#   Other fixes coupled into C-02:
+#     - ecc_status widened 8→16 (H-03): 8 slices × 2-bit {clean,CE,UCE,reserved}.
+#     - thermal widened 8→40 (M-01): 5 dies × 8-bit signed Celsius.
+#     - Address canonicality (M-02): addr[29:0] canonical DPA; addr[47:30]
+#       must be zero and is asserted fatal by M14.
+#     - rpoison + wr_rsp_poison added for UCE propagation to AXI R/B.
+#     - rresp[2] added on the read channel to carry AXI R resp.
+#     - Per-channel ready bits (cmd_valid/wvalid/rready/wr_rsp_ready) made
+#       explicit on the controller→blackbox direction so every bundle has a
+#       real, per-beat handshake (no level-only status still called a beat).
+#
+# FROZEN RULES (2026-07-12):
+#   (a) NO internal tri-state / inout at the logical TSV boundary.
+#   (b) wdata and rdata are SEPARATE unidirectional interfaces.
+#   (c) NO undefined time-mux.
+#   (d) Every field has explicit direction + width + handshake + reset.
+#   (e) Write completion is BY TAG: M14 must observe a matching wr_rsp_tag
+#       before issuing the corresponding AXI B beat.
+
+schema_version: 3
+manifest_id: wide_tsv
+profile_name: "Project-defined wide-TSV with tagged write-completion (NOT JEDEC HBM/Wide I/O PHY)"
+status: authoritative
+revision: "g3-directed-fix-A-2026-07-12-write-completion-and-unidirectional-rework"
+owner: memory_architect
+parent_authority: "arch_spec/SYS/dram_stack_tsv_contract.md"
+
+# ----------------------------------------------------------------------
+# §1 Logical field manifest (every signal: name, direction, width, handshake)
+# ----------------------------------------------------------------------
+# Direction is from M14 dram_stack_controller perspective.
+#   controller_to_blackbox = M14 output.
+#   blackbox_to_controller = M14 input.
+# All signals share clk_mem / rst_mem_n.
+# ----------------------------------------------------------------------
+fields:
+
+  # ====================================================================
+  # controller → blackbox (1228 bits total)
+  # ====================================================================
+  # Per-field sum:
+  #   cmd[16] + cmd_tag[8] + addr[48] + cmd_valid[1]
+  #   + wdata[1024] + wmask[128] + wvalid[1]
+  #   + rready[1] + wr_rsp_ready[1]
+  # = 16 + 8 + 48 + 1 + 1024 + 128 + 1 + 1 + 1 = 1228
+  # ====================================================================
+
+  cmd:
+    description: "per-beat command/opcode + chip-select/layer"
+    direction: controller_to_blackbox
+    width_bits: 16
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "valid/ready via cmd_valid (this bundle) + cmd_ready (blackbox→controller)"
+    required: true
+    owner: memory_architect
+  cmd_tag:
+    description: "transaction-context tag (8 bits) for R/B response correlation; matches AXI BID/RID routing"
+    direction: controller_to_blackbox
+    width_bits: 8
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with cmd beat (sampled when cmd_valid & cmd_ready)"
+    required: true
+    owner: memory_architect
+  addr:
+    description: >-
+      DRAM address, 48 bits. Canonical bijection to the 30-bit DPA in
+      dram_stack_geometry_and_address_map.yaml (64 banks / 4 layers / 32
+      contexts): addr[29:0] is the canonical DPA; addr[47:30] MUST be zero.
+      M14 raises a fatal fault on any non-zero high-bit pattern (no address
+      alias, no implicit mapping).
+    direction: controller_to_blackbox
+    width_bits: 48
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with cmd beat"
+    required: true
+    owner: memory_architect
+    canonicality:
+      canonical_dpa_bits: "addr[29:0]"
+      must_be_zero_bits: "addr[47:30]"
+      violation_action: "M14 raises first_fault + aborts transaction; no alias permitted"
+  cmd_valid:
+    description: "per-beat valid for the cmd channel (controller asserts; blackbox accepts via cmd_ready)"
+    direction: controller_to_blackbox
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "VALID side of cmd valid/ready"
+    required: true
+    owner: memory_architect
+  wdata:
+    description: "write data, one 1024-bit beat = 8 × 128-bit slices in lockstep"
+    direction: controller_to_blackbox
+    width_bits: 1024
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "separate valid/ready (wvalid here + wready blackbox-side); one beat per W-data cycle"
+    required: true
+    owner: memory_architect
+  wmask:
+    description: "byte write mask (128 bytes per 1024-bit beat)"
+    direction: controller_to_blackbox
+    width_bits: 128
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with wdata beat"
+    required: true
+    owner: memory_architect
+  wvalid:
+    description: "per-beat valid for the wdata channel (controller asserts; blackbox accepts via wready)"
+    direction: controller_to_blackbox
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "VALID side of wdata valid/ready"
+    required: true
+    owner: memory_architect
+  rready:
+    description: "controller asserts to indicate it can accept a rdata beat this cycle (backpressure for rdata channel)"
+    direction: controller_to_blackbox
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "READY side of rdata valid/ready (pair with rvalid on blackbox→controller)"
+    required: true
+    owner: memory_architect
+  wr_rsp_ready:
+    description: >-
+      Controller asserts to indicate it can accept a write-completion response
+      (wr_rsp_*) this cycle. Pair with wr_rsp_valid on blackbox→controller.
+      This bit is the READY side of the tagged write-completion handshake that
+      gates AXI B emission in M14.
+    direction: controller_to_blackbox
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "READY side of wr_rsp valid/ready"
+    required: true
+    owner: memory_architect
+
+  # ====================================================================
+  # blackbox → controller (1114 bits total)
+  # ====================================================================
+  # Per-field sum:
+  #   cmd_ready[1] + wready[1] + rdata[1024] + rdata_tag[8] + rvalid[1]
+  #   + rresp[2] + rpoison[1] + ecc_status[16] + bist_repair_status[8]
+  #   + thermal[40] + wr_rsp_valid[1] + wr_rsp_tag[8] + wr_rsp_code[2]
+  #   + wr_rsp_poison[1]
+  # = 1 + 1 + 1024 + 8 + 1 + 2 + 1 + 16 + 8 + 40 + 1 + 8 + 2 + 1 = 1114
+  # ====================================================================
+
+  cmd_ready:
+    description: "blackbox asserts to accept the cmd beat this cycle (READY side of cmd channel)"
+    direction: blackbox_to_controller
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "READY side of cmd valid/ready (pair with cmd_valid above)"
+    required: true
+    owner: memory_architect
+  wready:
+    description: "blackbox asserts to accept a wdata beat this cycle (READY side of wdata channel)"
+    direction: blackbox_to_controller
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "READY side of wdata valid/ready (pair with wvalid above)"
+    required: true
+    owner: memory_architect
+  rdata:
+    description: "read data, one 1024-bit beat = 8 × 128-bit slices in lockstep"
+    direction: blackbox_to_controller
+    width_bits: 1024
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "separate valid/ready (rvalid here + rready controller-side); one beat per R-data cycle"
+    required: true
+    owner: memory_architect
+  rdata_tag:
+    description: "read-response tag matching cmd_tag for response correlation"
+    direction: blackbox_to_controller
+    width_bits: 8
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with rdata beat"
+    required: true
+    owner: memory_architect
+  rvalid:
+    description: "blackbox asserts to indicate a rdata beat is valid this cycle (VALID side of rdata channel)"
+    direction: blackbox_to_controller
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "VALID side of rdata valid/ready (pair with rready controller-side)"
+    required: true
+    owner: memory_architect
+  rresp:
+    description: >-
+      Read-response code (2 bits) mapped to AXI R resp encoding
+      (00 OKAY / 01 EXOKAY / 10 SLVERR / 11 DECERR). Driven by ECC outcome:
+      clean/CE→OKAY (CE corrected in M14); UCE→SLVERR with rpoison asserted.
+    direction: blackbox_to_controller
+    width_bits: 2
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with rdata beat"
+    required: true
+    owner: memory_architect
+  rpoison:
+    description: "read-poison marker — asserted on UCE (uncorrectable ECC) on the read data beat; M14 propagates to AXI R SLVERR + first_fault"
+    direction: blackbox_to_controller
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with rdata beat"
+    required: true
+    owner: memory_architect
+  ecc_status:
+    description: >-
+      Per-slice ECC status, 16 bits = 8 slices × 2 bits/slice. Per-slice
+      encoding: 2b{clean, CE (correctable), UCE (uncorrectable), reserved}.
+      Slice s status occupies ecc_status[2s+1 : 2s]. M14 acts: CE = correct
+      and pass; UCE = assert rpoison (read) / wr_rsp_poison (write) +
+      first_fault + record first-failing slice.
+    direction: blackbox_to_controller
+    width_bits: 16
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with rdata beat (and with wr_rsp beat for write-tagged completion)"
+    required: true
+    owner: memory_architect
+    slice_encoding:
+      slice_count: 8
+      bits_per_slice: 2
+      code_map:
+        "00": clean
+        "01": CE_correctable
+        "10": UCE_uncorrectable
+        "11": reserved
+  bist_repair_status:
+    description: "BISR/repair-decision status (sampled at dram_init; thereafter quiescent)"
+    direction: blackbox_to_controller
+    width_bits: 8
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "level/status (no per-beat valid/ready; sampled at init)"
+    required: true
+    owner: memory_architect
+  thermal:
+    description: >-
+      Per-die thermal sample, 40 bits = 5 dies × 8-bit signed Celsius.
+      Die d temperature occupies thermal[8d+7 : 8d]. Five dies =
+      1 base/interface die + 4 data dies. M14 compares each die's reading
+      against two thresholds: 85 °C → warn (thermal_throttle_o level 1,
+      QoS downshift); 95 °C → throttle hard + fatal (thermal_throttle_o
+      level 2, scheduler stalls new issues until temperature recovers).
+    direction: blackbox_to_controller
+    width_bits: 40
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "level/status (no per-beat valid/ready; sampled periodically)"
+    required: true
+    owner: memory_architect
+    layout:
+      die_count: 5
+      bits_per_die: 8
+      encoding: signed_celsius
+      die_map: { 0: base_interface, 1: data_die_0, 2: data_die_1, 3: data_die_2, 4: data_die_3 }
+    thresholds:
+      warn_celsius: 85
+      throttle_fatal_celsius: 95
+  wr_rsp_valid:
+    description: >-
+      Write-completion VALID. The blackbox asserts wr_rsp_valid to signal
+      that the write identified by wr_rsp_tag has reached its durability
+      point inside the DRAM stack (row written, ECC computed, refresh
+      collision avoided). M14 MUST observe wr_rsp_valid with a matching
+      wr_rsp_tag before issuing the corresponding AXI B beat — no B is
+      synthesized speculatively. Pair with wr_rsp_ready controller-side.
+    direction: blackbox_to_controller
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "VALID side of wr_rsp valid/ready (write-completion handshake)"
+    required: true
+    owner: memory_architect
+  wr_rsp_tag:
+    description: "Tag of the completed write (matches the cmd_tag the controller originally issued for the AW)"
+    direction: blackbox_to_controller
+    width_bits: 8
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with wr_rsp beat (sampled when wr_rsp_valid & wr_rsp_ready)"
+    required: true
+    owner: memory_architect
+  wr_rsp_code:
+    description: >-
+      Write-completion code (2 bits) mapped to AXI B resp encoding
+      (00 OKAY / 01 EXOKAY / 10 SLVERR / 11 DECERR). Driven by ECC + refresh
+      collision outcome: clean/CE→OKAY (CE corrected); UCE→SLVERR;
+      refresh-collision unrecoverable→DECERR.
+    direction: blackbox_to_controller
+    width_bits: 2
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with wr_rsp beat"
+    required: true
+    owner: memory_architect
+  wr_rsp_poison:
+    description: "Write-poison marker — asserted on UCE / unrecoverable write fault on the write-completion beat; M14 propagates to AXI B SLVERR + first_fault"
+    direction: blackbox_to_controller
+    width_bits: 1
+    clock: clk_mem
+    reset: rst_mem_n
+    handshake: "rides with wr_rsp beat"
+    required: true
+    owner: memory_architect
+
+# ----------------------------------------------------------------------
+# §2 Machine-computed total bundle width (sum of all fields)
+# ----------------------------------------------------------------------
+total_bundle_width:
+  controller_to_blackbox_bits: 1228
+  controller_to_blackbox_breakdown: "cmd16 + cmd_tag8 + addr48 + cmd_valid1 + wdata1024 + wmask128 + wvalid1 + rready1 + wr_rsp_ready1 = 1228"
+  blackbox_to_controller_bits: 1114
+  blackbox_to_controller_breakdown: "cmd_ready1 + wready1 + rdata1024 + rdata_tag8 + rvalid1 + rresp2 + rpoison1 + ecc_status16 + bist_repair_status8 + thermal40 + wr_rsp_valid1 + wr_rsp_tag8 + wr_rsp_code2 + wr_rsp_poison1 = 1114"
+  aggregate_total_bits: 2342   # 1228 + 1114 (separate unidirectional; NO time-mux)
+  superseded_prior_values:
+    - value: 1328
+      reason: "time-mux defect; under-summed; superseded 2026-07-11"
+    - value: 2280
+      reason: "lacked write-completion handshake; ecc_status=8; thermal=8; superseded 2026-07-12 by C-02 closure round"
+  superseded_note: |
+    The 1328-bit value was a CONTRACT DEFECT (time-mux). The 2280-bit value
+    (2026-07-11) closed the time-mux but omitted the write-completion
+    handshake entirely and under-sized ecc_status (8) and thermal (8).
+    The 2026-07-12 C-02 closure round adds:
+      (a) the tagged write-completion group on both directions
+          (wr_rsp_ready controller→blackbox; wr_rsp_valid/wr_rsp_tag/
+          wr_rsp_code/wr_rsp_poison blackbox→controller),
+      (b) per-channel ready bits on the controller→blackbox direction
+          (cmd_valid/wvalid/rready — previously implicit),
+      (c) ecc_status widened 8 → 16 (8 slices × 2-bit {clean,CE,UCE,reserved}),
+      (d) thermal widened 8 → 40 (5 dies × 8-bit signed Celsius),
+      (e) rresp + rpoison on the read channel for AXI R resp propagation.
+    Aggregate total = 1228 controller→blackbox + 1114 blackbox→controller = 2342.
+
+# ----------------------------------------------------------------------
+# §3 Slice / lockstep
+# ----------------------------------------------------------------------
+slice_lockstep:
+  slices_per_beat: 8
+  slice_width_bits: 128
+  beat_width_bits: 1024
+  rule: "All 8 slices participate in every wdata/rdata beat in lockstep. ecc_status carries 2 bits per slice."
+
+# ----------------------------------------------------------------------
+# §4 Handshake contract (FROZEN 2026-07-12 — write-completion added)
+# ----------------------------------------------------------------------
+handshake_summary:
+  cmd_channel: "valid/ready — cmd_valid (controller→blackbox) + cmd_ready (blackbox→controller); one cmd per beat; cmd_tag + addr ride with the beat"
+  wdata_channel: "separate valid/ready — wvalid (controller→blackbox) + wready (blackbox→controller); one 1024-bit wdata beat per W-cycle; wmask rides with wdata"
+  rdata_channel: "separate valid/ready — rvalid (blackbox→controller) + rready (controller→blackbox); one 1024-bit rdata beat per R-cycle; rdata_tag + rresp + rpoison + ecc_status ride with rdata"
+  write_completion_channel: "valid/ready — wr_rsp_valid (blackbox→controller) + wr_rsp_ready (controller→blackbox); wr_rsp_tag + wr_rsp_code + wr_rsp_poison ride with the beat. M14 emits AXI B ONLY after observing wr_rsp_valid with a matching wr_rsp_tag."
+  status_signals: "bist_repair_status + thermal are level-sampled (no per-beat valid/ready; bist at init, thermal periodically)"
+  forbidden: "internal tri-state / inout; undefined time-mux; combinational M14->M15->M14 roundtrip; speculative AXI B emission without matching wr_rsp_tag"
+
+write_completion_contract:
+  rule: "M14 shall not assert AXI B valid for an AW until it has observed wr_rsp_valid with wr_rsp_tag matching the tag assigned to that AW at cmd issue time."
+  no_speculation: "No AXI B beat is synthesized speculatively or by timeout guess; a missing wr_rsp_valid raises first_fault and the AW remains outstanding until recovery or reset."
+  axi_b_mapping:
+    B_resp_source: "wr_rsp_code"
+    B_poison_source: "wr_rsp_poison"
+    resp_map: { "00": OKAY, "01": EXOKAY, "10": SLVERR, "11": DECERR }
+
+address_canonicality_contract:
+  canonical_dpa: "addr[29:0]"
+  must_be_zero: "addr[47:30]"
+  geometry_reference: "dram_stack_geometry_and_address_map.yaml (64 banks / 4 layers / 32 contexts)"
+  violation_action: "M14 raises first_fault + aborts transaction; no address alias permitted"
+
+ecc_status_contract:
+  width: 16
+  encoding: "8 slices × 2 bits/slice = {00 clean, 01 CE, 10 UCE, 11 reserved}"
+  ce_action: "M14 corrects and passes; logged in ECC syndrome CSR"
+  uce_action: "M14 asserts rpoison (read) or wr_rsp_poison (write) + first_fault + records first-failing slice"
+
+thermal_contract:
+  width: 40
+  encoding: "5 dies × 8-bit signed Celsius (die 0 = base/interface, dies 1-4 = data dies)"
+  warn_threshold_c: 85
+  throttle_fatal_threshold_c: 95
+  warn_action: "thermal_throttle_o = level 1; scheduler QoS downshift"
+  throttle_fatal_action: "thermal_throttle_o = level 2; scheduler stalls new issues; if persistent → first_fault"
+
+# ----------------------------------------------------------------------
+# §5 Physical realization (SYS-024)
+# ----------------------------------------------------------------------
+physical_realization:
+  logical_payload: 1024
+  logical_byte_mask: 128
+  logical_ecc_check_bits: 72    # 9 per slice × 8 slices (computed in M14; status rides ecc_status)
+  physical_data_and_repair_map: "package-gated (OI-PKG-001..010)"
+  modeled_spare_tsv_paths_per_slice: 1
+  ppa_register_slice_note: |
+    The 2342-bit TSV bundle crosses the clk_mem clock-domain boundary between
+    M14 (logic die, synthesizable) and the M15 blackbox (DRAM stack digital
+    side). PPA budget MUST account for a wide register-slice at this boundary
+    (one pipeline FF stage on each of the 1228-bit controller→blackbox and
+    1114-bit blackbox→controller sub-bundles) for (a) DRAM-side timing
+    closure against the 500 MHz / 2.0 ns clk_mem period, (b) feedthrough
+    isolation between the synthesizable logic die and the model-only stack
+    side. Estimated cost: 2342 FFs of register-slice + ~2.3k cells of
+    buffering. Reported as PPA delta for the clk_mem boundary (M-10).
+  notes: "Physical TSV implementation out of scope (no-tapeout baseline). This manifest is the LOGICAL boundary only."
+
+# ----------------------------------------------------------------------
+# §6 Prohibited
+# ----------------------------------------------------------------------
+prohibited:
+  - "Naming this interface as HBM / Wide I/O PHY."
+  - "Claiming JEDEC compliance."
+  - "Real TSV electrical/timing signoff without package evidence."
+  - "Internal tri-state / inout at the logical boundary."
+  - "Undefined time-mux of wdata/rdata."
+  - "Synthesizing an AXI B beat without an observed matching wr_rsp_tag (speculative B)."
+  - "Permitting non-zero addr[47:30] (address alias)."
+
+evidence_status: authoritative_logical_boundary_with_write_completion_2026_07_12

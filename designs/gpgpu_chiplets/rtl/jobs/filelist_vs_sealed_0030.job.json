@@ -1,0 +1,7 @@
+{
+  "job_id": "RTL-C-0030-FILELIST-DIGEST",
+  "command": ["/home/s8/Babel/.venv/bin/python","/home/s8/Babel/designs/gpgpu_chiplets/rtl/jobs/filelist_vs_sealed_0030.py"],
+  "shell": false, "cwd": "/home/s8/Babel", "timeout_s": 180,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0030/filelist_digest", "expect_rc": 0
+}

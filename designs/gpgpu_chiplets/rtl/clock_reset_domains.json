@@ -1,0 +1,39 @@
+{
+  "status": "OK",
+  "design": "gpgpu_chiplets",
+  "count": 4,
+  "clock_reset_domains": [
+    {
+      "name": "clk_sys",
+      "freq_mhz": 500,
+      "group": null,
+      "async_group": "clk_sys",
+      "reset": "rst_sys_n",
+      "polarity": "active_low"
+    },
+    {
+      "name": "clk_gpgpu",
+      "freq_mhz": 500,
+      "group": null,
+      "async_group": "clk_gpgpu",
+      "reset": "rst_gpgpu_n",
+      "polarity": "active_low"
+    },
+    {
+      "name": "clk_mem",
+      "freq_mhz": 500,
+      "group": null,
+      "async_group": "clk_mem",
+      "reset": "rst_mem_n",
+      "polarity": "active_low"
+    },
+    {
+      "name": "clk_hipi",
+      "freq_mhz": 500,
+      "group": null,
+      "async_group": "clk_hipi",
+      "reset": "rst_hipi_n",
+      "polarity": "active_low"
+    }
+  ]
+}

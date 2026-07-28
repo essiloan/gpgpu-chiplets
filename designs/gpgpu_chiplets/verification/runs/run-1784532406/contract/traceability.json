@@ -1,0 +1,631 @@
+{
+  "schema_version": "2.0",
+  "design_name": "gpgpu_chiplets",
+  "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/arch_spec/SYS/requirement_traceability.yaml",
+  "source_total_sys_requirements": 75,
+  "source_mapped_count": 75,
+  "source_verified_count": 0,
+  "source_closed_count": 0,
+  "total_sys_requirements": 75,
+  "mapped_count": 75,
+  "verified_count": 0,
+  "closed_count": 0,
+  "requirements": [
+    {
+      "req_id": "REQ-SYS-001",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "topology inspection; boot sequence tests"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-001",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "security architecture review; lifecycle/auth-result transition tests; capability-claim scan"
+      ],
+      "external_evidence_owner": "OI-EXTERNAL"
+    },
+    {
+      "req_id": "REQ-IO-002",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "formal deadlock check; saturation simulation; TC-to-CN naming/profile audit"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-003",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "link bring-up test; sideband-before-data-lane test"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-004",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "protocol adapter assertion; requester-ID/QoS/security-attr scoreboard"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-007",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "architecture-gate review; software ABI review; banned-coherency scan"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-008",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "driver/ownership/fence litmus tests; HOST/DEVICE ownership transition assertions"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-009",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "generated RTL/header/RAL/doc consistency; address-alias scan"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-002",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "negative aperture/boundary tests; security review; default-deny post-reset test"
+      ],
+      "external_evidence_owner": "OI-EXTERNAL"
+    },
+    {
+      "req_id": "REQ-MEM-010",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "capability-to-implementation audit; ECC/scrub/poison/repair fault injection; status-log validation"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-007",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "link error injection; CSR readback tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-009",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "stress tests; queue/flow-control proof; management-under-saturation test"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-003",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "lifecycle/auth-result tests; LOCKED safe-status-only negative claim audit"
+      ],
+      "external_evidence_owner": "OI-EXTERNAL"
+    },
+    {
+      "req_id": "REQ-DFT-002",
+      "evidence_owner": "dynamic",
+      "domain": "DFT",
+      "testpoints": [
+        "DFT topology review; wrapper/bypass and test-mode simulation"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-007",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "reset injection tests; drain/poison/replay/cancel per-domain assertion"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-005",
+      "evidence_owner": "review",
+      "domain": "PERF",
+      "testpoints": [
+        "thermal/fault model simulation; management-status visibility test"
+      ],
+      "external_evidence_owner": "OI-PERF"
+    },
+    {
+      "req_id": "REQ-PERF-006",
+      "evidence_owner": "review",
+      "domain": "PERF",
+      "testpoints": [
+        "microbenchmark validation; per-requester-ID bandwidth/latency attribution"
+      ],
+      "external_evidence_owner": "OI-PERF"
+    },
+    {
+      "req_id": "REQ-IO-010",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "host smoke tests; ABI compatibility; banned queue/MSI feature scan"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-004",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "manifest/version/hash/auth-result fault injection; claim audit; no signature-verification claim"
+      ],
+      "external_evidence_owner": "OI-EXTERNAL"
+    },
+    {
+      "req_id": "REQ-COMPUTE-001",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "topology inspection; MAS module-list review"
+      ]
+    },
+    {
+      "req_id": "REQ-COMPUTE-002",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "Chisel source/profile review; filelist/manifest comparison; forbidden-path scan"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-001",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "width/connectivity lint; AXI/AXI-Lite protocol assertions"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-005",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "top-level IO inspection; module-list review; banned-host-attach scan"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-001",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "stack/geometry contract review; address range/layer/bandwidth test; no JEDEC claim audit"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-008",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "clock-profile schema; flow/SDC/MMMC review; rejected-plan status check"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-001",
+      "evidence_owner": "review",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "workload/profile schema; target-not-demonstrated audit"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-COMPUTE-003",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "CSR tests; host command smoke tests; field-packing assertions"
+      ]
+    },
+    {
+      "req_id": "REQ-COMPUTE-004",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "protocol adapter assertions; random traffic tests; 128-byte beat scoreboard"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-002",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "permission/path policy review; architecture revision check; model regression"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-003",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "elaboration/config check; full-range layer/bank-group/bank test"
+      ]
+    },
+    {
+      "req_id": "REQ-COMPUTE-006",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "GPGPU checksum/forbidden-path scan; DRAM schema and claim audit"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-011",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "address map review; negative aperture tests; no-IOMMU scan"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-011",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "CSR/ABI review; host command smoke tests; no-multi-queue scan"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-006",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "HIPI standard/profile review; class-to-CN mapping; saturation tests"
+      ]
+    },
+    {
+      "req_id": "REQ-SYS-002",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "phase gate review; evidence log; promotion audit"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-012",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "compatibility smoke test; mismatch negative tests; generated-CSR consistency"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-005",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "state encoding review; per-state access assertions; reset/degrade tests"
+      ],
+      "external_evidence_owner": "OI-EXTERNAL"
+    },
+    {
+      "req_id": "REQ-SYS-003",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "scenario-to-test traceability; E2E directed regression (6 scenarios)"
+      ]
+    },
+    {
+      "req_id": "REQ-SEC-006",
+      "evidence_owner": "review",
+      "domain": "SEC",
+      "testpoints": [
+        "threat-model review; auth/version/hash fault injection; claim-to-implementation audit"
+      ],
+      "external_evidence_owner": "OI-EXTERNAL"
+    },
+    {
+      "req_id": "REQ-PKG-001",
+      "evidence_owner": "review",
+      "domain": "PKG",
+      "testpoints": [
+        "schema validation; RTL/SVG/package-net consistency; no-signoff checks"
+      ],
+      "external_evidence_owner": "OI-PKG"
+    },
+    {
+      "req_id": "REQ-CLK-001",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "CDC/RDC static analysis; waiver audit; reset-sequence and data-coherency assertions; capability scan"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-002",
+      "evidence_owner": "review",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "benchmark schema check; counter/trace reconciliation; reproducibility rerun"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-DFT-001",
+      "evidence_owner": "dynamic",
+      "domain": "DFT",
+      "testpoints": [
+        "DFT architecture review; collateral/report presence check; test-mode simulation"
+      ]
+    },
+    {
+      "req_id": "REQ-SYS-004",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "traceability schema + orphan check; 75/75 mapping complete (this revision \u2014 mapped, NOT verified/closed)"
+      ]
+    },
+    {
+      "req_id": "REQ-PWR-001/002 + REQ-AREA-001/002",
+      "evidence_owner": "review",
+      "domain": "PPA",
+      "testpoints": [
+        "named-corner Genus + Innovus + rail-analysis reconciliation"
+      ],
+      "external_evidence_owner": "OI-PPA"
+    },
+    {
+      "req_id": "REQ-COMPUTE-005",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "scoreboard assertion; random source/backpressure; reset-with-outstanding"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-013",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "ID-range assertion; dual-master stress; control-progress-under-backpressure"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-014",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "SystemRDL/ABI consistency; ownership assertion; stale/duplicate/concurrent negative tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-015",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "interface-schema validation; MAS/RTL port diff; TBD-owner audit"
+      ]
+    },
+    {
+      "req_id": "REQ-AREA-003 + REQ-PWR-003",
+      "evidence_owner": "review",
+      "domain": "PPA",
+      "testpoints": [
+        "ppa_budget.yaml schema; hierarchical Genus/Innovus/power reconciliation; unknown-status audit"
+      ],
+      "external_evidence_owner": "OI-PPA"
+    },
+    {
+      "req_id": "REQ-IO-016",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "AW/W owner assertions; BID/RID scoreboard; dual-master skew/backpressure and stale-response tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-017",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "ingress ownership FSM review; half-transaction switch tests; lifecycle negative tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-018",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "replay/duplicate fault injection; atomic descriptor assertions; exactly-once side-effect scoreboard"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-019",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "standard/profile matrix review; HIPI_PROFILE_ID consistency; open-item gate and stale-profile tests"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-002",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "pipeline/CDC-budget schema; combinational-loop lint; async FIFO check; 500 MHz feasibility; CDC stability/latency budget (CDC-01..09)"
+      ]
+    },
+    {
+      "req_id": "REQ-SYS-005",
+      "evidence_owner": "dynamic",
+      "domain": "SYS",
+      "testpoints": [
+        "open_item_ledger.yaml + kpi_qualification.yaml schema; owner/orphan/empty-value audit"
+      ]
+    },
+    {
+      "req_id": "REQ-DFT-003",
+      "evidence_owner": "dynamic",
+      "domain": "DFT",
+      "testpoints": [
+        "TAP FSM/instruction assertion; lifecycle matrix; boundary-cell + reset test"
+      ]
+    },
+    {
+      "req_id": "REQ-DFT-004",
+      "evidence_owner": "dynamic",
+      "domain": "DFT",
+      "testpoints": [
+        "DFT DRC; scan insertion/chain report; stuck-at and transition ATPG reports; explicit denominator (excluding frozen core internals)"
+      ]
+    },
+    {
+      "req_id": "REQ-DFT-005",
+      "evidence_owner": "dynamic",
+      "domain": "DFT",
+      "testpoints": [
+        "MBIST algorithm tests; repair/remap regression; status and manifest checks"
+      ]
+    },
+    {
+      "req_id": "REQ-DFT-006",
+      "evidence_owner": "dynamic",
+      "domain": "DFT",
+      "testpoints": [
+        "stack topology/bypass tests; TSV continuity/short/loopback patterns; collateral audit"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-004",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "address bijection proof; boundary/full-layer/bank-group/bank/byte-mask tests"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-005",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "cycle-to-ns arithmetic assertion; refresh/row/turnaround stress; RAS/throttle fault injection"
+      ]
+    },
+    {
+      "req_id": "REQ-MEM-006",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "file-list/blackbox audit; Genus/Innovus hierarchy report; claim reconciliation (excluded \u2260 zero)"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-020",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "width-conversion scoreboard; Packet/CN assertions; PAIF polarity/backpressure tests"
+      ]
+    },
+    {
+      "req_id": "REQ-IO-021",
+      "evidence_owner": "dynamic",
+      "domain": "IO",
+      "testpoints": [
+        "profile/frequency schema; CRC9/ARQ test; 4 GHz DDR relation; raw/effective bandwidth accounting"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-003",
+      "evidence_owner": "review",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "parameter manifest checks; ABI/scheduler negative tests; banned-mode scan"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-005",
+      "evidence_owner": "review",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "converter arithmetic; image-layout validation; parameter-object assertions; CPU reference comparison"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-MEM-012",
+      "evidence_owner": "dynamic",
+      "domain": "MEM",
+      "testpoints": [
+        "generated address-map equality; overlap/alignment/range assertions; boundary/capacity test"
+      ]
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-004",
+      "evidence_owner": "review",
+      "domain": "PERF-MODEL",
+      "testpoints": [
+        "KPI schema; reproducible benchmark harness; trace/counter reconciliation"
+      ],
+      "external_evidence_owner": "OI-KPI"
+    },
+    {
+      "req_id": "REQ-COMPUTE-007",
+      "evidence_owner": "dynamic",
+      "domain": "COMPUTE",
+      "testpoints": [
+        "Scala compile/object initialization; split-Verilog generation; top-module/module-count checks; filelist/manifest validation; warning ledger"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-003",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "cross-artifact domain/frequency diff; top-level port + module-clock lint"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-004",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "clock-profile schema; period/rate arithmetic; illegal-plan scan"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-005",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "RDC/static reset review; clock-alive/frequency-mismatch test; reset-with-outstanding assertion"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-006",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "register/strap absence review; runtime-switch negative test; clock-source/blackbox audit"
+      ]
+    },
+    {
+      "req_id": "REQ-CLK-009",
+      "evidence_owner": "formal",
+      "domain": "CLK",
+      "testpoints": [
+        "MMMC mode/corner schema; report reconciliation; CDC/RDC + setup/hold + power + thermal + 1024-bit pipeline depth + DRAM timing + P0/P1 KPI"
+      ]
+    }
+  ]
+}

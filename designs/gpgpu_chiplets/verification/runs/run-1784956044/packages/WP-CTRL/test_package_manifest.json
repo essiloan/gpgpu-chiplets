@@ -1,0 +1,850 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CTRL",
+  "sources": [
+    {
+      "path": "src/wp_ctrl_pkg.svh",
+      "sha256": "602e0892408d7923dad3c4c05d33d8a53f0e65e99349ddd083035bf5ff4b2680",
+      "role": "package_types"
+    },
+    {
+      "path": "src/wp_ctrl_markers.svh",
+      "sha256": "87f62b4279c70a7a30b0123444345cb23968562e90663c5aa04bad5686f73297",
+      "role": "marker_protocol"
+    },
+    {
+      "path": "src/wp_ctrl_axil_driver.svh",
+      "sha256": "85dda64943b4b8f56aad0c0e3359b83db2cd1d22a9108fbb424b3ad99dc90dfd",
+      "role": "axilite_master_bfm_reference_model"
+    },
+    {
+      "path": "src/wp_ctrl_sva.sv",
+      "sha256": "5e15333d59685e55640bdff2635f838828e7cb843bae26c69233f097cfc5ea99",
+      "role": "concurrent_assertions"
+    },
+    {
+      "path": "src/wp_ctrl_dut_shell.sv",
+      "sha256": "38a513116a6c09241a5339ec1b817e529ab744e4b120144dc3f7f36522bdabc2",
+      "role": "dut_instantiation_shell"
+    },
+    {
+      "path": "src/wp_ctrl_tb_top.sv",
+      "sha256": "89597474b438c2292b6e46d0f1bd7940efc1ff63b6d49723eeed2d9ab5581fe6",
+      "role": "tb_top_integration"
+    },
+    {
+      "path": "src/wp_ctrl_srcid_tb.sv",
+      "sha256": "8a12910801416cf5c2b1cc6784d5bf7481a1eeedec700a57b589a52fbaf1c8ff",
+      "role": "tb_srcid_remap"
+    },
+    {
+      "path": "src/tb_system_csr.sv",
+      "sha256": "3fe44a9dd2c1abf4819564270719793af7c61650fed0643130373f3eb4793338",
+      "role": "tb_csr"
+    },
+    {
+      "path": "src/tb_security_policy.sv",
+      "sha256": "62b48196d9e303cf4aa25926d6c3557e45a26d367c52c06815b3f7c526ff13b1",
+      "role": "tb_security"
+    },
+    {
+      "path": "src/tb_jtag_tap.sv",
+      "sha256": "a0b8f37ab96c4fe60ddaacfacbca4ccb0d093049efd62f606f77fecaa7132743",
+      "role": "tb_jtag_tap"
+    },
+    {
+      "path": "src/tb_dft_lifecycle.sv",
+      "sha256": "9b495998d0bee19cfa6c070cc2d98956dd6c9eb4d8920608ae7dfc68cb71c5ca",
+      "role": "tb_dft"
+    },
+    {
+      "path": "src/tb_cbb_fifo.sv",
+      "sha256": "4110452c054aa8b1f664c83d634a846caa91109d10e967fb33fc0a55c0f1037e",
+      "role": "tb_cbb_fifo"
+    },
+    {
+      "path": "src/cbb_sync_2ff.sv",
+      "sha256": "544f25c64ac52ed11636fa4b831f52eb6256552a01eb5e5ccee5d6652ba9df90",
+      "role": "cbb_model"
+    },
+    {
+      "path": "src/cbb_async_fifo_gray.sv",
+      "sha256": "25b5ba5f7b9cb16315e64b96f84fdae3794e8ad9d30c14260a28d96b228b6195",
+      "role": "cbb_model"
+    },
+    {
+      "path": "wp_ctrl_driver.py",
+      "sha256": "1d60eada19064a11e71c6ee4235dfb8fe13c17f2fa6a9f0c8d07ce43a82fd30b",
+      "role": "build_sim_driver"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "WP-CTRL-AXIL-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-AXIL-02",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-AXIL-03",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-AXIL-04",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-AXIL-05",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-AXIL-06",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-AXIL-07",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-AXIL-08",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-AXIL-09",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FW-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FW-02",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FW-03",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FW-04",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FW-05",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-LC-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-LC-02",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-DEC-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-JTAG-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-JTAG-02",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-JTAG-03",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-JTAG-04",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-DFT-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-DFT-02",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FF-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FF-02",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FF-02B",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FF-03",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FF-04",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-FF-05",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top"
+    },
+    {
+      "test_id": "WP-CTRL-MUT-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top",
+      "mutation": "WP_MUT_DEFAULT_DENY_FLIP"
+    },
+    {
+      "test_id": "WP-CTRL-MUT-02",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tb_top",
+      "mutation": "WP_MUT_APERTURE_FORCE_OPEN"
+    },
+    {
+      "test_id": "WP-CTRL-SRCID-01",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "srcid"
+    },
+    {
+      "test_id": "T-CSR-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "csr"
+    },
+    {
+      "test_id": "T-CSR-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "csr"
+    },
+    {
+      "test_id": "T-CSR-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "csr"
+    },
+    {
+      "test_id": "T-CSR-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "csr"
+    },
+    {
+      "test_id": "T-CSR-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "csr"
+    },
+    {
+      "test_id": "T-CSR-006",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "csr"
+    },
+    {
+      "test_id": "T-CSR-007-TOGGLE",
+      "kind": "directed",
+      "seed_policy": "sweep:32",
+      "sub_job": "csr"
+    },
+    {
+      "test_id": "T-SEC-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-006",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-007-TOGGLE",
+      "kind": "directed",
+      "seed_policy": "sweep:32",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-008",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-009",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-010",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-011",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-012",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-SEC-013",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "sec"
+    },
+    {
+      "test_id": "T-TAP-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-006",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-007-TOGGLE",
+      "kind": "directed",
+      "seed_policy": "sweep:32",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-008",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-009",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-010",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-011",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-012",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-013",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-TAP-014",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "tap"
+    },
+    {
+      "test_id": "T-DFT-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-006-TOGGLE",
+      "kind": "directed",
+      "seed_policy": "sweep:32",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-007",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-008",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-009",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-DFT-010",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "dft"
+    },
+    {
+      "test_id": "T-FIFO-001",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "fifo"
+    },
+    {
+      "test_id": "T-FIFO-002",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "fifo"
+    },
+    {
+      "test_id": "T-FIFO-003",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "fifo"
+    },
+    {
+      "test_id": "T-FIFO-004",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "fifo"
+    },
+    {
+      "test_id": "T-FIFO-005",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "fifo"
+    },
+    {
+      "test_id": "T-FIFO-006",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "fifo"
+    },
+    {
+      "test_id": "T-FIFO-007",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "fifo"
+    },
+    {
+      "test_id": "T-FIFO-008",
+      "kind": "directed",
+      "seed_policy": "fixed",
+      "sub_job": "fifo"
+    }
+  ],
+  "checkers": [
+    "wp_ctrl_axil_driver.wp_axil_write (reference CSR write + bresp scoreboard)",
+    "wp_ctrl_axil_driver.wp_axil_read  (reference CSR read  + rdata/rresp scoreboard)",
+    "wp_ctrl_tb_top.emit_check / begin_test / end_test (marker-protocol checkers)",
+    "tb_system_csr.bb_check (CSR field-level scoreboard)",
+    "tb_security_policy.bb_check (firewall/aperture/first-fault payload scoreboard)",
+    "tb_jtag_tap.bb_check (TAP DR/IR comparison scoreboard)",
+    "tb_dft_lifecycle.bb_check (DFT lifecycle-state scoreboard)",
+    "tb_cbb_fifo.bb_check (gray-pointer / depth / toggle scoreboard)",
+    "wp_ctrl_sva.a_locked_denies / a_aperture_gate / a_compat_pass_governs (concurrent SVA)"
+  ],
+  "coverage_model": {
+    "backend": "verilator_coverage (5.050) --report summary over per-sub-job coverage.dat",
+    "frozen_core_excluded": true,
+    "frozen_core_exclusion_note": "rtl/gpgpu/** (Ventus core, 285 files) is outside the WP-CTRL stimulus denominator per FROZEN_CORE_READ_ONLY; coverage bins here cover only the WP-CTRL boundary modules (security_policy_agent, system_csr, axil_ctrl_fabric_1m2s, local_system_controller, ctrl_ingress_mux, jtag_tap_debug_gateway, dft_scan_mbist_controller, gpgpu_mem_cdc_bridge) plus the CBB models and the TB itself.",
+    "coverage_dat_paths": [
+      "sim_work/coverage_tb_top_golden.dat",
+      "sim_work/coverage_srcid_golden.dat",
+      "sim_work/coverage_csr_golden.dat",
+      "sim_work/coverage_sec_golden.dat",
+      "sim_work/coverage_tap_golden.dat",
+      "sim_work/coverage_dft_golden.dat",
+      "sim_work/coverage_fifo_golden.dat"
+    ],
+    "bins": [
+      {
+        "coverpoint": "tb_top.line",
+        "type": "line",
+        "hit": 314,
+        "total": 409,
+        "pct": 76.8
+      },
+      {
+        "coverpoint": "tb_top.toggle",
+        "type": "toggle",
+        "hit": 8639,
+        "total": 24160,
+        "pct": 35.8
+      },
+      {
+        "coverpoint": "tb_top.branch",
+        "type": "branch",
+        "hit": 366,
+        "total": 562,
+        "pct": 65.1
+      },
+      {
+        "coverpoint": "tb_top.expr",
+        "type": "expr",
+        "hit": 669,
+        "total": 925,
+        "pct": 72.3
+      },
+      {
+        "coverpoint": "srcid.line",
+        "type": "line",
+        "hit": 47,
+        "total": 76,
+        "pct": 61.8
+      },
+      {
+        "coverpoint": "srcid.toggle",
+        "type": "toggle",
+        "hit": 1450,
+        "total": 8364,
+        "pct": 17.3
+      },
+      {
+        "coverpoint": "srcid.branch",
+        "type": "branch",
+        "hit": 83,
+        "total": 108,
+        "pct": 76.9
+      },
+      {
+        "coverpoint": "srcid.expr",
+        "type": "expr",
+        "hit": 166,
+        "total": 254,
+        "pct": 65.4
+      },
+      {
+        "coverpoint": "csr.line",
+        "type": "line",
+        "hit": 48,
+        "total": 71,
+        "pct": 67.6
+      },
+      {
+        "coverpoint": "csr.toggle",
+        "type": "toggle",
+        "hit": 2362,
+        "total": 2864,
+        "pct": 82.5
+      },
+      {
+        "coverpoint": "csr.branch",
+        "type": "branch",
+        "hit": 54,
+        "total": 60,
+        "pct": 90.0
+      },
+      {
+        "coverpoint": "csr.expr",
+        "type": "expr",
+        "hit": 90,
+        "total": 115,
+        "pct": 78.3
+      },
+      {
+        "coverpoint": "sec.line",
+        "type": "line",
+        "hit": 43,
+        "total": 43,
+        "pct": 100.0
+      },
+      {
+        "coverpoint": "sec.toggle",
+        "type": "toggle",
+        "hit": 252,
+        "total": 1172,
+        "pct": 21.5
+      },
+      {
+        "coverpoint": "sec.branch",
+        "type": "branch",
+        "hit": 42,
+        "total": 46,
+        "pct": 91.3
+      },
+      {
+        "coverpoint": "sec.expr",
+        "type": "expr",
+        "hit": 64,
+        "total": 77,
+        "pct": 83.1
+      },
+      {
+        "coverpoint": "tap.line",
+        "type": "line",
+        "hit": 167,
+        "total": 171,
+        "pct": 97.7
+      },
+      {
+        "coverpoint": "tap.toggle",
+        "type": "toggle",
+        "hit": 2130,
+        "total": 4640,
+        "pct": 45.9
+      },
+      {
+        "coverpoint": "tap.branch",
+        "type": "branch",
+        "hit": 132,
+        "total": 140,
+        "pct": 94.3
+      },
+      {
+        "coverpoint": "tap.expr",
+        "type": "expr",
+        "hit": 205,
+        "total": 232,
+        "pct": 88.4
+      },
+      {
+        "coverpoint": "dft.line",
+        "type": "line",
+        "hit": 135,
+        "total": 153,
+        "pct": 88.2
+      },
+      {
+        "coverpoint": "dft.toggle",
+        "type": "toggle",
+        "hit": 538,
+        "total": 2450,
+        "pct": 22.0
+      },
+      {
+        "coverpoint": "dft.branch",
+        "type": "branch",
+        "hit": 65,
+        "total": 88,
+        "pct": 73.9
+      },
+      {
+        "coverpoint": "dft.expr",
+        "type": "expr",
+        "hit": 157,
+        "total": 231,
+        "pct": 68.0
+      },
+      {
+        "coverpoint": "fifo.line",
+        "type": "line",
+        "hit": 27,
+        "total": 31,
+        "pct": 87.1
+      },
+      {
+        "coverpoint": "fifo.toggle",
+        "type": "toggle",
+        "hit": 728,
+        "total": 752,
+        "pct": 96.8
+      },
+      {
+        "coverpoint": "fifo.branch",
+        "type": "branch",
+        "hit": 13,
+        "total": 16,
+        "pct": 81.2
+      },
+      {
+        "coverpoint": "fifo.expr",
+        "type": "expr",
+        "hit": 51,
+        "total": 70,
+        "pct": 72.9
+      }
+    ],
+    "aggregate_golden": {
+      "lines": {
+        "hit": 781,
+        "total": 954,
+        "pct": 81.9
+      },
+      "toggles": {
+        "hit": 16099,
+        "total": 44402,
+        "pct": 36.3
+      },
+      "branches": {
+        "hit": 755,
+        "total": 1020,
+        "pct": 74.0
+      },
+      "exprs": {
+        "hit": 1402,
+        "total": 1904,
+        "pct": 73.6
+      }
+    },
+    "exclusions": [
+      {
+        "coverpoint": "rtl/gpgpu/** (Ventus core internals)",
+        "rationale": "FROZEN_CORE_READ_ONLY \u2014 the 285-file Ventus GPGPU core is a read-only black box at the WP-CTRL boundary; its internal line/toggle/branch coverage belongs to the DFT/RTL evidence owner, not this package. Excluded from the WP-CTRL denominator.",
+        "owner": "rtl",
+        "approval_state": "proposed_not_approved",
+        "note": "Exclusion approval belongs to bba-verif-coverage + the external waiver ledger (NO_SELF_CLOSURE)."
+      },
+      {
+        "coverpoint": "tb_top.toggle (35.8%) and srcid.toggle (17.3%) low toggle coverage",
+        "rationale": "Stimulus gap: many toggle bins sit on CDC 2-FF synchronizer replicas and TSV/CDC bridge nets that require seeded random toggling across the four async clock domains. The *-TOGGLE tests are currently run at seed=0 only; running them at sweep:32 is a regression-stage uplift, not a coverage-model authoring gap.",
+        "owner": "verification",
+        "approval_state": "proposed_not_approved"
+      }
+    ]
+  },
+  "watchdog_timeout_s": 600
+}

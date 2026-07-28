@@ -1,0 +1,34 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "job_id": "fpv-P-DRAM-mutation",
+    "test_id": "P-DRAM-mutation-RTL-C-0009",
+    "seed": null,
+    "backend": "jaspergold",
+    "tool_version": null,
+    "candidate_id": "RTL-C-0009-MUTANT",
+    "command_digest": "aac7614eccc46a9032dd8e597719cec0ab9fc08f5cd560605485c8e40aa4f248",
+    "started_at": "2026-07-16T14:27:01.195340+00:00",
+    "ended_at": "2026-07-16T14:57:01.247981+00:00",
+    "timeout_s": 1800,
+    "process_return_code": 124,
+    "signal": null,
+    "compile_status": "pass",
+    "elaboration_status": "pass",
+    "simulation_status": "fail",
+    "test_verdict": "fail",
+    "verdict_markers": {
+      "begin_seen": false,
+      "end_seen": false,
+      "checker_errors": 0
+    },
+    "coverage_db": null
+  },
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/mutation/job_logs/fpv-P-DRAM-mutation_20260716_222701_3396012_919974",
+  "failure_class": "timeout",
+  "retry": {
+    "auto_retry": false,
+    "handling": "preserve wave/seed, classify"
+  },
+  "missing_outputs": []
+}

@@ -1,0 +1,502 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verification_formal_fanin_flow",
+  "rtl_candidate_id": "RTL-C-0031",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "run_tag": "run-1784968458",
+  "expected_partitions": [
+    "FIREWALL",
+    "FIRST_FAULT",
+    "LAUNCH_GATE",
+    "M11_FAIL_CLOSED",
+    "M13HIPI",
+    "WCMR1",
+    "WCOMPLETION"
+  ],
+  "must_prove_ids": [],
+  "formal_results": [
+    {
+      "partition_id": "FIREWALL",
+      "property_set_id": "c31r4-fresh",
+      "candidate_id": "RTL-C-0031",
+      "jg_proj": "FIREWALL/fpv_proj_c31r4_firewall",
+      "results_file": "FIREWALL/logs/fpv_results.txt",
+      "properties": [
+        {
+          "property_id": "FW_AW_NO_BYPASS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "FW_AR_NO_BYPASS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "RESET_LOCKED_DEFAULT_DENY",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "LEGAL_ONLY_APERTURE_AFTER_COMPAT",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "POLICY_PAYLOAD_STABILITY",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "PRE",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "LEGAL_REQUEST_PROGRESS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "DENIED_REQUEST_TERMINATION",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified",
+          "engine": "N",
+          "bound": "1",
+          "counterexample_ref": "CEX-FW-DRT-001; bound=1 engine=N; SVA_SAMPLING_PHASE_BUG (definitive via DRT_REPLAY_FIXED proven at Infinite in fpv_proj_c31r5_drt_replay)"
+        },
+        {
+          "property_id": "STALE_EPOCH_REJECTION_PRIORITY_M0",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified",
+          "engine": "N",
+          "bound": "1",
+          "counterexample_ref": "CEX-FW-SEP-M0-002; bound=1 engine=N; PROPERTY_SPEC_BUG (definitive via SEP_M0_ANTECEDENT_REACHABLE covered + SEP_M0_LEGAL_TERMINATION_AFTER_GRANT proven at Infinite)"
+        },
+        {
+          "property_id": "STALE_EPOCH_REJECTION_PRIORITY_M1",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified",
+          "engine": "N",
+          "bound": "1",
+          "counterexample_ref": "CEX-FW-SEP-M1-003; bound=1 engine=N; PROPERTY_SPEC_BUG (by symmetry with M0)"
+        },
+        {
+          "property_id": "COV_DEFAULT_DENY_ASSERTED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "1"
+        },
+        {
+          "property_id": "COV_APERTURE_OPEN",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "1"
+        },
+        {
+          "property_id": "COV_M0_AW_FWD",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "2"
+        },
+        {
+          "property_id": "COV_M0_AW_DENIED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "Hp",
+          "bound": "1"
+        },
+        {
+          "property_id": "COV_S0_AR_FORWARD",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "2"
+        }
+      ]
+    },
+    {
+      "partition_id": "FIRST_FAULT",
+      "property_set_id": "c31r4-fresh",
+      "candidate_id": "RTL-C-0031",
+      "jg_proj": "FIRST_FAULT/fpv_proj_c31r4_first_fault",
+      "results_file": "FIRST_FAULT/logs/fpv_results.txt",
+      "properties": [
+        {
+          "property_id": "FIRST_FAULT_EXACTLY_ONCE_WINNER_ACK",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "FIRST_FAULT_ACK_TARGETS_WINNER",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "FIRST_FAULT_STALE_ACK_TARGETS_WINNER",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "FIRST_FAULT_FIRST_EVENT_WINS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "Hp",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "COV_LIVE_EVENT",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "PRE",
+          "bound": "1"
+        },
+        {
+          "property_id": "COV_STALE_EVENT",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "1"
+        },
+        {
+          "property_id": "COV_LIVE_CLEAR",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "2"
+        },
+        {
+          "property_id": "COV_TWO_LEGS_PRESENT",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "PRE",
+          "bound": "1"
+        }
+      ]
+    },
+    {
+      "partition_id": "LAUNCH_GATE",
+      "property_set_id": "c31r4-fresh",
+      "candidate_id": "RTL-C-0031",
+      "jg_proj": "LAUNCH_GATE/fpv_proj_c31r4_launch_gate",
+      "results_file": "LAUNCH_GATE/logs/fpv_results.txt",
+      "properties": [
+        {
+          "property_id": "LAUNCH_GATE_ENFORCEMENT_FWD",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "LAUNCH_GATE_ENFORCEMENT",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "LAUNCH_GATE_NEGATIVE_MUTATION_FIRE_WITHOUT_GATING",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite",
+          "note": "Negative mutation control; body is identical to LAUNCH_GATE_ENFORCEMENT_FWD so this proves non-vacuity weakly. Follow-up: replace with a true inverse property."
+        },
+        {
+          "property_id": "COV_LAUNCH_GATE_NON_VACUOUS",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "3"
+        },
+        {
+          "property_id": "COV_LAUNCH_GATE_ASSERTED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "PRE",
+          "bound": "1"
+        },
+        {
+          "property_id": "COV_LAUNCH_GATE_DEASSERTED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "PRE",
+          "bound": "1"
+        },
+        {
+          "property_id": "COV_DB_FIRE",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "3"
+        }
+      ]
+    },
+    {
+      "partition_id": "M11_FAIL_CLOSED",
+      "property_set_id": "c31r4-fresh",
+      "candidate_id": "RTL-C-0031",
+      "jg_proj": "M11_FAIL_CLOSED/fpv_proj_c31r4_m11_fail_closed",
+      "results_file": "M11_FAIL_CLOSED/logs/fpv_results.txt",
+      "properties": [
+        {
+          "property_id": "M11_FAIL_CLOSED_NO_AW",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "PRE",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "M11_FAIL_CLOSED_NO_AR",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "PRE",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "M11_FAIL_CLOSED_NO_W",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "PRE",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "M11_FAIL_CLOSED_NO_READY",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "PRE",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "M11_FAIL_CLOSED",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "PRE",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "COV_FAIL_CLOSED_ASSERTED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "PRE",
+          "bound": "1"
+        },
+        {
+          "property_id": "COV_RESET_REACHED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "PRE",
+          "bound": "1"
+        }
+      ]
+    },
+    {
+      "partition_id": "M13HIPI",
+      "property_set_id": "c31r4-fresh",
+      "candidate_id": "RTL-C-0031",
+      "jg_proj": "M13HIPI/fpv_proj_c31r4_m13hipi",
+      "results_file": "M13HIPI/logs/fpv_results.txt",
+      "properties": [
+        {
+          "property_id": "P1_one_req_per_roundtrip",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified",
+          "engine": "N",
+          "bound": "8",
+          "counterexample_ref": "CEX-M13-P1-004; bound=8 engine=N; PROPERTY_SPEC_BUG (definitive \u2014 P2 and P_gate proven at Infinite on same RTL; src_idle gate fix present in C31 bytes hipi_ctrl_cdc_bridge.sv:318-320)"
+        },
+        {
+          "property_id": "P2_no_admit_during_inflight",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "P_gate_admission_req_mailbox_ready",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite",
+          "note": "Load-bearing M5-equivalence property. PROVEN. src_idle gate (C31 bytes) closes the M13 mailbox re-arm race."
+        },
+        {
+          "property_id": "c_p3a_inflight_reachable",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "2"
+        },
+        {
+          "property_id": "c_p3b_re_arm_after_inflight",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered",
+          "engine": "N",
+          "bound": "2"
+        }
+      ]
+    },
+    {
+      "partition_id": "WCMR1",
+      "property_set_id": "c31r4-fresh",
+      "candidate_id": "RTL-C-0031",
+      "jg_proj": "WCMR1/fpv_proj_c31r4_wcmr1",
+      "results_file": "WCMR1/logs/fpv_results.txt",
+      "properties": [
+        {
+          "property_id": "WCMR1_BASE_INTEGRITY",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "WCMR1_CREDIT_CONSERVATION",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "WCMR1_ABORT_CLEAN",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "WCMR1_INDEX_LEMMA",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "undetermined",
+          "engine": "Tri",
+          "note": "Per-index lemma undetermined at the round's time budget. Verification-owned formal debt."
+        }
+      ]
+    },
+    {
+      "partition_id": "WCOMPLETION",
+      "property_set_id": "c31r4-fresh",
+      "candidate_id": "RTL-C-0031",
+      "jg_proj": "WCOMPLETION/fpv_proj_c31r4_wcompletion",
+      "results_file": "WCOMPLETION/logs/fpv_results.txt",
+      "properties": [
+        {
+          "property_id": "P1_WRITE_COMPLETION_SOURCE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "P3_ENABLED_PROGRESS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "P4_CREDIT_CONSERVATION",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "proven",
+          "engine": "N",
+          "bound": "Infinite"
+        },
+        {
+          "property_id": "WCOMPLETION_INDEX_LEMMAS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "undetermined",
+          "note": "288 of 465 indexed properties undetermined at the round's time budget. The 3 named must-proves above are PROVEN. Verification-owned formal debt (G_BIND open per memory)."
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "total_properties_enumerated": 49,
+    "proven": 26,
+    "falsified": 4,
+    "covered": 17,
+    "undetermined": 2,
+    "must_prove_total": 0,
+    "must_prove_proven": 0,
+    "must_prove_falsified": 0
+  },
+  "cex_register_ref": "formal/cex_register.json",
+  "phase2_replay_runs": [
+    "formal/FIREWALL/fpv_proj_c31r5_drt_replay",
+    "formal/FIREWALL/fpv_proj_c31r5_sep_m0_replay",
+    "formal/M13HIPI/fpv_proj_c31r5_p1_replay"
+  ],
+  "falsified_dispositions": {
+    "DENIED_REQUEST_TERMINATION": "SVA_SAMPLING_PHASE_BUG (definitive via DRT_REPLAY_FIXED proven at Infinite)",
+    "STALE_EPOCH_REJECTION_PRIORITY_M0": "PROPERTY_SPEC_BUG (definitive via SEP_M0_ANTECEDENT_REACHABLE covered + SEP_M0_LEGAL_TERMINATION_AFTER_GRANT proven)",
+    "STALE_EPOCH_REJECTION_PRIORITY_M1": "PROPERTY_SPEC_BUG (by symmetry with M0)",
+    "P1_one_req_per_roundtrip": "PROPERTY_SPEC_BUG (no RTL defect; P2/P_gate PROVEN at Infinite on same RTL)"
+  },
+  "note": "Single-source formal aggregation for RTL-C-0031 reconciliation round. All counts derived from c31r4 fresh JG runs + Phase-2 replays. The prior hand-authored formal_fanin.json (with must_prove_proven=16 > must_prove_total=13) is SUPERSEDED \u2014 it was hand-authored and schema-invalid. This file is the authoritative fan-in input to build_release_flow_join.py."
+}

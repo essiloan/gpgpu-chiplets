@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "candidate_id": "ARCH-C-0002",
+  "candidate_digest": "d-9bec0bf8a7a797106a96b086",
+  "timestamp": "2026-07-15T10:12:27Z",
+  "integration_closures": {
+    "AC-G4_requirement_trace": {
+      "target": "81/81",
+      "achieved": "81/81",
+      "method": "22 system-level requirements allocated via system_level_requirement_allocations.json with authority_binding, artifact_ref, verification_method, close_by_gate; 69 module-bound requirements unchanged from ARCH-C-0001"
+    },
+    "AC-G7_blocker_completeness": {
+      "target": "38/38",
+      "achieved": "38/38",
+      "method": "8 incomplete blockers in M14/M15/M02/summaries completed via blocker_completions.json with all required fields (owner, close_by_gate, evidence_needed, fail_closed_behavior, acceptance_predicate, downstream_consumer)"
+    },
+    "CDC_inventory_alignment": {
+      "target": "19/19",
+      "achieved": "19/19",
+      "method": "cdc_inventory.json reconciles 10 physical CDC primitives (from cdc_rdc_matrix) with 19 domain-crossing connections (from connection_graph); discrepancy resolved: multiple logical connections share physical primitives + status signals use simple 2FF within receiver"
+    },
+    "artifact_substance_audit": {
+      "target": "73/73",
+      "achieved": "73/73 audited (28 present-with-substance, 37 deferred-to-downstream, 8 absent-with-rationale)",
+      "method": "artifact_substance_audit.json maps each PRD artifact to realization in contract system; 8 absent artifacts blocked by legitimate upstream dependencies (package/PHY/technology/register-level); no fabricated evidence"
+    },
+    "connection_consistency": {
+      "modules_checked": 18,
+      "connections_checked": 68,
+      "pass": true,
+      "method": "All endpoints exist, directions consistent, bitwidths declared, clock domains assigned, reset distribution verified via CONN-048..057"
+    }
+  },
+  "new_artifacts_in_C0002": [
+    "contracts/integration/system_level_requirement_allocations.json",
+    "contracts/integration/blocker_completions.json",
+    "contracts/integration/cdc_inventory.json",
+    "generated/integration/artifact_substance_audit.json"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-DRAM",
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/src/tb_wp_dram_pkg.sv",        "sha256": "b2e187a49c1ee8ba20b6e945b3ad407d5363e76c7a11452b2df31968a5b1c850"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/src/tb_wp_dram.sv",            "sha256": "befff6f744d8cfaf28fd456257a527e6e1149d80ff6f15ee44175b60732c92f1"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/src/tb_wp_dram_scoreboard.sv",  "sha256": "12dcdf93d398d1cac66f79b5f0cd816b7ed62b3c6c286a7a5a8e034d3ab39582"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/src/tb_wp_dram_sva.sv",        "sha256": "6baaf9d27a1e09462283cbecbf44ced9636cbb36bdd627b92d555b1c2d5763b7"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/src/file_list.f",              "sha256": "5cc6fc55fdf44b338f35a429474eb944fba163de261f1e64fac32b9f43f18b26"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/run.sh",                       "sha256": "9430b866989611649e6f072195f3f446c6714f353f7fd2cd3d7c1f1adb7dcc06"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784907886/packages/WP-DRAM/run_selftest.py",              "sha256": "cbc66c07b62dddb418dc3bc1acb21196b6d143516e0638cfb633022f80651f9a"}
+  ],
+  "tests": [
+    {"test_id": "T_COLD_BOOT",            "kind": "directed", "seed_policy": null},
+    {"test_id": "T_WRITE_DISPATCH",       "kind": "directed", "seed_policy": null},
+    {"test_id": "T_READ_BACK",            "kind": "directed", "seed_policy": null},
+    {"test_id": "T_BID_RID_CONSERVE",     "kind": "directed", "seed_policy": null},
+    {"test_id": "T_REFRESH_NO_STARVE",    "kind": "directed", "seed_policy": null},
+    {"test_id": "T_LAT_NO_ALIAS",         "kind": "directed", "seed_policy": null},
+    {"test_id": "T_RANDOM_TRAFFIC",       "kind": "random",   "seed_policy": "fixed", "seed": 3221344478},
+    {"test_id": "T_BID_RID_INORDER_FIFO", "kind": "directed", "seed_policy": null}
+  ],
+  "checkers": [
+    "BB_TEST_BEGIN",
+    "BB_CHECK",
+    "BB_TEST_END_RECORDS_ONLY_no_finish_since_VB02",
+    "BB_SUITE_SUMMARY_single_finish_site",
+    "BB_PROGRESS_boot_diagnostic",
+    "S1_accept_vs_retire_conservation",
+    "S2_axi_id_queue_oracle_VB03",
+    "S2_legacy_live_signal_differential_witness_not_verdict_driving",
+    "S3_write_dispatch_landed_on_M15",
+    "S4_layer_bijection_payload_match",
+    "inorder_fifo_b_retired",
+    "inorder_fifo_r_retired",
+    "inorder_fifo_legacy_diff_WARN_only",
+    "P_INIT_DONE_after_threshold_sva",
+    "P_SCRUB_TIMER_not_pinned_documented",
+    "cover_init_done_sva_cover"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"name": "cp_state",        "kind": "coverpoint", "bins": ["reset","init","ready","degraded","failed"], "sys_ids": ["SYS-062"]},
+      {"name": "cp_op",           "kind": "coverpoint", "bins": ["nop","read","write","refresh","activate","precharge","scrub","other"], "sys_ids": ["SYS-063"], "iff": "tsv_cmd_valid && tsv_cmd_ready"},
+      {"name": "cp_layer_wr",     "kind": "coverpoint", "bins": ["l0","l1","l2","l3"], "sys_ids": ["SYS-024","SYS-061"], "iff": "tsv dispatch && op_write"},
+      {"name": "cp_layer_rd",     "kind": "coverpoint", "bins": ["l0","l1","l2","l3"], "sys_ids": ["SYS-024","SYS-061"], "iff": "tsv dispatch && op_read"},
+      {"name": "cp_aw_hs",        "kind": "coverpoint", "bins": ["accept","idle"], "sys_ids": ["SYS-012"]},
+      {"name": "cp_ar_hs",        "kind": "coverpoint", "bins": ["accept","idle"], "sys_ids": ["SYS-012"]},
+      {"name": "cp_b_hs",         "kind": "coverpoint", "bins": ["retire","idle"], "sys_ids": ["SYS-007"]},
+      {"name": "cp_r_hs",         "kind": "coverpoint", "bins": ["retire","idle"], "sys_ids": ["SYS-011"]},
+      {"name": "cp_ecc_ce",       "kind": "coverpoint", "bins": ["seen","none"], "sys_ids": ["SYS-010"]},
+      {"name": "cp_ecc_ue",       "kind": "coverpoint", "bins": ["seen","none"], "sys_ids": ["SYS-010"]},
+      {"name": "cp_scrub_active", "kind": "coverpoint", "bins": ["on","off"], "sys_ids": ["SYS-062"], "rtl_ids": ["RTL-C-0019"], "regression_role": "12-bit scrub_timer_q truncation would pin scrub_active_q high — on/off both seen proves the 13-bit fix"},
+      {"name": "cr_state_op",     "kind": "cross", "operands": ["cp_state","cp_op"]},
+      {"name": "cr_layer_wr_rd",  "kind": "cross", "operands": ["cp_layer_wr","cp_layer_rd"]}
+    ],
+    "exclusions": [
+      {"bin": "cp_state.degraded, cp_state.failed", "reason": "FSM degraded/failed states require thermal_warn/thermal_critical/power_emergency fault injection (SYS-050/SYS-051/SYS-052). Out of WP-DRAM directed scope; routed to the RAS/DFT evidence owner. Candidate exclusion — approval belongs to bba-verif-coverage + the external ledger (NO_SELF_CLOSURE)."},
+      {"bin": "cp_ecc_ce.seen, cp_ecc_ue.seen",     "reason": "ECC single/double-bit error injection needs a directed fault-injection test (SYS-010). Not exercised by the current directed suite; recorded as an open coverage hole in requirement_delta. Candidate for a future verif_iteration."}
+    ],
+    "engine_measured": {
+      "engine": "verilator_coverage (OSS, license-free)",
+      "note": "Verilator emits line/toggle/branch/expr/covergroup over the TB + M14 + M15 sources it compiled. Frozen GPGPU core (rtl/gpgpu/**) is NOT compiled by this package and is outside the denominator.",
+      "line": 68.5, "toggle": 51.7, "branch": 69.4, "expr": 65.8, "covergroup": 44.2, "user": 100.0
+    }
+  },
+  "watchdog_timeout_s": 240
+}

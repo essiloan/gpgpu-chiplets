@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "authority_key": "address_map_contract",
+  "fact_class": "address_map",
+  "owner_package": "wp-system-arch",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "content": {
+    "map_id": "ADDRMAP_V1",
+    "pa_width_bits": 64,
+    "dram_dpa_width_bits": 30,
+    "gpgpu_raw_address_bits": 32,
+    "apertures": [
+      {
+        "name": "DRAM",
+        "base": "0x0000_0000_0000_0000",
+        "end_exclusive": "0x0000_0000_4000_0000",
+        "size_bytes": 1073741824,
+        "size_human": "1 GiB",
+        "fabric": "AXI4 data fabric",
+        "target": "dram_stack_controller (M14)",
+        "owner": "system + lifecycle gate",
+        "notes": "DRAM_SYS_BASE=0; region + ownership + lifecycle gate apply"
+      },
+      {
+        "name": "CSR_PAGE_0_IDENTITY",
+        "base": "0x0000_0000_4000_0000",
+        "end_exclusive": "0x0000_0000_4000_1000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control fabric",
+        "target": "system_csr (M05)",
+        "owner": "M05",
+        "register_content": "identity/capability/profile"
+      },
+      {
+        "name": "CSR_PAGE_1_GPGPU_CMD",
+        "base": "0x0000_0000_4000_1000",
+        "end_exclusive": "0x0000_0000_4000_2000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control fabric",
+        "target": "gpgpu_cmd_csr_adapter (in M08)",
+        "owner": "M08",
+        "register_content": "launch shadow registers + doorbell"
+      },
+      {
+        "name": "CSR_PAGE_2_COMPLETION",
+        "base": "0x0000_0000_4000_2000",
+        "end_exclusive": "0x0000_0000_4000_3000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control fabric",
+        "target": "system_csr (M05)",
+        "owner": "M05",
+        "register_content": "completion/first-fault/ownership"
+      },
+      {
+        "name": "CSR_PAGE_3_SYSTEM_CTRL",
+        "base": "0x0000_0000_4000_3000",
+        "end_exclusive": "0x0000_0000_4000_4000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control fabric",
+        "target": "system_csr (M05)",
+        "owner": "M05",
+        "register_content": "system control/status"
+      },
+      {
+        "name": "CSR_PAGE_4_RAS_AUDIT",
+        "base": "0x0000_0000_4000_4000",
+        "end_exclusive": "0x0000_0000_4000_5000",
+        "size_bytes": 4096,
+        "fabric": "AXI4-Lite control fabric",
+        "target": "system_csr (M05)",
+        "owner": "M05",
+        "register_content": "RAS/audit/performance snapshot"
+      },
+      {
+        "name": "DEFAULT_DENY_HOLE",
+        "base": "0x0000_0000_4000_5000",
+        "end_exclusive": "top_of_address_space",
+        "fabric": "no target",
+        "target": null,
+        "owner": "decode logic",
+        "response": "DECERR on any access"
+      }
+    ],
+    "gpu_raw_address_rules": {
+      "accepted_external_range": "[0x0000_0000, 0x4000_0000) = 30-bit DPA",
+      "lds_local_range": "[0x7000_0000, 0x7002_0000) = 128 KiB core-local, never exits to system PA",
+      "translation": "raw A32 accepted DPA zero-extended to PA64; no runtime gpgpu_mem_window_base",
+      "high_bits_check": "GPU_addr[31:30] != 0 AND not in LDS range => fail-stop (not DRAM or CSR)",
+      "lds_leak_policy": "fail-stop at wrapper; LDS access must never reach fabric"
+    },
+    "full_decode_rules": {
+      "64_bit_full_width": true,
+      "no_truncation_to_32": true,
+      "anti_alias_examples": [
+        "0x0000_0000_4000_1000 -> launch page",
+        "0x0000_0000_4001_1000 -> DECERR",
+        "0x0000_0000_DEAD_1000 -> DECERR",
+        "0x0000_0001_4000_1000 -> DECERR",
+        "0xFFFF_FFFF_4000_1000 -> DECERR"
+      ],
+      "overflow_safe_arithmetic": "65-bit end_excl computation; reject on bit[64]==1"
+    },
+    "authority_split": {
+      "address_map_yaml": "PA width, global apertures, page base/size, target owner, initiator permission, hole, profile ID",
+      "system_registers_rdl": "page-relative register offset, field width/access/reset, hardware update, side effect",
+      "generated_combined_manifest": "linked absolute register addresses, RTL decode constants, C/Rust header"
+    },
+    "user_decisions_applied": ["UD-002: All 81 requirements normative (includes ADDRMAP_V1)"]
+  }
+}

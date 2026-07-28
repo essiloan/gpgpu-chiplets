@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "WCOMPLETION",
+  "properties": [
+    {
+      "property_id": "P1_WRITE_COMPLETION_SOURCE",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_dynamic_fanin.schema.json",
+  "title": "Verification Dynamic Fan-in Result (cadence_harness)",
+  "description": "Expected-vs-observed set comparison for the dynamic regression: joins the plan's expected job_ids against the observed terminal job results and reports missing/unexpected/duplicate/stale sets. valid is true only when the observed terminal set exactly equals the expected set with no stale/duplicate entries — a matching count is NOT sufficient. Mirrors synth_fanin's dependency-join discipline. bba-guru-verification refactor plan §11.5/§14.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["expected", "observed_terminal", "missing", "unexpected", "duplicates", "stale", "valid"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "expected": {"type": "array", "items": {"type": "string"}, "description": "job_ids the compiled plan required."},
+    "observed_terminal": {"type": "array", "items": {"type": "string"}, "description": "job_ids with a terminal verification_job_result."},
+    "missing": {"type": "array", "items": {"type": "string"}, "description": "Expected but not observed terminal → treated as not-passed."},
+    "unexpected": {"type": "array", "items": {"type": "string"}, "description": "Observed but not in the expected set."},
+    "duplicates": {"type": "array", "items": {"type": "string"}, "description": "job_ids with more than one terminal result."},
+    "stale": {"type": "array", "items": {"type": "string"}, "description": "Results whose candidate_id/command_digest no longer matches the active candidate."},
+    "valid": {"type": "boolean", "description": "True only when observed_terminal == expected AND missing/unexpected/duplicates/stale are all empty."}
+  }
+}

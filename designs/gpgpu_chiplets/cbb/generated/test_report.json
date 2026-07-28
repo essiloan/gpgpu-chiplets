@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-11T09:23:16.117046+00:00",
+  "design": "gpgpu_chiplets",
+  "scope": "project-local CBB unit regression",
+  "sim_engine": "verilator",
+  "sim_engine_version": "Verilator 5.050 2026-07-01 rev v5.050",
+  "status": "pass",
+  "ready_for_synth": false,
+  "functional_coverage": {
+    "covered": 59,
+    "planned": 59,
+    "percent": 100.0
+  },
+  "code_coverage": {
+    "line": {
+      "covered": 79,
+      "total": 86,
+      "percent": 91.9
+    },
+    "branch": {
+      "covered": 119,
+      "total": 132,
+      "percent": 90.2
+    },
+    "toggle": {
+      "covered": 1866,
+      "total": 4028,
+      "percent": 46.3
+    },
+    "expression": {
+      "covered": 270,
+      "total": 310,
+      "percent": 87.1
+    }
+  },
+  "code_coverage_gate": false,
+  "coverage_merge_error": null,
+  "checks": [
+    {
+      "name": "lint",
+      "status": "pass",
+      "duration_seconds": 0.118,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/lint.log"
+    },
+    {
+      "name": "lint_sva",
+      "status": "pass",
+      "duration_seconds": 0.131,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/lint_sva.log"
+    },
+    {
+      "name": "lint_examples",
+      "status": "pass",
+      "duration_seconds": 0.063,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/lint_examples.log"
+    }
+  ],
+  "tests": [
+    {
+      "name": "sync_fifo",
+      "status": "pass",
+      "functional_covered": 6,
+      "functional_planned": 6,
+      "duration_seconds": 2.647,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/sync_fifo.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/sync_fifo/coverage.dat"
+    },
+    {
+      "name": "async_fifo",
+      "status": "pass",
+      "functional_covered": 4,
+      "functional_planned": 4,
+      "duration_seconds": 2.656,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/async_fifo.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/async_fifo/coverage.dat"
+    },
+    {
+      "name": "arbiters",
+      "status": "pass",
+      "functional_covered": 6,
+      "functional_planned": 6,
+      "duration_seconds": 2.67,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/arbiters.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/arbiters/coverage.dat"
+    },
+    {
+      "name": "req_ack_sync",
+      "status": "pass",
+      "functional_covered": 6,
+      "functional_planned": 6,
+      "duration_seconds": 2.651,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/req_ack_sync.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/req_ack_sync/coverage.dat"
+    },
+    {
+      "name": "reset_domain_controller",
+      "status": "pass",
+      "functional_covered": 6,
+      "functional_planned": 6,
+      "duration_seconds": 2.657,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/reset_domain_controller.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/reset_domain_controller/coverage.dat"
+    },
+    {
+      "name": "stream_router",
+      "status": "pass",
+      "functional_covered": 6,
+      "functional_planned": 6,
+      "duration_seconds": 2.668,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/stream_router.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/stream_router/coverage.dat"
+    },
+    {
+      "name": "axi_lite_register_slice",
+      "status": "pass",
+      "functional_covered": 7,
+      "functional_planned": 7,
+      "duration_seconds": 2.652,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/axi_lite_register_slice.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/axi_lite_register_slice/coverage.dat"
+    },
+    {
+      "name": "sram_1p",
+      "status": "pass",
+      "functional_covered": 5,
+      "functional_planned": 5,
+      "duration_seconds": 2.66,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/sram_1p.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/sram_1p/coverage.dat"
+    },
+    {
+      "name": "integrity",
+      "status": "pass",
+      "functional_covered": 5,
+      "functional_planned": 5,
+      "duration_seconds": 4.933,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/integrity.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/integrity/coverage.dat"
+    },
+    {
+      "name": "flow_control",
+      "status": "pass",
+      "functional_covered": 8,
+      "functional_planned": 8,
+      "duration_seconds": 2.67,
+      "log": "designs/gpgpu_chiplets/cbb/generated/verilator/logs/flow_control.log",
+      "coverage": "designs/gpgpu_chiplets/cbb/generated/verilator/flow_control/coverage.dat"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/cdc/cbb_req_ack_sync.sv",
+      "sha256": "537952f30296b01ea7054879b6917f3a85ab68c9c01a7ce88bc971b8ebc41671"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/clock_reset/cbb_reset_domain_controller.sv",
+      "sha256": "0ca85c4905630d3f720b2624ba5668dc067349e1f837be4b3337d705368f5700"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/filelist.f",
+      "sha256": "1ba8e8d175a0038877aa12c37cee2e996b42c40b13f58d24c6fa96591731248f"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "sha256": "89af4cd877ab4cdf512ae43ffab6074ebf70698d3883f768401ad40e2fb66471"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_axi_lite_register_slice.sv",
+      "sha256": "5d4249af8b7276e57d84301f9ac3d9fca917dfe43351a1c8ae64dc630a86b1d4"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_stream_demux.sv",
+      "sha256": "38f2aea2d7a38896eb573f194191908e6fb4d9cfc5bc7e8cc48012db770f623b"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/interconnect/cbb_stream_mux.sv",
+      "sha256": "d7357320fb093da4ab215d4ff4bc99c0c6bd449290e0932ca6ef6d8664a55f9d"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/memory/cbb_ecc_pkg.sv",
+      "sha256": "2416c93a3c2200c0bc6405496858fc1ce91190be4c716b78ec77decb0ce7d1f9"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/memory/cbb_parity_codec.sv",
+      "sha256": "82f8132ff68db233df4aa3680bb818db3f86caf3ec035213e0c4bdd2d631e790"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/memory/cbb_secded_codec.sv",
+      "sha256": "a2d9b272f0705fe5f831fc7b340b4928212c52f22971d0606d5328e147675a2a"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/rtl/memory/cbb_sram_1p.sv",
+      "sha256": "f8936c26dda68e88427fbcd66ec6de6e5d4223a1bd094fa231e96f40200a43b0"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/sva/cbb_cdc_reset_sva.sv",
+      "sha256": "a7c1432f3e7fed494e984fb8eceeed928879553a73595239e20fe4a062e8d47a"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/sva/cbb_interconnect_sva.sv",
+      "sha256": "44e502131ad45f03a8964ff49f973cfcc07f83e11443272368c486567ba46b7b"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/sva/cbb_memory_sva.sv",
+      "sha256": "c738cf3528f9cdc9a147b2f75df5a4534806235b0327c7bc4f1a2099effc7c24"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/sva/filelist.f",
+      "sha256": "a6299017e779c66492ac38adda11a0b75ed202e0f041081c527ed023295a29eb"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_bind.sv",
+      "sha256": "5c37ff9565d23b7646274d2307d70c2b783c09e19042369c2bee5c75ee3fc3f1"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/sva/gpgpu_chiplets_cbb_sva.sv",
+      "sha256": "811804eea2b331deef7548c243acd45133c022ba34799b42a5bf599a07067797"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/Makefile",
+      "sha256": "06883f73227384cdf670472493f7e732a89b75ed7510340e43a145449222b24c"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/README.md",
+      "sha256": "5bbbfdc3c6ba39c8c212de33fe33b62d73f607b2d21aad93728fb9e06f0a97db"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/cbb_test_utils.hpp",
+      "sha256": "369b039c59529770c73e379a1bd6c28467334577b16006c30e6e649575cb0961"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_arbiters.cpp",
+      "sha256": "22ba7ac6b84bce9ad1a95520dc4a23e64f3202ed8063e3fc3a6b9c73424f6aea"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_async_fifo.cpp",
+      "sha256": "c886ddaff225fb14dc2cdfbebe38f5cce44f204c63125d1ac4e61fd5c89605f4"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_axi_lite_register_slice.cpp",
+      "sha256": "6ac63c5648f93aaa65811198a85b17fa86dd2d0746d0ea70854a38017d8510e6"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_flow_control.cpp",
+      "sha256": "4ee8b661651b5e862b420b363ce2055830cf6fd9362cd4f6e3ea1ab0f23fb686"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_integrity.cpp",
+      "sha256": "041c96ae641a8014de8daf61fc49c46e20b21fab50555fea9886905e4bd985a4"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_req_ack_sync.cpp",
+      "sha256": "4168d917ff89412041031d37281ce373ac527ce86d7b6fedd6c90e640f51270a"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_reset_domain_controller.cpp",
+      "sha256": "8be4dcf0cb9e9bff542d5515ef65cccad29967e7b032987fbfa1d35eab60907b"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_sram_1p.cpp",
+      "sha256": "74904a39574208f80aabc98ccad8796652af8565ca7816569318baae202ca6f0"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_stream_router.cpp",
+      "sha256": "253a632c9f13478793d0166de223729914c4d47c57c3dd3b632ce2c532d0ddc9"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/cpp/tb_sync_fifo.cpp",
+      "sha256": "66174a9e3ea02adb66ead06da31e112a6ccfa5cc4ab18fe912cece1ae5f63a7f"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/rtl/cbb_arbiters_tb_top.sv",
+      "sha256": "41bfd272e7fe8b91c3ea3693c0a771513473584b8df244d106e77b6b35b2f00b"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/rtl/cbb_flow_control_tb_top.sv",
+      "sha256": "0cfb9f7d81ab044e58e067359d68a489cd98499340dbaa6d99e0ea89a190a9cf"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/rtl/cbb_integrity_tb_top.sv",
+      "sha256": "55dc9fcf30c160f97741e8a08e8227e4dad0ee2388e3dbb505997e5adca2c973"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/rtl/cbb_stream_router_tb_top.sv",
+      "sha256": "ebbdaa9d5a2a4d33fc2f9ba8c07f22db1e0b43a1859dcdd61f3f894f67663daf"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/cbb/tb/tools/run_regression.py",
+      "sha256": "6788c438bf38f784aaa99a699e649502dba87dcaa32b4ade3ab3a746c38906d7"
+    }
+  ],
+  "limitations": [
+    "Unit regression does not replace structural CDC/RDC analysis.",
+    "Unit coverage does not prove AXI/HIPI system-level compliance.",
+    "Synthesis, STA, physical implementation and signoff remain separate gates."
+  ]
+}

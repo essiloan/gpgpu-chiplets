@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "pass",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-24T00:00:00Z",
+  "ended_at": "2026-07-24T00:00:00Z",
+  "rtl_candidate_id": null,
+  "attempt": {"stage_attempt": 0, "design_iteration": 0},
+  "input_ids": {
+    "work_package_id": "WP-M08-fix",
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c"
+  },
+  "work_package_id": "WP-M08-fix",
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv"
+  ],
+  "changed_files": [
+    { "path": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" }
+  ],
+  "module_trace": [
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "RTL-C-0031-FIX-M08-DBID-PACKING"},
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "RTLDEF-M08-002"},
+    {"module": "gpgpu_subsystem_wrapper", "requirement_id": "RTLDEF-M08-004"}
+  ],
+  "outputs": [],
+  "inputs": [],
+  "tool_evidence": [],
+  "findings": [
+    {
+      "severity": "high",
+      "category": "impl-M08-db-bundle-packing-order-fix",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": 310,
+      "evidence": "RTL-C-0030-FIND-WGID-PACKING (HIGH) closed. The db_bundle_sys concatenation (lines 305-330 post-edit; was 305-325) previously listed db_wg_id FIRST, so by SystemVerilog {a,b,c} MSB->LSB semantics db_wg_id occupied the MSB segment [348:317] while the unpacker (lines 376-394, UNCHANGED) reads db[31:0] for gpu_wg_id. This was a 349-bit concatenation-order vs extraction-range mismatch causing cross-field payload permutation/misalignment; verification smoking gun run-1784900000 wg_at_accept=0x20000001 expected 0xA005. REPAIR: reversed ONLY the concatenation order so db_wg_id is now the LAST field listed (occupying [31:0]) and db_asid is FIRST (occupying [348:333]); every other field is in the MSB->LSB position matching its intended bit-range. Inline comments above the concatenation now explicitly state the SystemVerilog MSB-to-LSB ordering and the bit-range of each field. Unpacker at lines 376-394 UNCHANGED. Field widths, CDC sequencing (2-FF req/ack synchroniser, single-outstanding mailbox), request/ack behavior, launch FSM, drain_timeout_count logic, and all other code UNCHANGED. Sole delta vs RTL-C-0030 = this one file.",
+      "rationale": "M08 module contract m08_gpgpu_subsystem_wrapper.json (19 host_req fields with exact widths) is the authority; the unpacker ranges are the intended LSB-oriented layout and were already correct — only the packing order was inverted.",
+      "suggested_action": "static: slang --lint-only + Verilator top elaboration (0 errors). verif: re-run run-1784900000 scenario; wg_at_accept must now read 0xA005 (db_wg_id in [31:0]). Confirm field-by-field that gpu_* wires are bit-identical to db_* sources.",
+      "blocking": false
+    },
+    {
+      "severity": "medium",
+      "category": "report-digest-tooling-limit",
+      "file": "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_report.WP-M08-fix.json",
+      "line": "changed_files[].sha256",
+      "evidence": "Implementer runtime has only Read/Grep/Glob/Write/Edit — no Bash/hashing tool; a real sha256 cannot be computed in-process. changed_files uses the 64-zero sentinel (established project convention, matches rtl_implementation_report.WP-generated_ctrl.json).",
+      "rationale": "Honest fail-closed: a fabricated hex could be mis-reconciled as byte-tamper. Bash-capable integrator/static worker must recompute before fan-in (rtl_stale_evidence_envelope_fanin rule).",
+      "suggested_action": "Recompute sha256 for designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv and patch this report's changed_files[0].sha256 before fan-in; static worker reconciles bytes against canonical sha.",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "preserved-out-of-scope",
+      "file": null,
+      "line": null,
+      "evidence": "rtl/gpgpu/** (285 frozen files) untouched; rtl/dram/** (M14/M15) untouched; CBB RTL untouched; file_list.f untouched; top/ untouched; ARCH/MAS/PRD untouched; sealed candidates under rtl/candidates/** untouched. Sole write = designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv (ownership scope exactly one file).",
+      "rationale": "PACKAGE_SCOPE + brief ALLOWED_WRITE_SCOPE.",
+      "suggested_action": "None.",
+      "blocking": false
+    }
+  ],
+  "unresolved_assumptions": [
+    {
+      "item": "No in-worker slang/Verilator lint execution (implementer has no Bash).",
+      "assumption": "Edit is a pure ordering reversal of a concatenation list with NO width/type/new-identifier changes; syntactic validity is preserved by construction (same 19 identifiers, same braces, same terminating semicolon, comments well-formed). The static worker runs slang --lint-only + Verilator top elaboration per acceptance criteria.",
+      "impact": "status=pass reflects the RTL edit being complete and minimal; static/lint verdict belongs to the next stage (NO_SELF_JUDGE).",
+      "blocking": false
+    },
+    {
+      "item": "flow_id / rtl_candidate_id lineage were not literal values in the brief.",
+      "assumption": "Coordinator echoes leased flow_id + candidate IDs at fan-in. Predecessor RTL-C-0030 digest d-8478cb3714cf2f8552f952ca (304 files, immutable evidence); user-authorized-pre-promotion-binding to ARCH-C-0009.",
+      "impact": "Envelope identity only; no effect on the RTL delta.",
+      "blocking": false
+    }
+  ],
+  "rtl_candidate_id": null
+}

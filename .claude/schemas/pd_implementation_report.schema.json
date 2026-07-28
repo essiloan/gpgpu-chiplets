@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/pd_implementation_report.schema.json",
+  "title": "PD Implementation Report (cadence_harness)",
+  "description": "Sole mutating owner of place/CTS/route/opt/ECO/fill. Emits immutable physical_pN.enc + routed DEF + post-route logical netlist. place/CTS/route are NOT split (tightly coupled Innovus closure loop, §5.1). Each DB/DEF/netlist/PG/fill change bumps physical_revision. Refactor plan §8.2.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "pd_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "pd_implementation_report"},
+    "stage": {"const": "implementation"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "placement_density": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "congestion": {"type": ["string", "null"]},
+        "clock_skew_ps": {"type": ["number", "null"]},
+        "clock_latency_ps": {"type": ["number", "null"]},
+        "setup_estimate_wns_ns": {"type": ["number", "null"]},
+        "hold_estimate_wns_ns": {"type": ["number", "null"]},
+        "route_status": {"type": ["string", "null"]},
+        "antenna_drc_estimate": {"type": ["integer", "null"], "minimum": 0},
+        "postroute_netlist_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "Hash of the post-route logical netlist. The LEC worker's revised_netlist_hash must equal this at fan-in."}
+      }
+    }
+  }
+}

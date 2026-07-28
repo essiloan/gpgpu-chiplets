@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_waiver_ledger.schema.json",
+  "title": "Verification Waiver Ledger (cadence_harness)",
+  "description": "The EXTERNAL waiver ledger — the ONLY machine-checkable way to relax a coverage/exclusion gate. Report authors can NOT self-authorize: each entry names a distinct approver + approval time + expiry + compensating evidence, and is scoped to a specific candidate_id + metric_ids so it cannot silently apply to a later candidate. An expired/revoked waiver does not relax anything. This replaces test_report.coverage_waiver.authorized as the authoritative path. bba-guru-verification refactor plan §18. additionalProperties:false per entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ledger_id", "waivers"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "ledger_id": {"type": "string", "description": "Digest joined by provenance.waiver_ledger_id."},
+    "waivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["waiver_id", "kind", "scope", "reason", "approver", "approved_at", "status"],
+        "properties": {
+          "waiver_id": {"type": "string"},
+          "kind": {"type": "string", "enum": ["coverage-waiver", "exclusion"]},
+          "scope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["candidate_id", "metric_ids"],
+            "properties": {
+              "candidate_id": {"type": "string", "description": "verif_candidate_id this waiver is bound to; it does not apply to any other candidate."},
+              "metric_ids": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "reason": {"type": "string", "minLength": 1},
+          "risk": {"type": ["string", "null"]},
+          "approver": {"type": "string", "description": "Distinct authority — never the report author."},
+          "approved_at": {"type": "string"},
+          "expires_at": {"type": ["string", "null"]},
+          "compensating_evidence": {"type": "array", "items": {"type": "string"}},
+          "status": {"type": "string", "enum": ["approved", "expired", "revoked"], "description": "Only approved (and not past expires_at) relaxes a gate."}
+        }
+      }
+    }
+  }
+}

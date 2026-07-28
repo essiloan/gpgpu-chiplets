@@ -1,0 +1,34 @@
+{
+  "job_id": "wp-link-smoke-build",
+  "command": [
+    "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "--binary",
+    "--sv",
+    "--timing",
+    "-CFLAGS", "-fcoroutines",
+    "--assert",
+    "-Wno-TIMESCALEMOD",
+    "-Wno-WIDTHTRUNC",
+    "-Wno-WIDTHEXPAND",
+    "-Wno-CASEINCOMPLETE",
+    "-Wno-UNOPTFLAT",
+    "-Wno-UNUSEDSIGNAL",
+    "-Wno-UNUSEDPARAM",
+    "-Wno-PROCASSINIT",
+    "-Wno-REALCVT",
+    "--top-module", "tb_m11_lifecycle_fsm",
+    "-o", "tb_m11_lifecycle_fsm_sim",
+    "--Mdir", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/obj_dir",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/io/hipi_endpoint.sv",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/src/tb_m11_lifecycle_fsm.sv"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK",
+  "timeout_s": 300,
+  "env": {
+    "PATH": "/opt/rh/gcc-toolset-13/root/usr/bin:/home/s8/.local/eda-tools/install/verilator/5.050/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/s8/.local/bin",
+    "LD_LIBRARY_PATH": "/opt/rh/gcc-toolset-13/root/usr/lib64:/opt/rh/gcc-toolset-13/root/usr/lib"
+  },
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/job_logs"
+}

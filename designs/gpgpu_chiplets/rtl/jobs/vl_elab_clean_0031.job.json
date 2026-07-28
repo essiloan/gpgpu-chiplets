@@ -1,0 +1,31 @@
+{
+  "job_id": "RTL-C-0031-VL-ELAB-CLEAN",
+  "command": [
+    "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "--lint-only",
+    "--sv",
+    "--top-module",
+    "gpgpu_chiplet_top",
+    "-Wno-UNUSED",
+    "-Wno-UNDRIVEN",
+    "-Wno-PINMISSING",
+    "-Wno-PINCONNECTEMPTY",
+    "-Wno-TIMESCALEMOD",
+    "-Wno-CMPCONST",
+    "-Wno-UNSIGNED",
+    "-Wno-WIDTH",
+    "-Wno-VARHIDDEN",
+    "-Wno-SYNCASYNCNET",
+    "-Wno-UNOPTFLAT",
+    "--error-limit",
+    "100",
+    "-f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/file_list.f"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 300,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0031/verilator",
+  "expect_rc": 0
+}

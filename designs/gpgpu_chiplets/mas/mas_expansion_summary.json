@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "mas_candidate_id": "MAS-C-0002",
+  "predecessor_id": "MAS-C-0001",
+  "source_architecture_candidate_id": "ARCH-C-0002",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "timestamp": "2026-07-15T12:00:00Z",
+  "total_modules_expanded": "18 canonical modules (+ 1 internal CBB: source_id_scoreboard within M08)",
+  "total_ports_frozen": 678,
+  "total_fsm_states": 50,
+  "total_connections_signal_level": 69,
+  "total_cdc_crossings": 19,
+  "total_counters": 24,
+  "total_assertions": 36,
+  "blockers_frozen": 17,
+  "blockers_blocked": 0,
+  "blockers_deferred": 0,
+  "blocker_consolidation_total": 38,
+  "artifacts_materialized": 7,
+  "requirement_trace_coverage": "91/81",
+  "fixes_applied": [
+    "ARCH-RV-0001: M14 +4 ports (first_fault_evt_payload_o[167:0], valid, ack, epoch), +1 assertion, +CONN-069",
+    "ARCH-RV-0002: M11 FSM 9-state lifecycle (was null), +9 fsm_states",
+    "ARCH-RV-0003: blocker_consolidation_38.json (38/38 mapped, 0 losses)",
+    "ARCH-RV-0004: information_drift_audit.json (scoreboard reclassified, counts traced)"
+  ],
+  "status": "PASS",
+  "delta_from_predecessor": {
+    "ports": "+4 (674 -> 678: M14 first-fault ports)",
+    "fsm_states": "+9 (41 -> 50: M11 FSM)",
+    "connections": "+1 (68 -> 69: CONN-069 M14->M01 first-fault)",
+    "assertions": "+1 (35 -> 36: assert_m14_ff_envelope_width)",
+    "modules": "-1 top-level (19 -> 18: scoreboard reclassified to internal_cbb)"
+  }
+}

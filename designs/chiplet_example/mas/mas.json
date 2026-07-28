@@ -1,0 +1,3014 @@
+{
+  "design_name": "chiplet",
+  "top_module": "chiplet_top",
+  "target_freq_mhz": 1000,
+  "target_pdk": "asap7",
+  "secondary_tops": [
+    "memory_chiplet_top"
+  ],
+  "modules": [
+    {
+      "name": "chiplet_top",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "host_clk",
+            "direction": "in",
+            "width": 1,
+            "clock": "host_clk"
+          },
+          {
+            "name": "core_clk_p",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "core_clk_n",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "hipi_clk_p",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "hipi_clk_n",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "por_n",
+            "direction": "in",
+            "width": 1,
+            "reset": "async"
+          },
+          {
+            "name": "jtag_tck",
+            "direction": "in",
+            "width": 1,
+            "clock": "hipi_sb_clk"
+          },
+          {
+            "name": "jtag_tms",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "jtag_tdi",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "jtag_trst_n",
+            "direction": "in",
+            "width": 1,
+            "reset": "hipi_sb_rst_n"
+          },
+          {
+            "name": "jtag_tdo",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "hipi_tx_p",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_tx_n",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_rx_p",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_rx_n",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "irq_link_fatal",
+            "direction": "out",
+            "width": 1,
+            "clock": "host_clk"
+          },
+          {
+            "name": "irq_link_degraded",
+            "direction": "out",
+            "width": 1,
+            "clock": "host_clk"
+          },
+          {
+            "name": "irq_bridge_error",
+            "direction": "out",
+            "width": 1,
+            "clock": "host_clk"
+          },
+          {
+            "name": "irq_mem_ecc",
+            "direction": "out",
+            "width": 1,
+            "clock": "host_clk"
+          },
+          {
+            "name": "irq_security_fault",
+            "direction": "out",
+            "width": 1,
+            "clock": "host_clk"
+          },
+          {
+            "name": "io_status_link_state",
+            "direction": "out",
+            "width": 3,
+            "clock": "host_clk"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "PAIF_WIDTH",
+            "default": 768
+          },
+          {
+            "name": "P_LEN",
+            "default": 256
+          },
+          {
+            "name": "CN_WIDTH",
+            "default": 5
+          },
+          {
+            "name": "NUM_HIP_LANES",
+            "default": 72
+          },
+          {
+            "name": "ADDR_GLOBAL_WIDTH",
+            "default": 48
+          }
+        ],
+        "bundles": [
+          {
+            "name": "host_csr",
+            "protocol": "AXI4-Lite",
+            "role": "manager",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "addr_width": 32,
+            "data_width": 32,
+            "clock": "host_clk",
+            "reset": "host_rst_n",
+            "direction_note": "Fix 3 (AMB-04): host CSR ingress; chiplet_top passes through to control_plane_master"
+          },
+          {
+            "name": "hipi_paif",
+            "protocol": "HIPI PAIF 768b + 72 lane bumps (2.5D)",
+            "role": "both",
+            "data_width": 768,
+            "clock": "hipi_logic_clk",
+            "reset": "hipi_rst_n",
+            "direction_note": "PAIF_WIDTH=768=3x256b Packet=6x128b Flit; bump lane count NUM_HIP_LANES=72; chiplet_top is the IO-ring passthrough; hipi_elec_phy_model (M05) is the internal driver/receiver"
+          },
+          {
+            "name": "hipi_sideband",
+            "protocol": "HIPI sideband (low-speed pads)",
+            "role": "both",
+            "clock": "hipi_sb_clk",
+            "reset": "hipi_sb_rst_n",
+            "direction_note": "sideband\u4f4e\u901f\u901a\u9053\uff0ctraining \u524d\u53ef\u7528; routed to M05/M04c/M11"
+          }
+        ]
+      },
+      "fsm_ref": "fsm/boot_fsm.md",
+      "datapath_ref": "datapath/read_path.md"
+    },
+    {
+      "name": "control_plane_master",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "host_csr_*",
+            "direction": "in",
+            "width": 1,
+            "protocol": "AXI4-Lite"
+          },
+          {
+            "name": "gpugpu_reset_n",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "bridge_reset_n",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "hipi_reset_n",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "mem_proxy_reset_n",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "cgpu_clk_en",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "bridge_clk_en",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "hipi_clk_en",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "mem_clk_en",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "i_link_fatal",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "i_link_degraded",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "i_bridge_error",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "i_mem_ecc",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "i_security_fault",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "irq_link_fatal",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "irq_link_degraded",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "irq_bridge_error",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "irq_mem_ecc",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "irq_security_fault",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "io_cycle_cnt",
+            "direction": "out",
+            "width": 20,
+            "clock": "core_clk"
+          },
+          {
+            "name": "io_icache_invalidate",
+            "direction": "out",
+            "width": 1,
+            "clock": "core_clk"
+          },
+          {
+            "name": "boot_fsm_state",
+            "direction": "out",
+            "width": 4,
+            "clock": "host_clk"
+          }
+        ],
+        "bundles": [
+          {
+            "name": "host_csr",
+            "protocol": "AXI4-Lite",
+            "role": "subordinate",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "addr_width": 32,
+            "data_width": 32,
+            "clock": "host_clk",
+            "reset": "csr_rst_n",
+            "direction_note": "Fix 3 (AMB-04): host CSR ingress, decoded by M01b csr_decoder_router"
+          }
+        ]
+      },
+      "fsm_ref": "fsm/boot_fsm.md",
+      "datapath_ref": "datapath/csr_control_plane.md"
+    },
+    {
+      "name": "GPU",
+      "reuse": "frozen-rtl",
+      "frozen_path": "designs/chiplet/rtl/gpgpu/top/GPU.sv",
+      "interface": {
+        "ports": [
+          {
+            "name": "clock",
+            "direction": "in",
+            "width": 1,
+            "clock": "core_clk"
+          },
+          {
+            "name": "reset",
+            "direction": "in",
+            "width": 1,
+            "reset": "core_rst_n (inverted)"
+          },
+          {
+            "name": "io_host_req_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "io_host_req_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "io_host_req_bits_host_wg_id",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "io_host_req_bits_host_num_wf",
+            "direction": "in",
+            "width": 4
+          },
+          {
+            "name": "io_host_req_bits_host_wf_size",
+            "direction": "in",
+            "width": 6
+          },
+          {
+            "name": "io_host_req_bits_host_start_pc",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "io_host_req_bits_host_kernel_asid",
+            "direction": "in",
+            "width": 16
+          },
+          {
+            "name": "io_host_req_bits_host_kernel_size_3d_0",
+            "direction": "in",
+            "width": 11
+          },
+          {
+            "name": "io_host_req_bits_host_kernel_size_3d_1",
+            "direction": "in",
+            "width": 11
+          },
+          {
+            "name": "io_host_req_bits_host_kernel_size_3d_2",
+            "direction": "in",
+            "width": 11
+          },
+          {
+            "name": "io_host_req_bits_host_csr_knl",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "io_host_req_bits_host_vgpr_size_total",
+            "direction": "in",
+            "width": 11
+          },
+          {
+            "name": "io_host_req_bits_host_sgpr_size_total",
+            "direction": "in",
+            "width": 12
+          },
+          {
+            "name": "io_host_req_bits_host_lds_size_total",
+            "direction": "in",
+            "width": 18
+          },
+          {
+            "name": "io_host_req_bits_host_vgpr_size_per_wf",
+            "direction": "in",
+            "width": 11
+          },
+          {
+            "name": "io_host_req_bits_host_sgpr_size_per_wf",
+            "direction": "in",
+            "width": 12
+          },
+          {
+            "name": "io_host_req_bits_host_pds_size_per_wf",
+            "direction": "in",
+            "width": 18
+          },
+          {
+            "name": "io_host_req_bits_host_pds_baseaddr",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "io_host_req_bits_host_gds_baseaddr",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "io_host_req_bits_host_gds_size_total",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "io_host_req_bits_host_asid",
+            "direction": "in",
+            "width": 16
+          },
+          {
+            "name": "io_host_rsp_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "io_host_rsp_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "io_host_rsp_bits_inflight_wg_buffer_host_wf_done_wg_id",
+            "direction": "out",
+            "width": 32
+          },
+          {
+            "name": "io_out_a_0_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "io_out_a_0_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "io_out_a_0_bits_opcode",
+            "direction": "out",
+            "width": 3
+          },
+          {
+            "name": "io_out_a_0_bits_size",
+            "direction": "out",
+            "width": 7
+          },
+          {
+            "name": "io_out_a_0_bits_source",
+            "direction": "out",
+            "width": 16
+          },
+          {
+            "name": "io_out_a_0_bits_address",
+            "direction": "out",
+            "width": 32
+          },
+          {
+            "name": "io_out_a_0_bits_mask",
+            "direction": "out",
+            "width": 128
+          },
+          {
+            "name": "io_out_a_0_bits_data",
+            "direction": "out",
+            "width": 1024
+          },
+          {
+            "name": "io_out_a_0_bits_param",
+            "direction": "out",
+            "width": 3
+          },
+          {
+            "name": "io_out_a_0_bits_spike_info_pc",
+            "direction": "out",
+            "width": 32
+          },
+          {
+            "name": "io_out_a_0_bits_spike_info_vaddr",
+            "direction": "out",
+            "width": 32
+          },
+          {
+            "name": "io_out_d_0_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "io_out_d_0_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "io_out_d_0_bits_opcode",
+            "direction": "in",
+            "width": 3
+          },
+          {
+            "name": "io_out_d_0_bits_size",
+            "direction": "in",
+            "width": 7
+          },
+          {
+            "name": "io_out_d_0_bits_source",
+            "direction": "in",
+            "width": 16
+          },
+          {
+            "name": "io_out_d_0_bits_data",
+            "direction": "in",
+            "width": 1024
+          },
+          {
+            "name": "io_out_d_0_bits_param",
+            "direction": "in",
+            "width": 3
+          },
+          {
+            "name": "io_inst_cnt_0",
+            "direction": "out",
+            "width": 32
+          },
+          {
+            "name": "io_inst_cnt_1",
+            "direction": "out",
+            "width": 32
+          },
+          {
+            "name": "io_cycle_cnt",
+            "direction": "in",
+            "width": 20
+          },
+          {
+            "name": "io_icache_invalidate",
+            "direction": "in",
+            "width": 1
+          }
+        ],
+        "note": "FROZEN. bba-guru-rtl MUST instantiate this as a black box; ports MUST NOT be renamed, resized, or regenerated."
+      }
+    },
+    {
+      "name": "memory_d2d_bridge",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "core_clk",
+            "direction": "in",
+            "width": 1,
+            "clock": "core_clk"
+          },
+          {
+            "name": "reset_n",
+            "direction": "in",
+            "width": 1,
+            "reset": "core_rst_n"
+          },
+          {
+            "name": "csr_*",
+            "direction": "in",
+            "width": 1,
+            "protocol": "AXI4-Lite"
+          },
+          {
+            "name": "irq_bridge_error",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "irq_security_fault",
+            "direction": "out",
+            "width": 1,
+            "clock": "core_clk",
+            "note": "Fix 5b: driven by BRIDGE_ERROR_STATUS[SECURITY_FAULT] (bit 4) when tl_a_address falls outside WIN_BASE..WIN_BASE+WIN_LIMIT and tl_a_opcode in {Get, PutFull, PutPartial, Arithmetic, Logical}. Host-visible via BRIDGE_ERROR_STATUS sticky bit; NOT a reserved tie-off."
+          },
+          {
+            "name": "tl_a_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "tl_a_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "tl_a_opcode",
+            "direction": "in",
+            "width": 3
+          },
+          {
+            "name": "tl_a_size",
+            "direction": "in",
+            "width": 7
+          },
+          {
+            "name": "tl_a_source",
+            "direction": "in",
+            "width": 16
+          },
+          {
+            "name": "tl_a_address",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "tl_a_mask",
+            "direction": "in",
+            "width": 128
+          },
+          {
+            "name": "tl_a_data",
+            "direction": "in",
+            "width": 1024
+          },
+          {
+            "name": "tl_a_param",
+            "direction": "in",
+            "width": 3
+          },
+          {
+            "name": "tl_a_spike_info_pc",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "tl_a_spike_info_vaddr",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "tl_d_ready",
+            "direction": "in",
+            "width": 1,
+            "note": "bridge samples GPU.io_out_d_0_ready (which is a GPU output)"
+          },
+          {
+            "name": "tl_d_valid",
+            "direction": "out",
+            "width": 1,
+            "note": "bridge drives GPU.io_out_d_0_valid (which is a GPU input)"
+          },
+          {
+            "name": "tl_d_opcode",
+            "direction": "out",
+            "width": 3
+          },
+          {
+            "name": "tl_d_size",
+            "direction": "out",
+            "width": 7
+          },
+          {
+            "name": "tl_d_source",
+            "direction": "out",
+            "width": 16
+          },
+          {
+            "name": "tl_d_data",
+            "direction": "out",
+            "width": 1024
+          },
+          {
+            "name": "tl_d_param",
+            "direction": "out",
+            "width": 3
+          },
+          {
+            "name": "axi_aw_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "axi_aw_addr",
+            "direction": "out",
+            "width": 48
+          },
+          {
+            "name": "axi_aw_id",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "axi_aw_len",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "axi_aw_size",
+            "direction": "out",
+            "width": 3
+          },
+          {
+            "name": "axi_aw_burst",
+            "direction": "out",
+            "width": 2
+          },
+          {
+            "name": "axi_aw_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "axi_w_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "axi_w_data",
+            "direction": "out",
+            "width": 128
+          },
+          {
+            "name": "axi_w_strb",
+            "direction": "out",
+            "width": 16
+          },
+          {
+            "name": "axi_w_last",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "axi_w_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "axi_b_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "axi_b_resp",
+            "direction": "in",
+            "width": 2
+          },
+          {
+            "name": "axi_b_id",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "axi_b_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "axi_ar_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "axi_ar_addr",
+            "direction": "out",
+            "width": 48
+          },
+          {
+            "name": "axi_ar_id",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "axi_ar_len",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "axi_ar_size",
+            "direction": "out",
+            "width": 3
+          },
+          {
+            "name": "axi_ar_burst",
+            "direction": "out",
+            "width": 2
+          },
+          {
+            "name": "axi_ar_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "axi_r_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "axi_r_data",
+            "direction": "in",
+            "width": 128
+          },
+          {
+            "name": "axi_r_resp",
+            "direction": "in",
+            "width": 2
+          },
+          {
+            "name": "axi_r_last",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "axi_r_id",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "axi_r_ready",
+            "direction": "out",
+            "width": 1
+          }
+        ],
+        "parameters": [
+          {
+            "name": "SRC_ID_TABLE_DEPTH",
+            "default": 32,
+            "note": "must == OUTSTANDING_CAP (CON-04 invariant)"
+          },
+          {
+            "name": "OUTSTANDING_CAP",
+            "default": 32,
+            "note": "CON-04 fix: bridge total outstanding cap; invariant SRC_ID_TABLE_DEPTH == OUTSTANDING_CAP <= ARQ_DEPTH"
+          },
+          {
+            "name": "SOURCE_WIDTH",
+            "default": 16
+          },
+          {
+            "name": "AXI_ID_WIDTH",
+            "default": 8
+          },
+          {
+            "name": "AXI_DATA_WIDTH",
+            "default": 128
+          },
+          {
+            "name": "BEAT_PER_LINE",
+            "default": 8
+          },
+          {
+            "name": "TIMEOUT_CYCLES",
+            "default": 4096
+          },
+          {
+            "name": "AXI_BRIDGE_BURST_LEN",
+            "default": 7,
+            "note": "CON-02 fix: bridge side AXI5 burst len=7 (8 beats x 128b)"
+          },
+          {
+            "name": "AXI_BRIDGE_BURST_SIZE",
+            "default": 4,
+            "note": "bridge side AXI5 size=4 (16B/beat)"
+          },
+          {
+            "name": "AXI_PROXY_BURST_LEN",
+            "default": 0,
+            "note": "proxy<->VIP side len=0 (single 1024b beat)"
+          },
+          {
+            "name": "AXI_PROXY_BURST_SIZE",
+            "default": 7,
+            "note": "proxy<->VIP side size=7 (128B/beat); VIP functionally ignores axsize"
+          },
+          {
+            "name": "TL_AXI_SIZE_MAP",
+            "default": "combinational tl_size_to_axi_size() per mas.md \u00a75.2 (CON-03 fix)",
+            "note": "boundaries: tl=0 -> axsize=0; tl=7 -> axsize=7; tl>7 -> saturate 7 + irq_bridge_error=1"
+          }
+        ],
+        "bundles": [
+          {
+            "name": "csr",
+            "protocol": "AXI4-Lite",
+            "role": "subordinate",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "addr_width": 32,
+            "data_width": 32,
+            "clock": "csr_clk",
+            "reset": "csr_rst_n",
+            "direction_note": "Fix 3 (AMB-04): CSR ingress from M01b csr_decoder_router; bridge_csr block (WIN_BASE, WIN_LIMIT, TIMEOUT_CYCLES, BRIDGE_ERROR_STATUS, IRQ_BRIDGE_ERROR, SRC_ID_TABLE_DEPTH)"
+          },
+          {
+            "name": "tl_a_d",
+            "protocol": "TileLink-like A/D (frozen GPU contract)",
+            "role": "manager",
+            "channels": [
+              "A",
+              "D"
+            ],
+            "data_width": 1024,
+            "addr_width": 32,
+            "source_width": 16,
+            "size_width": 7,
+            "param_width": 3,
+            "mask_width": 128,
+            "clock": "core_clk",
+            "reset": "core_rst_n",
+            "direction_note": "from module's own perspective; A=in (GPU.io_out_a_0_*), D=out (GPU.io_out_d_0_*). Bridge is the manager that drives tl_a_ready and tl_d_*"
+          },
+          {
+            "name": "axi5_to_hipi",
+            "protocol": "AXI5",
+            "role": "manager",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "data_width": 128,
+            "addr_width": 48,
+            "id_width": 8,
+            "len_width": 8,
+            "size_width": 3,
+            "clock": "core_clk",
+            "reset": "core_rst_n",
+            "direction_note": "Bridge master toward hipi_endpoint_compute; burst len=7,size=4 (8x128b beat)"
+          },
+          {
+            "name": "irq_outs",
+            "protocol": "interrupt (single-bit levels)",
+            "role": "manager",
+            "channels": [
+              "irq_bridge_error",
+              "irq_security_fault"
+            ],
+            "clock": "host_clk",
+            "reset": "host_rst_n",
+            "direction_note": "Fix 5b: irq_security_fault has a real driver (BRIDGE_ERROR_STATUS[4] SECURITY_FAULT); irq_bridge_error covers DECODE+TIMEOUT"
+          }
+        ]
+      },
+      "fsm_ref": "fsm/bridge_outstanding_tracker_fsm.md",
+      "datapath_ref": "datapath/read_path.md"
+    },
+    {
+      "name": "hipi_endpoint_compute",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "hipi_logic_clk",
+            "direction": "in",
+            "width": 1,
+            "clock": "hipi_logic_clk"
+          },
+          {
+            "name": "hipi_sb_clk",
+            "direction": "in",
+            "width": 1,
+            "clock": "hipi_sb_clk"
+          },
+          {
+            "name": "hipi_rst_n",
+            "direction": "in",
+            "width": 1,
+            "reset": "hipi_rst_n"
+          },
+          {
+            "name": "axi_*",
+            "direction": "inout",
+            "width": 1,
+            "protocol": "AXI5 (128b data granule)"
+          },
+          {
+            "name": "paif_*",
+            "direction": "inout",
+            "width": "PAIF_WIDTH"
+          },
+          {
+            "name": "bumps_*",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "csr_*",
+            "direction": "in",
+            "width": 1,
+            "protocol": "AXI4-Lite"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "PAIF_WIDTH",
+            "default": 768
+          },
+          {
+            "name": "P_LEN",
+            "default": 256
+          },
+          {
+            "name": "CN_WIDTH",
+            "default": 5
+          },
+          {
+            "name": "ARQ_WINDOW",
+            "default": 32
+          },
+          {
+            "name": "ARQ_DEPTH",
+            "default": 32
+          },
+          {
+            "name": "CRC_WIDTH",
+            "default": 9
+          },
+          {
+            "name": "ECC_WIDTH",
+            "default": 10
+          },
+          {
+            "name": "NUM_LANES",
+            "default": 72
+          },
+          {
+            "name": "PAIF_PIPE_STAGES",
+            "default": 4,
+            "note": "Fix 4 (R-06): parametric PAIF pipeline depth so synthesis can increase without RTL rewrite"
+          },
+          {
+            "name": "HIPI_LINK_FREQ_MHZ",
+            "default": 2000,
+            "note": "Fix 4 (R-06): Phase 1 silicon target 2000; fallback 1000 with DDR double-rate"
+          },
+          {
+            "name": "HIPI_LANE_COUNT",
+            "default": 72,
+            "note": "Fix 4 (R-06): default 72; fallback 144 wider interface (requires IO ring re-plan)"
+          },
+          {
+            "name": "CRC_PIPE_STAGES",
+            "default": 2,
+            "note": "Fix 4 (R-06): parametric CRC-9 pipeline depth"
+          }
+        ],
+        "bundles": [
+          {
+            "name": "csr",
+            "protocol": "AXI4-Lite",
+            "role": "subordinate",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "addr_width": 32,
+            "data_width": 32,
+            "clock": "csr_clk",
+            "reset": "csr_rst_n",
+            "direction_note": "Fix 3 (AMB-04): hipi_csr (M04d): LINK_STATE, LINK_CTRL, TRAINING_STATUS, LINK_ERROR_COUNTER"
+          },
+          {
+            "name": "axi5_to_bridge",
+            "protocol": "AXI5",
+            "role": "subordinate",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "data_width": 128,
+            "addr_width": 48,
+            "id_width": 8,
+            "clock": "hipi_logic_clk",
+            "reset": "hipi_rst_n",
+            "direction_note": "Bridge AXI5 master lands here; 128b data granule per CON-02"
+          },
+          {
+            "name": "paif",
+            "protocol": "HIPI PAIF (768b = 3x256b Packet)",
+            "role": "both",
+            "data_width": 768,
+            "clock": "hipi_logic_clk",
+            "reset": "hipi_rst_n",
+            "direction_note": "PAIF_WIDTH=768 parameter; internal PL<->DL boundary"
+          },
+          {
+            "name": "bumps",
+            "protocol": "72-lane D2D bumps",
+            "role": "both",
+            "data_width": 72,
+            "clock": "hipi_logic_clk",
+            "reset": "hipi_rst_n",
+            "direction_note": "TX/RX p/n to M05 elec_phy_model"
+          }
+        ]
+      },
+      "fsm_ref": "fsm/hipi_link_fsm.md",
+      "datapath_ref": "datapath/read_path.md"
+    },
+    {
+      "name": "hipi_elec_phy_model",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "hipi_logic_clk",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "hipi_sb_clk",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "hipi_tx_p",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_tx_n",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_rx_p",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_rx_n",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_sideband_*",
+            "direction": "inout",
+            "width": 1
+          }
+        ],
+        "parameters": [
+          {
+            "name": "NUM_LANES",
+            "default": 72
+          }
+        ],
+        "bundles": [
+          {
+            "name": "hipi_diff_pads",
+            "protocol": "72-lane differential p/n bumps",
+            "role": "both",
+            "data_width": 72,
+            "clock": "hipi_logic_clk",
+            "reset": "hipi_rst_n",
+            "direction_note": "Fix 3 (AMB-04): hipi_tx_p/n[71:0], hipi_rx_p/n[71:0] 2.5D bumps"
+          },
+          {
+            "name": "hipi_sideband",
+            "protocol": "HIPI sideband pads",
+            "role": "both",
+            "clock": "hipi_sb_clk",
+            "reset": "hipi_sb_rst_n",
+            "direction_note": "low-speed sideband channel for training, remote_presence, link state"
+          }
+        ]
+      },
+      "fsm_ref": "fsm/hipi_elec_phy_training_fsm.md",
+      "datapath_ref": "datapath/read_path.md"
+    },
+    {
+      "name": "debug_dfx_plane",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "jtag_tck",
+            "direction": "in",
+            "width": 1,
+            "clock": "hipi_sb_clk"
+          },
+          {
+            "name": "jtag_tms",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "jtag_tdi",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "jtag_trst_n",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "jtag_tdo",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "trace_trigger_*",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "trace_dout",
+            "direction": "in",
+            "width": 128
+          },
+          {
+            "name": "trace_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "err_inj_crc",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "err_inj_ecc_single",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "err_inj_ecc_double",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "err_inj_arq_drop",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "err_inj_mem_ecc",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "debug_unlock_token",
+            "direction": "in",
+            "width": 32
+          },
+          {
+            "name": "dfx_csr_*",
+            "direction": "in",
+            "width": 1,
+            "protocol": "AXI4-Lite",
+            "clock": "hipi_sb_clk",
+            "note": "Fix 5a: debug_dfx_plane owns the 0xFD00_0000 trace aperture (4 KB trace FIFO); dfx_csr is the host-visible AXI4-Lite subordinate reaching DEBUG_LOCK, TRACE_CTRL, TRACE_STATUS, ERR_INJECT_CTRL"
+          }
+        ],
+        "bundles": [
+          {
+            "name": "jtag",
+            "protocol": "IEEE 1149.1 JTAG",
+            "role": "subordinate",
+            "channels": [
+              "TCK",
+              "TMS",
+              "TDI",
+              "TDO",
+              "TRSTn"
+            ],
+            "clock": "hipi_sb_clk",
+            "reset": "hipi_sb_rst_n",
+            "direction_note": "Fix 3 (AMB-04): JTAG tap entry; jtag_tck = hipi_sb_clk reused"
+          },
+          {
+            "name": "trace_sink",
+            "protocol": "trace packet (128b)",
+            "role": "sink",
+            "data_width": 128,
+            "clock": "hipi_sb_clk",
+            "reset": "hipi_sb_rst_n",
+            "direction_note": "trace_dout[127:0] + trace_valid; sources: spike_info from bridge, link FSM, irq_aggregator"
+          },
+          {
+            "name": "err_inject",
+            "protocol": "single-bit error injection strobes",
+            "role": "manager",
+            "data_width": 1,
+            "clock": "hipi_sb_clk",
+            "reset": "hipi_sb_rst_n",
+            "direction_note": "err_inj_crc, err_inj_ecc_single/double, err_inj_arq_drop, err_inj_mem_ecc"
+          },
+          {
+            "name": "dfx_csr",
+            "protocol": "AXI4-Lite",
+            "role": "subordinate",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "addr_width": 32,
+            "data_width": 32,
+            "clock": "hipi_sb_clk",
+            "reset": "hipi_sb_rst_n",
+            "direction_note": "Fix 5a: aperture at 0xFD00_0000 (global), backed by 4 KB trace FIFO; owner = debug_dfx_plane"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compute_tile_contract",
+      "reuse": "future",
+      "interface": {
+        "ports": [
+          {
+            "name": "clock",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "reset",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "tl_a_*",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "tl_d_*",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "csr_*",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "irq_compute_error",
+            "direction": "out",
+            "width": 1
+          }
+        ]
+      },
+      "note": "Future NPU placeholder (C-06). Phase 1 RTL only declares ports and emits $error."
+    },
+    {
+      "name": "memory_chiplet_top",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "hipi_clk_p",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "hipi_clk_n",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "por_n",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "mem_clk_p",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "mem_clk_n",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "hipi_rx_p",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_rx_n",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_tx_p",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_tx_n",
+            "direction": "inout",
+            "width": 72
+          },
+          {
+            "name": "hipi_sideband_*",
+            "direction": "inout",
+            "width": 1
+          }
+        ],
+        "parameters": [
+          {
+            "name": "PAIF_WIDTH",
+            "default": 768
+          },
+          {
+            "name": "DRAM_VIP_MEM_SIZE_B",
+            "default": 268435456
+          }
+        ],
+        "bundles": [
+          {
+            "name": "hipi_paif",
+            "protocol": "HIPI PAIF 768b + 72 lane bumps (2.5D)",
+            "role": "both",
+            "data_width": 768,
+            "clock": "hipi_logic_clk",
+            "reset": "hipi_rst_n",
+            "direction_note": "Fix 3 (AMB-04): memory-side PAIF; symmetric to compute"
+          },
+          {
+            "name": "hipi_sideband",
+            "protocol": "HIPI sideband (low-speed pads)",
+            "role": "both",
+            "clock": "hipi_sb_clk",
+            "reset": "hipi_sb_rst_n",
+            "direction_note": "memory-side sideband; mirror of compute"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hipi_endpoint_memory",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "hipi_logic_clk",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "hipi_sb_clk",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "axi_*",
+            "direction": "inout",
+            "width": 1,
+            "protocol": "AXI5 (128b data granule)"
+          },
+          {
+            "name": "bumps_*",
+            "direction": "inout",
+            "width": 72
+          }
+        ],
+        "parameters": [
+          {
+            "name": "PAIF_WIDTH",
+            "default": 768
+          },
+          {
+            "name": "P_LEN",
+            "default": 256
+          },
+          {
+            "name": "NUM_LANES",
+            "default": 72
+          },
+          {
+            "name": "PAIF_PIPE_STAGES",
+            "default": 4,
+            "note": "Fix 4 (R-06): parametric PAIF pipeline depth so synthesis can increase without RTL rewrite"
+          },
+          {
+            "name": "HIPI_LINK_FREQ_MHZ",
+            "default": 2000,
+            "note": "Fix 4 (R-06): Phase 1 silicon target 2000; fallback 1000 with DDR double-rate"
+          },
+          {
+            "name": "HIPI_LANE_COUNT",
+            "default": 72,
+            "note": "Fix 4 (R-06): default 72; fallback 144 wider interface (requires IO ring re-plan)"
+          },
+          {
+            "name": "CRC_PIPE_STAGES",
+            "default": 2,
+            "note": "Fix 4 (R-06): parametric CRC-9 pipeline depth"
+          }
+        ],
+        "bundles": [
+          {
+            "name": "axi5_to_proxy",
+            "protocol": "AXI5",
+            "role": "manager",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "data_width": 128,
+            "addr_width": 48,
+            "id_width": 8,
+            "clock": "hipi_logic_clk",
+            "reset": "hipi_rst_n",
+            "direction_note": "Fix 3 (AMB-04): HIPI endpoint memory drives AXI5 toward memory_proxy_model; 128b beat"
+          },
+          {
+            "name": "bumps",
+            "protocol": "72-lane D2D bumps",
+            "role": "both",
+            "data_width": 72,
+            "clock": "hipi_logic_clk",
+            "reset": "hipi_rst_n",
+            "direction_note": "mirror of hipi_endpoint_compute.bumps"
+          }
+        ]
+      },
+      "fsm_ref": "fsm/hipi_link_fsm.md",
+      "datapath_ref": "datapath/read_path.md"
+    },
+    {
+      "name": "memory_proxy_model",
+      "reuse": "none",
+      "interface": {
+        "ports": [
+          {
+            "name": "mem_clk",
+            "direction": "in",
+            "width": 1,
+            "clock": "mem_clk"
+          },
+          {
+            "name": "mem_rst_n",
+            "direction": "in",
+            "width": 1,
+            "reset": "mem_rst_n"
+          },
+          {
+            "name": "s_axi_*",
+            "direction": "inout",
+            "width": 1,
+            "protocol": "AXI4 (1024b data, 128b strb, 8b id, 48b addr external)"
+          },
+          {
+            "name": "cfg_read_latency",
+            "direction": "in",
+            "width": 16
+          },
+          {
+            "name": "cfg_write_latency",
+            "direction": "in",
+            "width": 16
+          },
+          {
+            "name": "cfg_error_inject",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "cfg_thermal_throttle_pct",
+            "direction": "in",
+            "width": 7
+          },
+          {
+            "name": "cfg_ecc_enable",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "irq_mem_ecc_corrected",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "irq_mem_ecc_fatal",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "status_mem_init_done",
+            "direction": "out",
+            "width": 1
+          }
+        ],
+        "parameters": [
+          {
+            "name": "CFG_READ_LATENCY",
+            "default": 50
+          },
+          {
+            "name": "CFG_WRITE_LATENCY",
+            "default": 20
+          },
+          {
+            "name": "CFG_ECC_ENABLE",
+            "default": 1
+          },
+          {
+            "name": "CFG_THERMAL_THROTTLE_PCT",
+            "default": 0
+          },
+          {
+            "name": "DRAM_VIP_MEM_SIZE_B",
+            "default": 268435456
+          }
+        ],
+        "bundles": [
+          {
+            "name": "s_axi",
+            "protocol": "AXI4",
+            "role": "subordinate",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "data_width": 1024,
+            "strb_width": 128,
+            "id_width": 8,
+            "addr_width": 48,
+            "clock": "mem_clk",
+            "reset": "mem_rst_n",
+            "direction_note": "Fix 3 (AMB-04): external addr=48b (M12b addr_decode_48to28 shrinks to VIP's 28b internal)"
+          },
+          {
+            "name": "cfg",
+            "protocol": "scalar config inputs (mirror of proxy_csr)",
+            "role": "subordinate",
+            "data_width": 1,
+            "clock": "mem_clk",
+            "reset": "mem_rst_n",
+            "direction_note": "cfg_read_latency[15:0], cfg_write_latency[15:0], cfg_ecc_enable, cfg_thermal_throttle_pct[6:0], cfg_error_inject"
+          },
+          {
+            "name": "irq_outs",
+            "protocol": "interrupt (single-bit levels)",
+            "role": "manager",
+            "channels": [
+              "irq_mem_ecc_corrected",
+              "irq_mem_ecc_fatal",
+              "status_mem_init_done"
+            ],
+            "clock": "mem_clk",
+            "reset": "mem_rst_n",
+            "direction_note": "irq_mem_ecc_fatal feeds bridge_error_policy MEM_ECC_FATAL category"
+          }
+        ]
+      },
+      "datapath_ref": "datapath/write_path.md"
+    },
+    {
+      "id": "M12a",
+      "name": "axi_burst_reshape",
+      "parent": "memory_proxy_model",
+      "instance_name": "u_axi_burst_reshape",
+      "module_type": "new_ip",
+      "clock_domain": "mem_clk",
+      "reset_domain": "mem_rst_n",
+      "reuse": "none",
+      "frozen": false,
+      "description": "FEAS-01/CON-02 fix: converts bridge-side 8x128b AXI5 burst (len=7, size=4) <-> memory-proxy/VIP-side single-beat 1024b AXI5 transaction (len=0, size=7). Replaces deleted C-01 aw_size 7<->5 fixup and cfg_axsize_fixup_en (R-03 removed). VIP functionally ignores aw_size/ar_size per DRAM_AXI_VIP.sv analysis; size=7 still driven for AXI protocol checker compatibility.",
+      "interface": {
+        "ports": [
+          {
+            "name": "mem_clk",
+            "direction": "in",
+            "width": 1,
+            "clock": "mem_clk"
+          },
+          {
+            "name": "mem_rst_n",
+            "direction": "in",
+            "width": 1,
+            "reset": "mem_rst_n"
+          },
+          {
+            "name": "s_axi_aw_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "s_axi_aw_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "s_axi_aw_id",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "s_axi_aw_addr",
+            "direction": "in",
+            "width": 48
+          },
+          {
+            "name": "s_axi_aw_len",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "s_axi_aw_size",
+            "direction": "in",
+            "width": 3
+          },
+          {
+            "name": "s_axi_aw_burst",
+            "direction": "in",
+            "width": 2
+          },
+          {
+            "name": "s_axi_w_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "s_axi_w_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "s_axi_w_data",
+            "direction": "in",
+            "width": 128
+          },
+          {
+            "name": "s_axi_w_strb",
+            "direction": "in",
+            "width": 16
+          },
+          {
+            "name": "s_axi_w_last",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "s_axi_b_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "s_axi_b_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "s_axi_b_resp",
+            "direction": "out",
+            "width": 2
+          },
+          {
+            "name": "s_axi_b_id",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "s_axi_ar_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "s_axi_ar_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "s_axi_ar_id",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "s_axi_ar_addr",
+            "direction": "in",
+            "width": 48
+          },
+          {
+            "name": "s_axi_ar_len",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "s_axi_ar_size",
+            "direction": "in",
+            "width": 3
+          },
+          {
+            "name": "s_axi_ar_burst",
+            "direction": "in",
+            "width": 2
+          },
+          {
+            "name": "s_axi_r_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "s_axi_r_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "s_axi_r_data",
+            "direction": "out",
+            "width": 128
+          },
+          {
+            "name": "s_axi_r_resp",
+            "direction": "out",
+            "width": 2
+          },
+          {
+            "name": "s_axi_r_last",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "s_axi_r_id",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "m_axi_aw_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "m_axi_aw_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "m_axi_aw_id",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "m_axi_aw_addr",
+            "direction": "out",
+            "width": 28
+          },
+          {
+            "name": "m_axi_aw_len",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "m_axi_aw_size",
+            "direction": "out",
+            "width": 3
+          },
+          {
+            "name": "m_axi_aw_burst",
+            "direction": "out",
+            "width": 2
+          },
+          {
+            "name": "m_axi_w_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "m_axi_w_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "m_axi_w_data",
+            "direction": "out",
+            "width": 1024
+          },
+          {
+            "name": "m_axi_w_strb",
+            "direction": "out",
+            "width": 128
+          },
+          {
+            "name": "m_axi_w_last",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "m_axi_b_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "m_axi_b_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "m_axi_b_resp",
+            "direction": "in",
+            "width": 2
+          },
+          {
+            "name": "m_axi_b_id",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "m_axi_ar_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "m_axi_ar_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "m_axi_ar_id",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "m_axi_ar_addr",
+            "direction": "out",
+            "width": 28
+          },
+          {
+            "name": "m_axi_ar_len",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "m_axi_ar_size",
+            "direction": "out",
+            "width": 3
+          },
+          {
+            "name": "m_axi_ar_burst",
+            "direction": "out",
+            "width": 2
+          },
+          {
+            "name": "m_axi_r_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "m_axi_r_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "m_axi_r_data",
+            "direction": "in",
+            "width": 1024
+          },
+          {
+            "name": "m_axi_r_resp",
+            "direction": "in",
+            "width": 2
+          },
+          {
+            "name": "m_axi_r_last",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "m_axi_r_id",
+            "direction": "in",
+            "width": 8
+          }
+        ],
+        "parameters": [
+          {
+            "name": "BEAT_PER_LINE",
+            "default": 8
+          },
+          {
+            "name": "BRIDGE_DATA_WIDTH",
+            "default": 128
+          },
+          {
+            "name": "VIP_DATA_WIDTH",
+            "default": 1024
+          },
+          {
+            "name": "BRIDGE_BURST_LEN",
+            "default": 7,
+            "note": "8 beats x 128b"
+          },
+          {
+            "name": "BRIDGE_BURST_SIZE",
+            "default": 4,
+            "note": "16B/beat"
+          },
+          {
+            "name": "VIP_BURST_LEN",
+            "default": 0,
+            "note": "single beat"
+          },
+          {
+            "name": "VIP_BURST_SIZE",
+            "default": 7,
+            "note": "128B/beat; VIP functionally ignores but driven for AXI checker"
+          },
+          {
+            "name": "ID_WIDTH",
+            "default": 8
+          },
+          {
+            "name": "BRIDGE_ADDR_WIDTH",
+            "default": 48
+          },
+          {
+            "name": "VIP_ADDR_WIDTH",
+            "default": 28
+          }
+        ],
+        "bundles": [
+          {
+            "name": "s_axi",
+            "protocol": "AXI5",
+            "role": "subordinate",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "data_width": 128,
+            "addr_width": 48,
+            "id_width": 8,
+            "len_width": 8,
+            "size_width": 3,
+            "clock": "mem_clk",
+            "reset": "mem_rst_n",
+            "direction_note": "Fix 3 (AMB-04): bridge side (len=7, size=4, 128b beat); comes from hipi_endpoint_memory.axi5_to_proxy"
+          },
+          {
+            "name": "m_axi",
+            "protocol": "AXI5",
+            "role": "manager",
+            "channels": [
+              "AW",
+              "W",
+              "B",
+              "AR",
+              "R"
+            ],
+            "data_width": 1024,
+            "strb_width": 128,
+            "addr_width": 28,
+            "id_width": 8,
+            "len_width": 8,
+            "size_width": 3,
+            "clock": "mem_clk",
+            "reset": "mem_rst_n",
+            "direction_note": "VIP side (len=0, size=7, 1024b single beat); drives DRAM_AXI_VIP"
+          }
+        ]
+      },
+      "fsm_ref": "fsm/bridge_outstanding_tracker_fsm.md",
+      "datapath_ref": "datapath/write_path.md"
+    },
+    {
+      "name": "DRAM_AXI_VIP",
+      "reuse": "frozen-rtl",
+      "frozen_path": "designs/chiplet/rtl/dram/DRAM_AXI_VIP.sv",
+      "interface": {
+        "ports": [
+          {
+            "name": "clk",
+            "direction": "in",
+            "width": 1,
+            "clock": "mem_clk"
+          },
+          {
+            "name": "rst_n",
+            "direction": "in",
+            "width": 1,
+            "reset": "mem_rst_n"
+          },
+          {
+            "name": "aw_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "aw_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "aw_addr",
+            "direction": "in",
+            "width": 28
+          },
+          {
+            "name": "aw_id",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "aw_len",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "aw_size",
+            "direction": "in",
+            "width": 3
+          },
+          {
+            "name": "aw_burst",
+            "direction": "in",
+            "width": 2
+          },
+          {
+            "name": "w_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "w_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "w_data",
+            "direction": "in",
+            "width": 1024
+          },
+          {
+            "name": "w_strb",
+            "direction": "in",
+            "width": 128
+          },
+          {
+            "name": "w_last",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "b_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "b_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "b_resp",
+            "direction": "out",
+            "width": 2
+          },
+          {
+            "name": "b_id",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "ar_valid",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "ar_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "ar_addr",
+            "direction": "in",
+            "width": 28
+          },
+          {
+            "name": "ar_id",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "ar_len",
+            "direction": "in",
+            "width": 8
+          },
+          {
+            "name": "ar_size",
+            "direction": "in",
+            "width": 3
+          },
+          {
+            "name": "ar_burst",
+            "direction": "in",
+            "width": 2
+          },
+          {
+            "name": "r_valid",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "r_ready",
+            "direction": "in",
+            "width": 1
+          },
+          {
+            "name": "r_data",
+            "direction": "out",
+            "width": 1024
+          },
+          {
+            "name": "r_resp",
+            "direction": "out",
+            "width": 2
+          },
+          {
+            "name": "r_last",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "r_id",
+            "direction": "out",
+            "width": 8
+          },
+          {
+            "name": "mem_ready",
+            "direction": "out",
+            "width": 1
+          },
+          {
+            "name": "mem_usage",
+            "direction": "out",
+            "width": 32
+          }
+        ],
+        "parameters": [
+          {
+            "name": "DATA_WIDTH",
+            "default": 1024
+          },
+          {
+            "name": "STRB_WIDTH",
+            "default": 128
+          },
+          {
+            "name": "ID_WIDTH",
+            "default": 8
+          },
+          {
+            "name": "MEM_SIZE_B",
+            "default": 268435456
+          },
+          {
+            "name": "READ_LATENCY",
+            "default": 50
+          },
+          {
+            "name": "WRITE_LATENCY",
+            "default": 20
+          },
+          {
+            "name": "BURST_MAX",
+            "default": 256
+          }
+        ]
+      },
+      "note": "FROZEN. bba-guru-rtl MUST instantiate this as a black box inside memory_proxy_model."
+    }
+  ],
+  "clock_domains": [
+    {
+      "name": "core_clk",
+      "freq_mhz": 1000,
+      "source": "on-die PLL (host_clk multiplied, decision Q1)"
+    },
+    {
+      "name": "hipi_logic_clk",
+      "freq_mhz": 2000,
+      "source": "on-die PLL (PRD D-02)"
+    },
+    {
+      "name": "hipi_sb_clk",
+      "freq_mhz": 100,
+      "source": "independent divider"
+    },
+    {
+      "name": "mem_clk",
+      "freq_mhz": 1000,
+      "source": "independent divider (same freq as core_clk, different phase)"
+    },
+    {
+      "name": "csr_clk",
+      "freq_mhz": 500,
+      "source": "host_clk divided"
+    },
+    {
+      "name": "host_clk",
+      "freq_mhz": 500,
+      "source": "off-chip behavioral"
+    }
+  ],
+  "reset_domains": [
+    "core_rst_n",
+    "hipi_rst_n",
+    "hipi_sb_rst_n",
+    "mem_rst_n",
+    "csr_rst_n",
+    "por_n"
+  ],
+  "io_timing": {
+    "inputs": [
+      {
+        "name": "host_clk",
+        "clock": "host_clk",
+        "width": 1
+      },
+      {
+        "name": "core_clk_p/n",
+        "differential": true
+      },
+      {
+        "name": "hipi_clk_p/n",
+        "differential": true
+      },
+      {
+        "name": "por_n",
+        "async": true,
+        "active": "low"
+      },
+      {
+        "name": "jtag_tck",
+        "clock": "hipi_sb_clk"
+      },
+      {
+        "name": "jtag_tms/tdi/trst_n"
+      },
+      {
+        "name": "io_host_req_* (passthrough to GPU)"
+      },
+      {
+        "name": "hipi_rx_p/n[71:0]",
+        "clock": "hipi_logic_clk"
+      },
+      {
+        "name": "hipi_sideband_*",
+        "clock": "hipi_sb_clk"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "jtag_tdo",
+        "clock": "hipi_sb_clk"
+      },
+      {
+        "name": "io_host_rsp_*"
+      },
+      {
+        "name": "hipi_tx_p/n[71:0]",
+        "clock": "hipi_logic_clk"
+      },
+      {
+        "name": "irq_link_fatal",
+        "clock": "host_clk",
+        "sticky": true
+      },
+      {
+        "name": "irq_link_degraded",
+        "clock": "host_clk"
+      },
+      {
+        "name": "irq_bridge_error",
+        "clock": "host_clk"
+      },
+      {
+        "name": "irq_mem_ecc",
+        "clock": "host_clk"
+      },
+      {
+        "name": "irq_security_fault",
+        "clock": "host_clk"
+      },
+      {
+        "name": "io_status_link_state[2:0]",
+        "clock": "host_clk"
+      }
+    ]
+  },
+  "io_ring": [
+    {
+      "side": "N",
+      "pads": [
+        "host_clk",
+        "por_n",
+        "jtag_tck",
+        "jtag_tms",
+        "jtag_tdi",
+        "jtag_trst_n",
+        "jtag_tdo",
+        "io_host_req_*",
+        "io_host_rsp_*",
+        "host_csr_*",
+        "irq_link_fatal",
+        "irq_link_degraded",
+        "irq_bridge_error",
+        "irq_mem_ecc",
+        "irq_security_fault",
+        "io_status_link_state"
+      ]
+    },
+    {
+      "side": "S",
+      "pads": [
+        "hipi_tx_p[71:0]",
+        "hipi_tx_n[71:0]",
+        "hipi_rx_p[71:0]",
+        "hipi_rx_n[71:0]",
+        "hipi_sideband_*",
+        "hipi_clk_p",
+        "hipi_clk_n"
+      ]
+    },
+    {
+      "side": "E",
+      "pads": [
+        "core_clk_p",
+        "core_clk_n",
+        "PLL_analog_ref",
+        "test_mode",
+        "scan_en",
+        "scan_in",
+        "scan_out",
+        "bist_start",
+        "bist_done",
+        "bist_pass",
+        "lbist_signature[31:0]"
+      ]
+    },
+    {
+      "side": "W",
+      "pads": [
+        "VDD",
+        "GND",
+        "io_inst_cnt_0[31:0]",
+        "io_inst_cnt_1[31:0]",
+        "spare_gpio"
+      ]
+    }
+  ],
+  "clock_plan": {
+    "summary": "core_clk 1 GHz full-chiplet; hipi_logic_clk 2 GHz HIPI region; hipi_sb_clk 100 MHz always-on for sideband/JTAG; mem_clk 1 GHz memory chiplet; csr_clk 500 MHz control plane; host_clk 500 MHz off-chip.",
+    "pll_modules": [
+      "on-die PLL x2 (core_clk, hipi_logic_clk)"
+    ],
+    "gating": "control_plane_master.cgpu_clk_en / bridge_clk_en / hipi_clk_en / mem_clk_en",
+    "low_power_states": [
+      "HIPI U0/U1/U2 (link layer); hipi_sb_clk must remain alive"
+    ]
+  },
+  "pad_list": [],
+  "cdc_waivers": [
+    {
+      "from_clk": "core_clk",
+      "to_clk": "hipi_logic_clk",
+      "signal": "bridge AXI5 5-channel + CSR config (FEAS-04 crossing #1, compute side)",
+      "justification": "async FIFO via wiki/cbb/fifo-buffer/sync-fifo.md (ready/valid); M04 hipi_protocol_layer input side"
+    },
+    {
+      "from_clk": "hipi_logic_clk (compute)",
+      "to_clk": "hipi_logic_clk (memory)",
+      "signal": "D2D bumps (72-lane) (FEAS-04 crossing #2)",
+      "justification": "D2D bumps are a PHY-level crossing isolated by M05 elec_phy_model + PHY CDR; not RTL CDC"
+    },
+    {
+      "from_clk": "hipi_logic_clk",
+      "to_clk": "mem_clk",
+      "signal": "M11 AXI5 master -> M12 AXI slave (FEAS-04 crossing #3, memory side)",
+      "justification": "async FIFO (sync-fifo) inside M12 input side; replaces wrong 'HIPI link itself isolates CDC' waiver"
+    },
+    {
+      "from_clk": "core_clk",
+      "to_clk": "hipi_sb_clk",
+      "signal": "link_state, irq_link, debug trigger, boot_fsm_state[3:0]",
+      "justification": "2ff-sync for 1-bit; 4-entry handshake for multi-bit (boot_fsm_state)"
+    },
+    {
+      "from_clk": "core_clk",
+      "to_clk": "csr_clk",
+      "signal": "host_csr -> bridge CSR",
+      "justification": "async FIFO (sync-fifo)"
+    },
+    {
+      "from_clk": "host_clk",
+      "to_clk": "core_clk",
+      "signal": "io_host_req/rsp, host_csr, irq aggregation",
+      "justification": "async FIFO (data) + 2ff-sync (1-bit valid/ready)"
+    },
+    {
+      "from_clk": "host_clk",
+      "to_clk": "hipi_sb_clk",
+      "signal": "boot_fsm_state[3:0] CSR visibility (CON-07 fix: was false_path, now explicit CDC)",
+      "justification": "2ff-sync via 4-entry handshake"
+    },
+    {
+      "from_clk": "hipi_logic_clk",
+      "to_clk": "hipi_sb_clk",
+      "signal": "sideband <-> data link control bits",
+      "justification": "2ff-sync"
+    }
+  ],
+  "path_exceptions": [
+    {
+      "type": "false_path",
+      "from": "csr_clk -> sync-fifo internal",
+      "to": "core_clk"
+    },
+    {
+      "type": "false_path",
+      "from": "jtag_tck",
+      "to": "any functional clock"
+    },
+    {
+      "type": "multicycle",
+      "from": "hipi training pattern (M05 SEND_PATTERN)",
+      "to": "M04c deskew",
+      "cycles": 2
+    },
+    {
+      "type": "false_path",
+      "from": "io_host_req_bits_* (via sync-fifo)",
+      "to": "GPU"
+    }
+  ],
+  "area_budget_um2": 20000000,
+  "power_budget_mw": 30000,
+  "kpi_targets": {
+    "core_freq_mhz": 1000,
+    "hipi_logic_phy_freq_mhz": 2000,
+    "local_mem_peak_bw_gbs": 128,
+    "bridge_utilization_min_pct": 60,
+    "bridge_utilization_definition": "AMB-01 fix: (sustained GPU.io_out_a_0_valid==1 cycles where tl_a_ready==1) / total cycles in 10k-cycle window, excluding boot_fsm_state != S8 RUN; microbench: 50% IFetch @32B + 50% data load/store @128B, random source IDs",
+    "bridge_utilization_test": "L3-006 bridge_utilization_mixed",
+    "d2d_ber_max": 1e-15,
+    "d2d_ber_note": "AMB-02: actual BER derived analytically from CRC-9 polynomial distance; Phase 2 hardware-in-loop"
+  },
+  "frozen_rtl_blackbox": [
+    "designs/chiplet/rtl/gpgpu/top/GPU.sv",
+    "designs/chiplet/rtl/gpgpu/top/SM_wrapper.sv",
+    "designs/chiplet/rtl/gpgpu/L2cache/Scheduler.sv",
+    "designs/chiplet/rtl/gpgpu/L2cache/SourceA.sv",
+    "designs/chiplet/rtl/dram/DRAM_AXI_VIP.sv"
+  ],
+  "directive_to_rtl_guru": [
+    "DO NOT regenerate frozen modules (GPU, SM_wrapper, Scheduler, SourceA, DRAM_AXI_VIP). Instantiate as black box.",
+    "PAIF_WIDTH must be a top-level parameter (default 768); do NOT hardcode 768 anywhere.",
+    "All cdc_waivers crossings MUST instantiate wiki/cbb/fifo-buffer/sync-fifo.md or 2ff-sync; bb-check-cdc enforces. Phase-1 behavioral HIPI is NOT a CDC isolator (FEAS-04 fix).",
+    "memory_d2d_bridge ports MUST align with GPU.sv:82-131 strictly (no rename, no resize). Direction convention: bridge module's own perspective per mas.md \u00a72.3 (CON-01 fix): tl_a_ready out, tl_a_* in, tl_d_ready in, tl_d_valid/opcode/size/source/data/param out.",
+    "memory_proxy_model MUST wrap DRAM_AXI_VIP (M12 instantiates M13), do NOT rewrite the VIP.",
+    "Bridge MUST include assertion: tl_a_ready==0 within 4 core_clk cycles when LINK_STATE != READY (FEAS-05 fix; was 16 cycles in Iter2; see mas.md \u00a75.8 link_down_and_timeout_policy).",
+    "Bridge M03g bridge_error_mapper MUST implement the mas.md \u00a75.7 bridge_error_policy; BRIDGE_ERROR_STATUS (sticky, W1C) is the host-visible source of truth. The frozen GPU does NOT decode tl_d_param as a transaction-error flag, so a D beat with tl_d_param[0]=1 is permitted ONLY as poison/completion-only (release source_id slot) and MUST be accompanied by a sticky BRIDGE_ERROR_STATUS bit. The bridge MUST NOT silently emit tl_d_param=0 (AccessAck-success) for any transaction that triggered a sticky error.",
+    "M12a axi_burst_reshape MUST convert bridge 8x128b AXI5 burst (len=7, size=4) <-> proxy 1x1024b single beat (len=0, size=7); do NOT implement any aw_size 7<->5 fixup (FEAS-01/CON-02 fix). cfg_axsize_fixup_en and R-03 are DELETED.",
+    "Bridge MUST implement combinational tl_size_to_axi_size() per mas.md \u00a75.2 with documented boundary behavior (CON-03 fix).",
+    "Bridge MUST satisfy invariant SRC_ID_TABLE_DEPTH == OUTSTANDING_CAP <= ARQ_DEPTH; M03b alloc -> M03f reserve order, M03f release -> M03b release order (CON-04 fix).",
+    "M03b source_id_table MUST be implemented as 2-stage pipeline F2a/F2b (FEAS-02 fix).",
+    "GPU (M02) internals are NOT scan-covered in Phase 1 (COV-02 fix); functional correctness via L0-M13-* scoreboard + microbench."
+  ],
+  "risk_register": [
+    {
+      "id": "R-06",
+      "severity": "high",
+      "title": "2 GHz HIPI logic-PHY timing risk",
+      "description": "2 GHz logic-PHY on ASAP7 has no pre-synthesis path-depth justification. PAIF/CRC pipeline depth not committed. Fix 4 (Iter3) parameterized so RTL rewrite is not required when fallback triggers.",
+      "fallback_plan": "Three options if 2 GHz synthesis fails: (a) increase PAIF_PIPE_STAGES from 4 to 6-8 (parameterized, no RTL rewrite); (b) lower HIPI_LINK_FREQ_MHZ from 2000 to 1000 with DDR double-rate sampling; (c) widen HIPI_LANE_COUNT from 72 to 144 (requires IO ring re-plan).",
+      "parameters_enabling_fallback": [
+        "PAIF_PIPE_STAGES",
+        "HIPI_LINK_FREQ_MHZ",
+        "HIPI_LANE_COUNT",
+        "CRC_PIPE_STAGES"
+      ],
+      "owner_stage": "synthesis",
+      "resolved_by_iteration": null
+    }
+  ],
+  "bridge_error_policy": {
+    "scope": "memory_d2d_bridge (M03) and proxy_model (M12) error aggregation",
+    "frozen_gpu_decodes_tl_d_param_as_error": false,
+    "source_of_truth": "BRIDGE_ERROR_STATUS CSR (sticky, W1C)",
+    "categories": [
+      {
+        "id": "BRIDGE_DECODE",
+        "csr_bit": 0,
+        "irq": "irq_bridge_error",
+        "blocks_new_tl_a": true,
+        "description": "address/window violation, source_id table full, size mismatch"
+      },
+      {
+        "id": "BRIDGE_TIMEOUT",
+        "csr_bit": 1,
+        "irq": "irq_bridge_error",
+        "blocks_new_tl_a": true,
+        "description": "outstanding entry exceeds TIMEOUT_CYCLES"
+      },
+      {
+        "id": "HIPI_LINK_ERROR",
+        "csr_bit": 2,
+        "irq": "irq_link_fatal",
+        "blocks_new_tl_a": true,
+        "description": "LINK_STATE==ERROR or remote_presence=0 mid-tx"
+      },
+      {
+        "id": "MEM_ECC_FATAL",
+        "csr_bit": 3,
+        "irq": "irq_mem_ecc",
+        "blocks_new_tl_a": true,
+        "description": "M12 irq_mem_ecc_fatal raised"
+      },
+      {
+        "id": "SECURITY_FAULT",
+        "csr_bit": 4,
+        "irq": "irq_security_fault",
+        "blocks_new_tl_a": true,
+        "description": "Fix 5b: tl_a_address outside WIN_BASE..WIN_BASE+WIN_LIMIT and opcode in {Get, PutFull, PutPartial, Arithmetic, Logical}; bridge detects as decode-bounds violation and emits sticky bit"
+      }
+    ],
+    "tl_a_block_cycles_after_fatal": 4,
+    "tl_d_param_poison_semantics": "tl_d_param[0]=1 on a D beat means 'release source_id slot only'; it is NOT a GPU-decodable error. Every poison D beat must be accompanied by a set bit in BRIDGE_ERROR_STATUS.",
+    "no_silent_success_on_error": true,
+    "tests": [
+      "L0-M03-011",
+      "L0-M03-012",
+      "L3-007"
+    ]
+  },
+  "link_down_policy": {
+    "source_id_freeze_cycles_after_link_down": 1,
+    "tl_a_ready_deassert_cycles_after_link_down": 4,
+    "max_retry_per_outstanding": 2,
+    "link_recovery_timeout_cycles": 1024,
+    "timeout_formula": "TIMEOUT_CYCLES >= 2 * (HIPI_RTT_CYCLES + MEM_READ_LATENCY_CYCLES + ARQ_REPLAY_DEPTH * ARQ_RTT_CYCLES) * 1.25",
+    "timeout_formula_example": "HIPI_RTT=8, MEM_READ_LATENCY=50, ARQ_REPLAY_DEPTH=2, ARQ_RTT=4 -> TIMEOUT_CYCLES >= 2 * (8 + 50 + 2*4) * 1.25 = 165; current default 4096 is conservative (room for thermal throttle stall). DO NOT reduce below 256.",
+    "per_category_disposition": {
+      "BRIDGE_DECODE": "fatal-halt + poison D, no retry",
+      "SECURITY_FAULT": "fatal-halt + poison D, no retry",
+      "BRIDGE_TIMEOUT": "retry up to MAX_RETRY=2, then fatal-halt + poison D",
+      "HIPI_LINK_ERROR": "drain if possible; wait link_recovery_timeout; else fatal-halt + poison D",
+      "MEM_ECC_FATAL": "fatal-halt + poison D, no retry"
+    },
+    "tests": [
+      "L4-007",
+      "L4-008"
+    ]
+  },
+  "register_blocks": [
+    {
+      "block": "hipi_csr",
+      "owner_module": "hipi_endpoint_compute / hipi_endpoint_memory",
+      "base_global": "0xFF00_0000_4000",
+      "base_local": "0x4000",
+      "registers": [
+        {
+          "offset": "0x00",
+          "name": "LINK_STATE",
+          "width": 3,
+          "access": "RO",
+          "reset": 0,
+          "clock": "hipi_sb_clk",
+          "side_effects": "none",
+          "description": "0=DOWN 1=TRAINING 2=READY 3=DEGRADED 4=ERROR"
+        },
+        {
+          "offset": "0x04",
+          "name": "LINK_CTRL",
+          "width": 4,
+          "access": "RW",
+          "reset": 0,
+          "clock": "hipi_sb_clk",
+          "side_effects": "bit0=train_req starts retrain; bit1=link_reset sticky link FSM reset; bit2=fallback_enable allow DDR double-rate per R-06",
+          "description": "Link control sticky bits"
+        },
+        {
+          "offset": "0x08",
+          "name": "TRAINING_STATUS",
+          "width": 16,
+          "access": "RO",
+          "reset": 0,
+          "clock": "hipi_sb_clk",
+          "side_effects": "none",
+          "description": "per-lane training status bitmap"
+        },
+        {
+          "offset": "0x0C",
+          "name": "LINK_ERROR_COUNTER",
+          "width": 16,
+          "access": "RC",
+          "reset": 0,
+          "clock": "hipi_sb_clk",
+          "side_effects": "RO saturating counter of CRC-9 failures; write-any-to-clear",
+          "description": "saturating counter of CRC-9 failures; saturates at width-1; write-any-to-clear resets to 0"
+        }
+      ]
+    },
+    {
+      "block": "bridge_csr",
+      "owner_module": "memory_d2d_bridge",
+      "base_global": "0xFF00_0000_8000",
+      "base_local": "0x5000",
+      "registers": [
+        {
+          "offset": "0x00",
+          "name": "WIN_BASE",
+          "width": 48,
+          "access": "RW",
+          "reset": "0xFD00_0000_0000",
+          "clock": "csr_clk",
+          "side_effects": "none",
+          "description": "base of local window"
+        },
+        {
+          "offset": "0x08",
+          "name": "WIN_LIMIT",
+          "width": 32,
+          "access": "RW",
+          "reset": "0x0001_0000",
+          "clock": "csr_clk",
+          "side_effects": "none",
+          "description": "size of local window in bytes"
+        },
+        {
+          "offset": "0x10",
+          "name": "SRC_ID_TABLE_DEPTH",
+          "width": 8,
+          "access": "RO",
+          "reset": 32,
+          "clock": "csr_clk",
+          "side_effects": "none",
+          "description": "must == parameter SRC_ID_TABLE_DEPTH (CON-04 invariant)"
+        },
+        {
+          "offset": "0x14",
+          "name": "TIMEOUT_CYCLES",
+          "width": 32,
+          "access": "RW",
+          "reset": 4096,
+          "clock": "csr_clk",
+          "side_effects": "none",
+          "description": "per-outstanding-entry timeout threshold; formula in \u00a75.8"
+        },
+        {
+          "offset": "0x18",
+          "name": "BRIDGE_ERROR_STATUS",
+          "width": 5,
+          "access": "RW1C",
+          "reset": 0,
+          "clock": "csr_clk",
+          "side_effects": "W1C clears sticky bit only after underlying condition is gone. Bit values: 0=BRIDGE_DECODE, 1=BRIDGE_TIMEOUT, 2=HIPI_LINK_ERROR, 3=MEM_ECC_FATAL, 4=SECURITY_FAULT (Fix 5b)",
+          "description": "sticky host-visible error aggregation"
+        },
+        {
+          "offset": "0x1C",
+          "name": "IRQ_BRIDGE_ERROR",
+          "width": 1,
+          "access": "RO",
+          "reset": 0,
+          "clock": "csr_clk",
+          "side_effects": "none",
+          "description": "aggregated irq_bridge_error enable/status mirror"
+        }
+      ]
+    },
+    {
+      "block": "proxy_csr",
+      "owner_module": "memory_proxy_model",
+      "base_global": "0xFF00_0000_C000",
+      "base_local": "0x6000",
+      "registers": [
+        {
+          "offset": "0x00",
+          "name": "CFG_READ_LATENCY",
+          "width": 16,
+          "access": "RW",
+          "reset": 50,
+          "clock": "mem_clk",
+          "side_effects": "none",
+          "description": "AXI R valid latency in mem_clk cycles"
+        },
+        {
+          "offset": "0x04",
+          "name": "CFG_WRITE_LATENCY",
+          "width": 16,
+          "access": "RW",
+          "reset": 20,
+          "clock": "mem_clk",
+          "side_effects": "none",
+          "description": "AXI B valid latency in mem_clk cycles"
+        },
+        {
+          "offset": "0x08",
+          "name": "CFG_ECC_ENABLE",
+          "width": 1,
+          "access": "RW",
+          "reset": 1,
+          "clock": "mem_clk",
+          "side_effects": "toggles ECC single-bit correction; double-bit raises irq_mem_ecc_fatal",
+          "description": "ECC enable"
+        },
+        {
+          "offset": "0x0C",
+          "name": "CFG_THERMAL_THROTTLE_PCT",
+          "width": 7,
+          "access": "RW",
+          "reset": 0,
+          "clock": "mem_clk",
+          "side_effects": "every 100-cycle window, gate s_axi_r_ready and s_axi_aw_ready for N cycles where N=cfg_thermal_throttle_pct (AMB-03 fix)",
+          "description": "thermal throttle duty cycle percent"
+        },
+        {
+          "offset": "0x10",
+          "name": "MEM_ECC_ERROR_COUNTER",
+          "width": 16,
+          "access": "RC",
+          "reset": 0,
+          "clock": "mem_clk",
+          "side_effects": "RO saturating single+double ECC event counter; write-any-to-clear",
+          "description": "ECC event counter"
+        }
+      ]
+    },
+    {
+      "block": "debug_dfx",
+      "owner_module": "debug_dfx_plane",
+      "base_global": "0xFD00_0000_0000",
+      "base_local": "0xFD00_0000",
+      "registers": [
+        {
+          "offset": "0x00",
+          "name": "DEBUG_LOCK",
+          "width": 32,
+          "access": "RW",
+          "reset": 0,
+          "clock": "hipi_sb_clk",
+          "side_effects": "write 0xDEADBEEF to unlock; any other value blocks ERR_INJECT_* and TRACE_* writes",
+          "description": "Fix 5a: debug lock token; production-safe default locked"
+        },
+        {
+          "offset": "0x04",
+          "name": "TRACE_CTRL",
+          "width": 4,
+          "access": "RW",
+          "reset": 0,
+          "clock": "hipi_sb_clk",
+          "side_effects": "bit0=trace_enable, bit1=trigger_on_irq, bit2=trigger_on_link_error, bit3=circular_mode",
+          "description": "trace buffer control"
+        },
+        {
+          "offset": "0x08",
+          "name": "TRACE_STATUS",
+          "width": 16,
+          "access": "RO",
+          "reset": 0,
+          "clock": "hipi_sb_clk",
+          "side_effects": "none",
+          "description": "bits[15:0]=entries_written in 4 KB trace FIFO"
+        },
+        {
+          "offset": "0x0C",
+          "name": "ERR_INJECT_CTRL",
+          "width": 8,
+          "access": "RW",
+          "reset": 0,
+          "clock": "hipi_sb_clk",
+          "side_effects": "bit0=err_inj_crc, bit1=err_inj_ecc_single, bit2=err_inj_ecc_double, bit3=err_inj_arq_drop, bit4=err_inj_mem_ecc; writing bit triggers one event",
+          "description": "error injection strobes; gated by DEBUG_LOCK"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "path": "../spec/idea/parsed_idea.json",
+      "sha256": "90ef82805e1995d58c187ed072f452056a395c97f6b8e2fb52d36bffdc93de8c"
+    },
+    {
+      "path": "../spec/PRD/PRD.md",
+      "sha256": "dab01dfa560dc942fbf09e73705a0726c96a3a9abc6ad48304e4a08dcc8d2092"
+    },
+    {
+      "path": "../spec/PRD/initial-overall-architecture.md",
+      "sha256": "d1a38a22c3297180e58b4e87f2780bea20580b88f1ca89a0943a551b502d3026"
+    },
+    {
+      "path": "../spec/ARCH/arch_doc.md",
+      "sha256": "b92d03b5b48a02bff02632f265d2150c2f9baf8d50afb9d410d2e4485c3d4985"
+    },
+    {
+      "path": "../spec/ARCH/data_flow.md",
+      "sha256": "ae3c3d998e9aab62b260ec395c9e7524a6637b5ac8cc3a59a6f316bed7fc8c54"
+    },
+    {
+      "path": "../spec/ARCH/workflow.md",
+      "sha256": "5ff71ef53d401409e803d1cad737f068132bf9d2daccbe73b3a89c3e94010b41"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "mas.md",
+      "sha256": "5ac53698480c09c856689e2d23545165f6246f869e36dd829be71c31050632fe"
+    },
+    {
+      "path": "mas.json",
+      "sha256": "2807e29893351d1dd2aa708ecd78fad1dc56744cfa36274c49d01e30aa7c4a8c"
+    },
+    {
+      "path": "module_tree.md",
+      "sha256": "d19d80e58c963cb870fe2c652ab190a104592bbba50a4e02f96c35a4f24dcdb2"
+    },
+    {
+      "path": "fsm/boot_fsm.md",
+      "sha256": "7fdd7e92862835be682fe9fac775c634545f7d5c95b4f51edbd9e896eefa667f"
+    },
+    {
+      "path": "fsm/hipi_link_fsm.md",
+      "sha256": "9cde34f056cb3b3d0feb59e824589059710760cba68587cc33d5d06981dd5c81"
+    },
+    {
+      "path": "fsm/bridge_outstanding_tracker_fsm.md",
+      "sha256": "a56b75b0c9799af17f5fa9cea184733a8896a6fa6e53d92d44896cc3d0e335c7"
+    },
+    {
+      "path": "fsm/source_id_table_alloc_fsm.md",
+      "sha256": "18e926dce29d2e7886b67cfb6e1513479c54302de8f4e63499655fa51ef992a7"
+    },
+    {
+      "path": "fsm/hipi_elec_phy_training_fsm.md",
+      "sha256": "d88b0280960e47304bbf2e1034e6450c71e70798b67aa0d12c1c33f3e38a36b8"
+    },
+    {
+      "path": "datapath/read_path.md",
+      "sha256": "af81f9eee1c567579d9461d5b6258aecf8676ee8f2a188e7b6a1a9aa571f149a"
+    },
+    {
+      "path": "datapath/write_path.md",
+      "sha256": "b5dacaac59399bfcfeec1651f4607467e6600a1e0b7660b4aee07a4f4d2c2099"
+    },
+    {
+      "path": "datapath/csr_control_plane.md",
+      "sha256": "cf50e898c4ba0c85af1c5b505063351d4cd684b31342480e49545da3733a84b2"
+    },
+    {
+      "path": "verif_plan_seed.md",
+      "sha256": "746bf430d7d04afac7cd222be257ef01c7aaf05a82a9e5a338e555d9c8a216d5"
+    },
+    {
+      "path": "dft_plan_seed.md",
+      "sha256": "4b4b0be275535098cf14b6f570edd49f194fa82ec9d810546e3cb1ec7e57cc93"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "status": "pass",
+  "candidate_bound": true,
+  "rtl_candidate_id": "RTL-C-0021",
+  "candidate_digest": "d-7aeed6c667c25b6d7d5fa645",
+  "plan_id": "b7b98c401eaf1e9bbd2f2786fb2c155fca825d47512a8a00fbff2a4ce8556b23",
+  "checks": {
+    "requirements_total": 81,
+    "work_packages": 6,
+    "threshold_conflicts": 0,
+    "formal_debt_open": [
+      "G_BIND",
+      "P4_CREDIT",
+      "A_NO_MW2",
+      "A_NO_MW4",
+      "MR1"
+    ],
+    "sys_076_081_retraction_acknowledged": true,
+    "write_sets_disjoint": true
+  },
+  "thresholds_locked": {
+    "line": 90,
+    "branch": 80,
+    "toggle": 70
+  },
+  "profile_id": "system-gpgpu-no-uvm",
+  "notes": [
+    "Sole delta vs RTL-C-0020 = M13 hipi_ctrl_cdc_bridge cbbdba65->9a62db73; M14/M15 unchanged"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "backend": "verilator",
+  "backend_version": "5.050",
+  "gcc_version": "gcc-toolset-13 g++ 13.2.1",
+  "build": {
+    "rc": 0,
+    "log": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/logs/",
+    "warnings_suppressed": [
+      "UNUSED","UNDRIVEN","WIDTHEXPAND","WIDTHTRUNC","SYNCASYNCNET",
+      "MULTIDRIVEN","IMPORTSTAR","TIMESCALEMOD","INITIALDLY"
+    ],
+    "warnings_fatal": []
+  },
+  "run": {
+    "rc": 0,
+    "test_id": "T_RST_SEQ_NORMAL",
+    "verdict": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "sim_time_fs": 545000000,
+    "markers_fired": [
+      "BB_TEST_BEGIN test_id=T_RST_SEQ_NORMAL seed=0 candidate=VER-C-7B25057F1306",
+      "BB_CHECK name=EPOCH_BROADCAST_FIRED status=PASS count=1",
+      "BB_CHECK name=SCOREBOARD_EPOCH_MONOTONE status=PASS count=1",
+      "BB_CHECK name=RST_SYS_RELEASED status=PASS count=1",
+      "BB_CHECK name=RST_HIPI_RELEASED status=PASS count=1",
+      "BB_CHECK name=RST_MEM_RELEASED status=PASS count=1",
+      "BB_CHECK name=RST_GPGPU_RELEASED status=PASS count=1",
+      "BB_CHECK name=SCOREBOARD_ORDER_SYS_BEFORE_HIPI status=PASS count=1",
+      "BB_CHECK name=SCOREBOARD_ORDER_HIPI_BEFORE_MEM status=PASS count=1",
+      "BB_CHECK name=SCOREBOARD_ORDER_MEM_BEFORE_GPGPU status=PASS count=1",
+      "BB_TEST_END verdict=PASS errors=0 warnings=0 sim_time_fs=545000000"
+    ],
+    "coverage_dat": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/work/coverage.dat"
+  },
+  "write_scope_respected": true,
+  "frozen_rtl_unmodified": true,
+  "status": "pass"
+}

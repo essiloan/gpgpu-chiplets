@@ -1,0 +1,13 @@
+{
+  "job_id": "job-link-sim",
+  "test_id": "WP-LINK-T002-M11-LIFECYCLE",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "seed": 0,
+  "timeout_s": 120,
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-LINK/obj_dir/tb_m11_lifecycle_fsm_sim"
+  ],
+  "covworkdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-link-sim"
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784662084",
+  "rtl_candidate_id": "RTL-C-0021",
+  "profile_id": "system-gpgpu-no-uvm",
+  "backend": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "gcc_toolset": "/opt/rh/gcc-toolset-13/enable (--timing -CFLAGS -fcoroutines)"
+  },
+  "timestamp": "2026-07-22T04:00:30",
+  "overall_status": "pass",
+  "results": [
+    {
+      "testbench": "tb_clk_rst_mgr",
+      "tb_file": "tb_clk_rst_mgr.sv",
+      "top": "tb_clk_rst_mgr",
+      "compile_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "test_begin_count": 6,
+        "test_begin_ids": [
+          "T-CLK-001",
+          "T-CLK-002",
+          "T-CLK-003",
+          "T-CLK-004",
+          "T-CLK-005",
+          "T-CLK-006"
+        ],
+        "check_count": 25,
+        "check_pass": 25,
+        "check_fail": 0,
+        "test_end_count": 6,
+        "test_end_verdicts": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "package_verdict": "PASS",
+        "verilator_run_complete_seen": true,
+        "exit_rc": 0
+      },
+      "status": "pass",
+      "tb_sha256": "2b23456aec0c67761b5a619b16c58447c23e96e40deeb4fb3264e0d241e05707",
+      "coverage": {
+        "coverage_available": true,
+        "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work/cov_tb_clk_rst_mgr/coverage.dat",
+        "metrics": {},
+        "summary_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/logs/cov_tb_clk_rst_mgr.txt"
+      }
+    },
+    {
+      "testbench": "tb_cdc_gpgpu_mem",
+      "tb_file": "tb_cdc_gpgpu_mem.sv",
+      "top": "tb_cdc_gpgpu_mem",
+      "compile_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "test_begin_count": 5,
+        "test_begin_ids": [
+          "T-CDC-001",
+          "T-CDC-002",
+          "T-CDC-003",
+          "T-CDC-004",
+          "T-CDC-005"
+        ],
+        "check_count": 24,
+        "check_pass": 24,
+        "check_fail": 0,
+        "test_end_count": 5,
+        "test_end_verdicts": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "package_verdict": "PASS",
+        "verilator_run_complete_seen": true,
+        "exit_rc": 0
+      },
+      "status": "pass",
+      "tb_sha256": "1e964ed6aedd7131ccab455f5890f41d021c305570a1b386c3f455be11af73d5",
+      "coverage": {
+        "coverage_available": true,
+        "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work/cov_tb_cdc_gpgpu_mem/coverage.dat",
+        "metrics": {},
+        "summary_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/logs/cov_tb_cdc_gpgpu_mem.txt"
+      }
+    },
+    {
+      "testbench": "tb_cdc_hipi_mem",
+      "tb_file": "tb_cdc_hipi_mem.sv",
+      "top": "tb_cdc_hipi_mem",
+      "compile_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "test_begin_count": 4,
+        "test_begin_ids": [
+          "T-HCM-001",
+          "T-HCM-002",
+          "T-HCM-003",
+          "T-HCM-004"
+        ],
+        "check_count": 8,
+        "check_pass": 8,
+        "check_fail": 0,
+        "test_end_count": 4,
+        "test_end_verdicts": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "package_verdict": "PASS",
+        "verilator_run_complete_seen": true,
+        "exit_rc": 0
+      },
+      "status": "pass",
+      "tb_sha256": "d90fa767bcee3bc554bb510ee7a69b8453e541e1febc8de819fc14b1fd66f48f",
+      "coverage": {
+        "coverage_available": true,
+        "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work/cov_tb_cdc_hipi_mem/coverage.dat",
+        "metrics": {},
+        "summary_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/logs/cov_tb_cdc_hipi_mem.txt"
+      }
+    },
+    {
+      "testbench": "tb_cdc_hipi_ctrl",
+      "tb_file": "tb_cdc_hipi_ctrl.sv",
+      "top": "tb_cdc_hipi_ctrl",
+      "compile_rc": 0,
+      "sim_rc": 0,
+      "markers": {
+        "test_begin_count": 4,
+        "test_begin_ids": [
+          "T-HCC-001",
+          "T-HCC-002",
+          "T-HCC-003",
+          "T-HCC-004"
+        ],
+        "check_count": 16,
+        "check_pass": 16,
+        "check_fail": 0,
+        "test_end_count": 4,
+        "test_end_verdicts": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "package_verdict": "PASS",
+        "verilator_run_complete_seen": true,
+        "exit_rc": 0
+      },
+      "status": "pass",
+      "tb_sha256": "ce841a4e172268b285bbe65301fa1a6d95fa92036c57411c6429cbbaa506a820",
+      "coverage": {
+        "coverage_available": true,
+        "coverage_dat": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work/cov_tb_cdc_hipi_ctrl/coverage.dat",
+        "metrics": {},
+        "summary_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/logs/cov_tb_cdc_hipi_ctrl.txt"
+      }
+    }
+  ]
+}

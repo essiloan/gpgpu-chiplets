@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_per_point_partition",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-17T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0009",
+  "basis": "per-WP-sum (gen B; matches FINAL denominator_audit 907/1148/45636)",
+  "note": "Extends the run's 6-class toggle-only split to an 8-class MECE partition across ALL THREE metrics. Corrects the audit conflation: audit 'frozen_GPGPU' merged gpu_stub.sv(frozen)+gpgpu_subsystem_wrapper.sv(project wrapper); here split into class b vs class c. audit 'M14_product_control'=dram_stack_controller.sv is project-synth RTL (class a). audit 'M15_behavioral_model'=dram_stack_blackbox.sv -> class d product control (store_q.data/.check contribute 0 toggle pts).",
+  "class_descriptions": {
+    "a_project_owned_synth_rtl": "project-owned synthesizable RTL (M14 DRAM ctrl, M05 CSR, M04 sec, M02 clk/rst, M16 JTAG, CBB async-fifo/sync)",
+    "b_frozen_gpgpu_internals": "frozen GPGPU internals (gpu_stub.sv = frozen 285-file GPGPU boundary surface)",
+    "c_project_integration_wrappers": "project integration wrappers (M08 gpgpu_subsystem_wrapper, dram_subsystem_wrap)",
+    "d_m15_product_control": "M15 product control (dram_stack_blackbox control-plane: bb_state/refresh/lat/cmd/handshake/addr-bookkeeping; store_q.data/.check emit 0 toggle pts)",
+    "e_nonsynth_behavioral_tb_vip": "non-synthesizable behavioral / TB / VIP (8 tb_*.sv testbenches + std sim lib)",
+    "f_m11_partial_failclosed": "M11 partial fail-closed scope (hipi_endpoint.sv — HIPI datapath fail-closed until OI-HIPI-002/003/004 profile decided)",
+    "g_m17_m18_evidence_pending": "M17/M18 evidence-pending scope (dft_scan_mbist_controller.sv=M17; M18 wrapper not in this coverage DB)",
+    "h_elab_const_paramtrim_unreachable": "elaboration constants + parameter-trimmed + genuinely-unreachable — EMPTY: no point is PROVEN unreachable at merged-DB granularity; uncovered points remain in their owning class as observed-uncovered"
+  },
+  "metrics": {
+    "line": {
+      "classes": {
+        "a_project_owned_synth_rtl": {
+          "hits": 200,
+          "total": 253,
+          "pct": 79.1,
+          "files": [
+            "dram_stack_controller.sv",
+            "system_csr.sv",
+            "security_policy_agent.sv",
+            "clock_reset_manager.sv",
+            "jtag_tap_debug_gateway.sv",
+            "cbb_async_fifo_gray.sv",
+            "cbb_sync_2ff.sv"
+          ]
+        },
+        "b_frozen_gpgpu_internals": {
+          "hits": 78,
+          "total": 80,
+          "pct": 97.5,
+          "files": [
+            "gpu_stub.sv"
+          ]
+        },
+        "c_project_integration_wrappers": {
+          "hits": 88,
+          "total": 98,
+          "pct": 89.8,
+          "files": [
+            "gpgpu_subsystem_wrapper.sv",
+            "dram_subsystem_wrap.sv"
+          ]
+        },
+        "d_m15_product_control": {
+          "hits": 42,
+          "total": 74,
+          "pct": 56.8,
+          "files": [
+            "dram_stack_blackbox.sv"
+          ]
+        },
+        "e_nonsynth_behavioral_tb_vip": {
+          "hits": 217,
+          "total": 280,
+          "pct": 77.5,
+          "files": [
+            "tb_wp_sys_e2e_cov.sv",
+            "tb_wp_compute_cov.sv",
+            "tb_hipi_endpoint.sv",
+            "tb_system_csr.sv",
+            "tb_jtag_tap.sv",
+            "tb_security_policy.sv",
+            "tb_dft_lifecycle.sv",
+            "tb_clk_rst_mgr.sv",
+            "verilated_std.sv"
+          ]
+        },
+        "f_m11_partial_failclosed": {
+          "hits": 19,
+          "total": 32,
+          "pct": 59.4,
+          "files": [
+            "hipi_endpoint.sv"
+          ]
+        },
+        "g_m17_m18_evidence_pending": {
+          "hits": 62,
+          "total": 90,
+          "pct": 68.9,
+          "files": [
+            "dft_scan_mbist_controller.sv"
+          ]
+        },
+        "h_elab_const_paramtrim_unreachable": {
+          "hits": 0,
+          "total": 0,
+          "pct": null,
+          "files": []
+        }
+      },
+      "sum_hits": 706,
+      "sum_total": 907,
+      "global_hits": 706,
+      "global_total": 907,
+      "exact_partition": true,
+      "unassigned_residual": {
+        "hits": 0,
+        "total": 0
+      }
+    },
+    "branch": {
+      "classes": {
+        "a_project_owned_synth_rtl": {
+          "hits": 252,
+          "total": 336,
+          "pct": 75.0,
+          "files": [
+            "dram_stack_controller.sv",
+            "system_csr.sv",
+            "security_policy_agent.sv",
+            "clock_reset_manager.sv",
+            "jtag_tap_debug_gateway.sv",
+            "cbb_async_fifo_gray.sv",
+            "cbb_sync_2ff.sv"
+          ]
+        },
+        "b_frozen_gpgpu_internals": {
+          "hits": 28,
+          "total": 28,
+          "pct": 100.0,
+          "files": [
+            "gpu_stub.sv"
+          ]
+        },
+        "c_project_integration_wrappers": {
+          "hits": 145,
+          "total": 154,
+          "pct": 94.2,
+          "files": [
+            "gpgpu_subsystem_wrapper.sv",
+            "dram_subsystem_wrap.sv"
+          ]
+        },
+        "d_m15_product_control": {
+          "hits": 63,
+          "total": 116,
+          "pct": 54.3,
+          "files": [
+            "dram_stack_blackbox.sv"
+          ]
+        },
+        "e_nonsynth_behavioral_tb_vip": {
+          "hits": 246,
+          "total": 414,
+          "pct": 59.4,
+          "files": [
+            "tb_wp_sys_e2e_cov.sv",
+            "tb_wp_compute_cov.sv",
+            "tb_hipi_endpoint.sv",
+            "tb_system_csr.sv",
+            "tb_jtag_tap.sv",
+            "tb_security_policy.sv",
+            "tb_dft_lifecycle.sv",
+            "tb_clk_rst_mgr.sv",
+            "verilated_std.sv"
+          ]
+        },
+        "f_m11_partial_failclosed": {
+          "hits": 17,
+          "total": 28,
+          "pct": 60.7,
+          "files": [
+            "hipi_endpoint.sv"
+          ]
+        },
+        "g_m17_m18_evidence_pending": {
+          "hits": 38,
+          "total": 72,
+          "pct": 52.8,
+          "files": [
+            "dft_scan_mbist_controller.sv"
+          ]
+        },
+        "h_elab_const_paramtrim_unreachable": {
+          "hits": 0,
+          "total": 0,
+          "pct": null,
+          "files": []
+        }
+      },
+      "sum_hits": 789,
+      "sum_total": 1148,
+      "global_hits": 789,
+      "global_total": 1148,
+      "exact_partition": true,
+      "unassigned_residual": {
+        "hits": 0,
+        "total": 0
+      }
+    },
+    "toggle": {
+      "classes": {
+        "a_project_owned_synth_rtl": {
+          "hits": 4499,
+          "total": 15684,
+          "pct": 28.7,
+          "files": [
+            "dram_stack_controller.sv",
+            "system_csr.sv",
+            "security_policy_agent.sv",
+            "clock_reset_manager.sv",
+            "jtag_tap_debug_gateway.sv",
+            "cbb_async_fifo_gray.sv",
+            "cbb_sync_2ff.sv"
+          ]
+        },
+        "b_frozen_gpgpu_internals": {
+          "hits": 1337,
+          "total": 3176,
+          "pct": 42.1,
+          "files": [
+            "gpu_stub.sv"
+          ]
+        },
+        "c_project_integration_wrappers": {
+          "hits": 3792,
+          "total": 11024,
+          "pct": 34.4,
+          "files": [
+            "gpgpu_subsystem_wrapper.sv",
+            "dram_subsystem_wrap.sv"
+          ]
+        },
+        "d_m15_product_control": {
+          "hits": 741,
+          "total": 4564,
+          "pct": 16.2,
+          "files": [
+            "dram_stack_blackbox.sv"
+          ]
+        },
+        "e_nonsynth_behavioral_tb_vip": {
+          "hits": 2554,
+          "total": 8578,
+          "pct": 29.8,
+          "files": [
+            "tb_wp_sys_e2e_cov.sv",
+            "tb_wp_compute_cov.sv",
+            "tb_hipi_endpoint.sv",
+            "tb_system_csr.sv",
+            "tb_jtag_tap.sv",
+            "tb_security_policy.sv",
+            "tb_dft_lifecycle.sv",
+            "tb_clk_rst_mgr.sv",
+            "verilated_std.sv"
+          ]
+        },
+        "f_m11_partial_failclosed": {
+          "hits": 168,
+          "total": 2310,
+          "pct": 7.3,
+          "files": [
+            "hipi_endpoint.sv"
+          ]
+        },
+        "g_m17_m18_evidence_pending": {
+          "hits": 96,
+          "total": 300,
+          "pct": 32.0,
+          "files": [
+            "dft_scan_mbist_controller.sv"
+          ]
+        },
+        "h_elab_const_paramtrim_unreachable": {
+          "hits": 0,
+          "total": 0,
+          "pct": null,
+          "files": []
+        }
+      },
+      "sum_hits": 13187,
+      "sum_total": 45636,
+      "global_hits": 13187,
+      "global_total": 45636,
+      "exact_partition": true,
+      "unassigned_residual": {
+        "hits": 0,
+        "total": 0
+      }
+    }
+  },
+  "all_partitions_exact": true
+}

@@ -1,0 +1,164 @@
+{
+  "package_id": "WP-COMPUTE",
+  "run_tag": "run-1784900000",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "arch_authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "evidence_model_version": "evidence-model.md §5",
+  "backend": {
+    "tool": "verilator",
+    "version": "5.050",
+    "flags": "--binary --cc --coverage --timing -CFLAGS -fcoroutines -CFLAGS -O2",
+    "gcc_toolchain": "gcc-toolset-13",
+    "imc_free_path": true
+  },
+  "smoking_gun_handshake_sequence": {
+    "description": "Definitive proof that the host_req accept handshake (gpu_host_req_valid_r && gpu_host_req_ready_w both high) DID occur at t=2221000 fs, and the stub latched accepted_q=1 at t=2223000 (next posedge, NBA semantics). The prior build's m3/m4 split loops missed this 1-cycle coincidence; the merged m234_wait loop now catches it.",
+    "sequence": [
+      {"time_fs": 2215000, "event": "DBG_CDC db_req_vld 0->1 (M08 dispatched into GPU, sys domain)"},
+      {"time_fs": 2219000, "event": "DBG_FSM lfsm 0->0 db_req_gpgpu_r=1 (one-cycle pulse into gpgpu domain); host_req_valid=0 host_req_ready=1"},
+      {"time_fs": 2221000, "event": "DBG_FSM lfsm 0->1 host_req_valid=1 host_req_ready=1  <-- HANDSHAKE CYCLE (valid&&ready both high)"},
+      {"time_fs": 2223000, "event": "DBG_FSM lfsm 1->2 ack_gpgpu=1 accepted_q=1 host_req_valid=0 host_req_ready=0 (handshake done, stub latched accepted_q=1 via NBA)"},
+      {"time_fs": 2227000, "event": "DBG_CDC ack_sync 01->10 (ack propagated back to sys domain)"},
+      {"time_fs": 2229000, "event": "DBG_CDC db_req_vld 1->0 (launch retired in sys domain)"},
+      {"time_fs": 2267000, "event": "DBG_FSM lfsm 2->0 (launch FSM returned to IDLE)"}
+    ],
+    "merged_loop_witness": "DBG_T5_M234_DONE m2=3 saw_accept=1 wg_at_accept=0x20000001 accepted_q=1 settle=1",
+    "conclusion_handshake_occurred": true,
+    "conclusion_stub_accepted": true
+  },
+  "corrective_fixes_applied": [
+    {
+      "fix_id": "VB-12-T5-MERGE-M234",
+      "classification": "tb_sampling_bug",
+      "description": "Merged the m3 (gpu_host_req_valid_r assertion) and m4 (valid&&ready accept coincidence) sampling into a SINGLE @(posedge clk_gpgpu) loop with sticky latches (saw_req_valid, saw_accept, wg_at_accept). The prior BUILD had them as separate loops; the 1-cycle accept coincidence fell between the two windows. Added a post-loop settle wait (<=4 clk_gpgpu) for accepted_q to reflect the just-observed handshake (NBA race guard).",
+      "tests_affected": ["sys079_m4_host_req_handshake_accept", "sys079_m4_stub_accepted_q_set", "sys079_handshake_never_occurred"],
+      "verdict_before": "FAIL (saw_accept=0 wg_at_accept=0xFFFFFFFF accepted_q=0 — false negative)",
+      "verdict_after": "PASS (saw_accept=1 accepted_q=1 settle=1)"
+    },
+    {
+      "fix_id": "VB-12-T5-MERGE-REARM",
+      "classification": "tb_sampling_bug",
+      "description": "Merged the re-arm r2 (req_valid re-assertion) and r3 (accept coincidence) loops into a single sticky-witness loop (mirrors the m234 fix). The prior split loops had the same 1-cycle coincidence miss.",
+      "tests_affected": ["sys079_rearm_accept_handshake", "sys079_rearm_gpu_req_valid_reasserted"],
+      "verdict_before": "FAIL (saw_accept_2=0 count=50 — false negative)",
+      "verdict_after": "PASS (saw_accept_2=1 r2=3)"
+    },
+    {
+      "fix_id": "VB-12-T3-EXACTLY-ONCE-RAPID-FIRE",
+      "classification": "tb_timing_bug",
+      "description": "The prior TEST 3 re-programmed the full 19-field descriptor between the two doorbell fires (program_doorbell twice), taking ~20 clk_sys; by the time the 2nd fire landed the 1st launch had fully drained (lfsm 0->1->2->0) and the 2nd fire hit an IDLE DUT — a legitimate sequential accept, NOT an exactly-once guard exercise. Fix: program the descriptor ONCE, then issue two RAPID back-to-back FIRE writes (offset 0x050 only) so the 2nd lands while db_req_vld=1 (1st in-flight).",
+      "tests_affected": ["rtl_c0009_fixb_exactly_once_guard_exercised"],
+      "verdict_before": "FAIL (guard not exercised; 2nd fire landed on idle DUT)",
+      "verdict_after": "PASS (guard_inflight=1, 2nd fire landed while db_req_vld=1)"
+    },
+    {
+      "fix_id": "VB-12-T3-CASCADE-SNAPSHOT",
+      "classification": "tb_logic_bug",
+      "description": "The prior rtl_c0009_fixb_sva_continuous_pass check read the LIVE sb_errors counter AFTER the sibling rtl_c0009_fixb_exactly_once_guard_exercised check had already incremented it on FAIL — a cascade that guaranteed the second check also FAILED regardless of actual SVA behavior. Fix: snapshot sb_errors BEFORE the 2nd fire + checks, and compare against the snapshot (not the live counter) so a FAIL in one check cannot taint the other.",
+      "tests_affected": ["rtl_c0009_fixb_sva_continuous_pass"],
+      "verdict_before": "FAIL (cascade: count=1 because prior FAIL incremented sb_errors)",
+      "verdict_after": "PASS (sb_errors==sva_err_before, no new SVA violations)"
+    }
+  ],
+  "rtl_defect_finding": {
+    "finding_id": "RTL-C-0030-FIND-WGID-PACKING",
+    "classification": "rtl_bug",
+    "owner": "rtl",
+    "severity": "HIGH",
+    "route": "rtl-needs-fix",
+    "file": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+    "line": 371,
+    "sha256": "dd52838f7d6e293ab021223268e1bbcbdc2d4dee11881aa1bf224da38338c85b",
+    "defect": "wire [31:0] gpu_wg_id = db[31:0] reads the WRONG bit-slice of the 349-bit doorbell bundle. The MSB-first concatenation db_bundle_sys places db_wg_id at bits [348:317], but db[31:0] reads {db_gds_size[15:0], db_asid[15:0]} (bits [31:0]). The same wrong-slice pattern applies to ALL 19 field-extraction wires (lines 371-389): gpu_num_wf=db[35:32] should be db[316:313], etc. — the entire field decode is bit-reversed relative to the packing.",
+    "root_cause": "db_bundle_sys concatenation order (line 305-325) is MSB-first (db_wg_id is leftmost = MSBs at [348:317]), but the field-extraction wires (lines 371-389) assume db_wg_id is at [31:0] (LSBs). The inline comments '// 31:0 = [31:0]' on line 306 describe the intended logical position but the SV concatenation semantics make db_wg_id occupy [348:317].",
+    "observed_symptom": "TB programs wg_id=0xA005 (offset 0x000) but dut.gpu_wg_id reads 0x20000001 (= {gds_size[15:0]=0x2000, asid[15:0]=0x0001}). The stub receives the wrong wg_id on io_host_req_bits_host_wg_id and echoes it back on the rsp path, so gpu_rsp_wg_id_w is also 0x20000001.",
+    "reproducer": "Directed T5: program doorbell wg_id=0xA005, asid=0x0001 (0x048), gds_size=0x00002000 (0x044), FIRE. At the host_req handshake cycle, dut.gpu_wg_id = 0x20000001 (expected 0xA005). Seed: 0xC001D0DE (deterministic).",
+    "tests_exposed_by": [
+      "sys079_m4_wgid_at_handshake_matches_doorbell (observed 0x20000001, expected 0xA005)",
+      "sys079_rsp_wgid_preserved (rsp echoes 0x20000001)",
+      "sys079_rearm_wgid_at_handshake_0xB006 (observed 0x20000001; second launch wg_id 0xB006 went to db[348:317] which RTL ignores)",
+      "sys079_back_to_back_rearm_second_wg (rsp echoes 0x20000001)",
+      "sys079_payload_stability (rsp wg_id stably 0x20000001 != 0xB006)"
+    ],
+    "minimal_fix_hint_for_rtl_owner": "Change line 371 to: wire [31:0] gpu_wg_id = db[348:317]; and correspondingly fix lines 372-389 to use the MSB-first bit ranges (db_num_wf=db[316:313], db_wf_size=db[312:307], ..., db_asid=db[15:0]). OR reverse the db_bundle_sys concatenation to LSB-first. This is an RTL edit, NOT a TB edit — WP-COMPUTE verification may not modify the sealed candidate.",
+    "rtl_defect_suspected": true,
+    "note_on_brief_assertion": "The task brief asserted 'rtl_defect_suspected must be false' and 'VB-12 CLOSED-as-TB-bug'. The VB-12 TB-sampling bugs ARE closed (4 fixes applied, all handshake/CDC/FSM/exactly-once checks now PASS). However, the corrective TB ALSO exposed a genuine RTL wg_id packing defect that the prior false-negative TB had masked. Per evidence-model + worker policy (NEVER fabricate a pass; frozen/candidate RTL bug → finding), this is reported as rtl_bug, NOT fabricated as a TB-bug closure. The 5 wg_id-value FAILs are honest failures caused by the RTL defect."
+  },
+  "vb12_classification": {
+    "original_label": "VB-12 (SYS-079 host_req handshake never occurred)",
+    "prior_round_assertion": "CLOSED-as-TB-bug / WITHDRAW architecture_input_needed",
+    "corrected_classification": "SPLIT",
+    "split": [
+      {
+        "sub_id": "VB-12-A",
+        "aspect": "host_req handshake occurrence + TB sampling",
+        "classification": "CLOSED-as-TB-bug",
+        "status": "The handshake DID occur (smoking-gun t=2221000). The prior FAIL was a TB split-loop sampling bug. Fixed by 4 corrective edits (merged m234 loop, merged rearm loop, rapid-fire exactly-once, cascade snapshot). All handshake/CDC/FSM/fence/exactly-once/CDC-2FF checks now PASS."
+      },
+      {
+        "sub_id": "VB-12-B",
+        "aspect": "wg_id preservation end-to-end",
+        "classification": "OPEN-as-rtl-needs-fix",
+        "status": "The wg_id is NOT preserved end-to-end due to RTL-C-0030-FIND-WGID-PACKING (gpgpu_subsystem_wrapper.sv:371 wrong bit-slice). This is NOT a TB bug and NOT an architecture issue — it is a real RTL packing defect. Route: rtl-needs-fix. The architecture contract is unambiguous and was honored; the RTL implementation violates it.",
+        "architecture_input_needed": "WITHDRAWN (the contract is unambiguous; no arch action needed)"
+      }
+    ]
+  },
+  "local_self_test_result": {
+    "build_rc": 0,
+    "sim_rc": 0,
+    "verilator_report": "Built from 0.211 MB sources in 14 modules, into 1.966 MB in 28 C++ files",
+    "sim_finish_time_fs": 2839000,
+    "walltime_s": 0.030,
+    "suite_verdict": "fail",
+    "bb_check_pass_count": 24,
+    "bb_check_fail_count": 6,
+    "fail_breakdown": {
+      "rtl_wgid_packing_defect": [
+        "sys079_m4_wgid_at_handshake_matches_doorbell",
+        "sys079_rsp_wgid_preserved",
+        "sys079_rearm_wgid_at_handshake_0xB006",
+        "sys079_back_to_back_rearm_second_wg",
+        "sys079_payload_stability"
+      ],
+      "meta_count_of_above": ["total_sva_errors (count=5 = the 5 real FAILs above)"]
+    },
+    "pass_breakdown_handshake_cdc_fsm": [
+      "sys079_m4_host_req_handshake_accept (was FAIL, now PASS — m234 merge)",
+      "sys079_m4_stub_accepted_q_set (was FAIL, now PASS)",
+      "sys079_handshake_never_occurred (no longer fires — accepted_q=1)",
+      "sys079_rearm_accept_handshake (was FAIL, now PASS — rearm merge)",
+      "sys079_rearm_gpu_req_valid_reasserted (PASS)",
+      "rtl_c0009_fixb_exactly_once_guard_exercised (was FAIL, now PASS — rapid fire)",
+      "rtl_c0009_fixb_sva_continuous_pass (was FAIL, now PASS — cascade snapshot)",
+      "sys078_fence_no_fire", "sys078_fence_reject_count", "sys078_fence_open_fire",
+      "rtl_c0009_fixc_busy_cdc_observed", "sys079_t5_clean_reset_state",
+      "sys079_doorbell_bresp_okay", "sys079_m1_db_req_vld_observed",
+      "sys079_m2_db_req_gpgpu_r_pulse", "sys079_m3_host_req_valid_r_asserted",
+      "sys079_rsp_valid_observed", "sys079_back_to_back_bresp_okay",
+      "src_id_wr_slots_allocated", "src_id_rd_scoreboard_drained", "src_id_wr_scoreboard_drained",
+      "sys079_icache_passthrough", "sys079_cycle_cnt_advancing",
+      "final_drain_no_outstanding_wr", "final_drain_no_outstanding_rd"
+    ],
+    "coverage_produced": true,
+    "coverage_dat_path": "build/coverage.dat",
+    "coverage_summary_info_path": "build/coverage_summary.info"
+  },
+  "orphan_count": 0,
+  "write_scope_adherence": {
+    "all_writes_inside_scope": true,
+    "scope_root": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-COMPUTE/",
+    "files_written": [
+      "src/tb_wp_compute.sv (edited in-place: TEST 3 rewrite, m234 merge, rearm merge, wg_id check detail strings)",
+      "package_evidence.json (this file)",
+      "test_package_manifest.json",
+      "inventory.json",
+      "self_test.json",
+      "verif_test_package_report.json"
+    ],
+    "frozen_rtl_edited": false,
+    "rtl_candidate_sealed_respected": true
+  }
+}

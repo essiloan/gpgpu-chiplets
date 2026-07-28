@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-C-0022-m13-tb-update",
+  "run_tag": null,
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "partial",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T00:30:00Z",
+  "rtl_candidate_id": "RTL-C-0022",
+  "attempt": {"stage_attempt": 1, "design_iteration": 3},
+  "input_ids": {
+    "work_package_id": "WP-generated_ctrl",
+    "mas_set_id": "MAS-gpgpu_chiplets-v3",
+    "generated_source_set_id": "RTL-C-0022-generated-ctrl"
+  },
+  "tool_evidence": [],
+  "outputs": [],
+  "inputs": [],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "scope-hygiene",
+      "file": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/mut_dut/M5_overwrite_outstanding.sv",
+      "line": 579,
+      "evidence": "localparam [7:0] FF_CODE_M13 = 8'hEF; // intentional mutated-bad-DUT oracle",
+      "rationale": "The 7 mutation DUTs under diag/mut_dut/ plus 6 under mutations/ intentionally retain 8'hEF. They are negative-test oracles that the updated TB (asserting 8'h35) is expected to catch. Per the package brief, these are explicitly OUT of write scope.",
+      "suggested_action": "Confirm with the integrator that no stale mutation oracle was unintentionally regenerated.",
+      "blocking": false
+    },
+    {
+      "severity": "high",
+      "category": "verification-gap",
+      "file": "n/a",
+      "line": null,
+      "evidence": "directed_suite / abort_observable / mutation_suite all not_run; changed_files digests not computed",
+      "rationale": "bba-rtl-implementer has no Bash tool. Verilator/iverilog invocations and sha256sum must be issued by the coordinator/integrator on this worker's behalf, per the NO_SELF_JUDGE / no-EDA-here model. The schema requires 64-hex sha256 in changed_files; without a Bash tool this worker cannot produce them, so changed_files is left empty and the actual file paths are listed in assigned_files + unresolved_assumptions[UA-1].files_pending_digest.",
+      "suggested_action": "Coordinator runs: (1) bash /home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/run_directed.sh (expected PASS, ~12-13 BB_CHECK assertions green); (2) bash /home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/run_abort_observable.sh (expected PASS on CLEAN, FAIL on M5_MUTANT); (3) bash /home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/run_mutations.sh (expected all 7 mutations CAUGHT). Then compute sha256 over the two TB files and populate outputs/changed_files.",
+      "blocking": true
+    },
+    {
+      "severity": "info",
+      "category": "source-delta",
+      "file": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+      "line": null,
+      "evidence": "3 occurrences of 8'hEF (lines 503 comment, 509 while-compare, 513 if-check) replaced with 8'h35; comment updated to cite canonical EPOCH_HANDOFF_STALE",
+      "rationale": "DUT FF_CODE_M13 in hipi_ctrl_cdc_bridge.sv:579 was changed by RTL-C-0022 from 8'hEF to 8'h35; TB assertion must match.",
+      "suggested_action": "n/a",
+      "blocking": false
+    },
+    {
+      "severity": "info",
+      "category": "source-delta",
+      "file": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/tb_m13_abort_observable.sv",
+      "line": null,
+      "evidence": "4 occurrences of 0xEF / 8'hEF (lines 12 comment, 255 comment, 256 while-compare, 259 assignment) replaced with 0x35 / 8'h35; comment updated to cite canonical EPOCH_HANDOFF_STALE",
+      "rationale": "Same RTL-C-0022 DUT change as file 1; this diagnostic TB observes the same drain_abort payload byte.",
+      "suggested_action": "n/a",
+      "blocking": false
+    }
+  ],
+  "decision_trace_id": null,
+  "failure": {"class": null, "code": null, "owner": null},
+  "change_request": null,
+  "lesson_candidates": [],
+  "work_package_id": "WP-generated_ctrl",
+  "assigned_files": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/tb_m13_abort_observable.sv"
+  ],
+  "changed_files": [],
+  "module_trace": [
+    {"module": "tb_m13_mailbox_fsm", "requirement_id": "TB-M13-S4: assert drain_abort path emits first_fault_evt_payload_o[119:112] equal to canonical FF_CODE_M13 = 8'h35 (EPOCH_HANDOFF_STALE)"},
+    {"module": "tb_m13_abort_observable", "requirement_id": "TB-M13-DIAG-S2: assert drain_abort fires and emits first_fault_evt_payload_o[119:112] equal to canonical FF_CODE_M13 = 8'h35 (EPOCH_HANDOFF_STALE) before checking post-abort behavior"}
+  ],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-1",
+      "category": "tooling",
+      "assumption": "The coordinator/integrator will (a) compute and fill the real 64-hex sha256 digests of the two TB files into outputs/changed_files (currently empty because this worker has no Bash tool to run sha256sum), and (b) run the three shell scripts on this worker's behalf.",
+      "blocking_for_this_worker": false,
+      "blocking_for_package_close": true,
+      "files_pending_digest": [
+        "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+        "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/tb_m13_abort_observable.sv"
+      ],
+      "runners_pending_execution": [
+        "bash /home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/run_directed.sh",
+        "bash /home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/run_abort_observable.sh",
+        "bash /home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/diag/run_mutations.sh"
+      ]
+    },
+    {
+      "id": "UA-2",
+      "category": "coverage",
+      "assumption": "Brief states '13 directed assertions'; static count of chk() calls in tb_m13_mailbox_fsm.sv yields 12 in the test flow (S1x7, S2x1, S3x1, S4x3). Runner output is authoritative for the runtime BB_CHECK count.",
+      "blocking_for_this_worker": false,
+      "blocking_for_package_close": false
+    }
+  ]
+}

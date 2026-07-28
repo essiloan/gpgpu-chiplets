@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_link_t_link_204",
+  "test_id": "T-LINK-204",
+  "package_id": "WP-LINK",
+  "seed": "0",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "5a8bff18f071867642bcc00dda12fc26fd4b7e029bdcef03d20609c805e1daf3",
+  "started_at": "2026-07-21T03:52:00+00:00",
+  "ended_at": "2026-07-21T03:52:01+00:00",
+  "timeout_s": 240,
+  "process_return_code": 1,
+  "compile_status": "fail",
+  "elaboration_status": "not_run",
+  "simulation_status": "not_run",
+  "test_verdict": "not_run",
+  "coverage_db": null,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/logs/job_logs/build_tb_hipi_mem_cdc_bridge.stderr.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": null,
+    "runner_status": "pass",
+    "parser_completed": false,
+    "parser_verdict": "unknown",
+    "parser_error": "NO_COVERAGE_SUMMARY"
+  },
+  "failure_kind": "compile_fail",
+  "notes": "src/wp_link_sva.sv:4 contains prose comment that Verilator 5.050 parses as pragma (BADVLTPRAGMA) across all 3 TB tops; TB-source bug, suite never runs."
+}

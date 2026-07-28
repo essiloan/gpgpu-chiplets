@@ -1,0 +1,843 @@
+# GPGPU Chiplets — CDC/RDC Crossing Matrix (selected CLKPLAN_F0_500)
+# Consumed by bb-check-cdc (JasperGold CDC) and bb-create-sdc.
+# Rule (SYS-041/055): every async clock/reset boundary must be registered here with
+# payload class, crossing primitive, depth/stability contract (incl. latency budget),
+# reset relation, reset epoch, fixed clock profile, verification owner.
+
+schema_version: 3
+active_clock_plan_id: CLKPLAN_F0_500
+functional_roots: [clk_sys, clk_gpgpu, clk_mem, clk_hipi]
+ancillary: [ref_clk, clk_hipi_sb, hipi_tx_rx_forwarded_recovered, jtag_tck, scan_shift_clk]
+revision: "g3-round-c3d-2026-07-12-m04-common-mode-watchdog-cdc12-plus-h03-drain-1088"
+
+# ------------------------------------------------------------------
+# Depth / stability budget (SYS-055 "stability" prong; authoritative,
+# replaces the prior stall-window derivation withdrawn 2026-07-11, and the
+# Gray-skew-in-token-count derivation withdrawn 2026-07-12 G3 Directed Fix
+# Round A).
+# ------------------------------------------------------------------
+# Protocol-correct depth model (CORRECTED 2026-07-12):
+#
+#   depth >= outstanding_budget x burst_beats_max
+#           rounded up to the next power of two (cbb_async_fifo_gray invariant)
+#
+# where:
+#   outstanding_budget x burst_beats_max = worst-case count of in-flight tokens
+#     (beats for data channels, transactions for AW/AR/B context channels) that
+#     the protocol + admission/credit policy permit to be simultaneously live
+#     between the two independent clocks. AXI VALID/READY backpressure is LEGAL
+#     protocol behavior and is NOT a frozen-core modification (SYS-021/031 never
+#     forbade backpressuring the GPGPU -- only rearchitecting it).
+#   power-of-two rounding = cbb_async_fifo_gray Depth invariant.
+#
+# IMPORTANT (2026-07-12 correction): the Gray-code pointer synchronizer adds
+# LATENCY on far-side pointer observation (the rptr/wptr observed across the
+# clock boundary may lag by up to 2 entries), but it does NOT consume FIFO
+# storage tokens. Storage capacity is set by the wptr/rptr counter range, not
+# by synchronizer stages. The prior formula variant that ADDED
+# gray_sync_skew_entries to the token count was an incoherent derivation
+# (it double-counted latency as storage) and is WITHDRAWN 2026-07-12. The
+# gray_sync_skew_entries constant below is retained ONLY as a timing/latency
+# budget for the synchronizer (used in residency-duration closure), NOT as a
+# depth term.
+#
+# The dst-stall duration (DRAM row-miss 48c + write turnaround 4c + arbiter 6c)
+# determines how LONG an in-flight token sits in the FIFO, NOT how many tokens
+# arrive -- a dual-clock FIFO holds the in-flight token COUNT, not a stall*beat
+# product. The 58-cycle dst-stall window is therefore a TIMING-CLOSURE budget
+# (peak residency duration for timing assertions), not a depth dimension.
+
+latency_budget_constants:
+  gray_sync_skew_entries: 2           # 2-stage Gray-pointer synchronizer lag (both directions); LATENCY budget ONLY, NOT a depth/storage term (corrected 2026-07-12)
+  dram_row_miss_cycles: 48            # SYS-062, peak residency duration (NOT depth dimension)
+  dram_write_turnaround_cycles: 4     # SYS-062, peak residency duration
+  arbiter_stall_cycles: 6             # WPB-03 round-trip, peak residency duration
+  dst_stall_window_cycles: 58         # 48 + 4 + 6 -- peak residency duration, NOT depth
+  depth_formula_authoritative: "depth >= outstanding_budget x burst_beats_max; round up to power-of-2; Gray-sync latency is a timing budget, NOT a storage token"
+  retracted_prior_basis: |
+    Two prior contract defects are withdrawn:
+    (1) WITHDRAWN 2026-07-11: "depth >= dst_stall_window x 1 beat/cycle + gray_sync + safety"
+        conflated residency DURATION with arrival COUNT and incorrectly implied that
+        DRAM backpressure propagating into the source domain is forbidden. AXI VALID/READY
+        backpressure is legal protocol behavior and is NOT a frozen-core modification.
+    (2) WITHDRAWN 2026-07-12 (G3 Directed Fix Round A): the variant that ADDED
+        gray_sync_skew_entries to the in-flight token count to derive the depth floor
+        (e.g. "16x1+2=18 -> pow2 32" on CDC-02, "8x16+2=130 -> pow2 128" on CDC-03 W/R).
+        The Gray-code synchronizer adds pointer-observation LATENCY, not storage tokens;
+        folding it into the token count was incoherent (and in the CDC-03 case was
+        self-contradictory: ceil_pow2(130)=256, not 128). Storage capacity is set by the
+        wptr/rptr counter range, not by synchronizer stages.
+
+# ------------------------------------------------------------------
+# Width policy (G3 Directed Fix Round A 2026-07-12): per-channel packed Width
+# is recomputed from the frozen 25-bit sideband field manifest at
+# mas/interfaces/axi4_1024_project.yaml. The prior G3-closure widths
+# (AW/AR=109, W=1161, B=18, R=1043 -- computed against the 8-bit sideband) are
+# SUPERSEDED. The forward/canonical widths are:
+#   AW = 126, W = 1178, B = 35, AR = 126, R = 1060
+# (identical for M09 and M12 -- they consume the same 1024-bit project profile
+# with the 25-bit requester_tag+aperture_id+poison+epoch sideband).
+# Depth DIFFERS: M09 = 32 uniform (conservative capacity); M12 = Option A (16/128/16/16/128).
+# ------------------------------------------------------------------
+packed_width_authority_ref: "mas/interfaces/axi4_1024_project.yaml"
+
+crossings:
+  - id: CDC-01
+    source_domain: clk_sys
+    destination_domain: clk_gpgpu
+    signal_class: launch_descriptor_doorbell_completion_fault_counter_snapshot
+    primitive: bounded_async_command_response_fifo
+    depth_entries: 4  # one active launch + small slack
+    preserves: [atomic_doorbell, launch_sequence, exactly_once_side_effect, coherent_multi_bit_snapshot]
+    reset_relation: asynchronous_assert_synchronous_release
+    reset_epoch: monotonic_per_domain
+    fixed_clock_profile: CLKPLAN_F0_500
+    verification_owner: control_security_owner
+    verification_methods: [cdc_static, rdc_static, protocol_assertion, reset_drain_test, stale_response_test]
+    latency_budget:
+      outstanding_budget: 1            # one active launch doorbell
+      burst_beats_max: 4               # bounded command/response + small slack (unchanged)
+      gray_sync_skew_entries: 2
+      depth_floor_formula: "1 x 4 + 2 = 6 -> ceil pow2 = 8 (historically floored at 4 via scoreboard exactly-once cap; retained at 4 to preserve prior closure)"
+      required_depth_floor: 4          # doorbell-class, bounded by exactly-once scoreboard
+      recomputed_depth: 4              # no change: dst never blocks on DRAM
+      depth_status: ok
+      area_delta_vs_prior: none
+      stability_evidence: "doorbell-class traffic, bounded by exactly-once scoreboard; dst_stall bounded by local FSM (never DRAM-backpressure)"
+
+  - id: CDC-02
+    source_domain: clk_gpgpu
+    destination_domain: clk_mem
+    signal_class: protocol_payload_1024b_with_requester_tag_aperture_id_poison_epoch_sideband
+    primitive: dual_clock_protocol_fifo
+    depth_entries: 32   # conservative capacity choice (pow2) with margin over the 16-token bound; prior 64 (stall-window) withdrawn 2026-07-11
+    preserves: [full_source_id, ordering, backpressure, terminal_response, reset_epoch, end_to_end_epoch]
+    reset_relation: asynchronous_assert_synchronous_release
+    reset_epoch: monotonic_per_domain
+    fixed_clock_profile: CLKPLAN_F0_500
+    verification_owner: gpgpu_integration_owner
+    verification_methods: [cdc_static, rdc_static, protocol_assertion, async_fifo_check, reset_with_outstanding, epoch_mismatch_drop_first_fault]
+    latency_budget:
+      outstanding_budget: 16            # SYS-046 / ID/requester_id_map.yaml gpgpu_memory_adapter
+      burst_beats_max: 1                # GPGPU single-beat policy: ARLEN=AWLEN=0, WLAST=1 (frozen)
+      gray_sync_skew_entries: 2         # LATENCY budget ONLY; does NOT consume storage tokens (corrected 2026-07-12)
+      depth_floor_formula: "depth >= 16 x 1 = 16; conservative capacity pow2 = 32 (margin over token bound). Gray-sync latency is NOT counted as a storage token."
+      required_depth_floor: 16          # worst-case live token count = 16 OS x 1 beat (NOT + Gray-skew)
+      conservative_capacity: 32         # pow2 capacity with margin over the 16-token bound
+      recomputed_depth: 32              # conservative capacity; WAS 64 (stall-window) -> 32 retained as conservative
+      depth_status: conservative_capacity_2026_07_12  # prior "recomputed_decrease" basis withdrawn; depth 32 retained as conservative capacity
+      dst_stall_window_cycles: 58       # peak residency DURATION (timing closure), NOT depth dimension
+      area_delta_vs_prior: "FIFO storage 64->32 entries per channel x 5 channels. Net area REDUCTION vs prior. Each channel is a separate cbb_async_fifo_gray instance with its own Width/Depth. confidence: order_of_magnitude_only -- re-anchor at post-synth under OI-PPA-001."
+      area_delta_confidence: order_of_magnitude_only
+      backpressure_policy_note: |
+        AXI VALID/READY backpressure propagating into the GPGPU source domain under DRAM
+        contention is LEGAL protocol behavior and is NOT a frozen-core modification
+        (SYS-021/031 forbid rearchitecting the core, not backpressuring it). The 58-cycle
+        dst-stall window determines how long in-flight tokens SIT in the FIFO (peak residency
+        duration for timing-closure assertions), NOT how many tokens arrive.
+      stability_evidence: "depth=32 is a conservative capacity choice (pow2) with margin over the worst-case live token count (16 outstanding x 1 beat = 16). The 2-stage Gray synchronizer adds pointer-observation LATENCY but does NOT consume storage tokens (corrected 2026-07-12). Residency-duration closure (peak tokens x 1024-bit x 2.0ns) verified in post-route timing under OI-CLK-002."
+      open_item_ref: OI-CLK-002          # depth to be confirmed at post-route timing
+    drain_timeout_contract_rvc_01_2026_07_12:
+      owning_req: REQ-M09-F05
+      finding_closed: RVC-01
+      formula: "M09_DRAIN_TIMEOUT_CYCLES = (M10_MAX_SINGLE_SLOT_LIFETIME 1024) + (RESPONSE_EGRESS_SERIALIZATION 23) + (CHANNEL_CONTENTION_AT_M10 4) + (CDC_2STAGE_MARGIN 4) = 1055 modeled worst case + 33 implementation margin = 1088 cycles (2.176 us @ 500 MHz). Round C3D H-03: counter-from-0, drain_empty-evaluated-before-compare, >= compare; the M10 scoreboard (24 outstanding, parallel drain) dominates NOT the bridge FIFO depth."
+      superseded_formula_provenance: >-
+        WITHDRAWN/superseded (Round C3D H-03 2026-07-12): the original Round C1 formula
+        M09_DRAIN_TIMEOUT_CYCLES = (FIFO_DEPTH 32) x (M10_SERVICE_WINDOW 58) + (CDC_2STAGE_MARGIN 4)
+        = 1860 was dimensionally wrong (treated FIFO beats as serial transactions, M10 drain is PARALLEL);
+        Round C3B replaced it with 1024+4+4=1032 (omitted the +23 serial B/R egress term);
+        Round C3C re-froze at 1024+23+4+4=1055 rounded up to 1056 (1-cycle round-up, unpinned margin);
+        Round C3D supersedes 1056 with 1088 = 1055 + 33 implementation margin, pinning counter/compare
+        semantics. 1860/1032/1056 are historical only; the active value is 1088.
+      per_side: true
+      drain_arcs:
+        normal: "EPOCH_DRAIN -> EPOCH_OK when all 5 FIFOs empty AND no outstanding B/R (within M09_DRAIN_TIMEOUT_CYCLES under normal downstream service)"
+        timeout_fatal: "EPOCH_DRAIN -> EPOCH_FATAL when !drain_empty AND epoch_drain_count_q >= 1088 -> poison in-flight beats + stale-drop remaining FIFO contents + epoch_handoff_fatal_o pulse + first-fault latched"
+        fatal_exit: "EPOCH_FATAL terminal until cold POR (por_n_i==0); warm sw_reset_req / fault_reset_req do NOT clear"
+      telemetry_outputs: ["epoch_drain_count_o[15:0]", "epoch_handoff_fatal_o"]
+      not_copied_from: "M13 (32; bounds a 1-OS AXI-Lite mailbox). M09 = M12 = 1088 because both bridges drain into the same M10 scoreboard (24 outstanding, parallel); the bridge FIFO depth does NOT dominate."
+      reference_shape: "mas/M13_hipi_ctrl_cdc_bridge/FSM.md §2 (EPOCH_OK/EPOCH_DRAIN/EPOCH_FATAL pattern)"
+      evidence_artifacts:
+        - "mas/M09_gpgpu_mem_cdc_bridge/FSM.md §2 (state encoding + transition table + DrainTimeoutCycles derivation)"
+        - "mas/M09_gpgpu_mem_cdc_bridge/MAS.md §2 + §3 + REQ-M09-F05"
+        - "mas/M09_gpgpu_mem_cdc_bridge/verification.md (assert_m09_drain_*_10..14)"
+    # ----------------------------------------------------------------
+    # Per-AXI-channel depth proof (M09 CDC-02; GPGPU single-beat).
+    # Each channel is a SEPARATE cbb_async_fifo_gray instance with its own
+    # Width/Depth/SyncStages (per SYS-051/055 channel-complete CDC).
+    # Module: cbb_async_fifo_gray @ designs/gpgpu_chiplets/cbb/rtl/gpgpu_chiplets_cbb.sv
+    # Real signature: #(parameter int Width=64, int Depth=4, int SyncStages=2)
+    # Width values RECOMPUTED 2026-07-12 (G3 Directed Fix Round A) from
+    # mas/interfaces/axi4_1024_project.yaml (25-bit sideband:
+    # requester_tag 5 + aperture_id 3 + poison 1 + epoch 16 = 25).
+    # Depth 32 = conservative pow2 capacity with margin over the 16-token bound
+    # (the "16x1+2=18 -> pow2 32" lower-bound derivation was WITHDRAWN 2026-07-12
+    # as incoherent: Gray-sync latency is NOT a storage token).
+    # ----------------------------------------------------------------
+    per_channel_proof:
+      - channel: AW
+        cbb_instance: cbb_async_fifo_gray (Width=126, Depth=32, SyncStages=2)
+        payload_width_bits: 126
+        payload_breakdown: "AWADDR 64 + AWID 8 + AWLEN 8 + AWSIZE 3 + AWBURST 2 + AWLOCK 1 + AWCACHE 4 + AWPROT 3 + AWQOS 4 + AWREGION 4 = 101 AXI std; + requester_tag 5 + aperture_id 3 + poison 1 + epoch 16 = 25 sideband; total 126"
+        outstanding_budget: 16
+        burst_beats_max: 1
+        depth_formula: "depth >= 16 x 1 = 16 (token bound); conservative capacity pow2 = 32"
+        final_depth: 32
+        rationale: "GPGPU single-beat; worst-case live tokens = 16 OS x 1 beat = 16. Depth 32 = conservative pow2 capacity with margin over 16. Gray-sync latency does NOT consume storage tokens."
+        superseded_width_note: "prior Width=96 (2026-07-11 std+8b sideband -> 109) SUPERSEDED 2026-07-12 by the 25-bit sideband -> 126."
+      - channel: W
+        cbb_instance: cbb_async_fifo_gray (Width=1178, Depth=32, SyncStages=2)
+        payload_width_bits: 1178
+        payload_breakdown: "WDATA 1024 + WSTRB 128 + WLAST 1 = 1153 AXI std; + requester_tag 5 + aperture_id 3 + poison 1 + epoch 16 = 25 sideband; total 1178"
+        outstanding_budget: 16
+        burst_beats_max: 1
+        depth_formula: "depth >= 16 x 1 = 16 (token bound); conservative capacity pow2 = 32"
+        final_depth: 32
+        rationale: "W-channel carries full 1024-bit + WSTRB + WLAST + 25-bit sideband. Single-beat policy. Depth 32 = conservative capacity."
+        superseded_width_note: "prior Width=1153 -> 1161 (2026-07-11, 8b sideband) SUPERSEDED 2026-07-12 by the 25-bit sideband -> 1178."
+      - channel: B
+        cbb_instance: cbb_async_fifo_gray (Width=35, Depth=32, SyncStages=2)
+        payload_width_bits: 35
+        payload_breakdown: "BID 8 + BRESP 2 = 10 AXI std; + requester_tag 5 + aperture_id 3 + poison 1 + epoch 16 = 25 sideband; total 35"
+        outstanding_budget: 16
+        burst_beats_max: 1
+        depth_formula: "depth >= 16 x 1 = 16 (token bound); conservative capacity pow2 = 32"
+        final_depth: 32
+        rationale: "B-context channel; worst-case live tokens = 16. Depth 32 = conservative pow2 capacity with margin over 16 (uniform for pointer-logic symmetry)."
+        superseded_width_note: "prior Width=8 -> 18 (2026-07-11, 8b sideband) SUPERSEDED 2026-07-12 by the 25-bit sideband -> 35."
+      - channel: AR
+        cbb_instance: cbb_async_fifo_gray (Width=126, Depth=32, SyncStages=2)
+        payload_width_bits: 126
+        payload_breakdown: "ARADDR 64 + ARID 8 + ARLEN 8 + ARSIZE 3 + ARBURST 2 + ARLOCK 1 + ARCACHE 4 + ARPROT 3 + ARQOS 4 + ARREGION 4 = 101; + 25 sideband (5+3+1+16) = 126"
+        outstanding_budget: 16
+        burst_beats_max: 1
+        depth_formula: "depth >= 16 x 1 = 16 (token bound); conservative capacity pow2 = 32"
+        final_depth: 32
+        rationale: "AR is single-beat; same shape as AW. Depth 32 = conservative capacity."
+        superseded_width_note: "prior Width=96 -> 109 (2026-07-11) SUPERSEDED 2026-07-12 by the 25-bit sideband -> 126."
+      - channel: R
+        cbb_instance: cbb_async_fifo_gray (Width=1060, Depth=32, SyncStages=2)
+        payload_width_bits: 1060
+        payload_breakdown: "RDATA 1024 + RID 8 + RRESP 2 + RLAST 1 = 1035 AXI std; + requester_tag 5 + aperture_id 3 + poison 1 + epoch 16 = 25 sideband; total 1060"
+        outstanding_budget: 16
+        burst_beats_max: 1
+        depth_formula: "depth >= 16 x 1 = 16 (token bound); conservative capacity pow2 = 32"
+        final_depth: 32
+        rationale: "R-channel single-beat under GPGPU policy. Depth 32 = conservative capacity."
+        superseded_width_note: "prior Width=1033 -> 1043 (2026-07-11, 8b sideband) SUPERSEDED 2026-07-12 by the 25-bit sideband -> 1060."
+    overall_depth_decision: 32
+    overall_width_decision_recomputed_2026_07_12: {AW: 126, W: 1178, B: 35, AR: 126, R: 1060}
+    proof_summary: |
+      All 5 GPGPU channels (AW/W/B/AR/R) are SINGLE-BEAT (frozen gpgpu_transfer_policy:
+      ARLEN=AWLEN=0, WLAST=1). Worst-case in-flight token count = 16 outstanding x 1 beat
+      = 16. Depth 32 = conservative pow2 CAPACITY with margin over the 16-token bound (NOT
+      a hard "+2 Gray-skew = 18 -> pow2 32" lower bound; that derivation was WITHDRAWN
+      2026-07-12 as incoherent -- the 2-stage Gray synchronizer adds pointer-observation
+      LATENCY, not storage tokens). Each channel is a separate cbb_async_fifo_gray instance
+      with RECOMPUTED Width (2026-07-12, 25-bit sideband) / Depth / SyncStages =
+      {126/32/2, 1178/32/2, 35/32/2, 126/32/2, 1060/32/2}. The GPGPU outstanding cap of 16
+      is frozen by SYS-046 / ID/requester_id_map.yaml. Prior width lineage
+      {96/1153/8/96/1033} (pre-2026-07-11) -> {109/1161/18/109/1043} (2026-07-11, 8b
+      sideband) -> {126/1178/35/126/1060} (2026-07-12, 25b sideband, CURRENT). Depth lineage
+      64 (withdrawn stall-window) -> 32 (retained as conservative capacity). Confirmation of
+      final depth closes at post-route timing under OI-CLK-002. Backpressure into the GPGPU
+      under DRAM contention is LEGAL AXI behavior and is NOT a frozen-core modification.
+      Epoch[15:0] is carried in the CDC payload in both directions (stamped on the
+      request/source side, checked on the response/destination side); mismatch => drop beat
+      + raise fatal + first-fault (never deliver a mismatched response to the master).
+      current_epoch is also forwarded between the two clock domains by the bridge.
+
+  - id: CDC-03
+    source_domain: clk_hipi
+    destination_domain: clk_mem
+    signal_class: axi4_bulk_aw_w_b_ar_r_channel_complete_with_sideband
+    primitive: channel_complete_axi_async_bridge
+    depth_entries: 128   # FROZEN 2026-07-11 Option A (was BLOCKED-EscalateUser-M12)
+    preserves: [aw_owner_through_wlast, bid_rid_routing, burst_boundary, duplicate_suppression, end_to_end_epoch]
+    reset_relation: asynchronous_assert_synchronous_release
+    reset_epoch: monotonic_per_domain
+    fixed_clock_profile: CLKPLAN_F0_500
+    verification_owner: d2d_architect
+    verification_methods: [cdc_static, rdc_static, axi_channel_assertion, dual_master_skew_test, stale_b_r_test, epoch_mismatch_drop_first_fault]
+    escalate_user_status: closed-2026-07-11-option-A-frozen
+    escalate_user_resolution: |
+      RESOLVED 2026-07-11: user decision = Option A. Per-channel cbb_async_fifo_gray
+      instances with DEPTH {AW/B/AR=16, W/R=128} and SyncStages=2. NO admission-credit
+      shaper (Option B is WITHDRAWN). M11<->M12 uses standard AXI VALID/READY backpressure
+      only. The OI-HIPI-002 / OI-CLK-003 RTL-impact sub-items are FROZEN/CLOSED with this
+      profile; post-route timing evidence for the depth stays downstream (OI-CLK-003
+      physical-evidence tail). The 2026-07-12 G3 Directed Fix Round A corrected the
+      depth-derivation basis (Gray-sync latency is NOT a storage token) but leaves the
+      Option A depth VALUES unchanged (W/R=128, AW/B/AR=16).
+    latency_budget:
+      outstanding_budget: 8             # SYS-047 / ID/requester_id_map.yaml hipi_bulk_adapter
+      burst_beats_max: 16               # INCR <= 16 beats (SYS-230, frozen)
+      gray_sync_skew_entries: 2         # LATENCY budget ONLY; does NOT consume storage tokens (corrected 2026-07-12)
+      worst_case_in_flight_tokens_data_channels: 128   # 8 OS x 16 beats (token bound, NOT + Gray-skew)
+      depth_basis_data_channels: "depth >= 8 x 16 = 128 (token bound); pow2 = 128 (W, R). Gray-sync latency is NOT a storage token."
+      depth_basis_context_channels: "depth >= 8 x 1 = 8 (token bound); conservative capacity pow2 = 16 with margin (AW, B, AR)."
+      withdrawn_depth_derivation_2026_07_12: |
+        The prior derivations "8 x 16 + 2 = 130 -> pow2 = 128 (W/R)" and
+        "8 x 1 + 2 = 10 -> pow2 = 16 (AW/B/AR)" are WITHDRAWN 2026-07-12 (G3 Directed Fix
+        Round A) as incoherent: (a) ceil_pow2(130) = 256, not 128, so the W/R derivation
+        contradicted its own arithmetic; (b) the Gray-code synchronizer adds pointer-observation
+        LATENCY, not storage tokens (storage capacity is set by the wptr/rptr counter range).
+        The Option A depth VALUES (128 W/R, 16 AW/B/AR) are retained: 128 is exactly the
+        worst-case live beat count (8 OS x 16); 16 is a conservative pow2 capacity with
+        margin over the 8-token context-channel bound.
+      prior_depth_entries: 64           # withdrawn 2026-07-11 (cannot close against 128)
+      selected_option: A                # 128 W/R + 16 AW/B/AR; NO admission-credit shaper
+      withdrawn_option: B               # was 64 uniform + admission-credit shaper; WITHDRAWN 2026-07-11
+      depth_status: frozen-2026-07-11-basis-corrected-2026-07-12
+      area_delta_vs_prior: |
+        Option A (depth 128 W/R, 16 AW/B/AR): +~2x W/R FIFO storage vs prior 64 (1024+ bit
+        payloads dominate). Order-of-magnitude +0.36 mm^2 / +180 mW at ASAP7 vs prior;
+        re-anchor post-synth under OI-PPA-001. Option B (WITHDRAWN) would have kept 64 +
+        added a credit-shaper RTL block. NOTE (2026-07-12): per-channel payload WIDTHS also
+        changed 8b sideband -> 25b sideband (requester_tag+aperture_id+poison+epoch), so the
+        W/R FIFO storage delta is +25/1153 ~= +2.2% on top of the Option A depth delta.
+      area_delta_confidence: order_of_magnitude_only
+      stability_evidence: "Option A FROZEN 2026-07-11 (depth basis corrected 2026-07-12, values unchanged). W/R depth 128 = exactly the worst-case live beat count (8 OS x 16). AW/B/AR depth 16 = conservative pow2 capacity with margin over the 8-token context bound. The Gray synchronizer adds latency, NOT storage tokens. Residency-duration closure (58-cycle dst-stall window) verified under Option A."
+      open_item_ref: OI-CLK-003 (post-route depth confirmation remains)
+    drain_timeout_contract_rvc_02_2026_07_12:
+      owning_req: REQ-M12-F04
+      finding_closed: RVC-02
+      formula: "M12_DRAIN_TIMEOUT_CYCLES = (M10_MAX_SINGLE_SLOT_LIFETIME 1024) + (RESPONSE_EGRESS_SERIALIZATION 23) + (CHANNEL_CONTENTION_AT_M10 4) + (CDC_2STAGE_MARGIN 4) = 1055 modeled worst case + 33 implementation margin = 1088 cycles (2.176 us @ 500 MHz). Round C3D H-03: counter-from-0, drain_empty-evaluated-before-compare, >= compare; IDENTICAL to M09 because the shared M10 scoreboard (24 outstanding, parallel drain) dominates NOT the depth-128 W/R FIFOs."
+      superseded_formula_provenance: >-
+        WITHDRAWN/superseded (Round C3D H-03 2026-07-12): the original Round C1 formula
+        M12_DRAIN_TIMEOUT_CYCLES = (MAX_FIFO_DEPTH 128) x (M10_SERVICE_WINDOW 58) + (CDC_2STAGE_MARGIN 4)
+        = 7428 was dimensionally wrong (treated FIFO beats as serial transactions, M10 drain is PARALLEL);
+        Round C3B replaced it with 1024+4+4=1032 (omitted the +23 serial B/R egress term);
+        Round C3C re-froze at 1024+23+4+4=1055 rounded up to 1056 (1-cycle round-up, unpinned margin);
+        Round C3D supersedes 1056 with 1088 = 1055 + 33 implementation margin, pinning counter/compare
+        semantics. 7428/1032/1056 are historical only; the active value is 1088.
+      per_side: true
+      drain_arcs:
+        normal: "EPOCH_DRAIN -> EPOCH_OK when all 5 FIFOs empty AND no outstanding B/R (within M12_DRAIN_TIMEOUT_CYCLES under normal downstream service)"
+        timeout_fatal: "EPOCH_DRAIN -> EPOCH_FATAL when !drain_empty AND epoch_drain_count_q >= 1088 -> poison in-flight beats + stale-drop remaining FIFO contents (incl. up to 128 W/R beats) + epoch_handoff_fatal_o pulse + first-fault latched"
+        fatal_exit: "EPOCH_FATAL terminal until cold POR (por_n_i==0); warm sw_reset_req / fault_reset_req do NOT clear"
+      telemetry_outputs: ["epoch_drain_count_o[15:0]", "epoch_handoff_fatal_o"]
+      not_copied_from: "M13 (32; bounds a 1-OS AXI-Lite mailbox). M12 = M09 = 1088 because both bridges drain into the same M10 scoreboard (24 outstanding, parallel); the depth-128 W/R FIFOs do NOT dominate."
+      reference_shape: "mas/M13_hipi_ctrl_cdc_bridge/FSM.md §2 (EPOCH_OK/EPOCH_DRAIN/EPOCH_FATAL pattern)"
+      evidence_artifacts:
+        - "mas/M12_hipi_mem_cdc_bridge/FSM.md §2 (state encoding + transition table + DrainTimeoutCycles derivation)"
+        - "mas/M12_hipi_mem_cdc_bridge/MAS.md §3 + §5 + REQ-M12-F04"
+        - "mas/M12_hipi_mem_cdc_bridge/verification.md (assert_m12_drain_*_10..14)"
+      mid_burst_quiesce: "On epoch change with mid-burst W/R traffic in-flight, the entire outstanding burst is quiesced (not just the single mismatched beat)."
+    # ----------------------------------------------------------------
+    # Per-channel FROZEN proof (Option A; 2026-07-11; depth-basis corrected
+    # 2026-07-12 G3 Directed Fix Round A; values unchanged).
+    # Width values RECOMPUTED 2026-07-12 from mas/interfaces/axi4_1024_project.yaml
+    # (25-bit sideband: requester_tag 5 + aperture_id 3 + poison 1 + epoch 16 = 25;
+    # identical sideband to CDC-02 since both consume the same 1024-bit project profile).
+    # Depth derivations corrected 2026-07-12: Gray-sync latency is NOT a storage token;
+    # the prior "+2 -> pow2" derivations are WITHDRAWN (see withdrawn_depth_derivation).
+    # ----------------------------------------------------------------
+    per_channel_proof_option_A_frozen:
+      - channel: AW
+        cbb_instance: cbb_async_fifo_gray (Width=126, Depth=16, SyncStages=2)
+        payload_width_bits: 126
+        payload_breakdown: "same shape as CDC-02 AW (101 AXI std + 25 sideband = 126)"
+        outstanding_budget: 8
+        burst_beats_max: 1               # AW is single-beat-per-transaction
+        depth_formula: "depth >= 8 x 1 = 8 (token bound); conservative capacity pow2 = 16 with margin"
+        final_depth: 16
+        rationale: "AW context channel; 8 outstanding x 1 beat = 8 tokens. Depth 16 = conservative pow2 capacity with margin over 8. Gray-sync latency does NOT consume storage tokens."
+        superseded_width_note: "prior Width=96 -> 109 (2026-07-11, 8b sideband) SUPERSEDED 2026-07-12 by the 25b sideband -> 126."
+      - channel: W
+        cbb_instance: cbb_async_fifo_gray (Width=1178, Depth=128, SyncStages=2)
+        payload_width_bits: 1178
+        payload_breakdown: "WDATA 1024 + WSTRB 128 + WLAST 1 = 1153 AXI std; + requester_tag 5 + aperture_id 3 + poison 1 + epoch 16 = 25 sideband; total 1178"
+        outstanding_budget: 8
+        burst_beats_max: 16              # INCR <= 16 (frozen)
+        depth_formula: "depth >= 8 x 16 = 128 (token bound); pow2 = 128"
+        final_depth: 128
+        rationale: "W-channel data; worst-case 8 OS x 16-beat INCR = 128 beats live. Depth 128 = exactly the worst-case live beat count (Option A, FROZEN). The prior '+2 Gray-skew = 130 -> pow2 128' derivation is WITHDRAWN (ceil_pow2(130)=256, not 128 -- self-contradictory; Gray latency is not a storage token)."
+        superseded_width_note: "prior Width=1153 -> 1161 (2026-07-11, 8b sideband) SUPERSEDED 2026-07-12 by the 25b sideband -> 1178."
+      - channel: B
+        cbb_instance: cbb_async_fifo_gray (Width=35, Depth=16, SyncStages=2)
+        payload_width_bits: 35
+        payload_breakdown: "BID 8 + BRESP 2 = 10 AXI std; + 25 sideband (5+3+1+16) = 35"
+        outstanding_budget: 8
+        burst_beats_max: 1
+        depth_formula: "depth >= 8 x 1 = 8 (token bound); conservative capacity pow2 = 16 with margin"
+        final_depth: 16
+        rationale: "B-channel context; 8 outstanding x 1 beat = 8 tokens. Depth 16 = conservative pow2 capacity with margin. Matches AW depth for BID-routing symmetry."
+        superseded_width_note: "prior Width=8 -> 18 (2026-07-11, 8b sideband) SUPERSEDED 2026-07-12 by the 25b sideband -> 35."
+      - channel: AR
+        cbb_instance: cbb_async_fifo_gray (Width=126, Depth=16, SyncStages=2)
+        payload_width_bits: 126
+        payload_breakdown: "same shape as CDC-02 AR (101 AXI std + 25 sideband = 126)"
+        outstanding_budget: 8
+        burst_beats_max: 1
+        depth_formula: "depth >= 8 x 1 = 8 (token bound); conservative capacity pow2 = 16 with margin"
+        final_depth: 16
+        rationale: "AR context channel; 8 outstanding read transactions x 1 beat = 8 tokens. Depth 16 = conservative capacity. Burst-length lives on R."
+        superseded_width_note: "prior Width=96 -> 109 (2026-07-11) SUPERSEDED 2026-07-12 by the 25b sideband -> 126."
+      - channel: R
+        cbb_instance: cbb_async_fifo_gray (Width=1060, Depth=128, SyncStages=2)
+        payload_width_bits: 1060
+        payload_breakdown: "RDATA 1024 + RID 8 + RRESP 2 + RLAST 1 = 1035 AXI std; + 25 sideband (5+3+1+16) = 1060"
+        outstanding_budget: 8
+        burst_beats_max: 16
+        depth_formula: "depth >= 8 x 16 = 128 (token bound); pow2 = 128"
+        final_depth: 128
+        rationale: "R-channel data; worst-case 8 OS x 16-beat INCR return = 128 beats live. Depth 128 = exactly the worst-case live beat count (Option A, FROZEN). The prior '+2 Gray-skew = 130 -> pow2 128' derivation is WITHDRAWN."
+        superseded_width_note: "prior Width=1033 -> 1043 (2026-07-11, 8b sideband) SUPERSEDED 2026-07-12 by the 25b sideband -> 1060."
+    overall_depth_decision: option_A_frozen   # 128 W/R, 16 AW/B/AR (basis corrected 2026-07-12, values unchanged)
+    overall_width_decision_recomputed_2026_07_12: {AW: 126, W: 1178, B: 35, AR: 126, R: 1060}
+    proof_summary: |
+      HIPI bulk is burst-capable (INCR <= 16, OS <= 8). The worst-case in-flight token
+      count is therefore 8 x 16 = 128 beats on the W and R data channels. FROZEN
+      2026-07-11 Option A (depth-basis corrected 2026-07-12 G3 Directed Fix Round A,
+      values unchanged): per-channel cbb_async_fifo_gray instances
+      {AW 126/16, W 1178/128, B 35/16, AR 126/16, R 1060/128}, SyncStages=2, NO
+      admission-credit shaper. Depth lineage: prior 64 (withdrawn stall-window) ->
+      Option A 128/16 (FROZEN 2026-07-11; basis corrected 2026-07-12). Width lineage:
+      {96/1153/8/96/1033} (pre-2026-07-11) -> {109/1161/18/109/1043} (2026-07-11, 8b
+      sideband) -> {126/1178/35/126/1060} (2026-07-12, 25b sideband, CURRENT). The
+      prior "+2 Gray-skew = 130 -> pow2 128" derivation on W/R is WITHDRAWN 2026-07-12
+      (ceil_pow2(130)=256, not 128 -- self-contradictory; Gray-sync latency is not a
+      storage token). Option B (64 uniform + admission-credit shaper) is WITHDRAWN.
+      OI-CLK-003 RTL-impact sub-item is FROZEN/CLOSED; post-route timing confirmation
+      remains. M11<->M12 uses standard AXI VALID/READY backpressure only.
+      Epoch[15:0] is carried in the CDC payload in both directions (stamped on the
+      request/source side, checked on the response/destination side); mismatch => drop
+      beat + raise fatal + first-fault (never deliver a mismatched response to the master).
+      current_epoch is also forwarded between the two clock domains by the bridge.
+
+  - id: CDC-04
+    source_domain: clk_hipi
+    destination_domain: clk_sys
+    signal_class: axi4_lite_control_full_duplex_request_response_sideband_event_link_status_snapshot
+    primitive: single_outstanding_async_full_duplex_axil_bridge_two_req_ack_mailboxes_plus_event_handshake
+    depth_entries: 1   # single-outstanding; applies to EACH mailbox (request + response)
+    # Round C3E (2026-07-12): CDC-04 is now TWO explicit crossings, both single-outstanding depth-1:
+    crossings_c3e_2026_07_12:
+      - subid: CDC-04a
+        name: request_mailbox
+        direction: clk_hipi_to_clk_sys
+        payload_width_bits: 120     # {epoch[15:0], is_write[0], addr[63:0], prot[2:0], wdata[31:0], wstrb[3:0]} = 16+1+64+3+32+4
+        primitive: cbb_req_ack_sync_bundled_data_depth1
+        depth_entries: 1
+      - subid: CDC-04b
+        name: response_mailbox
+        direction: clk_sys_to_clk_hipi
+        payload_width_bits: 51      # {epoch[15:0], is_read[0], resp[1:0], rdata[31:0]} = 16+1+2+32
+        primitive: cbb_req_ack_sync_bundled_data_depth1
+        depth_entries: 1
+    preserves: [lifecycle_policy, quiescent_ingress_handover, response_correlation, read_data_return, sticky_event_no_loss, wstrb_conservation, end_to_end_epoch]
+    reset_relation: asynchronous_assert_synchronous_release
+    reset_epoch: monotonic_per_domain
+    fixed_clock_profile: CLKPLAN_F0_500
+    verification_owner: control_security_owner
+    verification_methods: [cdc_static, rdc_static, ingress_quiescent_switch_test, read_response_return_test, response_correlation_test, wstrb_conservation_test, epoch_returned_on_response_test, stale_response_drop_test, sticky_event_no_loss_test]
+    latency_budget:
+      outstanding_budget: 1
+      burst_beats_max: 1
+      gray_sync_skew_entries: 2
+      depth_floor_formula: "1 x 1 + 2 = 3 -> ceil pow2 = 4 (carried at 1 via req/ack bundled-data, depth_entries=1 PER mailbox)"
+      required_depth_floor: 1
+      recomputed_depth: 1
+      depth_status: ok
+      area_delta_vs_prior: |
+        Round C3E (2026-07-12, L-A): NON-ZERO (was mis-recorded "none"). M13 now
+        instantiates a SECOND cbb_req_ack_sync (response mailbox, 51-bit, clk_sys->clk_hipi)
+        on top of the request mailbox (widened to 120-bit, clk_hipi->clk_sys). Delta vs the
+        withdrawn single 107-bit half-duplex bridge = + one 51-bit bundled-data hold register
+        + its 2-stage req/ack synchronizers + response-unpack/B-R-drive logic, and the request
+        payload widened 107->120 (+13 bits of hold register). Both mailboxes are depth-1
+        (single-outstanding), so the storage delta is small but non-zero; treat as
+        order_of_magnitude_only, re-anchor post-synth under OI-PPA-001. (The prior "none" was
+        stale: it predated even the 73->107 widening.)
+      area_delta_confidence: order_of_magnitude_only
+      response_correlation: |
+        REALIZABLE (Round C3E): exactly one response mailbox entry is produced per accepted
+        request mailbox entry. Single-outstanding makes the correlation trivial (the single
+        pending request is the only outstanding context); the response carries the request's
+        stamped epoch[15:0] for end-to-end correlation, and a mismatched-epoch response is
+        dropped (EPOCH_DRAIN/FATAL) rather than delivered to M11. Realized by the M13 AW/W-join
+        + issue FSM (mas/M13_hipi_ctrl_cdc_bridge/FSM.md §0) + the two-mailbox pair. This
+        supersedes the withdrawn single-bundled-data design where response_correlation was
+        UNREALIZABLE (the bridge returned only a 1-bit ack; RDATA[31:0] could not get back to
+        the requesting master — H-A).
+      read_data_return: |
+        REALIZABLE (Round C3E, H-A): control-plane READs (HIPI link-state poll, CSR readback,
+        JTAG debug read) return RDATA[31:0] via the 51-bit response mailbox (rdata=RDATA,
+        resp=RRESP, is_read=1), which M13 unpacks to drive the M11 ctrl master's R channel.
+      stability_evidence: "single-outstanding full-duplex AXI-Lite request(120b)/response(51b) mailbox pair + sticky-event handshake; dst (clk_sys management fabric) is data-plane-independent (SYS-022), so no DRAM backpressure reaches this crossing."
+    withdrawn_single_mailbox_provenance_c3e_2026_07_12: |
+      WITHDRAWN Round C3E: the prior CDC-04 was a single bundled-data mailbox
+      (single_outstanding_async_request_response_bridge) that packed a 107-bit FORWARD request
+      word and returned only a 1-bit ack. It was a broken half-duplex bridge: (a) H-A —
+      control-plane READs had no RDATA[31:0] return path (response_correlation was unrealizable
+      as built); (b) M-A — the 107-bit word dropped WSTRB[3:0] (replaced by WR+rsv[6:0]),
+      making M05's sub-word-write DECERR rule unenforceable. Superseded by the two-mailbox
+      full-duplex design above (request 120b + response 51b). The 73/75/103/107 widths and the
+      "8-bit status return" / "no return-data path" are tombstoned in
+      mas/interfaces/axi4_lite_32.yaml `_withdrawn_single_packed_word_provenance`.
+
+  - id: CDC-05
+    source_domain: clk_mem
+    destination_domain: clk_sys
+    signal_class: dram_init_ras_thermal_first_fault_counters
+    primitive: synchronized_level_sticky_event_handshake_or_request_captured_snapshot
+    depth_entries: 1
+    preserves: [status_coherency, first_fault_retention, counter_rollover_rule]
+    reset_relation: asynchronous_assert_synchronous_release
+    reset_epoch: monotonic_per_domain
+    fixed_clock_profile: CLKPLAN_F0_500
+    verification_owner: memory_architect
+    verification_methods: [cdc_static, rdc_static, sticky_first_fault_test, counter_rollover_test]
+    latency_budget:
+      outstanding_budget: 1
+      burst_beats_max: 1
+      gray_sync_skew_entries: 2
+      depth_floor_formula: "1 x 1 + 2 = 3 -> ceil pow2 = 4 (carried at 1 via req/ack snapshot)"
+      required_depth_floor: 1
+      recomputed_depth: 1
+      depth_status: ok
+      area_delta_vs_prior: none
+      stability_evidence: "request-captured snapshot / sticky event; no streaming pressure."
+
+  - id: CDC-06
+    source_domain: jtag_tck
+    destination_domain: clk_sys
+    signal_class: jtag_debug_gateway_axi_lite_command_response
+    primitive: async_command_response_fifo
+    depth_entries: 1
+    preserves: [lifecycle_policy, quiescent_ingress_handover, one_outstanding]
+    reset_relation: tap_reset_independent_of_system_reset
+    reset_epoch: monotonic_per_domain
+    fixed_clock_profile: jtag_tck_25_nominal_50_max
+    verification_owner: dft_debug_owner
+    verification_methods: [cdc_static, rdc_static, tap_fsm_test, lifecycle_matrix_test]
+    latency_budget:
+      outstanding_budget: 1
+      burst_beats_max: 1
+      gray_sync_skew_entries: 2
+      depth_floor_formula: "1 x 1 + 2 = 3 -> ceil pow2 = 4 (carried at 1 via req/ack bundled-data)"
+      required_depth_floor: 1
+      recomputed_depth: 1
+      depth_status: ok
+      area_delta_vs_prior: none
+      stability_evidence: "20x frequency ratio src:dst guarantees no saturation."
+
+  - id: CDC-07
+    source_domain: hipi_tx_rx_forwarded_recovered
+    destination_domain: clk_hipi
+    signal_class: phy_lane_data_forwarded_recovered
+    primitive: cpif_gearbox_elastic_buffer_behavioral_blackbox
+    depth_entries: TBD-blocking-OI-HIPI-001
+    preserves: [lane_alignment, deskew, training, repair_decisions]
+    reset_relation: per_lane_retrain_or_fatal
+    reset_epoch: monotonic_per_link
+    fixed_clock_profile: 4GHz_DDR_PHY_blackbox
+    verification_owner: d2d_architect
+    verification_methods: [phy_loopback, training_state_machine, lane_repair]
+    latency_budget:
+      outstanding_budget: TBD-blocking-OI-HIPI-001
+      burst_beats_max: TBD-blocking-OI-HIPI-001
+      gray_sync_skew_entries: TBD-blocking-OI-HIPI-001
+      required_depth_floor: TBD-blocking-OI-HIPI-001
+      recomputed_depth: TBD-blocking-OI-HIPI-001
+      depth_status: TBD-blocking-OI-HIPI-001
+      area_delta_vs_prior: not_modeled_PHY_internal
+      stability_evidence: "PHY/package blackbox (SYS-065). Depth, deskew, training and elastic-buffer sizing all inside OI-HIPI-001..003. No product compliance claim. Values are ledgered (not bare-TBD); close before G4_READY_FOR_RTL (RTL-affecting for M11 -- see open_item_ledger.yaml OI-HIPI re-audit 2026-07-11)."
+      ledger_ref: OI-HIPI-001..003
+
+  - id: CDC-08
+    source_domain: scan_clk
+    destination_domain: functional_clocks
+    signal_class: scan_shift_capture_control
+    primitive: test_clock_mux_lockup_occ
+    depth_entries: na
+    preserves: [at_speed_capture_via_occ, scan_test_isolation]
+    reset_relation: test_reset_n_scoped_to_dft_network_only
+    reset_epoch: per_test_session
+    fixed_clock_profile: scan_shift_50_max
+    verification_owner: dft_owner
+    verification_methods: [dft_drc, occ_capture_test, scan_chain_continuity]
+    latency_budget:
+      outstanding_budget: na
+      burst_beats_max: na
+      gray_sync_skew_entries: na
+      required_depth_floor: na
+      recomputed_depth: na
+      depth_status: na
+      area_delta_vs_prior: none
+      stability_evidence: "DFT-only path; isolated by OCC + test-mode."
+
+  - id: CDC-09
+    source_domain: por_n
+    destination_domain: all_functional_roots
+    signal_class: async_power_on_reset
+    primitive: async_assert_sync_release_2_stage_minimum
+    depth_entries: na
+    preserves: [reset_order, drain_before_assert, epoch_invalidation]
+    reset_relation: por_n_async_active_low_input_only
+    reset_epoch: global_on_por_n
+    fixed_clock_profile: na
+    verification_owner: clock_reset_owner
+    verification_methods: [rdc_static, reset_sequence_test, reset_with_outstanding]
+    latency_budget:
+      outstanding_budget: na
+      burst_beats_max: na
+      gray_sync_skew_entries: 2
+      required_depth_floor: na
+      recomputed_depth: na
+      depth_status: na
+      area_delta_vs_prior: none
+      stability_evidence: "POR is async-assert / per-domain 2-stage sync-release with fixed order (SYS-073)."
+
+  - id: CDC-11
+    source_domain: clk_hipi_sb
+    destination_domain: clk_hipi
+    signal_class: single_bit_sideband_level_or_toggle_events
+    primitive: 2FF_synchronizer_single_bit_level_or_toggle
+    depth_entries: na
+    preserves: [sideband_alive_semantics, retrain_trigger_no_loss, no_multibit_2ff]
+    reset_relation: asynchronous_assert_synchronous_release
+    reset_epoch: monotonic_per_domain
+    fixed_clock_profile: CLKPLAN_F0_500
+    verification_owner: d2d_architect
+    verification_methods: [cdc_static, rdc_static, 2ff_formal_check, no_multibit_2ff_assertion, directed_link_down_recovery_test]
+    latency_budget:
+      outstanding_budget: na
+      burst_beats_max: na
+      gray_sync_skew_entries: na
+      synchronizer_stages: 2
+      required_depth_floor: na
+      recomputed_depth: na
+      depth_status: na
+      area_delta_vs_prior: "small (2FF per single-bit sideband signal); re-anchor post-synth OI-PPA-001"
+    rc04_2026_07_12_note: |
+      RC-04 FROZEN 2026-07-12 introduced this EXPLICIT CDC entry. The M11 link FSM
+      counter `link_down_recovery_count_q` was moved from clk_sb to clk_hipi (the link
+      FSM's own clock, 500 MHz) so the LINK_DOWN recovery timeout (8192 clk_hipi cycles
+      = 16.384 us, was 4096 clk_sb @ 250 MHz ≈ 16.384 us — same wall time) lives entirely
+      in clk_hipi. This eliminates the prior UNSTATED clk_sb -> clk_hipi CDC for the
+      counter itself. The clk_sb-originated events the link FSM still consumes cross here:
+        - sideband_alive (single-bit level)
+        - retrain_trigger (single-bit level or toggle)
+      All signals in this path are SINGLE-BIT. NO multi-bit signal crosses clk_sb ->
+      clk_hipi in the link-down recovery path. If a multi-bit signal were ever introduced
+      here, it would require a req/ack handshake (NOT 2FF). The 2FF synchronizer is
+      verified by `assert no multibit crosses clk_sb -> clk_hipi without a handshake`
+      and the directed test `m11_link_down_counter_in_clk_hipi`.
+    stability_evidence: "RC-04 FROZEN 2026-07-12: clk_sb -> clk_hipi sideband CDC is EXPLICIT (2FF synchronizer on single-bit level/toggle signals sideband_alive and retrain_trigger). The prior UNSTATED clk_sb -> clk_hipi CDC for link_down_recovery_count_q is eliminated (counter moved to clk_hipi). No multi-bit signal crosses this path."
+
+  - id: CDC-12
+    source_domain: clk_sys
+    destination_domain: ref_clk
+    signal_class: common_mode_clock_loss_heartbeat_and_locked_single_bit
+    primitive: 2FF_synchronizer_single_bit_level_or_toggle
+    depth_entries: na
+    preserves: [heartbeat_toggle_semantics, locked_level_semantics, no_multibit_2ff]
+    reset_relation: asynchronous_assert_synchronous_release
+    reset_epoch: global_on_por_n
+    fixed_clock_profile: CLKPLAN_F0_500
+    verification_owner: clock_reset_owner
+    verification_methods: [cdc_static, rdc_static, 2ff_formal_check, no_multibit_2ff_assertion, common_clock_loss_watchdog_test]
+    latency_budget:
+      outstanding_budget: na
+      burst_beats_max: na
+      gray_sync_skew_entries: na
+      synchronizer_stages: 2
+      required_depth_floor: na
+      recomputed_depth: na
+      depth_status: na
+      area_delta_vs_prior: "small (2FF per single-bit); re-anchor post-synth OI-PPA-001"
+    m04_2026_07_12_note: |
+      M-04 Round C3D (Domain 2): the M02 common-mode clock-loss watchdog lives in the
+      always-on ref_clk (25 MHz) domain — the only net upstream of the shared PLL. Three
+      SINGLE-BIT crossings are registered here:
+        - clk_sys -> ref_clk: heartbeat toggle (HEARTBEAT_DIV=64 clk_sys-domain divider
+          output `heartbeat_sys_q`) 2FF-synced into ref_clk, edge-detected as
+          `heartbeat_toggle_seen_ref`.
+        - clk_sys(PLL locked) -> ref_clk: `locked` level 2FF-synced into ref_clk as
+          `locked_ref_sync` (arm condition + locked-drop detection).
+        - ref_clk -> clk_sys (recovery direction): the sticky
+          `common_clock_loss_fatal_ref` 2FF-synced BACK into clk_sys as
+          `common_clock_loss_fatal_sys` for M05 first-fault/status recording on recovery.
+      All three are SINGLE-BIT (level or toggle) — 2FF is correct; NO multi-bit signal
+      crosses without a handshake. The ref-domain watchdog reaches/holds its FATAL state
+      using ref_clk edges only, so it survives a total shared-PLL/clk_sys loss that stops
+      the M03 clk_sys-domain C-04 watchdog. On FATAL it ALSO ORs COMBINATIONALLY /
+      clocklessly into the top-level irq pad at the M01 boundary (bypassing IRQ_MASK, no
+      new pad — aggregate_top_level_pin_count stays 2645); that clockless OR is a pad-side
+      combinational term, NOT a registered CDC, and is documented at M01 MAS §2 +
+      top_level_interface_inventory.yaml irq. Coverage split: M03 C-04 = per-domain loss
+      (clk_sys alive); M02 ref-domain watchdog = shared-PLL/clk_sys common-mode loss.
+      See M02 MAS §9 + FSM §7, M03 FSM §4.1 (scope narrowed), M01 MAS §2.
+    stability_evidence: "M-04 Round C3D: clk_sys<->ref_clk common-mode-loss watchdog crossings are EXPLICIT single-bit 2FF (heartbeat toggle + locked level forward; sticky-fatal level back). The ref-domain watchdog is independent of clk_sys/PLL liveness by construction (ref_clk is the always-on external 25 MHz reference)."
+
+cdc_rdc_matrix_required: true
+
+cdc_rdc_matrix_required: true
+selected_profile_mmmc_required: true
+no_input_to_output_combinational_path: true
+stability_prong_complete: true
+
+sdc_ownership_note: |
+  Synthesis owns SDC (policy SDC_OWNERSHIP). bb-create-sdc derives path_exceptions
+  and async clock groups from this matrix + clock_domain_frequency_plan.yaml. The
+  depths + widths (CDC-02 depth 32 conservative capacity; CDC-03 Option A 128/16
+  FROZEN; both width-recomputed 2026-07-12 against the 25-bit sideband:
+  AW/AR=126, W=1178, B=35, R=1060) feed mas.json::path_exceptions WPB-02/WPB-04.
+
+sdc_semantics_separation_defect_7:
+  issue: >-
+    mas.json carries 12 async false_path entries + 6 WPB multicycle entries.
+    WPB-02 and WPB-04 overlap with the async false_path entries for the same pairs.
+  arch_spec_decision: >-
+    arch_spec separates the two semantics cleanly:
+      (a) ASYNC CLOCK-GROUP FALSE PATH -- applies to ALL paths between two async
+          roots; encoded via set_clock_groups -asynchronous; final SDC exception
+          kind = false_path (asynchronous).
+      (b) WPB MULTICYCLE (same-domain pipeline budget) -- applies to specific
+          named intra-domain boundaries (WPB-01, WPB-03, WPB-05, WPB-06 are
+          same-domain; WPB-02 and WPB-04 are cross-domain and therefore their
+          timing budget is SUBSUMED by the async false_path, NOT by a separate
+          multicycle). The depth/rationale fields on WPB-02/WPB-04 are retained
+          in mas.json ONLY as CDC budget bookkeeping (for FIFO sizing and
+          reset/timeout reconciliation), NOT as a second SDC exception.
+  no_overlap_proof: >-
+    Final SDC for clk_gpgpu<->clk_mem and clk_hipi<->clk_mem = ONE async false_path
+    per pair. The WPB-02/WPB-04 "multicycle" entries in mas.json carry depth +
+    rationale for CDC FIFO sizing only and do NOT produce a second SDC exception.
+
+open_item_ledger_ref: OI-CLK-001..006, OI-HIPI-001..003
+material_finding_2026_07_11_g3_closure: |
+  Three contract defects closed this round (HISTORICAL 2026-07-11 record; the
+  widths it lists as current were SUPERSEDED 2026-07-12 -- see
+  material_finding_2026_07_12_g3_fix_round_a below for the authoritative current
+  widths):
+    (1) CDC-03 (M12, HIPI bulk) depth: BLOCKED-EscalateUser-M12 -> FROZEN Option A
+        (128 W/R + 16 AW/B/AR; NO admission-credit shaper). OI-CLK-003 RTL-impact
+        sub-item FROZEN/CLOSED; post-route timing confirmation remains downstream.
+    (2) CDC-02/CDC-03 per-channel packed WIDTHS recomputed from the frozen field
+        manifest (mas/interfaces/axi4_1024_project.yaml). Prior widths
+        {AW/AR=96, W=1153, B=8, R=1033} SUPERSEDED by {AW/AR=109, W=1161, B=18,
+        R=1043} (these in turn SUPERSEDED 2026-07-12). Both CDC-02 and CDC-03
+        consume the same 1024-bit project profile; their Depth differs (M09=32;
+        M12=Option A 128/16).
+    (3) OI-HIPI-002 (HIPI replay/credit/queue profile): FROZEN/CLOSED with a minimal
+        fixed profile (Packet/Flit credit DISABLED; ARQ_TIMEOUT=500ns=250 clk_hipi
+        cycles; retry limit=3; replay window=512 full-Flit entries; sequence width=
+        16 bit; TC_CTRL/RAS/WR/RD = 4 independent queues 8 entries each; replay
+        re-sends Flits ONLY and MUST NOT re-execute DRAM/CSR/doorbell side effects).
+        The M12 BLOCKED-EscalateUser-M12 is therefore no longer blocking M11 replay.
+
+material_finding_2026_07_12_g3_fix_round_a: |
+  Two further contract defects closed in G3 Directed Fix Round A (2026-07-12):
+    (1) SIDEBAND WIDEN + EPOCH (C-01): the project sideband is widened from 8 bits
+        (source_tag 4 + aperture_id 3 + poison 1) to the FROZEN 25-bit set
+        (requester_tag 5 + aperture_id 3 + poison 1 + epoch 16). Per-channel packed
+        Widths recomputed: {AW/AR=109, W=1161, B=18, R=1043} SUPERSEDED by
+        {AW/AR=126, W=1178, B=35, R=1060}. requester_tag is carried ALONGSIDE the
+        standard AXI ID for attribution (does NOT replace AXI ID routing). epoch[15:0]
+        is monotonic, wraps ONLY on cold POR, stamped on request/source side of every
+        CDC payload and checked on response/destination side; mismatch => drop +
+        fatal + first-fault. current_epoch is forwarded between the two clock domains
+        by each bridge.
+    (2) CDC DEPTH CORRECTIONS (H-01; closes incoherent derivations): the depth model
+        is corrected -- the 2-stage Gray-code synchronizer adds pointer-observation
+        LATENCY but does NOT consume FIFO storage tokens (storage capacity is set by
+        the wptr/rptr counter range). The authoritative depth formula is now
+        "depth >= outstanding_budget x burst_beats_max; round up to pow2" (Gray-sync
+        latency is a timing budget, NOT a storage token). Withdrawn derivations:
+          CDC-02: "16 OS x 1 + 2 Gray-skew = 18 -> pow2 32" -> depth 32 retained as
+                  CONSERVATIVE pow2 capacity with margin over the 16-token bound.
+          CDC-03 W/R: "8 OS x 16 + 2 Gray-skew = 130 -> pow2 128" -> depth 128
+                  retained as EXACTLY the worst-case live beat count (8x16=128); the
+                  prior derivation was self-contradictory (ceil_pow2(130)=256, not 128).
+          CDC-03 AW/B/AR: "8 OS x 1 + 2 Gray-skew = 10 -> pow2 16" -> depth 16
+                  retained as conservative pow2 capacity with margin over the 8-token
+                  context-channel bound.
+        Option A depth VALUES (CDC-03) are unchanged; only the derivation basis is
+        corrected. The SDC false_path/multicycle separation (sdc_semantics_separation_defect_7)
+        and the reliability_mechanism_frozen_2026_07_11 block (in mas.json) are
+        preserved unchanged.
+
+material_finding_2026_07_12_g3_fix_round_c1: |
+  Two contract defects closed in G3 Directed Fix Round C1 (2026-07-12):
+    (1) RVC-01 / RVC-02 (CRITICAL): the M09 (CDC-02) and M12 (CDC-03) CDC bridges
+        had an UNBOUNDED DRAIN state in their reset_epoch_handoff FSM (SRC_RESET/
+        DRAIN/SYNC_EPOCH/RUN with NO timeout and NO FATAL arc). A stuck DRAIN
+        (e.g. M10 fabric permanently stalled) could hang the bridge forever. The
+        sibling M13 (CDC-04) already had the correct EPOCH_OK/EPOCH_DRAIN/
+        EPOCH_FATAL pattern with a drain timeout. RVC-01/RVC-02 bring M09/M12
+        into the SAME shape (M13-reference), with per-bridge DRAIN TIMEOUTS
+        derived INDEPENDENTLY from each bridge's deepest FIFO + M10 service window
+        + CDC margin -- NOT mechanically copied from M13's 32 (M13 bounds a
+        1-OS mailbox). The Round C1 values below were later WITHDRAWN as
+        dimensionally wrong (they treated FIFO beats as serial transactions;
+        the M10 scoreboard drains ≤24 outstanding in PARALLEL) and superseded
+        (Round C3B 1032, Round C3C 1055→1056, Round C3D H-03 1088 = 1055 modeled
+        worst case + 33 implementation margin; M09 = M12 = 1088 because both drain
+        into the same M10 scoreboard). ACTIVE value = 1088; the two lines below are
+        historical only:
+          [WITHDRAWN] M09_DRAIN_TIMEOUT_CYCLES = 32 x 58 + 4 = 1860  (5 channels, depth 32 uniform)
+          [WITHDRAWN] M12_DRAIN_TIMEOUT_CYCLES = 128 x 58 + 4 = 7428 (5 channels, depth 128 W/R deepest)
+        Every DRAIN entry now terminates finitely: normal drain -> EPOCH_OK, OR
+        timeout -> poison in-flight beats + stale-drop remaining FIFO contents +
+        EPOCH_FATAL (cold-POR-only exit). New telemetry outputs: epoch_drain_count_o,
+        epoch_handoff_fatal_o. See CDC-02.drain_timeout_contract_rvc_01_2026_07_12,
+        CDC-03.drain_timeout_contract_rvc_02_2026_07_12, mas/M09*/FSM.md §2,
+        mas/M12*/FSM.md §2. REQ-M09-F05 + REQ-M12-F04 added.
+    (2) RVB-01 (HIGH; documented in dram_stack_controller_contract.md): the M14
+        write-completion pending-tag table is depth 8, but M10 may issue up to 24
+        concurrent AW. FROZEN contract: at 8 occupied W contexts, M14 asserts
+        s_axi_awready=0 (legal AXI backpressure, no 9th-AW acceptance); each
+        accepted AW is bounded by WR_RSP_TIMEOUT_CYCLES=4096 so the 8 contexts
+        always drain (no deadlock); every accepted AW gets exactly one wr_rsp by
+        tag (wr_rsp_tag <-> AXI BID one-to-one). REQ-M14-F08 added.
+
+material_finding_2026_07_12_g3_fix_round_c3b_rc04: |
+  RC-04 FROZEN 2026-07-12 (Domain B): the M11 link FSM counter
+  `link_down_recovery_count_q` was moved from clk_sb to clk_hipi (the link FSM's
+  own clock, 500 MHz). The LINK_DOWN recovery timeout is now 8192 clk_hipi cycles
+  = 16.384 us (was 4096 clk_sb @ 250 MHz ≈ 16.384 us — same wall time, now in the
+  FSM's own domain). This eliminates the prior UNSTATED clk_sb -> clk_hipi CDC for
+  the counter itself. The clk_sb-originated single-bit events the link FSM still
+  consumes (sideband_alive, retrain_trigger) now cross via an EXPLICIT 2FF
+  synchronizer (CDC-11 added to this matrix). The entire LINK_DOWN recovery arc
+  (TRAINING-or-FATAL) runs in clk_hipi. See CDC-11 entry, M11 MAS §1.1 + §4,
+  M11 FSM §2 + §7, hipi_external_paif_flit.yaml
+  link_down_recovery_timeout_cycles_hipi.
+
+material_finding_2026_07_12_g3_fix_round_c3d_m04: |
+  M-04 Round C3D (Domain 2 — common-mode PLL/clk_sys clock-loss watchdog): the C3C
+  "closure" placed the C-04 heartbeat/drain watchdog on clk_sys itself, which dies
+  together with the single shared gpgpu_pll_wrapper (one VCO + 4 dividers feeding all
+  4 roots incl clk_sys) — a common-mode blind spot. Closed by adding an INDEPENDENT
+  watchdog in the always-on ref_clk (25 MHz) domain, upstream of the PLL:
+    - clk_sys emits a HEARTBEAT_DIV=64 heartbeat toggle; 2FF-synced into ref_clk.
+    - Armed only after PLL `locked` observed AND an initial heartbeat toggle seen
+      (no boot/pre-lock false-fire).
+    - Once armed: 16 consecutive ref_clk cycles with no heartbeat toggle OR `locked`
+      dropping while armed -> latch `common_clock_loss_fatal_ref` (sticky, cold-POR-
+      clear only). New M02 output `common_clock_loss_fatal_ref_o`.
+    - Observability: ORs CLOCKLESSLY into the top-level irq pad at M01 (bypassing
+      IRQ_MASK, no new pad — aggregate_top_level_pin_count stays 2645); 2FF-synced back
+      into clk_sys for M05 telemetry on recovery.
+  Three single-bit crossings registered as CDC-12. M03 FSM §4.1 SCOPE NARROWED: the
+  C-04 watchdog covers ONLY per-domain loss (a non-sys root dies while clk_sys survives);
+  the prior "SOLE closure for the truly-clock-dead sub-case" wording was an overclaim and
+  is superseded — the shared-PLL/clk_sys common-mode loss is now covered by the M02
+  ref-domain watchdog. See M02 MAS §9 + FSM §7, M03 FSM §4.1, M01 MAS §2, CDC-12.
+
+material_finding_2026_07_12_g3_fix_round_c3d_h03: |
+  H-03 Round C3D (Domain 3 — drain implementation margin): the M09 (CDC-02) and M12
+  (CDC-03) drain timeout is FROZEN at DrainTimeoutCycles = 1088 (both sides identical).
+  The counter enters DRAIN at 0; each cycle it evaluates drain_empty FIRST and enters
+  EPOCH_FATAL only on `!drain_empty && count >= 1088` (>= compare). 1088 = 1055 modeled
+  worst case (M10_MAX_SINGLE_SLOT_LIFETIME 1024 + RESPONSE_EGRESS_SERIALIZATION 23 +
+  CHANNEL_CONTENTION_AT_M10 4 + CDC_2STAGE_MARGIN 4) + 33 implementation margin covering
+  the drain-empty observation register stage and the compare-edge (closing the C3C
+  concern that the 1-cycle round-up margin rested on unpinned semantics). Withdrawn
+  ACTIVE stale formulas: 1860 (M09) and 7428 (M12), both from the dimensionally-wrong
+  FIFO_DEPTH x M10_SERVICE_WINDOW derivation, plus the intermediate 1032 (Round C3B) and
+  1056 (Round C3C round-up) — all moved to tombstones in the drain_timeout_contract
+  blocks and the material_finding_2026_07_12_g3_fix_round_c1 record. ACTIVE value = 1088.

@@ -1,0 +1,48 @@
+{
+  "gate": "entry-preflight",
+  "flow_id": "VERIF-gpgpu_chiplets-1784200774",
+  "rtl_candidate_id": "RTL-C-0009",
+  "predecessor_candidate_id": "RTL-C-0008",
+  "authoritative_baseline": {
+    "arch_release_id": "ARCH-R-0002",
+    "arch_candidate_id": "ARCH-C-0005",
+    "rtl_candidate_id": "RTL-C-0009",
+    "rtl_flow_id": "RTL-gpgpu_chiplets-1784195316",
+    "rtl_flow_status": "HANDED_OFF"
+  },
+  "checks": [
+    {"name": "rtl_flow_handed_off", "pass": true, "detail": "rtl_flow_state.json status=HANDED_OFF, active=accepted=RTL-C-0009"},
+    {"name": "unique_active_handoff", "pass": true, "detail": "ready-for-verification.md is the sole active RTL->verif handoff (rtl-needs-fix stale schema stub archived to closed/)"},
+    {"name": "candidate_delta_minimal", "pass": true, "detail": "RTL-C-0009 vs RTL-C-0008 manifest diff = exactly 3 changed files, 0 added, 0 removed"},
+    {"name": "changed_files_not_frozen", "pass": true, "detail": "all 3 changed files (rtl/dram/dram_stack_controller.sv, rtl/dram/dram_stack_blackbox.sv, rtl/ctrl/gpgpu_subsystem_wrapper.sv) are project RTL, none under frozen rtl/gpgpu/**"},
+    {"name": "frozen_gpgpu_byte_identity", "pass": true, "detail": "rtl/gpgpu/** = 285 leaf .sv files, aggregate sorted digest caffaacdd8fba2f879af83249ad3ca2b00a0d8dcb85572808a4d1f28fc92a9ac; changed set disjoint from frozen tree"},
+    {"name": "file_list_closure", "pass": true, "detail": "file_list.f = 304 compile entries = 285 frozen GPGPU + 19 project RTL; matches disk (305 .sv on disk incl 1 not in list = investigate in contract)"}
+  ],
+  "drift_resolutions": {
+    "requirement_authority_81_vs_75": {
+      "verdict": "81 is authoritative",
+      "evidence": "PRD.md defines SYS-001..081 (81). Sealed ARCH MAS traceability architecture/generated/mas/requirement_traceability_mas.json enumerates 81 unique SYS ids incl SYS-076..081. The arch_spec/SYS/requirement_traceability.yaml used by the prior run carries only 75 (SYS-001..075) and is a DRIFTED/TRUNCATED derived view that silently dropped SYS-076..081.",
+      "action": "Use 81 denominator this round. SYS-076..081 must get real testcase/evidence. The 75-entry YAML drift is a verification-observed authority inconsistency (candidate arch-needs-fix if the YAML is a sealed derived view)."
+    },
+    "frozen_file_count_285_vs_287": {
+      "verdict": "285 is correct",
+      "evidence": "Disk rtl/gpgpu/** = 285 .sv leaf files; rtl_source_manifest.json notes 'all 285 GPGPU leaf files'; file_list.f contains 285 gpgpu/ entries. The '287' in ready-for-verification.md is a handoff-text miscount (verification-owned doc, not a manifest authority), NOT a missing/blackboxed file.",
+      "action": "Proceed with 285. No file reduction or implicit blackbox. Correct the handoff-text miscount as verification-owned."
+    },
+    "file_module_count_304_vs_317": {
+      "verdict": "consistent",
+      "evidence": "304 = file_list.f compile entries (285 frozen GPGPU + 19 project RTL). 317 = elaborated module count (multiple/parameterized modules per file). Distinct dimensions, not a conflict.",
+      "action": "Confirm 317 via top elaboration in regression stage."
+    }
+  },
+  "fix_presence_structural": {
+    "A_dram_init": {"present": true, "detail": "M14 refresh timers frozen in ST_INIT/ST_RESET, re-armed on ST_INIT->ST_READY; M15 overdue counter+timers frozen in BS_INIT/BS_RESET (lines 315-338), re-armed+cleared on BS_INIT->BS_READY"},
+    "B_doorbell_exactly_once": {"present": true, "detail": "M08 dup fire guarded by if(!gpu_busy_sync[1] && !db_req_vld) else b_resp_csr<=SLVERR (line 214-222), no snapshot side-effect on duplicate"},
+    "C_busy_status_cdc": {"present": true, "detail": "M08 gpu_busy_sync is 2-FF synchronizer clk_gpgpu->clk_sys (line 146)"},
+    "D_axi_source_id_remap": {"present": true, "detail": "M08 AWID/ARID from tl_a_source[7:0] (522/534); tl_d_source mapped back from m_axi_bid/m_axi_rid (572) — round-trip path present, must prove BID==AWID / RID==ARID dynamically+formally"}
+  },
+  "carried_mediums_to_exercise": [
+    "RV-C009-001 M14 scrub_timer_q not gated during INIT — verify no functional error, escalate to RTL finding if triggerable",
+    "RV-C009-002 M15 refresh_block_q gating asymmetric vs M14 — verify no functional error"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "package_id": "WP-LINK",
+  "run_tag": "run-1784845705",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "engine": "verilator",
+  "engine_version": "5.050",
+  "jobs": [
+    {
+      "job": "wplink-m10-axi4-002",
+      "test_id": "WPLINK-M10-AXI4-OWNER",
+      "runner": {
+        "schema_version": "1.0",
+        "job_id": "wplink-m10-axi4-002",
+        "test_id": "WPLINK-M10-AXI4-OWNER",
+        "seed": null,
+        "backend": "verilator",
+        "tool_version": null,
+        "candidate_id": "RTL-C-0030@d-8478cb3714cf2f8552f952ca",
+        "command_digest": "0dbb2b2383a6a856178314a7bf8859774a0fccb9378b1a386c74bdc45b0923dd",
+        "started_at": "2026-07-24T00:16:05.244723+00:00",
+        "ended_at": "2026-07-24T00:16:12.782562+00:00",
+        "timeout_s": 180,
+        "process_return_code": 0,
+        "signal": null,
+        "compile_status": "pass",
+        "elaboration_status": "pass",
+        "simulation_status": "pass",
+        "test_verdict": "unknown",
+        "verdict_markers": {
+          "begin_seen": false,
+          "end_seen": false,
+          "checker_errors": 0
+        },
+        "coverage_db": null
+      },
+      "markers": {
+        "begin": {
+          "test_id": "WPLINK-M10-AXI4-OWNER",
+          "seed": "1",
+          "candidate": "RTL-C-0030"
+        },
+        "end": {
+          "verdict": "pass",
+          "errors": 0,
+          "warnings": 0,
+          "sim_time_fs": 137
+        },
+        "checks_total": 19,
+        "checks_fail": 0,
+        "verdict_reported": "pass",
+        "errors_reported": 0,
+        "sim_time_fs": 137,
+        "sim_log_exists": true,
+        "coverage_dat_produced": false
+      },
+      "compile_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-LINK/build/wplink-m10-axi4-002/compile_m10.log",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-LINK/build/wplink-m10-axi4-002/sim_m10.log",
+      "coverage_txt": null
+    },
+    {
+      "job": "wplink-m11-fc-002",
+      "test_id": "WPLINK-M11-FAILCLOSED",
+      "runner": {
+        "schema_version": "1.0",
+        "job_id": "wplink-m11-fc-002",
+        "test_id": "WPLINK-M11-FAILCLOSED",
+        "seed": null,
+        "backend": "verilator",
+        "tool_version": null,
+        "candidate_id": "RTL-C-0030@d-8478cb3714cf2f8552f952ca",
+        "command_digest": "c5e75eaeafb8ff4b461a9ddd4b40cda3a1e3dfa5d5eabfac30998caae79b572f",
+        "started_at": "2026-07-24T00:16:12.821202+00:00",
+        "ended_at": "2026-07-24T00:16:12.879016+00:00",
+        "timeout_s": 120,
+        "process_return_code": 0,
+        "signal": null,
+        "compile_status": "pass",
+        "elaboration_status": "pass",
+        "simulation_status": "pass",
+        "test_verdict": "unknown",
+        "verdict_markers": {
+          "begin_seen": false,
+          "end_seen": false,
+          "checker_errors": 0
+        },
+        "coverage_db": null
+      },
+      "markers": {
+        "begin": {
+          "test_id": "WPLINK-M11-FAILCLOSED",
+          "seed": "1",
+          "candidate": "RTL-C-0030"
+        },
+        "end": {
+          "verdict": "pass",
+          "errors": 0,
+          "warnings": 0,
+          "sim_time_fs": 447
+        },
+        "checks_total": 16,
+        "checks_fail": 0,
+        "verdict_reported": "pass",
+        "errors_reported": 0,
+        "sim_time_fs": 447,
+        "sim_log_exists": true,
+        "coverage_dat_produced": false
+      },
+      "compile_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-LINK/build/wplink-m11-fc-002/compile_m11_fc.log",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-LINK/build/wplink-m11-fc-002/sim_m11_fc.log",
+      "coverage_txt": null
+    },
+    {
+      "job": "wplink-m11-force-002",
+      "test_id": "WPLINK-M11-FF-ENVELOPE",
+      "runner": {
+        "schema_version": "1.0",
+        "job_id": "wplink-m11-force-002",
+        "test_id": "WPLINK-M11-FF-ENVELOPE",
+        "seed": null,
+        "backend": "verilator",
+        "tool_version": null,
+        "candidate_id": "RTL-C-0030@d-8478cb3714cf2f8552f952ca",
+        "command_digest": "535f24f64afa93cab49941e6fdcf96e73e3a09941dc8a1a32c85b52943f94a8c",
+        "started_at": "2026-07-24T00:16:12.915325+00:00",
+        "ended_at": "2026-07-24T00:16:12.971522+00:00",
+        "timeout_s": 120,
+        "process_return_code": 0,
+        "signal": null,
+        "compile_status": "pass",
+        "elaboration_status": "pass",
+        "simulation_status": "pass",
+        "test_verdict": "unknown",
+        "verdict_markers": {
+          "begin_seen": false,
+          "end_seen": false,
+          "checker_errors": 0
+        },
+        "coverage_db": null
+      },
+      "markers": {
+        "begin": {
+          "test_id": "WPLINK-M11-FF-ENVELOPE",
+          "seed": "1",
+          "candidate": "RTL-C-0030"
+        },
+        "end": {
+          "verdict": "pass",
+          "errors": 0,
+          "warnings": 0,
+          "sim_time_fs": 51
+        },
+        "checks_total": 12,
+        "checks_fail": 0,
+        "verdict_reported": "pass",
+        "errors_reported": 0,
+        "sim_time_fs": 51,
+        "sim_log_exists": true,
+        "coverage_dat_produced": false
+      },
+      "compile_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-LINK/build/wplink-m11-force-002/compile_m11_force.log",
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-LINK/build/wplink-m11-force-002/sim_m11_force.log",
+      "coverage_txt": null
+    }
+  ]
+}

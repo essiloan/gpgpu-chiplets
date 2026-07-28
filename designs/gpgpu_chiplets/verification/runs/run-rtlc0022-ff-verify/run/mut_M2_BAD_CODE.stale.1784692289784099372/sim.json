@@ -1,0 +1,8 @@
+{
+  "job_id": "mut-M2_BAD_CODE-sim",
+  "command": ["/home/s8/.local/bin/vvp", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M2_BAD_CODE/Vtb_mut_M2_BAD_CODE.vvp"],
+  "shell": false, "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M2_BAD_CODE", "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M2_BAD_CODE",
+  "expect_rc": 0
+}

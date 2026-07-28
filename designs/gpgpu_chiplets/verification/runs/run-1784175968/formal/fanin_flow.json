@@ -1,0 +1,271 @@
+{
+  "candidate": {
+    "verif_candidate_id": "VER-C-7B25057F1306",
+    "rtl_candidate_id": "RTL-C-0008"
+  },
+  "profile": {
+    "profile_id": "system-gpgpu-no-uvm",
+    "formal_required": true,
+    "requires_tests": true
+  },
+  "plan": {
+    "plan_id": "46267e2935e1342f095c2cf1cd9c722ac0ba57b619e8f1a2ea97ecdf8d1fcf92",
+    "expected_job_ids": [],
+    "expected_partitions": [
+      "P-COMPUTE",
+      "P-LINK",
+      "P-CTRL"
+    ],
+    "must_prove_ids": [
+      "P_FIRE_RESP_OKAY",
+      "P_BID_MATCHES_AWID",
+      "P_RID_MATCHES_ARID",
+      "P_BUSY_BOUNDED"
+    ],
+    "property_set_id": null
+  },
+  "stages": {},
+  "job_results": [],
+  "formal_results": [
+    {
+      "schema_version": "1.0",
+      "partition_id": "P-COMPUTE",
+      "properties": [
+        {
+          "property_id": "COV_AXI4_WRITE_COMPLETED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_AXI4_WRITE_ISSUED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_BUSY_DEASSERT",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_FIRE_ACCEPTED",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_STATUS_NONZERO_READ",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "COV_STATUS_READ",
+          "kind": "cover",
+          "must_prove": false,
+          "status": "covered"
+        },
+        {
+          "property_id": "P_AWVALID_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_BID_MATCHES_AWID",
+          "kind": "assert",
+          "must_prove": true,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_BUSY_BOUNDED",
+          "kind": "assert",
+          "must_prove": true,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_FIRE_RESP_OKAY",
+          "kind": "assert",
+          "must_prove": true,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_RID_MATCHES_ARID",
+          "kind": "assert",
+          "must_prove": true,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_RSP_NONZERO_WHEN_ACTIVE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_RVALID_DEASSERTS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_STATUS_BUSY_READS",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        },
+        {
+          "property_id": "P_WVALID_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "falsified"
+        }
+      ],
+      "candidate_id": "VER-C-7B25057F1306",
+      "property_set_id": null
+    },
+    {
+      "schema_version": "1.0",
+      "partition_id": "P-LINK",
+      "properties": [
+        {
+          "property_id": "A1_fail_closed_flag_asserted",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A2_never_ready_when_partial",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A3_paif_tx_blocked_not_ready",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A4_axi_mem_blocked",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A5_paif_tx_data_zero",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "B1_crc_count_zero_at_reset",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "C1_status_snap_partial_bit",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "D1_ff_valid_holds_until_ack",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "D2_ff_payload_stable",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        }
+      ],
+      "_tool_error": "ELABORATION_FAILURE: wp_link_sva.sv uses input logic ports under default_nettype none (VERI-1906 x14) + VERI-1243 |-> in sequence context. SVA authored for Verilator dynamic sim; requires FPV-compatible port declarations to elaborate in JasperGold.",
+      "candidate_id": "VER-C-7B25057F1306",
+      "property_set_id": null
+    },
+    {
+      "schema_version": "1.0",
+      "partition_id": "P-CTRL",
+      "properties": [
+        {
+          "property_id": "A_AW_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_W_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_AR_STABLE",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_IRQ_EQUATION",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_RESET_BVALID",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_DFT_ONLY_TEST",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_JTAG_NOT_LOCKED",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_SYSDBG_NOT_LOCKED",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_FW_DENY_CONSTANT",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        },
+        {
+          "property_id": "A_LC_STICKY",
+          "kind": "assert",
+          "must_prove": false,
+          "status": "not_run"
+        }
+      ],
+      "_tool_error": "ELABORATION_FAILURE: wp_ctrl_sva.sv uses input logic ports under default_nettype none (VERI-1906 x20) + VERI-1137 syntax error near ')' (line 68,74) + VERI-2344 keyword disable in incorrect context (line 73). SVA authored for Verilator dynamic sim; requires FPV-compatible port declarations to elaborate in JasperGold.",
+      "candidate_id": "VER-C-7B25057F1306",
+      "property_set_id": null
+    }
+  ],
+  "coverage": {
+    "clean": false
+  },
+  "requirement_closure": {
+    "valid": false
+  },
+  "waivers": {
+    "valid": true,
+    "external_only": true
+  }
+}

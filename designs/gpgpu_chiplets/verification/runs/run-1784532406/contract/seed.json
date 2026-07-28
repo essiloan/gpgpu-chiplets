@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "verif_candidate_id": "VER-run-1784532406",
+  "rtl_candidate_id": "RTL-C-0017",
+  "candidate_digest": "d-8c0f7e254f5765db53669a93",
+  "run_tag": "run-1784532406",
+  "profile_id": "system-gpgpu-no-uvm",
+  "methodology": "directed_sva_scoreboard_no_uvm",
+  "no_uvm_adr": "ADR-009 (idea/08 \u00a7Verification): directed tests + scoreboard + SVA + Jasper formal + coverage \u2014 NOT UVM",
+  "work_packages": [
+    {
+      "package_id": "WP-DRAM",
+      "scope": "Real M14 dram_stack_controller + M15 dram_stack_blackbox; B/R FIFO stress (depth 8/24); 8 RTL-stage negative mutations (M1..M8) incl head-overwrite/early-credit/FIFO-depth-1; exactly-one terminal response; AXI BVALID/RVALID stability SVA; retire-by-unique-token; T9 tag_wrap witness-attribution fix + T18 random_stress driver",
+      "change_authority": "editable",
+      "interfaces": [
+        "s_axi_* (1024b AXI4 slave)",
+        "tsv_* (wide-TSV native master)",
+        "b_fifo_cnt",
+        "wr_pending",
+        "r_fifo_cnt",
+        "AXI_TXN_SLOTS"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-DRAM/**"
+      ],
+      "policy": {
+        "frozen_core_excluded": true,
+        "frozen_core_path": "rtl/gpgpu/** (read-only, excluded from coverage denominator)",
+        "dram_blackbox_M15": "editable project-owned behavioral blackbox (3D-stack + TSV + frozen capacity/geometry)",
+        "rtl_candidate_delta": "rtl/dram/dram_stack_controller.sv (794085c1\u21929ad55fb9) \u2014 sole delta vs RTL-C-0016"
+      },
+      "rtl_stage_mutations": [
+        {
+          "id": "M1",
+          "name": "aw_pend-gate-bypass",
+          "anchor": "write-dispatch gated on aw_pend_q; clearing aw_pend at alloc breaks dispatch",
+          "expect": "writes never dispatched to M15"
+        },
+        {
+          "id": "M2",
+          "name": "no-lat_valid-gate",
+          "anchor": "lat_valid_q gate on retire-clear must not be removed",
+          "expect": "B/R response never emitted"
+        },
+        {
+          "id": "M3",
+          "name": "no-dispatch-guard",
+          "anchor": "dispatch guard against slot-occupied must be enforced",
+          "expect": "slot overwrite / lost txn"
+        },
+        {
+          "id": "M4",
+          "name": "accept-time-tag-capture",
+          "anchor": "txn tag captured at AW/AR accept, not at dispatch",
+          "expect": "BID/RID mismatched to requestor"
+        },
+        {
+          "id": "M5",
+          "name": "B-FIFO-depth-1",
+          "anchor": "B-response FIFO depth=8 (==wr_pending cap)",
+          "expect": "head overwrite / b_fifo_cnt>wr_pending"
+        },
+        {
+          "id": "M6",
+          "name": "B-FIFO-overwrite-head",
+          "anchor": "retire-by-unique-token; head ownership exclusive",
+          "expect": "head overwritten before B_READY"
+        },
+        {
+          "id": "M7",
+          "name": "early-credit",
+          "anchor": "wr_pending decremented only on B_EMIT, not on B_ACCEPT",
+          "expect": "9th-AW accepted, 8W cap violated"
+        },
+        {
+          "id": "M8",
+          "name": "R-FIFO-depth-1",
+          "anchor": "R-response FIFO depth=24 (==AXI_TXN_SLOTS read bound)",
+          "expect": "R overwrite / lost R beat / orphan"
+        }
+      ],
+      "fifo_anchors": [
+        {
+          "id": "FA-B-FIFO-DEPTH",
+          "value": 8,
+          "unit": "entries",
+          "invariant": "b_fifo_cnt <= wr_pending <= 8 (credit invariant, by construction)"
+        },
+        {
+          "id": "FA-R-FIFO-DEPTH",
+          "value": 24,
+          "unit": "entries",
+          "invariant": "r_fifo_cnt <= AXI_TXN_SLOTS read-outstanding bound (24)"
+        },
+        {
+          "id": "FA-AXI-B-STABLE",
+          "sv": "BVALID && !BREADY |=> $stable({BID,BRESP})",
+          "must_prove_set": "R-AXI-CHANNEL"
+        },
+        {
+          "id": "FA-AXI-R-STABLE",
+          "sv": "RVALID && !RREADY |=> $stable({RID,RRESP,RLAST,RDATA})",
+          "must_prove_set": "R-AXI-CHANNEL"
+        },
+        {
+          "id": "FA-RETIRE-TOKEN",
+          "invariant": "retire-by-unique-token through FIFO head ownership",
+          "must_prove_set": "R-EXACTLY-ONCE"
+        },
+        {
+          "id": "FA-EXACTLY-ONCE",
+          "invariant": "exactly-one terminal response per accepted request; no overwrite/underflow/orphan/duplicate/lost",
+          "must_prove_set": "R-EXACTLY-ONCE"
+        }
+      ],
+      "fix_t9": "tag_wrap witness attribution \u2014 retire witness must observe txn_valid_q/lat_valid_q, not port proxies",
+      "fix_t18": "random_stress driver \u2014 autonomous-traffic b_valid oscillation must not drive TB-side occupancy counter"
+    },
+    {
+      "package_id": "WP-COMPUTE",
+      "scope": "Compute-path E2E; gpgpu_subsystem_wrapper (M08) + gpgpu_tl_to_axi_adapter; first-fault 168-bit reachability from M01 aggregator through 14 producers / 7 legs; source/ID remap (16-entry scoreboard); frozen GPU.sv is read-only black box (excluded from denominator)",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_launch_doorbell",
+        "tl_*",
+        "axi_gpgpu_*",
+        "first_fault_evt_payload[151:0]",
+        "first_fault_envelope[167:0]"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-COMPUTE/**"
+      ],
+      "policy": {
+        "frozen_core_excluded": true,
+        "frozen_core_path": "rtl/gpgpu/top/GPU.sv (46 ports; design-local frozen boundary)"
+      }
+    },
+    {
+      "package_id": "WP-CTRL",
+      "scope": "Control-plane ingress (ctrl_ingress_mux M03 + axil_ctrl_fabric_1m2s); CSR bank; security_policy_agent; DFT lifecycle; JTAG TAP (M16/M17); exactly-one active owner; quiescent handover; LOCKED safe-status-only",
+      "change_authority": "editable",
+      "interfaces": [
+        "axi_lite",
+        "jtag_tck",
+        "test_mode",
+        "scan_en",
+        "lifecycle_state"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-CTRL/**"
+      ],
+      "policy": {
+        "frozen_core_excluded": true
+      }
+    },
+    {
+      "package_id": "WP-CLK",
+      "scope": "clock_reset_manager + 4\u00d7500 MHz async domains (clk_sys/clk_gpgpu/clk_mem/clk_hipi); reset order sys\u2192hipi\u2192mem\u2192gpgpu; reset_epoch bump; CDC-01..09 (M09/M12/M13 bridges); drain/stale-response; OCC for scan; MMMC schema evidence",
+      "change_authority": "editable",
+      "interfaces": [
+        "clk_sys",
+        "clk_gpgpu",
+        "clk_mem",
+        "clk_hipi",
+        "rst_sys_n",
+        "rst_gpgpu_n",
+        "rst_mem_n",
+        "rst_hipi_n",
+        "ref_clk",
+        "jtag_tck"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-CLK/**"
+      ],
+      "policy": {
+        "frozen_core_excluded": true,
+        "formal_required": true,
+        "cdc_matrix_authority": "arch_spec/SYS/clock_reset_crossing_matrix.yaml"
+      }
+    },
+    {
+      "package_id": "WP-LINK",
+      "scope": "HIPI endpoint + CDC (M11/M12); Packet/CN/CRC9/ARQ (no ECC10/FEC); duplicate-transport cached completion; HIP/CN mapping; PHY blackbox loopback (cdc-07 \u2014 tbd/OI-HIPI-001)",
+      "change_authority": "editable",
+      "interfaces": [
+        "hipi_*",
+        "cn_*",
+        "crc9",
+        "arq_*"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-LINK/**"
+      ],
+      "policy": {
+        "frozen_core_excluded": true,
+        "phy_blackbox": "cpif_gearbox_elastic_buffer_behavioral_blackbox (CDC-07 tbd)"
+      }
+    },
+    {
+      "package_id": "WP-SYS",
+      "scope": "System-level E2E coverage (SYS-001..081 mutual-exclusion); firewall default-deny + aperture overlap scan; topology; boot sequence; cross-WP integration smoke; 6 E2E scenarios end-to-end",
+      "change_authority": "editable",
+      "interfaces": [
+        "gpgpu_chiplet_top",
+        "firewall_*",
+        "aperture_*"
+      ],
+      "write_scope": [
+        "designs/gpgpu_chiplets/verification/runs/run-1784532406/work/WP-SYS/**"
+      ],
+      "policy": {
+        "frozen_core_excluded": true
+      },
+      "e2e_scenarios": [
+        "E2E-COLD-BOOT",
+        "E2E-MODEL-PROVISION",
+        "E2E-KERNEL-LAUNCH",
+        "E2E-DECODE-EXEC",
+        "E2E-COMPLETION-READ",
+        "E2E-DRAIN-RESET"
+      ]
+    }
+  ],
+  "e2e_scenarios": [
+    {
+      "scenario_id": "E2E-COLD-BOOT",
+      "description": "reset sequence + clock-alive + reset release + reset_epoch bump",
+      "req_ids": [
+        "SYS-015",
+        "SYS-041",
+        "SYS-055"
+      ]
+    },
+    {
+      "scenario_id": "E2E-MODEL-PROVISION",
+      "description": "HIPI bulk model load + size/rev check + fence + ownership handover HOST\u2192DEVICE",
+      "req_ids": [
+        "SYS-006",
+        "SYS-008",
+        "SYS-029",
+        "SYS-032"
+      ]
+    },
+    {
+      "scenario_id": "E2E-KERNEL-LAUNCH",
+      "description": "doorbell launch + descriptor atomicity + exactly-one side effect + first completion",
+      "req_ids": [
+        "SYS-020",
+        "SYS-027",
+        "SYS-048",
+        "SYS-052"
+      ]
+    },
+    {
+      "scenario_id": "E2E-DECODE-EXEC",
+      "description": "GPGPU compute warp execution + mem R/W via adapter/scoreboard + source-ID remap",
+      "req_ids": [
+        "SYS-021",
+        "SYS-028",
+        "SYS-031",
+        "SYS-046"
+      ]
+    },
+    {
+      "scenario_id": "E2E-COMPLETION-READ",
+      "description": "result-ready + completion readback + first-fault 168-bit reachability + BID/RID",
+      "req_ids": [
+        "SYS-034",
+        "SYS-037",
+        "SYS-051",
+        "SYS-053"
+      ]
+    },
+    {
+      "scenario_id": "E2E-DRAIN-RESET",
+      "description": "drain/cancel/reset-recovery + stale-response rejection + CDC reset epoch",
+      "req_ids": [
+        "SYS-019",
+        "SYS-039",
+        "SYS-071",
+        "SYS-075"
+      ]
+    }
+  ],
+  "test_scenarios": [],
+  "clock_reset_contract": {
+    "domains": [
+      {
+        "name": "clk_sys",
+        "freq_mhz": 500,
+        "reset": "rst_sys_n"
+      },
+      {
+        "name": "clk_gpgpu",
+        "freq_mhz": 500,
+        "reset": "rst_gpgpu_n"
+      },
+      {
+        "name": "clk_mem",
+        "freq_mhz": 500,
+        "reset": "rst_mem_n"
+      },
+      {
+        "name": "clk_hipi",
+        "freq_mhz": 500,
+        "reset": "rst_hipi_n"
+      }
+    ],
+    "ancillary": [
+      {
+        "name": "ref_clk",
+        "freq_mhz": 25
+      },
+      {
+        "name": "jtag_tck",
+        "nominal_mhz": 25,
+        "max_mhz": 50
+      },
+      {
+        "name": "scan_shift",
+        "max_mhz": 50
+      }
+    ],
+    "reset_release_order": [
+      "sys",
+      "hipi",
+      "mem",
+      "gpgpu"
+    ],
+    "cdc_matrix_ids": [
+      "CDC-01",
+      "CDC-02",
+      "CDC-03",
+      "CDC-04",
+      "CDC-05",
+      "CDC-06",
+      "CDC-07",
+      "CDC-08",
+      "CDC-09"
+    ]
+  },
+  "coverage_targets_source": "profile only (no number re-derived here)",
+  "dft_external_owners": {
+    "insertion": "OI-DFT-001..004",
+    "coverage_reports": "OI-DFT-001..004"
+  },
+  "ppa_external_owners": {
+    "synthesis": "OI-PPA",
+    "innovus_timing": "OI-PPA",
+    "rail_analysis": "OI-PPA"
+  },
+  "pkg_external_owners": {
+    "ieee_1838_wrapper": "OI-PKG",
+    "tsv_continuity": "OI-PKG"
+  },
+  "kpi_external_owners": {
+    "p0_functional": "OI-KPI",
+    "p1_warm_perf": "OI-KPI",
+    "mem_sustained": "OI-KPI"
+  }
+}

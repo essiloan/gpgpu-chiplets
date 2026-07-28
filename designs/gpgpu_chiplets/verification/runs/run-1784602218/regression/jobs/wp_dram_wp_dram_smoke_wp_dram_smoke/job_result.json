@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_dram_wp_dram_smoke_wp_dram_smoke",
+  "test_id": "WP_DRAM_SMOKE",
+  "package_id": "WP-DRAM",
+  "seed": "0",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "477b7fafd01c7dd9b636cbf195938eab5de411cb8673c9a01bcfcae2e1206a47",
+  "started_at": "2026-07-21T03:51:00+00:00",
+  "ended_at": "2026-07-21T03:59:00+00:00",
+  "timeout_s": 1200,
+  "process_return_code": 0,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "pass",
+  "coverage_db": null,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-DRAM/log/job_logs/wp_dram_smoke.stdout.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": "pass",
+    "runner_status": "pass",
+    "parser_completed": false,
+    "parser_verdict": "unknown",
+    "parser_error": "NO_COVERAGE_SUMMARY",
+    "checks": 10,
+    "fails": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "job_id": "wp_clk_build_tb_clk_rst_mgr",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable 2>/dev/null; /home/s8/.local/bin/verilator --binary --timing -CFLAGS -fcoroutines --coverage --coverage-line --coverage-toggle --assert --public-flat-rw --sv --Mdir /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work/obj_tb_clk_rst_mgr --top-module tb_clk_rst_mgr --build-jobs 4 -CFLAGS -O2 -Wall -Wno-UNUSED -Wno-UNDRIVEN -Wno-WIDTH -Wno-MULTIDRIVEN -Wno-TIMESCALEMOD -Wno-INITIALDLY -Wno-SYNCASYNCNET -Wno-CASEINCOMPLETE -Wno-PINMISSING -Wno-IMPLICIT -Wno-LITENDIAN -Wno-DECLFILENAME -Wno-BLKSEQ -Wno-PINCONNECTEMPTY -Wno-fatal /home/s8/Babel/designs/gpgpu_chiplets/rtl/candidates/RTL-C-0021/src/rtl/ctrl/clock_reset_manager.sv /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/src/wp_clk_sva.sv /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/src/tb_clk_rst_mgr.sv"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/sim_work",
+  "timeout_s": 600,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CLK/results/logs",
+  "expect_rc": 0
+}

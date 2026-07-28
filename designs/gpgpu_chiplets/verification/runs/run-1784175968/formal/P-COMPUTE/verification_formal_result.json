@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "P-COMPUTE",
+  "properties": [
+    {
+      "property_id": "COV_AXI4_WRITE_COMPLETED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "COV_AXI4_WRITE_ISSUED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "COV_BUSY_DEASSERT",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "COV_FIRE_ACCEPTED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "COV_STATUS_NONZERO_READ",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "COV_STATUS_READ",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered"
+    },
+    {
+      "property_id": "P_AWVALID_STABLE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified"
+    },
+    {
+      "property_id": "P_BID_MATCHES_AWID",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "falsified"
+    },
+    {
+      "property_id": "P_BUSY_BOUNDED",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "falsified"
+    },
+    {
+      "property_id": "P_FIRE_RESP_OKAY",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "falsified"
+    },
+    {
+      "property_id": "P_RID_MATCHES_ARID",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "falsified"
+    },
+    {
+      "property_id": "P_RSP_NONZERO_WHEN_ACTIVE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified"
+    },
+    {
+      "property_id": "P_RVALID_DEASSERTS",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified"
+    },
+    {
+      "property_id": "P_STATUS_BUSY_READS",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified"
+    },
+    {
+      "property_id": "P_WVALID_STABLE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified"
+    }
+  ]
+}

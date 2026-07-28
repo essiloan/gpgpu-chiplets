@@ -1,0 +1,45 @@
+{
+  "gate": "entry-reconfirm-closure-round-2",
+  "flow_id": "VERIF-gpgpu_chiplets-1784211569",
+  "run_tag": "run-1784211569",
+  "rtl_candidate_id": "RTL-C-0009",
+  "verif_candidate_id": "VER-C-DF47904FF3DC",
+  "arch_baseline": {"release": "ARCH-R-0002", "candidate": "ARCH-C-0005"},
+  "predecessor_verif_run": "run-1784200774 (closure-round-1, blocked; all 4 fixes verified, 0 RTL defects)",
+  "frozen_facts": {
+    "requirement_count": 81,
+    "requirement_range": "SYS-001..081",
+    "file_list_entries": 304,
+    "file_list_breakdown": "285 frozen GPGPU + 19 project RTL",
+    "elaborated_modules": 317,
+    "rtl_c0009_delta": ["rtl/ctrl/gpgpu_subsystem_wrapper.sv (M08)", "rtl/dram/dram_stack_controller.sv (M14)", "rtl/dram/dram_stack_blackbox.sv (M15)"]
+  },
+  "superseded_and_banned": {
+    "requirement_count_75": "SUPERSEDED — was a truncated arch_spec/SYS yaml view; authoritative is 81 (PRD.md + arch MAS traceability). Do not propagate.",
+    "frozen_files_287": "SUPERSEDED — handoff-text miscount; authoritative is 285 (disk + rtl_source_manifest). Do not propagate."
+  },
+  "host_capability_finding": {
+    "critical": true,
+    "detail": "This box has 1511 GiB RAM (MemTotal 1584367596 kB), 1258 GiB available, 192 cores. ulimit -m and -v are UNLIMITED; job_runner sets NO rlimit/cgroup memory cap.",
+    "prior_formal_failure_reclassified": "The run-1784200774 P-DRAM formal failure was rc=124 wall=1800.1s = the 1800s TIMEOUT during elaboration, signal=None. Peak RSS 23.3 GB (controller footprint 37.5MB) — FAR under the 1511 GiB available. JasperGold's WNL081 'out of memory' is a MISLEADING guess emitted when its child elaboration process was SIGKILLed by the timeout wrapper. The true blocker is elaboration/proof COMPUTE TIME on the full behavioral DRAM storage state space, NOT physical RAM.",
+    "implication": "The user's '>=32/>=64 GiB host' requirement is ALREADY vastly exceeded by this 1511 GiB host. The correct action is to run the UNMODIFIED RTL formal proof (no SPARSE_DEPTH reduction, no bbox, no abstraction) with a large or unbounded timeout_s. No cluster/bsub/slurm scheduling exists or is needed — this IS the large-memory node.",
+    "evidence": {
+      "meminfo_kb": 1584367596,
+      "avail_gib": 1258,
+      "nproc": 192,
+      "ulimit_m": "unlimited",
+      "ulimit_v": "unlimited",
+      "prior_run_rc": 124,
+      "prior_run_wall_s": 1800.1,
+      "prior_run_peak_rss_gb": 23.33,
+      "prior_run_timeout_s": 1800
+    }
+  },
+  "checks": [
+    {"name": "rtl_flow_handed_off", "pass": true, "detail": "RTL-C-0009 HANDED_OFF, unchanged since closure-round-1"},
+    {"name": "unique_active_handoff", "pass": true, "detail": "verification-blocked.md + ready-for-verification.md; no ready-for-synth"},
+    {"name": "rtl_unchanged", "pass": true, "detail": "M08/M14/M15 byte-identical since 2026-07-16 20:00; frozen GPGPU untouched"},
+    {"name": "contract_env_carried", "pass": true, "detail": "81-req plan (plan_id ff8823528e8a...) + env (5 backends qualified) carried from run-1784200774; RTL identical so plan valid"}
+  ],
+  "scope_this_round": "verification-owned closure: (1) fix WP-CTRL 2 TB bugs + busy-window race, full clean 6-WP+6-E2E regression; (2) coverage instrumentation for all WP incl DRAM/SYS, close 7 holes to 90/80/70; (3) formal 9/9 on UNMODIFIED RTL with large timeout on this 1511 GiB host; (4) 81-req machine-readable closure. Product RTL / PRD/ARCH/MAS / .claude/** READ-ONLY. No synthesis."
+}

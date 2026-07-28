@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "P-CTRL",
+  "properties": [
+    {
+      "property_id": "A_AW_STABLE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_W_STABLE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_AR_STABLE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_IRQ_EQUATION",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_RESET_BVALID",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_DFT_ONLY_TEST",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_JTAG_NOT_LOCKED",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_SYSDBG_NOT_LOCKED",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_FW_DENY_CONSTANT",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    },
+    {
+      "property_id": "A_LC_STICKY",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "not_run"
+    }
+  ],
+  "_tool_error": "ELABORATION_FAILURE: wp_ctrl_sva.sv uses input logic ports under default_nettype none (VERI-1906 x20) + VERI-1137 syntax error near ')' (line 68,74) + VERI-2344 keyword disable in incorrect context (line 73). SVA authored for Verilator dynamic sim; requires FPV-compatible port declarations to elaborate in JasperGold."
+}

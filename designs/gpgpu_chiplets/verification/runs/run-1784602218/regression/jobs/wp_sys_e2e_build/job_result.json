@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_sys_e2e_build",
+  "test_id": "T-SYS-E2E-CONSERVATION",
+  "package_id": "WP-SYS",
+  "seed": "0",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "50f8f138262fe35d4a5a9fa105dc7fdd2cd88cf4b7684ef8590ad931dd5432f7",
+  "started_at": "2026-07-21T03:48:00+00:00",
+  "ended_at": "2026-07-21T03:48:00+00:00",
+  "timeout_s": 600,
+  "process_return_code": 1,
+  "compile_status": "fail",
+  "elaboration_status": "not_run",
+  "simulation_status": "not_run",
+  "test_verdict": "not_run",
+  "coverage_db": null,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-SYS/logs/verilator_build_e2e.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": null,
+    "parser_completed": false,
+    "parser_verdict": "unknown",
+    "parser_error": "NO_COVERAGE_SUMMARY",
+    "build_log_bytes": 0
+  },
+  "failure_kind": "infra",
+  "notes": "verilator_build_e2e.log is 0 bytes; Vtb_wp_sys_e2e executable never produced. Build step incomplete \u2014 INFRA/env, not RTL and not TB functional defect."
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "test_inventory",
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784900000",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "closure": "VB-11",
+  "tests": [
+    {
+      "test_id": "WP-CLK-T01-cold-boot-reset-order",
+      "kind": "directed",
+      "seed": 49181,
+      "watchdog_cycles": 60000,
+      "dut": "M02 clock_reset_manager",
+      "checks": ["sys_released_within_watchdog", "hipi_released_within_watchdog", "mem_released_within_watchdog", "gpgpu_released_within_watchdog", "release_order_sys_lt_hipi_lt_mem_lt_gpgpu", "reset_release_ack_is_level_post_release", "all_clocks_qualified", "epoch_one_shot_advance_to_0x0002"]
+    },
+    {
+      "test_id": "WP-CLK-T02-pll-never-lock-fault",
+      "kind": "directed",
+      "seed": 70658,
+      "watchdog_cycles": 60000,
+      "dut": "M02 clock_reset_manager",
+      "checks": ["no_pll_never_lock_when_pll_locked", "pll_never_lock_deferred_to_regression_full_window"]
+    },
+    {
+      "test_id": "WP-CLK-T03-m09-async-fifo-cdc-roundtrip",
+      "kind": "directed",
+      "seed": 655761,
+      "watchdog_cycles": 4000,
+      "dut": "M09 gpgpu_mem_cdc_bridge",
+      "checks": ["m09_aw_accepted_within_watchdog", "m09_w_accepted_within_watchdog", "m09_b_resp_okay_and_id_matches", "m09_ar_accepted_within_watchdog", "m09_r_data_matches_written_and_id_matches"]
+    },
+    {
+      "test_id": "WP-CLK-T04-m13-cdc20-toggle-handshake",
+      "kind": "directed",
+      "seed": 790048,
+      "watchdog_cycles": 4000,
+      "dut": "M13 hipi_ctrl_cdc_bridge",
+      "checks": ["m13_write_updates_complete_okay", "m13_read_returns_okay"]
+    },
+    {
+      "test_id": "WP-CLK-T05a-m08-fire-admitted-okay",
+      "kind": "directed",
+      "seed": 433893,
+      "watchdog_cycles": 2000,
+      "dut": "M08 gpgpu_subsystem_wrapper CSR 0x050",
+      "checks": ["pre_gpu_busy_low_before_admitted_fire", "m08_fire_okay_when_gate_open_gpu_idle_dbreq_idle"],
+      "expected_bresp": "00 (OKAY)",
+      "sampled_bresp": "00",
+      "verdict": "pass",
+      "vb11_note": "Race-free shadow sampler now agrees with RTL prediction."
+    },
+    {
+      "test_id": "WP-CLK-T05b-m08-fire-slverr-dbreq-inflight",
+      "kind": "directed",
+      "seed": 433894,
+      "watchdog_cycles": 2000,
+      "dut": "M08 gpgpu_subsystem_wrapper CSR 0x050",
+      "checks": ["m08_fire_slverr_when_dbreq_vld_high"],
+      "expected_bresp": "10 (SLVERR)",
+      "sampled_bresp": "10",
+      "verdict": "pass"
+    },
+    {
+      "test_id": "WP-CLK-T05c-m08-fire-slverr-gpu-busy",
+      "kind": "directed",
+      "seed": 433895,
+      "watchdog_cycles": 2000,
+      "dut": "M08 gpgpu_subsystem_wrapper CSR 0x050",
+      "checks": ["pre_gpu_busy_high_before_force", "post_force_gpu_busy_high_and_dbreq_cleared", "m08_fire_slverr_when_gpu_busy_high_dbreq_clear"],
+      "expected_bresp": "10 (SLVERR)",
+      "sampled_bresp": "10",
+      "verdict": "pass"
+    },
+    {
+      "test_id": "WP-CLK-T05d-m08-fire-slverr-gate-closed",
+      "kind": "directed",
+      "seed": 433896,
+      "watchdog_cycles": 2000,
+      "dut": "M08 gpgpu_subsystem_wrapper CSR 0x050",
+      "checks": ["m08_fire_slverr_when_gate_closed"],
+      "expected_bresp": "10 (SLVERR)",
+      "sampled_bresp": "10",
+      "verdict": "pass"
+    },
+    {
+      "test_id": "WP-CLK-T06-m04-firewall-default-deny-polarity",
+      "kind": "directed",
+      "seed": 990209,
+      "watchdog_cycles": 8000,
+      "dut": "M04 security_policy_agent",
+      "checks": ["m04_por_default_deny_asserted", "m04_test_state_pre_compat_still_deny", "m04_compat_pass_releases_default_deny", "m04_compat_pass_opens_apertures", "m04_locked_forces_default_deny_and_closed_apertures"]
+    },
+    {
+      "test_id": "WP-CLK-T07-m09-reset-skew-cdc-robustness",
+      "kind": "directed",
+      "seed": 385033,
+      "watchdog_cycles": 4000,
+      "dut": "M09 gpgpu_mem_cdc_bridge",
+      "checks": ["m09_cdc_recovers_post_reset_with_id_match"]
+    }
+  ],
+  "checkers": [
+    {"id": "tb_wp_clk scoreboard", "type": "inline BB_CHECK markers", "protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END"},
+    {"id": "m08_csr_write AXI4-Lite write driver", "type": "task with finite 500-cycle watchdog"},
+    {"id": "bresp_capture_q shadow register", "type": "always_ff edge-capture", "vb11_added": true},
+    {"id": "do_csr_write DBG monitor", "type": "always_ff internal-predicate probe (dual evidence)"},
+    {"id": "SVA p_vb11_shadow_captures_every_bvalid", "type": "concurrent assertion $rose(bvalid) |=> capture_valid", "vb11_added": true},
+    {"id": "sub_check/sub_end per-sub-case verdict emitter", "type": "task helpers"}
+  ],
+  "coverage_properties": [
+    {"coverpoint": "cp_reset_release_ack[3:0]", "bins": 5, "module": "M02"},
+    {"coverpoint": "cp_boot_state", "bins": 4, "module": "M02"},
+    {"coverpoint": "cp_rst_seq_state", "bins": 7, "module": "M02"},
+    {"coverpoint": "cp_first_fault_code", "bins": 4, "module": "M02"},
+    {"coverpoint": "cp_m08_launch_admission", "bins": 4, "module": "M08", "vb11_all_hit": true},
+    {"coverpoint": "cp_m09_cdc_roundtrip", "bins": 5, "module": "M09"},
+    {"coverpoint": "cp_m13_toggle_handshake", "bins": 2, "module": "M13"},
+    {"coverpoint": "cp_m04_firewall_polarity", "bins": 5, "module": "M04"},
+    {"coverpoint": "cp_vb11_shadow_sampler", "bins": 3, "module": "TB", "vb11_added": true}
+  ],
+  "exclusion_candidates": [
+    {"target": "rtl/gpgpu/** (285 files)", "reason": "FROZEN_CORE_READ_ONLY"},
+    {"target": "rtl/dram/** (M14/M15)", "reason": "WP-DRAM scope"},
+    {"target": "M02 PLL_LOCK_DEADLINE full window", "reason": "deferred to regression"},
+    {"target": "toggle coverage denominator", "reason": "frozen-core excluded; toggle 19.4% is a coverage-worker task, not TB-BUG"}
+  ],
+  "sva_properties": [
+    {"name": "a_m02_ack_order", "kind": "concurrent assert", "status": "silent"},
+    {"name": "a_m02_epoch_nonzero", "kind": "concurrent assert", "status": "silent"},
+    {"name": "a_m04_deny_polarity", "kind": "concurrent assert", "status": "silent"},
+    {"name": "a_vb11_shadow", "kind": "concurrent assert", "status": "silent", "vb11_added": true}
+  ],
+  "generated_at": "2026-07-24T11:50:00Z"
+}

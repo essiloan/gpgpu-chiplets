@@ -1,0 +1,6060 @@
+{
+ "M08": {
+  "file": "modules/core/m08_gpgpu_subsystem_wrapper.json",
+  "ports": [
+   {
+    "name": "clk_gpgpu",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_gpgpu_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "s_axil_awaddr",
+    "dir": "input",
+    "w": 12,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wdata",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wstrb",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_araddr",
+    "dir": "input",
+    "w": 12,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rdata",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite",
+    "group": null
+   },
+   {
+    "name": "m_axi_awid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awaddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awlen",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awsize",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awburst",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wstrb",
+    "dir": "output",
+    "w": 128,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wlast",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_bid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_bresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_bvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_bready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_araddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arlen",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arsize",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arburst",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rlast",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "valid-only",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_payload",
+    "dir": "output",
+    "w": 168,
+    "dom": "clk_gpgpu",
+    "proto": "valid-only",
+    "group": null
+   },
+   {
+    "name": "gpu_inst_cnt",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_gpgpu",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "gpu_busy",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "icache_invalidate",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "control",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M09": {
+  "file": "modules/core/m09_gpgpu_mem_cdc_bridge.json",
+  "ports": [
+   {
+    "name": "clk_gpgpu",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_gpgpu_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "clk_mem",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_mem_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "s_axi_awid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_awaddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_awlen",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_awsize",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_awburst",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_wdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_wstrb",
+    "dir": "input",
+    "w": 128,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_wlast",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_bid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_arid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_araddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_arlen",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_arsize",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_arburst",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_rid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_rdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_rlast",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s_axi_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awaddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awlen",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awsize",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awburst",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_awready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wstrb",
+    "dir": "output",
+    "w": 128,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wlast",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_wready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_bid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_bresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_bvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_bready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_araddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arlen",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arsize",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arburst",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_arready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rlast",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m_axi_rready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_valid_i",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "valid-only",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_payload_i",
+    "dir": "input",
+    "w": 168,
+    "dom": "clk_gpgpu",
+    "proto": "valid-only",
+    "group": null
+   },
+   {
+    "name": "epoch_reset",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "control",
+    "group": null
+   },
+   {
+    "name": "epoch_id",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "status",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M08-sub-01": {
+  "file": "modules/core/source_id_scoreboard.json",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "alloc_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "valid-ready",
+    "group": null
+   },
+   {
+    "name": "alloc_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "valid-ready",
+    "group": null
+   },
+   {
+    "name": "alloc_source",
+    "dir": "input",
+    "w": 16,
+    "dom": "clk_gpgpu",
+    "proto": "valid-ready",
+    "group": null
+   },
+   {
+    "name": "alloc_rw",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "valid-ready",
+    "group": null
+   },
+   {
+    "name": "alloc_size",
+    "dir": "input",
+    "w": 7,
+    "dom": "clk_gpgpu",
+    "proto": "valid-ready",
+    "group": null
+   },
+   {
+    "name": "alloc_opcode",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_gpgpu",
+    "proto": "valid-ready",
+    "group": null
+   },
+   {
+    "name": "alloc_id",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "valid-ready",
+    "group": null
+   },
+   {
+    "name": "release_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "valid-only",
+    "group": null
+   },
+   {
+    "name": "release_id",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "valid-only",
+    "group": null
+   },
+   {
+    "name": "release_is_last",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "valid-only",
+    "group": null
+   },
+   {
+    "name": "lookup_id",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_gpgpu",
+    "proto": "combinational",
+    "group": null
+   },
+   {
+    "name": "lookup_source",
+    "dir": "output",
+    "w": 16,
+    "dom": "clk_gpgpu",
+    "proto": "combinational",
+    "group": null
+   },
+   {
+    "name": "lookup_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "combinational",
+    "group": null
+   },
+   {
+    "name": "full",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "occupancy",
+    "dir": "output",
+    "w": 5,
+    "dom": "clk_gpgpu",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "epoch_reset",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "control",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M16": {
+  "file": "modules/dft/M16_jtag_tap_debug_gateway.json",
+  "ports": [
+   {
+    "name": "TCK",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "jtag_interface"
+   },
+   {
+    "name": "TMS",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "jtag_interface"
+   },
+   {
+    "name": "TDI",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "jtag_interface"
+   },
+   {
+    "name": "TDO",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "jtag_interface"
+   },
+   {
+    "name": "tdo_oe",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "jtag_interface"
+   },
+   {
+    "name": "TRST_n",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "jtag_interface"
+   },
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_awaddr",
+    "dir": "output",
+    "w": 64,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_awvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_awready",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_wdata",
+    "dir": "output",
+    "w": 32,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_wstrb",
+    "dir": "output",
+    "w": 4,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_wvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_wready",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_bresp",
+    "dir": "input",
+    "w": 2,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_bvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_bready",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_araddr",
+    "dir": "output",
+    "w": 64,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_arvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_arready",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_rdata",
+    "dir": "input",
+    "w": 32,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_rresp",
+    "dir": "input",
+    "w": 2,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_rvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "axi4l_m_rready",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_interface"
+   },
+   {
+    "name": "lifecycle_state",
+    "dir": "input",
+    "w": 2,
+    "dom": null,
+    "proto": null,
+    "group": "control_interface"
+   },
+   {
+    "name": "auth_result",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "control_interface"
+   },
+   {
+    "name": "ingress_owner_jtag",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "control_interface"
+   },
+   {
+    "name": "por_n",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "control_interface"
+   },
+   {
+    "name": "instrument_tdr_out",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_interface"
+   },
+   {
+    "name": "instrument_tdr_in",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_interface"
+   },
+   {
+    "name": "instrument_sel",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_interface"
+   }
+  ],
+  "bundles": null
+ },
+ "M17": {
+  "file": "modules/dft/M17_dft_scan_mbist_controller.json",
+  "ports": [
+   {
+    "name": "scan_enable",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "scan_interface"
+   },
+   {
+    "name": "scan_in",
+    "dir": "input",
+    "w": "TBD (evidence-sized)",
+    "dom": null,
+    "proto": null,
+    "group": "scan_interface"
+   },
+   {
+    "name": "scan_out",
+    "dir": "output",
+    "w": "TBD (evidence-sized)",
+    "dom": null,
+    "proto": null,
+    "group": "scan_interface"
+   },
+   {
+    "name": "scan_clk",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "scan_interface"
+   },
+   {
+    "name": "scan_rst_n",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "scan_interface"
+   },
+   {
+    "name": "occ_clk_sys_bypass",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "occ_interface"
+   },
+   {
+    "name": "occ_clk_gpgpu_bypass",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "occ_interface"
+   },
+   {
+    "name": "occ_clk_mem_bypass",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "occ_interface"
+   },
+   {
+    "name": "occ_clk_hipi_bypass",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "occ_interface"
+   },
+   {
+    "name": "occ_capture_pulse",
+    "dir": "output",
+    "w": 4,
+    "dom": null,
+    "proto": null,
+    "group": "occ_interface"
+   },
+   {
+    "name": "mbist_start",
+    "dir": "output",
+    "w": "TBD (per-instance)",
+    "dom": null,
+    "proto": null,
+    "group": "mbist_interface"
+   },
+   {
+    "name": "mbist_done",
+    "dir": "input",
+    "w": "TBD (per-instance)",
+    "dom": null,
+    "proto": null,
+    "group": "mbist_interface"
+   },
+   {
+    "name": "mbist_fail",
+    "dir": "input",
+    "w": "TBD (per-instance)",
+    "dom": null,
+    "proto": null,
+    "group": "mbist_interface"
+   },
+   {
+    "name": "mbist_first_fail_addr",
+    "dir": "input",
+    "w": "TBD",
+    "dom": null,
+    "proto": null,
+    "group": "mbist_interface"
+   },
+   {
+    "name": "mbist_first_fail_data",
+    "dir": "input",
+    "w": "TBD",
+    "dom": null,
+    "proto": null,
+    "group": "mbist_interface"
+   },
+   {
+    "name": "mbist_multiple_fail",
+    "dir": "input",
+    "w": "TBD (per-instance)",
+    "dom": null,
+    "proto": null,
+    "group": "mbist_interface"
+   },
+   {
+    "name": "test_mode",
+    "dir": "input",
+    "w": 3,
+    "dom": null,
+    "proto": null,
+    "group": "mode_control"
+   },
+   {
+    "name": "test_mode_active",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "mode_control"
+   },
+   {
+    "name": "functional_clamp",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "mode_control"
+   },
+   {
+    "name": "instrument_tdr_in",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_access"
+   },
+   {
+    "name": "instrument_tdr_out",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_access"
+   },
+   {
+    "name": "instrument_sel",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_access"
+   },
+   {
+    "name": "lifecycle_state",
+    "dir": "input",
+    "w": 2,
+    "dom": null,
+    "proto": null,
+    "group": "system_control"
+   },
+   {
+    "name": "quiesce_done",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_control"
+   },
+   {
+    "name": "test_epoch",
+    "dir": "output",
+    "w": 8,
+    "dom": null,
+    "proto": null,
+    "group": "system_control"
+   },
+   {
+    "name": "test_fault_sticky",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_control"
+   }
+  ],
+  "bundles": null
+ },
+ "M18": {
+  "file": "modules/dft/M18_multidie_stack_test_wrapper.json",
+  "ports": [
+   {
+    "name": "stack_tdi",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "serial_access"
+   },
+   {
+    "name": "stack_tdo",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "serial_access"
+   },
+   {
+    "name": "stack_tdo_oe",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "serial_access"
+   },
+   {
+    "name": "fpp_tx",
+    "dir": "output",
+    "w": "TBD (evidence-sized)",
+    "dom": null,
+    "proto": null,
+    "group": "fpp_interface"
+   },
+   {
+    "name": "fpp_rx",
+    "dir": "input",
+    "w": "TBD (evidence-sized)",
+    "dom": null,
+    "proto": null,
+    "group": "fpp_interface"
+   },
+   {
+    "name": "fpp_clk",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "fpp_interface"
+   },
+   {
+    "name": "tsv_payload_loopback_en",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "tsv_test_interface"
+   },
+   {
+    "name": "tsv_mask_loopback_en",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "tsv_test_interface"
+   },
+   {
+    "name": "tsv_check_loopback_en",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "tsv_test_interface"
+   },
+   {
+    "name": "tsv_ctrl_loopback_en",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "tsv_test_interface"
+   },
+   {
+    "name": "tsv_loopback_result",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "tsv_test_interface"
+   },
+   {
+    "name": "tsv_stuck_at_detected",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "tsv_test_interface"
+   },
+   {
+    "name": "wrapper_bypass",
+    "dir": "output",
+    "w": "TBD (per-present-die)",
+    "dom": null,
+    "proto": null,
+    "group": "wrapper_control"
+   },
+   {
+    "name": "wrapper_sel",
+    "dir": "output",
+    "w": "TBD (per-die)",
+    "dom": null,
+    "proto": null,
+    "group": "wrapper_control"
+   },
+   {
+    "name": "wrapper_shift_en",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "wrapper_control"
+   },
+   {
+    "name": "assembly_topology_id",
+    "dir": "input",
+    "w": 8,
+    "dom": null,
+    "proto": null,
+    "group": "wrapper_control"
+   },
+   {
+    "name": "present_die_bitmap",
+    "dir": "input",
+    "w": 6,
+    "dom": null,
+    "proto": null,
+    "group": "wrapper_control"
+   },
+   {
+    "name": "instrument_tdr_in",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_access"
+   },
+   {
+    "name": "instrument_tdr_out",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_access"
+   },
+   {
+    "name": "instrument_sel",
+    "dir": "input",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "instrument_access"
+   },
+   {
+    "name": "lifecycle_state",
+    "dir": "input",
+    "w": 2,
+    "dom": null,
+    "proto": null,
+    "group": "system_control"
+   },
+   {
+    "name": "stack_test_active",
+    "dir": "output",
+    "w": 1,
+    "dom": null,
+    "proto": null,
+    "group": "system_control"
+   },
+   {
+    "name": "stack_test_epoch",
+    "dir": "output",
+    "w": 4,
+    "dom": null,
+    "proto": null,
+    "group": "system_control"
+   }
+  ],
+  "bundles": null
+ },
+ "M11": {
+  "file": "modules/io/m11_hipi_endpoint_contract.json",
+  "ports": [
+   {
+    "name": "clk_hipi",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_hipi_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "async_reset_active_low",
+    "group": null
+   },
+   {
+    "name": "paif_tx_data",
+    "dir": "output",
+    "w": 768,
+    "dom": "clk_hipi",
+    "proto": "PAIF TX",
+    "group": null
+   },
+   {
+    "name": "paif_tx_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "PAIF TX",
+    "group": null
+   },
+   {
+    "name": "paif_tx_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "PAIF TX (1=backpressure)",
+    "group": null
+   },
+   {
+    "name": "paif_rx_data",
+    "dir": "input",
+    "w": 768,
+    "dom": "clk_hipi",
+    "proto": "PAIF RX",
+    "group": null
+   },
+   {
+    "name": "paif_rx_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "PAIF RX",
+    "group": null
+   },
+   {
+    "name": "paif_rx_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "PAIF RX (1=backpressure)",
+    "group": null
+   },
+   {
+    "name": "sideband_tx",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "serial sideband 250 MHz SDR",
+    "group": null
+   },
+   {
+    "name": "sideband_rx",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "serial sideband 250 MHz SDR",
+    "group": null
+   },
+   {
+    "name": "m_axi_mem_aw",
+    "dir": "output",
+    "w": 126,
+    "dom": "clk_hipi",
+    "proto": "AXI4 AW channel (to M12 CDC bridge)",
+    "group": null
+   },
+   {
+    "name": "m_axi_mem_w",
+    "dir": "output",
+    "w": 1178,
+    "dom": "clk_hipi",
+    "proto": "AXI4 W channel (1024d+128s+1l+25pad)",
+    "group": null
+   },
+   {
+    "name": "m_axi_mem_b",
+    "dir": "input",
+    "w": 35,
+    "dom": "clk_hipi",
+    "proto": "AXI4 B channel",
+    "group": null
+   },
+   {
+    "name": "m_axi_mem_ar",
+    "dir": "output",
+    "w": 126,
+    "dom": "clk_hipi",
+    "proto": "AXI4 AR channel",
+    "group": null
+   },
+   {
+    "name": "m_axi_mem_r",
+    "dir": "input",
+    "w": 1060,
+    "dom": "clk_hipi",
+    "proto": "AXI4 R channel (1024d+2r+8id+1l+25pad)",
+    "group": null
+   },
+   {
+    "name": "m_axil_ctrl_aw",
+    "dir": "output",
+    "w": 67,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AW (to M13 CDC bridge)",
+    "group": null
+   },
+   {
+    "name": "m_axil_ctrl_w",
+    "dir": "output",
+    "w": 36,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite W (32d+4s)",
+    "group": null
+   },
+   {
+    "name": "m_axil_ctrl_b",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite B",
+    "group": null
+   },
+   {
+    "name": "m_axil_ctrl_ar",
+    "dir": "output",
+    "w": 67,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AR",
+    "group": null
+   },
+   {
+    "name": "m_axil_ctrl_r",
+    "dir": "input",
+    "w": 34,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite R (32d+2r)",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_payload_o",
+    "dir": "output",
+    "w": 168,
+    "dom": "clk_hipi",
+    "proto": "first-fault 168-bit envelope to M01 aggregator via CDC-09 (dedicated leg u_ff_cdc_hipi)",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_valid_o",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "first-fault req (hold-until-ack)",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_ack_i",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "first-fault ack from M01 aggregator",
+    "group": null
+   },
+   {
+    "name": "event_epoch_i",
+    "dir": "input",
+    "w": 16,
+    "dom": "clk_hipi",
+    "proto": "epoch broadcast from M02 (synchronized to clk_hipi)",
+    "group": null
+   },
+   {
+    "name": "link_state_o",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_hipi",
+    "proto": "encoded endpoint lifecycle state (9 states)",
+    "group": null
+   },
+   {
+    "name": "link_status_snapshot_o",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_hipi",
+    "proto": "link health/counter snapshot for M13 ctrl path",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M12": {
+  "file": "modules/io/m12_hipi_mem_cdc_bridge_contract.json",
+  "ports": [
+   {
+    "name": "clk_hipi",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "clock (source side)",
+    "group": null
+   },
+   {
+    "name": "rst_hipi_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "async_reset_active_low (source)",
+    "group": null
+   },
+   {
+    "name": "clk_mem",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "clock (destination side)",
+    "group": null
+   },
+   {
+    "name": "rst_mem_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "async_reset_active_low (destination)",
+    "group": null
+   },
+   {
+    "name": "s_axi_aw",
+    "dir": "input",
+    "w": 126,
+    "dom": "clk_hipi",
+    "proto": "AXI4 AW slave (from M11 hipi_endpoint)",
+    "group": null
+   },
+   {
+    "name": "s_axi_aw_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 AW valid",
+    "group": null
+   },
+   {
+    "name": "s_axi_aw_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 AW ready",
+    "group": null
+   },
+   {
+    "name": "s_axi_w",
+    "dir": "input",
+    "w": 1178,
+    "dom": "clk_hipi",
+    "proto": "AXI4 W slave (1024d+128s+1l+25pad)",
+    "group": null
+   },
+   {
+    "name": "s_axi_w_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 W valid",
+    "group": null
+   },
+   {
+    "name": "s_axi_w_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 W ready",
+    "group": null
+   },
+   {
+    "name": "s_axi_b",
+    "dir": "output",
+    "w": 35,
+    "dom": "clk_hipi",
+    "proto": "AXI4 B master (response to M11)",
+    "group": null
+   },
+   {
+    "name": "s_axi_b_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 B valid",
+    "group": null
+   },
+   {
+    "name": "s_axi_b_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 B ready",
+    "group": null
+   },
+   {
+    "name": "s_axi_ar",
+    "dir": "input",
+    "w": 126,
+    "dom": "clk_hipi",
+    "proto": "AXI4 AR slave",
+    "group": null
+   },
+   {
+    "name": "s_axi_ar_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 AR valid",
+    "group": null
+   },
+   {
+    "name": "s_axi_ar_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 AR ready",
+    "group": null
+   },
+   {
+    "name": "s_axi_r",
+    "dir": "output",
+    "w": 1060,
+    "dom": "clk_hipi",
+    "proto": "AXI4 R master (response to M11)",
+    "group": null
+   },
+   {
+    "name": "s_axi_r_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 R valid",
+    "group": null
+   },
+   {
+    "name": "s_axi_r_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4 R ready",
+    "group": null
+   },
+   {
+    "name": "m_axi_aw",
+    "dir": "output",
+    "w": 126,
+    "dom": "clk_mem",
+    "proto": "AXI4 AW master (to M10 data fabric)",
+    "group": null
+   },
+   {
+    "name": "m_axi_aw_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 AW valid",
+    "group": null
+   },
+   {
+    "name": "m_axi_aw_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 AW ready",
+    "group": null
+   },
+   {
+    "name": "m_axi_w",
+    "dir": "output",
+    "w": 1178,
+    "dom": "clk_mem",
+    "proto": "AXI4 W master",
+    "group": null
+   },
+   {
+    "name": "m_axi_w_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 W valid",
+    "group": null
+   },
+   {
+    "name": "m_axi_w_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 W ready",
+    "group": null
+   },
+   {
+    "name": "m_axi_b",
+    "dir": "input",
+    "w": 35,
+    "dom": "clk_mem",
+    "proto": "AXI4 B slave (from M10)",
+    "group": null
+   },
+   {
+    "name": "m_axi_b_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 B valid",
+    "group": null
+   },
+   {
+    "name": "m_axi_b_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 B ready",
+    "group": null
+   },
+   {
+    "name": "m_axi_ar",
+    "dir": "output",
+    "w": 126,
+    "dom": "clk_mem",
+    "proto": "AXI4 AR master",
+    "group": null
+   },
+   {
+    "name": "m_axi_ar_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 AR valid",
+    "group": null
+   },
+   {
+    "name": "m_axi_ar_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 AR ready",
+    "group": null
+   },
+   {
+    "name": "m_axi_r",
+    "dir": "input",
+    "w": 1060,
+    "dom": "clk_mem",
+    "proto": "AXI4 R slave",
+    "group": null
+   },
+   {
+    "name": "m_axi_r_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 R valid",
+    "group": null
+   },
+   {
+    "name": "m_axi_r_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4 R ready",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_payload_o",
+    "dir": "output",
+    "w": 168,
+    "dom": "clk_hipi",
+    "proto": "first-fault 168-bit envelope (HIPI-side producer, to M01 via CDC-09 leg u_ff_cdc_hipi)",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_valid_o",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "first-fault req (hold-until-ack)",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_ack_i",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "first-fault ack from M01",
+    "group": null
+   },
+   {
+    "name": "event_epoch_i",
+    "dir": "input",
+    "w": 16,
+    "dom": "clk_hipi",
+    "proto": "epoch broadcast (synchronized to clk_hipi)",
+    "group": null
+   },
+   {
+    "name": "drain_request_i",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "drain/epoch-flush trigger",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M13": {
+  "file": "modules/io/m13_hipi_ctrl_cdc_bridge_contract.json",
+  "ports": [
+   {
+    "name": "clk_hipi",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "clock (source side)",
+    "group": null
+   },
+   {
+    "name": "rst_hipi_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "async_reset_active_low (source)",
+    "group": null
+   },
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock (destination side)",
+    "group": null
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "async_reset_active_low (destination)",
+    "group": null
+   },
+   {
+    "name": "s_axil_aw_addr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AW (from M11 hipi_endpoint ctrl path)",
+    "group": null
+   },
+   {
+    "name": "s_axil_aw_prot",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AW PROT",
+    "group": null
+   },
+   {
+    "name": "s_axil_aw_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AW valid",
+    "group": null
+   },
+   {
+    "name": "s_axil_aw_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AW ready",
+    "group": null
+   },
+   {
+    "name": "s_axil_w_data",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite W data",
+    "group": null
+   },
+   {
+    "name": "s_axil_w_strb",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite W strobe",
+    "group": null
+   },
+   {
+    "name": "s_axil_w_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite W valid",
+    "group": null
+   },
+   {
+    "name": "s_axil_w_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite W ready",
+    "group": null
+   },
+   {
+    "name": "s_axil_b_resp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite B response",
+    "group": null
+   },
+   {
+    "name": "s_axil_b_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite B valid",
+    "group": null
+   },
+   {
+    "name": "s_axil_b_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite B ready",
+    "group": null
+   },
+   {
+    "name": "s_axil_ar_addr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AR",
+    "group": null
+   },
+   {
+    "name": "s_axil_ar_prot",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AR PROT",
+    "group": null
+   },
+   {
+    "name": "s_axil_ar_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AR valid",
+    "group": null
+   },
+   {
+    "name": "s_axil_ar_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite AR ready",
+    "group": null
+   },
+   {
+    "name": "s_axil_r_data",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite R data",
+    "group": null
+   },
+   {
+    "name": "s_axil_r_resp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite R response",
+    "group": null
+   },
+   {
+    "name": "s_axil_r_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite R valid",
+    "group": null
+   },
+   {
+    "name": "s_axil_r_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "AXI4-Lite R ready",
+    "group": null
+   },
+   {
+    "name": "m_axil_aw_addr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite AW (to M06 ctrl_ingress_mux)",
+    "group": null
+   },
+   {
+    "name": "m_axil_aw_prot",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite AW PROT",
+    "group": null
+   },
+   {
+    "name": "m_axil_aw_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite AW valid",
+    "group": null
+   },
+   {
+    "name": "m_axil_aw_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite AW ready",
+    "group": null
+   },
+   {
+    "name": "m_axil_w_data",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite W data",
+    "group": null
+   },
+   {
+    "name": "m_axil_w_strb",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite W strobe",
+    "group": null
+   },
+   {
+    "name": "m_axil_w_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite W valid",
+    "group": null
+   },
+   {
+    "name": "m_axil_w_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite W ready",
+    "group": null
+   },
+   {
+    "name": "m_axil_b_resp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite B response",
+    "group": null
+   },
+   {
+    "name": "m_axil_b_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite B valid",
+    "group": null
+   },
+   {
+    "name": "m_axil_b_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite B ready",
+    "group": null
+   },
+   {
+    "name": "m_axil_ar_addr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite AR",
+    "group": null
+   },
+   {
+    "name": "m_axil_ar_prot",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite AR PROT",
+    "group": null
+   },
+   {
+    "name": "m_axil_ar_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite AR valid",
+    "group": null
+   },
+   {
+    "name": "m_axil_ar_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite AR ready",
+    "group": null
+   },
+   {
+    "name": "m_axil_r_data",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite R data",
+    "group": null
+   },
+   {
+    "name": "m_axil_r_resp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite R response",
+    "group": null
+   },
+   {
+    "name": "m_axil_r_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite R valid",
+    "group": null
+   },
+   {
+    "name": "m_axil_r_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "AXI4-Lite R ready",
+    "group": null
+   },
+   {
+    "name": "link_event_i",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_hipi",
+    "proto": "link-local sideband event pulses (stretched/handshake to clk_sys)",
+    "group": null
+   },
+   {
+    "name": "link_event_o",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_sys",
+    "proto": "synchronized link events to M03/M05",
+    "group": null
+   },
+   {
+    "name": "link_status_snapshot_i",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_hipi",
+    "proto": "link health snapshot from M11 (request-captured to clk_sys)",
+    "group": null
+   },
+   {
+    "name": "link_status_snapshot_o",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "coherent link status in clk_sys domain",
+    "group": null
+   },
+   {
+    "name": "event_epoch_i",
+    "dir": "input",
+    "w": 16,
+    "dom": "clk_hipi",
+    "proto": "epoch broadcast (synchronized to clk_hipi)",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_payload_o",
+    "dir": "output",
+    "w": 168,
+    "dom": "clk_hipi",
+    "proto": "valid-only pulse",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M10": {
+  "file": "modules/memory/m10_axi_mem_fabric_2m1s.json",
+  "ports": [
+   {
+    "name": "clk_mem",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_mem_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "async_reset_n",
+    "group": null
+   },
+   {
+    "name": "m0_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_awaddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_awid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_awlen",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_awsize",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_awburst",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_awcache",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_awprot",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_wdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_wstrb",
+    "dir": "input",
+    "w": 128,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_wlast",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_bid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_araddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_arid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_arlen",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_arsize",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_arburst",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_arcache",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_arprot",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_rid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_rdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m0_rlast",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awaddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awlen",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awsize",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awburst",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awcache",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_awprot",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_wdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_wstrb",
+    "dir": "input",
+    "w": 128,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_wlast",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_bid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_araddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_arid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_arlen",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_arsize",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_arburst",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_arcache",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_arprot",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_rid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_rdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "m1_rlast",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awaddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awlen",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awsize",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awburst",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awcache",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_awprot",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_wvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_wready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_wdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_wstrb",
+    "dir": "output",
+    "w": 128,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_wlast",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_bvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_bready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_bid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_bresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_arvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_arready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_araddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_arid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_arlen",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_arsize",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_arburst",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_arcache",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_arprot",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_rvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_rready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_rid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_rdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_rresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "s0_rlast",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M14": {
+  "file": "modules/memory/m14_dram_stack_controller.json",
+  "ports": [
+   {
+    "name": "clk_mem",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_mem_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "async_reset_n",
+    "group": null
+   },
+   {
+    "name": "axi_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_awaddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_awid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_awlen",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_awsize",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_awburst",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_awcache",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_awprot",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_wdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_wstrb",
+    "dir": "input",
+    "w": 128,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_wlast",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_bid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_araddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_arid",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_arlen",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_arsize",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_arburst",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_arcache",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_arprot",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_rid",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_rdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "axi_rlast",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "AXI4",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_op",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_layer",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_group",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_row",
+    "dir": "output",
+    "w": 10,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_column",
+    "dir": "output",
+    "w": 10,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_bank_en",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_tag",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_cmd_epoch",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_wdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_wmask",
+    "dir": "output",
+    "w": 128,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_wcheck",
+    "dir": "output",
+    "w": 72,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_rdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_rcheck",
+    "dir": "input",
+    "w": 72,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_rvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_rtag",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_status_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "tsv_status",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "temp_warn",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "level",
+    "group": null
+   },
+   {
+    "name": "temp_crit",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "level",
+    "group": null
+   },
+   {
+    "name": "init_done",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "level",
+    "group": null
+   },
+   {
+    "name": "fault_irq",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "level",
+    "group": null
+   },
+   {
+    "name": "first_fault_snapshot",
+    "dir": "output",
+    "w": 128,
+    "dom": "clk_mem",
+    "proto": "register_bus",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M15": {
+  "file": "modules/memory/m15_dram_stack_blackbox.json",
+  "ports": [
+   {
+    "name": "clk_mem",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_mem_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "async_reset_n",
+    "group": null
+   },
+   {
+    "name": "cmd_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_ready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_op",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_layer",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_group",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_row",
+    "dir": "input",
+    "w": 10,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_column",
+    "dir": "input",
+    "w": 10,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_bank_en",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_tag",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "cmd_epoch",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "wdata",
+    "dir": "input",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "wmask",
+    "dir": "input",
+    "w": 128,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "wcheck",
+    "dir": "input",
+    "w": 72,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "rdata",
+    "dir": "output",
+    "w": 1024,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "rcheck",
+    "dir": "output",
+    "w": 72,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "rtag",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "status_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "status",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_mem",
+    "proto": "native_tsv",
+    "group": null
+   },
+   {
+    "name": "temp_warn",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "level",
+    "group": null
+   },
+   {
+    "name": "temp_crit",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "level",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M01": {
+  "file": "modules/mgmt/m01_gpgpu_chiplet_top.json",
+  "ports": [
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "clk_gpgpu",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "clk_mem",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "clk_hipi",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "ref_clk",
+    "dir": "input",
+    "w": 1,
+    "dom": "ref_clk",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "por_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "async",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "lifecycle_strap",
+    "dir": "input",
+    "w": 2,
+    "dom": "async_aon",
+    "proto": "por_latched_strap",
+    "group": null
+   },
+   {
+    "name": "io_host_req_bits",
+    "dir": "input",
+    "w": 352,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "io_host_rsp",
+    "dir": "output",
+    "w": 34,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_tx_data",
+    "dir": "output",
+    "w": 768,
+    "dom": "clk_hipi",
+    "proto": "hipi-paif",
+    "group": null
+   },
+   {
+    "name": "hipi_rx_data",
+    "dir": "input",
+    "w": 768,
+    "dom": "clk_hipi",
+    "proto": "hipi-paif",
+    "group": null
+   },
+   {
+    "name": "tck",
+    "dir": "input",
+    "w": 1,
+    "dom": "tck",
+    "proto": "jtag",
+    "group": null
+   },
+   {
+    "name": "tms",
+    "dir": "input",
+    "w": 1,
+    "dom": "tck",
+    "proto": "jtag",
+    "group": null
+   },
+   {
+    "name": "tdi",
+    "dir": "input",
+    "w": 1,
+    "dom": "tck",
+    "proto": "jtag",
+    "group": null
+   },
+   {
+    "name": "tdo",
+    "dir": "output",
+    "w": 1,
+    "dom": "tck",
+    "proto": "jtag",
+    "group": null
+   },
+   {
+    "name": "tdo_oe",
+    "dir": "output",
+    "w": 1,
+    "dom": "tck",
+    "proto": "jtag",
+    "group": null
+   },
+   {
+    "name": "irq",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "level-irq",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M02": {
+  "file": "modules/mgmt/m02_clock_reset_manager.json",
+  "ports": [
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "rst_gpgpu_n",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_gpgpu",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "rst_mem_n",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_mem",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "rst_hipi_n",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_hipi",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "por_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "async",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "ref_clk",
+    "dir": "input",
+    "w": 1,
+    "dom": "ref_clk",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "clk_sys_qualified",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "clk_gpgpu_qualified",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "clk_mem_qualified",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "clk_hipi_qualified",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "epoch_broadcast",
+    "dir": "output",
+    "w": 16,
+    "dom": "clk_sys",
+    "proto": "epoch",
+    "group": null
+   },
+   {
+    "name": "epoch_broadcast_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "epoch",
+    "group": null
+   },
+   {
+    "name": "reset_release_req",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "reset_release_ack",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "reset_cause",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "clock_health_status",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M03": {
+  "file": "modules/mgmt/m03_local_system_controller.json",
+  "ports": [
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "lifecycle_state",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "encoded",
+    "group": null
+   },
+   {
+    "name": "clk_qualified",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "reset_release_req",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "reset_release_ack",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "hipi_link_state",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "hipi_profile_match",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "hipi_u0_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "compat_pass",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "compat_mismatch_sticky",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "dram_init_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "dram_ras_fault",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "event",
+    "group": null
+   },
+   {
+    "name": "gpgpu_wrapper_ready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "gpgpu_wg_done",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "event",
+    "group": null
+   },
+   {
+    "name": "gpgpu_fault",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "event",
+    "group": null
+   },
+   {
+    "name": "first_fault_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "watchdog_expired",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "event",
+    "group": null
+   },
+   {
+    "name": "security_alert",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "event",
+    "group": null
+   },
+   {
+    "name": "recovery_req",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "recovery_sequence",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "data",
+    "group": null
+   },
+   {
+    "name": "activity_state",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_sys",
+    "proto": "encoded",
+    "group": null
+   },
+   {
+    "name": "boot_status",
+    "dir": "output",
+    "w": 8,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "launch_gate",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "gate",
+    "group": null
+   },
+   {
+    "name": "bulk_gate",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "gate",
+    "group": null
+   },
+   {
+    "name": "firewall_enable",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "gate",
+    "group": null
+   },
+   {
+    "name": "dram_init_req",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "dram_init_ack",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "gpgpu_scoped_reset_req",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "gpgpu_scoped_reset_ack",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "hipi_retrain_req",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "hipi_retrain_ack",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "fatal_latched",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_payload_o",
+    "dir": "output",
+    "w": 168,
+    "dom": "clk_sys",
+    "proto": "first-fault",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M04": {
+  "file": "modules/mgmt/m04_security_policy_agent.json",
+  "ports": [
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "lifecycle_strap",
+    "dir": "input",
+    "w": 2,
+    "dom": "async",
+    "proto": "strap",
+    "group": null
+   },
+   {
+    "name": "auth_result_inject",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "test-inject",
+    "group": null
+   },
+   {
+    "name": "lifecycle_state",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "encoded",
+    "group": null
+   },
+   {
+    "name": "debug_auth_ok",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "jtag_bus_grant",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "gate",
+    "group": null
+   },
+   {
+    "name": "sysdbg_access_grant",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "gate",
+    "group": null
+   },
+   {
+    "name": "firewall_default_deny",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "firewall_aperture_enable",
+    "dir": "output",
+    "w": 6,
+    "dom": "clk_sys",
+    "proto": "gate",
+    "group": null
+   },
+   {
+    "name": "dft_enable",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "gate",
+    "group": null
+   },
+   {
+    "name": "alert_escalation",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "event",
+    "group": null
+   },
+   {
+    "name": "audit_log_valid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "event",
+    "group": null
+   },
+   {
+    "name": "audit_log_data",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "data",
+    "group": null
+   },
+   {
+    "name": "manifest_version_match",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "manifest_build_match",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "first_fault_evt_payload_o",
+    "dir": "output",
+    "w": 168,
+    "dom": "clk_sys",
+    "proto": "first-fault",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M05": {
+  "file": "modules/mgmt/m05_system_csr.json",
+  "ports": [
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "s_axil_awaddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wdata",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wstrb",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_araddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rdata",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "irq",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "level-irq",
+    "group": null
+   },
+   {
+    "name": "completion_pending",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "first_fault_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "first_fault_snapshot",
+    "dir": "input",
+    "w": 168,
+    "dom": "clk_sys",
+    "proto": "data",
+    "group": null
+   },
+   {
+    "name": "ras_alert_pending",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "activity_state",
+    "dir": "input",
+    "w": 3,
+    "dom": "clk_sys",
+    "proto": "encoded",
+    "group": null
+   },
+   {
+    "name": "lifecycle_state",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "encoded",
+    "group": null
+   },
+   {
+    "name": "boot_status",
+    "dir": "input",
+    "w": 8,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "counter_snapshot_data",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "data",
+    "group": null
+   },
+   {
+    "name": "counter_snapshot_valid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "irq_mask",
+    "dir": "output",
+    "w": 3,
+    "dom": "clk_sys",
+    "proto": "config",
+    "group": null
+   },
+   {
+    "name": "snapshot_request",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "handshake",
+    "group": null
+   },
+   {
+    "name": "snapshot_sequence",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "data",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M06": {
+  "file": "modules/mgmt/m06_ctrl_ingress_mux.json",
+  "ports": [
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_awaddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_wdata",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_wstrb",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_araddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_rdata",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "hipi_ctrl_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_awaddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_wdata",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_wstrb",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_araddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_rdata",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "sysdbg_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_awaddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_awvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_awready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_wdata",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_wstrb",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_wvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_wready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_bresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_bvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_bready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_araddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_arvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_arready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_rdata",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_rresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_rvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m_axil_rready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "owner_select",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "quiescent",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "status",
+    "group": null
+   },
+   {
+    "name": "lifecycle_state",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "encoded",
+    "group": null
+   },
+   {
+    "name": "sysdbg_access_grant",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "gate",
+    "group": null
+   }
+  ],
+  "bundles": null
+ },
+ "M07": {
+  "file": "modules/mgmt/m07_axil_ctrl_fabric_1m2s.json",
+  "ports": [
+   {
+    "name": "clk_sys",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "clock",
+    "group": null
+   },
+   {
+    "name": "rst_sys_n",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "reset",
+    "group": null
+   },
+   {
+    "name": "s_axil_awaddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_awvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_awready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wdata",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wstrb",
+    "dir": "input",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_wready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_bready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_araddr",
+    "dir": "input",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_arvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_arready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rdata",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rresp",
+    "dir": "output",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "s_axil_rready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_awaddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_awvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_awready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_wdata",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_wstrb",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_wvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_wready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_bresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_bvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_bready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_araddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_arvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_arready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_rdata",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_rresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_rvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m0_axil_rready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_awaddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_awvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_awready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_wdata",
+    "dir": "output",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_wstrb",
+    "dir": "output",
+    "w": 4,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_wvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_wready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_bresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_bvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_bready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_araddr",
+    "dir": "output",
+    "w": 64,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_arvalid",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_arready",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_rdata",
+    "dir": "input",
+    "w": 32,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_rresp",
+    "dir": "input",
+    "w": 2,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_rvalid",
+    "dir": "input",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   },
+   {
+    "name": "m1_axil_rready",
+    "dir": "output",
+    "w": 1,
+    "dom": "clk_sys",
+    "proto": "axi4-lite",
+    "group": null
+   }
+  ],
+  "bundles": null
+ }
+}

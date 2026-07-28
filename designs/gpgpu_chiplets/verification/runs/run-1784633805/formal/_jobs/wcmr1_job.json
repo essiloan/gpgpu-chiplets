@@ -1,0 +1,14 @@
+{
+  "job_id": "WCMR1_run",
+  "test_id": "mr1_alloc_alias",
+  "backend": "jaspergold",
+  "candidate_id": "RTL-C-0020",
+  "command": [
+    "jg",
+    "-fpv",
+    "-batch",
+    "-no_wait",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784633805/formal/WCMR1/fpv.tcl"
+  ],
+  "timeout_s": 1800
+}

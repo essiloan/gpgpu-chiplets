@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_release_decision",
+  "design_name": "gpgpu_chiplets",
+  "run_tag": "run-1784900000",
+  "verif_candidate_id": "VER-runc30closure-1784900000",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_build_id": "d-8478cb3714cf2f8552f952ca",
+  "authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "predecessor_runs": ["run-1784833792", "run-1784845705"],
+  "predecessors_preserved_immutable": true,
+  "release_decision": "blocked",
+  "blocking_class": "RTL_DEFECT_CONFIRMED",
+  "handoff_route": "rtl-needs-fix",
+  "gate": {"pass": false, "gate_type": "verif", "summary": "Phase 1 VB-12 adjudication exposed a HIGH-severity RTL defect (wg_id packing); round STOPPED per terminal rules"},
+  "dimensions": {
+    "evidence_integrity": "pass",
+    "dynamic_quality": "fail",
+    "formal_quality": "fail",
+    "coverage_quality": "fail",
+    "requirement_closure": "fail",
+    "knowledge_hygiene": "pass"
+  },
+  "rtl_defect_confirmed": true,
+  "rtl_defect_finding": {
+    "finding_id": "RTL-C-0030-FIND-WGID-PACKING",
+    "severity": "HIGH",
+    "classification": "rtl_bug",
+    "owner": "rtl",
+    "route": "rtl-needs-fix",
+    "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+    "line_packing": 305,
+    "line_unpacking": 371,
+    "sha256": "dd52838f7d6e293ab021223268e1bbcbdc2d4dee11881aa1bf224da38338c85b",
+    "defect": "db_bundle_sys concatenation on line 305-325 is MSB-first (SystemVerilog '{a,b,c}' semantics put the first-listed signal at the MSBs). The inline comments claim LSB-first ('db_wg_id ... // 31:0 = [31:0]'). The unpacking wires on lines 371-389 also assume LSB-first (gpu_wg_id = db[31:0]). As a result db_wg_id (the intended first field) actually occupies bits [348:317], and gpu_wg_id = db[31:0] reads {db_gds_size[15:0], db_asid[15:0]} — completely wrong. ALL 19 field extractions are bit-reversed relative to the packing.",
+    "observed_symptom": "TB programs doorbell wg_id=0xA005 (CSR offset 0x000), asid=0x0001 (0x048), gds_size=0x00002000 (0x044). At the host_req handshake, dut.gpu_wg_id = 0x20000001 (= {gds_size[15:0]=0x2000, asid[15:0]=0x0001}). The stub receives 0x20000001 on io_host_req_bits_host_wg_id and echoes it back on the rsp path.",
+    "tests_exposed_by": ["sys079_m4_wgid_at_handshake_matches_doorbell (FAIL: observed 0x20000001, expected 0xA005)", "sys079_rsp_wgid_preserved (FAIL: rsp echoes 0x20000001)", "sys079_rearm_wgid_at_handshake_0xB006 (FAIL)", "sys079_back_to_back_rearm_second_wg (FAIL)", "sys079_payload_stability (FAIL)"],
+    "minimal_fix_hint": "Either (a) change line 371 to 'wire [31:0] gpu_wg_id = db[348:317];' and correspondingly fix lines 372-389 to use MSB-first ranges (gpu_num_wf=db[316:313], gpu_wf_size=db[312:307], ..., gpu_asid=db[15:0]); OR (b) reverse the db_bundle_sys concatenation to LSB-first '{db_asid, db_gds_size, ..., db_wg_id}'. Either way, the packing and unpacking must agree. After fix, re-run WP-COMPUTE T5 to confirm gpu_wg_id=0xA005.",
+    "reproducer": "Run-1784900000 WP-COMPUTE T5 (SYS-079) with seed=0xC001D0DE; observe dut.gpu_wg_id at the host_req handshake cycle (DBG_FSM t=2293000 region).",
+    "why_prior_rounds_missed_it": "Prior T5 had TB-sampling bugs (split m3/m4 posedge loops missed the 1-cycle host_req_valid&&host_req_ready coincidence) that prevented the wg_id comparison from running. The prior 'architecture_input_needed' framing was a misdiagnosis — the architecture contract is unambiguous; the RTL implementation violates it."
+  },
+  "vb_resolution_summary_round_1784900000": {
+    "VB-11": "RESOLVED — WP-CLK bresp sampler fixed (shadow register + NBA-region capture); 4/4 launch-admission sub-cases now correctly sample 00-OKAY / 10-SLVERR. M08 RTL proven correct by both DBG monitor and corrected TB sampler.",
+    "VB-12-A": "CLOSED-as-TB-bug — the host_req handshake DID occur (smoking-gun DBG_FSM at t=2293000); prior FAIL was split-loop TB sampling. WITHDRAW architecture_input_needed.",
+    "VB-12-B": "OPEN-as-rtl-needs-fix — wg_id NOT preserved end-to-end due to RTL-C-0030-FIND-WGID-PACKING (db_bundle_sys concatenation MSB-first vs unpacking LSB-first; all 19 field extractions bit-reversed). NOT a TB bug, NOT an architecture issue.",
+    "VB-10": "BLOCKED — WP-SYS minimal-scope compile still exceeded budget (no Vtb_sys_harness produced). NOT rtl-needs-fix. M02 RST_SYS_REL cold-boot fix confirmed. Route: TB-budget reduction OR escalate-user wall-budget.",
+    "Phase-3-formal": "PARTIAL — FIRST_FAULT 4/4 PROVEN, M11_FAIL_CLOSED PROVEN, M13HIPI P_gate PROVEN (carry). FIREWALL has 8 shallow CEXs (depth 1-5) — assumption discipline issue (firewall_default_deny/firewall_aperture_enable driven as free symbolic without stability assumption); NOT interpretable as RTL defects. LAUNCH_GATE never completed (worker noted GPU blackbox needed). WCMR1/WCOMPLETION interrupted mid-proof. Round STOPPED before formal closure due to the VB-12-B RTL defect."
+  },
+  "formal_denominator": {
+    "must_prove_total": 13,
+    "must_prove_proven": 3,
+    "must_prove_not_run": 7,
+    "must_prove_falsified_or_cex": 0,
+    "must_prove_falsified_or_cex_contract_valid": 0,
+    "must_prove_undetermined": 3,
+    "note": "3 PROVEN: FIRST_FAULT_EXACTLY_ONCE_WINNER_ACK + STALE_EPOCH_REJECTION_PRIORITY + 2 more FIRST_FAULT asserts; M11_FAIL_CLOSED; M13HIPI P_gate (carry-forward, byte-identical M13). 8 FIREWALL CEXs are verification-authored ghost-harness artifacts (missing stability assumptions), NOT contract-valid RTL CEXs. LAUNCH_GATE_ENFORCEMENT + 3 WCMR1/WCOMPLETION canonicals + DRAM_WRITE_COMPLETION_NO_COLLISION + DRAM_READ_NO_LAT_ALIASING not_run/undetermined."
+  },
+  "coverage_vs_profile": {
+    "profile": "system-gpgpu-no-uvm (TIER_P)",
+    "line": {"pct": null, "target": 90, "status": "not_recomputed"},
+    "branch": {"pct": null, "target": 80, "status": "not_recomputed"},
+    "toggle": {"pct": null, "target": 70, "status": "not_recomputed"},
+    "note": "Coverage ledger not regenerated — round STOPPED at RTL defect confirmation. Per-WP measured: WP-CLK line 79.4 branch 78.8 toggle 19.4."
+  },
+  "requirement_closure": {
+    "total": 81,
+    "closed": 0,
+    "note": "SYS-001..081 not recomputed — round STOPPED. SYS-079 now has concrete RTL-defect evidence."
+  },
+  "typed_blockers": [
+    {
+      "id": "VB-15-RTL-WGID-PACKING",
+      "class": "RTL_FUNCTIONAL_BUG",
+      "dimension": "dynamic_quality",
+      "owner": "rtl",
+      "severity": "HIGH",
+      "detail": "M08 gpgpu_subsystem_wrapper.sv db_bundle_sys concatenation (MSB-first per SV semantics) mismatches the field-extraction wires (LSB-first). All 19 doorbell fields are bit-reversed. gpu_wg_id reads {gds_size[15:0], asid[15:0]} instead of wg_id.",
+      "route": "rtl-needs-fix",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": "305 (packing) + 371-389 (unpacking)",
+      "evidence_ref": "designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-COMPUTE/build/sim_stdout.log (DBG_FSM at t=2293000: dut.gpu_wg_id=0x20000001 expected 0xA005)"
+    }
+  ],
+  "rtl_bytes_unchanged": true,
+  "ready_for_synth": false,
+  "ready_for_synth_refused_reason": "release_decision=blocked; confirmed RTL defect (RTL-C-0030-FIND-WGID-PACKING); handoff to rtl-needs-fix per terminal rules.",
+  "handoff_not_created": ["ready-for-synth"],
+  "handoff_route": "rtl-needs-fix",
+  "lessons_captured": [
+    "wiki/lessons/verification/s2-bid-rid-oracle-must-track-queue-not-live-signal.md (prior round, referenced)",
+    "wiki/lessons/verification/cross-domain-until-rsp-received-hipi-yields-spurious-persistent-cex.md (prior round, referenced)",
+    "wiki/lessons/verification/sv-braced-concatenation-is-msb-first-not-lsb-first.md (NEW — RTL owner lesson; also verification lesson: when a TB samples the wrong value, check the RTL packing before assuming the TB is wrong)"
+  ]
+}

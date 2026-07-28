@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-DRAM",
+  "run_tag": "run-1784662084",
+  "rtl_candidate_id": "RTL-C-0021",
+  "profile_id": "system-gpgpu-no-uvm",
+  "backend": "verilator-5.050",
+  "timestamp": "2026-07-22T04:44:29",
+  "overall_status": "pass",
+  "all_builds_pass": true,
+  "all_sims_pass": true,
+  "all_markers_emitted": true,
+  "checks_total": 132,
+  "checks_pass": 132,
+  "checks_fail": 0,
+  "test_count": 12,
+  "modes": [
+    "smoke",
+    "S14",
+    "S14_SRC",
+    "S14_LAT",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S18X",
+    "S21",
+    "S22",
+    "S23"
+  ]
+}

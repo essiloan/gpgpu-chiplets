@@ -1,0 +1,18 @@
+{
+  "job_id": "wpdram-rtlc0024-S26",
+  "test_id": "WP_DRAM_S26",
+  "backend": "verilator",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/vobj_buildonly/wp_dram_sim",
+    "+TEST=S26",
+    "+SEED=1",
+    "+ITERS=120",
+    "+CAND=RTL-C-0024"
+  ],
+  "command_digest": "f05b4235fce3a6e177026fed02fdaa599500565be38876e3be1d318315f4de7f",
+  "timeout_s": 900,
+  "candidate_id": "RTL-C-0024",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

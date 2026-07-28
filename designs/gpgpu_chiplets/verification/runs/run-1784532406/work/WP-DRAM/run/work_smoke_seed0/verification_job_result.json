@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp-dram-smoke-seed0",
+  "test_id": "WP-DRAM-smoke",
+  "seed": null,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "d-8c0f7e254f5765db53669a93",
+  "command_digest": "dcf66131b1584abc310a48d71cbf6f371e3f71a1df87759654cbe8cf21a37d26",
+  "started_at": "2026-07-20T11:43:51.765005+00:00",
+  "ended_at": "2026-07-20T11:44:11.691684+00:00",
+  "timeout_s": 900,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

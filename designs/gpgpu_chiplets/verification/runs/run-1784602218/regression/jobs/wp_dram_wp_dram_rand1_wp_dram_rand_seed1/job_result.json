@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wp_dram_wp_dram_rand1_wp_dram_rand_seed1",
+  "test_id": "WP_DRAM_RAND_SEED1",
+  "package_id": "WP-DRAM",
+  "seed": "4660",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0018",
+  "run_tag": "run-1784602218",
+  "command_digest": "6d8fec7b266dc2269f72365c14e90566b703c39169ab3793c6d7d3469b64e1b6",
+  "started_at": "2026-07-21T03:51:00+00:00",
+  "ended_at": "2026-07-21T03:59:00+00:00",
+  "timeout_s": 1200,
+  "process_return_code": 0,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "fail",
+  "test_verdict": "fail",
+  "coverage_db": null,
+  "log_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-DRAM/log/job_logs/wp_dram_rand1.stdout.log",
+  "dynamic_evidence": {
+    "raw_bb_test_end_verdict": "fail",
+    "runner_status": "pass",
+    "parser_completed": false,
+    "parser_verdict": "unknown",
+    "parser_error": "NO_COVERAGE_SUMMARY",
+    "checks": 9,
+    "fails": 2
+  },
+  "failure_kind": "tb_bug_sampling",
+  "notes": "TB checker w_conservation/r_conservation fails under random autonomous traffic (RAND1-4); S19/S20 directed conservation PASS \u2192 TB sampling defect, not RTL."
+}

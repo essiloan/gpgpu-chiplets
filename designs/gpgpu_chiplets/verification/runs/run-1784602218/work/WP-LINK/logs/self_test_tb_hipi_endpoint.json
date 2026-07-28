@@ -1,0 +1,9 @@
+{
+  "test_id": "T-LINK-001-TO-007",
+  "top": "tb_hipi_endpoint",
+  "build_status": "FAIL",
+  "build_rc": 1,
+  "sim_status": "NOT_RUN",
+  "markers": null,
+  "build_log_tail": "\n---STDERR---\n%Error-BADVLTPRAGMA: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-LINK/src/wp_link_sva.sv:4:1: Unknown verilator comment: '/*verilator 5.050 supports immediate/concurrent assertions; we mark them*/'\n    4 | /*verilator 5.050 supports immediate/concurrent assertions; we mark them*/\n      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n                     ... For error description see https://verilator.org/warn/BADVLTPRAGMA?v=5.050\n%Error: Exiting due to 1 error(s)\n\n[runner proc rc=0 result_rc=1]"
+}

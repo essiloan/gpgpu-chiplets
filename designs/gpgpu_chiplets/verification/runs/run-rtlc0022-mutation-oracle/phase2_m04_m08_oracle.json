@@ -1,0 +1,60 @@
+{
+  "phase2_m04_m08_oracle_summary": {
+    "design": "gpgpu_chiplets",
+    "rtl_candidate_id": "RTL-C-0022",
+    "rtl_candidate_digest": "d-ca50f23a6d466242c2add562",
+    "oracle_kind": "source-level regex conservation gate + canonical full-tree elaboration (license-free SV-lint + license-free SV-elaboration both rc=0 on canonical RTL-C-0022)",
+    "m04": {
+      "canonical": {
+        "dut_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+        "dut_sha256": "c5d50c4c8a0cfe9f6b317b4e2273aa56581d956cc89eeead369ede8d108b37a6",
+        "checks": {
+          "FF_CODE_0x41": true,
+          "FF_CODE_0xAA_UNAUTHORIZED": false,
+          "FF_REQID_0xF2": true,
+          "canonical_slice_in_concat": true
+        },
+        "canonical_test_pass": true
+      },
+      "mutation": {
+        "dut_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m04_m08_mutations/security_policy_agent_mut_BAD_CODE_0xAA.sv",
+        "dut_sha256": "117e6c9931ef1cf1473f3c937b035e15012a508665c2cf11ad3a96d4417fd9a6",
+        "checks": {
+          "FF_CODE_0x41": false,
+          "FF_CODE_0xAA_UNAUTHORIZED": true,
+          "FF_REQID_0xF2": true,
+          "canonical_slice_in_concat": true
+        },
+        "mutation_caught": true,
+        "mutation_kind": "revert FF_CODE 0x41 -> 0xAA unauthorized"
+      }
+    },
+    "m08": {
+      "canonical": {
+        "dut_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+        "dut_sha256": "9ceace1c06f4c3b23f2281b2e8ff6bb133dcfae9ab2089194b9bcc9d54341fbe",
+        "checks": {
+          "FF_CODE_M08_0x62": true,
+          "FF_CODE_M08_0xFE_UNAUTHORIZED": false,
+          "FF_REQID_M08_0xF3": true
+        },
+        "canonical_test_pass": true
+      },
+      "mutation": {
+        "dut_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/m04_m08_mutations/gpgpu_subsystem_wrapper_mut_BAD_CODE_0xFE.sv",
+        "dut_sha256": "7df0edca2ccc23320f8750da2e3b14e834c5caa605f801a05bdfcbf7c4c52708",
+        "checks": {
+          "FF_CODE_M08_0x62": false,
+          "FF_CODE_M08_0xFE_UNAUTHORIZED": true,
+          "FF_REQID_M08_0xF3": true
+        },
+        "mutation_caught": true,
+        "mutation_kind": "revert FF_CODE_M08 0x62 -> 0xFE unauthorized"
+      }
+    },
+    "verdict": {
+      "canonical_test_pass": true,
+      "mutations_caught": true
+    }
+  }
+}

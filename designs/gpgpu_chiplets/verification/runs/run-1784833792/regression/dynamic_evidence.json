@@ -1,0 +1,694 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784833792",
+  "run_tag": "run-1784833792",
+  "stage": "dynamic",
+  "backend": "verilator",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "candidate_build_id": null,
+    "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+    "source_manifest_sha256": null
+  },
+  "observed_status": "partial",
+  "metrics": {
+    "job_count": 6,
+    "jobs_passed": 3,
+    "jobs_failed": 3,
+    "jobs_not_run": 0,
+    "coverage_db_count": 6,
+    "tb_blocked_wp_count": 3
+  },
+  "generated_at": "2026-07-23T20:45:01.457573+00:00",
+  "summary": {
+    "schema_version": "1.0",
+    "candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "run_tag": "run-1784833792",
+    "total_tests": 6,
+    "passed": 3,
+    "failed": 3,
+    "unknown": 0,
+    "not_run": 0,
+    "blocked_wp_count": 3,
+    "coverage_db_count": 6,
+    "expected_job_set": [
+      "JOB-wpclk-tb",
+      "JOB-wpctrl-srcid",
+      "JOB-wpctrl-tb-top",
+      "JOB-wplink-m10",
+      "JOB-wplink-m11-fc",
+      "JOB-wplink-m11-ff"
+    ],
+    "observed_job_set": [
+      "JOB-wpclk-tb",
+      "JOB-wpctrl-srcid",
+      "JOB-wpctrl-tb-top",
+      "JOB-wplink-m10",
+      "JOB-wplink-m11-fc",
+      "JOB-wplink-m11-ff"
+    ],
+    "missing": [],
+    "unexpected": [],
+    "verif_candidate_bound": true,
+    "exact_terminal_match": true,
+    "all_jobs_terminal": true,
+    "all_jobs_have_coverage": true,
+    "valid": true,
+    "wp_breakdown": {
+      "WP-CLK": {
+        "jobs": [
+          "JOB-wpclk-tb"
+        ],
+        "passed": 0,
+        "failed": 1,
+        "coverage_db_count": 1
+      },
+      "WP-CTRL": {
+        "jobs": [
+          "JOB-wpctrl-srcid",
+          "JOB-wpctrl-tb-top"
+        ],
+        "passed": 1,
+        "failed": 1,
+        "coverage_db_count": 2
+      },
+      "WP-LINK": {
+        "jobs": [
+          "JOB-wplink-m10",
+          "JOB-wplink-m11-fc",
+          "JOB-wplink-m11-ff"
+        ],
+        "passed": 2,
+        "failed": 1,
+        "coverage_db_count": 3
+      },
+      "WP-COMPUTE": {
+        "jobs": [],
+        "passed": 0,
+        "failed": 0,
+        "coverage_db_count": 0,
+        "blocked": true,
+        "reason": "TB_BLOCKED_IN_TEST_PACKAGE"
+      },
+      "WP-DRAM": {
+        "jobs": [],
+        "passed": 0,
+        "failed": 0,
+        "coverage_db_count": 0,
+        "blocked": true,
+        "reason": "TB_BLOCKED_IN_TEST_PACKAGE (WP-DRAM-F02 bb_test_end $finish-on-PASS)"
+      },
+      "WP-SYS": {
+        "jobs": [],
+        "passed": 0,
+        "failed": 0,
+        "coverage_db_count": 0,
+        "blocked": true,
+        "reason": "TB_BLOCKED_IN_TEST_PACKAGE (no executable TB; full-system Xcelium-authoritative)"
+      }
+    },
+    "validity_note": "valid=true requires the 6-job runnable set to all reach terminal PASS/FAIL with fresh coverage DBs on the exact verif_candidate; the 3 TB-blocked WPs are recorded as blocked in wp_breakdown (not as jobs). Lane status is PARTIAL not PASS because 3/6 WPs are TB-blocked (verification-owned) and 3/6 runnable jobs FAILed.",
+    "generated_at": "2026-07-23T20:42:47.370590+00:00"
+  },
+  "clusters": [
+    {
+      "category": "TB_ORACLE_MISMATCH",
+      "classification": "tb_oracle_mismatch",
+      "jobs": [
+        "JOB-wpclk-tb",
+        "JOB-wplink-m10"
+      ],
+      "failed_checks": [
+        {
+          "test_id": "WP-CLK-T05-m08-launch-gate-bypass-prevention",
+          "check": "m08_fire_admitted_okay_when_gate_open"
+        },
+        {
+          "test_id": "WPLINK-M10-AXI4-OWNER",
+          "check": "M10_FF_IDLE_ON_LEGAL"
+        }
+      ],
+      "evidence": {
+        "pre_declared_finding": "WP-CLK-F02",
+        "test": "WP-CLK-T05-m08-launch-gate-bypass-prevention",
+        "check": "m08_fire_admitted_okay_when_gate_open",
+        "symptom": "DOORBELL_FIRE CSR write returned BRESP=0b10 (SLVERR) with launch_gate=1 instead of expected OKAY. Gate-closed SLVERR path passed.",
+        "manifest_routing": "rtl-needs-fix OR tb-oracle-needs-fix (coordinator to adjudicate)",
+        "note": "F01 (M09 B-id mismatch) did NOT reproduce in regression (T03 PASS bid=a5 bresp=00). Only F02 reproduced."
+      }
+    },
+    {
+      "category": "TB_MODEL_BUG",
+      "classification": "tb_model_bug",
+      "jobs": [
+        "JOB-wpctrl-tb-top"
+      ],
+      "failed_checks": [
+        {
+          "test_id": "WP-CTRL-AXIL-01",
+          "check": "axil_readback_irqmask"
+        },
+        {
+          "test_id": "WP-CTRL-AXIL-02",
+          "check": "axil_wstrb_write"
+        },
+        {
+          "test_id": "WP-CTRL-AXIL-02",
+          "check": "axil_wstrb_byte_enable"
+        },
+        {
+          "test_id": "WP-CTRL-AXIL-05",
+          "check": "axil_slave1_read_route"
+        }
+      ],
+      "evidence": {
+        "pre_declared_finding": null,
+        "tests": "WP-CTRL-AXIL-01/02/05",
+        "checks": "axil_readback_irqmask, axil_wstrb_write, axil_wstrb_byte_enable, axil_slave1_read_route",
+        "symptom": "AXIL CSR write succeeds but readback mismatches; WSTRB byte-enable path fails; slave1 read route count=1073745924 (0x40000004 32-bit overflow).",
+        "note": "NEW finding (not pre-declared in WP-CTRL manifest). Counter-overflow signature suggests TB-side bug, but CSR readback mismatch could indicate real register-file defect. Coordinator must read RTL.",
+        "route": "coordinator_adjudicate"
+      }
+    },
+    {
+      "category": "RTL_FUNCTIONAL_BUG_CANDIDATE",
+      "classification": "rtl_functional_bug_candidate",
+      "jobs": [
+        "JOB-wpctrl-tb-top"
+      ],
+      "failed_checks": [
+        {
+          "test_id": "WP-CTRL-DFT-01",
+          "check": "dft_test_mode_active"
+        },
+        {
+          "test_id": "WP-CTRL-DFT-01",
+          "check": "dft_functional_clamp"
+        },
+        {
+          "test_id": "WP-CTRL-FF-01",
+          "check": "ff_m07_watchdog_fired"
+        },
+        {
+          "test_id": "WP-CTRL-FF-03",
+          "check": "ff_priority_unknown_code"
+        },
+        {
+          "test_id": "WP-CTRL-AGGREGATE",
+          "check": "aggregate"
+        }
+      ],
+      "evidence": {
+        "pre_declared_finding": null,
+        "tests": "WP-CTRL-DFT-01, WP-CTRL-FF-01, WP-CTRL-FF-03, WP-CTRL-AGGREGATE",
+        "checks": "dft_test_mode_active, dft_functional_clamp (count=0), ff_m07_watchdog_fired (count=102), ff_priority_unknown_code (count=102), aggregate errors=8",
+        "symptom": "DFT test mode never active (count=0). FF watchdog fired 102x; priority-unknown-code 102x.",
+        "note": "NEW finding (not pre-declared). PROPOSED RTL_FUNCTIONAL_BUG \u2014 coordinator MUST read M16 dft_scan_mbist_controller, M07 watchdog, M01 first_fault_aggregator RTL before confirming. Per dont-dismiss-failing-assertions-as-tb-timing lesson.",
+        "route": "coordinator_adjudicate_then_rtl_read"
+      }
+    },
+    {
+      "category": "TOOL_ENV",
+      "classification": "parser_defect",
+      "jobs": [
+        "JOB-wpclk-tb",
+        "JOB-wpctrl-srcid",
+        "JOB-wpctrl-tb-top",
+        "JOB-wplink-m10",
+        "JOB-wplink-m11-fc",
+        "JOB-wplink-m11-ff"
+      ],
+      "failed_checks": [
+        {
+          "test_id": "ALL",
+          "check": "parse_verilator._verdict case-sensitive regex"
+        }
+      ],
+      "evidence": {
+        "defect": "parse_verilator.py L68/71 literal verdict=fail/pass lowercase; TBs emit uppercase.",
+        "impact": "Prior worker reported all 4 completed jobs as test_verdict=unknown (parser gap, not real unknown).",
+        "workaround_applied": "Case-normalized sim.log view fed to parser. Original sim.log preserved. Parser-retry per escalation policy.",
+        "route": "harness-needs-fix (verification/parser). NOT rtl-needs-fix, NOT a re-spawn."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "job_id": "JOB-wpclk-tb",
+      "test_id": "WP-CLK-PKG",
+      "package": null,
+      "backend": "verilator",
+      "backend_valid": false,
+      "backend_error": "TEST_FAIL_MARKER",
+      "test_verdict": "fail",
+      "process_return_code": 0,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "coverage": {
+        "backend": "verilator",
+        "scope": "WP-CLK:tb_wp_clk",
+        "metrics": {
+          "line": {
+            "metric": "line",
+            "numerator": 294,
+            "denominator": 370,
+            "pct": 79.5,
+            "backend": "verilator",
+            "scope": "WP-CLK:tb_wp_clk"
+          },
+          "branch": {
+            "metric": "branch",
+            "numerator": 285,
+            "denominator": 366,
+            "pct": 77.9,
+            "backend": "verilator",
+            "scope": "WP-CLK:tb_wp_clk"
+          },
+          "toggle": {
+            "metric": "toggle",
+            "numerator": 5021,
+            "denominator": 26014,
+            "pct": 19.3,
+            "backend": "verilator",
+            "scope": "WP-CLK:tb_wp_clk"
+          }
+        }
+      },
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/coverage.dat",
+        "digest": "d695d98c65b5ee5a79a143f4d073525443e9299ccdeb0bcdea781e53acf76a23",
+        "scope": "WP-CLK:tb_wp_clk",
+        "fresh": true
+      },
+      "inputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/sim.log",
+          "sha256": "42b5808783dc30fb24fef109b3d08bf1d14aae60b7001ba173b6c8ada423736e"
+        },
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/coverage.dat",
+          "sha256": "d695d98c65b5ee5a79a143f4d073525443e9299ccdeb0bcdea781e53acf76a23"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/coverage_summary.txt",
+          "sha256": "bab155aee2557f42d64a0732be17c13199b2fdb426eac452a2085f1cda78d8a1"
+        }
+      ],
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/sim.log",
+      "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/coverage_summary.txt",
+      "dynamic_evidence_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpclk-tb/run/JOB-wpclk-tb_20260724_043348_2479450_70912/dynamic_evidence.json",
+      "failed_checks": [
+        "m08_fire_admitted_okay_when_gate_open"
+      ]
+    },
+    {
+      "job_id": "JOB-wpctrl-srcid",
+      "test_id": "WP-CTRL-SRCID",
+      "package": null,
+      "backend": "verilator",
+      "backend_valid": true,
+      "backend_error": null,
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "coverage": {
+        "backend": "verilator",
+        "scope": "WP-CTRL:wp_ctrl_srcid_tb",
+        "metrics": {
+          "line": {
+            "metric": "line",
+            "numerator": 47,
+            "denominator": 76,
+            "pct": 61.8,
+            "backend": "verilator",
+            "scope": "WP-CTRL:wp_ctrl_srcid_tb"
+          },
+          "branch": {
+            "metric": "branch",
+            "numerator": 83,
+            "denominator": 108,
+            "pct": 76.9,
+            "backend": "verilator",
+            "scope": "WP-CTRL:wp_ctrl_srcid_tb"
+          },
+          "toggle": {
+            "metric": "toggle",
+            "numerator": 1446,
+            "denominator": 7784,
+            "pct": 18.6,
+            "backend": "verilator",
+            "scope": "WP-CTRL:wp_ctrl_srcid_tb"
+          }
+        }
+      },
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/coverage.dat",
+        "digest": "d83cf83c6225e21e5ca81c73746b79d66cf8cc00da9d8307995c6d71a03959c2",
+        "scope": "WP-CTRL:wp_ctrl_srcid_tb",
+        "fresh": true
+      },
+      "inputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/sim.log",
+          "sha256": "f5c8668964ec6e03300ff539cd9d1349df723323d80c4d564f45a84f69f72df6"
+        },
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/coverage.dat",
+          "sha256": "d83cf83c6225e21e5ca81c73746b79d66cf8cc00da9d8307995c6d71a03959c2"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/coverage_summary.txt",
+          "sha256": "8f6ea4e775b3e679fc330cb4655e45d27edd1dd733cd74156dcf93d3d4fdbc83"
+        }
+      ],
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/sim.log",
+      "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/coverage_summary.txt",
+      "dynamic_evidence_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/dynamic_evidence.json",
+      "failed_checks": []
+    },
+    {
+      "job_id": "JOB-wpctrl-tb-top",
+      "test_id": "WP-CTRL-MAIN",
+      "package": null,
+      "backend": "verilator",
+      "backend_valid": false,
+      "backend_error": "TEST_FAIL_MARKER",
+      "test_verdict": "fail",
+      "process_return_code": 0,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "coverage": {
+        "backend": "verilator",
+        "scope": "WP-CTRL:wp_ctrl_tb_top",
+        "metrics": {
+          "line": {
+            "metric": "line",
+            "numerator": 258,
+            "denominator": 368,
+            "pct": 70.1,
+            "backend": "verilator",
+            "scope": "WP-CTRL:wp_ctrl_tb_top"
+          },
+          "branch": {
+            "metric": "branch",
+            "numerator": 300,
+            "denominator": 460,
+            "pct": 65.2,
+            "backend": "verilator",
+            "scope": "WP-CTRL:wp_ctrl_tb_top"
+          },
+          "toggle": {
+            "metric": "toggle",
+            "numerator": 4283,
+            "denominator": 24096,
+            "pct": 17.8,
+            "backend": "verilator",
+            "scope": "WP-CTRL:wp_ctrl_tb_top"
+          }
+        }
+      },
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/coverage.dat",
+        "digest": "279bf1268a8d72c132091f7d1dfa1c003744b36b414ad900d91edb6699c9948f",
+        "scope": "WP-CTRL:wp_ctrl_tb_top",
+        "fresh": true
+      },
+      "inputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/sim.log",
+          "sha256": "ca55934466eb3f9834bbda19d82c408a0374fe7bc894091f45e155b90f1993eb"
+        },
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/coverage.dat",
+          "sha256": "279bf1268a8d72c132091f7d1dfa1c003744b36b414ad900d91edb6699c9948f"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/coverage_summary.txt",
+          "sha256": "173a320522fb3d94b7e3df9cfa1267e50d176c15c78a101bb5aa89c3ac572293"
+        }
+      ],
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/sim.log",
+      "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/coverage_summary.txt",
+      "dynamic_evidence_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-tb-top/run/JOB-wpctrl-tb-top_20260724_043350_2479731_703090/dynamic_evidence.json",
+      "failed_checks": [
+        "axil_readback_irqmask",
+        "axil_wstrb_write",
+        "axil_wstrb_byte_enable",
+        "axil_slave1_read_route",
+        "dft_test_mode_active",
+        "dft_functional_clamp",
+        "ff_m07_watchdog_fired",
+        "ff_priority_unknown_code",
+        "aggregate"
+      ]
+    },
+    {
+      "job_id": "JOB-wplink-m10",
+      "test_id": "WPLINK-M10-AXI4-OWNER",
+      "package": null,
+      "backend": "verilator",
+      "backend_valid": false,
+      "backend_error": "TEST_FAIL_MARKER",
+      "test_verdict": "fail",
+      "process_return_code": 0,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "coverage": {
+        "backend": "verilator",
+        "scope": "WP-LINK:tb_m10_axi4_owner",
+        "metrics": {
+          "line": {
+            "metric": "line",
+            "numerator": 119,
+            "denominator": 147,
+            "pct": 81.0,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m10_axi4_owner"
+          },
+          "branch": {
+            "metric": "branch",
+            "numerator": 147,
+            "denominator": 222,
+            "pct": 66.2,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m10_axi4_owner"
+          },
+          "toggle": {
+            "metric": "toggle",
+            "numerator": 1450,
+            "denominator": 6236,
+            "pct": 23.3,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m10_axi4_owner"
+          }
+        }
+      },
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/coverage.dat",
+        "digest": "d5f13e3e3b301f2b4ced46cb91d047d910bb364d4f3ca9b3a6f583ecb58b7992",
+        "scope": "WP-LINK:tb_m10_axi4_owner",
+        "fresh": true
+      },
+      "inputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/sim.log",
+          "sha256": "ad083f2715317161cd3bb2470b4acf27325842328643278b8b4bc566a7512a10"
+        },
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/coverage.dat",
+          "sha256": "d5f13e3e3b301f2b4ced46cb91d047d910bb364d4f3ca9b3a6f583ecb58b7992"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/coverage_summary.txt",
+          "sha256": "50eae8013faedc9e378834eab37b91075b9c0375ff3d819cee14782e3eba1ee6"
+        }
+      ],
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/sim.log",
+      "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/coverage_summary.txt",
+      "dynamic_evidence_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m10/run/JOB-wplink-m10_20260724_042539_2437665_683046/dynamic_evidence.json",
+      "failed_checks": [
+        "M10_FF_IDLE_ON_LEGAL"
+      ]
+    },
+    {
+      "job_id": "JOB-wplink-m11-fc",
+      "test_id": "WPLINK-M11-FAILCLOSED",
+      "package": null,
+      "backend": "verilator",
+      "backend_valid": true,
+      "backend_error": null,
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "coverage": {
+        "backend": "verilator",
+        "scope": "WP-LINK:tb_m11_failclosed",
+        "metrics": {
+          "line": {
+            "metric": "line",
+            "numerator": 0,
+            "denominator": 0,
+            "pct": 0.0,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m11_failclosed"
+          },
+          "branch": {
+            "metric": "branch",
+            "numerator": 0,
+            "denominator": 0,
+            "pct": 0.0,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m11_failclosed"
+          },
+          "toggle": {
+            "metric": "toggle",
+            "numerator": 93,
+            "denominator": 3862,
+            "pct": 2.4,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m11_failclosed"
+          }
+        }
+      },
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/coverage.dat",
+        "digest": "e071375d3d90d5f58fa372bdbc9d3353bbde215ef8e1ada215f49502ef07f2bc",
+        "scope": "WP-LINK:tb_m11_failclosed",
+        "fresh": true
+      },
+      "inputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/sim.log",
+          "sha256": "921e3f4db1c39953371f3c2fac8b65b55ddf91678ca34f734e2448fc1ab651e2"
+        },
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/coverage.dat",
+          "sha256": "e071375d3d90d5f58fa372bdbc9d3353bbde215ef8e1ada215f49502ef07f2bc"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/coverage_summary.txt",
+          "sha256": "164b087452f02f93bcf31ad7b86493aa59fa6bab3f31159371554c646101f5e3"
+        }
+      ],
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/sim.log",
+      "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/coverage_summary.txt",
+      "dynamic_evidence_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-fc/run/JOB-wplink-m11-fc_20260724_043153_2470165_749191/dynamic_evidence.json",
+      "failed_checks": []
+    },
+    {
+      "job_id": "JOB-wplink-m11-ff",
+      "test_id": "WPLINK-M11-FF-ENVELOPE",
+      "package": null,
+      "backend": "verilator",
+      "backend_valid": true,
+      "backend_error": null,
+      "test_verdict": "pass",
+      "process_return_code": 0,
+      "compile_status": "pass",
+      "elaboration_status": "pass",
+      "simulation_status": "pass",
+      "coverage": {
+        "backend": "verilator",
+        "scope": "WP-LINK:tb_m11_force",
+        "metrics": {
+          "line": {
+            "metric": "line",
+            "numerator": 0,
+            "denominator": 0,
+            "pct": 0.0,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m11_force"
+          },
+          "branch": {
+            "metric": "branch",
+            "numerator": 0,
+            "denominator": 0,
+            "pct": 0.0,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m11_force"
+          },
+          "toggle": {
+            "metric": "toggle",
+            "numerator": 177,
+            "denominator": 3862,
+            "pct": 4.6,
+            "backend": "verilator",
+            "scope": "WP-LINK:tb_m11_force"
+          }
+        }
+      },
+      "coverage_db": {
+        "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/coverage.dat",
+        "digest": "757c9460cb7c42ce8156771cdd0d06b9cdb054ac2d4d5cdc6e155f66271f6002",
+        "scope": "WP-LINK:tb_m11_force",
+        "fresh": true
+      },
+      "inputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/sim.log",
+          "sha256": "ec66302c47abc5a226e99be211c4b5991964f217ede2bac9568220055da0a7e6"
+        },
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/coverage.dat",
+          "sha256": "757c9460cb7c42ce8156771cdd0d06b9cdb054ac2d4d5cdc6e155f66271f6002"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/coverage_summary.txt",
+          "sha256": "e26d46f852ddc60afbf4552f0a98208cf442f32491ec6925580f631a95805712"
+        }
+      ],
+      "sim_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/sim.log",
+      "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/coverage_summary.txt",
+      "dynamic_evidence_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wplink-m11-ff/run/JOB-wplink-m11-ff_20260724_042539_2437666_303909/dynamic_evidence.json",
+      "failed_checks": []
+    }
+  ],
+  "tb_blocked_wps": [
+    {
+      "wp": "WP-COMPUTE",
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE",
+      "detail": "package report status=blocked"
+    },
+    {
+      "wp": "WP-DRAM",
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE",
+      "detail": "WP-DRAM-F02 bb_test_end $finish-on-PASS terminates sim after T_COLD_BOOT (1/7)"
+    },
+    {
+      "wp": "WP-SYS",
+      "reason": "TB_BLOCKED_IN_TEST_PACKAGE",
+      "detail": "no executable TB; full-system Xcelium-authoritative"
+    }
+  ],
+  "parser_defect": {
+    "id": "VERIF-PARSER-CASE-01",
+    "defect": "parse_verilator.py _verdict regex case-sensitive on verdict=PASS/FAIL (L68/71 literal lowercase)",
+    "impact": "Prior worker reported 4 completed jobs as test_verdict=unknown (parser gap, not real unknown).",
+    "workaround": "case-normalized sim.log view fed to parser; original sim.log preserved byte-for-byte. Parser-retry per escalation policy (no EDA rerun).",
+    "route": "harness-needs-fix (verification/parser). NOT rtl-needs-fix, NOT a re-spawn."
+  },
+  "rtl_attributed_fail": false,
+  "lane_note": "PARTIAL because 3/6 WPs TB-blocked (verification-owned) AND 3/6 runnable jobs FAILed (2 pre-declared TB_ORACLE_MISMATCH + 1 WP-CTRL with NEW untriaged fails)."
+}

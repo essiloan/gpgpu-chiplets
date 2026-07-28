@@ -1,0 +1,133 @@
+[
+  {
+    "cluster_id": "CLU-001",
+    "finding_id": "F-WP-DRAM-INIT-DEADLOCK",
+    "classification": "rtl_bug",
+    "severity": "critical",
+    "owner": "rtl",
+    "route": "rtl-needs-fix",
+    "description": "DRAM init deadlock: REFRESH_DEADLINE(3900) < init threshold(4094). M15 enters BS_FAILED (~cycle 4094), never serves AXI traffic. Checker M15_NOT_FAILED=FAIL reproduced at sim_time=8247000fs. Process rc=1.",
+    "jobs_affected": [
+      "job-dram-sim"
+    ],
+    "dependency_blocks": [
+      "E2E-DECODE-EXEC",
+      "E2E-COMPLETION-READBACK"
+    ],
+    "rtl_files": [
+      "designs/gpgpu_chiplets/rtl/dram/dram_stack_blackbox.sv",
+      "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv"
+    ],
+    "note": "Parser raw status preserved as fail (VERILATOR_SIM_EXIT_1). Classification is PROPOSAL on top \u2014 does NOT overwrite parser status."
+  },
+  {
+    "cluster_id": "CLU-002",
+    "finding_id": "F-COMPUTE-STATUS-CDC",
+    "classification": "rtl_bug",
+    "severity": "high",
+    "owner": "rtl",
+    "route": "rtl-needs-fix",
+    "description": "gpu_busy STATUS[0] reads 0 while GPU is active. TC-002 checker tc002.status_read_nonzero=fail, tc002.status_busy_bit=fail. CDC propagation defect prevents STATUS visibility.",
+    "jobs_affected": [
+      "job-compute-sim"
+    ],
+    "rtl_files": [
+      "designs/gpgpu_chiplets/rtl/gpgpu/top/GPU.sv"
+    ],
+    "note": "Parser raw status: VERILATOR_NO_COMPLETION (TB-instrumentation gap). Authoritative verdict: fail (BB_TEST_END verdict=fail, checker_errors=4)."
+  },
+  {
+    "cluster_id": "CLU-003",
+    "finding_id": "F-COMPUTE-DUP-FIRE-NO-REJECT",
+    "classification": "rtl_bug",
+    "severity": "high",
+    "owner": "rtl",
+    "route": "rtl-needs-fix",
+    "description": "Duplicate DOORBELL_FIRE while GPU busy returns OKAY instead of SLVERR (R-CMD-ATOMIC/SYS-048). TC-003 checker tc003.dup_fire_slverr=fail, tc003.exactly_once=fail. Exactly-once guarantee broken.",
+    "jobs_affected": [
+      "job-compute-sim"
+    ],
+    "rtl_files": [
+      "designs/gpgpu_chiplets/rtl/gpgpu/top/GPU.sv"
+    ],
+    "note": "Parser raw status: VERILATOR_NO_COMPLETION (TB-instrumentation gap). Authoritative verdict: fail (BB_TEST_END verdict=fail)."
+  },
+  {
+    "cluster_id": "CLU-004",
+    "finding_id": "FIND-CTRL-001",
+    "classification": "tb_bug",
+    "severity": "medium",
+    "owner": "verification",
+    "route": "re-spawn-WP-CTRL",
+    "description": "T-CSR-002: TB writes IRQ_MASK at address 0x40002010 but correct page3 address is 0x40003010. DUT returns SLVERR correctly. TB address miscalculation causes false fail.",
+    "jobs_affected": [
+      "job-ctrl-csr-build"
+    ],
+    "tb_files": [
+      "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/tb_system_csr.sv"
+    ],
+    "note": "NOT an RTL bug. TB has wrong address. Fix TB in next iteration."
+  },
+  {
+    "cluster_id": "CLU-005",
+    "finding_id": "FIND-CTRL-002",
+    "classification": "tb_bug",
+    "severity": "low",
+    "owner": "verification",
+    "route": "re-spawn-WP-CTRL",
+    "description": "T-SEC-005: audit_log_valid checker samples 1 cycle after auth pulse (off-by-one). DUT pulse fires on posedge of auth_result_inject rising edge, TB samples the next cycle. Not an RTL defect.",
+    "jobs_affected": [
+      "job-ctrl-sec-sim"
+    ],
+    "tb_files": [
+      "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CTRL/src/tb_security_policy.sv"
+    ],
+    "note": "NOT an RTL bug. TB timing off-by-one. Fix TB sampling in next iteration."
+  },
+  {
+    "cluster_id": "CLU-006",
+    "finding_id": "F-WP-SYS-BUILD-INFRA",
+    "classification": "infra",
+    "severity": "high",
+    "owner": "verification",
+    "route": "env-blocker",
+    "description": "WP-SYS full-top build failed: job_runner.py creates unique workdir and runs Verilator from it, but file_list.f contains relative paths resolved against /home/s8/Babel. Elaboration-only (lint) rc=0 confirmed with 306 files; binary build blocked by path resolution. No EDA rerun without infra fix. No RTL/TB edit.",
+    "jobs_affected": [
+      "job-sys-build",
+      "job-sys-sim"
+    ],
+    "note": "job-sys-sim is BLOCKED (not_run) as a dependency of job-sys-build. E2E scenarios unrun."
+  },
+  {
+    "cluster_id": "CLU-007",
+    "finding_id": "F-E2E-DECODE-EXEC-BLOCKED",
+    "classification": "model_bug",
+    "severity": "high",
+    "owner": "rtl",
+    "route": "dependency-blocked-by-CLU-001",
+    "description": "E2E-DECODE-EXEC and E2E-COMPLETION-READBACK blocked as direct dependency on F-WP-DRAM-INIT-DEADLOCK. These are not new bugs; they are downstream symptoms of the DRAM deadlock. WP-SYS test manifest documents this explicitly (dram_dependency=true, blocked_by=F-WP-DRAM-INIT-DEADLOCK).",
+    "jobs_affected": [
+      "job-sys-sim"
+    ],
+    "note": "Not a standalone bug. Resolves when CLU-001 is fixed."
+  },
+  {
+    "cluster_id": "CLU-008",
+    "finding_id": "F-TB-INSTRUMENTATION-GAP",
+    "classification": "tb_bug",
+    "severity": "medium",
+    "owner": "verification",
+    "route": "re-spawn-all-packages",
+    "description": "All TBs lack VERILATOR_RUN_COMPLETE marker and trailing exit:<rc> token. parse_verilator.py correctly returns VERILATOR_NO_COMPLETION for all 7 sim jobs. Verdicts derived from process rc + BB_TEST_END markers instead. TB authors must add these tokens to enable full parse_verilator chain validation.",
+    "jobs_affected": [
+      "job-clk-T_RST_SEQ_NORMAL",
+      "job-compute-sim",
+      "job-link-sim",
+      "job-ctrl-sec-sim",
+      "job-ctrl-dft-sim",
+      "job-ctrl-csr-build",
+      "job-ctrl-tap-build"
+    ],
+    "note": "Verdict derivation method: process rc==0 + BB_TEST_END verdict=PASS + checker_errors==0 => pass; FAIL marker or checker_errors>0 => fail. Transparent gap, not a silent override."
+  }
+]

@@ -1,0 +1,72 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2026.03 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: Practical_Training
+    User Name: s8
+    Printed on: Saturday, Jul25, 2026 06:10:59 PM CST
+    Working Directory: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r5_drt_replay
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 34
+          assumptions     : 6                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 6                   ( 100.0% )
+          assertions      : 11                  
+           - proven       : 7                   ( 63.6% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 4                   ( 36.4% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 17                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 17                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+       Name                                                                                 |    Result    |  Engine  |  Bound  |  Time    
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]----------------------------------------------------------------------------------------------------------------------------
+[1]   wp_firewall_replay_top.DRT_REPLAY_FIXED                                                    proven          PRE    Infinite    0.000 s      
+[2]   wp_firewall_replay_top.DRT_REPLAY_FIXED:precondition1                                      covered         N             1    0.026 s      
+[3]   wp_firewall_replay_top.DRT_OLD_FORM_CONTROL                                                cex             N             1    0.026 s      
+[4]   wp_firewall_replay_top.DRT_OLD_FORM_CONTROL:precondition1                                  covered         N             1    0.026 s      
+[5]   wp_firewall_replay_top.u_harness.a_m0_aw_stable:precondition1                              covered         N             1    0.026 s      
+[6]   wp_firewall_replay_top.u_harness.a_m0_ar_stable:precondition1                              covered         N             1    0.000 s      
+[7]   wp_firewall_replay_top.u_harness.a_m1_aw_stable:precondition1                              covered         N             1    0.000 s      
+[8]   wp_firewall_replay_top.u_harness.a_m1_ar_stable:precondition1                              covered         N             1    0.000 s      
+[9]   wp_firewall_replay_top.u_harness.FW_AW_NO_BYPASS                                           proven          N      Infinite    0.000 s      
+[10]  wp_firewall_replay_top.u_harness.FW_AR_NO_BYPASS                                           proven          N      Infinite    0.000 s      
+[11]  wp_firewall_replay_top.u_harness.RESET_LOCKED_DEFAULT_DENY                                 proven          N      Infinite    0.003 s      
+[12]  wp_firewall_replay_top.u_harness.RESET_LOCKED_DEFAULT_DENY:precondition1                   covered         N             1    0.000 s      
+[13]  wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT                          proven          N      Infinite    0.003 s      
+[14]  wp_firewall_replay_top.u_harness.LEGAL_ONLY_APERTURE_AFTER_COMPAT:precondition1            covered         N             2    0.003 s      
+[15]  wp_firewall_replay_top.u_harness.POLICY_PAYLOAD_STABILITY                                  proven          PRE    Infinite    0.000 s      
+[16]  wp_firewall_replay_top.u_harness.DENIED_REQUEST_TERMINATION                                cex             N             1    0.026 s      
+[17]  wp_firewall_replay_top.u_harness.DENIED_REQUEST_TERMINATION:precondition1                  covered         N             1    0.026 s      
+[18]  wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS                                    proven          N      Infinite    0.008 s      
+[19]  wp_firewall_replay_top.u_harness.LEGAL_REQUEST_PROGRESS:precondition1                      covered         N             1    0.001 s      
+[20]  wp_firewall_replay_top.u_harness.STALE_EPOCH_REJECTION_PRIORITY_M0                         cex             N             1    0.003 s      
+[21]  wp_firewall_replay_top.u_harness.STALE_EPOCH_REJECTION_PRIORITY_M0:precondition1           covered         N             1    0.003 s      
+[22]  wp_firewall_replay_top.u_harness.STALE_EPOCH_REJECTION_PRIORITY_M1                         cex             N             1    0.026 s      
+[23]  wp_firewall_replay_top.u_harness.STALE_EPOCH_REJECTION_PRIORITY_M1:precondition1           covered         N             1    0.026 s      
+[24]  wp_firewall_replay_top.u_harness.COV_DEFAULT_DENY_ASSERTED                                 covered         N             1    0.000 s      
+[25]  wp_firewall_replay_top.u_harness.COV_APERTURE_OPEN                                         covered         N             1    0.026 s      
+[26]  wp_firewall_replay_top.u_harness.COV_M0_AW_FWD                                             covered         N             2    0.003 s      
+[27]  wp_firewall_replay_top.u_harness.COV_M0_AW_DENIED                                          covered         Hp            1    0.005 s      
+[28]  wp_firewall_replay_top.u_harness.COV_S0_AR_FORWARD                                         covered         N             2    0.003 s      

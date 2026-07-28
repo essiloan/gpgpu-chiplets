@@ -1,0 +1,13 @@
+{
+  "job_id": "m13_stability_sim",
+  "command": [
+    "bash", "-c",
+    "source /opt/rh/gcc-toolset-13/enable >/dev/null 2>&1; cd obj_dir && ./Vhipi_ctrl_cdc_bridge; rc=$?; if [ -f ../coverage.dat ]; then verilator_coverage ../coverage.dat > ../cov_summary.rpt 2>&1; fi; exit $rc"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/results/m13_stability",
+  "timeout_s": 300,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784662084/packages/WP-CTRL/results/m13_stability/logs",
+  "expect_rc": 0
+}

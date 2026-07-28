@@ -1,0 +1,13 @@
+{
+  "job_id": "RTL-C-0025-ELAB-TOP",
+  "command": [
+    "bash",
+    "-c",
+    "source /opt/rh/gcc-toolset-13/enable && exec /home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator --lint-only -Wno-fatal --top-module gpgpu_chiplet_top -f /home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0025/src/elab_top.f"
+  ],
+  "shell": false,
+  "timeout_s": 900,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/reports/static_RTL-C-0025/job_logs",
+  "expect_rc": 0
+}

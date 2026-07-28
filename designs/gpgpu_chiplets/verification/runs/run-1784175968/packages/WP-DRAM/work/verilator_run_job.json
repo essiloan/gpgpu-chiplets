@@ -1,0 +1,13 @@
+{
+  "job_id": "wp-dram-verilator-run",
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/work/obj_dir/Vtb_dram_top"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/work",
+  "timeout_s": 120,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-DRAM/work",
+  "expect_rc": 0
+}

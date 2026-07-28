@@ -1,0 +1,58 @@
+{
+  "package_id": "wp-contract",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Contract stage: idea extraction, impact analysis, ambiguity ledger, scope boundary, user decisions",
+  "fact_classes": [
+    "idea_extraction",
+    "impact_analysis",
+    "scope_boundary"
+  ],
+  "assigned_modules": [],
+  "canonical_authority_ownership": [
+    "parsed_idea_candidate",
+    "change_impact_matrix",
+    "ambiguity_ledger",
+    "scope_boundary",
+    "user_decisions"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/idea/",
+    "designs/gpgpu_chiplets/PRD.md",
+    "designs/gpgpu_chiplets/mas/",
+    "designs/gpgpu_chiplets/arch_spec/"
+  ],
+  "retrieval_slice": [
+    "wiki/protocols/hipi/",
+    "wiki/protocols/axi4/"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "parsed_idea_candidate covers all 81 requirements",
+      "type": "completeness"
+    },
+    {
+      "check": "change_impact_matrix covers all 13 fact-classes",
+      "type": "completeness"
+    },
+    {
+      "check": "ambiguity_ledger covers all TBD-blocking items",
+      "type": "completeness"
+    }
+  ],
+  "output_schemas": [
+    "parsed_idea_candidate",
+    "change_impact_matrix",
+    "ambiguity_ledger",
+    "scope_boundary"
+  ],
+  "concurrency_group": null,
+  "depends_on": [],
+  "invalidation_deps": [
+    "idea_set"
+  ],
+  "owner_worker": "bba-arch-contract",
+  "status": "completed"
+}

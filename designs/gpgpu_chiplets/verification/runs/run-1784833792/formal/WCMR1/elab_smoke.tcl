@@ -1,0 +1,9 @@
+analyze -sv09 /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/WCMR1/normalized/dram_stack_controller.sv
+analyze -sv09 /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/WCMR1/src/dram_stack_blackbox_abs.sv
+analyze -sv09 /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/formal/WCMR1/src/wp_wcmr1_fpv_top.sv
+elaborate -top wp_wcmr1_fpv_top
+clock clk_mem
+reset -expression {!rst_mem_n}
+get_design_info
+puts "ELABSMOKE_OK_WCMR1"
+exit -force

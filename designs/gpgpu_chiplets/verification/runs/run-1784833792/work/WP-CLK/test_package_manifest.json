@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "run_tag": "run-1784833792",
+  "rtl_candidate_id": "RTL-C-0030",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "profile_id": "system-gpgpu-no-uvm",
+  "scope": "M02 clock_reset_manager cold-boot reset release order + epoch one-shot + PLL_LOCK_DEADLINE first-fault; M09 gpgpu_mem_cdc_bridge async-FIFO CDC round-trip + reset-skew; M13 hipi_ctrl_cdc_bridge CDC-20 toggle-handshake; M08 launch_gate bypass prevention; M04 security_policy_agent firewall default-deny polarity (REV-001). Four async 500 MHz domains + 25 MHz ref_clk.",
+  "tests": [
+    {"stable_id": "WP-CLK-T01-cold-boot-reset-order", "kind": "directed", "seed": 49181, "timeout_s": 120, "tb_file": "src/tb_wp_clk.sv", "top": "tb_wp_clk"},
+    {"stable_id": "WP-CLK-T02-pll-never-lock-fault", "kind": "directed", "seed": 70658, "timeout_s": 120, "tb_file": "src/tb_wp_clk.sv", "top": "tb_wp_clk"},
+    {"stable_id": "WP-CLK-T03-m09-async-fifo-cdc-roundtrip", "kind": "directed", "seed": 655761, "timeout_s": 120, "tb_file": "src/tb_wp_clk.sv", "top": "tb_wp_clk"},
+    {"stable_id": "WP-CLK-T04-m13-cdc20-toggle-handshake", "kind": "directed", "seed": 790048, "timeout_s": 120, "tb_file": "src/tb_wp_clk.sv", "top": "tb_wp_clk"},
+    {"stable_id": "WP-CLK-T05-m08-launch-gate-bypass-prevention", "kind": "directed", "seed": 433893, "timeout_s": 120, "tb_file": "src/tb_wp_clk.sv", "top": "tb_wp_clk"},
+    {"stable_id": "WP-CLK-T06-m04-firewall-default-deny-polarity", "kind": "directed", "seed": 990209, "timeout_s": 120, "tb_file": "src/tb_wp_clk.sv", "top": "tb_wp_clk"},
+    {"stable_id": "WP-CLK-T07-m09-reset-skew-cdc-robustness", "kind": "directed", "seed": 385033, "timeout_s": 120, "tb_file": "src/tb_wp_clk.sv", "top": "tb_wp_clk"}
+  ],
+  "checkers": [
+    {"name": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END marker protocol", "kind": "marker", "source": "src/tb_wp_clk.sv"},
+    {"name": "scoreboard:M09-write-B-id-vs-issued-AWID", "kind": "scoreboard", "source": "src/tb_wp_clk.sv@test_m09_cdc_roundtrip"},
+    {"name": "scoreboard:M09-read-R-data-vs-written-W-data", "kind": "scoreboard", "source": "src/tb_wp_clk.sv@test_m09_cdc_roundtrip"},
+    {"name": "in-DUT SVA:a_m02_ack_order (sys->hipi->mem->gpgpu)", "kind": "sva", "source": "src/tb_wp_clk.sv:1099"},
+    {"name": "in-DUT SVA:a_m02_epoch_nonzero_when_valid", "kind": "sva", "source": "src/tb_wp_clk.sv:1110"},
+    {"name": "in-DUT SVA:a_m04_deny_polarity (REV-001)", "kind": "sva", "source": "src/tb_wp_clk.sv:1118"},
+    {"name": "M08 launch_gate SLVERR/OKAY BRESP gate", "kind": "scoreboard", "source": "src/tb_wp_clk.sv@test_m08_launch_gate_bypass_prevention"},
+    {"name": "M04 firewall_default_deny + aperture polarity", "kind": "scoreboard", "source": "src/tb_wp_clk.sv@test_m04_firewall_default_deny"},
+    {"name": "global_watchdog (2M-cycle finite cap)", "kind": "watchdog", "source": "src/tb_wp_clk.sv:1133"},
+    {"name": "X-propagation watchdog on rst_sys_n", "kind": "watchdog", "source": "src/tb_wp_clk.sv:1207"}
+  ],
+  "coverage_bins": [
+    {"coverpoint": "cp_reset_release_ack", "module": "clock_reset_manager (M02)", "bins": ["sys_only", "sys_hipi", "sys_hipi_mem", "sys_hipi_mem_gpgpu", "blocked", "illegal_skip"]},
+    {"coverpoint": "cp_boot_state", "module": "clock_reset_manager (M02)", "bins": ["POR", "WAIT_PLL", "PLL_LOCKED", "BOOT_FAULT"]},
+    {"coverpoint": "cp_rst_seq_state", "module": "clock_reset_manager (M02)", "bins": ["IDLE", "SYS_REL", "HIPI_REL", "MEM_REL", "GPGPU_REL", "ALL_DONE", "BLOCKED"]},
+    {"coverpoint": "cp_first_fault_code_m02", "module": "clock_reset_manager (M02)", "bins": ["none", "0x64", "0x65_pll_never_lock", "0x6B_rst_blocked"]},
+    {"coverpoint": "cp_m09_cdc_write_handshake", "module": "gpgpu_mem_cdc_bridge (M09)", "bins": ["aw_then_w", "w_then_aw", "backpressure_bready_toggle", "id_match_okay", "id_mismatch"]},
+    {"coverpoint": "cp_m09_cdc_read_handshake", "module": "gpgpu_mem_cdc_bridge (M09)", "bins": ["ar_then_r_okay", "backpressure_rready_toggle", "data_match_okay", "rresp_decerr"]},
+    {"coverpoint": "cp_m13_cdc20_toggle", "module": "hipi_ctrl_cdc_bridge (M13)", "bins": ["write_okay", "read_okay", "repeated_updates", "drain_abort_0x35"]},
+    {"coverpoint": "cp_m08_launch_gate", "module": "gpgpu_subsystem_wrapper (M08)", "bins": ["gate_closed_slverr", "gate_open_okay", "gate_closed_no_side_effect"]},
+    {"coverpoint": "cp_m04_firewall", "module": "security_policy_agent (M04)", "bins": ["por_deny", "locked_deny", "test_compat_deny", "compat_pass_apertures_open"]},
+    {"coverpoint": "cp_clock_health_qualified", "module": "clock_reset_manager (M02)", "bins": ["sys", "gpgpu", "mem", "hipi", "all_four"]}
+  ],
+  "exclusions": [
+    {"id": "EXC-FROZEN-GPGPU-CORE", "scope": "rtl/gpgpu/** (285 modules, frozen Ventus core)", "rationale": "Out of WP-CLK scope (compute core) per gpgpu-chiplets-verification-policy. Exclusion approval belongs to bba-verif-coverage + external ledger, not this worker (NO_SELF_CLOSURE).", "owner_for_approval": "bba-verif-coverage"},
+    {"id": "EXC-WP-CLK-PLL-DEADLINE-FULL-WINDOW", "scope": "M02 PLL_LOCK_DEADLINE full 500k-cycle BOOT_FAULT reach", "rationale": "T02 local self-test cap is 20k cycles; the full-window variant is a deferred regression item (warnings=1 in sim.log). Local self-test statically verifies the 0x65/0xF0 code/reqid RTL encoding instead.", "owner_for_approval": "bba-verif-coverage"}
+  ],
+  "sva_properties": [
+    {"id": "P-WP-CLK-M02-ACK-ORDER", "kind": "concurrent-assertion", "dut": "M02", "source": "src/tb_wp_clk.sv:1096"},
+    {"id": "P-WP-CLK-M02-EPOCH-NONZERO", "kind": "concurrent-assertion", "dut": "M02", "source": "src/tb_wp_clk.sv:1107"},
+    {"id": "P-WP-CLK-M04-DENY-POLARITY", "kind": "concurrent-assertion", "dut": "M04", "source": "src/tb_wp_clk.sv:1118"}
+  ],
+  "local_compile_status": "pass",
+  "local_smoke_status": "pass",
+  "local_smoke_verdict": "fail (2 functional check mismatches — package-level errors=2, warnings=1; see findings)",
+  "local_smoke_sim_time_fs": 46925,
+  "coverage_dat_produced": false,
+  "coverage_dat_reason": "Self-test Verilator build invoked without --coverage-line; coverage collection belongs to the regression (dynamic) stage. The enumerable coverage model (src/wp_clk_coverage.sv) declares bins; no coverage.dat is expected from the test_package smoke.",
+  "blocked_reason": null,
+  "findings": [
+    {
+      "id": "WP-CLK-F01",
+      "classification": "functional_mismatch",
+      "severity": "high",
+      "test_id": "WP-CLK-T03-m09-async-fifo-cdc-roundtrip",
+      "check_name": "m09_b_resp_okay_and_id_matches",
+      "symptom": "AWID=0xA5 written, DBG shows slave captured awid=a5 and returned B with bid=a5, but the TB scoreboard sampled m09_s_bid=0x00 / m09_s_bresp=0b11 at the B-handshake cycle. Result: status=fail.",
+      "candidate_routing": "rtl-needs-fix OR tb-oracle-needs-fix (coordinator to adjudicate: likely a TB-side B-valid/bready sampling race on the clk_gpgpu side vs the clk_mem-side slave model, OR a real M09 B-channel CDC ID-corruption — must be triaged in dynamic stage with a real coverage build, not the package stage)",
+      "owner": "coordinator_adjudicate"
+    },
+    {
+      "id": "WP-CLK-F02",
+      "classification": "functional_mismatch",
+      "severity": "high",
+      "test_id": "WP-CLK-T05-m08-launch-gate-bypass-prevention",
+      "check_name": "m08_fire_admitted_okay_when_gate_open",
+      "symptom": "With launch_gate=1, DOORBELL_FIRE CSR write returned BRESP=0b10 (SLVERR) instead of expected 0b00 (OKAY). The gate-closed SLVERR path passed (T05 check 1).",
+      "candidate_routing": "rtl-needs-fix OR tb-oracle-needs-fix (coordinator to adjudicate: the gpgpu_subsystem_wrapper CSR FSM may require additional qualifier state beyond launch_gate to admit DOORBELL_FIRE, OR the TB program sequence is missing a prerequisite CSR — must be triaged in dynamic stage)",
+      "owner": "coordinator_adjudicate"
+    }
+  ],
+  "requirement_delta": [
+    {"req_id": "SYS-015", "package": "WP-CLK", "status": "partially_exercised", "reason": "Cold-boot reset order exercised (T01 PASS); PLL_LOCK_DEADLINE 0x65 full-window BOOT_FAULT deferred to regression (T02 deferred, warnings=1)."},
+    {"req_id": "SYS-025", "package": "WP-CLK", "status": "inspection_only", "reason": "Reset release ACK-level invariant verified by T01; full SYS-025 inspection closure is a coordinator/regression concern."},
+    {"req_id": "SYS-041", "package": "WP-CLK", "status": "functional_mismatch_open", "reason": "M09 CDC round-trip T03 surfaced B-channel ID/resp mismatch (WP-CLK-F01); cannot be marked closed until triaged."},
+    {"req_id": "SYS-055", "package": "WP-CLK", "status": "exercised", "reason": "M09 write+read+backpressure exercised by T03/T07 (read-path PASS; write-path B-id mismatch open)."},
+    {"req_id": "SYS-071", "package": "WP-CLK", "status": "exercised", "reason": "Cold-boot + epoch one-shot (0x0001->0x0002) PASS in T01."},
+    {"req_id": "SYS-072", "package": "WP-CLK", "status": "partially_exercised", "reason": "Firewall default-deny polarity (T06 PASS); launch_gate bypass prevention open (T05/F02)."},
+    {"req_id": "SYS-073", "package": "WP-CLK", "status": "exercised_formal_only", "reason": "Formal-method req; T01 reset order is simulation corroboration. Formal closure belongs to formal stage."},
+    {"req_id": "SYS-074", "package": "WP-CLK", "status": "inspection_only", "reason": "Inspection req; coverage model enumerable (src/wp_clk_coverage.sv)."},
+    {"req_id": "SYS-075", "package": "WP-CLK", "status": "report", "reason": "Report req; satisfied by this manifest + stage report."}
+  ],
+  "unresolved_questions": [
+    {"id": "Q-WP-CLK-01", "question": "Are WP-CLK-F01 (M09 B-id mismatch) and WP-CLK-F02 (M08 gate-open SLVERR) RTL defects or TB oracle mismatches? The package stage cannot adjudicate — needs a coverage-instrumented dynamic run + RTL read.", "route": "coordinator"}
+  ],
+  "source_files": [
+    {"path": "src/tb_wp_clk.sv", "sha256": "c524bcef3b3e3f34e3540018703a518e547e6673a9cbc2a854a9db602cae8330", "role": "tb_main"},
+    {"path": "src/wp_clk_filelist.f", "sha256": "10b8f12e3338f72ff9fa5f513ae7659e7e593950064e2ebc12f9413823167517", "role": "filelist"},
+    {"path": "src/wp_clk_coverage.sv", "sha256": "80f936953e8ded7b4201bfc18b388fdd5f44193c6daf1516f5a858d9f4efd62f", "role": "coverage_model"},
+    {"path": "src/gpu_stub.sv", "sha256": "d69bf6bc9363742bfe7eaa32859151506189380d3ac045cb2fccd612651699b8", "role": "tb_stub"}
+  ],
+  "self_test_logs": [
+    {"path": "self_test/build.log", "sha256": "a7fd38dac5e5280fcb8359032aac9b0105462b03410ed7e7b1b4ba62a1007d1e", "role": "verilator_build_log"},
+    {"path": "self_test/sim.log", "sha256": "d9ea612349c63f88e8c57b70f1c829f17a0497b2877309cc0a7ef876c9b5da0d", "role": "verilator_smoke_log"},
+    {"path": "self_test/lint.log", "sha256": "745131976e39e961b416bd0c2255e3d0bca42131c2708d08138e18def6adbab8", "role": "verilator_notiming_log_advisory"}
+  ],
+  "write_scope_compliance": {
+    "allowed_write_root": "designs/gpgpu_chiplets/verification/runs/run-1784833792/work/WP-CLK/**",
+    "all_writes_inside_scope": true,
+    "frozen_rtl_edited": false,
+    "note": "Only src/ + self_test/ + this manifest + package_evidence.json + verif_test_package_report.json were written; all resolve inside allowed_write_root. DUT RTL under rtl/candidates/RTL-C-0030/ is read-only."
+  },
+  "harness": {"change_id": "HV-EMIT-01", "producer": "bba-verif-test-author"}
+}

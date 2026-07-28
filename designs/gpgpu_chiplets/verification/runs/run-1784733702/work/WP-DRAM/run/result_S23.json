@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "wpdram-rtlc0024-S23",
+  "test_id": "WP_DRAM_S23",
+  "seed": null,
+  "backend": "verilator",
+  "tool_version": null,
+  "candidate_id": "RTL-C-0024",
+  "command_digest": "c1ceb612b3981e1006e663de1e3290050112bcff9b7e6d73cabb58a43ea3ac12",
+  "started_at": "2026-07-22T16:04:47.094458+00:00",
+  "ended_at": "2026-07-22T16:04:47.105850+00:00",
+  "timeout_s": 900,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

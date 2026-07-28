@@ -1,0 +1,15 @@
+{
+  "name": "wp_wcompletion_fpv_top.A_NO_MW4_DUEFULL",
+  "partition": "WCOMPLETION",
+  "status": "undetermined",
+  "engine": "Tri",
+  "runtime_s": 8.17,
+  "depth_or_bound": "k-induction_incomplete_within_budget",
+  "cex_ref": null,
+  "assumptions_count": 5,
+  "must_prove": false,
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "prior_debt_adjudication": "A_NO_MW4_DUEFULL no-mutation due-full assumption. Prior 'true-but-not-machine-proven' ACCEPTED typed-formal-debt \u2014 STILL VALID (no new CEX); undetermined this round. Carried debt unchanged."
+}

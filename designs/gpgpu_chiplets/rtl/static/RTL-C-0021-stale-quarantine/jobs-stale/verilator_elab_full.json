@@ -1,0 +1,19 @@
+{
+  "job_id": "verilator-elab-RTL-C-0021",
+  "tool": "verilator",
+  "tool_version": "5.050",
+  "command": [
+    "/home/s8/.local/bin/verilator",
+    "--lint-only",
+    "-Wno-fatal",
+    "--top-module",
+    "gpgpu_subsystem_wrapper",
+    "-f",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/file_list.f"
+  ],
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 300,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/static/RTL-C-0021/logs",
+  "expect_rc": 0
+}

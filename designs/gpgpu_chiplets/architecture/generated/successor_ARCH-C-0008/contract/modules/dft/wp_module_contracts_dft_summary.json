@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "module_contract_summary",
+  "package_id": "wp-module-contracts-dft",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "idea_set_id": "idea-42049ec8aba6a9b090f9d210",
+  "modules_authored": ["M16", "M17", "M18"],
+  "module_names": {
+    "M16": "jtag_tap_debug_gateway",
+    "M17": "dft_scan_mbist_controller",
+    "M18": "multidie_stack_test_wrapper"
+  },
+  "dft_coverage_approach": "evidence-sized-only: ALL scan widths, partition counts, chain lengths, compression ratios, and coverage targets are TBD until post-insertion Modus/equivalent report provides real evidence. No frozen numeric DFT values.",
+  "modus_not_on_path": true,
+  "manufacturing_test_claim": "prohibited",
+  "blocker_summary": {
+    "total_oi_dft_blockers_referenced": 6,
+    "blockers_by_id": {
+      "OI-DFT-001": "IR_WIDTH/opcode/IDCODE values (M16); scan topology/pin-mux (M17)",
+      "OI-DFT-002": "ATPG coverage denominator and exclusion list (M17)",
+      "OI-DFT-003": "All DFT width/partition/compression values (M17); FPP sizing (M18)",
+      "OI-DFT-004": "TRST_n presence (M16); TSV spare/repair (M18)",
+      "OI-DFT-005": "Memory inventory classification (M17); supplier die wrapper collateral (M18)",
+      "OI-DFT-006": "HIPI test/loopback profile (M16, M18)"
+    },
+    "all_fail_closed": true
+  },
+  "requirement_refs": ["SYS-057", "SYS-078", "SYS-079", "SYS-080"],
+  "user_decisions_applied": ["UD-003 (evidence-sized-only)", "UD-005 (stable names/incremental migration)"],
+  "key_design_decisions": [
+    "TAP uses standard IEEE 1149.1 16-state FSM with BYPASS/IDCODE always available",
+    "Single INSTRUMENT_ACCESS gateway replaces 4 legacy private instructions",
+    "SYSDBG_ACCESS is NOT RISC-V debug; no halt/resume/single-step/DTM/DMI",
+    "LOCKED lifecycle never becomes JTAG ingress owner",
+    "One-hot mode arbiter for destructive test; illegal combination fail-closed",
+    "Frozen GPGPU evaluated at netlist level (not pre-excluded from denominator)",
+    "Missing die cannot bypass itself (physical impossibility; corrects legacy error)",
+    "No lane repair, no spare-per-slice, no runtime TSV repair (no physical collateral)"
+  ]
+}

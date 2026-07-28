@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synthesis_capability_manifest.schema.json",
+  "title": "Synthesis Capability Manifest (cadence_harness)",
+  "description": "Frozen-once-per-flow probe of synthesis-relevant Cadence tools + Claude Code capability. Written by synth_preflight.py and consumed by engine/profile resolution. Skills never silently fallback after seeing this manifest — requested/actual/capability_status must stay visible and the evidence_grade ceiling must drop when a requested engine is wrapper-only/unavailable. Synthesis refactor plan §4.20/§3.4/§6.10. CRITICAL negative fixture: the on-disk `joules` wrapper exists at /data/eda_tools/z_cadence/bin/joules but `joules -version` returns `TOOL: xrun(64) 26.03-a081` — an Xcelium signature, NOT a Joules product signature. A bare basename check would mis-identify it as available; this manifest MUST record engine_capability_status=WRAPPER_ONLY for joules so the power worker never selects it. (Analogous to PD's /usr/sbin/pvs=LVM collision.)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["probe_id", "probed_at", "claude_code", "eda", "pdk", "flow_mode"],
+  "properties": {
+    "probe_id": {"type": "string", "description": "cap-<sha16> over the eda+pdk body."},
+    "probed_at": {"type": "string", "description": "ISO8601 UTC."},
+    "claude_code": {
+      "type": "object",
+      "description": "Server is 2.1.195: nested subagents supported (>=2.1.172); CLAUDE_CODE_SUBAGENT_MODEL=inherit precedence NOT yet (>=2.1.196); background-default NOT yet (>=2.1.198).",
+      "properties": {
+        "version": {"type": ["string", "null"]},
+        "nested_agents": {"type": "boolean"},
+        "subagent_model_inherit_precedence": {"type": "boolean"}
+      }
+    },
+    "eda": {
+      "type": "object",
+      "description": "Per-engine probe. Each value: {available, realpath, version, reason, engine_capability_status, signature_note}. reason ∈ BINARY_NOT_FOUND | VENDOR_SIGNATURE_MISMATCH | VERSION_PROBE_TIMEOUT | VERSION_PROBE_ERROR | null. engine_capability_status ∈ available | wrapper-only | signature-mismatch | license-unverified | unavailable.",
+      "properties": {
+        "genus": {"type": "object"}, "jaspergold": {"type": "object"}, "lec": {"type": "object"},
+        "innovus": {"type": "object"},
+        "joules": {"type": "object", "description": "REQUIRED hard-fail negative fixture: basename exists but returns an Xcelium signature → engine_capability_status MUST be wrapper-only (or signature-mismatch), NOT available. Joules power engine is unselectable until a feature/license/command smoke proves otherwise (refactor plan §3.4/§6.10/§21.8)."},
+        "modus": {"type": "object", "description": "Not on PATH on this server → available=false, reason=BINARY_NOT_FOUND. Production DFT profile must fail-closed DFT_ENGINE_UNAVAILABLE (refactor plan §6.9/§9.4)."},
+        "tempus": {"type": "object", "description": "Standalone Tempus not on PATH → available=false. Synthesis-stage STA uses Innovus integrated timing (engine.actual=innovus-integrated); standalone Tempus is an upgrade path (refactor plan §6.8)."}
+      }
+    },
+    "pdk": {
+      "type": "object",
+      "description": "ASAP7 PDK facts that affect unit normalization (refactor plan §4.22).",
+      "properties": {
+        "time_unit": {"type": ["string", "null"], "description": "ASAP7 7.5-track NLDM Liberty declares time_unit '1ps'. Genus/STA parsers MUST convert native ps slack to ns (÷1000), not write the raw value into *_ns fields."},
+        "qrc_unique_techfiles": {"type": "integer", "minimum": 0},
+        "qrc_techfile_hashes": {"type": "object"}
+      }
+    },
+    "flow_mode": {"type": "string", "default": "research"}
+  }
+}

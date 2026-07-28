@@ -1,0 +1,21 @@
+{
+  "release_id": "ARCH-R-0002",
+  "status": "RELEASED",
+  "predecessor": "ARCH-R-0001",
+  "created_at": "2026-07-15T12:00:00Z",
+  "released_at": "2026-07-15T13:13:20.257683+00:00",
+  "promoted": true,
+  "user_gate": "RESOLVED",
+  "integrity_checks": {
+    "A_composite_envelope": "PASS",
+    "B_flow_state_updated": "PASS",
+    "C_rtl_consumer_path": "PASS",
+    "D_ownership_enforcement": "PASS",
+    "E_readiness_matrix": "PASS",
+    "F_stale_authority_tombstoned": "PASS",
+    "G_hipi_frozen_scope": "PASS",
+    "H_mas_hash_match": "PASS",
+    "I_semantic_gates": "PASS",
+    "J_sealed_bytes_unchanged": "PASS"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "release_id": "ARCH-R-0003",
+  "release_kind": "coverage_policy_successor",
+  "status": "RELEASED",
+  "supersedes": "ARCH-R-0002",
+  "supersession_scope": "coverage-authority layer only (ARCH-R-0002 composite MAS/PRD/arch spec release NOT re-released)",
+  "predecessor_preserved": true,
+  "contract_version": "2.0-successor-ARCH-DEC-0007",
+  "authorized_by_decision": "ARCH-DEC-0007",
+  "user_gate": "RESOLVED (ARCH-DEC-0007 COV-Q1..Q4)",
+  "released_at": "2026-07-17T17:20:00+00:00",
+  "promoted": false,
+  "promotes_mas_bytes": false,
+  "proof_of_no_rtl_semantic_impact": true,
+  "coverage_gate_verdict": "BLOCKED",
+  "downstream_target": "verification-resume",
+  "integrity_checks": {
+    "A_identity_consistent": "PASS",
+    "B_coverage_static_pass": "PASS (10/10, 7/7 mutations)",
+    "C_coverage_review_pass": "PASS (0C/0H, 1M non-blocking)",
+    "D_four_executable_artifacts_versioned": "PASS",
+    "E_supersession_ledger_retained_chain": "PASS",
+    "F_no_rtl_semantic_impact_proof": "PASS",
+    "G_mas_prd_arch_bytes_unchanged": "PASS (recorded==on-disk)",
+    "H_coverage_gate_blocked_no_closure_claimed": "PASS"
+  },
+  "handoff": {
+    "label": "ready-for-verification",
+    "artifact": "designs/gpgpu_chiplets/.handoff/ready-for-verification.md",
+    "rtl_candidate_id": "RTL-C-0009",
+    "ready_for_rtl": false,
+    "ready_for_synth": false
+  }
+}

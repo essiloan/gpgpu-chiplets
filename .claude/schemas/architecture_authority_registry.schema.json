@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_authority_registry.schema.json",
+  "title": "Architecture Authority Registry (cadence_harness)",
+  "description": "The machine form of plan §4.2's canonical-authority table: for every fact-class in a design there is EXACTLY ONE canonical authority source; everything else (markdown tables, diagrams, SV interface skeletons, SVA templates) is derived and must be generated from — never hand-authored alongside — the authority. This registry is the spine artifact the static gate (H4 AC-G01 authority-uniqueness) and fan-in consume to prove no fact has two owners and no derived view drifted from its authority. Located at designs/<name>/architecture/authority_registry.yaml (canonical) with a validated JSON projection. Written only via architecture_authority.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_name", "authority_set_id", "entries"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "authority_set_id": {"type": "string", "description": "Content-addressed id over the sorted entry set (sha256-prefixed). Enters input_ids.authority_set_id; fan-in requires agreement across consumers."},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per canonical fact-class instance. fact_class MUST be unique across entries (enforced by architecture_authority.py + AC-G01); a second entry for the same fact_class is a REGISTRY_DUPLICATE_AUTHORITY error.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fact_class", "authority_path", "evidence_class", "owner_package_id"],
+        "properties": {
+          "fact_class": {"type": "string", "enum": ["product_scope_kpi", "address_map", "register_map", "requester_id_map", "fault_codes", "clock_reset_domains", "interface_fields", "module_ports", "connections", "fsm_counters", "cbb_binding", "traceability", "ppa_budget", "ras_event_epoch", "security_isolation", "dft_test", "package_kpi"], "description": "The fact-class this authority owns (plan §4.2 table, extended with the §8/§9 slice classes)."},
+          "authority_path": {"type": "string", "description": "Canonical source path (e.g. arch_spec/ID/address_map.yaml). MUST be an authored authority path, never a derived/compat path (PRD.md, arch_spec/*.md render, mas/mas.json are derived for most fact-classes)."},
+          "authority_kind": {"type": "string", "enum": ["yaml", "rdl", "json", "csv", "parsed-idea", "prd-requirement", "module-contract", "connection-graph", "acir"], "description": "Physical form of the authority source; drives which parser/validator the static gate uses."},
+          "authority_digest": {"type": ["string", "null"], "description": "sha256 over the authority source bytes at registration; freshness/drift is detected against this."},
+          "evidence_class": {"type": "string", "enum": ["declared", "structurally_checked", "model_checked", "mutation_demonstrated", "independently_reviewed", "downstream_obligation", "measured"], "description": "The evidence class this authority's claims currently carry (plan §4.3). declared is the floor; a gate/mutation/review raises it. A formal-target inventory MUST stay declared/downstream_obligation, never model_checked."},
+          "owner_package_id": {"type": "string", "description": "The SOLE architecture_work_package permitted to write this authority (plan §4.2 + §7.3 canonical_authority_ownership). Two packages claiming the same authority is a fan-in failure."},
+          "derived_views": {"type": "array", "description": "Paths that are GENERATED from this authority and must be marked derived (plan §4.2 last line). The static gate re-derives and diffs these to detect drift.", "items": {"type": "string"}},
+          "downstream_obligations": {"type": "array", "description": "Obligation ids (H3 architecture_obligation) this authority defers to RTL/formal/synth/PD.", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+# GPGPU Chiplets — Power State Table (SYS-074)
+# Baseline = ON + IDLE_CLOCK_GATED only. No power-off/retention/isolation/runtime DVFS.
+# Idea source: idea/05 §Power intent、CDC/RDC 与 MMMC closure, idea/gpgpu-chiplets §7.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+active_clock_plan_id: CLKPLAN_F0_500
+
+power_states:
+  - state: ON
+    clock_domains: [clk_sys, clk_gpgpu, clk_mem, clk_hipi]
+    clock_gates: [all_open]
+    interfaces: [management, command, bulk, debug_if_authorized]
+    entry: default_after_boot
+    exit: n/a
+    notes: full operational state
+
+  - state: IDLE_CLOCK_GATED
+    clock_domains: [clk_sys, clk_gpgpu, clk_mem, clk_hipi]
+    clock_gates:
+      - sys_management_open
+      - gpgpu_closed
+      - hipi_data_closed
+      - mem_data_closed
+    interfaces: [management_status, wake_event]
+    entry: no_outstanding_or_explicit_drain
+    exit: synchronized_wake_then_profile_recheck
+    notes: baseline low-power state; always-on management
+
+unimplemented_power_features:
+  - power_shutoff
+  - retention
+  - isolation_domains
+  - runtime_dvfs
+  - live_frequency_switching
+  - software_writable_frequency_register
+  - clock_plan_strap_or_selector
+
+capability_advertisement_rule: >-
+  Capability CSRs MUST NOT advertise any unimplemented feature. No fake UPF power
+  domain. No dynamic voltage table. Reintroducing independent supply domains or
+  runtime switching requires new architecture revision + isolation/retention/
+  level-shifter + glitchless switching + power-state simulation + power-aware
+  equivalence + RDC + transition safety gate.
+
+verification:
+  - power-state entry/exit directed tests
+  - no_outstanding assertion before IDLE entry
+  - synchronized wake + profile recheck on exit
+  - capability-claim scan (no DVFS/UPF/retention)
+
+evidence_status: architecture_target
+open_item_ref: OI-PPA-001..003

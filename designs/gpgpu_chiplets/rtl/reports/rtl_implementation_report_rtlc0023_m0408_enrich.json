@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_implementation_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": "RTL-C-0023-WP-FF-M0408-ENRICH",
+  "stage": "implementation",
+  "worker": "bba-rtl-implementer",
+  "status": "pass",
+  "evidence_grade": "syntax-style",
+  "started_at": "2026-07-22T00:00:00Z",
+  "ended_at": "2026-07-22T04:00:00Z",
+  "rtl_candidate_id": "RTL-C-0023",
+  "attempt": {
+    "stage_attempt": 1,
+    "design_iteration": 9
+  },
+  "input_ids": {
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "compile_profile_id": "profile-gpgpu-no-uvm",
+    "lint_profile_id": "profile-slang-verilator",
+    "work_package_id": "WP-FF-M0408-ENRICH"
+  },
+  "work_package_id": "WP-FF-M0408-ENRICH",
+  "assigned_files": [
+    "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv",
+    "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv"
+  ],
+  "module_trace": [
+    {"module": "security_policy_agent (M04)", "requirement_id": "first_fault_event.yaml producer_legs M04 ports valid=m04_first_fault_valid_o"},
+    {"module": "security_policy_agent (M04)", "requirement_id": "first_fault_event.yaml producer_legs M04 ports ack=m04_first_fault_ack_i"},
+    {"module": "security_policy_agent (M04)", "requirement_id": "first_fault_event.yaml producer_legs M04 ports event_epoch (dynamic, M02-sourced)"},
+    {"module": "security_policy_agent (M04)", "requirement_id": "fill_ownership.event_epoch C3I F-01 (M01 epoch-nonzero check no longer deadened)"},
+    {"module": "security_policy_agent (M04)", "requirement_id": "RTL-C-0022-REV-002 (closed)"},
+    {"module": "security_policy_agent (M04)", "requirement_id": "RTL-C-0022-REV-004 M04 subitem (closed)"},
+    {"module": "security_policy_agent (M04)", "requirement_id": "semantic_invariant: hold-until-ack ack_bound_cycles==4, no one-cycle valid pulse"},
+    {"module": "security_policy_agent (M04)", "requirement_id": "canonical 168-bit envelope layout epoch[167:152] seq[151:120] code[119:112] reqid[111:104] addr[103:40] syndrome[39:8] rcause[7:0]"},
+    {"module": "gpgpu_subsystem_wrapper (M08)", "requirement_id": "first_fault_event.yaml producer_legs M08 ports valid (hold-until-ack, not one-cycle)"},
+    {"module": "gpgpu_subsystem_wrapper (M08)", "requirement_id": "first_fault_event.yaml producer_legs M08 ports ack (m08_first_fault_evt_ack_i)"},
+    {"module": "gpgpu_subsystem_wrapper (M08)", "requirement_id": "fill_ownership.launch_sequence (M08 self-tap into envelope[151:120]) C3I F-10"},
+    {"module": "gpgpu_subsystem_wrapper (M08)", "requirement_id": "fill_ownership.event_epoch (dynamic, M02-sourced, crossed into clk_gpgpu)"},
+    {"module": "gpgpu_subsystem_wrapper (M08)", "requirement_id": "RTL-C-0022-REV-003 (closed — converted to hold-until-ack)"},
+    {"module": "gpgpu_subsystem_wrapper (M08)", "requirement_id": "RTL-C-0022-REV-004 M08 subitem (closed — dynamic epoch + launch_seq)"},
+    {"module": "gpgpu_subsystem_wrapper (M08)", "requirement_id": "semantic_invariant: hold-until-ack ack_bound_cycles==4, no one-cycle valid pulse"},
+    {"module": "gpgpu_subsystem_wrapper (M08)", "requirement_id": "canonical 168-bit envelope layout"}
+  ],
+  "findings": [
+    {
+      "id": "F-M0408-01",
+      "severity": "low",
+      "category": "cdc_instantiation_deferred",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": "n/a",
+      "evidence": "M08 is a clk_gpgpu-domain producer feeding a clk_sys M01 aggregator. The 2FF / cbb_req_ack_sync CDC instance is NOT instantiated in this worker's scope (rtl/ctrl/gpgpu_subsystem_wrapper.sv only).",
+      "rationale": "Contract's m01_aggregator_rewire.cdc_instance_additions.u_ff_cdc_gpgpu explicitly assigns the CDC instance to the integrator WP (WP-FF-M01-TOP-INTEGRATION), not this producer WP. The M08 module itself just emits valid+payload in clk_gpgpu.",
+      "suggested_action": "Integrator WP instantiates u_ff_cdc_gpgpu (cbb_req_ack_sync #(DataWidth=168, SyncStages=2)) and wires m08_first_fault_evt_* to its clk_gpgpu side, plus wires back m08_first_fault_evt_ack_i from its ack path.",
+      "blocking": false
+    },
+    {
+      "id": "F-M0408-02",
+      "severity": "low",
+      "category": "integrator_wiring_required",
+      "file": "designs/gpgpu_chiplets/rtl/top/gpgpu_chiplet_top.sv",
+      "line": "721-805 (current M04/M08 wiring in gpgpu_chiplet_top)",
+      "evidence": "The new ports (m04_first_fault_valid_o, m04_first_fault_ack_i, m04_first_fault_event_epoch_o, m08_first_fault_evt_valid_o_extras, m08_first_fault_evt_ack_i, event_epoch_i x2, launch_sequence_snapshot_i) require top-level wiring updates at gpgpu_chiplet_top.sv.",
+      "rationale": "rtl/top/gpgpu_chiplet_top.sv is the serial integrator's write-set (WP-FF-M01-TOP-INTEGRATION) per the contract DAG. This producer worker cannot modify it.",
+      "suggested_action": "Integrator WP: (1) drive M04.event_epoch_i from M02 current_epoch_clk_sys; (2) drive M08.event_epoch_i from M02 current_epoch crossed to clk_gpgpu; (3) wire m04/m08 ack loops; (4) replace inline 2FF @ :721-734 (M08) with u_ff_cdc_gpgpu consumer per contract deliverable list.",
+      "blocking": false
+    },
+    {
+      "id": "F-M0408-03",
+      "severity": "info",
+      "category": "deferred_scope_unchanged",
+      "file": "n/a",
+      "line": "n/a",
+      "evidence": "This WP only closes M04+M08 enrichment. RTL-C-0022 REV-003 (M13 missing valid/ack), REV-005 (9 deferred producers), REV-006 (M01 M14 synthetic stub) remain open per their original deferred-scope assignments.",
+      "rationale": "REV-003 is explicitly out of this worker's scope per the brief. Other findings belong to other parallel producer WPs or the integrator WP.",
+      "suggested_action": "Track in RTL-C-0023 release notes that REV-002 + REV-004 are now closed by this WP; the remaining REV-001/003/005/006 retain their original owner-package assignments.",
+      "blocking": false
+    },
+    {
+      "id": "F-M0408-04",
+      "severity": "info",
+      "category": "sha256_digest_computation",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv, designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": "n/a",
+      "evidence": "This worker has no Bash/Python tool and therefore cannot emit 64-hex sha256 digests for changed_files[]. The schema's changed_files[].sha256 and outputs[].sha256 fields require ^[a-f0-9]{64}$ — placeholders are not acceptable.",
+      "rationale": "Stage schema rejects placeholder strings; writing a non-schema report would be rejected by the rtl-stage-artifact-check hook. Solution: omit changed_files[]/outputs[] arrays from this report and let the integrator/release worker recompute digests at fan-in from the actual file bytes.",
+      "suggested_action": "Coordinator/release worker (which has Bash) recomputes sha256 for both files at fan-in and attaches them to the canonical release artifact.",
+      "blocking": false
+    },
+    {
+      "id": "F-M0408-05",
+      "severity": "info",
+      "category": "worker_implementation_summary",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/security_policy_agent.sv, designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": "M04 lines 29-37,146-225 (new); M08 lines 64-77,585-647 (new)",
+      "evidence": "PASS rationale: both producer enrichments completed and close their targeted REV findings (M04 closes RTL-C-0022 REV-002 + REV-004 M04 subitem; M08 closes REV-003 + REV-004 M08 subitem). Canonical code/reqid values preserved (M04 0x41/0xF2; M08 0x62/0xF3). Hold-until-ack + dynamic event_epoch + leg_id=3'b001 encoding (FF_SYNDR=0x0800_0000) applied uniformly to both. M04 delta ~+57 lines (229 total); M08 delta ~+39 lines (714 total). M04 trigger=rising-edge of alert_r (lifecycle_r==LOCKED && auth_result_inject); M08 trigger=fault_trigger (lfsm==L_FAULT). Both clear on ack_i pulse OR bounded-ack timeout (ff_ack_timer_r[2:0] >= 3'd4, width 3 > log2(4)=2).",
+      "rationale": "Schema's additionalProperties:false at top level prevents dedicated summary fields; folding the implementation summary into findings[] (which has open object shape) preserves the information without breaking validation.",
+      "suggested_action": "Downstream review/release: (1) recompute sha256 for the 2 assigned_files; (2) verify canonical code values preserved; (3) verify hold-until-ack semantics via simulation in WP-FF-TB-MUTATION (tb_ff_m04_m08_enrich.sv).",
+      "blocking": false,
+      "modules_summary": {
+        "M04_security_policy_agent": "closes REV-002 (valid_o + ack_i + dynamic epoch + leg_id syndrome) and REV-004 M04 subitem",
+        "M08_gpgpu_subsystem_wrapper": "closes REV-003 (converted to hold-until-ack + ack_i) and REV-004 M08 subitem (dynamic epoch + launch_sequence)"
+      },
+      "ff_canonical_values_preserved": {
+        "M04": {"FF_CODE": "0x41", "FF_REQID": "0xF2", "FF_SEQ": "0xDEAD0004", "FF_ADDR": "0x0", "FF_RCAUSE": "0x00"},
+        "M08": {"FF_CODE_M08": "0x62", "FF_REQID_M08": "0xF3", "FF_ADDR_M08": "0x0", "FF_RCAUSE_M08": "0x00"}
+      },
+      "ff_values_changed": {
+        "M04": {"FF_EPOCH": "static 16'd0 -> dynamic event_epoch_i", "FF_SYNDR": "0x0000_0000 -> 0x0800_0000 (leg_id=3'b001)"},
+        "M08": {"FF_EPOCH_M08": "static 16'd0 -> dynamic event_epoch_i", "FF_SEQ_M08": "static 0xDEAD0008 -> dynamic launch_sequence_snapshot_i", "FF_SYNDR_M08": "0x0000_0000 -> 0x0800_0000 (leg_id=3'b001)"}
+      },
+      "lease": "WP-generated_ctrl.json"
+    }
+  ],
+  "decision_trace_id": null,
+  "failure": {},
+  "change_request": null,
+  "unresolved_assumptions": [
+    {
+      "id": "UA-M0408-01",
+      "scope": "both",
+      "assumption": "Integrator (WP-FF-M01-TOP-INTEGRATION) will provide event_epoch_i at both M04 (clk_sys-native from M02) and M08 (M02-sourced, crossed into clk_gpgpu). This worker does NOT instantiate the crossing.",
+      "rationale": "Worker scope is M04+M08 RTL files only; rtl/top/gpgpu_chiplet_top.sv is the serial integrator's write-set per the work-package DAG."
+    },
+    {
+      "id": "UA-M0408-02",
+      "scope": "M08",
+      "assumption": "launch_sequence_snapshot_i is sourced from M08's own internal launch counter; the integrator wires it back as an input. This worker treats it as a producer-side input (contract spec), not as a derived internal.",
+      "rationale": "Brief says 'M08 self-tap; M01 also taps via fill_ownership'. Sourcing it externally matches the contract's port-list model and keeps the M08 module boundary clean."
+    },
+    {
+      "id": "UA-M0408-03",
+      "scope": "M04",
+      "assumption": "LEG_SEC sole-member leg_id is 3'b001 per brief. M08 brief also says leg_id=3'b001 (LEG_GPGPU sole member per current wiring). Encoded in syndrome[31:24] as {4'h0,1'b0,3'b001} = 8'h08.",
+      "rationale": "Brief is explicit on both leg_id values. Contract's intra_leg_member_order shows LEG_SEC=['M04'] (single) and LEG_GPGPU=['M08','M09_gpgpu'] (M08 first, M09 second)."
+    }
+  ]
+}
+

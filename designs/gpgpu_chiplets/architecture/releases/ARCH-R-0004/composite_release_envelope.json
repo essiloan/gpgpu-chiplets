@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "composite_release_envelope",
+  "design_name": "gpgpu_chiplets",
+  "architecture_release_id": "ARCH-R-0004",
+  "architecture_candidate_id": "ARCH-C-0006",
+  "predecessor_release_id": "ARCH-R-0003",
+  "release_kind": "verification_seed_successor",
+  "promotes_mas_bytes": false,
+  "bound_artifacts": [
+    {
+      "role": "verification_plan_seed",
+      "path": "designs/gpgpu_chiplets/mas/verification_plan_seed.json",
+      "sha256": "d9c564b7eef2b34790480a1fa83e4d374f1934e7b48199fc46d08031ecfaae2b",
+      "content_hash": "20b50c08d632cc4065c164f231cd438200d0a594dea461b5ff5c323118be354c"
+    },
+    {
+      "role": "verification_plan_seed_markdown_view",
+      "path": "designs/gpgpu_chiplets/mas/verif_plan_seed.md",
+      "sha256": "4b2659bb8d8a1fdf5cf1095636fee910342d8e5d018145bc3f6f2121c9a088f8"
+    },
+    {
+      "role": "verification_plan_assignment_table",
+      "path": "designs/gpgpu_chiplets/mas/verification_plan_assignment_table.json",
+      "sha256": "1fec697d9542c7cbc961dce65f1b0b70e45581ae937721718917f863dbbd8475"
+    },
+    {
+      "role": "proof_of_no_rtl_semantic_impact",
+      "path": "designs/gpgpu_chiplets/architecture/contracts/coverage/proof_of_no_rtl_semantic_impact.json",
+      "sha256": "48daa4e78a1d687ebb56311e38ac9e601cd9cb36a15460552ab68834d26fd0e5"
+    }
+  ],
+  "seed_scoped_fanin": {
+    "valid": true,
+    "reasons": []
+  },
+  "assembled_at": "2026-07-22T15:06:17Z"
+}

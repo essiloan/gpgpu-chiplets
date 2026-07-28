@@ -1,0 +1,11 @@
+{
+  "job_id": "wp-dram-rtlc0016-verilator-compile-v2",
+  "command": "source /opt/rh/gcc-toolset-13/enable && /home/s8/.local/bin/verilator --binary --timing --public-flat-rw -Wno-fatal -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSEDPARAM -Wno-UNUSED -Wno-CASEINCOMPLETE -Wno-INITIALDLY -Wno-BLKANDNBLK -Wno-PINMISSING -Wno-IMPLICIT -Wno-LITENDIAN -Wno-MULTIDRIVEN -CFLAGS -fcoroutines --top-module tb_wp_dram_rtlc0016 -f /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-DRAM/src/file_list.f",
+  "shell": true,
+  "cwd": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-DRAM",
+  "expect_rc": 0,
+  "timeout_s": 1200,
+  "stdout_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-DRAM/logs/job_logs/wp-dram-rtlc0016-verilator-compile-v2.stdout.log",
+  "stderr_log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-DRAM/logs/job_logs/wp-dram-rtlc0016-verilator-compile-v2.stderr.log",
+  "result_json": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-DRAM/logs/job_logs/wp-dram-rtlc0016-verilator-compile-v2.result.json"
+}

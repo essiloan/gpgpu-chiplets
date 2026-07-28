@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_package_self_test",
+  "package_id": "WP-CTRL",
+  "run_tag": "run-1784392043",
+  "verif_candidate_id": "VER-C-RTL-C-0016",
+  "rtl_candidate_id": "RTL-C-0016",
+  "stage": "test_package",
+  "build_backend": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050",
+    "resolved_path": "/home/s8/.local/bin/verilator",
+    "coverage_tool": "/home/s8/.local/bin/verilator_coverage",
+    "build_flags": ["--binary","--timing","-CFLAGS -fcoroutines","--coverage-line","--coverage-toggle","--assert"]
+  },
+  "build_status": "pass",
+  "build_rc_per_suite": {"csr": 0, "sec": 0, "tap": 0, "dft": 0, "fifo": 0},
+  "sim_status": "pass",
+  "sim_rc_per_suite":   {"csr": 0, "sec": 0, "tap": 0, "dft": 0, "fifo": 0},
+  "markers": {
+    "BB_TEST_BEGIN_count": 52,
+    "BB_TEST_END_PASS_count": 52,
+    "BB_TEST_END_FAIL_count": 0,
+    "BB_CHECK_count_total": 174,
+    "BB_CHECK_count_per_suite": {"csr": 21, "sec": 56, "tap": 25, "dft": 29, "fifo": 43}
+  },
+  "coverage_measured": {
+    "line_pct":   89.1,
+    "branch_pct": 86.8,
+    "toggle_pct": 67.0,
+    "expr_pct":   72.8,
+    "merged_coverage_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/sim_work/coverage.dat"
+  },
+  "watchdog": {
+    "no_test_exceeded_watchdog": true,
+    "per_suite_max_cycles": {"csr": 10000, "sec": 5000, "tap": 100000, "dft": 20000, "fifo": 10000},
+    "wall_clock_timeout_s_per_suite": 300
+  },
+  "frozen_rtl_integrity": {
+    "rtl_gpgpu_tree_edited": false,
+    "rtl_dram_dram_stack_controller_edited": false,
+    "rtl_files_in_package_inputs": [],
+    "verdict": "frozen RTL untouched; WP-CTRL inputs contain only ctrl/mgmt/dft files + CBB stubs"
+  },
+  "scope_integrity": {
+    "all_writes_resolved_inside": "designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/**",
+    "writes_outside_scope": 0,
+    "verdict": "PACKAGE_WRITE_SCOPE honored"
+  },
+  "verdict": "PASS",
+  "evidence_grade": "checker-verified",
+  "log_paths": {
+    "build_csr":  "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/verilator_build_csr.log",
+    "build_sec":  "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/verilator_build_sec.log",
+    "build_tap":  "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/verilator_build_tap.log",
+    "build_dft":  "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/verilator_build_dft.log",
+    "build_fifo": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/verilator_build_fifo.log",
+    "sim_csr":    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/sim_csr.log",
+    "sim_sec":    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/sim_sec.log",
+    "sim_tap":    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/sim_tap.log",
+    "sim_dft":    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/sim_dft.log",
+    "sim_fifo":   "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/sim_fifo.log",
+    "coverage_summary": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784392043/packages/WP-CTRL/logs/coverage_summary.txt"
+  }
+}

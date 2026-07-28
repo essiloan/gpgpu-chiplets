@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-clk-T_RST_SEQ_NORMAL",
+  "test_id": "T_RST_SEQ_NORMAL",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "cebae9a04d758d2d25286404dd099b9aa285f871508a3a291f8e5c9f21525363",
+  "started_at": "2026-07-16T07:04:25.698825+00:00",
+  "ended_at": "2026-07-16T07:04:25.709022+00:00",
+  "timeout_s": 120,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": {
+    "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-clk-T_RST_SEQ_NORMAL",
+    "digest": null
+  }
+}

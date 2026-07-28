@@ -1,0 +1,13 @@
+{
+  "job_id": "mut-M6_LAUNCH_SEQ_POLLUTE-build",
+  "command": ["/home/s8/.local/bin/iverilog", "-g2012",
+              "-Wno-IMPLICIT", "-Wno-WIDTH", "-Wno-UNOPTFLAT", "-Wno-INFO",
+              "-DMUT6",
+              "-o", "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M6_LAUNCH_SEQ_POLLUTE/Vtb_mut_M6_LAUNCH_SEQ_POLLUTE.vvp",
+              "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/mutations/hipi_mem_cdc_bridge_mut6_LAUNCH_SEQ_POLLUTE.sv",
+              "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/src/tb_mutation_catch.sv"],
+  "shell": false, "cwd": "/home/s8/Babel", "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/run/mut_M6_LAUNCH_SEQ_POLLUTE",
+  "expect_rc": 0
+}

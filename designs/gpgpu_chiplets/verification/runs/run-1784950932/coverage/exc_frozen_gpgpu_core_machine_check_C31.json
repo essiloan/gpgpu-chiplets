@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "exc_frozen_gpgpu_core_machine_check",
+  "rtl_candidate_id": "RTL-C-0031",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "run_tag": "run-1784950932",
+  "profile": "system-gpgpu-no-uvm",
+  "authorized_under": "ARCH-DEC-0007 COV-Q1 (user-authorized reissue for RTL-C-0031, round run-1784950932)",
+  "contract_authority": "designs/gpgpu_chiplets/architecture/contracts/coverage/coverage_scope_contract.json (contract_version 2.0-successor-ARCH-DEC-0007)",
+  "machine_predicate": "REMOVE_FROM_INTEGRATION_DENOMINATOR IFF (frozen_ownership_evidence AND exact_byte_identity AND independent_ip_obligation AND interface_level_verification) ALL true; obligation_type stays TYPED_DEFERRED and count_as_verified := FALSE (invariant)",
+  "conditions": {
+    "1_frozen_ownership": {
+      "pass": true,
+      "evidence": {
+        "manifest_path": "rtl/rtl_ownership_manifest.json",
+        "manifest_id": "OM-gpgpu_chiplets-RTL-1784122203",
+        "set_id": "frozen_gpgpu_core",
+        "path_glob": "rtl/gpgpu/**",
+        "permission": "read-only-exact-digest",
+        "expected_digest": "0d0d72526b14d180c3ac72c05cd172af9b2506d55c70edad9d778e8514edb799",
+        "rtl_artifact_source_sets_digest": "0d0d72526b14d180c3ac72c05cd172af9b2506d55c70edad9d778e8514edb799",
+        "manifest_file_count_total": 303,
+        "manifest_file_count_sv": 285,
+        "actual_file_count_total": 303,
+        "actual_file_count_sv": 285
+      }
+    },
+    "2_exact_byte_identity": {
+      "pass": true,
+      "evidence": {
+        "c9_frozen_set_digest": "8d7264c521ac1e3ca26f8a8430cb290876c6c03328b973651688d54bfda7927b",
+        "c31_working_tree_digest": "8d7264c521ac1e3ca26f8a8430cb290876c6c03328b973651688d54bfda7927b",
+        "c31_candidate_src_digest": "8d7264c521ac1e3ca26f8a8430cb290876c6c03328b973651688d54bfda7927b",
+        "byte_identical_c9_vs_c31_working": true,
+        "byte_identical_c9_vs_c31_candidate": true,
+        "byte_identical_c31_working_vs_candidate": true,
+        "note": "digest is over the 285 .sv files (sorted relative paths, null-separated, content-hashed); identical across C9 baseline, C31 working tree, and C31 candidate src snapshot"
+      }
+    },
+    "3_independent_ip_obligation": {
+      "pass": true,
+      "evidence": {
+        "frozen_gpu_top_path": "rtl/gpgpu/top/GPU.sv",
+        "frozen_gpu_top_exists": true,
+        "frozen_gpu_top_sha256": "553a79a841816f8876e39c266f092a8d80bb34c9732184a91bda7202e8971322",
+        "gpu_stub_boundary_surface_path": "verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-COMPUTE/src/gpu_stub.sv",
+        "gpu_stub_exists": true,
+        "gpu_stub_sha256": "e4c870726a1d1dd62e3151a5615d73cfcc4d9e80071b0b50eae44f61dc3244fd",
+        "note": "gpu_stub.sv is the frozen 285-file GPGPU boundary surface used by WP-COMPUTE/WP-SYS TBs; not project-authored"
+      }
+    },
+    "4_interface_level_verification": {
+      "pass": true,
+      "evidence": {
+        "class_c_wrapper_path": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+        "wrapper_exists": true,
+        "wrapper_sha256_C31": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+        "in_wp_compute_file_list": true,
+        "wp_compute_file_list_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/canonical_WP_builds/WP-COMPUTE/src/file_list.f",
+        "note": "class c wrapper is the integration surface; in WP-COMPUTE compile scope (TB compile fails for unrelated C31 RTL port drift \u2014 see denominator_drift_C31.json)"
+      }
+    }
+  },
+  "all_conditions_pass": true,
+  "consequence_if_all_pass": {
+    "action": "REMOVE class b (frozen_gpgpu_internals / gpu_stub.sv) FROM INTEGRATION-signoff denominator ONLY",
+    "obligation_type_stays": "TYPED_DEFERRED",
+    "counted_verified": false,
+    "raw_retains_class_b": true,
+    "eligible_unchanged": "raw == eligible (class b not removed from raw or eligible; this is a signoff-accounting move only)"
+  },
+  "machine_check_at": "2026-07-25T00:00:00+00:00"
+}

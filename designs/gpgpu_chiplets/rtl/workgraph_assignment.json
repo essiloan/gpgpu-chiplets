@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "assignments": {
+    "clock_reset_manager": {
+      "set_id": "generated_ctrl",
+      "depends_on": []
+    },
+    "local_system_controller": {
+      "set_id": "generated_ctrl",
+      "depends_on": [
+        "clock_reset_manager"
+      ]
+    },
+    "security_policy_agent": {
+      "set_id": "generated_ctrl",
+      "depends_on": []
+    },
+    "system_csr": {
+      "set_id": "generated_ctrl",
+      "depends_on": []
+    },
+    "ctrl_ingress_mux": {
+      "set_id": "generated_ctrl",
+      "depends_on": []
+    },
+    "axil_ctrl_fabric_1m2s": {
+      "set_id": "generated_ctrl",
+      "depends_on": []
+    },
+    "gpgpu_subsystem_wrapper": {
+      "set_id": "generated_ctrl",
+      "depends_on": []
+    },
+    "gpgpu_mem_cdc_bridge": {
+      "set_id": "generated_ctrl",
+      "depends_on": [
+        "gpgpu_subsystem_wrapper"
+      ]
+    },
+    "hipi_ctrl_cdc_bridge": {
+      "set_id": "generated_ctrl",
+      "depends_on": [
+        "ctrl_ingress_mux"
+      ]
+    },
+    "axi_mem_fabric_2m1s": {
+      "set_id": "generated_io",
+      "depends_on": []
+    },
+    "hipi_endpoint": {
+      "set_id": "generated_io",
+      "depends_on": []
+    },
+    "hipi_mem_cdc_bridge": {
+      "set_id": "generated_io",
+      "depends_on": [
+        "hipi_endpoint"
+      ]
+    },
+    "dram_stack_controller": {
+      "set_id": "authorized_dram",
+      "depends_on": [
+        "dram_stack_blackbox"
+      ]
+    },
+    "dram_stack_blackbox": {
+      "set_id": "authorized_dram",
+      "depends_on": []
+    },
+    "jtag_tap_debug_gateway": {
+      "set_id": "generated_mgmt",
+      "depends_on": []
+    },
+    "dft_scan_mbist_controller": {
+      "set_id": "generated_dft",
+      "depends_on": []
+    },
+    "multidie_stack_test_wrapper": {
+      "set_id": "generated_dft",
+      "depends_on": []
+    },
+    "gpgpu_chiplet_top": {
+      "set_id": "generated_top",
+      "depends_on": [
+        "clock_reset_manager",
+        "local_system_controller",
+        "security_policy_agent",
+        "system_csr",
+        "ctrl_ingress_mux",
+        "axil_ctrl_fabric_1m2s",
+        "gpgpu_subsystem_wrapper",
+        "gpgpu_mem_cdc_bridge",
+        "hipi_ctrl_cdc_bridge",
+        "axi_mem_fabric_2m1s",
+        "hipi_endpoint",
+        "hipi_mem_cdc_bridge",
+        "dram_stack_controller",
+        "dram_stack_blackbox",
+        "jtag_tap_debug_gateway",
+        "dft_scan_mbist_controller",
+        "multidie_stack_test_wrapper"
+      ]
+    }
+  }
+}

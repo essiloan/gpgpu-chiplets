@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-CLK",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "rtl_candidate_id": "RTL-C-0008",
+  "run_tag": "run-1784175968",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/clk_pkg.sv",
+      "sha256": "cc887aff2ff9e2ecc270ca532ea9fd77484e61811a00732e44bacbc0a49a296a",
+      "role": "package"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/clock_reset_manager.sv",
+      "sha256": "d934230b379f9ab011bbf71d14500212ad146501b854aecc58f8e6948d7edacb",
+      "role": "dut_boundary_read_only"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/clk_scoreboard.sv",
+      "sha256": "b0190201ab2fe0afafda32ef22bba44cecd3b590ac9ad73dd05d15696c77f361",
+      "role": "scoreboard"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/sva_clk_rst.sv",
+      "sha256": "b7474daf01abe76950ab187723971f11f7344d90bc993a3f615b1cab2716ebeb",
+      "role": "sva_properties"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/clk_tb_top.sv",
+      "sha256": "b3b760f93d3c54d1c1e8bc85a4d8621afcc1d5d3266230e4056a21737516ef83",
+      "role": "testbench_top"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/clk_cdc_tests.sv",
+      "sha256": "cb513c06a561aaa181373add944145c788bd03ab70acbe383ba902fd886bbd47",
+      "role": "cdc_test_module"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-CLK/src/clk_cdc_tb_top.sv",
+      "sha256": "1a2b4ee5aed9b312e14bc3489f93f26e369b073f46d3cc5f4ff7e38c91f8cdbb",
+      "role": "cdc_testbench_top"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "T_RST_SEQ_NORMAL",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-073", "SYS-015", "CDC-09"],
+      "description": "Normal full reset release sequence; all 4 domains released sys->hipi->mem->gpgpu; epoch broadcasts; scoreboard ordering check"
+    },
+    {
+      "test_id": "T_RST_SEQ_ORDER",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-073", "CDC-09"],
+      "description": "Strict timing ordering check: timestamps of ack per domain must be monotone sys<hipi<mem<gpgpu"
+    },
+    {
+      "test_id": "T_CLK_QUAL",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041", "SYS-071", "SYS-074"],
+      "description": "All four clock qualified flags rise post-POR; clock_health_status aggregate == 4'b1111"
+    },
+    {
+      "test_id": "T_EPOCH_COUNTER",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041"],
+      "description": "Epoch counter increments to non-zero after full reset release"
+    },
+    {
+      "test_id": "T_RESET_CAUSE",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-015", "SYS-073"],
+      "description": "reset_cause[0] reflects POR active/inactive state"
+    },
+    {
+      "test_id": "T_POR_REASSERT",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-015", "SYS-073", "CDC-09"],
+      "description": "POR re-assertion during RUN state re-asserts all domain resets"
+    },
+    {
+      "test_id": "T_CDC01_DOORBELL",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041", "SYS-055"],
+      "description": "CDC-01 (clk_sys<->clk_gpgpu) bounded async FIFO doorbell: exactly-once protocol, no stale response (abstract model)"
+    },
+    {
+      "test_id": "T_CDC02_FILL",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041", "SYS-055"],
+      "description": "CDC-02 (clk_gpgpu->clk_mem) AXI bulk FIFO fill to depth=32 and drain; no overflow (abstract model)"
+    },
+    {
+      "test_id": "T_CDC02_EPOCH",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041"],
+      "description": "CDC-02 epoch mismatch causes drop (never deliver mismatched response)"
+    },
+    {
+      "test_id": "T_CDC03_BURST",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041", "SYS-055"],
+      "description": "CDC-03 (clk_hipi->clk_mem) HIPI burst: 8 OS x 16 beats = 128 tokens, depth W/R=128 (Option A FROZEN)"
+    },
+    {
+      "test_id": "T_CDC04_READ",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041"],
+      "description": "CDC-04 full-duplex req/ack mailbox: RDATA[31:0] returns on read response; epoch correlation verified"
+    },
+    {
+      "test_id": "T_CDC05_STICKY",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041"],
+      "description": "CDC-05 sticky event: first-fault captured and retained in clk_sys after asserted in clk_mem"
+    },
+    {
+      "test_id": "T_CDC09_DRAIN",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-015", "SYS-041"],
+      "description": "CDC-09 drain-before-assert: outstanding transactions drain before POR asserted; timeout < DRAIN_TIMEOUT=1088"
+    },
+    {
+      "test_id": "T_CDC11_SB",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041"],
+      "description": "CDC-11 clk_hipi_sb->clk_hipi 2FF synchronizer: single-bit retrain_trigger captured; no multi-bit violation"
+    },
+    {
+      "test_id": "T_CDC12_HB",
+      "kind": "directed",
+      "seed_policy": null,
+      "watchdog_timeout_s": 30,
+      "req_ids": ["SYS-041", "SYS-073"],
+      "description": "CDC-12 clk_sys<->ref_clk heartbeat watchdog: heartbeat toggle observed in ref_clk domain after HEARTBEAT_DIV=64 sys cycles"
+    }
+  ],
+  "checkers": [
+    "clk_scoreboard",
+    "sva_clk_rst"
+  ],
+  "coverage_model": {
+    "bins": [
+      {
+        "covergroup": "cg_reset_sequence",
+        "coverpoint": "cp_sys_rel",
+        "bins": ["released", "asserted"],
+        "description": "CVP-01a: rst_sys_n released and asserted bins (CDC-09/SYS-073)"
+      },
+      {
+        "covergroup": "cg_reset_sequence",
+        "coverpoint": "cp_hipi_rel",
+        "bins": ["released", "asserted"],
+        "description": "CVP-01b: rst_hipi_n released and asserted bins"
+      },
+      {
+        "covergroup": "cg_reset_sequence",
+        "coverpoint": "cp_mem_rel",
+        "bins": ["released", "asserted"],
+        "description": "CVP-01c: rst_mem_n released and asserted bins"
+      },
+      {
+        "covergroup": "cg_reset_sequence",
+        "coverpoint": "cp_gpgpu_rel",
+        "bins": ["released", "asserted"],
+        "description": "CVP-01d: rst_gpgpu_n released and asserted bins"
+      },
+      {
+        "covergroup": "cg_clk_qualified",
+        "coverpoint": "cp_sys_q",
+        "bins": ["qual", "unqual"],
+        "description": "CVP-02a: clk_sys_qualified bins (SYS-074)"
+      },
+      {
+        "covergroup": "cg_clk_qualified",
+        "coverpoint": "cp_gpgpu_q",
+        "bins": ["qual", "unqual"],
+        "description": "CVP-02b: clk_gpgpu_qualified bins"
+      },
+      {
+        "covergroup": "cg_clk_qualified",
+        "coverpoint": "cp_mem_q",
+        "bins": ["qual", "unqual"],
+        "description": "CVP-02c: clk_mem_qualified bins"
+      },
+      {
+        "covergroup": "cg_clk_qualified",
+        "coverpoint": "cp_hipi_q",
+        "bins": ["qual", "unqual"],
+        "description": "CVP-02d: clk_hipi_qualified bins"
+      },
+      {
+        "covergroup": "cg_epoch",
+        "coverpoint": "cp_epoch_valid",
+        "bins": ["valid_pulse", "idle"],
+        "description": "CVP-03a: epoch_broadcast_valid pulse observed (SYS-041)"
+      },
+      {
+        "covergroup": "cg_epoch",
+        "coverpoint": "cp_epoch_range",
+        "bins": ["zero", "nonzero"],
+        "description": "CVP-03b: epoch_broadcast value range"
+      },
+      {
+        "covergroup": "cg_reset_cause",
+        "coverpoint": "cp_cause",
+        "bins": ["por_active", "por_inactive"],
+        "description": "CVP-04: reset_cause[0] active/inactive bins (SYS-073)"
+      },
+      {
+        "covergroup": "cg_cdc_crossings",
+        "coverpoint": "cp_crossing",
+        "bins": ["cdc01", "cdc02", "cdc03", "cdc04", "cdc05", "cdc09", "cdc11", "cdc12"],
+        "description": "CVP-05: CDC crossing exercised (one bin per CDC-0x from matrix)"
+      }
+    ],
+    "exclusion_candidates": [
+      {
+        "id": "EXC-CLK-01",
+        "target": "CDC-06 (jtag_tck -> clk_sys)",
+        "rationale": "CDC-06 is in the jtag_tck domain (DFT/TAP boundary); WP-CLK scope covers the four primary 500 MHz functional domains. jtag_tck is ancillary per clock_reset_crossing_matrix.yaml. TAP/JTAG CDC verification belongs to WP-CTRL (TAP/test-mode authority). Exclusion approval required from bba-verif-coverage + external ledger.",
+        "status": "candidate_only"
+      },
+      {
+        "id": "EXC-CLK-02",
+        "target": "CDC-07 (hipi_tx_rx_forwarded_recovered -> clk_hipi)",
+        "rationale": "CDC-07 is TBD-blocking-OI-HIPI-001; PHY/package blackbox, depth/deskew/training undefined. Cannot be verified without OI-HIPI-001 closure. Exclusion approval required from bba-verif-coverage + external ledger.",
+        "status": "candidate_only"
+      },
+      {
+        "id": "EXC-CLK-03",
+        "target": "CDC-08 (scan_clk -> functional_clocks)",
+        "rationale": "CDC-08 is DFT-only, scope_owner=dft_owner. Scan shift/capture via OCC belongs to DFT evidence owner, not WP-CLK. Exclusion approval required.",
+        "status": "candidate_only"
+      },
+      {
+        "id": "EXC-CLK-04",
+        "target": "frozen gpgpu core internals in CDC-02/CDC-03 FIFOs (cbb_async_fifo_gray internal counters)",
+        "rationale": "Frozen GPGPU core internals are outside the WP-CLK coverage denominator per FROZEN_CORE_READ_ONLY policy. Only the DUT boundary (clock_reset_manager ports) and CDC bridge interfaces are in scope.",
+        "status": "candidate_only"
+      },
+      {
+        "id": "EXC-CLK-05",
+        "target": "clk_cdc_tb_top.sv / clk_cdc_tests.sv abstract CDC models",
+        "rationale": "These abstract models verify protocol behavior only (no real AXI wire-level stimulus). They do not drive the real CDC bridge DUTs (gpgpu_mem_cdc_bridge/hipi_mem_cdc_bridge/hipi_ctrl_cdc_bridge). Protocol-level behavior is WP-CLK scope; wire-level AXI CDC stimulus belongs to WP-COMPUTE/WP-LINK. Exclusion approval required.",
+        "status": "candidate_only"
+      }
+    ]
+  },
+  "watchdog_timeout_s": 30,
+  "build_env": {
+    "backend": "verilator",
+    "version": "5.050",
+    "binary": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "gcc": "gcc-toolset-13 g++ 13.2.1",
+    "flags": ["--timing", "--assert", "--coverage", "-CFLAGS", "-fcoroutines"]
+  },
+  "smoke_self_test": {
+    "build_rc": 0,
+    "run_rc": 0,
+    "markers_fired": true,
+    "test_id": "T_RST_SEQ_NORMAL",
+    "verdict": "PASS",
+    "sim_time_fs": 545000000,
+    "stdout_excerpt": "BB_TEST_BEGIN test_id=T_RST_SEQ_NORMAL seed=0 candidate=VER-C-7B25057F1306 | 9x BB_CHECK PASS | BB_TEST_END verdict=PASS errors=0"
+  }
+}

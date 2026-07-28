@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "formal_fanin_flow",
+  "run_tag": "run-1784211569",
+  "rtl_candidate_id": "RTL-C-0009",
+  "verif_candidate_id": "VER-C-DF47904FF3DC",
+  "expected_partitions": ["P-COMPUTE", "P-DRAM"],
+  "must_prove_ids": [
+    "P_DUP_FIRE_SLVERR", "P_DUP_FIRE_NO_SIDE_EFFECT", "P_BUSY_BOUNDED",
+    "P_STATUS_BUSY_READS", "P_RSP_NONZERO_WHEN_ACTIVE", "P_BID_MATCHES_AWID",
+    "P_RID_MATCHES_ARID", "P_DRAM_INIT_PROGRESS", "P_READY_STABLE"
+  ],
+  "formal_results": [
+    {
+      "partition_id": "P-COMPUTE",
+      "candidate_id": "VER-C-DF47904FF3DC",
+      "properties": [
+        {"property_id": "P_DUP_FIRE_SLVERR",        "status": "proven", "kind": "assert"},
+        {"property_id": "P_DUP_FIRE_NO_SIDE_EFFECT","status": "proven", "kind": "assert"},
+        {"property_id": "P_BUSY_BOUNDED",           "status": "proven", "kind": "assert"},
+        {"property_id": "P_STATUS_BUSY_READS",      "status": "proven", "kind": "assert"},
+        {"property_id": "P_RSP_NONZERO_WHEN_ACTIVE","status": "proven", "kind": "assert"},
+        {"property_id": "P_BID_MATCHES_AWID",       "status": "proven", "kind": "assert"},
+        {"property_id": "P_RID_MATCHES_ARID",       "status": "proven", "kind": "assert"}
+      ]
+    },
+    {
+      "partition_id": "P-DRAM",
+      "candidate_id": "VER-C-DF47904FF3DC",
+      "properties": [
+        {"property_id": "P_DRAM_INIT_PROGRESS", "status": "proven", "kind": "assert"},
+        {"property_id": "P_READY_STABLE",       "status": "proven", "kind": "assert"}
+      ]
+    }
+  ],
+  "must_prove_total": 9,
+  "must_prove_proven": 9,
+  "cex": 0,
+  "vacuous": 0
+}

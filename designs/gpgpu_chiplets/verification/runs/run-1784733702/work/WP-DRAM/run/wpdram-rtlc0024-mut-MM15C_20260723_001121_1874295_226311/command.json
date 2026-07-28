@@ -1,0 +1,17 @@
+{
+  "job_id": "wpdram-rtlc0024-mut-MM15C",
+  "test_id": "WP_DRAM_MUT_MM15C_S22",
+  "backend": "verilator",
+  "command": [
+    "bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784733702/work/WP-DRAM/run/wp_dram_build.sh",
+    "S22",
+    "MM15C"
+  ],
+  "command_digest": "ea610bb177b9f7b8f5ee05794caf570ba4db8e4a439eade75e0d31babd834567",
+  "timeout_s": 1200,
+  "candidate_id": "RTL-C-0024",
+  "covworkdir": null,
+  "covtest": null,
+  "xmlibdirname": null
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "composite_release_envelope",
+  "envelope_status": "PRE_PROMOTION_CANDIDATE_EVIDENCE",
+  "design_name": "gpgpu_chiplets",
+  "note": "Normative-successor composite envelope for ARCH-C-0007 (5 Phase-1 REVISE decisions). This is PRE-PROMOTION evidence staged in architecture/generated/ — NOT a promoted release. No architecture_release_id is minted; promotion (which projects the regenerated mas.json to the canonical tree and mints ARCH-R-0005) is deferred to the explicit user gate. release_kind='standard' would apply at promotion (normative MAS-affecting change); the enum has no 'normative_successor' slot.",
+  "proposed_architecture_release_id": "ARCH-R-0005 (NOT minted; pre-promotion)",
+  "architecture_candidate_id": "ARCH-C-0007",
+  "candidate_digest": "d-569077d8d5eb58a64da78794",
+  "candidate_integrity": {"immutable": true, "digest_match": true, "file_mismatches": 0, "file_count": 44},
+  "predecessor_release_id": "ARCH-R-0004",
+  "normative_baseline": "ARCH-R-0002 (ARCH-C-0002); this successor branches from that baseline's contract set",
+  "release_kind_at_promotion": "standard",
+  "promotes_mas_bytes": true,
+  "mas_bytes_handling": {
+    "decision": "STAGE_IN_CANDIDATE_DEFER_PROMOTION (user-selected)",
+    "canonical_mas_json": "designs/gpgpu_chiplets/mas/mas.json",
+    "canonical_mas_sha256_UNCHANGED": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+    "note": "The M02-005 epoch reconciliation is a normative MAS change. mas.json is COMPAT_PATH (release-promotion-only); it is NOT hand-edited. It regenerates from the revised contract set via the MAS-generation + promote projection at the user-gated promotion step. Until then the canonical mas.json stays byte-identical to the ARCH-R-0002/R-0004 baseline."
+  },
+  "layered_authority_preserved": {
+    "rule": "Both overlays preserved byte-for-byte; this successor revises only the normative-baseline contract layer.",
+    "ARCH-R-0003_coverage_policy_overlay": {
+      "path": "designs/gpgpu_chiplets/architecture/releases/ARCH-R-0003/architecture_release_report.json",
+      "sha256": "c79d5d4d9c4bf29c9991b8a507c255d4ad42cbbf86e5b372252003f49b5f89db",
+      "status": "PRESERVED_BYTE_FOR_BYTE"
+    },
+    "ARCH-R-0004_verification_seed_overlay": {
+      "composite_envelope_path": "designs/gpgpu_chiplets/architecture/releases/ARCH-R-0004/composite_release_envelope.json",
+      "sha256": "5d1461c5e5828dfc5ad072b46cd3939bb805f5ecd92a7548ef337817fe99fc09",
+      "report_path": "designs/gpgpu_chiplets/architecture/releases/ARCH-R-0004/architecture_release_report.json",
+      "report_sha256": "ecb369380ab586de9c226183b128130952b76a3de126338d363bafdc5676927f",
+      "status": "PRESERVED_BYTE_FOR_BYTE"
+    }
+  },
+  "bound_evidence": {
+    "phase1_adjudication_sha256": "3da3eb54ed784c1fb28a3adb2657bd6503ff16b019e1ff5647ff76b5680c7e6b",
+    "audit_sha256": "bfe795b7d459877564ede62989987f8fea134a332a52bf0ce8dbddfdde27b77c",
+    "closure_register_sha256": "3d35c5db52346512f52cf34f41a8a1bd4b27a56110ae0b4544c67e4c2de8c3b6",
+    "normative_m01_port_map_sha256": "ac271a4464932a89fa16161837c7cb185af71e64e0119ce7a223e90153b59bab"
+  },
+  "revise_materialization": {
+    "RTLDEF-M01-004": {"status": "MATERIALIZED", "change": "M01 lifecycle_strap[1:0] top input (17 ports) + CONN-069 -> M04.lifecycle_strap; POR-latched source"},
+    "RTLDEF-M02-005": {"status": "MATERIALIZED", "change": "M02 contract + clock_reset_contract reconciled to cold-POR-only system epoch; warm/fault = bridge-local; canonical mas.json regeneration DEFERRED to promotion"},
+    "RTLDEF-M03-005": {"status": "MATERIALIZED_M03_SIDE", "change": "M03 dram_init_ack/hipi_retrain_ack/gpgpu_scoped_reset_ack input ports + level-until-accepted + scoped-reset target scope {M08+GPU+M09}", "OPEN": "producer-side ack OUTPUT ports on M14/M08/M11 are a named downstream module-interface obligation (not invented)"},
+    "RTLDEF-M04-005": {"status": "PARTIAL", "M04-005A": {"status": "MATERIALIZED", "change": "CONN-070 sysdbg_access_grant -> M06 (sole authority-complete enforcement edge; consumer port exists)"}, "M04-005B+": {"status": "ARCH_DECISION_REQUIRED", "fail_closed": true, "change": "firewall_aperture_enable/dft_enable/audit_log/jtag_bus_grant NOT wired; consumers (M10/M16/M17/M05) declare no input port; NO interface invented; proposed consumers recorded non-authoritative; capabilities remain fail-closed"}},
+    "RTLDEF-CBB-002": {"status": "MATERIALIZED", "change": "CBB-LIB module_tree node + cbb_library authority_registry entry (catalog/compile-order/shared-constraints/waivers/formal ownership); CBB RTL read-only-reuse"}
+  },
+  "carried_decisions": {
+    "INTERPRET_binding_clarifications": {
+      "RTLDEF-M05-003": "reserved bits = RAZ/WI; unmapped offsets = DECERR (contract already specifies)",
+      "RTLDEF-M06-005": "AXI no-timeout + single-outstanding + quiescent handover is contract-mandated (no early-abort is correct)"
+    },
+    "RTL_FIX_downstream_repair_manifest": {"count": 16, "note": "contract correct, RTL wrong; repaired in a future RTL round (RTLDEF-M01-011,M03-007,M03-008,M04-006,M08-002,M08-004,M09-004,M10-007,M12-001,M12-005,M14-002,M14-009,M15-001,M15-004,M15-009,M17-005)"},
+    "EVIDENCE_DEFERRED": {"RTLDEF-M05-004": "fail-closed: needs sealed RDL + machine equivalence tool"}
+  },
+  "open_architecture_obligations": [
+    {"id": "M04-005B", "kind": "interface-semantics-adjudication", "scope": "firewall/DFT/audit/JTAG enforcement consumer ports on M10/M16/M17/M05", "fail_closed": true},
+    {"id": "M03-005-PRODUCER-ACK", "kind": "module-interface-addition", "scope": "ack OUTPUT ports on M14/M08/M11 + CDC status returns to M03", "fail_closed": true},
+    {"id": "MAS-REGEN", "kind": "promotion-projection", "scope": "regenerate canonical mas/mas.json from ARCH-C-0007 contract set at promotion (cold-POR epoch + M01 strap + M03 acks reflected)", "gated": true}
+  ],
+  "gates_run": {
+    "normative_gate_suite": "7/7 (authority-uniqueness, connection/port conservation, cross-projection equality, reset/epoch consistency, schema-parse, M04-partial-integrity + 6 negative mutations)",
+    "candidate_integrity": "digest_match=true, immutable=true",
+    "schema_debt_note": "module contracts carry PRE-EXISTING nonconformance vs architecture_module_contract.schema.json (sealed ARCH-C-0002 baseline: 89/98 errors; successor deltas +3/+0/+9 are same-shape additions, NOT new violation classes). These contracts were accepted under the ACIR/graph-check path, not this schema."
+  },
+  "stop_gate": "PRE_PROMOTION_ARCHITECTURE_USER_GATE",
+  "forbidden_this_round": ["promote", "mint ARCH-R-0005", "project mas.json to canonical", "start RTL Phase 2", "restore ready-for-verification", "start synthesis"],
+  "assembled_at": "2026-07-23"
+}

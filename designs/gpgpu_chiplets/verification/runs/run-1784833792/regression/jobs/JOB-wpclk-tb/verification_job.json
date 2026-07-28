@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-wpclk-tb",
+  "test_id": "WP-CLK-PKG",
+  "seed": 49181,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0030",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "run_tag": "run-1784833792",
+  "package": "WP-CLK",
+  "cov_scope": "WP-CLK:tb_wp_clk",
+  "timeout_s": 700,
+  "command": [
+    "/bin/bash",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/wrappers/JOB-wpclk-tb.sh"
+  ],
+  "env": {
+    "BB_CAD_PYTHON": "/home/s8/Babel/.venv/bin/python"
+  }
+}

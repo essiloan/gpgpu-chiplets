@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784719085",
+  "run_tag": "run-1784719085",
+  "evidence_grade": "prompt-asserted",
+  "observed_status": "blocked",
+  "candidate": {
+    "verif_candidate_id": "RTL-C-0024",
+    "rtl_candidate_id": "RTL-C-0024",
+    "candidate_digest": "d-c41620823116b72754c5ae07"
+  },
+  "engine": {
+    "requested": "deterministic",
+    "actual": "deterministic",
+    "version": "compile_plan.py"
+  },
+  "provenance": {
+    "rtl_set_id": "RTL-C-0024",
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": null
+  },
+  "attempt": {
+    "stage_attempt": 1,
+    "verif_iteration": 1
+  },
+  "outputs": [
+    {
+      "path": "contract/profile.json",
+      "sha256": "959f074e9421c3db2e97718d8260c85f02b5e32be2c4d91be37e1c5c5a1c0944",
+      "role": "profile_projection"
+    }
+  ],
+  "contract_input_digests": [
+    {
+      "path": "designs/gpgpu_chiplets/mas/mas.json",
+      "sha256": "fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c",
+      "role": "mas",
+      "resolved": true
+    },
+    {
+      "path": "designs/gpgpu_chiplets/mas/requirement_traceability_mas.json",
+      "sha256": "fbae964d3c1a7e462b3617551ce01b350ed9d5fa98b13801677a7b7060ca57a7",
+      "role": "traceability_mas",
+      "resolved": true
+    },
+    {
+      "path": "designs/gpgpu_chiplets/mas/verif_plan_seed.md",
+      "sha256": "64fe57e4796295fba385b4c953a3d7f726d1e9fd987a76d092d6c450611925b7",
+      "role": "plan_seed_markdown",
+      "resolved": true
+    },
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0024/manifest.json",
+      "sha256": "6d890bc0d397a01951fab81e7a95f4dc91ed4607e89729638f6b5a8bf274ad18",
+      "role": "sealed_candidate_manifest",
+      "resolved": true
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784719085/contract/profile.json",
+      "sha256": "959f074e9421c3db2e97718d8260c85f02b5e32be2c4d91be37e1c5c5a1c0944",
+      "role": "profile_json_projection",
+      "resolved": true
+    }
+  ],
+  "metrics": {
+    "requirement_map_complete": false,
+    "work_package_count": 0,
+    "profile_id": "system-gpgpu-no-uvm",
+    "unresolved_contradictions": [],
+    "threshold_conflicts": [],
+    "mas_declared_requirements": 81,
+    "in_scope_mapped": 0,
+    "e2e_count": 0,
+    "disjoint_write_sets": null,
+    "external_owner_tagged_count": 0
+  },
+  "failure": {
+    "class": "INPUT",
+    "code": "BLOCKED_INPUT_NO_MACHINE_READABLE_SEED",
+    "owner": "architecture"
+  },
+  "contract_blockers": [
+    {
+      "id": "BLOCKED_INPUT-SEED-NOT-JSON",
+      "detail": "compile_plan.py requires a machine-readable canonical plan-seed JSON with work_packages[]/test_scenarios[]/e2e_scenarios[]; only designs/gpgpu_chiplets/mas/verif_plan_seed.md (markdown prose) exists. Compiler returns MALFORMED_JSON on the .md. No committed converter emits a canonical seed JSON.",
+      "refs": [
+        "designs/gpgpu_chiplets/mas/verif_plan_seed.md"
+      ]
+    },
+    {
+      "id": "BLOCKED_INPUT-TRACEABILITY-SCHEMA-MISMATCH",
+      "detail": "compile_plan._compile_requirements expects traceability {requirements|reqs}[].{req_id|id, evidence_owner in dynamic|formal|coverage|review|architecture}. The authoritative MAS traceability uses items[].{requirement_id, authority_key, implementation_owner, verification_method, evidence_gate} (81 reqs / 91 items) with NO evidence_owner field. Compiler would map 0 requirements (silent regression from 81) \u2014 refuses via fail-closed rather than self-mapping.",
+      "refs": [
+        "designs/gpgpu_chiplets/mas/requirement_traceability_mas.json"
+      ]
+    },
+    {
+      "id": "BLOCKED_TOOL-NO-MAP-DIAGNOSTICS-RENDER-PRODUCER",
+      "detail": "Agent IO contract + compile_plan docstring promise requirement_verification_map.json + contract_diagnostics.json + verification_plan.md from the same run, but committed compile_plan.py emits ONLY verification_plan.json + verification_work_packages.json. No committed spine script produces the map/diagnostics/.md render (grep across .claude/scripts found none). The prior passing run (run-1784200774) used a worker-authored ad-hoc emit script + hand-authored seed.json/traceability.json \u2014 that path violates DETERMINISTIC_OUTPUT and is not reproducible read-only.",
+      "refs": [
+        ".claude/scripts/verification/compile_plan.py"
+      ]
+    },
+    {
+      "id": "BLOCKED_INPUT-NO-WORK-PACKAGE-SOURCE",
+      "detail": "compile_plan._compile_work_packages reads seed.work_packages[] or profile.work_packages[]; neither the markdown seed nor the profile YAML carries a machine-readable work_packages[] array, so profile.requires_tests=true would yield CONTRACT_EMPTY_EXPECTED_SET.",
+      "refs": [
+        "designs/gpgpu_chiplets/mas/verif_plan_seed.md",
+        "profile.json"
+      ]
+    }
+  ],
+  "note": "NOT a threshold conflict (profile line90/branch80/toggle70 is unambiguous, sole authority, no seed/traceability number contradicts it). This is a missing/mismatched machine-readable INPUT + a missing deterministic map/diagnostics/render PRODUCER. Fail-closed per FAIL_CLOSED + DETERMINISTIC_OUTPUT: nothing hand-authored to force a pass."
+}

@@ -1,0 +1,59 @@
+{
+  "package_id": "wp-prd",
+  "design_name": "gpgpu_chiplets",
+  "scope": "PRD regeneration from idea v3: 81 requirements, KPI targets, use cases, non-functional requirements",
+  "fact_classes": [
+    "prd_requirements",
+    "kpi_targets",
+    "use_cases",
+    "non_functional_requirements"
+  ],
+  "assigned_modules": [],
+  "canonical_authority_ownership": [
+    "prd_document",
+    "requirement_traceability"
+  ],
+  "allowed_write_paths": [
+    "architecture/contracts/prd/",
+    "architecture/generated/prd/"
+  ],
+  "read_only_deps": [
+    "designs/gpgpu_chiplets/idea/",
+    "architecture/contracts/parsed_idea_candidate.json",
+    "architecture/contracts/scope_boundary.json"
+  ],
+  "retrieval_slice": [
+    "wiki/lessons/"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "all 81 SYS requirements present with SMART criteria",
+      "type": "completeness"
+    },
+    {
+      "check": "all KPI targets match idea parsed_idea.json",
+      "type": "consistency"
+    },
+    {
+      "check": "non-goals list matches idea exactly",
+      "type": "consistency"
+    },
+    {
+      "check": "profile v3 metadata correct",
+      "type": "schema"
+    }
+  ],
+  "output_schemas": [
+    "prd_document"
+  ],
+  "concurrency_group": "sequential-1",
+  "depends_on": [
+    "wp-contract"
+  ],
+  "invalidation_deps": [
+    "idea_set",
+    "parsed_idea_candidate"
+  ],
+  "owner_worker": "bba-arch-prd",
+  "status": "completed"
+}

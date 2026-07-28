@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-generated_mgmt",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Author 1 module(s) into set 'generated_mgmt' (scoped-write: rtl/mgmt/**)",
+  "assigned_modules": [
+    "jtag_tap_debug_gateway"
+  ],
+  "allowed_write_paths": [
+    "rtl/mgmt/**"
+  ],
+  "read_only_deps": [
+    "rtl/gpgpu/**",
+    "cbb/rtl/gpgpu_chiplets_cbb.sv",
+    "architecture/**",
+    "mas/**"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "per_module_lint",
+      "target": "jtag_tap_debug_gateway",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "jtag_tap_debug_gateway",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "jtag_tap_debug_gateway",
+      "must": "matches_mas"
+    }
+  ],
+  "concurrency_group": "generated_mgmt",
+  "depends_on": [],
+  "owner_worker": null,
+  "mas_excerpt_refs": [],
+  "status": "completed"
+}

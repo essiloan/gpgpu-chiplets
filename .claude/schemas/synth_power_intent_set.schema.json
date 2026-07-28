@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/synth_power_intent_set.schema.json",
+  "title": "Synth Power Intent Set (cadence_harness)",
+  "description": "Identity record for the low-power intent applied during synthesis (synthesis refactor plan §6.10/§9.7). The gpgpu_chiplets baseline implements NO power shutoff / retention / isolation — so the baseline intent is clock-gating-only/no-power-shutoff and the worker MUST NOT fabricate UPF/CPF to look 'complete'. When a future low_power_profile=power-intent enables UPF/CPF, this set records the intent file hash and the equivalence worker additionally runs Conformal Low Power (verdict enters fan-in separately).",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["power_intent_set_id", "intent_mode"],
+  "properties": {
+    "power_intent_set_id": {"type": "string", "pattern": "^pi-[a-f0-9]{8,}$"},
+    "intent_mode": {"type": "string", "enum": ["clock-gating-only", "power-intent"], "description": "clock-gating-only = no UPF/CPF; baseline. power-intent = UPF/CPF present."},
+    "upf_cpf_path": {"type": ["string", "null"]},
+    "upf_cpf_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "isolation_cells": {"type": ["integer", "null"], "minimum": 0},
+    "retention_cells": {"type": ["integer", "null"], "minimum": 0},
+    "power_domains": {"type": "array", "items": {"type": "object"}},
+    "conformal_low_power_verdict": {"type": ["string", "null"], "enum": ["passed", "failed", "not_run", null], "description": "When intent_mode=power-intent, the equivalence worker's Conformal Low Power result. null/not_run under clock-gating-only."}
+  }
+}

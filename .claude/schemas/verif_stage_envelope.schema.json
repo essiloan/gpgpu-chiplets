@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verif_stage_envelope.schema.json",
+  "title": "Verification Stage Envelope (cadence_harness)",
+  "description": "Common envelope shared by every verification stage report (contract/env/test_package/dynamic/formal/coverage/release) and by the release report. Stage reports inline this shape via allOf (assemble_release.load_stage_schema splices the $ref inline; harness validators use plain jsonschema.validate with NO cross-file resolver). Source of truth for: candidate identity (verif_candidate_id/rtl_candidate_id/candidate_build_id/source_manifest_sha256), engine.requested/actual, the dependency provenance vector, evidence_grade, and typed failure/change_request routing. bba-guru-verification refactor plan §8.3/§12.1.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "status", "evidence_grade", "candidate", "engine", "provenance", "attempt"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "artifact_type": {"type": "string", "pattern": "^verif_[a-z_]+_(report|candidate|manifest)$"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1},
+    "run_tag": {"type": ["string", "null"]},
+    "stage": {"type": "string", "enum": ["contract", "env", "test_package", "dynamic", "formal", "coverage", "release"]},
+    "status": {"type": "string", "enum": ["passed", "failed", "blocked", "stale", "partial", "not_run", "tool_error", "unknown", "cancelled"], "description": "`partial`/`unknown`/`not_run`/`tool_error` are allowed at the per-stage envelope level (a worker/runner may emit incomplete evidence), but the FINAL verification_release_report.json is gated to accept only `passed` — a non-terminal-pass stage must never become a signoff artifact. Refactor plan §8.4/§12.1."},
+    "evidence_grade": {"type": "string", "enum": ["prompt-asserted", "smoke-only", "tool-executed", "checker-verified", "coverage-closed", "formal-proven", "signoff-qualified"], "description": "Domain-local grade. Ordered prompt-asserted < smoke-only < tool-executed < checker-verified < coverage-closed < formal-proven < signoff-qualified. The release assembler takes the MIN over required domains; never averaged, never LLM-upgraded. Current server ceiling: coverage-closed for dynamic (Verilator/Xcelium), formal-proven for Jasper must-prove sets. Refactor plan §8.1/§10."},
+    "candidate": {
+      "type": "object",
+      "description": "Candidate identity vector (refactor plan §8.3). A single netlist/RTL sha is NOT sufficient — TB/property/coverage-model/profile/waiver-ledger can each change verification meaning while the DUT bytes are identical, so verif_candidate_id joins the full input vector.",
+      "required": ["verif_candidate_id", "rtl_candidate_id"],
+      "properties": {
+        "verif_candidate_id": {"type": ["string", "null"], "description": "VER-Cxxxx — sha over {rtl_candidate_id, verification_profile, compiled plan, TB/formal source manifests, tool capability manifest, waiver ledger snapshot}. Any of these changing → new verif_candidate_id."},
+        "rtl_candidate_id": {"type": ["string", "null"], "description": "RTL-Cxxxx / sha over the normalized RTL source manifest + includes + defines + params + generated-source manifests + architecture freeze/ADR ids. Inherited from the RTL artifact; every dynamic/formal result must share it at fan-in."},
+        "candidate_build_id": {"type": ["string", "null"], "description": "sha256 over the ordered input vector that changes verification meaning. Tool/attempt retries with identical inputs must reproduce this id (dedup detection)."},
+        "source_manifest_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "Digest of the expanded source manifest (ordered files + digests + includes + defines + top + params) the runner actually consumed. Must match across dynamic/formal at fan-in."},
+        "testbench_revision": {"type": ["string", "null"], "description": "Revision id of the TB/checker/coverage-model source set used to produce this evidence."}
+      }
+    },
+    "engine": {
+      "type": "object",
+      "required": ["requested", "actual"],
+      "properties": {
+        "requested": {"type": "string", "description": "Domain engine named by responsibility, not binary basename: xcelium|jaspergold|verilator|icarus|imc|deterministic."},
+        "actual": {"type": "string", "description": "Engine that actually ran. When a requested engine is unavailable and the profile allows the fallback (e.g. Verilator coverage when IMC absent), actual != requested and the evidence_grade ceiling drops. Cross-backend metrics are NEVER merged into one percentage."},
+        "version": {"type": ["string", "null"]},
+        "resolved_path": {"type": ["string", "null"], "description": "realpath of the binary that ran (e.g. /home/s8/.local/bin/verilator, /data/.../xrun). Policy assertion — preflight blocks if the path is not the pinned native/Cadence binary."},
+        "capability_probe_id": {"type": ["string", "null"], "description": "Pointer into verification_capability_manifest.json for this run's tool/version/app/license/smoke signature."}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Dependency set vector. Fan-in requires the relevant *_set_id fields to match across the stages that consume them (fanin.py). Refactor plan §8.1/§14.2.",
+      "properties": {
+        "rtl_set_id": {"type": ["string", "null"]},
+        "profile_id": {"type": ["string", "null"], "description": "Single threshold/method authority. plan/gate/parser never hardcode thresholds; they read this profile."},
+        "plan_id": {"type": ["string", "null"], "description": "Compiled verification_plan.json digest."},
+        "testbench_set_id": {"type": ["string", "null"]},
+        "property_set_id": {"type": ["string", "null"]},
+        "coverage_model_set_id": {"type": ["string", "null"]},
+        "capability_manifest_id": {"type": ["string", "null"]},
+        "waiver_ledger_id": {"type": ["string", "null"]}
+      }
+    },
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "role": {"type": ["string", "null"]}}}},
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "role": {"type": ["string", "null"]}}}},
+    "metrics": {"type": "object", "description": "Stage-specific metrics. See each verif_<stage>_report schema."},
+    "attempt": {
+      "type": "object",
+      "required": ["stage_attempt", "verif_iteration"],
+      "properties": {
+        "stage_attempt": {"type": "integer", "minimum": 1, "description": "Same-input tool/setup retries (license/timeout/parser/host). NOT a verification iteration. Refactor plan §14.4."},
+        "verif_iteration": {"type": "integer", "minimum": 1, "description": "The verification iteration this evidence corresponds to (a new verif_candidate: new RTL, new TB, new property, new coverage model, new profile, or new approved waiver). Only the coordinator may increment it."}
+      }
+    },
+    "failure": {
+      "type": "object",
+      "properties": {
+        "class": {"type": ["string", "null"], "enum": ["INPUT", "CONTRACT", "ENV_TOOL", "TB_BUG", "MODEL_BUG", "PROPERTY_BUG", "RTL_BUG", "COMPILE", "ELABORATION", "SIM_CRASH", "TIMEOUT", "CHECKER_MISMATCH", "FORMAL_UNDETERMINED", "COVERAGE_HOLE", "PARSER", "EVIDENCE", "WAIVER", "POLICY", null], "description": "Typed failure taxonomy (refactor plan §19.1). Determines the sole routing owner; a class may map to a finer subtype in stage metrics."},
+        "code": {"type": ["string", "null"]},
+        "owner": {"type": ["string", "null"], "enum": ["rtl", "verification", "architecture", "harness", "infrastructure", null], "description": "Sole return owner for this failure class (refactor plan §19.1 — one class, one owner)."}
+      }
+    },
+    "change_request": {
+      "type": ["object", "null"],
+      "description": "Typed request from a read-only evaluator (regression/formal/coverage) to the RTL/TB/architecture owner. Never mutates the candidate directly. Triggers a new verif_iteration + downstream invalidation.",
+      "properties": {"kind": {"type": "string"}, "target_owner": {"type": "string"}, "rationale": {"type": "string"}}
+    },
+    "lesson_candidates": {
+      "type": "array",
+      "description": "Workers only propose; the release worker dedups + promotes via bb-capture-lesson. Avoids workers racing the wiki/catalog. Refactor plan §20.3.",
+      "items": {"type": "object", "required": ["kind", "title"], "properties": {"kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "title": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}, "candidate_scope": {"type": ["string", "null"]}}}
+    },
+    "run_manifest": {"type": ["string", "null"], "description": "Path to the full-evidence run bundle manifest for this invocation (required, not best-effort, per refactor plan §13.3)."}
+  }
+}

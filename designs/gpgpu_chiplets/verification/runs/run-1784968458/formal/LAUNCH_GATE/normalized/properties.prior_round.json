@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "LAUNCH_GATE",
+  "properties": [
+    {
+      "property_id": "LAUNCH_GATE_ENFORCEMENT_FWD",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified",
+      "engine": "N",
+      "bound": "3",
+      "counterexample_ref": "bound=3 engine=N (see log_path)"
+    },
+    {
+      "property_id": "LAUNCH_GATE_ENFORCEMENT",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "falsified",
+      "engine": "N",
+      "bound": "3",
+      "counterexample_ref": "bound=3 engine=N (see log_path)"
+    },
+    {
+      "property_id": "COV_LAUNCH_GATE_ASSERTED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "bound": "1"
+    },
+    {
+      "property_id": "COV_LAUNCH_GATE_DEASSERTED",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "PRE",
+      "bound": "1"
+    },
+    {
+      "property_id": "COV_DB_FIRE",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "covered",
+      "engine": "N",
+      "bound": "3"
+    },
+    {
+      "property_id": "all",
+      "kind": "assert",
+      "must_prove": true,
+      "status": "not_run"
+    }
+  ]
+}

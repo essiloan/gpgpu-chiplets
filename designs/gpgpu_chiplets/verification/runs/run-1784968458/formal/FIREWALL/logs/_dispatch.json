@@ -1,0 +1,12 @@
+{
+  "partition": "FIREWALL",
+  "process_rc": 0,
+  "elapsed_s": 44.9,
+  "watchdog_s": 1800,
+  "watchdog_fired": false,
+  "jg_proj": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/fpv_proj_c31r4_firewall",
+  "log": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784968458/formal/FIREWALL/logs/FIREWALL.jg.log",
+  "verif_candidate_id": "RTL-C-0031",
+  "run_tag": "run-1784968458",
+  "candidate_digest": "d-463c2bdeef690e42ff2d7719"
+}

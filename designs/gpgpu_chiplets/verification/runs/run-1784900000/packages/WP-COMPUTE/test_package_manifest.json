@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "run_tag": "run-1784900000",
+  "verif_candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "rtl_candidate_digest": "d-8478cb3714cf2f8552f952ca",
+  "arch_authority": "ARCH-C-0009@d-f4b8275d8e6d468d752dc268",
+  "sources": [
+    {
+      "path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "sha256": "dd52838f7d6e293ab021223268e1bbcbdc2d4dee11881aa1bf224da38338c85b",
+      "role": "DUT (M08 wrapper, sealed candidate RTL-C-0030, read-only)"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-COMPUTE/src/gpgpu_stub.sv",
+      "sha256": "9fdec15d81d2649f8766e021b33d797d2023514a2cf3603a6d44af9cc1d46621",
+      "role": "behavioral GPU stub (TB-only, frozen-core isolation)"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-COMPUTE/src/tb_wp_compute.sv",
+      "sha256": "4dc4ac30f1c818f41b690a9ba7ad432ebdf407da3eaf017978d3b6fa68866880",
+      "role": "directed testbench (VB-12/T5-corrective: merged m234+rearm loops, rapid-fire exactly-once, cascade snapshot)"
+    },
+    {
+      "path": "designs/gpgpu_chiplets/verification/runs/run-1784900000/packages/WP-COMPUTE/src/file_list.f",
+      "sha256": "a3c1aa85124dd9686bb2b36c508a4d3353844dbccff1ecb0aa6bbe0da2cb2348",
+      "role": "compile file list (Verilator --binary --timing --coverage)"
+    }
+  ],
+  "tests": [
+    {"test_id": "WP_COMPUTE_SYS078_FENCE_CLOSED", "kind": "directed", "seed_policy": "fixed:0xC001D0DE"},
+    {"test_id": "WP_COMPUTE_SYS078_FENCE_OPEN", "kind": "directed", "seed_policy": "fixed:0xC001D0DE"},
+    {"test_id": "WP_COMPUTE_RTL_C0009_FIXB_EXACTLY_ONCE", "kind": "directed", "seed_policy": "fixed:0xC001D0DE"},
+    {"test_id": "WP_COMPUTE_RTL_C0009_FIXC_BUSY_CDC_2FF", "kind": "directed", "seed_policy": "fixed:0xC001D0DE"},
+    {"test_id": "WP_COMPUTE_SYS079_HOST_RSP_WGID", "kind": "directed", "seed_policy": "fixed:0xC001D0DE"},
+    {"test_id": "WP_COMPUTE_SRC_ID_REMAP_AXI4", "kind": "directed", "seed_policy": "fixed:0xC001D0DE"},
+    {"test_id": "WP_COMPUTE_SYS079_ICACHE_CYCLECNT", "kind": "directed", "seed_policy": "fixed:0xC001D0DE"},
+    {"test_id": "WP_COMPUTE_FINAL_DRAIN", "kind": "directed", "seed_policy": "fixed:0xC001D0DE"}
+  ],
+  "checkers": [
+    "doorbell_exactly_once (SVA, continuous, RTL-C-0009 fix-B)",
+    "busy_cdc_2ff_structural (SVA, continuous, RTL-C-0009 fix-C)",
+    "launch_gate_fence (SVA, continuous, SYS-078 provisioning fence)",
+    "cycle_cnt_increments (SVA, continuous, SYS-079 io_cycle_cnt)",
+    "src_id_wr_scoreboard (AW/B id conservation, 16-slot)",
+    "src_id_rd_scoreboard (AR/R id conservation, 16-slot)",
+    "bb_check marker protocol (BB_TEST_BEGIN/CHECK/END, 30 checks, VB-01 aggregator)"
+  ],
+  "coverage_model": {
+    "covergroups": [
+      "cg_launch_fsm (lfsm: idle/launch_pending/active/drain/fault/reset_recovery, 6 bins)",
+      "cg_doorbell_resp (fire_resp: okay/slverr/no_fire x gate: closed/open x busy: not_busy/busy)",
+      "cg_src_id (awid/bid/arid/rid 16-slot wildcard ranges)"
+    ],
+    "bins": [
+      {"covergroup": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bin": "idle", "value": "3'b000"},
+      {"covergroup": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bin": "launch_pending", "value": "3'b001"},
+      {"covergroup": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bin": "active", "value": "3'b010"},
+      {"covergroup": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bin": "drain", "value": "3'b011"},
+      {"covergroup": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bin": "fault", "value": "3'b100"},
+      {"covergroup": "cg_launch_fsm", "coverpoint": "cp_lfsm", "bin": "reset_recovery", "value": "3'b101"},
+      {"covergroup": "cg_doorbell_resp", "coverpoint": "cp_fire_resp", "bin": "fire_okay", "value": "2'b00"},
+      {"covergroup": "cg_doorbell_resp", "coverpoint": "cp_fire_resp", "bin": "fire_slverr", "value": "2'b10"},
+      {"covergroup": "cg_doorbell_resp", "coverpoint": "cp_fire_resp", "bin": "no_fire", "value": "2'b11"},
+      {"covergroup": "cg_doorbell_resp", "coverpoint": "cp_gate", "bin": "closed", "value": "1'b0"},
+      {"covergroup": "cg_doorbell_resp", "coverpoint": "cp_gate", "bin": "open", "value": "1'b1"},
+      {"covergroup": "cg_doorbell_resp", "coverpoint": "cp_busy", "bin": "not_busy", "value": "1'b0"},
+      {"covergroup": "cg_doorbell_resp", "coverpoint": "cp_busy", "bin": "busy", "value": "1'b1"},
+      {"covergroup": "cg_src_id", "coverpoint": "cp_awid", "bin": "range", "value": "[0:15]"},
+      {"covergroup": "cg_src_id", "coverpoint": "cp_bid", "bin": "range", "value": "[0:15]", "iff": "cg_bv_mirror"},
+      {"covergroup": "cg_src_id", "coverpoint": "cp_arid", "bin": "range", "value": "[0:15]"},
+      {"covergroup": "cg_src_id", "coverpoint": "cp_rid", "bin": "range", "value": "[0:15]", "iff": "cg_rv_mirror"}
+    ],
+    "exclusions": [
+      {"scope": "rtl/gpgpu/** (285 frozen files)", "reason": "frozen Ventus core internals — outside WP-COMPUTE denominator per gpgpu-chiplets-verification-policy §2 (FROZEN_CORE_READ_ONLY). Coverage not collected on these files."},
+      {"scope": "rtl/dram/**", "reason": "WP-DRAM scope, not WP-COMPUTE. Not in this package's file_list.f."},
+      {"scope": "gpgpu_stub.sv internal FSM", "reason": "TB-only behavioral stub, not DUT. Verilator coverage collected but not part of the DUT coverage denominator."}
+    ]
+  },
+  "watchdog_timeout_s": 200000,
+  "local_self_test": {
+    "build_rc": 0,
+    "sim_rc": 0,
+    "suite_verdict": "fail",
+    "bb_check_pass_count": 24,
+    "bb_check_fail_count": 6,
+    "fails_all_rtl_wgid_packing_defect": true,
+    "coverage_dat_produced": true,
+    "all_checkers_emit_markers": true,
+    "no_bare_display_verdict": true,
+    "all_tests_have_finite_timeout": true,
+    "random_tests_record_seed": "n/a (all directed, fixed seed 0xC001D0DE)"
+  },
+  "requirement_delta": [
+    {
+      "req_id": "SYS-079.wg_id_preservation",
+      "reason": "Cannot close wg_id end-to-end preservation on RTL-C-0030: gpgpu_subsystem_wrapper.sv:371 gpu_wg_id=db[31:0] reads {gds_size[15:0],asid} instead of db[348:317] (the actual db_wg_id per the MSB-first db_bundle_sys concatenation). 5 BB_CHECKs FAIL on this RTL packing defect (RTL-C-0030-FIND-WGID-PACKING, rtl-needs-fix). The handshake/CDC/FSM aspects of SYS-079 PASS; only the wg_id VALUE is corrupted by the RTL.",
+      "blocking_finding": "RTL-C-0030-FIND-WGID-PACKING",
+      "classification": "rtl_bug"
+    }
+  ],
+  "unresolved_architecture_questions": [],
+  "findings": [
+    {
+      "finding_id": "RTL-C-0030-FIND-WGID-PACKING",
+      "classification": "rtl_bug",
+      "owner": "rtl",
+      "severity": "HIGH",
+      "route": "rtl-needs-fix",
+      "file": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "line": 371,
+      "description": "wire [31:0] gpu_wg_id = db[31:0] reads wrong bit-slice of 349-bit doorbell bundle. db_wg_id is at [348:317] (MSB-first concat) but db[31:0] = {db_gds_size[15:0], db_asid[15:0]}. All 19 field-extraction wires (lines 371-389) have the same bit-reversed pattern."
+    }
+  ]
+}

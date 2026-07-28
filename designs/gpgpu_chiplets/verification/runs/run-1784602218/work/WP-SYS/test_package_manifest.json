@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "run_tag": "run-1784602218",
+  "flow_id": "VERIF-gpgpu_chiplets-1784602218",
+  "verif_candidate_id": "VER-C-RTL-C-0018",
+  "rtl_candidate_id": "RTL-C-0018",
+  "profile_id": "system-gpgpu-no-uvm",
+  "design_name": "gpgpu_chiplets",
+  "scope_note": "6 stable-ID E2E scenarios (E2E-COLD-BOOT, E2E-MODEL-PROVISION, E2E-KERNEL-LAUNCH, E2E-DECODE-EXEC, E2E-COMPLETION-READBACK, E2E-DRAIN-CANCEL-RESET); SYS-081 scenario-matrix coverage; SYS-001..081 mutual-exclusion conservation; F-04 MEM-SUSTAINED<->P1-WARM-PERF budget check; SYS-080 downstream-evidence tag (SYNTH-owned G7_SYNTH). Starting a workload is NOT itself an E2E pass.",
+  "change_authority": "editable (TB/SVA/coverage only; frozen Ventus GPGPU core rtl/gpgpu/** read-only and excluded from the coverage denominator via EXC-FROZEN-GPGPU-CORE)",
+  "allowed_write_paths": [
+    "designs/gpgpu_chiplets/verification/runs/run-1784602218/work/WP-SYS/**"
+  ],
+  "dut_module_map": {
+    "tb_wp_sys_e2e": "gpgpu_chiplet_top_integration (M08 gpgpu_subsystem_wrapper + M14 dram_stack_controller + M15 dram_stack_blackbox on stub-side observation path; frozen GPU.sv included in elaboration but excluded from coverage denominator)"
+  },
+  "test_to_top_map": {
+    "T-SYS-E2E-CONSERVATION": "tb_wp_sys_e2e"
+  },
+  "sources": [
+    {"path": "src/tb_wp_sys_e2e.sv",         "sha256": "b68d4eb6a753eff8f4b334cef7e864c4bfd6166b2c1c6b7e2325eded16a1f037"},
+    {"path": "src/wp_sys_conservation_sva.sv","sha256": "0be6efed34ff751082618ea284fc1b438d544aa7de08ff9e9bf48f6e70011946"}
+  ],
+  "tests": [
+    {"test_id": "T-SYS-E2E-CONSERVATION", "kind": "directed", "seed_policy": "fixed",
+     "backend": "verilator", "seed": 0,
+     "timeout_s": 600,
+     "log_path": "logs/sim_e2e.log",
+     "build_log_path": "logs/verilator_build_e2e.log",
+     "sim_work_dir": "sim_work_e2e",
+     "top": "tb_wp_sys_e2e",
+     "status_note": "single directed suite runs all 6 E2E scenarios + conservation checks + SVA in one TB invocation; per-scenario status is reported via BB_CHECK markers, not as separate jobs"}
+  ],
+  "scenario_coverage": {
+    "description": "SYS-081 scenario matrix: 6 stable-ID E2E scenarios exercised by T-SYS-E2E-CONSERVATION in declared order.",
+    "scenarios": [
+      {"id": "E2E-COLD-BOOT",           "reqs": ["SYS-001", "SYS-078"],         "marker": "E2E_COLD_BOOT_INIT_DONE / E2E_COLD_BOOT_STATUS_NOT_FAILED"},
+      {"id": "E2E-MODEL-PROVISION",     "reqs": ["SYS-027", "SYS-078"],         "marker": "E2E_MODEL_PROVISION"},
+      {"id": "E2E-KERNEL-LAUNCH",       "reqs": ["SYS-027", "SYS-079"],         "marker": "E2E_KERNEL_LAUNCH_FIRE_ACCEPTED / E2E_KERNEL_LAUNCH_BUSY_ASSERTED"},
+      {"id": "E2E-DECODE-EXEC",         "reqs": ["SYS-028", "SYS-079"],         "marker": "E2E_DECODE_EXEC_WRITE_DONE / E2E_DECODE_EXEC_BVALID_LATENCY_IN_BUDGET / E2E_DECODE_EXEC_READ_DONE / E2E_DECODE_EXEC_RID_ECHOES_ARID"},
+      {"id": "E2E-COMPLETION-READBACK", "reqs": ["SYS-013", "SYS-079"],         "marker": "E2E_COMPLETION_READBACK_STATUS_IDLE / E2E_COMPLETION_READBACK_RSP_WG_ID"},
+      {"id": "E2E-DRAIN-CANCEL-RESET",  "reqs": ["SYS-015", "SYS-073"],         "marker": "E2E_DRAIN_CANCEL_RESET_STATUS_CLEARED / E2E_DRAIN_CANCEL_RESET_REFIRE_OKAY"}
+    ]
+  },
+  "checkers": [
+    "tb_wp_sys_e2e.marker_verdict",
+    "tb_wp_sys_e2e.E2E_COLD_BOOT_INIT_DONE",
+    "tb_wp_sys_e2e.E2E_COLD_BOOT_STATUS_NOT_FAILED",
+    "tb_wp_sys_e2e.E2E_MODEL_PROVISION",
+    "tb_wp_sys_e2e.E2E_KERNEL_LAUNCH_FIRE_ACCEPTED",
+    "tb_wp_sys_e2e.E2E_KERNEL_LAUNCH_BUSY_ASSERTED",
+    "tb_wp_sys_e2e.E2E_DECODE_EXEC_WRITE_DONE",
+    "tb_wp_sys_e2e.E2E_DECODE_EXEC_BVALID_LATENCY_IN_BUDGET",
+    "tb_wp_sys_e2e.E2E_DECODE_EXEC_READ_DONE",
+    "tb_wp_sys_e2e.E2E_DECODE_EXEC_RID_ECHOES_ARID",
+    "tb_wp_sys_e2e.E2E_COMPLETION_READBACK_STATUS_IDLE",
+    "tb_wp_sys_e2e.E2E_COMPLETION_READBACK_RSP_WG_ID",
+    "tb_wp_sys_e2e.E2E_DRAIN_CANCEL_RESET_STATUS_CLEARED",
+    "tb_wp_sys_e2e.E2E_DRAIN_CANCEL_RESET_REFIRE_OKAY",
+    "tb_wp_sys_e2e.CONSERVATION_BID_ECHOES_AWID",
+    "tb_wp_sys_e2e.CONSERVATION_RID_ECHOES_ARID",
+    "tb_wp_sys_e2e.CONSERVATION_WB_ONE_B_PER_AW",
+    "tb_wp_sys_e2e.CONSERVATION_AR_LE_R",
+    "tb_wp_sys_e2e.SYS080_IRQ_SOURCE_POLICY",
+    "tb_wp_sys_e2e.SYS076_FIRSTFAULT_SNAPSHOT_REACHABLE",
+    "tb_wp_sys_e2e.F04_MEM_SUSTAINED_BUDGET",
+    "tb_wp_sys_e2e.TOTAL_CHECKS",
+    "tb_wp_sys_e2e.watchdog_not_expired",
+    "wp_sys_conservation_sva.a_m08_awid_in_gpgpu_slot",
+    "wp_sys_conservation_sva.a_m08_arid_in_gpgpu_slot",
+    "wp_sys_conservation_sva.a_bid_not_x",
+    "wp_sys_conservation_sva.a_rid_not_x",
+    "wp_sys_conservation_sva.a_bresp_legal"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"name": "bin.e2e_cold_boot_init_done",            "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-001","SYS-078"], "target": "M15 dram_init_done observed within COLD_BOOT_TIMEOUT; NO init deadlock (RTL-C-0018 carry)"},
+      {"name": "bin.e2e_cold_boot_status_not_failed",    "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-010","SYS-078"], "target": "tsv_status post-cold-boot != BS_FAILED"},
+      {"name": "bin.e2e_model_provision_19_okay",        "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-027","SYS-078"], "target": "19 CSR writes through M08 AXI-Lite, all BRESP=OKAY"},
+      {"name": "bin.e2e_kernel_launch_fire_accepted",    "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-027","SYS-079"], "target": "doorbell write accepted (BRESP legal)"},
+      {"name": "bin.e2e_kernel_launch_busy_asserted",    "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-079"],           "target": "doorbell exactly-once: BUSY asserted within poll budget after fire"},
+      {"name": "bin.e2e_decode_exec_write_done",         "scope": "tb_wp_sys_e2e (M14)","reqs": ["SYS-028"],           "target": "M14 write completes (write-self-completion carrier of RTL-C-0018)"},
+      {"name": "bin.e2e_decode_exec_bvalid_latency",     "scope": "tb_wp_sys_e2e (M14)","reqs": ["SYS-028"],           "target": "wlast->BVALID delta in budget [WRITE_FULL_COMMIT_LATENCY-1 .. +2]"},
+      {"name": "bin.e2e_decode_exec_read_done",          "scope": "tb_wp_sys_e2e (M14)","reqs": ["SYS-028","SYS-079"], "target": "M14 read returns within read timeout"},
+      {"name": "bin.e2e_decode_exec_rid_echoes_arid",    "scope": "tb_wp_sys_e2e (M14)","reqs": ["SYS-079"],           "target": "RID==ARID round-trip (RTL-C-0009 fix-D carry)"},
+      {"name": "bin.e2e_completion_readback_status_idle","scope": "tb_wp_sys_e2e",      "reqs": ["SYS-013","SYS-079"], "target": "completion STATUS readback IDLE (or still-draining note owned by WP-COMPUTE)"},
+      {"name": "bin.e2e_completion_readback_rsp_wg_id",  "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-013"],           "target": "RSP_WG_ID readback path exercised (io_host_rsp-equivalent)"},
+      {"name": "bin.e2e_drain_cancel_reset_cleared",     "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-015","SYS-073"], "target": "STATUS cleared after drain/cancel/reset_epoch invalidation"},
+      {"name": "bin.e2e_drain_cancel_reset_refire_okay", "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-015","SYS-073"], "target": "post-reset refire accepted (BRESP=OKAY)"},
+      {"name": "bin.conservation_bid_echoes_awid",       "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-051","SYS-079"], "target": "BID==AWID mismatches==0"},
+      {"name": "bin.conservation_rid_echoes_arid",       "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-051","SYS-079"], "target": "RID==ARID mismatches==0"},
+      {"name": "bin.conservation_wb_one_b_per_aw",       "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-051"],           "target": "one B per AW (b_count==aw_count)"},
+      {"name": "bin.conservation_ar_le_r",               "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-051"],           "target": "read conservation: ar_count>=r_count (no over-return)"},
+      {"name": "bin.sys080_irq_source_policy",           "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-080"],           "target": "IRQ source policy (clk_sys-originated/reset-low/level-high) tagged as downstream_evidence_tag_G7_SYNTH (SYNTH-owned)"},
+      {"name": "bin.sys076_firstfault_snapshot",         "scope": "tb_wp_sys_e2e",      "reqs": ["SYS-076"],           "target": "168-bit first-fault snapshot reachable via M01 aggregator provenance chain (snap[127:96] != X)"},
+      {"name": "bin.f04_mem_sustained_budget",           "scope": "tb_wp_sys_e2e (M14)","reqs": ["SYS-022","SYS-058"], "target": "sustained B-count within F-04 budget over 200-cycle window"},
+      {"name": "bin.sva.m08_awid_in_gpgpu_slot",         "scope": "wp_sys_conservation_sva", "target": "M08 AWID falls in gpgpu-allocated slot"},
+      {"name": "bin.sva.m08_arid_in_gpgpu_slot",         "scope": "wp_sys_conservation_sva", "target": "M08 ARID falls in gpgpu-allocated slot"},
+      {"name": "bin.sva.bid_not_x",                      "scope": "wp_sys_conservation_sva", "target": "BID never X during traffic"},
+      {"name": "bin.sva.rid_not_x",                      "scope": "wp_sys_conservation_sva", "target": "RID never X during traffic"},
+      {"name": "bin.sva.bresp_legal",                    "scope": "wp_sys_conservation_sva", "target": "BRESP in {OKAY,EXOKAY,SLVERR,DECERR}"}
+    ],
+    "exclusions": [
+      {"name": "exc.frozen_gpgpu_core_internals", "scope": "rtl/gpgpu/** (285 modules, frozen Ventus core)", "rationale": "denominator exclusion per profile system-gpgpu-no-uvm coverage_scope.denominator_exclusions EXC-FROZEN-GPGPU-CORE; closure belongs to bba-verif-coverage + external ledger; this worker never signs coverage closure"},
+      {"name": "exc.sys001_081_top_level_conserv_closure", "scope": "SYS-001..081 chiplet-level mutual-exclusion conservation", "rationale": "SYS-001..081 conservation CLOSURE is a top-level-integration signoff act; this package produces the per-scenario + conservation OBSERVATION evidence (BB_CHECK markers + SVA), closure signoff belongs to bba-verif-coverage + release worker"},
+      {"name": "exc.sys080_downstream_evidence", "scope": "SYS-080 IRQ clk_sys source policy", "rationale": "downstream-evidence tag (G7_SYNTH); physical IRQ source/routing ownership is SYNTH-stage, this package asserts the functional policy only"},
+      {"name": "exc.post_route_setup_hold", "scope": "all CDC crossings", "rationale": "post-route setup/hold is routed to OI-CLK per WP-CLK scope (ARCH-DEC-0007); static CDC/RDC waiver handled separately per SYS-041"}
+    ]
+  },
+  "watchdog_timeout_s": 600,
+  "build_watchdog_timeout_s": 900
+}

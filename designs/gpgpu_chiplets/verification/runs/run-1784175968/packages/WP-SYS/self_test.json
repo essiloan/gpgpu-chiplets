@@ -1,0 +1,35 @@
+{
+  "package_id": "WP-SYS",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "self_test_status": "partial",
+  "lint_only": {
+    "job_id": "wp-sys-verilator-lint",
+    "rc": 0,
+    "runner_status": "pass",
+    "duration_s": 89.489,
+    "verilator_version": "5.050",
+    "verilator_path": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "files_elaborated": 306,
+    "top_module": "tb_sys_harness",
+    "result": "ELABORATION_PASS"
+  },
+  "full_build": {
+    "job_id": "wp-sys-verilator-build",
+    "status": "in_progress",
+    "note": "Full --cc --exe --build with --build-jobs 8 and 2400s timeout running in background. Binary not available at report time. CPU-bound compile of 305 RTL + 1 TB SV + 2 C++ files.",
+    "rc": null
+  },
+  "sim_run": {
+    "status": "not_run",
+    "note": "Awaiting binary from full build"
+  },
+  "markers_verified": false,
+  "markers_note": "Marker protocol (BB_TEST_BEGIN/BB_CHECK/BB_TEST_END) implemented in e2e_tests.cpp and tb_sys_main.cpp; cannot confirm fire until simulation runs",
+  "frozen_rtl_edited": false,
+  "write_scope_violations": 0,
+  "all_writes_in_scope": true,
+  "allowed_write_paths": [
+    "designs/gpgpu_chiplets/verification/runs/run-1784175968/packages/WP-SYS/**"
+  ]
+}

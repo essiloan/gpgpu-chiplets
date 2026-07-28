@@ -1,0 +1,41 @@
+==============================================================
+
+-----------------------------------------------------------------------------------------------------------------------
+       Name                                                           |    Result    |  Engine  |  Bound  |  Time    
+-----------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]------------------------------------------------------------------------------------------------------
+A1_BID_AFTER_AW:precondition1                     covered         B            11    0.036 s      
+A2_RID_AFTER_AR:precondition1                     covered         B            16    0.001 s      
+A3_BID_EQUALS_AWID:precondition1                  covered         B            11    0.036 s      
+A4_RID_EQUALS_ARID:precondition1                  covered         B            16    0.001 s      
+P_DUP_FIRE_SLVERR                                 proven          AM     Infinite    0.000 s      
+P_DUP_FIRE_SLVERR:precondition1                   covered         B             3    0.036 s      
+P_DUP_FIRE_NO_SIDE_EFFECT                         proven          AM     Infinite    0.001 s      
+P_DUP_FIRE_NO_SIDE_EFFECT:precondition1           covered         Bm            6    0.002 s      
+P_BUSY_BOUNDED                                    proven          Hp     Infinite    67.667 s     
+P_BUSY_BOUNDED:precondition1                      covered         B         4 - 9    0.036 s      
+P_STATUS_BUSY_READS                               proven          Mpcustom2  Infinite  0.025 s    
+P_STATUS_BUSY_READS:precondition1                 covered         Ht           10    0.001 s      
+P_RSP_NONZERO_WHEN_ACTIVE                         proven          Mpcustom2  Infinite  0.015 s    
+P_RSP_NONZERO_WHEN_ACTIVE:precondition1           covered         Ht           10    0.001 s      
+P_BID_MATCHES_AWID                                proven          PRE    Infinite    0.000 s      
+P_BID_MATCHES_AWID:precondition1                  covered         B            11    0.036 s      
+P_RID_MATCHES_ARID                                proven          PRE    Infinite    0.000 s      
+P_RID_MATCHES_ARID:precondition1                  covered         B            16    0.001 s      
+COV_FIRST_FIRE_OKAY                               covered         B             3    0.036 s      
+COV_DUP_FIRE_SLVERR                               covered         Bm            6    0.002 s      
+COV_BUSY_DEASSERT                                 covered         L      104 - 141   0.287 s      
+COV_STATUS_READ                                   covered         Bm            3    0.001 s      
+COV_STATUS_NONZERO_READ                           covered         Ht           10    0.001 s      
+COV_AXI4_WRITE_ISSUED                             covered         B        3 - 10    0.036 s      
+COV_AXI4_WRITE_COMPLETED                          covered         B            11    0.036 s      
+COV_AXI4_READ_COMPLETED                           covered         B            16    0.001 s      
+[<embedded>] % exit
+INFO (IPL005): Received request to exit from the console.
+INFO (IPL014): Waiting for the Tcl-thread to exit.
+INFO: Waiting for proof threads to stop...
+INFO: Proof threads stopped.
+INFO (IPL018): The peak resident set memory use for this session was 4.090 GB.
+INFO (IPL015): The Tcl-thread exited with status 0.
+INFO (IPL016): Exiting the analysis session with status 0.

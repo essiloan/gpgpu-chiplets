@@ -1,0 +1,29 @@
+{
+  "package_id": "wp-module-contracts-core",
+  "modules": [
+    {"module_id": "M08", "name": "gpgpu_subsystem_wrapper", "ports": 55, "cdc_crossings": 2, "counters": 3},
+    {"module_id": "M09", "name": "gpgpu_mem_cdc_bridge", "ports": 68, "cdc_crossings": 1, "counters": 1},
+    {"module_id": "M08-sub-01", "name": "source_id_scoreboard", "ports": 18, "cdc_crossings": 0, "counters": 1}
+  ],
+  "total_ports": 141,
+  "total_cdc_crossings": 3,
+  "total_counters": 5,
+  "blockers": [
+    {
+      "id": "B-M08-01",
+      "severity": "MEDIUM",
+      "description": "gpgpu_cmd_csr_adapter register map not yet finalized (offset assignments pending)",
+      "owner": "bba-arch-module/core",
+      "close_by_gate": "G3-rtl"
+    }
+  ],
+  "requirement_refs_union": ["SYS-015", "SYS-022", "SYS-028", "SYS-046", "SYS-047", "SYS-051", "SYS-052", "SYS-055", "SYS-062"],
+  "acceptance_checks": {
+    "gpu_sv_19_host_req_fields_matched": true,
+    "gpu_sv_46_ports_mapped": true,
+    "source_id_16_entry_documented": true,
+    "cdc_bridge_primitive_specified": "cbb_async_fifo_gray",
+    "cdc_bridge_depth_specified": 32,
+    "counter_bug_rule_compliant": "All counters use >= and width > log2(threshold)"
+  }
+}

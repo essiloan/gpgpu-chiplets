@@ -1,0 +1,14 @@
+{
+  "job_id": "job-compute-sim",
+  "test_id": "WP-COMPUTE-SIM",
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "seed": 0,
+  "timeout_s": 180,
+  "command": [
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-compute-build/obj_dir/Vwp_compute_tb_top",
+    "+verilator+coverage+file+/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-compute-sim/coverage.dat"
+  ],
+  "covworkdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-compute-sim"
+}

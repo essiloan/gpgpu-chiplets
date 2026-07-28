@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "rtl_review_report",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "run_tag": "RTL-C-0023",
+  "stage": "review",
+  "worker": "bba-rtl-review",
+  "status": "pass",
+  "evidence_grade": "compile-elaborated",
+  "rtl_candidate_id": "RTL-C-0023",
+  "rtl_candidate_digest": "d-d9c89300e6b3e5a31020e3ac",
+  "baseline_candidate_id": "RTL-C-0022",
+  "started_at": "2026-07-22T05:15:00Z",
+  "ended_at": "2026-07-22T05:50:00Z",
+  "input_ids": {
+    "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+    "compile_profile_id": "profile-gpgpu-no-uvm",
+    "lint_profile_id": "profile-slang-verilator",
+    "work_package_id": "WP-FF-RTL-C-0023"
+  },
+  "dimensions_checked": [
+    "mas_architecture_alignment",
+    "interface_protocol_semantics",
+    "reset_clock_cdc_intent",
+    "deadlock_backpressure_ordering",
+    "parameter_width_signedness",
+    "security_isolation_fault_response",
+    "dft_jtag_observability",
+    "frozen_boundary_dram_authorization",
+    "cbb_provenance",
+    "traceability_unsupported_assumptions"
+  ],
+  "findings": [
+    {
+      "finding_id": "RTL-C-0023-REV-001",
+      "severity": "low",
+      "category": "first_fault_M14_legacy_snapshot_retained",
+      "owner_package": "implementer",
+      "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "line": "117-118, 393",
+      "requirement_id": "M14 legacy outputs backward compat",
+      "evidence": "M14 retains legacy fault_irq + first_fault_snapshot[127:0] alongside new 168b producer bundle. M01 no longer uses legacy (synthetic stub removed).",
+      "rationale": "Backward-compat retention for verification TBs.",
+      "suggested_action": "Remove legacy outputs in successor round once TBs migrate.",
+      "blocking": false,
+      "status": "open (deferred)"
+    },
+    {
+      "finding_id": "RTL-C-0023-REV-002",
+      "severity": "low",
+      "category": "first_fault_DFT_trigger_stub",
+      "owner_package": "implementer",
+      "file": "designs/gpgpu_chiplets/rtl/dft/dft_scan_mbist_controller.sv + multidie_stack_test_wrapper.sv",
+      "line": "M17 mbist_fail input / M18 fpp_framing_error_i input",
+      "requirement_id": "OI-DFT-003 fail-closed stub allowance",
+      "evidence": "M17/M18 trigger sources are fail-closed tie-low at M01. First-fault port+transport is REAL.",
+      "rationale": "OI-DFT-003 allows fail-closed stub. Port+transport is authority-instantiable.",
+      "suggested_action": "Drive from real detectors when OI-DFT-003 unfreezes.",
+      "blocking": false,
+      "status": "open (deferred)"
+    },
+    {
+      "finding_id": "RTL-C-0023-REV-003",
+      "severity": "low",
+      "category": "first_fault_M14_thermal_power_trigger_stub",
+      "owner_package": "implementer",
+      "file": "designs/gpgpu_chiplets/rtl/dram/dram_stack_controller.sv",
+      "line": "M14 thermal/power inputs",
+      "requirement_id": "M14 owns_fault_codes 0x50/0x51/0x52",
+      "evidence": "M14 thermal/power inputs tied 1'b0 at M01.",
+      "rationale": "Fail-closed stub for thermal/power codes.",
+      "suggested_action": "Drive from real sensors when available.",
+      "blocking": false,
+      "status": "open (deferred)"
+    },
+    {
+      "finding_id": "RTL-C-0023-REV-004",
+      "severity": "info",
+      "category": "first_fault_14_of_14_matrix_closed",
+      "owner_package": "coordinator",
+      "file": "n/a",
+      "line": "n/a",
+      "requirement_id": "producer_legs covers 14 modules",
+      "evidence": "14/14 producers have real ports + M01 wiring. 0 synthetic stubs.",
+      "rationale": "Defect-class FULLY CLOSED for port-surface. Trigger-source stubs are separate.",
+      "suggested_action": "None",
+      "blocking": false,
+      "status": "resolved"
+    }
+  ],
+  "scope_note": "RTL-C-0023 = FULL 14-producer first-fault defect-class closure. All 14 producers have real ports + canonical packing + M01 aggregator wiring. M14 synthetic stub REMOVED. Frozen boundary intact.",
+  "summary": {
+    "blocking_findings": 0,
+    "total_findings": 4,
+    "findings_by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 3,
+      "info": 1
+    },
+    "findings_by_status": {
+      "resolved": 1,
+      "open_deferred": 3
+    }
+  },
+  "producer_matrix_summary": {
+    "M02": "CLOSED (codes 0x64/0x65/0x6B; LEG_CLK)",
+    "M04": "CLOSED (enriched + code 0x41; LEG_SEC)",
+    "M06": "CLOSED (codes 0x36/0x66; LEG_CTRL)",
+    "M07": "CLOSED (code 0x67; LEG_CTRL)",
+    "M08": "CLOSED (enriched + code 0x62; LEG_GPGPU)",
+    "M09": "CLOSED (code 0x35 dual-domain; LEG_GPGPU + LEG_MEM)",
+    "M10": "CLOSED (codes 0x32/0x40/0x6A; LEG_MEM)",
+    "M11": "CLOSED (codes 0x11/0x21; LEG_HIPI)",
+    "M12": "CLOSED (code 0x35; LEG_HIPI + LEG_MEM)",
+    "M13": "CLOSED (code 0x35; LEG_CTRL)",
+    "M14": "CLOSED (codes 0x10/0x20/0x37/0x50/0x51/0x52/0x63; LEG_MEM; legacy snapshot retained)",
+    "M16": "CLOSED (codes 0x45/0x35; LEG_CTRL)",
+    "M17": "CLOSED (code 0x68; LEG_DFT; trigger stub)",
+    "M18": "CLOSED (code 0x69; LEG_DFT; trigger stub)",
+    "total_closed": 14,
+    "total_deferred": 0,
+    "synthetic_stubs_remaining": 0
+  }
+}

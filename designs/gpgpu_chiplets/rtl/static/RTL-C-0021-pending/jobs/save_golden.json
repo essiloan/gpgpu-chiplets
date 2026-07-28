@@ -1,0 +1,11 @@
+{
+  "job_id": "save_golden_rtlc0021",
+  "command": ["cp", "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv", "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/.golden.sv"],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 30,
+  "env": {},
+  "declared_typed_status": "unknown",
+  "log_dir": "designs/gpgpu_chiplets/rtl/static/RTL-C-0021-pending/logs/job_logs",
+  "expect_rc": 0
+}

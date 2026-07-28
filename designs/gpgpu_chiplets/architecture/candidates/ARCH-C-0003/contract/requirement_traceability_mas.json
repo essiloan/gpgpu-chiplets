@@ -1,0 +1,859 @@
+{
+  "schema_version": "1.0",
+  "mas_candidate_id": "MAS-C-0001",
+  "flow_id": "ARCH-gpgpu_chiplets-1784103017",
+  "total_requirements": 81,
+  "traced": 91,
+  "items": [
+    {
+      "requirement_id": "SYS-015",
+      "authority_key": "module_contract_M08",
+      "implementation_owner": [
+        "M08",
+        "M08-sub-01",
+        "M05"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-022",
+      "authority_key": "module_contract_M08",
+      "implementation_owner": [
+        "M08",
+        "M09",
+        "M08-sub-01"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-028",
+      "authority_key": "module_contract_M08",
+      "implementation_owner": [
+        "M08",
+        "M09"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-046",
+      "authority_key": "module_contract_M08",
+      "implementation_owner": [
+        "M08",
+        "M09",
+        "M01",
+        "M03"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-047",
+      "authority_key": "module_contract_M08",
+      "implementation_owner": [
+        "M08",
+        "M09",
+        "M01",
+        "M03"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-051",
+      "authority_key": "module_contract_M08",
+      "implementation_owner": [
+        "M08",
+        "M04"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-052",
+      "authority_key": "module_contract_M08",
+      "implementation_owner": [
+        "M08",
+        "M08-sub-01",
+        "M04"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-055",
+      "authority_key": "module_contract_M08",
+      "implementation_owner": [
+        "M08",
+        "M06"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-062",
+      "authority_key": "module_contract_M09",
+      "implementation_owner": [
+        "M09"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-057",
+      "authority_key": "module_contract_M16",
+      "implementation_owner": [
+        "M16",
+        "M17",
+        "M18",
+        "wp_module_contracts_dft_summary.json"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-078",
+      "authority_key": "module_contract_M16",
+      "implementation_owner": [
+        "M16",
+        "M17",
+        "M18",
+        "wp_module_contracts_dft_summary.json",
+        "M05"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-079",
+      "authority_key": "module_contract_M16",
+      "implementation_owner": [
+        "M16",
+        "wp_module_contracts_dft_summary.json"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-080",
+      "authority_key": "module_contract_M18",
+      "implementation_owner": [
+        "M18",
+        "wp_module_contracts_dft_summary.json"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-064",
+      "authority_key": "module_contract_M11",
+      "implementation_owner": [
+        "M11",
+        "M12",
+        "M13"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-065",
+      "authority_key": "module_contract_M11",
+      "implementation_owner": [
+        "M11"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-076",
+      "authority_key": "module_contract_M11",
+      "implementation_owner": [
+        "M11",
+        "M01"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-071",
+      "authority_key": "module_contract_M12",
+      "implementation_owner": [
+        "M12",
+        "M13",
+        "M02"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-030",
+      "authority_key": "module_contract_M10",
+      "implementation_owner": [
+        "M10"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-031",
+      "authority_key": "module_contract_M10",
+      "implementation_owner": [
+        "M10"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-032",
+      "authority_key": "module_contract_M10",
+      "implementation_owner": [
+        "M10"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-033",
+      "authority_key": "module_contract_M10",
+      "implementation_owner": [
+        "M10"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-034",
+      "authority_key": "module_contract_M10",
+      "implementation_owner": [
+        "M10"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-035",
+      "authority_key": "module_contract_M10",
+      "implementation_owner": [
+        "M10"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-036",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14",
+        "M15"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-037",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-038",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-039",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-040",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-041",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-042",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-043",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "OI-MEM-001",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "OI-MEM-002",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "OI-MEM-003",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "OI-MEM-004",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "OI-MEM-005",
+      "authority_key": "module_contract_M14",
+      "implementation_owner": [
+        "M14"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-044",
+      "authority_key": "module_contract_M15",
+      "implementation_owner": [
+        "M15"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-045",
+      "authority_key": "module_contract_M15",
+      "implementation_owner": [
+        "M15"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-046",
+      "authority_key": "module_contract_M15",
+      "implementation_owner": [
+        "M15"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-047",
+      "authority_key": "module_contract_M15",
+      "implementation_owner": [
+        "M15"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-048",
+      "authority_key": "module_contract_M15",
+      "implementation_owner": [
+        "M15"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "OI-MEM-004",
+      "authority_key": "module_contract_M15",
+      "implementation_owner": [
+        "M15"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "OI-MEM-006",
+      "authority_key": "module_contract_M15",
+      "implementation_owner": [
+        "M15"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-001",
+      "authority_key": "module_contract_M01",
+      "implementation_owner": [
+        "M01"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-002",
+      "authority_key": "module_contract_M01",
+      "implementation_owner": [
+        "M01"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-003",
+      "authority_key": "module_contract_M01",
+      "implementation_owner": [
+        "M01"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-048",
+      "authority_key": "module_contract_M01",
+      "implementation_owner": [
+        "M01",
+        "M03"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-005",
+      "authority_key": "module_contract_M02",
+      "implementation_owner": [
+        "M02"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-006",
+      "authority_key": "module_contract_M02",
+      "implementation_owner": [
+        "M02"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-072",
+      "authority_key": "module_contract_M02",
+      "implementation_owner": [
+        "M02"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-007",
+      "authority_key": "module_contract_M03",
+      "implementation_owner": [
+        "M03"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-008",
+      "authority_key": "module_contract_M03",
+      "implementation_owner": [
+        "M03"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-009",
+      "authority_key": "module_contract_M03",
+      "implementation_owner": [
+        "M03"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-049",
+      "authority_key": "module_contract_M03",
+      "implementation_owner": [
+        "M03"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-077",
+      "authority_key": "module_contract_M03",
+      "implementation_owner": [
+        "M03"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-010",
+      "authority_key": "module_contract_M04",
+      "implementation_owner": [
+        "M04"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-011",
+      "authority_key": "module_contract_M04",
+      "implementation_owner": [
+        "M04"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-012",
+      "authority_key": "module_contract_M04",
+      "implementation_owner": [
+        "M04"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-050",
+      "authority_key": "module_contract_M04",
+      "implementation_owner": [
+        "M04"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-013",
+      "authority_key": "module_contract_M05",
+      "implementation_owner": [
+        "M05"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-014",
+      "authority_key": "module_contract_M05",
+      "implementation_owner": [
+        "M05"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-016",
+      "authority_key": "module_contract_M05",
+      "implementation_owner": [
+        "M05"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-053",
+      "authority_key": "module_contract_M05",
+      "implementation_owner": [
+        "M05"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-054",
+      "authority_key": "module_contract_M05",
+      "implementation_owner": [
+        "M05"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-017",
+      "authority_key": "module_contract_M06",
+      "implementation_owner": [
+        "M06"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-018",
+      "authority_key": "module_contract_M06",
+      "implementation_owner": [
+        "M06"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-019",
+      "authority_key": "module_contract_M07",
+      "implementation_owner": [
+        "M07"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-020",
+      "authority_key": "module_contract_M07",
+      "implementation_owner": [
+        "M07"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-056",
+      "authority_key": "module_contract_M07",
+      "implementation_owner": [
+        "M07"
+      ],
+      "verification_method": "formal+simulation",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-004",
+      "authority_key": "interconnect_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "analysis",
+      "evidence_gate": "G4_READY_FOR_RTL"
+    },
+    {
+      "requirement_id": "SYS-021",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-module-contracts-core"
+      ],
+      "verification_method": "inspection",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-023",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "inspection",
+      "evidence_gate": "G2_ARCH"
+    },
+    {
+      "requirement_id": "SYS-024",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-module-contracts-memory"
+      ],
+      "verification_method": "inspection",
+      "evidence_gate": "G2_ARCH"
+    },
+    {
+      "requirement_id": "SYS-025",
+      "authority_key": "mmmc_scenarios",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "inspection",
+      "evidence_gate": "G4_SYNTH"
+    },
+    {
+      "requirement_id": "SYS-026",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "test",
+      "evidence_gate": "G5_VERIF"
+    },
+    {
+      "requirement_id": "SYS-027",
+      "authority_key": "m08_contract",
+      "implementation_owner": [
+        "wp-module-contracts-core"
+      ],
+      "verification_method": "formal",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-029",
+      "authority_key": "m15_contract",
+      "implementation_owner": [
+        "wp-module-contracts-memory"
+      ],
+      "verification_method": "inspection",
+      "evidence_gate": "G2_ARCH"
+    },
+    {
+      "requirement_id": "SYS-058",
+      "authority_key": "m17_contract",
+      "implementation_owner": [
+        "wp-module-contracts-dft"
+      ],
+      "verification_method": "report",
+      "evidence_gate": "G4_SYNTH"
+    },
+    {
+      "requirement_id": "SYS-059",
+      "authority_key": "m17_contract",
+      "implementation_owner": [
+        "wp-module-contracts-dft"
+      ],
+      "verification_method": "report",
+      "evidence_gate": "G4_SYNTH"
+    },
+    {
+      "requirement_id": "SYS-060",
+      "authority_key": "m18_contract",
+      "implementation_owner": [
+        "wp-module-contracts-dft"
+      ],
+      "verification_method": "analysis",
+      "evidence_gate": "G2_ARCH"
+    },
+    {
+      "requirement_id": "SYS-061",
+      "authority_key": "m14_contract",
+      "implementation_owner": [
+        "wp-module-contracts-memory"
+      ],
+      "verification_method": "formal",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-063",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "report",
+      "evidence_gate": "G4_SYNTH"
+    },
+    {
+      "requirement_id": "SYS-066",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "test",
+      "evidence_gate": "G5_VERIF"
+    },
+    {
+      "requirement_id": "SYS-067",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "test",
+      "evidence_gate": "G5_VERIF"
+    },
+    {
+      "requirement_id": "SYS-068",
+      "authority_key": "address_map_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "analysis",
+      "evidence_gate": "G2_ARCH"
+    },
+    {
+      "requirement_id": "SYS-069",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "test",
+      "evidence_gate": "G5_VERIF"
+    },
+    {
+      "requirement_id": "SYS-070",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-module-contracts-core"
+      ],
+      "verification_method": "inspection",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-073",
+      "authority_key": "clock_reset_contract",
+      "implementation_owner": [
+        "wp-module-contracts-mgmt"
+      ],
+      "verification_method": "formal",
+      "evidence_gate": "G3_RTL"
+    },
+    {
+      "requirement_id": "SYS-074",
+      "authority_key": "clock_reset_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "inspection",
+      "evidence_gate": "G4_SYNTH"
+    },
+    {
+      "requirement_id": "SYS-075",
+      "authority_key": "mmmc_scenarios",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "report",
+      "evidence_gate": "G4_SYNTH"
+    },
+    {
+      "requirement_id": "SYS-081",
+      "authority_key": "topology_contract",
+      "implementation_owner": [
+        "wp-system-arch"
+      ],
+      "verification_method": "test",
+      "evidence_gate": "G5_VERIF"
+    }
+  ]
+}

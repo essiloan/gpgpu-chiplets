@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "user_decisions_required",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0031",
+  "summary": "NO new user decisions required for the C31 successor. ARCH-DEC-0007 (UD-COV-001=REVISE, UD-COV-002=GEN_B_perWP_sum, UD-COV-003=ACCEPT_DOWNGRADE) already authorizes the coverage-policy-successor release path, and COV-Q4 explicitly authorizes continuation + resume-verification. The C31 successor is a candidate-scoped re-binding of the SAME authority semantics to RTL-C-0031 — no threshold lowering, no new fact-class, no new exclusion.",
+  "items": [
+    {
+      "id": "UD-COV-001",
+      "priority": "RESOLVED",
+      "question": "Does this round INTERPRET, REVISE, or REPLACE existing PRD/ARCH coverage authority?",
+      "resolution": "RESOLVED = REVISE per ARCH-DEC-0007. The fact-class coverage_scope_contract was established by the C9 v2.0 successor under this decision. The C31 successor continues that authority for RTL-C-0031 (candidate-scoped re-binding, no new fact-class).",
+      "authority_effect": "uses existing system-authority fact-class coverage_scope_contract (owner wp-coverage-scope / bba-arch-system)"
+    },
+    {
+      "id": "UD-COV-002",
+      "priority": "RESOLVED",
+      "question": "Which denominator basis is canonical: gen-A merged/dedup or gen-B perWP-sum?",
+      "resolution": "RESOLVED = GEN_B_perWP_sum per ARCH-DEC-0007 COV-Q2. C31 canonical = 1329/1588/58496. Alternative merged/dedup basis (1310/1584/58496) recorded honestly in this contract.",
+      "authority_effect": "sets coverage_scope_contract.denominator_basis.canonical = generation_B_perWP_sum"
+    },
+    {
+      "id": "UD-COV-003",
+      "priority": "RESOLVED",
+      "question": "Accept downgrade of the 'mathematical ceiling' claim to 'observed-with-current-stimulus'?",
+      "resolution": "RESOLVED = ACCEPT_DOWNGRADE per ARCH-DEC-0007 COV-Q3. CARRIED for C31 (no unreachability relief without per-point proof).",
+      "authority_effect": "none (evidence-grade discipline)"
+    },
+    {
+      "id": "UD-C31-NEW",
+      "priority": "NONE_REQUIRED",
+      "question": "Is a new user decision required to publish the C31 coverage successor?",
+      "ground_truth": "NO. ARCH-DEC-0007 COV-Q4 explicitly authorizes 'publish the coverage-policy successor release and resume same-RTL verification'. The active arch-needs-fix handoff for RTL-C-0031 continues that authorization. Thresholds preserved exactly; no new authority fact-class; no new exclusion beyond the C9-authority set.",
+      "authority_effect": "none — continuation under prior authorization"
+    }
+  ]
+}

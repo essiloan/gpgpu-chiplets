@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-COMPUTE",
+  "sources": [
+    {"path": "designs/gpgpu_chiplets/rtl/candidates/RTL-C-0030/src/rtl/ctrl/gpgpu_subsystem_wrapper.sv", "sha256": "dd52838f7d6e293ab021223268e1bbcbdc2d4dee11881aa1bf224da38338c85b"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-COMPUTE/src/gpgpu_stub.sv", "sha256": "9fdec15d81d2649f8766e021b33d797d2023514a2cf3603a6d44af9cc1d46621"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-COMPUTE/src/tb_wp_compute.sv", "sha256": "94522fce3755cfef6683c46af61bda4a9e9137025ad8e3328deeb9b2733858a5"},
+    {"path": "designs/gpgpu_chiplets/verification/runs/run-1784845705/packages/WP-COMPUTE/src/file_list.f", "sha256": "1f4da35e11d0bd0228a683b2002ea84040ac2f48e5c861b21c0a955f417b8d50"}
+  ],
+  "tests": [
+    {"test_id": "WP_COMPUTE_SYS078_FENCE_CLOSED", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "WP_COMPUTE_SYS078_FENCE_OPEN", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "WP_COMPUTE_RTL_C0009_FIXB_EXACTLY_ONCE", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "WP_COMPUTE_RTL_C0009_FIXC_BUSY_CDC_2FF", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "WP_COMPUTE_SYS079_HOST_RSP_WGID", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "WP_COMPUTE_SRC_ID_REMAP_AXI4", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "WP_COMPUTE_SYS079_ICACHE_CYCLECNT", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "WP_COMPUTE_FINAL_DRAIN", "kind": "directed", "seed_policy": "fixed"},
+    {"test_id": "WP_COMPUTE_SUITE_SUMMARY", "kind": "directed", "seed_policy": "fixed", "description": "VB-01 canonical suite terminator (suite_end); carries the authoritative BB_TEST_END verdict the runner parses."}
+  ],
+  "checkers": [
+    "scoreboard_src_id_wr",
+    "scoreboard_src_id_rd",
+    "SVA_a_doorbell_exactly_once",
+    "SVA_a_busy_cdc_structural",
+    "SVA_a_launch_gate_fence",
+    "SVA_a_cycle_cnt_increments",
+    "fire_accept_count_monitor",
+    "bb_check_aggregator",
+    "suite_end_verdict",
+    "watchdog_200us"
+  ],
+  "coverage_model": {
+    "bins": [
+      {"group": "cg_launch_fsm", "name": "lfsm.idle"},
+      {"group": "cg_launch_fsm", "name": "lfsm.launch_pending"},
+      {"group": "cg_launch_fsm", "name": "lfsm.active"},
+      {"group": "cg_launch_fsm", "name": "lfsm.drain"},
+      {"group": "cg_launch_fsm", "name": "lfsm.fault"},
+      {"group": "cg_launch_fsm", "name": "lfsm.reset_recovery"},
+      {"group": "cg_doorbell_resp", "name": "fire_resp.fire_okay"},
+      {"group": "cg_doorbell_resp", "name": "fire_resp.fire_slverr"},
+      {"group": "cg_doorbell_resp", "name": "fire_resp.no_fire"},
+      {"group": "cg_doorbell_resp", "name": "gate.closed"},
+      {"group": "cg_doorbell_resp", "name": "gate.open"},
+      {"group": "cg_doorbell_resp", "name": "busy.not_busy"},
+      {"group": "cg_doorbell_resp", "name": "busy.busy"},
+      {"group": "cg_src_id", "name": "awid.range[0:15]"},
+      {"group": "cg_src_id", "name": "bid.range[0:15]"},
+      {"group": "cg_src_id", "name": "arid.range[0:15]"},
+      {"group": "cg_src_id", "name": "rid.range[0:15]"}
+    ],
+    "exclusions": [
+      {"bin": "lfsm.fault", "reason": "fault state reachable only via internal first-fault injection not stimulated by WP-COMPUTE; candidate exclusion — routes to bba-verif-coverage + external ledger, not self-approved."},
+      {"bin": "lfsm.reset_recovery", "reason": "reset_recovery entry condition not documented as reachable from this directed set; candidate exclusion pending architecture confirmation."}
+    ]
+  },
+  "watchdog_timeout_s": 120
+}

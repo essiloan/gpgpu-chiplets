@@ -1,0 +1,75 @@
+# GPGPU Chiplets — Test Access Port Inventory (SYS-049, SYS-057..SYS-060)
+# Enumerates every test/debug port bundle with concrete direction + width.
+# Idea source: idea/04 §Test access architecture, §Bring-up access matrix.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+
+# All widths concrete (no symbolic, no optional). Frozen top-level ports.
+test_port_bundles:
+  - bundle: jtag_tap
+    owning_module: M16_jtag_tap_debug_gateway
+    signals:
+      - { name: TCK, direction: input, width_bits: 1, clock: jtag_tck, reset: none_async }
+      - { name: TMS, direction: input, width_bits: 1, clock: jtag_tck, reset: none }
+      - { name: TDI, direction: input, width_bits: 1, clock: jtag_tck, reset: none }
+      - { name: TDO, direction: output, width_bits: 1, clock: jtag_tck, reset: none }
+      - { name: TRST_n, direction: input, width_bits: 1, clock: async, reset: self_TAP_only, notes: "async active-low TAP reset; DOES NOT release functional logic; project includes this pad (IEEE 1149.1 permits TMS-only reset)" }
+    clock_reset_scope: TAP controller only
+    lifecycle_authorization: see jtag_tap_and_debug_access.md
+    implementation_status: authoritative_architecture_style
+    evidence_status: OI-DFT-001..004 (BSDL/pattern)
+    notes: "5 pins total (4 + TRST_n); frozen, NOT optional"
+
+  - bundle: dft_dedicated_scan
+    owning_module: M17_dft_scan_mbist_controller
+    signals:
+      - { name: test_mode, direction: input, width_bits: 1, clock: async, reset: test_reset_n }
+      - { name: scan_clk, direction: input, width_bits: 1, clock: self_50MHz_max, reset: test_reset_n }
+      - { name: scan_enable, direction: input, width_bits: 1, clock: scan_clk, reset: test_reset_n }
+      - { name: "scan_in[7:0]", direction: input, width_bits: 8, clock: scan_clk, reset: test_reset_n }
+      - { name: "scan_out[7:0]", direction: output, width_bits: 8, clock: scan_clk, reset: test_reset_n }
+      - { name: occ_capture, direction: input, width_bits: 1, clock: scan_clk, reset: test_reset_n }
+      - { name: mbist_start, direction: input, width_bits: 1, clock: scan_clk, reset: test_reset_n }
+      - { name: test_reset_n, direction: input, width_bits: 1, clock: async, reset: self_DFT_only }
+    signal_count: 21  # 1+1+1+8+8+1+1+1
+    clock_reset_scope: DFT network only
+    lifecycle_authorization: TEST_only_destructive; DEV limited; LOCKED disabled
+    implementation_status: architecture_target
+    evidence_status: OI-DFT-001..004
+    notes: "8-bit compressed scan; 6 partitions × 16 internal chains; 16:1 nominal"
+
+  - bundle: multidie_stack_test
+    owning_module: M18_multidie_stack_test_wrapper
+    chain_order: [package_tap, logic_die, base_interface_die, data_die0, data_die1, data_die2, data_die3, TDO]
+    fpp_width_bits: 16
+    primary_transport: IEEE_1838_like_DWR_SCM
+    fallback_transport: SCM_JTAG
+    test_points: [pre_stack, partial_stack, full_stack_pre_package, post_package, board_level]
+    implementation_status: architecture_like
+    evidence_status: OI-DFT-001..004
+    notes: "no compliance claim without full DWR/SCM/FPP collateral"
+
+  - bundle: dram_tsv_bist
+    owning_module: M17_dft_scan_mbist_controller_M14_dram_stack_controller
+    access: via_JTAG_MBIST_ACCESS_instruction + management_CSR
+    slices: 8
+    bits_per_slice: 128
+    spare_paths_per_slice: 1
+    patterns: [walking_lane, stuck_open_short_abstraction, base_die_loopback, slice_swap_repair]
+    implementation_status: architecture_target
+    evidence_status: OI-DFT-001..004
+
+  - bundle: hipi_link_test
+    owning_module: M11_hipi_endpoint
+    access: via_JTAG_HIPI_TEST_ACCESS_instruction
+    patterns: [protocol_loopback, remote_loopback, PRBS10, training_data_check, lane_repair, CRC9_ARQ_injection]
+    implementation_status: architecture_target
+    evidence_status: OI-DFT-001..004
+
+aggregate_port_count:
+  jtag_pins: 5  # TCK TMS TDI TDO TRST_n
+  dft_dedicated_pins: 21
+  total_test_debug_pins: 26  # excludes functional IO and sideband
+
+evidence_status: architecture_target

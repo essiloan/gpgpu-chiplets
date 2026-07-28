@@ -1,0 +1,636 @@
+# GPGPU Chiplets — GPU host_req descriptor manifest (machine-readable)
+#
+# G3 Directed Fix Round C2 (2026-07-12). This is the authoritative
+# machine-readable map between:
+#   (a) the 19 io_host_req_bits_* fields exposed by the FROZEN GPU core
+#       (rtl/gpgpu/top/GPU.sv lines 87-105 — READ-ONLY blackbox per SYS-021/031),
+#   (b) the launch_shadow_window CSRs at 0x40001000..0x4000104C in
+#       arch_spec/REG/system_registers.rdl — STRICT 19/19 bijection (RVD-01/08),
+#       exact widths mirrored from GPU.sv; upper bits reserved=0, and
+#   (c) the gpgpu_cmd_csr_adapter inside M08 that assembles the descriptor.
+#
+# The bijection below (csr_offset/csr_name/bit_range for each of the 19 fields)
+# is now the strict mirror of system_registers.rdl launch_shadow_window
+# @0x004..0x04C. Every csr_offset / csr_name / bit_range in descriptor_fields[]
+# MUST match the RDL line-for-line. Two new fields per entry
+# (snapshot_bit_msb / snapshot_bit_lsb) give the M08 launch-shadow register bit
+# position (concatenation of all 19 fields in bijection order; total 349 bits).
+#
+# The descriptor is snapshot atomically: a write to DOORBELL.commit is the ONLY
+# commit point. bb-rtl-coder MUST emit gpgpu_cmd_csr_adapter to read every CSR
+# listed below, drive the corresponding io_host_req_bits_* pin, and snapshot the
+# entire set on the doorbell commit edge (no partial launch is ever presented
+# to the GPU core). See atomicity_groups[] and launch_contract[] below.
+#
+# Companion file: mas/interfaces/gpu_raw_ports.yaml (signal-level manifest for
+# the other 27 ports: clock/reset, host_req valid/ready, host_rsp, io_out_a/d,
+# inst_cnt, cycle_cnt, icache_invalidate).
+#
+# Source-of-truth ports: rtl/gpgpu/top/GPU.sv (46 named ports, lines 83-128).
+# Cross-check: every one of the 46 ports MUST appear exactly once across this
+# file (19 descriptor fields + host_req_valid + host_rsp_*) AND gpu_raw_ports.yaml
+# (the remaining 27). See port_coverage[].
+
+schema_version: 2
+manifest_id: gpu_host_req_descriptor
+profile_name: "Frozen GPU io_host_req descriptor field map (rtl/gpgpu/top/GPU.sv)"
+status: authoritative_frozen
+revision: "g3-round-c3a-2026-07-12"
+owner: gpgpu_integration_owner
+frozen_ref: "rtl/gpgpu/top/GPU.sv io_host_req_bits_* (19 fields, READ-ONLY per SYS-021/031)"
+
+# ----------------------------------------------------------------------
+# CSR base for the launch shadow window (MUST match system_registers.rdl)
+# ----------------------------------------------------------------------
+csr_base: 0x40001000
+csr_window_name: launch_shadow_window
+m08_snapshot_width_bits: 349
+
+# ----------------------------------------------------------------------
+# The 19 io_host_req_bits_* descriptor fields — STRICT 19/19 GPU.sv <-> CSR
+# bijection (G3 Round C2, 2026-07-12, RVD-01/08).
+# Each entry maps a GPU pin -> CSR offset -> bit slice -> atomicity role ->
+# M08 launch-shadow register bit position (snapshot_bit_*).
+# csr_offset / csr_name / bit_range MUST match system_registers.rdl
+# launch_shadow_window line-for-line. Field widths are EXACT per GPU.sv 87-105.
+# All 19 are inputs to the GPU core (direction = input, w.r.t. the GPU module).
+# ----------------------------------------------------------------------
+descriptor_fields:
+  - name: host_wg_id
+    gpu_port: io_host_req_bits_host_wg_id
+    width_bits: 32
+    direction: input              # input to GPU
+    csr_offset: 0x40001004        # launch_shadow_window.WG_ID
+    csr_name: WG_ID
+    bit_range: "[31:0]"
+    snapshot_bit_msb: 31
+    snapshot_bit_lsb: 0
+    reset_value: 0x00000000
+    validation:
+      legal_range: "0x0 .. 0xFFFFFFFF (caller-defined workgroup ID; opaque token)"
+      stride: 1
+    atomicity_group: wg_id_group
+    launch_role: "CTA workgroup identifier; echoed back in host_rsp wf_done_wg_id for correlation"
+
+  - name: host_num_wf
+    gpu_port: io_host_req_bits_host_num_wf
+    width_bits: 4
+    direction: input
+    csr_offset: 0x40001008        # launch_shadow_window.NUM_WF [3:0]
+    csr_name: NUM_WF
+    bit_range: "[3:0]"
+    snapshot_bit_msb: 35
+    snapshot_bit_lsb: 32
+    reset_value: 0x0
+    validation:
+      legal_range: "1 .. 12 (max warps per workgroup per Ventus CTA scheduler)"
+      stride: 1
+      illegal_if_zero: true       # NUM_WF == 0 -> descriptor_complete=false -> DOORBELL rejects
+    atomicity_group: size_group
+    launch_role: "Number of warps (wavefronts) in this workgroup"
+
+  - name: host_wf_size
+    gpu_port: io_host_req_bits_host_wf_size
+    width_bits: 6
+    direction: input
+    csr_offset: 0x4000100C        # launch_shadow_window.WF_SIZE [5:0]
+    csr_name: WF_SIZE
+    bit_range: "[5:0]"
+    snapshot_bit_msb: 41
+    snapshot_bit_lsb: 36
+    reset_value: 0x00
+    validation:
+      legal_range: "1 .. 32 (threads per warp; power-of-2 typical)"
+      stride: 1
+      illegal_if_zero: true
+    atomicity_group: size_group
+    launch_role: "Threads per warp (wavefront size)"
+
+  - name: host_start_pc
+    gpu_port: io_host_req_bits_host_start_pc
+    width_bits: 32
+    direction: input
+    csr_offset: 0x40001010        # launch_shadow_window.START_PC
+    csr_name: START_PC
+    bit_range: "[31:0]"
+    snapshot_bit_msb: 73
+    snapshot_bit_lsb: 42
+    reset_value: 0x00000000
+    validation:
+      legal_range: "DRAM aperture (0x0..0x3FFFFFFF) OR kernel-text region per kernel layout"
+      stride: 4                   # instruction-aligned
+    atomicity_group: pc_group
+    launch_role: "Entry PC for warp 0 of the workgroup"
+
+  - name: host_kernel_asid
+    gpu_port: io_host_req_bits_host_kernel_asid
+    width_bits: 16
+    direction: input
+    csr_offset: 0x40001014        # launch_shadow_window.KERNEL_ASID
+    csr_name: KERNEL_ASID
+    bit_range: "[15:0]"
+    snapshot_bit_msb: 89
+    snapshot_bit_lsb: 74
+    reset_value: 0x0000
+    validation:
+      legal_range: "0x0 .. 0xFFFF (ASID space; 0 reserved for host/kernel)"
+      stride: 1
+    atomicity_group: asid_group
+    launch_role: "Address-space ID for kernel-text / per-warp translations"
+    note: "Slot frozen at 0x40001014 (KERNEL_ASID) per Round C2 bijection."
+
+  - name: host_kernel_size_3d_0
+    gpu_port: io_host_req_bits_host_kernel_size_3d_0
+    width_bits: 11
+    direction: input
+    csr_offset: 0x40001018        # launch_shadow_window.KERNEL_SIZE_3D_0 [10:0]
+    csr_name: KERNEL_SIZE_3D_0
+    bit_range: "[10:0]"
+    snapshot_bit_msb: 100
+    snapshot_bit_lsb: 90
+    reset_value: 0x000
+    validation:
+      legal_range: "1 .. 2047 (grid dim X)"
+      stride: 1
+      illegal_if_zero: true
+    atomicity_group: grid_group
+    launch_role: "Workgroup grid dimension X"
+
+  - name: host_kernel_size_3d_1
+    gpu_port: io_host_req_bits_host_kernel_size_3d_1
+    width_bits: 11
+    direction: input
+    csr_offset: 0x4000101C        # launch_shadow_window.KERNEL_SIZE_3D_1 [10:0]
+    csr_name: KERNEL_SIZE_3D_1
+    bit_range: "[10:0]"
+    snapshot_bit_msb: 111
+    snapshot_bit_lsb: 101
+    reset_value: 0x000
+    validation:
+      legal_range: "1 .. 2047 (grid dim Y)"
+      stride: 1
+      illegal_if_zero: true
+    atomicity_group: grid_group
+    launch_role: "Workgroup grid dimension Y"
+
+  - name: host_kernel_size_3d_2
+    gpu_port: io_host_req_bits_host_kernel_size_3d_2
+    width_bits: 11
+    direction: input
+    csr_offset: 0x40001020        # launch_shadow_window.KERNEL_SIZE_3D_2 [10:0]
+    csr_name: KERNEL_SIZE_3D_2
+    bit_range: "[10:0]"
+    snapshot_bit_msb: 122
+    snapshot_bit_lsb: 112
+    reset_value: 0x000
+    validation:
+      legal_range: "1 .. 2047 (grid dim Z)"
+      stride: 1
+      illegal_if_zero: true
+    atomicity_group: grid_group
+    launch_role: "Workgroup grid dimension Z"
+
+  - name: host_csr_knl
+    gpu_port: io_host_req_bits_host_csr_knl
+    width_bits: 32
+    direction: input
+    csr_offset: 0x40001024        # launch_shadow_window.KERNEL_CSR
+    csr_name: KERNEL_CSR
+    bit_range: "[31:0]"
+    snapshot_bit_msb: 154
+    snapshot_bit_lsb: 123
+    reset_value: 0x00000000
+    validation:
+      legal_range: "0x0..0xFFFFFFFF (opaque kernel-mode CSR baseline; per-warp CSR offset base)"
+      stride: 1
+    atomicity_group: csr_group
+    launch_role: "Kernel-mode CSR baseline (per-warp CSR space base)"
+    note: "Slot frozen at 0x40001024 (KERNEL_CSR) per Round C2 bijection."
+
+  - name: host_vgpr_size_total
+    gpu_port: io_host_req_bits_host_vgpr_size_total
+    width_bits: 11
+    direction: input
+    csr_offset: 0x40001028        # launch_shadow_window.VGPR_SIZE_TOTAL [10:0]
+    csr_name: VGPR_SIZE_TOTAL
+    bit_range: "[10:0]"
+    snapshot_bit_msb: 165
+    snapshot_bit_lsb: 155
+    reset_value: 0x000
+    validation:
+      legal_range: "0 .. 2047 (sum of VGPR slots reserved for this workgroup)"
+      stride: 1
+    atomicity_group: gpr_group
+    launch_role: "Total VGPR slots reserved for the workgroup"
+
+  - name: host_sgpr_size_total
+    gpu_port: io_host_req_bits_host_sgpr_size_total
+    width_bits: 12
+    direction: input
+    csr_offset: 0x4000102C        # launch_shadow_window.SGPR_SIZE_TOTAL [11:0]
+    csr_name: SGPR_SIZE_TOTAL
+    bit_range: "[11:0]"
+    snapshot_bit_msb: 177
+    snapshot_bit_lsb: 166
+    reset_value: 0x000
+    validation:
+      legal_range: "0 .. 4095 (sum of SGPR slots reserved for this workgroup)"
+      stride: 1
+    atomicity_group: gpr_group
+    launch_role: "Total SGPR slots reserved for the workgroup"
+
+  - name: host_lds_size_total
+    gpu_port: io_host_req_bits_host_lds_size_total
+    width_bits: 18
+    direction: input
+    csr_offset: 0x40001030        # launch_shadow_window.LDS_SIZE_TOTAL [17:0]
+    csr_name: LDS_SIZE_TOTAL
+    bit_range: "[17:0]"
+    snapshot_bit_msb: 195
+    snapshot_bit_lsb: 178
+    reset_value: 0x00000
+    validation:
+      legal_range: "0 .. 262143 (total LDS bytes/words reserved; per Ventus LDS layout)"
+      stride: 1
+    atomicity_group: gpr_group
+    launch_role: "Total LDS storage reserved for the workgroup"
+
+  - name: host_vgpr_size_per_wf
+    gpu_port: io_host_req_bits_host_vgpr_size_per_wf
+    width_bits: 11
+    direction: input
+    csr_offset: 0x40001034        # launch_shadow_window.VGPR_SIZE_PER_WF [10:0]
+    csr_name: VGPR_SIZE_PER_WF
+    bit_range: "[10:0]"
+    snapshot_bit_msb: 206
+    snapshot_bit_lsb: 196
+    reset_value: 0x000
+    validation:
+      legal_range: "0 .. 2047 (must satisfy per_wf * NUM_WF <= VGPR_SIZE_TOTAL)"
+      stride: 1
+      cross_check: "vgpr_size_per_wf * num_wf <= vgpr_size_total (else descriptor_complete=false)"
+    atomicity_group: gpr_group
+    launch_role: "VGPR slots allocated per warp"
+
+  - name: host_sgpr_size_per_wf
+    gpu_port: io_host_req_bits_host_sgpr_size_per_wf
+    width_bits: 12
+    direction: input
+    csr_offset: 0x40001038        # launch_shadow_window.SGPR_SIZE_PER_WF [11:0]
+    csr_name: SGPR_SIZE_PER_WF
+    bit_range: "[11:0]"
+    snapshot_bit_msb: 218
+    snapshot_bit_lsb: 207
+    reset_value: 0x000
+    validation:
+      legal_range: "0 .. 4095 (must satisfy per_wf * NUM_WF <= SGPR_SIZE_TOTAL)"
+      stride: 1
+      cross_check: "sgpr_size_per_wf * num_wf <= sgpr_size_total"
+    atomicity_group: gpr_group
+    launch_role: "SGPR slots allocated per warp"
+
+  - name: host_pds_size_per_wf
+    gpu_port: io_host_req_bits_host_pds_size_per_wf
+    width_bits: 18
+    direction: input
+    csr_offset: 0x4000103C        # launch_shadow_window.PDS_SIZE_PER_WF [17:0]
+    csr_name: PDS_SIZE_PER_WF
+    bit_range: "[17:0]"
+    snapshot_bit_msb: 236
+    snapshot_bit_lsb: 219
+    reset_value: 0x00000
+    validation:
+      legal_range: "0 .. 262143 (per-warp PDS byte size)"
+      stride: 1
+    atomicity_group: pds_group
+    launch_role: "Per-warp parameter-data-store size"
+
+  - name: host_pds_baseaddr
+    gpu_port: io_host_req_bits_host_pds_baseaddr
+    width_bits: 32
+    direction: input
+    csr_offset: 0x40001040        # launch_shadow_window.PDS_BASEADDR
+    csr_name: PDS_BASEADDR
+    bit_range: "[31:0]"
+    snapshot_bit_msb: 268
+    snapshot_bit_lsb: 237
+    reset_value: 0x00000000
+    validation:
+      legal_range: "DRAM aperture (0x0..0x3FFFFFFF) or device-private PDS region"
+      stride: 4                   # word-aligned
+    atomicity_group: addr_group
+    launch_role: "Base of per-warp parameter data store"
+
+  - name: host_gds_baseaddr
+    gpu_port: io_host_req_bits_host_gds_baseaddr
+    width_bits: 32
+    direction: input
+    csr_offset: 0x40001044        # launch_shadow_window.GDS_BASEADDR
+    csr_name: GDS_BASEADDR
+    bit_range: "[31:0]"
+    snapshot_bit_msb: 300
+    snapshot_bit_lsb: 269
+    reset_value: 0x00000000
+    validation:
+      legal_range: "DRAM aperture or GDS region; 0x0 = no GDS"
+      stride: 4
+    atomicity_group: addr_group
+    launch_role: "Base of group-data-store"
+
+  - name: host_gds_size_total
+    gpu_port: io_host_req_bits_host_gds_size_total
+    width_bits: 32
+    direction: input
+    csr_offset: 0x40001048        # launch_shadow_window.GDS_SIZE_TOTAL
+    csr_name: GDS_SIZE_TOTAL
+    bit_range: "[31:0]"
+    snapshot_bit_msb: 332
+    snapshot_bit_lsb: 301
+    reset_value: 0x00000000
+    validation:
+      legal_range: "0 .. 0xFFFFFFFF (0 = no GDS allocated)"
+      stride: 1
+    atomicity_group: addr_group
+    launch_role: "Total GDS size in bytes/words"
+
+  - name: host_asid
+    gpu_port: io_host_req_bits_host_asid
+    width_bits: 16
+    direction: input
+    csr_offset: 0x4000104C        # launch_shadow_window.ASID
+    csr_name: ASID
+    bit_range: "[15:0]"
+    snapshot_bit_msb: 348
+    snapshot_bit_lsb: 333
+    reset_value: 0x0000
+    validation:
+      legal_range: "0x0 .. 0xFFFF (runtime ASID; 0 reserved for host)"
+      stride: 1
+    atomicity_group: asid_group
+    launch_role: "Runtime address-space ID for this workgroup's memory translations"
+
+# ----------------------------------------------------------------------
+# Atomicity groups — descriptor MUST be snapshotted all-or-nothing.
+# A doorbell commit reads ALL groups in the same cycle (or back-to-back cycles
+# with no intervening write accept), so the GPU never sees a torn descriptor.
+# ----------------------------------------------------------------------
+atomicity_groups:
+  wg_id_group:
+    fields: [host_wg_id]
+    rule: "Snapshot together with all other groups on DOORBELL.commit rising edge"
+  size_group:
+    fields: [host_num_wf, host_wf_size]
+    rule: "NUM_WF==0 or WF_SIZE==0 → descriptor_complete=false → DOORBELL rejects"
+  pc_group:
+    fields: [host_start_pc]
+    rule: "START_PC must be in legal range; else descriptor_complete=false"
+  grid_group:
+    fields: [host_kernel_size_3d_0, host_kernel_size_3d_1, host_kernel_size_3d_2]
+    rule: "All three must be ≥1; any 0 → descriptor_complete=false"
+  csr_group:
+    fields: [host_csr_knl]
+    rule: "Kernel-mode CSR baseline; opaque"
+  gpr_group:
+    fields:
+      - host_vgpr_size_total
+      - host_sgpr_size_total
+      - host_lds_size_total
+      - host_vgpr_size_per_wf
+      - host_sgpr_size_per_wf
+    rule: "per_wf * NUM_WF must be ≤ *_size_total for VGPR/SGPR (descriptor_complete cross-check)"
+  pds_group:
+    fields: [host_pds_size_per_wf, host_pds_baseaddr]
+    rule: "PDS size + base must be consistent (base+size*NUM_WF within DRAM aperture)"
+  addr_group:
+    fields: [host_pds_baseaddr, host_gds_baseaddr, host_gds_size_total]
+    rule: "All addresses must be in DRAM aperture (or 0 for no-GDS)"
+  asid_group:
+    fields: [host_kernel_asid, host_asid]
+    rule: "ASIDs must be currently registered in the M04 aperture policy bitmap; else DENY"
+
+# ----------------------------------------------------------------------
+# Launch contract — what gpgpu_cmd_csr_adapter (M08) must implement.
+#   RB-01 (Round C3A, 2026-07-12): M08 is the SOLE owner of the DOORBELL
+#   transaction's AXI-Lite BRESP (OKAY on full-predicate pass with exactly
+#   one launch side-effect; SLVERR on busy/invalid-field/duplicate with no
+#   descriptor mutation). The Round C2 `doorbell_commit_req` (M05->M08
+#   strobe) is WITHDRAWN; the doorbell trigger is now the M08-INTERNAL
+#   write-decode strobe `doorbell_commit_pulse`.
+# ----------------------------------------------------------------------
+launch_contract:
+  commit_csr: 0x40001054          # launch_shadow_window.DOORBELL
+  commit_field: commit            # [0:0]
+  commit_is_write_pulse: true     # SW writes 1; hardware auto-clears next cycle
+  doorbell_trigger: doorbell_commit_pulse   # M08-INTERNAL write-decode strobe (RB-01 Round C3A; NOT an M05->M08 port)
+  doorbell_bresp_owner: m08        # RB-01 sole owner
+  doorbell_bresp_policy: |
+    OKAY  (2'b00) — accept_launch true: 19-field atomic snapshot captured,
+                    launch novel, no active launch, descriptor_complete (see
+                    descriptor_complete_predicate) passes, M03 OPERATIONAL;
+                    then EXACTLY ONE io_host_req_valid assertion.
+    SLVERR (2'b10) — descriptor_complete=false (any RB-06/RB-04 failure),
+                     busy/active-launch, invalid-field, duplicate-sequence
+                     of an in-flight launch's ARMED window, or non-OPERATIONAL:
+                     NO snapshot, NO active-descriptor mutation, NO launch
+                     side-effect. (This is M08's own reject SLVERR — distinct
+                     from M07's DECERR 2'b11 for unmapped addr[15:12].)
+    OKAY  (2'b00) — duplicate LAUNCH_SEQUENCE of an in-flight LAUNCHED or
+                     DONE-cached launch: idempotent NOP-ack (cached result on
+                     DONE), NO new side-effect.
+    Never two BRESPs for one DOORBELL transaction; never a torn descriptor.
+  descriptor_complete_predicate: |
+    # RB-06 (Round C3A, 2026-07-12) — full predicate; M08 evaluates.
+    # Any single failure -> descriptor_complete=false -> SLVERR,
+    # NO snapshot, NO launch side-effect, NO active-descriptor mutation.
+    descriptor_complete =
+        (num_wf            ∈ [1, 12])                                  AND  # count; NUM_WF==0 -> false
+        (wf_size           ∈ [1, 32])                                  AND  # legal range
+        (wf_size           is power-of-two ∈ {1,2,4,8,16,32})          AND  # RB-06 power-of-two on WF_SIZE
+        (kernel_size_3d_0  ∈ [1, 2047])                                AND  # each grid dim ≠ 0
+        (kernel_size_3d_1  ∈ [1, 2047])                                AND
+        (kernel_size_3d_2  ∈ [1, 2047])                                AND
+        (start_pc % 4 == 0)                                            AND  # instruction-aligned
+        (start_pc ∈ DRAM aperture OR kernel-text region)               AND  # RB-06 range
+        (pds_baseaddr % 4 == 0)                                        AND  # word-aligned
+        (gds_baseaddr % 4 == 0 OR gds_baseaddr == 0)                   AND  # 0 -> no GDS allowed
+        (vgpr_size_per_wf * num_wf ≤ vgpr_size_total)                  AND  # RB-06 capacity
+        (sgpr_size_per_wf * num_wf ≤ sgpr_size_total)                  AND  # RB-06 capacity
+        (pds_baseaddr + pds_size_per_wf * num_wf ≤ DRAM_TOP)           AND  # RB-06 no-overflow
+        (gds_baseaddr + gds_size_total ≤ DRAM_TOP OR gds_baseaddr == 0) AND # RB-06 no-overflow / no-GDS
+        (m04_aperture_policy accepts {host_kernel_asid, host_asid})    AND  # RB-06 ASID registered -> not DENY
+        (reserved bits [31:width_bits] of ALL 19 CSRs == 0)            AND  # RB-04 consumer-side check
+        (all 19 CSRs written since reset / since last launch)               # RB-06 19-field completeness (written-bitmap)
+    # DRAM_TOP = 0x3FFFFFFF (end of dram_aperture_1gib in address_map.yaml).
+    # The written-bitmap is a 19-bit register, one bit per CSR field, set on
+    # each accepted write to the corresponding launch_shadow_window CSR offset,
+    # cleared on reset and on a successful launch (DONE->IDLE rollback). A
+    # doorbell commit with any written-bitmap bit==0 -> descriptor_complete=false.
+  accept_predicate: |
+    accept_launch =
+        doorbell_commit_pulse AND                                      # M08-INTERNAL (RB-01 Round C3A; NOT M05 strobe)
+        descriptor_complete AND                                        # see descriptor_complete_predicate (RB-06 full)
+        (m03_activity_state == OPERATIONAL) AND
+        (NOT any_active_launch) AND                                    # single in-flight
+        (launch_sequence valid AND not already completed)
+  snapshot_timing: |
+    On the cycle DOORBELL.commit is observed (write-pulse), the adapter
+    samples ALL 19 CSR fields into a frozen launch-shadow register, drives
+    io_host_req_valid=1 with the 19 io_host_req_bits_* pins set from that
+    shadow, and waits for io_host_req_ready. Subsequent CSR writes to the
+    shadow window are REJECTED or DEFERRED (SLVERR) while any_active_launch.
+    The snapshot is atomic (single write-enable on all 19 fields — either all
+    latch or none; assert_m08_snapshot_atomic_not_torn): a torn descriptor
+    is NEVER presented to the GPU.
+  launch_role_summary: |
+    Drives io_host_req_valid + io_host_req_bits_* (19 pins) for exactly
+    one workgroup; collects io_host_rsp (wf_done_wg_id) and correlates
+    by wg_id; surfaces completion via M05 COMPLETION_* CSRs.
+  exactly_once: |
+    A duplicate doorbell (same LAUNCH_SEQUENCE already active or completed)
+    MUST NOT cause a second io_host_req_valid assertion or second GPU side
+    effect. It returns the cached completion (if DONE) or is NOP-acked (if
+    still LAUNCHED). See M08 duplicate-doorbell FSM (IDLE/ARMED/LAUNCHED/DONE).
+  # RB-04 (Round C3A, 2026-07-12) — reserved-bit contract, restated at the
+  # M08 consumer. See m08_consumer_reserved_bit_contract below for the
+  # full text.
+  reserved_bit_restatement: |
+    Each io_host_req_bits_* pin is driven from the LOW width_bits of its CSR;
+    upper bits [31:width_bits] are reserved=0 (write-ignored by adapter,
+    read-as-0 by adapter). The adapter masks reserved bits to zero on the
+    atomic snapshot and never propagates them to the GPU pin. A doorbell
+    commit with any non-zero reserved bit set on any of the 19 CSRs ->
+    descriptor_complete=false -> SLVERR, NO snapshot, NO launch side-effect.
+  m08_consumer_reserved_bit_contract: |
+    # RB-04 (Round C3A, 2026-07-12) — the M08 consumer-side obligation.
+    # Authoritative restatement; mirror lives in M08 MAS §2.1.
+    1. For every one of the 19 io_host_req_bits_* fields, the GPU-side pin
+       width is width_bits (listed per-field in descriptor_fields[] above).
+       The backing CSR is 32 bits wide. Only the LOW width_bits of the CSR
+       feed the pin; the upper [31:width_bits] bits are RESERVED.
+    2. RESERVED semantics at M08:
+         - WRITE:  host writes to reserved bits are IGNORED (WAR ignored).
+                   The adapter does NOT latch them into the snapshot register.
+         - READ:   the adapter returns reserved bits as 0 on reads of the
+                   launch_shadow_window CSRs.
+         - SNAPSHOT: the adapter MASKS reserved bits to zero on the atomic
+                     snapshot load (single write-enable gate), so the GPU
+                     pin never observes a non-zero reserved bit.
+    3. On doorbell commit (doorbell_commit_pulse), M08 additionally CHECKS
+       that every one of the 19 CSRs has reserved bits == 0. If ANY CSR has
+       a non-zero reserved bit set at commit time -> descriptor_complete=false
+       -> BRESP=SLVERR, NO snapshot, NO launch side-effect, NO active-
+       descriptor mutation. This is a fail-closed check; the adapter does
+       not silently mask-and-launch.
+    4. This contract is the consumer-side counterpart to the producer-side
+       RDL write-pulse definition in REG/system_registers.rdl; both MUST
+       agree that reserved bits are zero on a legal commit.
+
+# ----------------------------------------------------------------------
+# host_rsp channel — 3 ports (companion to the 19 descriptor inputs)
+# Lives here because it is part of the host-ABI contract; the raw signal
+# manifest also lists these names. Direction is w.r.t. the GPU module.
+# ----------------------------------------------------------------------
+host_rsp:
+  - name: io_host_rsp_ready
+    direction: input              # input to GPU
+    width_bits: 1
+    gpu_port: io_host_rsp_ready
+    csr_offset: "n/a (driven by adapter FSM)"
+    reset_value: 0
+    role: "Adapter drives ready when it can accept a wf_done"
+  - name: io_host_rsp_valid
+    direction: output             # output of GPU
+    width_bits: 1
+    gpu_port: io_host_rsp_valid
+    csr_offset: 0x40002000        # completion_fault_window.COMPLETION_VALID [0]
+    csr_name: COMPLETION_VALID
+    bit_range: "[0:0]"
+    reset_value: 0x0
+    role: "GPU pulses valid when a warp completes; adapter retires"
+  - name: io_host_rsp_bits_inflight_wg_buffer_host_wf_done_wg_id
+    direction: output             # output of GPU
+    width_bits: 32
+    gpu_port: io_host_rsp_bits_inflight_wg_buffer_host_wf_done_wg_id
+    csr_offset: 0x40002004        # COMPLETION_SEQUENCE / wf_done_wg_id correlation
+    csr_name: COMPLETION_SEQUENCE
+    bit_range: "[31:0]"
+    reset_value: 0x0
+    role: "Workgroup ID whose last warp just completed — correlate to host_wg_id"
+
+# ----------------------------------------------------------------------
+# Tile-link-like L2 memory interface — GPU↔DRAM.
+# These are the 9 io_out_a + 7 io_out_d ports (16 total). Direction is
+# w.r.t. the GPU module.
+# ----------------------------------------------------------------------
+tl_a_channel:                     # GPU → mem request (9 ports)
+  note: |
+    TL-UL-like A-channel from GPU. M08 gpgpu_tl_to_axi_mem_adapter packs
+    each beat into a single-beat AXI4 transaction (ARLEN=AWLEN=0, WLAST=1).
+    opcode[2:0] is TL-UL: 0=PutFullData,1=PutPartialData,2=Arithmetic,
+    3=Logical,4=Get,5=Hint,6=AcquireBlock,7=AcquirePerm. The adapter maps
+    Get→AXI AR, Put*→AXI AW+W; Arithmetic/Logical/Hint/Acquire* are
+    rejected as out-of-profile (SLVERR + first-fault) in the baseline.
+  ports:
+    - {name: io_out_a_0_ready,             direction: input,  width_bits: 1,     gpu_port: io_out_a_0_ready}
+    - {name: io_out_a_0_valid,             direction: output, width_bits: 1,     gpu_port: io_out_a_0_valid}
+    - {name: io_out_a_0_bits_opcode,       direction: output, width_bits: 3,     gpu_port: io_out_a_0_bits_opcode,  semantics: "TL-UL opcode"}
+    - {name: io_out_a_0_bits_size,         direction: output, width_bits: 7,     gpu_port: io_out_a_0_bits_size,    semantics: "log2(byte_size) of beat"}
+    - {name: io_out_a_0_bits_source,       direction: output, width_bits: 16,    gpu_port: io_out_a_0_bits_source,  semantics: "raw source ID (preserved by 16-entry scoreboard, SYS-046)"}
+    - {name: io_out_a_0_bits_address,      direction: output, width_bits: 32,    gpu_port: io_out_a_0_bits_address}
+    - {name: io_out_a_0_bits_mask,         direction: output, width_bits: 128,   gpu_port: io_out_a_0_bits_mask,    semantics: "1024b beat → 128B per beat → 128 bit byte-enable"}
+    - {name: io_out_a_0_bits_data,         direction: output, width_bits: 1024,  gpu_port: io_out_a_0_bits_data}
+    - {name: io_out_a_0_bits_param,        direction: output, width_bits: 3,     gpu_port: io_out_a_0_bits_param,   semantics: "TL-UL param (lane hint / prefetch)"}
+
+tl_d_channel:                     # mem → GPU response (7 ports)
+  note: |
+    TL-UL-like D-channel back to GPU. Adapter unpacks AXI4 R-channel into
+    this. opcode[2:0] is TL-UL: 0=AccessAck,1=AccessAckData,2=HintAck,
+    3=Grant,4=GrantData,5=ReleaseAck. Adapter maps AXI R→AccessAckData(1),
+    AXI B→AccessAck(0).
+  ports:
+    - {name: io_out_d_0_ready,             direction: output, width_bits: 1,     gpu_port: io_out_d_0_ready}
+    - {name: io_out_d_0_valid,             direction: input,  width_bits: 1,     gpu_port: io_out_d_0_valid}
+    - {name: io_out_d_0_bits_opcode,       direction: input,  width_bits: 3,     gpu_port: io_out_d_0_bits_opcode,   semantics: "TL-UL opcode (AccessAck / AccessAckData)"}
+    - {name: io_out_d_0_bits_size,         direction: input,  width_bits: 7,     gpu_port: io_out_d_0_bits_size}
+    - {name: io_out_d_0_bits_source,       direction: input,  width_bits: 16,    gpu_port: io_out_d_0_bits_source,  semantics: "echoed raw source ID (must match scoreboard)"}
+    - {name: io_out_d_0_bits_data,         direction: input,  width_bits: 1024,  gpu_port: io_out_d_0_bits_data}
+    - {name: io_out_d_0_bits_param,        direction: input,  width_bits: 3,     gpu_port: io_out_d_0_bits_param}
+
+# ----------------------------------------------------------------------
+# Status / counters — 4 ports
+# ----------------------------------------------------------------------
+counters:
+  note: "inst_cnt_0/1 are SM instruction counters (2 SMs); M08 surfaces them to M05."
+  ports:
+    - {name: io_inst_cnt_0,  direction: output, width_bits: 32, gpu_port: io_inst_cnt_0, csr_offset: 0x40002010, csr_name: INST_CNT_0}
+    - {name: io_inst_cnt_1,  direction: output, width_bits: 32, gpu_port: io_inst_cnt_1, csr_offset: 0x40002014, csr_name: INST_CNT_1}
+
+misc_in:
+  note: "cycle_cnt is an external free-running 20-bit cycle counter fed INTO the GPU; icache_invalidate pulses an i-cache invalidate."
+  ports:
+    - {name: io_cycle_cnt,         direction: input,  width_bits: 20, gpu_port: io_cycle_cnt,        csr_offset: 0x40002018, csr_name: CYCLE_CNT,  role: "external cycle counter input to GPU"}
+    - {name: io_icache_invalidate, direction: input,  width_bits: 1,  gpu_port: io_icache_invalidate, csr_offset: "n/a (event pulse)",                role: "pulse i-cache invalidate"}
+
+# ----------------------------------------------------------------------
+# Port coverage — every one of the 46 GPU named ports appears exactly once.
+# ----------------------------------------------------------------------
+port_coverage:
+  total_gpu_named_ports: 46
+  covered_in_this_manifest: 46
+  breakdown:
+    clock_reset: 2                 # clock, reset (listed in gpu_raw_ports.yaml)
+    host_req_handshake: 2          # io_host_req_ready, io_host_req_valid (gpu_raw_ports.yaml)
+    host_req_descriptor_fields: 19 # the 19 io_host_req_bits_* fields above
+    host_rsp: 3                    # io_host_rsp_ready/valid/wf_done_wg_id above
+    tl_a_channel: 9                # io_out_a_0_* above
+    tl_d_channel: 7                # io_out_d_0_* above
+    counters: 2                    # io_inst_cnt_0/1 above
+    misc_in: 2                     # io_cycle_cnt, io_icache_invalidate above
+  check: "2+2+19+3+9+7+2+2 = 46 (matches rtl/gpgpu/top/GPU.sv lines 83-128)"
+
+# ----------------------------------------------------------------------
+# RDL regmap status — Round C2 (2026-07-12): bijection applied; deltas closed.
+# ----------------------------------------------------------------------
+rdl_delta_status: applied_in_round_c2_2026_07_12; bijection_complete_19_of_19
+
+evidence_status: authoritative_frozen_descriptor

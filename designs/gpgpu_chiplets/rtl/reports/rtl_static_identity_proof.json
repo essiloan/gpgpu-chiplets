@@ -1,0 +1,302 @@
+{
+  "candidate": "RTL-C-0031",
+  "regression_id": "RTL-C-0031-FIND-WGID-PACKING",
+  "source_file": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+  "source_sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+  "contract_total_width": 349,
+  "packed_total_width": 349,
+  "total_width_ok": true,
+  "concat_listed_order_msb_first": [
+    "asid",
+    "gds_size",
+    "gds_base",
+    "pds_base",
+    "pds_per_wf",
+    "sgpr_per_wf",
+    "vgpr_per_wf",
+    "lds_tot",
+    "sgpr_tot",
+    "vgpr_tot",
+    "csr_knl",
+    "ksz_3d_2",
+    "ksz_3d_1",
+    "ksz_3d_0",
+    "kernel_asid",
+    "start_pc",
+    "wf_size",
+    "num_wf",
+    "wg_id"
+  ],
+  "concat_listed_order_lsb_first": [
+    "wg_id",
+    "num_wf",
+    "wf_size",
+    "start_pc",
+    "kernel_asid",
+    "ksz_3d_0",
+    "ksz_3d_1",
+    "ksz_3d_2",
+    "csr_knl",
+    "vgpr_tot",
+    "sgpr_tot",
+    "lds_tot",
+    "vgpr_per_wf",
+    "sgpr_per_wf",
+    "pds_per_wf",
+    "pds_base",
+    "gds_base",
+    "gds_size",
+    "asid"
+  ],
+  "field_count": 19,
+  "identity_proof_pass": true,
+  "per_field": [
+    {
+      "name": "wg_id",
+      "width": 32,
+      "packing_range": [
+        0,
+        31
+      ],
+      "extraction_range": [
+        0,
+        31
+      ],
+      "match": true
+    },
+    {
+      "name": "num_wf",
+      "width": 4,
+      "packing_range": [
+        32,
+        35
+      ],
+      "extraction_range": [
+        32,
+        35
+      ],
+      "match": true
+    },
+    {
+      "name": "wf_size",
+      "width": 6,
+      "packing_range": [
+        36,
+        41
+      ],
+      "extraction_range": [
+        36,
+        41
+      ],
+      "match": true
+    },
+    {
+      "name": "start_pc",
+      "width": 32,
+      "packing_range": [
+        42,
+        73
+      ],
+      "extraction_range": [
+        42,
+        73
+      ],
+      "match": true
+    },
+    {
+      "name": "kernel_asid",
+      "width": 16,
+      "packing_range": [
+        74,
+        89
+      ],
+      "extraction_range": [
+        74,
+        89
+      ],
+      "match": true
+    },
+    {
+      "name": "ksz_3d_0",
+      "width": 11,
+      "packing_range": [
+        90,
+        100
+      ],
+      "extraction_range": [
+        90,
+        100
+      ],
+      "match": true
+    },
+    {
+      "name": "ksz_3d_1",
+      "width": 11,
+      "packing_range": [
+        101,
+        111
+      ],
+      "extraction_range": [
+        101,
+        111
+      ],
+      "match": true
+    },
+    {
+      "name": "ksz_3d_2",
+      "width": 11,
+      "packing_range": [
+        112,
+        122
+      ],
+      "extraction_range": [
+        112,
+        122
+      ],
+      "match": true
+    },
+    {
+      "name": "csr_knl",
+      "width": 32,
+      "packing_range": [
+        123,
+        154
+      ],
+      "extraction_range": [
+        123,
+        154
+      ],
+      "match": true
+    },
+    {
+      "name": "vgpr_tot",
+      "width": 11,
+      "packing_range": [
+        155,
+        165
+      ],
+      "extraction_range": [
+        155,
+        165
+      ],
+      "match": true
+    },
+    {
+      "name": "sgpr_tot",
+      "width": 12,
+      "packing_range": [
+        166,
+        177
+      ],
+      "extraction_range": [
+        166,
+        177
+      ],
+      "match": true
+    },
+    {
+      "name": "lds_tot",
+      "width": 18,
+      "packing_range": [
+        178,
+        195
+      ],
+      "extraction_range": [
+        178,
+        195
+      ],
+      "match": true
+    },
+    {
+      "name": "vgpr_per_wf",
+      "width": 11,
+      "packing_range": [
+        196,
+        206
+      ],
+      "extraction_range": [
+        196,
+        206
+      ],
+      "match": true
+    },
+    {
+      "name": "sgpr_per_wf",
+      "width": 12,
+      "packing_range": [
+        207,
+        218
+      ],
+      "extraction_range": [
+        207,
+        218
+      ],
+      "match": true
+    },
+    {
+      "name": "pds_per_wf",
+      "width": 18,
+      "packing_range": [
+        219,
+        236
+      ],
+      "extraction_range": [
+        219,
+        236
+      ],
+      "match": true
+    },
+    {
+      "name": "pds_base",
+      "width": 32,
+      "packing_range": [
+        237,
+        268
+      ],
+      "extraction_range": [
+        237,
+        268
+      ],
+      "match": true
+    },
+    {
+      "name": "gds_base",
+      "width": 32,
+      "packing_range": [
+        269,
+        300
+      ],
+      "extraction_range": [
+        269,
+        300
+      ],
+      "match": true
+    },
+    {
+      "name": "gds_size",
+      "width": 32,
+      "packing_range": [
+        301,
+        332
+      ],
+      "extraction_range": [
+        301,
+        332
+      ],
+      "match": true
+    },
+    {
+      "name": "asid",
+      "width": 16,
+      "packing_range": [
+        333,
+        348
+      ],
+      "extraction_range": [
+        333,
+        348
+      ],
+      "match": true
+    }
+  ]
+}

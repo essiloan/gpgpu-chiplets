@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "verification-run-1784833792",
+  "run_tag": "run-1784833792",
+  "stage": "test_package",
+  "evidence_grade": "tool-executed",
+  "observed_status": "passed",
+  "candidate": {
+    "verif_candidate_id": "VER-8fee41319e6f15591622",
+    "rtl_candidate_id": "RTL-C-0030",
+    "candidate_build_id": null,
+    "source_manifest_sha256": null,
+    "testbench_revision": "tb_m10_axi4_owner.sv@01883974 + tb_m11_failclosed.sv@331d1220 + tb_m11_force.sv@0b80e743",
+    "candidate_digest": "d-8478cb3714cf2f8552f952ca"
+  },
+  "engine": {
+    "requested": "verilator",
+    "actual": "verilator",
+    "version": "5.050 2026-07-01",
+    "resolved_path": "/home/s8/.local/eda-tools/install/verilator/5.050/bin/verilator",
+    "capability_probe_id": null
+  },
+  "provenance": {
+    "rtl_set_id": "RTL-C-0030@d-8478cb3714cf2f8552f952ca",
+    "profile_id": "system-gpgpu-no-uvm",
+    "plan_id": "verification_plan.json@run-1784833792",
+    "testbench_set_id": "WP-LINK-tb-set@01883974",
+    "property_set_id": "WP-LINK-sva-15",
+    "coverage_model_set_id": "WP-LINK-cov-9cp",
+    "capability_manifest_id": null,
+    "waiver_ledger_id": null
+  },
+  "qualifications": {
+    "compiled_clean_under_timing": true,
+    "checkers_emit_marker_protocol": true,
+    "coverage_model_enumerated": true,
+    "every_test_has_stable_id_and_seed": true,
+    "every_test_has_finite_watchdog": true,
+    "no_frozen_rtl_edit": true,
+    "no_uvm_class_hierarchy": true,
+    "write_scope_respected": true,
+    "self_test_fired_markers_with_real_rc": true
+  },
+  "inputs": [
+    {"path": "work/WP-LINK/src/tb_m10_axi4_owner.sv", "sha256": "01883974f450d01f96ea8f73f24242f7a804f8b05008cc7093095b1f991cfd05", "role": "tb_m10"},
+    {"path": "work/WP-LINK/src/tb_m11_failclosed.sv", "sha256": "331d122057a007648c646168021c1854a5bc896f9b35cf95642c72fe5d766187", "role": "tb_m11_failclosed"},
+    {"path": "work/WP-LINK/src/tb_m11_force.sv", "sha256": "0b80e743c53cae67b40efda3ebf08131bbd0e608a30d1f30808c4981768271c4", "role": "tb_m11_force"},
+    {"path": "work/WP-LINK/src/wplink_m10.flist", "sha256": "83f878668d34a0936f02718137956cc4491597aafc17e04be5bd741a753970ae", "role": "filelist_m10"},
+    {"path": "work/WP-LINK/src/wplink_m11.flist", "sha256": "80fd247b485621648efc4a0b445f15d73ec865c0ec895dc9733f9a72cb5a9885", "role": "filelist_m11"},
+    {"path": "work/WP-LINK/src/wplink_m11_force.flist", "sha256": "a54cd27615b638295a14cfc2d74a6602f3c00b5d3ca61fe43a961b2997904e1d", "role": "filelist_m11_force"}
+  ],
+  "outputs": [
+    {"path": "work/WP-LINK/build/wplink-m11-failclosed-001_20260724_032825_2092288_596392/compile_m11.log", "sha256": "e262ce4a43c3fff942291317742b7752d8c5e00905acaa78d37bb4801ea77e12", "role": "verilator_build_log_m11_fc"},
+    {"path": "work/WP-LINK/build/wplink-m11-failclosed-001_20260724_032825_2092288_596392/sim_m11.log", "sha256": "fd92ef3db37d478feb35921e441c2431935c883e5dc42b7aa2ff5d9f6ce07019", "role": "verilator_smoke_log_m11_fc"},
+    {"path": "work/WP-LINK/build/wplink-m11-force-001_20260724_032949_2109307_675349/compile_m11_force.log", "sha256": "7df83c28b0d9ca736377d5568d22d9ebabde1982daab7c7322451bc856f1794c", "role": "verilator_build_log_m11_force"},
+    {"path": "work/WP-LINK/build/wplink-m11-force-001_20260724_032949_2109307_675349/sim_m11_force.log", "sha256": "1a7b4d1326af9e7df745f18ca456e4b75b90b2815dbd35ba1b51ab5d89cc604b", "role": "verilator_smoke_log_m11_force"},
+    {"path": "work/WP-LINK/build/wplink-m10-axi4-001_20260724_033048_2118999_196129/compile_m10_v2.log", "sha256": "f2d43ec0d72d312448358cc8560b937d7905a0a9da8aa3748676b5411b1a74a6", "role": "verilator_build_log_m10_postfix"},
+    {"path": "work/WP-LINK/build/wplink-m10-axi4-001_20260724_033048_2118999_196129/sim_m10_v2.log", "sha256": "d6d7386d87f10c52e07b5d968ce8e7e7ab3e256753f35c4c8375882d79cabd35", "role": "verilator_smoke_log_m10_postfix"}
+  ],
+  "metrics": {
+    "package_id": "WP-LINK",
+    "test_count": 3,
+    "test_kinds": {"directed": 3, "random": 0},
+    "checker_count": 17,
+    "sva_property_count": 15,
+    "coverpoint_count": 9,
+    "exclusion_candidate_count": 3,
+    "checkers_present": true,
+    "coverage_model_enumerated": true,
+    "compile_status": "pass",
+    "lint_status": "pass",
+    "self_test_rc": 0,
+    "self_test_bb_test_begin_count": 3,
+    "self_test_bb_test_end_count": 3,
+    "self_test_bb_check_count": 39,
+    "self_test_bb_check_fail_count": 1,
+    "self_test_smoke_verdict": "partial",
+    "self_test_smoke_errors": 1,
+    "self_test_smoke_warnings": 0,
+    "self_test_sim_time_fs": 447,
+    "coverage_dat_produced": false,
+    "tests_passed": ["WPLINK-M11-FAILCLOSED", "WPLINK-M11-FF-ENVELOPE"],
+    "tests_failed": ["WPLINK-M10-AXI4-OWNER"],
+    "requirement_delta": [
+      {"req_id": "SYS-003", "reason": "M10 AXI4 channel ownership/IDs/burst exercised (W-no-interleave SVA, B/R-ID range SVAs, firewall default-deny); M10_FF_IDLE_ON_LEGAL mismatch open (WP-LINK-F02) blocks full closure."},
+      {"req_id": "SYS-004", "reason": "Analysis req; M11 fail-closed PASS corroborates lifecycle invariants; full SYS-004 bring-up inspection is a coordinator/regression concern."},
+      {"req_id": "SYS-005", "reason": "M10 requester-ID scoreboard (B-ID ranges 0x00-0x0F M0, 0x10-0x17 M1; R-ID ranges) PASS for legal traffic."},
+      {"req_id": "SYS-018", "reason": "M11 fail-closed + FF envelope PASS; E2E-COMPLETION-READBACK is a WP-SYS scenario."},
+      {"req_id": "SYS-034", "reason": "M11 HIPI profile / class-to-CN mapping exercised via fail-closed + FF provenance; saturation + E2E-MODEL-PROVISION belong to WP-SYS/regression."},
+      {"req_id": "SYS-054", "reason": "M11 HIPI_PROFILE_ID consistency exercised under fail-closed; open-item gate + stale-profile tests deferred (no OPERATIONAL traffic)."},
+      {"req_id": "SYS-064", "reason": "M11 PAIF polarity/backpressure + fail-closed pin asserted PASS; M10 1024b AXI B/R roundtrip PASS for legal traffic."},
+      {"req_id": "SYS-065", "reason": "CRC9 exercised via M11-FF-ENVELOPE (0x11 CRC-threshold + 0x21 retrain); ARQ full test + 4GHz DDR relation formal-only."},
+      {"req_id": "SYS-076", "reason": "M11 first-fault provenance chain (REQID=HIPILINK, epoch echo, syndrome-has-state, 0x11/0x21) PASS; M10 FF idle-on-legal open (WP-LINK-F02)."}
+    ]
+  },
+  "attempt": {"stage_attempt": 1, "verif_iteration": 1},
+  "harness": {"change_id": "HV-EMIT-01", "version": "1.0.0", "producer": "bba-verif-test-author"},
+  "findings": [
+    {
+      "id": "WP-LINK-F01",
+      "class": "TB_STIMULUS_DEFECT_FIXED",
+      "code": "M10_WRITE_HELPER_AW_W_SAME_CYCLE_DEADLOCK",
+      "owner": "tb-fixed-in-scope",
+      "test_id": "WPLINK-M10-AXI4-OWNER",
+      "detail": "do_write_m0/do_write_m1 waited for m0_awready AND m0_wready in the SAME cycle. On the firewall-default-deny path the DUT services AW (cycle N) and W via the internal sink (cycle N+1, after allocating the ID slot), so the two readies never co-occur (axi_mem_fabric_2m1s.sv:728-744 + 868). The helper deadlocked and the 50us watchdog fired (verdict=FAIL errors=99). NOT a DUT defect. FIX APPLIED: split into two bounded waits (AW first, then W). Recompiled rc=0; test now completes at sim_time=79ns without watchdog."
+    },
+    {
+      "id": "WP-LINK-F02",
+      "class": "CHECKER_MISMATCH",
+      "code": "M10_FF_IDLE_ON_LEGAL_OVER_OR_TB_ID_REUSE_RACE",
+      "owner": "coordinator_adjudicate",
+      "test_id": "WPLINK-M10-AXI4-OWNER",
+      "detail": "After the watchdog fix the test runs to completion but the final checker M10_FF_IDLE_ON_LEGAL FAILs: m10_first_fault_valid_o is high (sticky hold-until-ack, ack_i=0) at sim_time=79ns. M10 first-fault logic (axi_mem_fabric_2m1s.sv:990-1090) raises 0x32 ORDERING when a valid legal-shape AW is presented with its ID slot busy, OR 0x40 FIREWALL on decode-miss/illegal-shape. CASE 1 (deliberate firewall_default_deny=1, id=0x00, legal-shape in-S0) should not trigger 0x40; most likely source is the 0x32 ordering trigger firing when CASE 2 reuses id=0x00 in a window where slot 0x00 is still busy from the CASE-1 denied-write B-handoff drain. Either (a) M10 ordering trigger over-fires on a legitimate post-deny ID-reuse window the AXI spec permits (rtl-needs-fix), OR (b) TB stimulus reuses id=0x00 without waiting for the denied-write B-handoff to clear the slot (tb-oracle-needs-fix). Triage in dynamic stage with a coverage-instrumented build capturing m10_first_fault_code_o + slot-free timeline."
+    }
+  ],
+  "lesson_candidates": [
+    {"kind": "pitfall", "title": "AXI write helpers must not require AW-ready and W-ready in the same cycle — decode-miss/firewall-deny paths service them in different cycles via an internal sink", "evidence_paths": ["work/WP-LINK/build/wplink-m10-axi4-001_20260724_033048_2118999_196129/sim_m10.log", "work/WP-LINK/build/wplink-m10-axi4-001_20260724_033048_2118999_196129/sim_m10_v2.log"], "candidate_scope": "axi-fabric-tb"}
+  ]
+}

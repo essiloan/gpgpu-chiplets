@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verif_release_report.schema.json",
+  "title": "Verif Release Report = Verification Signoff (cadence_harness)",
+  "description": "The CANONICAL verification signoff artifact and synthesis-handoff source of truth (test_report.json is now a compatibility VIEW generated from this). promotion=accepted only when EVERY quality dimension is pass and blockers is empty; a single fail/unknown/not_run dimension forces blocked. Each dimension verdict is taken as the MIN over its domain evidence — never averaged, never LLM-upgraded. Inlines verif_stage_envelope via allOf; the FINAL release report is gated to require envelope status=passed. bba-guru-verification refactor plan §8.4/§12.1/§20.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{"$ref": "verif_stage_envelope.schema.json"}],
+  "properties": {
+    "artifact_type": {"const": "verif_release_report"},
+    "stage": {"const": "release"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["promotion", "evidence_integrity", "dynamic_quality", "formal_quality", "coverage_quality", "requirement_closure", "knowledge_hygiene", "blockers", "rtl_candidate_id", "verif_candidate_id"],
+      "properties": {
+        "promotion": {"type": "string", "enum": ["accepted", "blocked"], "description": "accepted requires all six quality dimensions = pass AND blockers empty. Any fail/unknown/not_run dimension or non-empty blockers → blocked."},
+        "evidence_integrity": {"type": "string", "enum": ["pass", "fail", "unknown", "not_run"], "description": "All required evidence present, digests match, no fabricated values, candidate identity consistent across stages."},
+        "dynamic_quality": {"type": "string", "enum": ["pass", "fail", "unknown", "not_run"], "description": "Regression fan-in clean: all expected jobs terminal-passed, no missing/stale/unexpected."},
+        "formal_quality": {"type": "string", "enum": ["pass", "fail", "unknown", "not_run"], "description": "All must-prove proven, zero falsified, no undetermined/vacuous counted as proof."},
+        "coverage_quality": {"type": "string", "enum": ["pass", "fail", "unknown", "not_run"], "description": "Per-backend ledger meets profile targets; zero un-waived critical holes."},
+        "requirement_closure": {"type": "string", "enum": ["pass", "fail", "unknown", "not_run"], "description": "Every requirement reaches the closed state in the 8-state model."},
+        "knowledge_hygiene": {"type": "string", "enum": ["pass", "fail", "unknown", "not_run"], "description": "Lessons captured/declined; wiki/catalog updated per bb-capture-lesson."},
+        "blockers": {"type": "array", "description": "Every reason promotion is not accepted. Must be empty for accepted.", "items": {"type": "object", "required": ["dimension", "detail"], "properties": {"dimension": {"type": "string"}, "detail": {"type": "string"}, "owner": {"type": ["string", "null"]}, "refs": {"type": "array", "items": {"type": "string"}}}}},
+        "rtl_candidate_id": {"type": ["string", "null"], "description": "RTL-Cxxxx this signoff certifies."},
+        "verif_candidate_id": {"type": ["string", "null"], "description": "VER-Cxxxx certified by this signoff."},
+        "handoff_ref": {"type": ["string", "null"], "description": "Path to verification_handoff.json produced on acceptance."}
+      }
+    }
+  }
+}

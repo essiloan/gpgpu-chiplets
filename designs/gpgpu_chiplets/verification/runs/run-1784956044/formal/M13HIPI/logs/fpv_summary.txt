@@ -1,0 +1,57 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2026.03 FCS 64 bits for Linux64 4.18.0-372.26.1.el8_6.x86_64
+    Host Name: Practical_Training
+    User Name: s8
+    Printed on: Saturday, Jul25, 2026 01:52:10 PM CST
+    Working Directory: /home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784956044/formal/M13HIPI
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 18
+          assumptions     : 5                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 5                   ( 100.0% )
+          assertions      : 3                   
+           - proven       : 2                   ( 66.7% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 1                   ( 33.3% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 10                  
+           - unreachable  : 0                   ( 0.0% )
+           - covered      : 10                  ( 100.0% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+-------------------------------------------------------------------------------------------------------------------------
+       Name                                                             |    Result    |  Engine  |  Bound  |  Time    
+-------------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]--------------------------------------------------------------------------------------------------------
+[1]   fpv_m13_top.a_aw_stable:precondition1                                  covered         PRE           1    0.000 s      
+[2]   fpv_m13_top.a_w_stable:precondition1                                   covered         PRE           1    0.000 s      
+[3]   fpv_m13_top.a_ar_stable:precondition1                                  covered         PRE           1    0.000 s      
+[4]   fpv_m13_top.a_bvalid_stable:precondition1                              covered         N             2    0.001 s      
+[5]   fpv_m13_top.a_rvalid_stable:precondition1                              covered         N             2    0.000 s      
+[6]   fpv_m13_top.P1_one_req_per_roundtrip                                   cex             N             8    0.005 s      
+[7]   fpv_m13_top.P1_one_req_per_roundtrip:precondition1                     covered         N         2 - 6    0.005 s      
+[8]   fpv_m13_top.P2_no_admit_during_inflight                                proven          N      Infinite    0.000 s      
+[9]   fpv_m13_top.P2_no_admit_during_inflight:precondition1                  covered         N         2 - 6    0.005 s      
+[10]  fpv_m13_top.P_gate_admission_req_mailbox_ready                         proven          N      Infinite    0.000 s      
+[11]  fpv_m13_top.P_gate_admission_req_mailbox_ready:precondition1           covered         N             1    0.001 s      
+[12]  fpv_m13_top.c_p3a_inflight_reachable                                   covered         N         2 - 6    0.005 s      
+[13]  fpv_m13_top.c_p3b_re_arm_after_inflight                                covered         N         2 - 8    0.005 s      

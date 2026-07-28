@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "formal_freshness_check",
+  "run_tag": "run-1784211569",
+  "rtl_candidate_id": "RTL-C-0009",
+  "verif_candidate_id": "VER-C-DF47904FF3DC",
+  "checked_at": "2026-07-17",
+  "verdict": "REUSABLE — formal 9/9 evidence is fresh and byte-consistent; no re-proof",
+  "checks": {
+    "report_status": "passed",
+    "must_prove": "9/9 proven, 0 cex, 0 vacuous",
+    "evidence_grade": "formal-proven + qualifier formal-proven-on-validated-control-equivalent-storage-abstraction",
+    "normalized_vs_rtl_c_0009": {
+      "dram_stack_controller.sv": "functionally identical (only `default_nettype none->wire`; 0 other diff lines)",
+      "dram_stack_blackbox.sv": "functionally identical (only `default_nettype none->wire`; 0 other diff lines)"
+    },
+    "artifacts_present": [
+      "P-DRAM/coi/coi_report.{md,json}",
+      "P-DRAM/abstraction/{dram_stack_blackbox_abs.sv,wp_dram_fpv_abs_top.sv,abstraction_record.md,abs_proof_verdicts.json}",
+      "P-DRAM/miter/dram_control_projection_miter.sv",
+      "P-DRAM/mutation_abs/{dram_stack_blackbox_abs_mutA.sv,dram_stack_controller_mutB.sv,wp_dram_fpv_mutA_top.sv,wp_dram_fpv_mutB_top.sv}"
+    ],
+    "prior_full_storage_proof": "attempted_inconclusive_no_convergence (not re-run; session log sha256 882457be910b2146d374f9cbedb984df27ea49babeff6f83d65186c6a08acd93)"
+  },
+  "decision": "Reuse formal evidence as-is. Do NOT re-run any JasperGold proof this round (large-memory resource conservation per user directive)."
+}

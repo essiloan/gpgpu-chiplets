@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_formal_vacuity_unreachability",
+  "run_tag": "run-1784602218",
+  "rtl_candidate_id": "RTL-C-0018",
+  "generated_at": "2026-07-21T04:59:00.378271+00:00",
+  "vacuous_properties": [],
+  "unreachable_properties": [],
+  "over_constrained_properties": [],
+  "elaboration_failures": [
+    {
+      "partition": "WCOMPLETION",
+      "class": "ELABORATION",
+      "code": "VERI-1216",
+      "location": "dram_stack_controller.sv:753",
+      "detail": "index 8 out of range [0:7] for w_fifo_slot_q",
+      "blocking_properties": "all P-DRAM/MW properties in WCOMPLETION partition"
+    }
+  ],
+  "vacuity_diagnostics_note": "No prove -all was reached on the WCOMPLETION partition; therefore no vacuity/unreachability diagnostics were emitted by Jasper this round. The MW2/MW4 covers (COVER_MW2_COLLISION, COVER_MW4_DUEFULL) could not be evaluated for reachability. Carry-forward contract types A_NO_MW2_COLLISION/A_NO_MW4_DUEFULL as open/bounded (structurally unreachable precondition under the RTL-C-0018 fix per carry-forward note), NOT as machine-proven."
+}

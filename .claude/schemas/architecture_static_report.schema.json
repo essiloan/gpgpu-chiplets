@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_static_report.schema.json",
+  "title": "Architecture Static Report (cadence_harness)",
+  "description": "Static-evidence-stage report emitted by bba-arch-static (plan §5.7, §9). Aggregates the deterministic architecture checks (AC-G0..G14: authority uniqueness, graph/port conservation with reverse coverage, width arithmetic, FSM/counter reachability+bounds with reverse discovery, CDC/reset/epoch basis, transaction reference models, generated-skeleton elaboration, freshness, candidate integrity) plus the mutation suite, over the sealed candidate. Each entry in check_evidence records ONE deterministic check with a POPULATION DENOMINATOR and a reverse_coverage verdict (plan §4.4): a PASS that only validated set members without proving the set exhaustive is `partial`, never `pass`. CRITICAL: a tool_error/partial/unknown MUST NEVER aggregate to a release pass, and evidence_grade is the MIN rung any contributing check reached — never averaged, never LLM-upgraded. Inlines the architecture_stage_envelope shape (fields copied, not $ref'd — the harness validators run plain jsonschema.validate with no cross-file resolver and additionalProperties:false forbids allOf $ref composition).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_type", "design_name", "flow_id", "stage", "worker", "status", "evidence_grade", "started_at", "ended_at", "check_evidence"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "artifact_type": {"const": "architecture_static_report"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "flow_id": {"type": "string", "minLength": 1, "description": "ARCH-<design>-<timestamp>."},
+    "run_tag": {"type": ["string", "null"]},
+    "stage": {"const": "static"},
+    "worker": {"type": "string", "enum": ["bba-arch-static"]},
+    "status": {"type": "string", "enum": ["pass", "fail", "tool_error", "not_run", "partial", "unknown"], "description": "Typed status. tool_error/partial/unknown are honest non-pass verdicts and MUST NEVER aggregate to a release pass. status==pass requires every check pass, 0 CRITICAL, 0 HIGH, reverse_coverage present, and no unknown/partial/tool_error (plan §9.2)."},
+    "evidence_grade": {"type": "string", "enum": ["inventory-only", "parsed-structural", "cross-authority-consistent", "model-executed", "mutation-demonstrated", "independently-reviewed"], "description": "ORDERED ladder; the report caps at the MIN rung any check reached. mutation-demonstrated requires the mutation suite to have run with every required family caught."},
+    "started_at": {"type": "string"},
+    "ended_at": {"type": "string"},
+    "architecture_candidate_id": {"type": ["string", "null"], "description": "ARCH-Cxxxx — the sealed candidate this evidence is bound to. A candidate mismatch invalidates the evidence."},
+    "attempt": {"type": "object", "additionalProperties": false, "properties": {"stage_attempt": {"type": "integer", "minimum": 0}, "design_iteration": {"type": "integer", "minimum": 0}}},
+    "input_ids": {"type": "object", "additionalProperties": false, "properties": {"idea_set_id": {"type": "string"}, "prd_set_id": {"type": "string"}, "arch_spec_set_id": {"type": "string"}, "authority_set_id": {"type": "string"}, "requirement_set_id": {"type": "string"}, "module_contract_set_id": {"type": "string"}, "connection_graph_id": {"type": "string"}, "acir_id": {"type": "string"}, "retrieval_manifest_id": {"type": "string"}, "work_package_id": {"type": "string"}, "architecture_candidate_id": {"type": "string"}}},
+    "outputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    "findings": {"type": "array", "items": {"type": "object"}},
+    "decision_trace_id": {"type": ["string", "null"]},
+    "failure": {"type": ["object", "null"], "additionalProperties": false, "properties": {"class": {"type": ["string", "null"]}, "code": {"type": ["string", "null"]}, "owner": {"type": ["string", "null"]}}},
+    "change_request": {"type": ["object", "null"], "additionalProperties": false, "properties": {"kind": {"type": "string"}, "target_owner": {"type": "string"}, "rationale": {"type": "string"}}},
+    "lesson_candidates": {"type": "array", "items": {"type": "object", "required": ["kind", "title"], "additionalProperties": false, "properties": {"kind": {"type": "string", "enum": ["reuse-promotion", "pitfall", "pattern", "tool-recipe"]}, "title": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}, "candidate_scope": {"type": ["string", "null"]}}}},
+
+    "tool_evidence": {"type": "array", "description": "Generic per-tool execution evidence (envelope-level). The architecture static checks are recorded in check_evidence; this stays available for any external tool run.", "items": {"type": "object"}},
+
+    "check_evidence": {
+      "type": "array",
+      "description": "One entry per deterministic architecture check (plan §9.2). Every entry MUST carry a population denominator + a reverse_coverage verdict; a member-only PASS with reverse_coverage!=pass is at most `partial`. tool_error/partial/unknown are surfaced, never dropped, and force a non-pass overall status.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "gate", "status", "severity", "population_definition", "population_discovered", "population_checked", "reverse_coverage"],
+        "properties": {
+          "check_id": {"type": "string", "description": "Stable id, e.g. AC-G5-connectivity, AC-G7-counter-bounds."},
+          "gate": {"type": "string", "enum": ["AC-G0", "AC-G1", "AC-G2", "AC-G3", "AC-G4", "AC-G5", "AC-G6", "AC-G7", "AC-G8", "AC-G9", "AC-G10", "AC-G11", "AC-G12", "AC-G13", "AC-G14"], "description": "The AC-Gn gate face this check contributes to (plan §9.1)."},
+          "script": {"type": ["string", "null"], "description": "The architecture_*_check.py / architecture_static_gate.py that produced this record."},
+          "script_version": {"type": ["string", "null"]},
+          "status": {"type": "string", "enum": ["pass", "fail", "tool_error", "not_run", "partial", "unknown"], "description": "Typed check status. partial = members validated but the population was NOT proven exhaustive (reverse_coverage!=pass)."},
+          "severity": {"type": "string", "enum": ["none", "low", "medium", "high", "critical"], "description": "Worst severity among this check's findings; `none` iff pass with reverse coverage."},
+          "population_definition": {"type": "string", "description": "What the denominator IS — e.g. 'every module input port in the ACIR', 'every safety counter in live module contracts'."},
+          "population_discovered": {"type": "integer", "minimum": 0, "description": "Objects independently DISCOVERED by a reverse sweep of the source (not read from a curated manifest)."},
+          "population_checked": {"type": "integer", "minimum": 0, "description": "Objects the check actually evaluated. checked < discovered ⇒ reverse_coverage cannot be pass."},
+          "population_exempted": {"type": "integer", "minimum": 0, "default": 0},
+          "reverse_coverage": {"type": "string", "enum": ["pass", "fail", "not_applicable"], "description": "pass iff the check proved its population exhaustive (discovered ⊆ checked ∪ exempted). A forward-only member check with no reverse sweep is `fail` here (plan §3.1, §4.4)."},
+          "exemptions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["object_id", "reason"], "properties": {"object_id": {"type": "string"}, "reason": {"type": "string"}, "authorized_by": {"type": ["string", "null"]}}}},
+          "findings": {"type": "array", "description": "Structured per-object findings for this check.", "items": {"type": "object", "additionalProperties": false, "required": ["object_id", "severity", "invariant"], "properties": {"object_id": {"type": "string"}, "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"]}, "invariant": {"type": "string", "description": "The invariant violated, e.g. 'max_representable(width) >= threshold'."}, "detail": {"type": ["string", "null"]}, "evidence_pointer": {"type": ["string", "null"], "description": "path#pointer into the exact source bytes."}}}},
+          "evidence_files": {"type": "array", "items": {"type": "string"}},
+          "candidate_id": {"type": ["string", "null"], "description": "The architecture_candidate_id this check was bound to; must equal the report's."},
+          "digest": {"type": ["string", "null"], "description": "Deterministic digest of this check's inputs+result, for reproducibility."},
+          "failure_owner": {"type": ["string", "null"], "description": "The owner_package / worker a failure routes back to (plan §9.2)."},
+          "remediation_class": {"type": ["string", "null"], "description": "Typed remediation class for routing."},
+          "evidence_grade": {"type": ["string", "null"], "enum": ["inventory-only", "parsed-structural", "cross-authority-consistent", "model-executed", "mutation-demonstrated", "independently-reviewed", null], "description": "The rung this individual check reached."}
+        }
+      }
+    },
+    "mutation_evidence": {
+      "type": "array",
+      "description": "Mutation-suite results (plan §9.3). Organized by invariant FAMILY, not historical finding count. Every required family must be CAUGHT; a family that a mutation could sneak past is a gate blind spot. The suite reports its own denominator (mutations_total) INCLUDING gate blind-spot mutations.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["family", "mutation_id", "mutation_class", "expected", "caught"],
+        "properties": {
+          "family": {"type": "string", "enum": ["Enumeration", "Connectivity", "Width", "Authority", "FSM", "Transaction", "CDC", "RAS", "Traceability", "Review"], "description": "The invariant family (plan §9.3)."},
+          "mutation_id": {"type": "string"},
+          "mutation_class": {"type": "string", "description": "e.g. delete-sink, add-ghost-object, counter-unreachable, response-deletion, duplicate-canonical."},
+          "target_check": {"type": ["string", "null"], "description": "The check_id expected to catch this mutation."},
+          "expected": {"type": "string", "enum": ["caught", "gate_blind_spot"], "description": "caught = a healthy check must fail on this mutation; gate_blind_spot = a mutation deliberately outside the current manifest, proving the reverse-discovery denominator."},
+          "caught": {"type": "boolean", "description": "Whether the mutation was actually caught (the check flipped to fail)."},
+          "detail": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "mutation_summary": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Denominator rollup for the mutation suite (plan §9.3 — coverage must report its denominator).",
+      "properties": {
+        "families_required": {"type": "array", "items": {"type": "string"}},
+        "families_covered": {"type": "array", "items": {"type": "string"}},
+        "families_pending": {"type": "array", "items": {"type": "string"}, "description": "Required families whose AC-Gn check has not landed yet (honest denominator narrowing — never silently dropped)."},
+        "mutations_total": {"type": "integer", "minimum": 0},
+        "mutations_caught": {"type": "integer", "minimum": 0},
+        "blind_spot_mutations": {"type": "integer", "minimum": 0, "description": "Count of expected==gate_blind_spot entries (reverse-discovery probes)."},
+        "all_required_families_caught": {"type": "boolean"}
+      }
+    },
+    "gate_summary": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Machine-judgeable rollup (plan §9.2). gate_pass is true ONLY when all_checks_pass AND critical==0 AND high==0 AND reverse_coverage_all_pass AND no unknown/partial/tool_error AND candidate_identity_consistent.",
+      "properties": {
+        "checks_total": {"type": "integer", "minimum": 0},
+        "checks_passed": {"type": "integer", "minimum": 0},
+        "critical": {"type": "integer", "minimum": 0},
+        "high": {"type": "integer", "minimum": 0},
+        "medium": {"type": "integer", "minimum": 0},
+        "low": {"type": "integer", "minimum": 0},
+        "reverse_coverage_all_pass": {"type": "boolean"},
+        "has_unknown_partial_toolerror": {"type": "boolean"},
+        "candidate_identity_consistent": {"type": "boolean"},
+        "gate_pass": {"type": "boolean"},
+        "text": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
+

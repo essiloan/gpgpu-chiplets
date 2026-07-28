@@ -1,0 +1,18 @@
+{
+  "rtl_candidate_id": "RTL-C-0021",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-5f58ca5c2d7e51f9e781960c",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "design_iteration": null,
+  "work_package_ids": [],
+  "files": [
+    {
+      "path": "src/designs/gpgpu_chiplets/rtl/file_list.f",
+      "sha256": "6c3f6a7fbb0135df9b081ac899dd7d23d04d00c1d9167e8963665114c21f596a",
+      "source_path": "designs/gpgpu_chiplets/rtl/file_list.f"
+    }
+  ],
+  "file_count": 1,
+  "immutable": true,
+  "sealed_at": "2026-07-21T18:45:29.865518+00:00"
+}

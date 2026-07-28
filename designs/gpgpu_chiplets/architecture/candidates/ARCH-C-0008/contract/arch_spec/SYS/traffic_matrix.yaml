@@ -1,0 +1,120 @@
+# GPGPU Chiplets — Traffic Matrix (SYS-017, SYS-042, SYS-047)
+# Authority for bb-create-verif-plan saturation tests + performance_model.md.
+# Idea source: idea/06 §Traffic matrix template, §Workload metric boundary.
+
+schema_version: 1
+design_name: gpgpu_chiplets
+active_clock_plan_id: CLKPLAN_F0_500
+
+# Each entry cites the OI-* that owns the closure of numerical values.
+# Bare TBD forbidden past G2_ARCH (SYS-056).
+flows:
+  - flow_id: GPGPU-TO-DRAM
+    source: gpgpu_subsystem_wrapper
+    target: dram_stack_controller
+    type: read_write_data
+    coherency: non_coherent
+    fabric: axi_mem_fabric_2m1s
+    axi_ids: "0x00..0x0F"
+    max_outstanding: 16
+    burst_bytes: 128
+    burst_beats: 1
+    ordering_domain: per_allocated_axi_id
+    qos_class: bulk_compute
+    security_domain: device_local_static_aperture
+    sustained_gbs:
+      value: target_not_demonstrated
+      owner_role: performance_owner
+      close_by_gate: G2_ARCH
+      required_input: workload trace + DRAM model
+      fail_criterion: "value missing or unqualified when performance release requested"
+      evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/workload_performance_budget.yaml
+      open_item_ref: OI-PERF-001
+    peak_gbs:
+      value: 64.0  # 1024-bit × 500 MHz / 8 = ideal peak; NOT sustained
+      status: ideal_peak_not_sustained
+      open_item_ref: OI-PERF-002
+    timeout_ns:
+      value: target_not_demonstrated
+      owner_role: performance_owner
+      close_by_gate: G2_ARCH
+      required_input: workload trace + watchdog budget
+      fail_criterion: "no bounded timeout before RTL"
+      evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/workload_performance_budget.yaml
+      open_item_ref: OI-PERF-003
+    verification:
+      - random_burst
+      - backpressure
+      - poison_propagation
+      - reset_during_outstanding
+      - source_id_preservation
+
+  - flow_id: HIPI-BULK-TO-DRAM
+    source: external_host_via_hipi_endpoint
+    target: dram_aperture
+    type: model_load_command_result
+    coherency: non_coherent
+    fabric: axi_mem_fabric_2m1s
+    axi_ids: "0x10..0x17"
+    max_outstanding: 8
+    burst_bytes: 2048
+    burst_beats: 16
+    ordering_domain: per_hipi_transaction_sequence
+    qos_class: host_bulk
+    security_domain: lifecycle_allowed_host_aperture
+    sustained_gbs:
+      value: target_not_demonstrated
+      owner_role: performance_owner
+      close_by_gate: G2_ARCH
+      required_input: HIPI provisioning trace
+      fail_criterion: "value missing when performance release requested"
+      evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/workload_performance_budget.yaml
+      open_item_ref: OI-PERF-004
+    peak_gbs:
+      value: 48.0  # 768-bit PAIF × 500 MHz / 8 = digital ideal; raw PHY = 128 GB/s but not equal to payload
+      status: ideal_digital_peak_not_sustained
+      open_item_ref: OI-PERF-005
+    timeout_ns:
+      value: target_not_demonstrated
+      owner_role: performance_owner
+      close_by_gate: G2_ARCH
+      required_input: HIPI link trace
+      fail_criterion: "no bounded timeout before RTL"
+      evidence_path: designs/gpgpu_chiplets/arch_spec/SYS/workload_performance_budget.yaml
+      open_item_ref: OI-PERF-006
+    verification:
+      - compatibility_fail_closed
+      - address_firewall_negative
+      - completion_sequence_correlation
+      - replay_duplicate_side_effect_negative
+
+  - flow_id: MGMT-CONTROL-LOCAL
+    source: primary_system_controller
+    target: local_logic_die_blocks
+    type: management
+    qos_class: management_high
+    must_progress_under_data_saturation: true
+    fabric: axil_ctrl_fabric_1m2s
+    verification:
+      - control_progress_under_dram_saturation
+      - jtag_lifecycle_gate
+      - ingress_quiescent_handover
+
+# First-order bandwidth budgets (idea/06 §First-order equations)
+first_order_budgets:
+  b_dram_peak_gbs: 64.0           # 1024-bit × 500 MHz / 8
+  b_dram_sustained_target_gbs: 38.4   # 60% of peak (synthetic stream target, NOT achieved)
+  b_hipi_paif_peak_gbs: 48.0      # 768-bit × 500 MHz / 8
+  b_hipi_phy_raw_each_direction_gbs: 128.0   # 4 lanes × 32 IO × 8 Gbit/s / 8
+  b_gpgpu_peak_gflops: 64.0       # 2 SM × 32 lanes × 1 FMA × 2 FLOP × 500 MHz
+  p1_decode_weight_compute_gflops_per_s: 7.24   # 10 token/s × 0.7236 GFLOP/token
+  p1_prefill_required_gflops_per_s: 37.1         # 185.25 GFLOP / 5 s
+  p1_decode_traffic_gbs: 4.69      # weight 3.85 + KV 0.84
+
+closure_rule: >-
+  B_dram_sust >= B_gpgpu_req_for_local_cache_misses; B_axi_sust >= B_gpgpu_req;
+  B_hipi_sust >= model_load_and_result_readback; latency_tail <= workload_deadline.
+  No PPA or performance closure claim without named corner, activity/workload assumptions,
+  and reproducible reports/traces.
+
+evidence_status: target_not_demonstrated

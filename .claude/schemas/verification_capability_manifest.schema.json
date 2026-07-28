@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/verification_capability_manifest.schema.json",
+  "title": "Verification Capability Manifest (cadence_harness)",
+  "description": "Frozen-once-per-flow probe of verification-relevant tools (xcelium/xrun, imc, verilator, verilator_coverage, icarus, jaspergold) + Claude Code capability. Written at the env stage and consumed by engine/profile resolution; workers never silently fall back after seeing this — requested/actual/license_status/smoke stay visible and the evidence_grade ceiling drops when a requested engine is unavailable. Mirrors synthesis_capability_manifest. bba-guru-verification refactor plan §6.10/§8.2. additionalProperties:false at top.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["probe_id", "probed_at", "tools"],
+  "properties": {
+    "schema_version": {"type": "string", "default": "1.0"},
+    "probe_id": {"type": "string", "description": "cap-<sha16> over the tools body."},
+    "probed_at": {"type": "string", "description": "ISO8601 UTC."},
+    "claude_code": {
+      "type": "object",
+      "description": "Server capability (nested subagents >=2.1.172; subagent_model_inherit >=2.1.196).",
+      "properties": {
+        "version": {"type": ["string", "null"]},
+        "nested_agents": {"type": "boolean"},
+        "subagent_model_inherit_precedence": {"type": "boolean"}
+      }
+    },
+    "tools": {
+      "type": "array",
+      "description": "One probe entry per tool. license_status ∈ checked-out|denied|not_required|unknown. smoke.status ∈ passed|failed|not_available.",
+      "items": {
+        "type": "object",
+        "required": ["tool", "license_status"],
+        "properties": {
+          "tool": {"type": "string"},
+          "resolved_path": {"type": ["string", "null"], "description": "realpath of the binary that answered the probe."},
+          "version": {"type": ["string", "null"]},
+          "app": {"type": ["string", "null"], "description": "Product/app signature returned by the version probe (guards wrapper/basename collisions)."},
+          "license_status": {"type": "string", "enum": ["checked-out", "denied", "not_required", "unknown"]},
+          "smoke": {
+            "type": "object",
+            "properties": {
+              "status": {"type": "string", "enum": ["passed", "failed", "not_available"]},
+              "evidence_path": {"type": ["string", "null"]},
+              "proof_summary": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "failure_class": "none",
+  "retry": {
+    "auto_retry": false,
+    "handling": "no failure"
+  },
+  "timed_out": false,
+  "missing_outputs": [],
+  "output_digests": {},
+  "recorded_env": {},
+  "workdir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/mutB_proj_job_logs/fpv-P-DRAM-mutB_20260717_103901_687760_654210",
+  "replay_script": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784211569/formal/P-DRAM/mutB_proj_job_logs/fpv-P-DRAM-mutB_20260717_103901_687760_654210/replay.sh"
+}

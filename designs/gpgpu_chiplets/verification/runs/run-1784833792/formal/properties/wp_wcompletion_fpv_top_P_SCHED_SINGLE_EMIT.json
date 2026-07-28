@@ -1,0 +1,21 @@
+{
+  "name": "wp_wcompletion_fpv_top.P_SCHED_SINGLE_EMIT",
+  "partition": "WCOMPLETION",
+  "status": "falsified",
+  "engine": "Tri",
+  "runtime_s": 61.6,
+  "depth_or_bound": 4129,
+  "cex_ref": {
+    "bound_cycles": 4129,
+    "engine": "Tri",
+    "found_by_incidental_trace": "wp_wcompletion_fpv_top.g_wprop[22].P7_SAT:precondition1",
+    "source": "WCOMPLETION/fpv_proj/jg.log IPF055 line 5443",
+    "classification": "verification-owned FPV ghost-harness property (scheduler single-emit lemma); CEX at depth-boundary via shared induction premise; NOT canonical must_prove; RTL bytes unchanged; routes to verification re-author OR escalate-user"
+  },
+  "assumptions_count": 5,
+  "must_prove": false,
+  "candidate_id": "VER-8fee41319e6f15591622",
+  "rtl_candidate_id": "RTL-C-0030",
+  "run_tag": "run-1784833792",
+  "prior_debt_adjudication": "Worker-authored scheduler single-emit lemma."
+}

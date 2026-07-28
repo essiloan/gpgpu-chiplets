@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_scope_boundary",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0031",
+  "in_scope": [
+    "re-bind the coverage scope/eligibility contract authority to RTL-C-0031 (continuation of the C9 v2.0 fact-class established under ARCH-DEC-0007)",
+    "C31 8-class per-point partition (line/branch/toggle) summing to 1139/1329, 1152/1588, 25670/58496",
+    "C9->C31 denominator drift analysis (legitimate RTL evolution; frozen boundary preserved)",
+    "carry-over of tiered-signoff-target semantics (no change to 90/80/70; no change to tier assignments; no new user decision required)",
+    "EXC-FROZEN-GPGPU-CORE-C31 reissue (4-condition machine check for RTL-C-0031)"
+  ],
+  "non_goals": [
+    "editing PRD/arch_spec/mas (frozen, read-only)",
+    "editing RTL-C-0031 candidate bytes or frozen GPGPU core bytes",
+    "re-running verification or stimulus (this contract only binds the existing run-1784950932 evidence)",
+    "re-proving formal (9/9 carried UNCHANGED from RTL-C-0009; RTL-C-0031 sole delta M08 wg_id fix PROVEN EQUIVALENT)",
+    "promoting any candidate (NO ready-for-rtl, NO ready-for-verification, NO ready-for-synth self-declaration)",
+    "lowering a threshold (90/80/70 PRESERVED EXACTLY)",
+    "manufacturing coverage closure (coverage_gate stays BLOCKED)",
+    "touching C9 v2.0 evidence at designs/gpgpu_chiplets/architecture/contracts/coverage/ (retained read-only)",
+    "stacking coverage exclusions beyond the single authorized M15 store_q.data/.check (0 pts) and the EXC-FROZEN-GPGPU-CORE-C31 INTEGRATION-denominator signoff-accounting move"
+  ],
+  "frozen_boundaries": {
+    "rtl_candidate": "RTL-C-0031 (d-463c2bdeef690e42ff2d7719) — candidate bytes frozen at binding time",
+    "frozen_gpgpu_core": "rtl/gpgpu/** (0d0d72526b14d180c3ac72c05cd172af9b2506d55c70edad9d778e8514edb799) byte-identical C9 vs C31",
+    "arch_candidate": "ARCH-C-0009 (d-f4b8275d8e6d468d752dc268) — bound as authority, NOT re-sealed",
+    "arch_releases": "ARCH-R-0002 (composite) + ARCH-R-0003 (C9 coverage policy) read-only",
+    "mas": "mas/mas.json sha256 fa77ab3aa8878954ccf5555cbe09ec12df20446d7984e4ab7da6dbd676492e7c sealed",
+    "prd": "PRD.md sha256 4739ad76cdb49c52d6a515e11146c5d952d0b0b78bac9f0e170b446a870f2392 sealed",
+    "formal": "9/9 PROVEN carried UNCHANGED (freshness hash a5132af02044855994939223e7b299d9bfb536938b5056a2e41b693f735d1365)",
+    "C9_evidence": "designs/gpgpu_chiplets/architecture/contracts/coverage/* retained read-only (SUP-C31-001)"
+  },
+  "stops_at": "coverage-scope re-binding complete; coverage_gate = BLOCKED; route verification for directed-stimulus closure on the C31 TIER_P denominator; NO promote, NO ready-for-* self-declaration",
+  "write_area": [
+    "designs/gpgpu_chiplets/architecture/contracts/coverage_C31/ (this package ONLY)"
+  ]
+}

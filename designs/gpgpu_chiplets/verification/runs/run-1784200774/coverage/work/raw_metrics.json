@@ -1,0 +1,46 @@
+{
+  "metrics": [
+    {
+      "metric_id": "WP-COMPUTE-line",
+      "kind": "line",
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "scope": "gpgpu_subsystem_wrapper",
+      "covered": 55,
+      "total": 110,
+      "excluded": 0,
+      "database_digest": "da3344dac647546006ab93badf6be8aef90cb0c0c6e7bcf1fea8ec9670091937",
+      "exclusion_ids": [
+        "EXC-FROZEN-GPGPU-CORE"
+      ]
+    },
+    {
+      "metric_id": "WP-COMPUTE-branch",
+      "kind": "branch",
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "scope": "gpgpu_subsystem_wrapper",
+      "covered": 124,
+      "total": 154,
+      "excluded": 0,
+      "database_digest": "da3344dac647546006ab93badf6be8aef90cb0c0c6e7bcf1fea8ec9670091937",
+      "exclusion_ids": [
+        "EXC-FROZEN-GPGPU-CORE"
+      ]
+    },
+    {
+      "metric_id": "WP-COMPUTE-toggle",
+      "kind": "toggle",
+      "backend": "verilator",
+      "tool_version": "5.050",
+      "scope": "gpgpu_subsystem_wrapper",
+      "covered": 1435,
+      "total": 7866,
+      "excluded": 0,
+      "database_digest": "da3344dac647546006ab93badf6be8aef90cb0c0c6e7bcf1fea8ec9670091937",
+      "exclusion_ids": [
+        "EXC-FROZEN-GPGPU-CORE"
+      ]
+    }
+  ]
+}

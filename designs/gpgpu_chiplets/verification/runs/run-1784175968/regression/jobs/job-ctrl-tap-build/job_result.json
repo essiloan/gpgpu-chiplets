@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-ctrl-tap-build",
+  "test_id": "WP-CTRL-TAP-SIM",
+  "seed": 0,
+  "backend": "icarus-verilog",
+  "tool_version": "13.0",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "cd504259497a50d2917c6d7651f4d188a70cb0ea6dd639cd13508b388886db69",
+  "started_at": "2026-07-16T07:04:52.202145+00:00",
+  "ended_at": "2026-07-16T07:04:52.250527+00:00",
+  "timeout_s": 120,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "checker_errors": 0
+  },
+  "coverage_db": null
+}

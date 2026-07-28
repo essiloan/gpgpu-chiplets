@@ -1,0 +1,664 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784633805",
+  "authoritative_requirement_set": "PRD.md B (SYS-001..081)",
+  "authoritative_total": 81,
+  "traceability_source": "arch_spec/SYS/requirement_traceability.yaml (SYS-001..075) UNION mas.json::requirement_traceability.items (SYS-076..081, sealed owner+method+gate) -> 81/81",
+  "traceability_mapped_count": 81,
+  "unmapped_debt_count": 0,
+  "unmapped_debt_ids": [],
+  "total_requirements": 81,
+  "mapped_count": 81,
+  "closed_count": 0,
+  "entries": [
+    {
+      "req_id": "REQ-SYS-001",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SYS"
+    },
+    {
+      "req_id": "REQ-SEC-001",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SEC"
+    },
+    {
+      "req_id": "REQ-IO-002",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-003",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-004",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-MEM-007",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-MEM-008",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-MEM-009",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-SEC-002",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SEC"
+    },
+    {
+      "req_id": "REQ-MEM-010",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-IO-007",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-009",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-SEC-003",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SEC"
+    },
+    {
+      "req_id": "REQ-DFT-002",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "DFT"
+    },
+    {
+      "req_id": "REQ-CLK-007",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "REQ-PERF-005",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PERF"
+    },
+    {
+      "req_id": "REQ-PERF-006",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PERF"
+    },
+    {
+      "req_id": "REQ-IO-010",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-SEC-004",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SEC"
+    },
+    {
+      "req_id": "REQ-COMPUTE-001",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "COMPUTE"
+    },
+    {
+      "req_id": "REQ-COMPUTE-002",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "COMPUTE"
+    },
+    {
+      "req_id": "REQ-IO-001",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-005",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-MEM-001",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-CLK-008",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-001",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PERF-MODEL"
+    },
+    {
+      "req_id": "REQ-COMPUTE-003",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "COMPUTE"
+    },
+    {
+      "req_id": "REQ-COMPUTE-004",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "COMPUTE"
+    },
+    {
+      "req_id": "REQ-MEM-002",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-MEM-003",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-COMPUTE-006",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "COMPUTE"
+    },
+    {
+      "req_id": "REQ-MEM-011",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-IO-011",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-006",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-SYS-002",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SYS"
+    },
+    {
+      "req_id": "REQ-IO-012",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-SEC-005",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SEC"
+    },
+    {
+      "req_id": "REQ-SYS-003",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SYS"
+    },
+    {
+      "req_id": "REQ-SEC-006",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SEC"
+    },
+    {
+      "req_id": "REQ-PKG-001",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PKG"
+    },
+    {
+      "req_id": "REQ-CLK-001",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-002",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PERF-MODEL"
+    },
+    {
+      "req_id": "REQ-DFT-001",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "DFT"
+    },
+    {
+      "req_id": "REQ-SYS-004",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SYS"
+    },
+    {
+      "req_id": "REQ-PWR-001/002 + REQ-AREA-001/002",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PPA"
+    },
+    {
+      "req_id": "REQ-COMPUTE-005",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "COMPUTE"
+    },
+    {
+      "req_id": "REQ-IO-013",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-014",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-015",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-AREA-003 + REQ-PWR-003",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PPA"
+    },
+    {
+      "req_id": "REQ-IO-016",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-017",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-018",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-019",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-CLK-002",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "REQ-SYS-005",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SYS"
+    },
+    {
+      "req_id": "REQ-DFT-003",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "DFT"
+    },
+    {
+      "req_id": "REQ-DFT-004",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "DFT"
+    },
+    {
+      "req_id": "REQ-DFT-005",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "DFT"
+    },
+    {
+      "req_id": "REQ-DFT-006",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "DFT"
+    },
+    {
+      "req_id": "REQ-MEM-004",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-MEM-005",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-MEM-006",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-IO-020",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-IO-021",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-003",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PERF-MODEL"
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-005",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PERF-MODEL"
+    },
+    {
+      "req_id": "REQ-MEM-012",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "REQ-PERF-MODEL-004",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PERF-MODEL"
+    },
+    {
+      "req_id": "REQ-COMPUTE-007",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "COMPUTE"
+    },
+    {
+      "req_id": "REQ-CLK-003",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "REQ-CLK-004",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "REQ-CLK-005",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "REQ-CLK-006",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "REQ-CLK-009",
+      "evidence_owner": "formal",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "CLK"
+    },
+    {
+      "req_id": "SYS-076",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PROV"
+    },
+    {
+      "req_id": "SYS-077",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "KPI"
+    },
+    {
+      "req_id": "SYS-078",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "MEM"
+    },
+    {
+      "req_id": "SYS-079",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "IO"
+    },
+    {
+      "req_id": "SYS-080",
+      "evidence_owner": "review",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "PPA"
+    },
+    {
+      "req_id": "SYS-081",
+      "evidence_owner": "dynamic",
+      "testpoint_count": 1,
+      "mapped": true,
+      "closed": false,
+      "domain": "SYS"
+    }
+  ],
+  "traceability_debt_entries": []
+}

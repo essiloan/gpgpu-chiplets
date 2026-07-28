@@ -1,0 +1,21 @@
+version: 1
+updated: 2026-07-09
+scope: Babel/cadence_harness local keyword expansion
+synonyms:
+  fifo: [queue, first-in-first-out, sync-fifo, buffer]
+  cdc: [clock-domain-crossing, synchronizer, 2ff, two-flop]
+  rdc: [reset-domain-crossing, reset crossing]
+  pd: [physical-design, place-route, pnr, apr]
+  pnr: [place-route, physical-design, innovus]
+  sta: [timing, static-timing, mmmc, tempus, innovus-timing]
+  gds: [gdsii, streamout, layout]
+  hipi: [GB/T 46280, chiplet interconnect, die-to-die, CPIF, PAIF]
+  ucie: [chiplet interconnect, die-to-die]
+  ventus: [gpgpu, simt, rvv, opencl, chisel]
+  gpgpu: [gpu, simt, rvv, opencl, ventus]
+  xcelium: [xrun, simulation, coverage]
+  genus: [synthesis, logic-synthesis]
+  innovus: [place-route, pnr, physical-design, sta, qrc, rail-analysis]
+  jaspergold: [formal, cdc, rdc, lint, sva]
+  conformal: [lec, equivalence]
+  asap7: [pdk, 7nm, predictive, asap7sc7p5t]

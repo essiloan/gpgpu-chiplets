@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-compute-build",
+  "test_id": "WP-COMPUTE-BUILD",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "VER-C-7B25057F1306",
+  "command_digest": "af5ed48dae073203d83d40d86d2049e77749798ef3b0f1505be1c84f72000f73",
+  "started_at": "2026-07-16T06:51:26.397091+00:00",
+  "ended_at": "2026-07-16T06:51:51.077529+00:00",
+  "timeout_s": 300,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "unknown",
+  "verdict_markers": {
+    "begin_seen": false,
+    "end_seen": false,
+    "checker_errors": 0
+  },
+  "coverage_db": {
+    "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784175968/regression/jobs/job-compute-build",
+    "digest": null
+  }
+}

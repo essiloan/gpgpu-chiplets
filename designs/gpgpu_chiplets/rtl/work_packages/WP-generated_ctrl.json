@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-generated_ctrl",
+  "design_name": "gpgpu_chiplets",
+  "scope": "Author 9 module(s) into set 'generated_ctrl' (scoped-write: rtl/ctrl/**)",
+  "assigned_modules": [
+    "axil_ctrl_fabric_1m2s",
+    "clock_reset_manager",
+    "ctrl_ingress_mux",
+    "gpgpu_mem_cdc_bridge",
+    "gpgpu_subsystem_wrapper",
+    "hipi_ctrl_cdc_bridge",
+    "local_system_controller",
+    "security_policy_agent",
+    "system_csr"
+  ],
+  "allowed_write_paths": [
+    "rtl/ctrl/**"
+  ],
+  "read_only_deps": [
+    "rtl/gpgpu/**",
+    "cbb/rtl/gpgpu_chiplets_cbb.sv",
+    "architecture/**",
+    "mas/**"
+  ],
+  "acceptance_checks": [
+    {
+      "check": "per_module_lint",
+      "target": "axil_ctrl_fabric_1m2s",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "axil_ctrl_fabric_1m2s",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "axil_ctrl_fabric_1m2s",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "clock_reset_manager",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "clock_reset_manager",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "clock_reset_manager",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "ctrl_ingress_mux",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "ctrl_ingress_mux",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "ctrl_ingress_mux",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "gpgpu_mem_cdc_bridge",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "gpgpu_mem_cdc_bridge",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "gpgpu_mem_cdc_bridge",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "gpgpu_subsystem_wrapper",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "gpgpu_subsystem_wrapper",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "gpgpu_subsystem_wrapper",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "hipi_ctrl_cdc_bridge",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "hipi_ctrl_cdc_bridge",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "hipi_ctrl_cdc_bridge",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "local_system_controller",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "local_system_controller",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "local_system_controller",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "security_policy_agent",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "security_policy_agent",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "security_policy_agent",
+      "must": "matches_mas"
+    },
+    {
+      "check": "per_module_lint",
+      "target": "system_csr",
+      "engine": "slang",
+      "must": "clean"
+    },
+    {
+      "check": "elaboration",
+      "target": "system_csr",
+      "must": "elaborates"
+    },
+    {
+      "check": "interface_conformance",
+      "target": "system_csr",
+      "must": "matches_mas"
+    }
+  ],
+  "concurrency_group": "generated_ctrl",
+  "depends_on": [],
+  "owner_worker": null,
+  "mas_excerpt_refs": [],
+  "status": "completed"
+}

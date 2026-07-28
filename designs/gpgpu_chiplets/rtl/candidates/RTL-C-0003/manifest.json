@@ -1,0 +1,20 @@
+{
+  "rtl_candidate_id": "RTL-C-0003",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-2e30b4717a908b1db98c151b",
+  "mas_set_id": "mas-fa77ab3aa8878954ccf5555c",
+  "design_iteration": null,
+  "work_package_ids": [
+    "WP-INTEG-F-002-fix"
+  ],
+  "files": [
+    {
+      "path": "src/designs/gpgpu_chiplets/rtl/rtl_source_manifest.json",
+      "sha256": "ce5e27a5c8a1aa342ceeffac3682d2cebca553e72b7095107f669a9feaca5617",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/rtl/rtl_source_manifest.json"
+    }
+  ],
+  "file_count": 1,
+  "immutable": true,
+  "sealed_at": "2026-07-15T15:33:11.163767+00:00"
+}

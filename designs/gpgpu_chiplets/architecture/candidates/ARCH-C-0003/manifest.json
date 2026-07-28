@@ -1,0 +1,35 @@
+{
+  "architecture_candidate_id": "ARCH-C-0003",
+  "design": "gpgpu_chiplets",
+  "candidate_digest": "d-032e78429e5ad718a2bc106e",
+  "authority_set_id": null,
+  "design_iteration": 1,
+  "work_package_ids": [
+    "wp-integration"
+  ],
+  "files": [
+    {
+      "path": "contract/blocker_determinism_audit.json",
+      "sha256": "3f15455b2188fe0edce1032f61df12db0565d20c8d54d6c7e981060af6e4d070",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/mas/blocker_determinism_audit.json"
+    },
+    {
+      "path": "contract/mas_candidate.json",
+      "sha256": "69c70b5a7177b013267ae6c2c43c8619ba4069d77ebd06dbd207a3dd966b4afd",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/mas/mas_candidate.json"
+    },
+    {
+      "path": "contract/mas_expansion_summary.json",
+      "sha256": "6fbe5b5b89b4b5eeda28859d9bd9863226d5dc13243e14f6e7d1dd0f330bf35e",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/mas/mas_expansion_summary.json"
+    },
+    {
+      "path": "contract/requirement_traceability_mas.json",
+      "sha256": "fbae964d3c1a7e462b3617551ce01b350ed9d5fa98b13801677a7b7060ca57a7",
+      "source_path": "/home/s8/Babel/designs/gpgpu_chiplets/architecture/generated/mas/requirement_traceability_mas.json"
+    }
+  ],
+  "file_count": 4,
+  "immutable": true,
+  "sealed_at": "2026-07-15T10:42:14.421422+00:00"
+}

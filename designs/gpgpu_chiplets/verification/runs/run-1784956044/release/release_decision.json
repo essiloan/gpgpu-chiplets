@@ -1,0 +1,439 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "verif_release_decision",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "VERIF-gpgpu_chiplets-1784956044",
+  "run_tag": "run-1784956044",
+  "rtl_candidate_id": "RTL-C-0031",
+  "rtl_candidate_build_id": "d-463c2bdeef690e42ff2d7719",
+  "verif_candidate_id": "VER-c31r3-run-1784956044",
+  "profile_id": "system-gpgpu-no-uvm",
+  "authority": "ARCH-R-0005 (coverage_scope_contract v3.0-successor-C31-RTL-C-0031, AUTHORIZED)",
+  "decision_kind": "blocked",
+  "promotion": "blocked",
+  "status": "failed",
+  "evidence_grade": "smoke-only",
+  "decided_at": "2026-07-25T05:58:59+00:00",
+  "decider": "bba-verif-release (independent re-compute, NO_CHILD_SPAWN)",
+  "fanin_valid": false,
+  "fanin_reasons": [
+    "all_stages_passed_no_partial: non-passed: ['test_package=None', 'dynamic=failed', 'formal=failed', 'coverage=failed']",
+    "verif_candidate_id_agreement: flow=VER-c31-run-1784907886; mismatched: ['env=RTL-C-0031', 'coverage=VER-c31r3-run-1784956044']",
+    "expected_test_set_nonempty: profile requires tests but the compiled plan's expected job set is EMPTY \u2014 contract failure, not a vacuous pass",
+    "coverage_targets_met_per_backend: coverage ledger not clean",
+    "requirement_closure_complete: requirement closure incomplete"
+  ],
+  "gate_result": {
+    "gate_type": "verif",
+    "pass": false,
+    "checks_passed": "2/5",
+    "failed_checks": [
+      "signoff_dimensions_pass",
+      "promotion_accepted",
+      "lesson_captured"
+    ],
+    "report": "designs/gpgpu_chiplets/verification/runs/run-1784956044/release/quality_gate.json"
+  },
+  "mixed_run_evidence": {
+    "detected": true,
+    "active_flow_candidate": "VER-c31r3-run-1784956044 / run-1784956044",
+    "stale_bound_envelopes": [
+      "contract/verif_contract_report.json -> verif_candidate_id=VER-c31-run-1784907886, flow_id=VERIF-gpgpu_chiplets-1784907886, run_tag=run-1784907886",
+      "env/verif_env_report.json -> verif_candidate_id=RTL-C-0031, flow_id=verif-run-1784907886, run_tag=run-1784907886",
+      "formal/verif_formal_report.json -> flow_id=VERIF-gpgpu_chiplets-1784907886, run_tag=run-1784907886",
+      "formal/formal_fanin.json -> flow_id=VERIF-gpgpu_chiplets-1784907886, run_tag=run-1784907886 (self-reports valid=true despite 6 falsified+3 undetermined \u2014 REJECTED)"
+    ],
+    "note": "Contract/env/formal envelopes were carried forward from run-1784907886 and NOT re-bound to run-1784956044. The dynamic stage report was re-emitted for this round. rtl_candidate_id is consistent (RTL-C-0031) across all envelopes \u2014 the defect is verif_candidate_id/run_tag drift, which fails fanin check verif_candidate_id_agreement."
+  },
+  "waiver_validation": {
+    "ledger_path": "designs/gpgpu_chiplets/verification/waiver_ledger.json",
+    "validator_result": {
+      "valid": false,
+      "active_waivers": [
+        "EXC-FROZEN-GPGPU-CORE-C31"
+      ],
+      "rejected": [
+        {
+          "waiver_id": "EXC-FROZEN-GPGPU-CORE",
+          "reason": "scope.candidate_id=RTL-C-0012 != active candidate RTL-C-0031"
+        }
+      ],
+      "covered_metrics": [
+        "branch.class_b_frozen_gpgpu_internals",
+        "line.class_b_frozen_gpgpu_internals",
+        "toggle.class_b_frozen_gpgpu_internals"
+      ]
+    },
+    "active_waiver_explanation": "EXC-FROZEN-GPGPU-CORE-C31 is candidate-bound to RTL-C-0031, removes class_b (gpu_stub.sv) from INTEGRATION-signoff denominator ONLY, raw+eligible unchanged, counted_verified=false (TYPED_DEFERRED). It does NOT close a requirement and does NOT lower the TIER_P signoff denominator. The RTL-C-0012 waiver is historical-evidence-only (correctly rejected for this candidate).",
+    "harness_gap_noted": "EXC-FROZEN-GPGPU-CORE-C31 ledger entry is bound to run_tag=run-1784950932 but applied in run-1784956044; waiver_validator.py does NOT currently re-check run_tag scope (only candidate_id). Recommend harness hardening: add run_tag scope check to waiver_validator.py. This gap does NOT change the verdict (coverage fails on its own merits)."
+  },
+  "coverage_recompute": {
+    "source_database": "coverage/system_merged_C31_authority.dat (63636 lines, database_digest f9148140941a7293531d9187d7ae5c236959619d3b7655ed2d6fcdfd2b4f472a)",
+    "raw": {
+      "line": {
+        "covered": 1139,
+        "total": 1329,
+        "pct": 85.7
+      },
+      "branch": {
+        "covered": 1152,
+        "total": 1588,
+        "pct": 72.5
+      },
+      "toggle": {
+        "covered": 25670,
+        "total": 58496,
+        "pct": 43.9
+      }
+    },
+    "tier_p_signoff_denominator": {
+      "line": {
+        "covered": 742,
+        "total": 847,
+        "pct": 87.6,
+        "target": 90,
+        "miss": true
+      },
+      "branch": {
+        "covered": 814,
+        "total": 1064,
+        "pct": 76.5,
+        "target": 80,
+        "miss": true
+      },
+      "toggle": {
+        "covered": 20588,
+        "total": 44170,
+        "pct": 46.6,
+        "target": 70,
+        "miss": true
+      }
+    },
+    "profile_targets": {
+      "line": 90,
+      "branch": 80,
+      "toggle": 70
+    },
+    "verdict": "TIER_P misses ALL three thresholds (line 87.6<90, branch 76.5<80, toggle 46.6<70). Raw also misses all three. 8 critical coverage holes per coverage_holes.json."
+  },
+  "formal_recompute": {
+    "aggregate": {
+      "proven": 16,
+      "falsified": 6,
+      "covered": 16,
+      "undetermined": 3,
+      "not_run": 5,
+      "vacuous": 0
+    },
+    "per_partition": {
+      "FIREWALL": {
+        "proven": 5,
+        "falsified": 3,
+        "covered": 5,
+        "undetermined": 0,
+        "note": "5/5 core must-prove PROVEN; 3 second-order invariants falsified (DENIED_REQUEST_TERMINATION b=5, LEGAL_REQUEST_PROGRESS b=1, STALE_EPOCH_REJECTION_PRIORITY b=1)"
+      },
+      "FIRST_FAULT": {
+        "proven": 4,
+        "falsified": 0,
+        "covered": 4,
+        "undetermined": 0
+      },
+      "LAUNCH_GATE": {
+        "proven": 0,
+        "falsified": 2,
+        "covered": 3,
+        "undetermined": 0,
+        "note": "2 CEX at b=3 on TB-SVA sampling gap (db_fire_sys NBA + cycle-N+1 SVA implication); M13 P_gate_admission_req_mailbox_ready PROVEN confirms RTL correct"
+      },
+      "M11_FAIL_CLOSED": {
+        "proven": 5,
+        "falsified": 0,
+        "covered": 2,
+        "undetermined": 0
+      },
+      "M13HIPI": {
+        "proven": 2,
+        "falsified": 1,
+        "covered": 2,
+        "undetermined": 0,
+        "note": "P_gate_admission_req_mailbox_ready PROVEN; 1 cross-domain CEX"
+      },
+      "WCMR1": {
+        "status": "undetermined",
+        "reason": "jg terminated at budget; no properties.json"
+      },
+      "WCOMPLETION": {
+        "status": "undetermined",
+        "reason": "jg terminated at budget; G_BIND per-index lemma OPEN (gate12 debt carried)"
+      }
+    },
+    "rtl_correctness_conclusion": "No new RTL defect confirmed. M13 P_gate_admission_req_mailbox_ready PROVEN. SYS-079 wg_id packing fix PROVEN CORRECT (the C31 fix). M13 byte-identical C30<->C31. M14/M15 unchanged. The 6 falsified + 3 undetermined are TB-SVA-scope/second-order/budget-exhaustion, not RTL functional defects."
+  },
+  "dynamic_recompute": {
+    "jobs_total": 6,
+    "jobs_passed": 2,
+    "jobs_failed": 1,
+    "jobs_partial": 3,
+    "per_wp": {
+      "WP-SYS": {
+        "status": "passed",
+        "detail": "25/25 bb_checks PASS"
+      },
+      "WP-COMPUTE": {
+        "status": "partial",
+        "detail": "SYS-079 T5 wg_id=0xA005 PASS (31 bb_check_pass / 0 fail); mutation_caught=true"
+      },
+      "WP-DRAM": {
+        "status": "passed",
+        "detail": "14 tests PASS; mutation_selftest PASS"
+      },
+      "WP-CLK": {
+        "status": "partial",
+        "detail": "clock-domain directed subset ran"
+      },
+      "WP-CTRL": {
+        "status": "failed",
+        "detail": "9 TB-stimulus FAILs (jtag_bypass_shift, jtag_auth_chain, axil_aw_accepted, SEC009_COMPAT_PASS_PRIORITY_LOCKED, SEC013_FF_PAYLOAD_*) \u2014 verification-owned TB-strengthen"
+      },
+      "WP-LINK": {
+        "status": "partial",
+        "detail": "6/7 PASS; wplink-m13-mut-srcidle mutation escape (TB_BUG, verification-owned); M13 production SVA 12/12 PASS"
+      }
+    }
+  },
+  "requirement_ledger_81": {
+    "total": 81,
+    "verified": 5,
+    "executed_pending_coverage": 52,
+    "typed_deferred": 24,
+    "closed": 0,
+    "carried_architecture_owned_obligations": {
+      "count": 7,
+      "items": [
+        {
+          "req": "M02-005",
+          "kind": "epoch policy (cross-authority)",
+          "owner": "architecture",
+          "closure": "typed_deferred, NOT closed"
+        },
+        {
+          "req": "M01-004",
+          "kind": "lifecycle_strap",
+          "owner": "architecture",
+          "closure": "typed_deferred, NOT closed"
+        },
+        {
+          "req": "M01-011",
+          "kind": "stale-epoch clear",
+          "owner": "architecture",
+          "closure": "typed_deferred, NOT closed"
+        },
+        {
+          "req": "GAP-07",
+          "kind": "audit-log ingress",
+          "owner": "architecture",
+          "closure": "typed_deferred, NOT closed"
+        },
+        {
+          "req": "GAP-09",
+          "kind": "die-chain topology",
+          "owner": "architecture",
+          "closure": "typed_deferred, NOT closed"
+        },
+        {
+          "req": "M12-dual-domain",
+          "kind": "dual-domain first-fault split",
+          "owner": "architecture",
+          "closure": "typed_deferred, NOT closed"
+        },
+        {
+          "req": "M05-ff-mailbox",
+          "kind": "first-fault mailbox legacy",
+          "owner": "architecture",
+          "closure": "typed_deferred, NOT closed"
+        }
+      ],
+      "invariant": "All 7 remain typed+visible; none silently closed."
+    }
+  },
+  "typed_blockers": [
+    {
+      "blocker_id": "VB-001-coverage-tier-p-misses",
+      "dimension": "coverage_quality",
+      "kind": "coverage_below_target",
+      "detail": "TIER_P signoff denominator misses ALL three profile thresholds: line 87.6%<90 (742/847), branch 76.5%<80 (814/1064), toggle 46.6%<70 (20588/44170). Raw also misses: line 85.7%, branch 72.5%, toggle 43.9%. 8 critical coverage holes (directed-stimulus test obligations per VR-OBL-A/C/D). EXC-FROZEN-GPGPU-CORE-C31 waiver does NOT lower this denominator (class_b gpu_stub.sv only).",
+      "owner": "verification (TB-stimulus + coverage-model)",
+      "refs": [
+        "coverage/coverage_metric_ledger.json",
+        "coverage/coverage_holes.json",
+        "coverage/system_merged_C31_authority.dat",
+        "coverage/coverage_closure_proposal.json"
+      ]
+    },
+    {
+      "blocker_id": "VB-002-formal-launch-gate-tb-sva",
+      "dimension": "formal_quality",
+      "kind": "formal_debt",
+      "detail": "LAUNCH_GATE: 2 CEX at b=3 caused by TB-SVA sampling gap (db_fire_sys NBA-driven signal sampled at cycle-N+1 SVA implication). M13 P_gate_admission_req_mailbox_ready PROVEN confirms the RTL is correct. Fix = SVA must use $past() for NBA-driven signals. This is verification-owned formal debt, not an RTL defect.",
+      "owner": "verification (SVA author)",
+      "refs": [
+        "formal/LAUNCH_GATE/run_manifest.json",
+        "formal/formal_fanin.json"
+      ]
+    },
+    {
+      "blocker_id": "VB-003-formal-firewall-second-order",
+      "dimension": "formal_quality",
+      "kind": "formal_debt",
+      "detail": "FIREWALL: 3 second-order invariants falsified (DENIED_REQUEST_TERMINATION b=5, LEGAL_REQUEST_PROGRESS b=1, STALE_EPOCH_REJECTION_PRIORITY b=1). The 5/5 core must-prove firewall set is PROVEN. These second-order properties are strengthen-targets, not RTL defects.",
+      "owner": "verification (formal property author)",
+      "refs": [
+        "formal/FIREWALL/run_manifest.json",
+        "formal/FIREWALL/fpv_cex_classify.tcl"
+      ]
+    },
+    {
+      "blocker_id": "VB-004-formal-wcmr1-wcompletion-undetermined",
+      "dimension": "formal_quality",
+      "kind": "formal_partial",
+      "detail": "WCMR1 + WCOMPLETION/G_BIND UNDETERMINED at budget exhaustion (jg terminated, no properties.json emitted). G_BIND per-index lemma OPEN (gate12 debt carried from RTL-C-0018). Coverage of these write-completion properties is incomplete; cannot be promoted to accepted.",
+      "owner": "verification (formal budget/strategy)",
+      "refs": [
+        "formal/WCMR1/run_manifest.json",
+        "formal/WCOMPLETION/run_manifest.json"
+      ]
+    },
+    {
+      "blocker_id": "VB-005-wp-link-m13-mut-srcidle-escape",
+      "dimension": "dynamic_quality",
+      "kind": "verification_owned_tb_strengthen",
+      "detail": "WP-LINK negative mutation wplink-m13-mut-srcidle (force src_idle=1) was NOT caught by the SVA \u2014 the injected mutation escaped (3 errors). M13 production SVA is correct (12/12 PASS) but the non-vacuous negative-proof is incomplete. TB_BUG, verification-owned.",
+      "owner": "verification (WP-LINK TB author)",
+      "refs": [
+        "packages/WP-LINK/self_test.json",
+        "packages/WP-LINK/verif_test_package_report.json"
+      ]
+    },
+    {
+      "blocker_id": "VB-006-wp-ctrl-tb-stimulus-fails",
+      "dimension": "dynamic_quality",
+      "kind": "verification_owned_tb_stimulus",
+      "detail": "WP-CTRL: 9 TB-stimulus FAILs (jtag_bypass_shift, jtag_auth_chain, axil_aw_accepted, SEC009_COMPAT_PASS_PRIORITY_LOCKED, SEC013_FF_PAYLOAD_*). These are TB-stimulus/contract-drift issues (similar to prior round), NOT RTL defects \u2014 M02/M03 RTL unchanged and statically clean. Verification-owned TB-strengthen.",
+      "owner": "verification (WP-CTRL TB author)",
+      "refs": [
+        "packages/WP-CTRL/verif_test_package_report.json",
+        "packages/WP-CTRL/driver_result.json"
+      ]
+    }
+  ],
+  "additional_findings": [
+    {
+      "finding_id": "AF-001-mixed-run-evidence",
+      "kind": "stale_evidence",
+      "detail": "contract/env/formal stage envelopes are bound to run-1784907886 / VER-c31-run-1784907886, while the active flow is run-1784956044 / VER-c31r3-run-1784956044. The dynamic report was re-emitted for this round but the other three were carried forward stale. This fails fanin check verif_candidate_id_agreement. The formal_fanin.json self-reports valid=true despite 6 falsified + 3 undetermined \u2014 REJECTED (a producer's self-report is never proof).",
+      "owner": "verification coordinator (re-bind stale envelopes) + harness (waiver_validator run_tag scope)",
+      "refs": [
+        "contract/verif_contract_report.json",
+        "env/verif_env_report.json",
+        "formal/verif_formal_report.json",
+        "formal/formal_fanin.json"
+      ]
+    }
+  ],
+  "debt_reconciliation": {
+    "carried_forward_debt": [
+      {
+        "debt_id": "gate12-G_BIND-per-index-lemma",
+        "origin": "RTL-C-0018",
+        "status": "OPEN (WCOMPLETION undetermined)",
+        "owner": "verification"
+      },
+      {
+        "debt_id": "VERI-1216-WCOMPLETION-dead-code",
+        "origin": "prior round",
+        "status": "OPEN (verification-owned harness)",
+        "owner": "verification"
+      }
+    ],
+    "retired_debt": [],
+    "new_debt": [
+      {
+        "debt_id": "VB-001..006",
+        "status": "NEW this round",
+        "owner": "verification"
+      }
+    ],
+    "rtl_defects_confirmed_this_round": 0,
+    "note": "No new RTL defects. SYS-079 wg_id packing fix PROVEN CORRECT. M13/M14/M15 unchanged. The round is blocked on verification-owned coverage/formal/TB debt, not RTL."
+  },
+  "orphan_count": 0,
+  "promoted": false,
+  "ready_for_synth_emitted": false,
+  "predecessor_canonical_preserved": true,
+  "handoff": {
+    "label": "verif-needs-fix",
+    "route": "verification-owned rework (coverage closure + formal debt + TB-strengthen); NO rtl-needs-fix (no RTL defect); NO ready-for-synth",
+    "path": "designs/gpgpu_chiplets/.handoff/verif-needs-fix.md"
+  },
+  "single_legal_next_route": "verif-needs-fix \u2192 bba-guru-verification rework round on RTL-C-0031 (verification-owned: close 8 coverage holes to hit 90/80/70 TIER_P, fix LAUNCH_GATE/FIREWALL SVA sampling, run WCMR1/WCOMPLETION to completion or accept typed formal debt with external authorization, strengthen WP-CTRL/WP-LINK TBs). Do NOT route to synthesis.",
+  "blockers": [
+    {
+      "blocker_id": "VB-001-coverage-tier-p-misses",
+      "dimension": "coverage_quality",
+      "class": "coverage_below_target",
+      "detail": "TIER_P misses 90/80/70: line 742/847 (87.6% vs 90), branch 814/1064 (76.5% vs 80), toggle 20588/44170 (46.6% vs 70). Raw: line 1139/1329 (85.7%), branch 1152/1588 (72.5%), toggle 25670/58496 (43.9%). 8 critical coverage holes (directed-stimulus test obligations per VR-OBL-A/C/D). 0/81 requirements closed.",
+      "route": "verif-needs-fix (directed-stimulus expansion: wide-bus AXI/HIPI sweep for VR-OBL-C; DRAM corner-case sequences for VR-OBL-D; CDC/JTAG/auth-chain stimulus for VR-OBL-A)"
+    },
+    {
+      "blocker_id": "VB-002-formal-launch-gate-tb-sva",
+      "dimension": "formal_quality",
+      "class": "formal_debt",
+      "detail": "LAUNCH_GATE 2 CEX at b=3 (LAUNCH_GATE_ENFORCEMENT, LAUNCH_GATE_ENFORCEMENT_FWD). Root cause: TB-SVA sampling gap (db_fire_sys is NBA-assigned at gpgpu_subsystem_wrapper.sv:231 + the SVA implication uses cycle-N+1 sampling but gating condition is at cycle N). M13 P_gate PROVEN; M08 C31 fix orthogonal (COV_DB_FIRE covered). Not an RTL defect.",
+      "route": "verif-needs-fix (SVA re-sample with $past(launch_gate && !gpu_busy_sync[1] && !db_req_vld, 1) or gate on do_csr_write strobe)"
+    },
+    {
+      "blocker_id": "VB-003-formal-firewall-second-order",
+      "dimension": "formal_quality",
+      "class": "formal_debt",
+      "detail": "FIREWALL 3 second-order CEX: DENIED_REQUEST_TERMINATION (b=5), LEGAL_REQUEST_PROGRESS (b=1), STALE_EPOCH_REJECTION_PRIORITY (b=1). NOT in the core firewall must-prove set (5/5 core PROVEN: FW_AW_NO_BYPASS, FW_AR_NO_BYPASS, RESET_LOCKED_DEFAULT_DENY, LEGAL_ONLY_APERTURE_AFTER_COMPAT, POLICY_PAYLOAD_STABILITY).",
+      "route": "verif-needs-fix (CEX replay from legal reset; classify each as RTL-valid / invalid-assumption / harness-error using waveform evidence)"
+    },
+    {
+      "blocker_id": "VB-004-formal-wcmr1-wcompletion-undetermined",
+      "dimension": "formal_quality",
+      "class": "formal_partial",
+      "detail": "WCMR1 + WCOMPLETION/G_BIND UNDETERMINED at budget exhaustion (jg ran 22+ min at custom-engine trace attempts). G_BIND per-index lemma OPEN (gate12 debt carried from C30). profile.formal_policy.required=true NOT fully satisfied for these 2 partitions.",
+      "route": "verif-needs-fix (longer jg budget 3600s+ OR engine tuning; small property batches with checkpoints)"
+    },
+    {
+      "blocker_id": "VB-005-wp-link-m13-mut-srcidle-escape",
+      "dimension": "dynamic_quality",
+      "class": "verification_owned_tb_strengthen",
+      "detail": "WP-LINK negative mutation (force dut.u_req_mbox.src_idle=1) was NOT caught by the corrected SVA at sim_time=415 after 8 back-to-back writes. Production M13 CDC TB PASSes 12/12; M13HIPI P_gate_admission_req_mailbox_ready PROVEN. The non-vacuous proof of the production SVA is incomplete \u2014 the mutation TB needs stronger stimulus (longer burst, tighter cadence, or disturb the toggle_ack path).",
+      "route": "verif-needs-fix (strengthen the m13-mut-srcidle TB stimulus until SVA fires FAIL on at least one handshake)"
+    },
+    {
+      "blocker_id": "VB-006-wp-ctrl-tb-stimulus-fails",
+      "dimension": "dynamic_quality",
+      "class": "verification_owned_tb_strengthen",
+      "detail": "WP-CTRL tb_top: 63/4 FAIL (jtag_bypass_shift, jtag_auth_chain_no_spurious_sysdbg, axil_aw_accepted 100-cycle stall, aggregate). WP-CTRL sec: 51/5 FAIL (SEC009_COMPAT_PASS_PRIORITY_LOCKED, SEC013_FF_PAYLOAD_CODE/REQID/SYNDR). These are verification-owned TB-stimulus/contract-drift issues (similar to prior round page-address mismatch), NOT RTL defects. The prior round (run-1784907886) had WP-CTRL at 42/0 after applying 7 specific TB fixes.",
+      "route": "verif-needs-fix (apply the 7 prior-round TB fixes: irq_mask page 0x4000_2000\u21920x4000_3000, slave-1 stub, firewall aperture obs, launch_gate shell tie, M17 encoding, FF producer isolation, FF-03 clear)"
+    }
+  ],
+  "handoff_route": "verif-needs-fix",
+  "ready_for_synth": false,
+  "handoff_not_created": [
+    "ready-for-synth"
+  ],
+  "typed_deferred_architecture_obligations": [
+    "M02-005 epoch policy (REVISE)",
+    "M01-004 lifecycle_strap fail-open (REV-002)",
+    "M01-011 stale-epoch clear guards (DEFERRED)",
+    "GAP-07 audit-log ingress (DEFERRED)",
+    "GAP-09 die-chain topology (DEFERRED)",
+    "M12 dual-domain first-fault split (REV-004 LOW)",
+    "M05 first-fault mailbox debt (legacy 168-bit interface, F-RTL-C-0023-01)"
+  ],
+  "release_summary": "RTL-C-0031 verification round BLOCKED on coverage (TIER_P misses 90/80/70 by wide margin) + 4 verification-owned TB/formal-debt blockers. SYS-079 wg_id packing fix PROVEN CORRECT (the C31 sole delta). M13 P_gate PROVEN. No new RTL defects. Authority ARCH-R-0005 validated + bound to RTL-C-0031."
+}

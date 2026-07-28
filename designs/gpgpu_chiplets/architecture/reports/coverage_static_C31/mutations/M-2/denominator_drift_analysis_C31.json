@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "coverage_denominator_drift_analysis_C31",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "design_name": "gpgpu_chiplets",
+  "computed_at": "2026-07-25T00:00:00+00:00",
+  "rtl_candidate_id": "RTL-C-0031",
+  "rtl_candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "predecessor_rtl_candidate_id": "RTL-C-0009",
+  "predecessor_run_tag": "run-1784211569",
+  "current_run_tag": "run-1784950932",
+  "per_file_deltas": [
+    {
+      "file": "rtl/ctrl/clock_reset_manager.sv",
+      "class": "a_project_owned_synth_rtl",
+      "module": "M02",
+      "wp": "WP-CLK",
+      "status": "DIFFERS",
+      "c9_sha256": "d934230b379f9ab011bbf71d14500212ad146501b854aecc58f8e6948d7edacb",
+      "c31_sha256": "b0a560aec588d9eb346b3ce64f41af311e23652c0fcd86ee50a234a01ffc422c",
+      "added_lines_C31": 248,
+      "removed_lines_C9": 22,
+      "driver": "first-fault enrichment RTL-C-0023 + cold-POR epoch fix RTL-C-0024/0026 (m02_first_fault_* ports + ack_i)"
+    },
+    {
+      "file": "rtl/ctrl/system_csr.sv",
+      "class": "a_project_owned_synth_rtl",
+      "module": "M05",
+      "wp": "WP-CTRL/csr",
+      "status": "IDENTICAL",
+      "sha256": "11438afd7d319dcc3c982fbe91c19111927614c95a7ca28746ab8b4c9e1da2b8"
+    },
+    {
+      "file": "rtl/ctrl/security_policy_agent.sv",
+      "class": "a_project_owned_synth_rtl",
+      "module": "M04",
+      "wp": "WP-CTRL/sec",
+      "status": "DIFFERS",
+      "c9_sha256": "b13371cf26c7a7f3e30f4522d76e8e0dc03a77883dc6d6ae36aa74bd65ca7c39",
+      "c31_sha256": "54e122a039319c6d0ddc22312f9e759abf4befe4203c8b9890840b53a1a9e5f3",
+      "added_lines_C31": 154,
+      "removed_lines_C9": 35,
+      "driver": "first-fault enrichment RTL-C-0023 (m04_first_fault_* ports)"
+    },
+    {
+      "file": "rtl/ctrl/gpgpu_subsystem_wrapper.sv",
+      "class": "c_project_integration_wrappers",
+      "module": "M08",
+      "wp": "WP-COMPUTE, WP-SYS",
+      "status": "DIFFERS",
+      "c9_sha256": "6df9a42354b59c1b00b449267eabc6930ea72f79fc0a8ec5ade2fb40927f3aff",
+      "c31_sha256": "57b495c775816661ff7f103a2eca1a675b74803abfb8089186aaec958a1e3f18",
+      "added_lines_C31": 256,
+      "removed_lines_C9": 97,
+      "driver": "RTL-C-0031 SOLE CANDIDATE DELTA — M08 wg_id packing fix; PROVEN EQUIVALENT per WP-COMPUTE SYS-079 T5 PASS"
+    },
+    {
+      "file": "rtl/mgmt/jtag_tap_debug_gateway.sv",
+      "class": "a_project_owned_synth_rtl",
+      "module": "M16",
+      "wp": "WP-CTRL/tap",
+      "status": "DIFFERS",
+      "c9_sha256": "f00922611642b2d1eb74bd1e4a4fbacfe17973dc5b913c550bd69ab767bb93f3",
+      "c31_sha256": "6d3d74989f574410787a19124724308e339f9d3953f50fd20c9902428c9d5668",
+      "added_lines_C31": 182,
+      "removed_lines_C9": 1,
+      "driver": "first-fault event_epoch_i port addition"
+    },
+    {
+      "file": "rtl/dft/dft_scan_mbist_controller.sv",
+      "class": "g_m17_m18_evidence_pending",
+      "module": "M17",
+      "wp": "WP-CTRL/dft",
+      "status": "DIFFERS",
+      "c9_sha256": "3063dc61481ebd416e3154c7873b0acab495650157e7d135deadea1795f60eb2",
+      "c31_sha256": "342e3053b2b22e74456f0b3abd7395bd3f6f7014cb43157a0b6d91bc174eacee",
+      "added_lines_C31": 135,
+      "removed_lines_C9": 16,
+      "driver": "scan_clk_functional_i port addition"
+    },
+    {
+      "file": "rtl/io/hipi_endpoint.sv",
+      "class": "f_m11_partial_failclosed",
+      "module": "M11",
+      "wp": "WP-LINK",
+      "status": "DIFFERS",
+      "c9_sha256": "d5a8cd0928bb02090bfbaa39243b3dc29807241e0852763166d8002b0c7a451e",
+      "c31_sha256": "7c2aabf1d568a8f336040f1f1a4b29361b34fc5fc6c7aa0aabbe9fb2c1d69fbf",
+      "added_lines_C31": 29,
+      "removed_lines_C9": 16,
+      "driver": "HIPI fail-closed enrichment"
+    },
+    {
+      "file": "rtl/dram/dram_stack_controller.sv",
+      "class": "a_project_owned_synth_rtl",
+      "module": "M14",
+      "wp": "WP-DRAM, WP-SYS",
+      "status": "DIFFERS",
+      "c9_sha256": "e8da0eee93d7674e50c4676a9d31a228c3262eb73e8912da49b2e004670917d5",
+      "c31_sha256": "27c5fe9308fe8bc092a25220020ac87b540d984b2e285fc16ede092195f311a7",
+      "added_lines_C31": 1139,
+      "removed_lines_C9": 117,
+      "driver": "DRAM RTL-C-0019 readpath+scrubtimer+M15 round-robin scheduler + RTL-C-0023 first-fault port realization"
+    },
+    {
+      "file": "rtl/dram/dram_stack_blackbox.sv",
+      "class": "d_m15_product_control",
+      "module": "M15",
+      "wp": "WP-DRAM, WP-SYS",
+      "status": "DIFFERS",
+      "c9_sha256": "6b0e1d2db74228b959af34944d98aac98a5173baa678cbd80d9d8a6ecd0deb0b",
+      "c31_sha256": "b6e64603b5492c4679a56680edfca12bd0a4341fd56a44ee2c0a044a3ee60d2f",
+      "added_lines_C31": 147,
+      "removed_lines_C9": 32,
+      "driver": "M15 simultaneous-expiry drop fix (single ret_valid_q -> completion scheduler, user Option 4 expanded M15 into scope)"
+    },
+    {
+      "file": "cbb/rtl/gpgpu_chiplets_cbb.sv",
+      "class": "reused_cbb",
+      "module": "CBB",
+      "wp": "WP-CTRL/tap,fifo",
+      "status": "IDENTICAL",
+      "sha256": "89af4cd877ab4cdf512ae43ffab6074ebf70698d3883f768401ad40e2fb66471"
+    }
+  ],
+  "per_metric_aggregate_deltas": {
+    "line": {"c9_total": 907, "c31_total": 1329, "delta": "+422"},
+    "branch": {"c9_total": 1148, "c31_total": 1588, "delta": "+440"},
+    "toggle": {"c9_total": 45636, "c31_total": 58496, "delta": "+12860"},
+    "note": "All three metrics grew — denominator expanded, NOT contracted. Numerators also grew: line 706->1139 (+433), branch 789->1152 (+363), toggle 13187->25670 (+12483). Toggle pct lifted 28.9% -> 43.9% — genuine stimulus lift from the 6 canonical WP TB port-tie repair (all 6 WPs now build rc=0 under run-1784950932), NOT an accounting artifact."
+  },
+  "frozen_core_identity_proof": {
+    "frozen_set": "rtl/gpgpu/** (285 .sv files / 303 total files)",
+    "expected_digest": "0d0d72526b14d180c3ac72c05cd172af9b2506d55c70edad9d778e8514edb799",
+    "c9_byte_identical_to_c31": true,
+    "c9_vs_c31_digest_285sv": "8d7264c521ac1e3ca26f8a8430cb290876c6c03328b973651688d54bfda7927b (sorted relative paths, null-separated, content-hashed; identical across C9 baseline, C31 working tree, and C31 candidate src snapshot)",
+    "evidence": "designs/gpgpu_chiplets/verification/runs/run-1784950932/coverage/exc_frozen_gpgpu_core_machine_check_C31.json (4-condition machine check, all pass)",
+    "note": "the frozen GPGPU core boundary is byte-identical across C9 baseline, C31 working tree, and C31 candidate src snapshot — this is the basis for the EXC-FROZEN-GPGPU-CORE-C31 reissue"
+  },
+  "alternative_basis_reconciliation": {
+    "merged_dedup_basis": {"line_total": 1310, "branch_total": 1584, "toggle_total": 58496},
+    "perWP_sum_canonical": {"line_total": 1329, "branch_total": 1588, "toggle_total": 58496},
+    "delta": {"line": "+19 (1310 -> 1329)", "branch": "+4 (1584 -> 1588)", "toggle": "+0 (58496 both)"},
+    "root_cause": "19 line + 4 branch instrumented points are elaborated in >1 WP (gpgpu_subsystem_wrapper.sv appears in WP-COMPUTE and WP-SYS; dram_stack_controller.sv in WP-DRAM and WP-SYS); dedup-merge counts each shared KEY once, the per-WP SUM double-counts them. Toggle has 0 cross-WP key collision so its denominator is invariant.",
+    "canonical_basis_per_ARCH_DEC_0007_COV_Q2": "generation_B_perWP_sum (1329/1588/58496)"
+  },
+  "verdict": {
+    "classification": "DENOMINATOR_RECOUNT_NOT_REGRESSION",
+    "evidence": "denominator expanded (line +422, branch +440, toggle +12860) AND numerators expanded (line +433, branch +363, toggle +12483). All growth attributable to legitimate RTL evolution across M02/M04/M08/M11/M14/M15/M16/M17 with sha256-evidence per file (denominator_drift_C31.json). Frozen 285-file GPGPU boundary byte-identical (digest 0d0d72526b... unchanged). No authority regression.",
+    "gate_impact": "NONE — coverage_gate stays BLOCKED under either basis; toggle 43.9% < 70 target"
+  }
+}

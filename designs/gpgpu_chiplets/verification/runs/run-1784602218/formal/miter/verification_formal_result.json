@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "partition_id": "miter",
+  "properties": [
+    {
+      "property_id": "M_EQ_CMD_READY",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_RVALID",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_RTAG",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_STATUS_VALID",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_STATUS",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_TEMP_WARN",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_TEMP_CRIT",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_BB_STATE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_OVERDUE",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_UNINIT",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_REFRESH_ACT",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_REFRESH_BLK",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_INIT_CTR",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_STORE_VALID",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_STORE_ADDR",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "M_EQ_LAT_VALID",
+      "kind": "assert",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "MCOV_ABS_READY",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "MCOV_ABS_RETURN",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    },
+    {
+      "property_id": "MCOV_ABS_UNINIT",
+      "kind": "cover",
+      "must_prove": false,
+      "status": "undetermined",
+      "engine": "jaspergold",
+      "runtime_s": 900.0,
+      "depth": null,
+      "counterexample_ref": null
+    }
+  ]
+}

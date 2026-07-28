@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "package_id": "WP-SYS",
+  "verif_candidate_id": "VER-C-7B25057F1306",
+  "run_tag": "run-1784175968",
+  "tests": [
+    {
+      "test_id": "E2E-COLD-BOOT-001",
+      "kind": "directed",
+      "file": "src/e2e_tests.cpp",
+      "function": "test_e2e_cold_boot",
+      "req_ids": ["SYS-001", "SYS-015", "SYS-025", "SYS-037"],
+      "watchdog_cycles": 50000,
+      "has_postcondition_oracle": true,
+      "oracle_description": "boot_status_o[1:0]==2 AND activity_state_o!=0 AND irq==0_during_boot",
+      "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END"
+    },
+    {
+      "test_id": "E2E-MODEL-PROVISION-001",
+      "kind": "directed",
+      "file": "src/e2e_tests.cpp",
+      "function": "test_e2e_model_provision",
+      "req_ids": ["SYS-007", "SYS-023", "SYS-034", "SYS-054"],
+      "watchdog_cycles": 50000,
+      "has_postcondition_oracle": true,
+      "oracle_description": "io_host_rsp[33:32]==OKAY AND ff_agg_valid==0",
+      "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END"
+    },
+    {
+      "test_id": "E2E-KERNEL-LAUNCH-001",
+      "kind": "directed",
+      "file": "src/e2e_tests.cpp",
+      "function": "test_e2e_kernel_launch",
+      "req_ids": ["SYS-027", "SYS-028", "SYS-046", "SYS-048"],
+      "watchdog_cycles": 50000,
+      "has_postcondition_oracle": true,
+      "oracle_description": "activity_state_o!=0 AND ff_agg_valid==0 AND launch_gate_toggles<=1",
+      "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END"
+    },
+    {
+      "test_id": "E2E-DECODE-EXEC-001",
+      "kind": "directed",
+      "file": "src/e2e_tests.cpp",
+      "function": "test_e2e_decode_exec",
+      "req_ids": ["SYS-024", "SYS-029", "SYS-030", "SYS-061"],
+      "watchdog_cycles": 50000,
+      "has_postcondition_oracle": true,
+      "oracle_description": "launch_gate_or_activity_coherent AND ff_agg_valid==0",
+      "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END",
+      "blocked_by": "F-WP-DRAM-INIT-DEADLOCK"
+    },
+    {
+      "test_id": "E2E-COMPLETION-READBACK-001",
+      "kind": "directed",
+      "file": "src/e2e_tests.cpp",
+      "function": "test_e2e_completion_readback",
+      "req_ids": ["SYS-007", "SYS-008", "SYS-018", "SYS-033"],
+      "watchdog_cycles": 50000,
+      "has_postcondition_oracle": true,
+      "oracle_description": "io_host_rsp[33:32]==OKAY AND ff_agg_valid==0",
+      "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END",
+      "blocked_by": "F-WP-DRAM-INIT-DEADLOCK"
+    },
+    {
+      "test_id": "E2E-DRAIN-CANCEL-RESET-001",
+      "kind": "directed",
+      "file": "src/e2e_tests.cpp",
+      "function": "test_e2e_drain_cancel_reset",
+      "req_ids": ["SYS-015", "SYS-037", "SYS-041", "SYS-055"],
+      "watchdog_cycles": 50000,
+      "has_postcondition_oracle": true,
+      "oracle_description": "epoch_broadcast_o_incremented AND (ff_cleared OR ff_latch==0)",
+      "marker_protocol": "BB_TEST_BEGIN/BB_CHECK/BB_TEST_END"
+    }
+  ],
+  "checkers": [
+    {
+      "id": "e2e_cold_boot_scoreboard",
+      "file": "src/e2e_tests.cpp",
+      "checks": ["COLD_BOOT_RST_DEASSERT", "COLD_BOOT_BOOT_STATUS_READY", "COLD_BOOT_NO_SPURIOUS_IRQ", "COLD_BOOT_ACTIVITY_STATE_ACTIVE", "COLD_BOOT_ORACLE_PASS"]
+    },
+    {
+      "id": "e2e_model_provision_scoreboard",
+      "file": "src/e2e_tests.cpp",
+      "checks": ["MODEL_PROVISION_PRECOND", "MODEL_PROVISION_HOST_RSP_OKAY", "MODEL_PROVISION_LAUNCH_GATE_SET", "MODEL_PROVISION_NO_FAULT", "MODEL_PROVISION_ORACLE_READ_OKAY"]
+    },
+    {
+      "id": "e2e_kernel_launch_scoreboard",
+      "file": "src/e2e_tests.cpp",
+      "checks": ["KERNEL_LAUNCH_GATE_ASSERTED", "KERNEL_LAUNCH_EXACTLY_ONCE", "KERNEL_LAUNCH_ACTIVITY_RUNNING", "KERNEL_LAUNCH_NO_FAULT", "KERNEL_LAUNCH_ORACLE"]
+    },
+    {
+      "id": "e2e_decode_exec_scoreboard",
+      "file": "src/e2e_tests.cpp",
+      "checks": ["DECODE_EXEC_EPOCH_ADVANCED", "DECODE_EXEC_PERF_CTR_PATH", "DECODE_EXEC_DRAM_PATH_COHERENT", "DECODE_EXEC_NO_FAULT", "DECODE_EXEC_ORACLE"]
+    },
+    {
+      "id": "e2e_completion_readback_scoreboard",
+      "file": "src/e2e_tests.cpp",
+      "checks": ["COMPLETION_RESULT_READY_SEEN", "COMPLETION_HOST_RSP_OKAY", "COMPLETION_IRQ_PATH_REACHABLE", "COMPLETION_NO_FAULT", "COMPLETION_ORACLE"]
+    },
+    {
+      "id": "e2e_drain_cancel_reset_scoreboard",
+      "file": "src/e2e_tests.cpp",
+      "checks": ["DRAIN_CANCEL_EPOCH_BUMPED", "DRAIN_CANCEL_FF_LATCH", "DRAIN_CANCEL_FF_ACK_CLEAR", "DRAIN_CANCEL_STALE_DROP", "DRAIN_CANCEL_ORACLE"]
+    },
+    {
+      "id": "first_fault_network_scoreboard",
+      "file": "src/tb_sys_main.cpp",
+      "checks": ["ff_latch_count", "ff_clear_count", "ack_ok", "sticky_cycles", "irq_count"]
+    }
+  ],
+  "coverpoints": [
+    "CP-E2E-COLD-BOOT", "CP-E2E-MODEL-PROVISION", "CP-E2E-KERNEL-LAUNCH",
+    "CP-E2E-DECODE-EXEC", "CP-E2E-COMPLETION-READBACK", "CP-E2E-DRAIN-CANCEL-RESET",
+    "CP-FF-VALID", "CP-FF-LEG-M03", "CP-FF-LEG-M04", "CP-FF-LEG-M08",
+    "CP-FF-LEG-M12", "CP-FF-LEG-M11", "CP-FF-LEG-M13", "CP-FF-LEG-M14",
+    "CP-FF-CLEAR", "CP-FF-EPOCH-NZ", "CP-IRQ", "CP-HOST-RSP-RESP"
+  ],
+  "total_bins": 31,
+  "exclusion_candidates": [
+    "EXC-CP-FF-LEG-M14",
+    "EXC-CP-FF-LEG-M08",
+    "EXC-CP-E2E-DECODE-EXEC",
+    "EXC-CP-E2E-COMPLETION-READBACK"
+  ]
+}

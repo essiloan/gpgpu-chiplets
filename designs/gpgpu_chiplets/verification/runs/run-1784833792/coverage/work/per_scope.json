@@ -1,0 +1,66 @@
+{
+  "line_by_scope": {
+    "verilator-runtime": [
+      0,
+      48
+    ],
+    "cbb": [
+      64,
+      67
+    ],
+    "dut-eligible": [
+      2171,
+      3209
+    ],
+    "tb": [
+      1402,
+      1742
+    ]
+  },
+  "branch_by_scope": {
+    "verilator-runtime": [
+      0,
+      3
+    ],
+    "cbb": [
+      64,
+      67
+    ],
+    "dut-eligible": [
+      1205,
+      1779
+    ],
+    "tb": [
+      581,
+      776
+    ]
+  },
+  "toggle_by_scope": {
+    "cbb": [
+      666,
+      2488
+    ],
+    "dut-eligible": [
+      6189,
+      34892
+    ],
+    "tb": [
+      4628,
+      25146
+    ]
+  },
+  "expr_by_scope": {},
+  "fsm_by_scope": {},
+  "covergroup_by_scope": {
+    "tb": [
+      15,
+      24
+    ]
+  },
+  "scope_note": "dut-eligible = rtl/{ctrl,io,dft,mgmt,top}; excluded by profile = frozen-gpgpu-core, dram-storage, cbb, verilator-runtime, tb",
+  "crosscheck_whole_db": {
+    "line": "3637/5066",
+    "branch": "1850/2625",
+    "toggle": "11483/62526"
+  }
+}

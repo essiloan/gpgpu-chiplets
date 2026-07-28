@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/s8/.local/bin/iverilog",
+    "-g2012",
+    "-Wno-IMPLICIT",
+    "-Wno-WIDTH",
+    "-Wno-UNOPTFLAT",
+    "-Wno-INFO",
+    "-o",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/polarity_selfcheck_canonical_in_MUT_tb/Vtb.vvp",
+    "/home/s8/Babel/designs/gpgpu_chiplets/rtl/io/hipi_mem_cdc_bridge.sv",
+    "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-ff-verify/src/tb_mutation_catch.sv"
+  ],
+  "shell": false,
+  "cwd": "/home/s8/Babel",
+  "timeout_s": 60,
+  "declared_typed_status": "unknown",
+  "expect_rc": 0,
+  "job_id": "polarity-selfcheck-build",
+  "log_dir": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-rtlc0022-mutation-oracle/polarity_selfcheck_canonical_in_MUT_tb/build_log"
+}

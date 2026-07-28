@@ -1,0 +1,11 @@
+{"mutation":"M1","oracle":"S14","verdict":"fail","fail_checks":5,"build_failed":0,"caught":"yes"}
+{"mutation":"M5","oracle":"S14","verdict":"fail","fail_checks":3,"build_failed":0,"caught":"yes"}
+{"mutation":"M8","oracle":"S15","verdict":"fail","fail_checks":5,"build_failed":0,"caught":"yes"}
+{"mutation":"MW1","oracle":"S14_LAT","verdict":"fail","fail_checks":7,"build_failed":0,"caught":"yes"}
+{"mutation":"MW3","oracle":"S14_LAT","verdict":"fail","fail_checks":3,"build_failed":0,"caught":"yes"}
+{"mutation":"MR1","oracle":"S18","verdict":"pass","fail_checks":0,"build_failed":0,"caught":"no"}
+{"mutation":"MR3","oracle":"S17","verdict":"fail","fail_checks":1,"build_failed":0,"caught":"yes"}
+{"mutation":"MM15A","oracle":"S22","verdict":"fail","fail_checks":2,"build_failed":0,"caught":"yes"}
+{"mutation":"MM15C","oracle":"S22","verdict":"fail","fail_checks":8,"build_failed":0,"caught":"yes"}
+{"mutation":"MM15D","oracle":"S17","verdict":"fail","fail_checks":1,"build_failed":0,"caught":"yes"}
+{"mutation":"MM15E","oracle":"S17","verdict":"fail","fail_checks":1,"build_failed":0,"caught":"yes"}

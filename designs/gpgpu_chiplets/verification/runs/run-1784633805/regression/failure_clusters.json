@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "run_tag": "run-1784633805",
+  "verif_candidate_id": "VER-C-RTL-C-0020",
+  "clusters": [
+    {
+      "cluster_id": "CL-CTRL-CSR007",
+      "classification": "TB_MODEL_BUG",
+      "confidence": "high",
+      "signature": "CSR007_FF_VALID_BIT status=FAIL (data_catch[0]!=1) @ tb_system_csr.sv:282",
+      "job_ids": [
+        "WP-CTRL-csr"
+      ],
+      "route": "re-spawn owning bba-verif-test-author (WP-CTRL)",
+      "rtl_driver_evidence": "system_csr.sv:253 PAGE2 off 0x004 = {31'd0,first_fault_valid} is a pure combinational passthrough of the TB-OWNED first_fault_valid input; the snapshot passthroughs (0x008/0x01C) at the SAME latch edge PASS (CSR007_FF_W0/EPOCH_HI); first_fault_valid live-connectivity PROVEN by CSR006_IRQ_MASKED_HIT PASS (irq eqn uses same input); M01/M05 first-fault aggregator is NOT compiled into this DUT (run_build.py compiles only system_csr.sv+tb) so the 168-bit conservation contract is NOT exercised here. The single-check LSB miss on the first post-idle read while identical later reads pass is a TB stimulus/self-check race, not an RTL driver defect.",
+      "not_rtl_reason": "driver is TB-owned input passthrough; aggregator absent from DUT; no RTL edit warranted"
+    },
+    {
+      "cluster_id": "CL-LINK-FFEVENT",
+      "classification": "RTL_FUNCTIONAL_BUG",
+      "confidence": "medium",
+      "signature": "004_ff_event_code_is_0x01 FAIL (endpoint) + 103_drain_fault_ff_event_code_0x05 FAIL (mem_cdc)",
+      "job_ids": [
+        "WP-LINK-hipi_endpoint",
+        "WP-LINK-hipi_mem_cdc_bridge"
+      ],
+      "route": "rtl-needs-fix (M11 first-fault event-code provenance, SYS-076 M11/M01 chain) \u2014 coordinator to confirm vs TB expected-code model",
+      "rtl_driver_evidence": "ff_event_code mismatch on M11 provenance chain; needs M11 RTL driver read before final RTL-vs-TB ruling (carry: dont-dismiss-as-tb-timing)"
+    },
+    {
+      "cluster_id": "CL-LINK-BRESP",
+      "classification": "RTL_FUNCTIONAL_BUG",
+      "confidence": "medium",
+      "signature": "105_b_response_surfaces_hipi_side FAIL (mem_cdc write-resp not surfacing)",
+      "job_ids": [
+        "WP-LINK-hipi_mem_cdc_bridge"
+      ],
+      "route": "rtl-needs-fix candidate (M11 mem CDC B-channel) \u2014 coordinator triage",
+      "rtl_driver_evidence": "B-response not surfacing on HIPI side of mem CDC bridge; align with known write-completion history"
+    },
+    {
+      "cluster_id": "CL-LINK-WATCHDOG",
+      "classification": "INFRA",
+      "confidence": "medium",
+      "signature": "T-LINK-200 WATCHDOG_TIMEOUT errors=99 @400us (hipi_ctrl_cdc_bridge hang)",
+      "job_ids": [
+        "WP-LINK-hipi_ctrl_cdc_bridge"
+      ],
+      "route": "coordinator triage: hang root-cause (RTL deadlock vs TB stimulus never releasing) \u2014 no blind retry",
+      "rtl_driver_evidence": "sim ran to watchdog $finish; distinguish RTL ctrl-CDC deadlock from TB handshake before routing"
+    },
+    {
+      "cluster_id": "CL-LINK-CRC9",
+      "classification": "TB_MODEL_BUG",
+      "confidence": "medium",
+      "signature": "003_crc9_reference_model_one_step FAIL (endpoint)",
+      "job_ids": [
+        "WP-LINK-hipi_endpoint"
+      ],
+      "route": "re-spawn owning bba-verif-test-author (WP-LINK) \u2014 CRC9 reference-model step",
+      "rtl_driver_evidence": "TB-side CRC9 reference model one-step check; likely TB model, confirm vs R-HIPI-REPLAY"
+    },
+    {
+      "cluster_id": "CL-COMPUTE-UNKNOWN",
+      "classification": "CHECKER",
+      "confidence": "high",
+      "signature": "4 COMPUTE jobs functional BB_TEST_END verdict=pass but coverage_db=null -> parser MISSING_METRICS -> typed unknown",
+      "job_ids": [
+        "WP-COMPUTE-smoke-selftest",
+        "WP-COMPUTE-random-002",
+        "WP-COMPUTE-directed-001",
+        "WP-COMPUTE-directed-coverage"
+      ],
+      "route": "coverage-instrumentation debt: re-run COMPUTE with verilator_coverage summary emitted (owning WP-COMPUTE author) \u2014 NOT a functional checker gap (markers ARE emitted); directed also has fail/crash history (SEQ-6 RID, a_db_reject_dup) to re-confirm",
+      "rtl_driver_evidence": "n/a (instrumentation, not RTL)"
+    },
+    {
+      "cluster_id": "CL-PARSER-DIALECT",
+      "classification": "CHECKER",
+      "confidence": "high",
+      "signature": "parse_verilator can't type CTRL (uppercase verdict=PASS/FAIL) nor DRAM/LINK (no VERILATOR_RUN_COMPLETE sentinel)",
+      "job_ids": [
+        "WP-CTRL-*",
+        "WP-DRAM-*"
+      ],
+      "route": "parser-retry (no EDA rerun): parse_verilator verdict regex is lowercase-only + requires RUN_COMPLETE token absent in CTRL/DRAM/LINK harness dialect",
+      "rtl_driver_evidence": "n/a (parser-only defect; raw BB_CHECK/BB_TEST_END markers remain authoritative)"
+    },
+    {
+      "cluster_id": "CL-SYS-BUILDFAIL",
+      "classification": "INFRA",
+      "confidence": "high",
+      "signature": "WP-SYS logs/ empty; build produced NO evidence; 6 E2E scenarios unrun",
+      "job_ids": [
+        "E2E-COLD-BOOT",
+        "E2E-MODEL-PROVISION",
+        "E2E-KERNEL-LAUNCH",
+        "E2E-DECODE-EXEC",
+        "E2E-COMPLETION-READBACK",
+        "E2E-DRAIN-CANCEL-RESET"
+      ],
+      "route": "env/build blocker: WP-SYS E2E harness build-broken \u2014 coordinator to route build repair; NOT a pass",
+      "rtl_driver_evidence": "n/a (build/env)"
+    },
+    {
+      "cluster_id": "CL-CAND-BINDING",
+      "classification": "INFRA",
+      "confidence": "high",
+      "signature": "DRAM jobs stamp candidate=RTL-C-0020 (RTL id) vs verif id VER-C-RTL-C-0020; flow verif_candidate_id=null",
+      "job_ids": [
+        "WP-DRAM-smoke",
+        "WP-DRAM-S19",
+        "WP-DRAM-S20",
+        "WP-DRAM-RAND1",
+        "WP-DRAM-RAND2",
+        "WP-DRAM-RAND3",
+        "WP-DRAM-RAND4"
+      ],
+      "route": "candidate-binding hard block (CANDIDATE_BOUND): DRAM evidence is candidate-unbound; coordinator to reconcile verif_candidate_id in flow-state + re-stamp",
+      "rtl_driver_evidence": "n/a (binding)"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "readiness_matrix",
+  "release_id": "ARCH-R-0003",
+  "release_kind": "coverage_policy_successor",
+  "design_name": "gpgpu_chiplets",
+  "arch_candidate_id": "ARCH-C-0005",
+  "rtl_candidate_id": "RTL-C-0009",
+  "coverage_gate_verdict": "BLOCKED",
+  "downstream_target": "verification-resume",
+  "ready_for_rtl": false,
+  "ready_for_synth": false,
+  "ready_for_verification": true,
+  "readiness": {
+    "coverage_authority_contract": "PUBLISHED (2.0-successor-ARCH-DEC-0007, AUTHORIZED)",
+    "coverage_static_gate": "PASS (10/10 checks, 7/7 mutations, reverse-coverage all-pass)",
+    "coverage_semantic_review": "PASS (0C/0H, 1 MEDIUM non-blocking FND-COVREV-001)",
+    "coverage_closure": "BLOCKED — all three eligible targets unmet under gen-B canonical basis",
+    "rtl_edit_permitted": false,
+    "synthesis_start_permitted": false
+  },
+  "closure_metrics": {
+    "basis": "gen-B canonical (907/1148/45636)",
+    "eligible": {
+      "line": {"hits": 706, "total": 907, "pct": 77.8, "target": 90, "met": false},
+      "branch": {"hits": 789, "total": 1148, "pct": 68.7, "target": 80, "met": false},
+      "toggle": {"hits": 13187, "total": 45636, "pct": 28.9, "target": 70, "met": false}
+    },
+    "tier_p_product_synth": {"toggle": {"hits": 9032, "total": 31272, "pct": 28.9, "target": 70, "met": false}}
+  },
+  "closure_path": "directed-stimulus rerun on the SAME RTL-C-0009 (verification_rerun_test_obligations.json: VR-OBL-A / VR-OBL-C / VR-OBL-D / VR-OBL-DENOM); MEASURED coverage lift only; no exclusion/waiver closure",
+  "next_stage_command": "/bba-guru-verification"
+}

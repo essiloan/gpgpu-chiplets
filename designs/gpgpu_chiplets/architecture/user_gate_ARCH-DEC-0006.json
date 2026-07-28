@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "decision_id": "ARCH-DEC-0006",
+  "candidate_id": "ARCH-C-0005",
+  "gate": "MAS",
+  "status": "resolved",
+  "required_before_stage": "release",
+  "questions": [
+    {
+      "id": "HIPI-ESC-001",
+      "prompt": "Accept M11 HIPI partial implementation (lifecycle FSM + CRC9 + replay counter + 768-bit wire allocation) with datapath/ARQ params/PHY fail-closed until GB/T 46280 clause evidence?",
+      "choices": [
+        "accept-partial-implement-frozen-only",
+        "block-entire-m11-until-resolved",
+        "provide-provisional-field-layout"
+      ],
+      "recommended": "accept-partial-implement-frozen-only",
+      "impact": {
+        "accept-partial-implement-frozen-only": "RTL implements ~40% of M11 (decidable parts: 9-state FSM, CRC9, counter, PAIF bus); remaining ~60% stays as interface stubs until clause evidence arrives",
+        "block-entire-m11-until-resolved": "No M11 RTL at all until GB/T 46280 text obtained; blocks HIPI integration testing",
+        "provide-provisional-field-layout": "User provides a provisional PAIF/Flit layout for prototyping; marked as provisional, may change"
+      },
+      "answer": "accept-partial-implement-frozen-only"
+    },
+    {
+      "id": "HIPI-ESC-002",
+      "prompt": "For M17/M18 DFT TBD ports (12 total: scan_in/out, mbist_*, fpp_*, wrapper_*), accept parameterized compile-time width (default=1, overridden post-synthesis when evidence is available)?",
+      "choices": [
+        "accept-parameterized-default-1",
+        "block-m17-m18-entirely"
+      ],
+      "recommended": "accept-parameterized-default-1",
+      "impact": {
+        "accept-parameterized-default-1": "M17/M18 RTL compiles and elaborates with width=1 stubs; actual widths set after synthesis scan insertion evidence",
+        "block-m17-m18-entirely": "No DFT controller RTL until post-synthesis; blocks DFT integration but no functional impact"
+      },
+      "answer": "accept-parameterized-default-1"
+    },
+    {
+      "id": "RELEASE-AUTH-001",
+      "prompt": "Authorize ARCH-R-0002 successor release? This archives ARCH-R-0001 (invalid), promotes sealed artifacts, and enables RTL dispatch for all modules EXCEPT fail-closed items (M11 datapath, M17/M18 TBD ports).",
+      "choices": [
+        "authorize-release",
+        "request-changes"
+      ],
+      "recommended": "authorize-release",
+      "impact": {
+        "authorize-release": "Successor release promoted; RTL can start on 15/18 fully-decidable modules immediately",
+        "request-changes": "Specify what needs fixing before release"
+      },
+      "answer": "authorize-release"
+    }
+  ],
+  "created_at": "2026-07-15T12:48:00Z",
+  "resolved_at": "2026-07-15T13:13:20.257683+00:00",
+  "resolved_by": "user"
+}

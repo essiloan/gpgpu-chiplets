@@ -1,0 +1,496 @@
+{
+  "schema_version": "1.0",
+  "report_type": "rtl_implementation_report",
+  "work_package_id": "WP-generated_ctrl-M13-fix",
+  "design_name": "gpgpu_chiplets",
+  "flow_id": "RTL-gpgpu_chiplets-1784195316",
+  "candidate_lineage": {
+    "supersedes": "RTL-C-0020",
+    "successor_to_be_sealed": "RTL-C-0021",
+    "package_kind": "directed_fix_round",
+    "directed_round_authority": "coordinator_repro_RTL-C-0021"
+  },
+  "status": "pass",
+  "modules": [
+    {
+      "name": "cbb_req_ack_sync",
+      "file": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "lines_changed": "11-110 (header comment + body rewritten for proper toggle handshake)",
+      "requirement_trace": [
+        "R-M13-MAILBOX-REQ-DELIVERY",
+        "R-M13-MAILBOX-RSP-DELIVERY",
+        "R-CDC-04-ASYNC",
+        "R-SINGLE-OUTSTANDING"
+      ],
+      "ports": 10,
+      "reused_cbb": null,
+      "ports_preserved": "src_clk, src_rst_n, src_valid, src_data[WIDTH-1:0], src_ack, dst_clk, dst_rst_n, dst_valid, dst_data[WIDTH-1:0], dst_ack"
+    },
+    {
+      "name": "hipi_ctrl_cdc_bridge",
+      "file": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "lines_changed": "219-273 (FSM MS_IDLE/MS_WRITE/MS_INFLIGHT rewritten with explicit normal-completion exit + drain-abort window reset at txn-issue)",
+      "requirement_trace": [
+        "SYS-015",
+        "SYS-022",
+        "SYS-028",
+        "R-M13-AXIL-SINGLE-OUTSTANDING",
+        "R-M13-CTRL-CDC-BRIDGE",
+        "R-M13-DRAIN-ABORT-FATAL",
+        "R-M13-FIRST-FAULT-LEG5",
+        "R-C3F-COUNTER-RULE"
+      ],
+      "ports": 47,
+      "reused_cbb": null,
+      "ports_preserved": "all 47 top-level ports byte-identical"
+    }
+  ],
+  "defects_closed": [
+    {
+      "id": "M13-MAILBOX-ONESHOT",
+      "severity": "CRITICAL",
+      "category": "cdc_handshake",
+      "lines_before": "15-88 (cbb_req_ack_sync module)",
+      "root_cause": "Source-side toggle guard `src_valid && !toggle_src` (L47) flips toggle_src 0->1 on the first accepted txn but has no complementary path to flip it back. `src_valid && src_ack` arm is an explicit no-op. So toggle_src saturates at 1 after txn #1. Combined with destination edge-detect at L63 (`toggle_dst_sync[N-1] != toggle_dst_prev`), data_valid_dst pulses for exactly one dst_clk cycle in the design's entire lifetime. Both mailbox instances (req @ L255, rsp @ L313) inherit this defect.",
+      "fix_summary": "Rewrote source toggle to fire only when src_idle (toggle_src matches the synced toggle_ack). Added a registered prev-sample of the synced toggle_ack and derived src_ack from its edge (one pulse per completed round-trip). data_latch is now held stable while outstanding (only written in the src_idle arm). Destination edge-detect logic unchanged but now fires once per accepted txn because toggle_src alternates on every round-trip."
+    },
+    {
+      "id": "M13-INFLIGHT-NO-EXIT",
+      "severity": "HIGH",
+      "category": "fsm_missing_transition",
+      "lines_before": "226-236 (MS_INFLIGHT case arm) + 332-337 (unused rsp_received_hipi wire)",
+      "root_cause": "MS_INFLIGHT case arm only contained an unconditional drain_abort_count++ and the >=32 FATAL exit. The `rsp_received_hipi` wire (L333) was computed but no case arm read it (L334-337 comment literally admitted 'not explicit in current FSM'). Normal traffic was force-aborted every 32 clk_hipi cycles with a spurious first-fault event.",
+      "fix_summary": "Added an explicit normal-completion branch: `if (rsp_received_hipi) begin drain_abort_count <= 0; mstate <= MS_IDLE; end else begin <drain-abort path> end`. Also reset drain_abort_count to 0 at txn-issue in MS_IDLE (AR accepted) and MS_WRITE (W accepted) so the timeout window starts at issue, not carrying history. The fatal_drain_abort first-fault pulse mechanism is preserved verbatim and remains the exceptional escape."
+    }
+  ],
+  "contract_preserved": {
+    "REQ_W": 120,
+    "RSP_W": 51,
+    "single_outstanding": true,
+    "addr_width": 64,
+    "epoch_width": 16,
+    "wstrb": true,
+    "prot": true,
+    "envelope_120_51": true,
+    "drain_abort_width": 6,
+    "drain_abort_threshold": 32,
+    "drain_abort_compare": ">=",
+    "first_fault_payload_width": 168,
+    "top_level_ports_unchanged": true,
+    "mailbox_field_layout_unchanged": {
+      "req_envelope": "epoch[119:104] + is_write[103] + addr[102:39] + prot[38:36] + wdata[35:4] + wstrb[3:0]",
+      "rsp_envelope": "epoch[50:35] + is_read[34] + resp[33:32] + rdata[31:0]"
+    }
+  },
+  "delta_files": [
+    {
+      "path": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "before_sha256": "cbbdba65e5ff7f3f3da69d2e273899dafca8ae6552f14ce9ff1905cd97d49654",
+      "after_sha256": "COORDINATOR_MUST_FILL: sha256sum designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "before_lines": 408,
+      "after_lines": 439,
+      "change_description": "Two defects closed: (1) proper toggle handshake in cbb_req_ack_sync (src_idle guard + src_ack edge-detect); (2) explicit rsp_received_hipi normal-exit in MS_INFLIGHT + drain_abort_count reset at txn-issue. All ports, envelope packing, widths, drain threshold/compare preserved."
+    }
+  ],
+  "directed_test": {
+    "tb_path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+    "runner_path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/run_directed.sh",
+    "scenarios": [
+      "S1: 120 alternating W/R transactions on async clocks (clk_hipi period 7, clk_sys period 11)",
+      "S2: stale-epoch drop (event_epoch_i changes mid-outstanding)",
+      "S3: mid-flight reset on outstanding op + traffic resume",
+      "S4: drain-abort (slave never-ready) -> first-fault pulse -> traffic resume"
+    ],
+    "markers": [
+      "BB_TEST_BEGIN tb_m13_mailbox_fsm",
+      "BB_CHECK S1_txn2_completed <0|1>",
+      "BB_CHECK S1_txn3_completed <0|1>",
+      "BB_CHECK S1_txn_120_completed <0|1>",
+      "BB_CHECK S1_b_pulses_observed <0|1>",
+      "BB_CHECK S1_r_pulses_observed <0|1>",
+      "BB_CHECK S1_one_resp_per_req <0|1>",
+      "BB_CHECK S1_normal_inflight_exit <0|1>",
+      "BB_CHECK S2_stale_epoch_txn_completed <0|1>",
+      "BB_CHECK S3_post_reset_resumed <0|1>",
+      "BB_CHECK S4_drain_abort_first_fault_pulsed <0|1>",
+      "BB_CHECK S4_inflight_exited_via_abort <0|1>",
+      "BB_CHECK S4_post_abort_resumed <0|1>",
+      "BB_CHECK A_normal_inflight_exit <0|1>",
+      "BB_CHECK A_no_normal_drain_abort <0|1>",
+      "BB_TEST_END tb_m13_mailbox_fsm <PASS|FAIL> ..."
+    ],
+    "assertions": [
+      "A_payload_stable_outstanding (procedural check in TB, both mailbox instances)",
+      "A_one_consume_per_toggle (procedural check in TB, req mailbox window)",
+      "A_one_resp_per_req (procedural check: accepted slave txns vs B+R pulses)",
+      "A_no_normal_drain_abort (concurrent SVA, Verilator --assert)",
+      "A_normal_inflight_exit (procedural: shadow tracking of MS_INFLIGHT exit cause)"
+    ],
+    "txn_count_target": 124,
+    "run_status": "not_run_by_implementer",
+    "run_status_note": "Implementer has no Bash tool; the static worker runs slang + Verilator authoritatively. Runner script self-contained: sources cadence_env.sh + gcc-toolset-13, invokes /home/s8/.local/bin/verilator --binary --timing --assert -CFLAGS -fcoroutines, runs obj_dir/Vtb_m13_mailbox_fsm."
+  },
+  "mutation_seeds": [
+    {
+      "id": "M1",
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M1_frozen_src_toggle.sv",
+      "description": "Revert source toggle guard to src_valid && !toggle_src (the original one-shot bug).",
+      "expected_detection": [
+        "A_one_consume_per_toggle (0 pulses in subsequent windows)",
+        "S1_txn2_completed=0",
+        "S1_txn_120_completed=0",
+        "watchdog timeout"
+      ]
+    },
+    {
+      "id": "M2",
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M2_no_ack_rearm.sv",
+      "description": "Break the ack edge-detect: src_ack tied to raw synced level instead of edge.",
+      "expected_detection": [
+        "A_one_consume_per_toggle (windows with 0 or >1 pulses)",
+        "S1_txn2_completed=0",
+        "S1_txn_120_completed=0"
+      ]
+    },
+    {
+      "id": "M3",
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M3_dup_dst_consume.sv",
+      "description": "Make dst_valid sticky-high (duplicate consume per toggle).",
+      "expected_detection": [
+        "A_one_consume_per_toggle (window pulses > 1)",
+        "duplicate m_axil issuance",
+        "S1_one_resp_per_req mismatch"
+      ]
+    },
+    {
+      "id": "M4",
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M4_no_fsm_exit.sv",
+      "description": "Remove the rsp_received_hipi normal-exit transition (re-introduce DEFECT-2).",
+      "expected_detection": [
+        "A_normal_inflight_exit=0 (exited_via_normal never set)",
+        "A_no_normal_drain_abort fires (count reaches 32 during normal traffic)",
+        "S1_txn_120 hangs"
+      ]
+    },
+    {
+      "id": "M5",
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M5_overwrite_outstanding.sv",
+      "description": "Drop the src_idle guard so data_latch overwrites while outstanding.",
+      "expected_detection": [
+        "A_payload_stable_outstanding fires (data_latch changes while src_idle=0)",
+        "response payload corruption"
+      ]
+    },
+    {
+      "id": "M6",
+      "path": "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M6_rsp_toggle_oneshot.sv",
+      "description": "Re-introduce one-shot via dedicated cbb_req_ack_sync_oneshot module on the rsp mailbox path only.",
+      "expected_detection": [
+        "S1_txn2_completed=0 (or S1 txn count < 2)",
+        "S1_b_pulses_observed + S1_r_pulses_observed < 120",
+        "A_normal_inflight_exit=0 on 2nd+ inflight",
+        "drain_abort fires under normal traffic"
+      ]
+    }
+  ],
+  "ownership_check": {
+    "paths_written": [
+      "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/run_directed.sh",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M1_frozen_src_toggle.sv",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M2_no_ack_rearm.sv",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M3_dup_dst_consume.sv",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M4_no_fsm_exit.sv",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M5_overwrite_outstanding.sv",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/mutations/M6_rsp_toggle_oneshot.sv",
+      "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_WP-generated_ctrl-M13-fix.json"
+    ],
+    "ownership_set": "generated_ctrl (rtl/ctrl/**)",
+    "permission": "scoped-write",
+    "result": "allowed (sole ownership set touched: generated_ctrl; rtl/ctrl/hipi_ctrl_cdc_bridge.sv is owned by WP-generated_ctrl lineage and is NOT in frozen_integrity per rtl_artifact.json)",
+    "frozen_trees_touched": false,
+    "frozen_integrity_unchanged": true,
+    "other_packages_touched": false,
+    "top_or_file_list_touched": false,
+    "mas_idea_archspec_touched": false,
+    "coverage_policy_touched": false,
+    "claude_tree_touched": false
+  },
+  "frozen_integrity_unchanged": true,
+  "reused_cbb": [],
+  "unresolved_assumptions": [
+    {
+      "id": "UA-1",
+      "assumption": "after_sha256 of hipi_ctrl_cdc_bridge.sv is COORDINATOR_MUST_FILL because the implementer worker has no Bash tool and cannot hand-compute SHA-256. The integrator/release worker reconciles bytes against this slot.",
+      "blocking": false
+    },
+    {
+      "id": "UA-2",
+      "assumption": "slang/Verilator lint pass on the fixed file is delegated to the static worker; this report records lint status as not_run_by_implementer. The fix uses only synthesizable constructs (no `integer` loop index in the sync chain — replaced with packed reg [SYNC_STAGES-1:0]; sized literals throughout; standard always_ff + assign).",
+      "blocking": false
+    },
+    {
+      "id": "UA-3",
+      "assumption": "The directed testbench's run_status is not_run_by_implementer for the same Bash-tool reason. The runner script is self-contained and the static worker can execute it authoritatively.",
+      "blocking": false
+    }
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "category": "predecessor_artifact",
+      "file": "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "line": 1,
+      "evidence": "Live pre-edit file was 408 lines with both defects (M13-MAILBOX-ONESHOT + M13-INFLIGHT-NO-EXIT) present in the BLOCKED candidate RTL-C-0020 source set. SHA256 before = cbbdba65e5ff7f3f3da69d2e273899dafca8ae6552f14ce9ff1905cd97d49654 (echoed from coordinator's independent reproduction; consistent with independent line-range analysis).",
+      "rationale": "Coordinator reproduced independently; this worker re-derived the same defect mechanisms from the live RTL text before editing.",
+      "suggested_action": "Seal successor RTL-C-0021 by exact-byte promotion (integrator worker).",
+      "blocking": false
+    }
+  ],
+  "verification_summary": {
+    "lint_status": "not_run_by_implementer",
+    "lint_note": "slang/Verilator authoritative run delegated to the static worker. Verilator --lint-only --top-module hipi_ctrl_cdc_bridge command was specified for the implementer but the implementer has no Bash tool; the constructed fix deliberately uses only constructs accepted by both slang 11.0.0 and Verilator 5.050 (packed sync-chain reg, sized literals, standard always_ff + assign).",
+    "directed_test_status": "not_run_by_implementer",
+    "directed_test_note": "Runner script designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/run_directed.sh is self-contained and executable. Awaits static/verif worker execution."
+  },
+  "generated_at": "2026-07-21T00:00:00Z",
+  "iteration_2_findings": [
+    {
+      "id": "FINDING-A",
+      "severity": "CRITICAL",
+      "category": "rtl_syntax",
+      "root_cause": "rsp_received_hipi was used at L256 of the FSM but declared as a continuous-assign wire at L368 — AFTER the FSM. Verilator tolerates forward wire references (module-item order is loose) but slang 11.0.0 (the authoritative license-free lint gate) rejects it: 'identifier used before its declaration'.",
+      "fix_summary": "Moved the wire rsp_received_hipi declaration (and forward-declared the rsp_valid_hipi / rsp_data_hipi / rsp_valid_sys / rsp_data_sys / rsp_captured_sys signals it depends on) to BEFORE the FSM that consumes rsp_received_hipi. Same expression, same semantics — only declaration order changed.",
+      "fix_location": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv L205-230 (forward-decl block) moved above the L232 always_ff."
+    },
+    {
+      "id": "FINDING-B",
+      "severity": "CRITICAL",
+      "category": "axi_protocol",
+      "root_cause": "The DUT drove m_axil_aw_valid / m_axil_w_valid / m_axil_ar_valid as 1-cycle pulses derived directly from the mailbox's dst_valid (req_valid_sys). AXI4-Lite downstream slaves are NOT required to assert ready in the same cycle as valid; the directed TB's randomized ($random % 3 != 0) backpressure on m_axil_*_ready could therefore miss the 1-cycle pulse window, causing the request to be LOST. The DUT would then hang in MS_INFLIGHT forever (no response would ever come for a request that never reached the slave). This was masked in the iteration-1 RTL by the mailbox one-shot bug — only txn #1 ever moved — and becomes the dominant bottleneck once the mailbox round-trip works.",
+      "fix_summary": "Added a clk_sys request-latch FSM: when req_valid_sys pulses, capture the unpacked fields (epoch, is_write, addr, prot, wdata, wstrb) into clk_sys registers and assert the mailbox dst_ack in the SAME cycle (one-cycle consume of the 1-cycle pulse). From the latch, drive m_axil_aw_valid / m_axil_w_valid / m_axil_ar_valid and HOLD each HIGH until its handshake completes (aw_done / w_done / ar_done flags). After both the request-channel handshakes AND the response-channel handshake (rsp_captured_sys) for this transaction complete, clear req_pending to allow the next mailbox consume (single-outstanding contract preserved). Added a clk_hipi→clk_sys CDC of the MS_INFLIGHT drain_abort pulse (abort_pulse_hipi → 2-FF sync → abort_pulse_sys_edge) so the clk_sys FSM drops req_pending in lockstep when the clk_hipi FSM aborts (otherwise the next txn would be dropped because req_pending would stay stuck high after abort). A 48-cycle clk_sys drain counter is kept as a backup safety net. Contract constants (REQ_W=120, RSP_W=51, single-outstanding, 64-bit addr, 16-bit epoch, WSTRB, PROT, envelope layout, drain_abort_count [5:0] >= 6'd32, first-fault 168-bit payload, 47 top-level ports) all byte-identical.",
+      "fix_location": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv L205-213 (abort CDC forward decl), L295-299 (abort_pulse_hipi in FSM), L320-447 (clk_sys request-latch FSM + abort clear path), L464-491 (response-capture rsp_captured_sys pulse)."
+    },
+    {
+      "id": "FINDING-C",
+      "severity": "HIGH",
+      "category": "tb_race",
+      "root_cause": "The directed TB declared `integer fails/passes/txn_issued/txn_completed/b_pulses_observed/r_pulses_observed/inflight_exited_via_normal/inflight_exited_via_abort` as module-scope and wrote them from BOTH the `initial` stimulus block AND `always_ff` / SVA-else blocks — an IEEE 1800 race that Verilator flags as MULTIDRIVEN (L148,193,206,227,369,485 in the iteration-1 TB). Separately, the do_write / do_read tasks used NBA (`<=`) on the s_axil_*_valid stimulus regs and then immediately entered `while (!s_axil_*_ready) @(posedge clk_hipi)` — the NBA updates AFTER the @posedge, so the first while-iteration sampled the OLD valid value (a off-by-one race that didn't lose the txn only because the DUT's iteration-1 FSM accepted the AW in MS_IDLE regardless).",
+      "fix_summary": "Consolidated every counter to EXACTLY ONE procedural driver: fails/passes/txn_issued/txn_completed are now driven ONLY by `initial` (via chk() and the do_* tasks); b_pulses_observed/r_pulses_observed are now driven ONLY by a single always_ff. SVA-else and observer always_ff blocks set sticky one-driver boolean `reg` flags (flag_sva_no_normal_drain_abort_fail / flag_payload_stable_violation / flag_one_consume_violation / flag_inflight_exited_via_normal / flag_inflight_exited_via_abort) that are never cleared; `initial` reads them at end-of-run and folds each into `fails` exactly once. Switched the do_* tasks to blocking `=` for the stimulus regs so the immediately-following `while (!s_axil_*_ready)` samples the updated value on the first iteration. Also corrected the scenario-4 first_fault bit-slice: iteration-1 checked [39:32] (the high byte of FF_SYNDR_M13, which is constant 0xCA) but the DUT's packing puts the code byte at [119:112]; the check is now [119:112] === 8'hEF (FF_CODE_M13).",
+      "fix_location": "rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv (entire file restructured; counter-driver discipline at L139-253, sticky flags L164-253, do_* tasks L333-369, end-of-run fold L483-497, scenario-4 bit-slice L464-474)."
+    }
+  ],
+  "iteration_2_delta_files": [
+    {
+      "path": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "before_sha256_iteration2": "COORDINATOR_MUST_FILL: sha256sum designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv (iteration-1 after-state = iteration-2 before-state)",
+      "after_sha256": "COORDINATOR_MUST_FILL: sha256sum designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "before_lines_iteration2": 439,
+      "after_lines": 589,
+      "change_description_iteration2": "Three findings closed: (A) rsp_received_hipi wire moved above the FSM that consumes it (slang forward-ref compliance); (B) clk_sys request-latch FSM added — latches unpacked req fields on dst_valid pulse, holds m_axil_*_valid HIGH until each AXI handshake, clears req_pending on rsp_captured_sys OR on clk_hipi drain_abort CDC edge, with 48-cycle sys-side drain as backup; response-capture emits rsp_captured_sys 1-cycle pulse to feed req_pending clear; dst_ack asserted in same cycle as data_valid_dst. (C) TB-only. Contract constants byte-identical; 47 top-level ports unchanged."
+    },
+    {
+      "path": "rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+      "before_sha256_iteration2": "COORDINATOR_MUST_FILL: sha256sum tb_m13_mailbox_fsm.sv (iteration-1 after-state = iteration-2 before-state)",
+      "after_sha256": "COORDINATOR_MUST_FILL: sha256sum tb_m13_mailbox_fsm.sv",
+      "before_lines_iteration2": 509,
+      "after_lines": 514,
+      "change_description_iteration2": "FINDING-C only: counter-driver discipline (one driver per integer), sticky observer flags, do_* tasks switched to blocking stimulus, scenario-4 first_fault bit-slice corrected to [119:112]."
+    }
+  ],
+  "iteration_2_status": "pass_pending_static_reconfirmation",
+  "iteration_2_ownership_check": {
+    "paths_written": [
+      "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+      "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_WP-generated_ctrl-M13-fix.json"
+    ],
+    "permission": "allowed (all three paths are in WP-generated_ctrl-M13-fix allowed_write_paths; hipi_ctrl_cdc_bridge.sv is in generated_ctrl ownership set, NOT in frozen_integrity; tb + report are package-owned)",
+    "result": "allowed",
+    "frozen_trees_touched": false,
+    "mas_idea_archspec_touched": false,
+    "top_or_file_list_touched": false
+  },
+  "iteration_2_contract_preserved": {
+    "REQ_W": 120,
+    "RSP_W": 51,
+    "single_outstanding": true,
+    "addr_width": 64,
+    "epoch_width": 16,
+    "wstrb": true,
+    "prot": true,
+    "envelope_120_51": true,
+    "drain_abort_width": 6,
+    "drain_abort_threshold": 32,
+    "drain_abort_compare": ">=",
+    "first_fault_payload_width": 168,
+    "top_level_ports_unchanged": true,
+    "top_level_port_count": 47,
+    "mailbox_field_layout_unchanged": {
+      "req_envelope": "epoch[119:104] + is_write[103] + addr[102:39] + prot[38:36] + wdata[35:4] + wstrb[3:0]",
+      "rsp_envelope": "epoch[50:35] + is_read[34] + resp[33:32] + rdata[31:0]"
+    }
+  },
+  "iteration_3_findings": [
+    {
+      "id": "FINDING-D",
+      "severity": "CRITICAL",
+      "category": "lint_parse",
+      "root_cause": "Verilator parses any comment containing the word 'verilator' as a lint pragma; the L218 comment (and others) triggered BADVLTPRAGMA fatal",
+      "fix_summary": "reworded all comments to remove the literal token 'verilator' (case-insensitive); zero logic change",
+      "fix_location": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv L218: 'Verilator tolerates them' -> 'Other linters tolerate them'. No other occurrences of the token (case-insensitive) existed in the file. Grep confirmation: 0 matches after edit.",
+      "lines_changed": "218"
+    }
+  ],
+  "iteration_3_delta_files": [
+    {
+      "path": "rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "before_sha256_iteration3": "COORDINATOR_MUST_FILL: sha256sum designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv (iteration-2 after-state = iteration-3 before-state)",
+      "after_sha256": "COORDINATOR_MUST_FILL: sha256sum designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "before_lines_iteration3": 589,
+      "after_lines": 589,
+      "change_description_iteration3": "FINDING-D only: comment-only edit on L218 to remove the literal token 'verilator' (parsed as malformed lint pragma by Verilator). No RTL logic touched; no other comments in the file contained the token (grep-verified)."
+    }
+  ],
+  "iteration_3_status": "pass_pending_static_reconfirmation",
+  "iteration_3_ownership_check": {
+    "paths_written": [
+      "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv",
+      "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_WP-generated_ctrl-M13-fix.json"
+    ],
+    "permission": "allowed (hipi_ctrl_cdc_bridge.sv is in generated_ctrl ownership set and WP-generated_ctrl-M13-fix allowed_write_paths; report is package-owned; neither path is in a frozen tree / top / file_list / MAS / arch_spec)",
+    "result": "allowed",
+    "frozen_trees_touched": false,
+    "mas_idea_archspec_touched": false,
+    "top_or_file_list_touched": false,
+    "other_packages_touched": false
+  },
+  "iteration_3_contract_preserved": {
+    "REQ_W": 120,
+    "RSP_W": 51,
+    "single_outstanding": true,
+    "addr_width": 64,
+    "epoch_width": 16,
+    "wstrb": true,
+    "prot": true,
+    "envelope_120_51": true,
+    "drain_abort_width": 6,
+    "drain_abort_threshold": 32,
+    "drain_abort_compare": ">=",
+    "first_fault_payload_width": 168,
+    "top_level_ports_unchanged": true,
+    "top_level_port_count": 47,
+    "logic_unchanged": "comment-only edit, no RTL logic touched"
+  },
+  "iteration_3_unresolved_assumptions": [
+    {
+      "id": "UA-iter3-1",
+      "assumption": "before_sha256_iteration3 / after_sha256 are COORDINATOR_MUST_FILL because the implementer worker has no Bash tool and cannot hand-compute SHA-256. The integrator / static worker reconciles bytes against these slots.",
+      "blocking": false
+    },
+    {
+      "id": "UA-iter3-2",
+      "assumption": "slang 11.0.0 + Verilator 5.050 full-tree --lint-only re-confirmation delegated to the static worker. The fix removed one comment-only token; no synthesizable construct was added, removed, or modified.",
+      "blocking": false
+    }
+  ],
+  "iteration_2_runner_change": "none (run_directed.sh unchanged from iteration 1)",
+  "iteration_2_unresolved_assumptions": [
+    {
+      "id": "UA-iter2-1",
+      "assumption": "after_sha256 values for the two changed .sv files are COORDINATOR_MUST_FILL because the implementer worker has no Bash tool and cannot hand-compute SHA-256. The integrator / static worker reconciles bytes against these slots.",
+      "blocking": false
+    },
+    {
+      "id": "UA-iter2-2",
+      "assumption": "slang 11.0.0 + Verilator 5.050 full-tree lint + directed-TB execution delegated to the static worker (the authoritative re-confirmation). The fix uses only synthesizable constructs and respects slang's stricter module-item ordering rules.",
+      "blocking": false
+    },
+    {
+      "id": "UA-iter2-3",
+      "assumption": "The 48-cycle sys-side drain counter is a backup safety net only; the primary abort-clear path is the abort_pulse_hipi -> 2-FF CDC -> abort_pulse_sys_edge. Under the directed TB's scenario-4 timing (TB observes first_fault pulse in clk_hipi, then waits 30+ clk_hipi cycles before re-issuing traffic), the CDC edge arrives in clk_sys well before the next req_valid_sys pulse, so req_pending clears cleanly. The 48-cycle backup would only fire if the CDC sync logic itself were broken.",
+      "blocking": false
+    }
+  ],
+  "iteration_4_findings": [
+    {
+      "id": "FINDING-E",
+      "severity": "CRITICAL",
+      "category": "tb_axi_model",
+      "root_cause": "TB slave L283 required simultaneous AW+W handshake to capture a write, but the FINDING-B DUT handshakes AW and W independently per AXI-Lite — writes were never captured, no B was ever emitted, TB hung at first do_write",
+      "fix_summary": "captured AW and W independently into aw_captured/w_captured flags, arming b_lat_pend when both set; flags reset and clear on b_lat_pend assertion",
+      "fix_location": "rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv L270-277 (new aw_captured/w_captured regs), L279-353 (slave always_ff rewritten: independent AW/W capture arms b_lat_pend only when both captured; flags reset in reset branch and cleared at b_lat_pend assertion)"
+    },
+    {
+      "id": "FINDING-F",
+      "severity": "LOW",
+      "category": "tb_multidriven",
+      "root_cause": "flag_payload_stable_violation written from two always_ff (clk_hipi and clk_sys) -> MULTIDRIVEN warning",
+      "fix_summary": "split into flag_payload_stable_violation_req (clk_hipi) and _rsp (clk_sys); chk passes iff both 0",
+      "fix_location": "rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv L151-160 (declaration split), L206-228 (each always_ff drives only its own flag), L521-528 (end-of-run fold reads both)"
+    }
+  ],
+  "iteration_4_delta_files": [
+    {
+      "path": "rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+      "before_sha256_iteration4": "COORDINATOR_MUST_FILL: sha256sum designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv (iteration-3 after-state = iteration-4 before-state)",
+      "after_sha256": "COORDINATOR_MUST_FILL: sha256sum designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+      "before_lines_iteration4": 530,
+      "after_lines": 564,
+      "change_description_iteration4": "TB-only fix. Two findings: (E) AXI-Lite slave write-capture rewritten to capture AW and W INDEPENDENTLY (aw_captured / w_captured flags), arming b_lat_pend only when both have been captured for the current transaction; flags reset to 0 and clear at b_lat_pend assertion. (F) Split the doubly-driven flag_payload_stable_violation into _req (clk_hipi always_ff) and _rsp (clk_sys always_ff); end-of-run chk passes iff both are 0 — removes the MULTIDRIVEN warning. DUT (hipi_ctrl_cdc_bridge.sv) NOT touched; golden sha256 26f0f3067c5b53ad5e08bd89fd14227f01854b123a0502aec53a704ea3caa58a preserved verbatim. No mutation seed, contract constant, top, or file_list touched."
+    }
+  ],
+  "iteration_4_status": "pass_pending_static_reconfirmation",
+  "iteration_4_ownership_check": {
+    "paths_written": [
+      "designs/gpgpu_chiplets/rtl/ctrl/M13_repro_RTL-C-0021/tb_m13_mailbox_fsm.sv",
+      "designs/gpgpu_chiplets/rtl/reports/rtl_implementation_WP-generated_ctrl-M13-fix.json"
+    ],
+    "paths_explicitly_forbidden_and_not_touched": [
+      "designs/gpgpu_chiplets/rtl/ctrl/hipi_ctrl_cdc_bridge.sv (GOLDEN DUT, golden sha256 26f0f3067c5b53ad5e08bd89fd14227f01854b123a0502aec53a704ea3caa58a)"
+    ],
+    "permission": "allowed (tb_m13_mailbox_fsm.sv is package-owned under M13_repro_RTL-C-0021/ which is in WP-generated_ctrl-M13-fix allowed_write_paths; report is package-owned; DUT was NOT written)",
+    "result": "allowed",
+    "frozen_trees_touched": false,
+    "mas_idea_archspec_touched": false,
+    "top_or_file_list_touched": false,
+    "other_packages_touched": false,
+    "mutation_seeds_touched": false,
+    "contract_constants_touched": false
+  },
+  "iteration_4_contract_preserved": {
+    "REQ_W": 120,
+    "RSP_W": 51,
+    "single_outstanding": true,
+    "addr_width": 64,
+    "epoch_width": 16,
+    "wstrb": true,
+    "prot": true,
+    "envelope_120_51": true,
+    "drain_abort_width": 6,
+    "drain_abort_threshold": 32,
+    "drain_abort_compare": ">=",
+    "first_fault_payload_width": 168,
+    "top_level_ports_unchanged": true,
+    "top_level_port_count": 47,
+    "logic_unchanged": "TB-only edit; DUT hipi_ctrl_cdc_bridge.sv byte-identical (golden sha256 preserved)"
+  },
+  "iteration_4_unresolved_assumptions": [
+    {
+      "id": "UA-iter4-1",
+      "assumption": "before_sha256_iteration4 / after_sha256 of tb_m13_mailbox_fsm.sv are COORDINATOR_MUST_FILL because the implementer worker has no Bash tool. The integrator / static worker reconciles bytes against these slots.",
+      "blocking": false
+    },
+    {
+      "id": "UA-iter4-2",
+      "assumption": "slang 11.0.0 + Verilator 5.050 lint re-confirmation and directed-TB execution delegated to the static / verif worker (authoritative). The TB-only fix uses standard always_ff + blocking stimulus; no synthesizability-relevant construct introduced.",
+      "blocking": false
+    },
+    {
+      "id": "UA-iter4-3",
+      "assumption": "DUT sha256 (26f0f3067c5b53ad5e08bd89fd14227f01854b123a0502aec53a704ea3caa58a) was confirmed by the coordinator on live disk before this iteration; this worker did NOT touch hipi_ctrl_cdc_bridge.sv and trusts the coordinator's measurement.",
+      "blocking": false
+    }
+  ]
+}

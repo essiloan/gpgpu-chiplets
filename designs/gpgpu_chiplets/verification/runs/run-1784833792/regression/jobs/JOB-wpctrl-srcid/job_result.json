@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "job_id": "JOB-wpctrl-srcid",
+  "test_id": "WP-CTRL-SRCID",
+  "seed": 0,
+  "backend": "verilator",
+  "tool_version": "5.050",
+  "candidate_id": "RTL-C-0030",
+  "command_digest": "9d50b14f027a0cdb86aa7a46c596353d08d7cd89e995c001581d667bb7f73540",
+  "started_at": "2026-07-23T20:25:39.274812+00:00",
+  "ended_at": "2026-07-23T20:27:19.898803+00:00",
+  "timeout_s": 400,
+  "process_return_code": 0,
+  "signal": null,
+  "compile_status": "pass",
+  "elaboration_status": "pass",
+  "simulation_status": "pass",
+  "test_verdict": "pass",
+  "verdict_markers": {
+    "begin_seen": true,
+    "end_seen": true,
+    "marker_verdict": "pass",
+    "end_verdicts": [
+      "PASS"
+    ],
+    "checker_errors": 0,
+    "failed_check_names": [],
+    "source": "sim.log (raw, case-insensitive marker scan)"
+  },
+  "coverage_db": {
+    "path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/coverage.dat",
+    "digest": "d83cf83c6225e21e5ca81c73746b79d66cf8cc00da9d8307995c6d71a03959c2",
+    "scope": "WP-CTRL:wp_ctrl_srcid_tb",
+    "fresh": true
+  },
+  "dynamic_evidence_path": "/home/s8/Babel/designs/gpgpu_chiplets/verification/runs/run-1784833792/regression/jobs/JOB-wpctrl-srcid/run/JOB-wpctrl-srcid_20260724_042539_2437667_836910/dynamic_evidence.json",
+  "parser_note": "parse_verilator.py verdict regex is case-sensitive on verdict=PASS/FAIL (TBs emit uppercase); a case-normalized sim.log view was fed to the parser to honor its documented case-insensitive intent. Original sim.log preserved. PARSER_DEFECT routed to coordinator."
+}

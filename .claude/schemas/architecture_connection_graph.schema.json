@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://babel.local/cadence/schemas/architecture_connection_graph.schema.json",
+  "title": "Architecture Connection Graph (cadence_harness)",
+  "description": "The canonical system connection graph (plan §8.4), authored SOLELY by the bba-arch-integrator (the aggregate writer) into designs/<name>/architecture/contracts/connections.yaml (+ JSON projection). It is the authority fact-class 'connections'. Every connection binds a source module/port/domain to a sink module/port/domain and MUST fully express direction, width/fields, protocol/channel, CDC/RDC pattern, request/ack/response coupling, backpressure, reset/epoch behavior, error behavior, optionality, owner, requirement and verification obligation. The graph is checked BIDIRECTIONALLY (plan §8.4 last line): both inputs and outputs get reverse coverage — an output with no legal sink and an input with no legal driver are equally defects. system_graph.md is a DERIVED render of this. The H4 graph-conservation check (AC-G05/G06) consumes it; H3 only validates structure + resolves endpoint references (no conservation proof yet).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "design_name", "connection_graph_id", "connections"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "design_name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"},
+    "connection_graph_id": {"type": "string", "description": "Content-addressed id over the sorted connection set (conn- prefixed). Enters input_ids.connection_graph_id; a byte change mints a new id."},
+    "owner_package_id": {"type": ["string", "null"], "description": "Always the integrator package — connections are an aggregate fact no per-module worker may write."},
+    "connections": {
+      "type": "array",
+      "description": "Every system connection. connection_id MUST be unique. Endpoints reference (module_id, port) pairs that MUST resolve in the module contracts (dangling endpoint = fail-closed at ACIR build).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["connection_id", "source", "sink", "direction", "width"],
+        "properties": {
+          "connection_id": {"type": "string", "pattern": "^CONN-[A-Za-z0-9_.-]+$"},
+          "source": {
+            "type": "object", "additionalProperties": false, "required": ["module_id", "port"],
+            "properties": {"module_id": {"type": "string"}, "port": {"type": "string"}, "domain": {"type": ["string", "null"], "description": "Clock/reset domain of the source endpoint."}}
+          },
+          "sink": {
+            "type": "object", "additionalProperties": false, "required": ["module_id", "port"],
+            "properties": {"module_id": {"type": "string"}, "port": {"type": "string"}, "domain": {"type": ["string", "null"]}}
+          },
+          "direction": {"type": "string", "enum": ["unidirectional", "bidirectional"], "description": "A bidirectional (request/response) connection MUST declare the response coupling (response_path / ack) — a one-way 'bidirectional' is a transaction-completeness defect."},
+          "width": {"type": ["integer", "string"], "description": "Bus/bundle width. Field widths must sum to width (AC-G10) when fields are enumerated."},
+          "fields": {"type": "array", "description": "Named sub-fields of the bundle (e.g. the 19 io_host_req_bits fields). Enumerated fields let the width check catch field-permutation-preserving-sum mutations.", "items": {"type": "object", "additionalProperties": false, "required": ["name", "width"], "properties": {"name": {"type": "string"}, "width": {"type": ["integer", "string"]}, "semantic": {"type": ["string", "null"]}}}},
+          "protocol": {"type": ["string", "null"], "description": "Protocol/channel (axi-lite, axi, custom-mailbox, hipi, ...)."},
+          "channel": {"type": ["string", "null"], "description": "The specific channel within the protocol (aw/w/b/ar/r, req/rsp)."},
+          "cdc_pattern": {"type": ["string", "null"], "enum": ["none", "async_fifo", "handshake_2ff", "gray_pointer", "pulse_sync", "mux_recirc", "unknown", null], "description": "The CDC crossing pattern when source.domain != sink.domain. 'unknown' or a missing pattern on a real crossing is an AC-G08 defect. Never inferred as safe."},
+          "rdc_pattern": {"type": ["string", "null"]},
+          "coupling": {"type": ["string", "null"], "enum": ["none", "request_ack", "request_response", "credit", null], "description": "Request/ack/response coupling. request_response MUST have a resolvable response_path (the read-data return path AC-G06 catches)."},
+          "response_path": {"type": ["string", "null"], "description": "The connection_id carrying the response for a coupled request (bidirectional closure)."},
+          "backpressure": {"type": ["string", "null"], "enum": ["ready_valid", "credit", "none", "stall", null]},
+          "reset_epoch_behavior": {"type": ["string", "null"], "description": "Behavior on reset/epoch change (stale-drop, flush, hold). A request path with no stale-drop across an epoch boundary is an AC-G06 defect."},
+          "error_behavior": {"type": ["string", "null"], "description": "How errors are signaled on this connection (DECERR, poison, alert). A request with no error response path is a transaction defect."},
+          "optional": {"type": "boolean", "default": false, "description": "Declared-optional connection (excluded from the conservation denominator with a stated reason)."},
+          "owner_module": {"type": ["string", "null"], "description": "The module that owns/drives this connection's protocol (for aggregation legs)."},
+          "requirement": {"type": ["string", "null"], "description": "requirement_id this connection satisfies."},
+          "verification_obligation": {"type": ["string", "null"], "description": "obligation_id that will verify this connection downstream (formal/sim)."}
+        }
+      }
+    }
+  }
+}

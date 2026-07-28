@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "revise_binding_conditions",
+  "canonical_authority_owner": "wp-coverage-scope / bba-arch-system",
+  "contract_version": "3.0-successor-C31-RTL-C-0031",
+  "decision_id": "ARCH-DEC-0007",
+  "continues_for_rtl_candidate": "RTL-C-0031",
+  "continues_for_rtl_candidate_digest": "d-463c2bdeef690e42ff2d7719",
+  "authority_disposition": "REVISE (continued)",
+  "canonical_denominator_basis_C31": "generation_B_perWP_sum_1329_1588_58496",
+  "alternative_basis_recorded_C31": "merged_dedup_1310_1584_58496 (cross-WP shared-file dedup delta 19 line / 4 branch; toggle invariant; DOES NOT change verdict)",
+  "predecessor_C9_canonical_basis": "generation_B_perWP_sum_907_1148_45636 (retained for traceability)",
+  "gen_A_merged_status": "historical_evidence_only (C9 precedent carried)",
+  "ceiling_claim_disposition": "downgraded_to_observed_with_current_stimulus (C31 toggle 43.9%)",
+  "followon": "authorize-publish-C31-successor-and-resume-RTL-C-0031-verification",
+  "coverage_gate_verdict_stays": "BLOCKED",
+  "no_ready_for_rtl_or_synth_or_verification_self_declaration": true,
+  "binding_conditions": [
+    "(1) Keep 90/80/70 thresholds unchanged; PERMANENTLY report BOTH raw and signoff-eligible coverage (dual-reporting rule).",
+    "(2) TIER_P: all project-owned + synthesizable + architecturally-reachable points stay IN the signoff denominator; 25670/58496=43.9% toggle may only be classified TEST_OBLIGATION, never used as an exclusion reason.",
+    "(3) TIER_F: frozen GPGPU internals may leave the integration denominator ONLY when frozen-ownership + exact-byte identity + independent-IP obligation + interface-level verification are all bound (EXC-FROZEN-GPGPU-CORE-C31 reissue: all 4 conditions machine-checked PASS for RTL-C-0031); they MUST stay TYPED_DEFERRED, never counted verified.",
+    "(4) TIER_B: point-level, proof-backed, non-synthesizable-model-state exclusions only; M15 store_q.data/.check hits 0 toggle points -> must NOT create a fake exclusion benefit.",
+    "(5) TIER_G: split M11/M17/M18 into (a) implemented-and-reachable fail-closed/control surface -> enters eligible denominator, and (b) authority-blocked unimplemented capability -> typed-deferred, never counted verified.",
+    "(6) TIER_U: accept ONLY formal / elaboration-constant-analysis / structured-controllability proof; keep 0/0 currently.",
+    "(7) FORBID wildcard-hierarchy exclusion, exclude-by-low-coverage, threshold lowering, or editing product RTL for coverage."
+  ],
+  "all_seven_executably_encoded_in": "coverage_scope_contract.json binding_conditions_encoding.map (condition_1..condition_7) + c31_specific_binding.exc_frozen_gpgpu_core_C31"
+}
